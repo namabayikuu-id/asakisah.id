@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-19T16:01:11.243Z",
-    "last_batch_completed_at": "2026-12-19T16:04:38.614Z",
-    "next_eligible_at": "2026-12-19T22:01:11.243Z"
+    "last_batch_started_at": "2026-12-19T23:05:09.047Z",
+    "last_batch_completed_at": "2026-12-19T23:07:55.728Z",
+    "next_eligible_at": "2026-12-20T05:05:09.047Z"
   },
   "items": [
     {
@@ -288,8 +288,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Awan batik Mega Mendung biru keraton & emas, gapura Keraton Kasepuhan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T23:07:55.650Z"
     },
     {
       "index": 21,
@@ -302,8 +302,8 @@
       "font_pair": "Marcellus + Great Vibes + Manrope",
       "base_price": 175000,
       "motifs": "Ukiran Selembayung, tenun Siak emas, busana Teluk Belanga & Kebaya Labuh",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T23:07:55.650Z"
     },
     {
       "index": 22,
@@ -316,8 +316,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 195000,
       "motifs": "Hitam obsidian & foil emas berkilau, partikel debu emas mewah",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T23:07:55.650Z"
     },
     {
       "index": 23,
@@ -330,8 +330,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Ornamen Gigi Balang, kembang kelapa, busana Dandanan Care Haji & None",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T23:07:55.650Z"
     },
     {
       "index": 24,
@@ -344,8 +344,8 @@
       "font_pair": "Cinzel + Lora + Manrope",
       "base_price": 180000,
       "motifs": "Kain Tenun Ikat Sumba NTT, rumah menara adat, ornamen Mamuli emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T23:07:55.650Z"
     },
     {
       "index": 25,
@@ -358,8 +358,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Siluet Burung Cenderawasih emas, motif ukiran Asmat & Noken",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T23:07:55.650Z"
     },
     {
       "index": 26,

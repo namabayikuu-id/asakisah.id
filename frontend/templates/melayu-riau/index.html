@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#144535" />
+  <meta name="description" content="Undangan pernikahan adat Melayu Riau bernuansa hijau zamrud dan emas tenun Siak dengan ukiran Selembayung, Pucuk Rebung, tipografi Great Vibes nan anggun, musik seruling Nusantara, RSVP interaktif, dan amplop digital." />
+  <title>Melayu Riau Zamrud · Undangan Pernikahan Adat Melayu Riau</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="mr-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="mr-particles" class="mr-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mr-cover" class="mr-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mr-hangings" aria-hidden="true">
+      <div class="mr-hanging"><svg viewBox="0 0 90 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="45" y1="0" x2="45" y2="28" stroke="#e7c462" stroke-width="2.4"/>
+      <polygon points="45,26 68,54 45,84 22,54" fill="#1d5e49" stroke="#e7c462" stroke-width="2"/>
+      <path d="M45 36L57 54L45 72L33 54Z" fill="#faeaad" opacity="0.3"/>
+      <path d="M28 84L45 102L62 84" stroke="#e7c462" stroke-width="1.6"/>
+      <line x1="45" y1="84" x2="45" y2="148" stroke="#e7c462" stroke-width="2"/>
+      <circle cx="45" cy="148" r="3.5" fill="#faeaad"/>
+    </svg></div>
+      <div class="mr-hanging is-right"><svg viewBox="0 0 90 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="45" y1="0" x2="45" y2="28" stroke="#e7c462" stroke-width="2.4"/>
+      <polygon points="45,26 68,54 45,84 22,54" fill="#1d5e49" stroke="#e7c462" stroke-width="2"/>
+      <path d="M45 36L57 54L45 72L33 54Z" fill="#faeaad" opacity="0.3"/>
+      <path d="M28 84L45 102L62 84" stroke="#e7c462" stroke-width="1.6"/>
+      <line x1="45" y1="84" x2="45" y2="148" stroke="#e7c462" stroke-width="2"/>
+      <circle cx="45" cy="148" r="3.5" fill="#faeaad"/>
+    </svg></div>
+    </div>
+
+    <div class="mr-cover-card">
+      <div class="mr-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 44L32 16L48 44" stroke="#faeaad" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M24 22L32 14L40 22" stroke="#e7c462" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 44H46" stroke="#e7c462" stroke-width="2.2"/>
+      <polygon points="32,26 39,34 32,42 25,34" fill="rgba(231,196,98,0.28)" stroke="#faeaad" stroke-width="1.5"/>
+    </svg>
+      </div>
+      <p class="mr-cover-sub">Assalamu'alaikum Wr. Wb.</p>
+      <p class="mr-cover-kicker">Majelis Pernikahan Adat Melayu Riau · Tenun Siak</p>
+      <h2 class="mr-cover-names">Rafi & Nadia</h2>
+      <p class="mr-cover-date">Ahad, 7 November 2027 · Siak Sri Indrapura, Riau</p>
+      <div class="mr-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mr-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mr-section mr-hero">
+      <div class="mr-hangings" aria-hidden="true">
+        <div class="mr-hanging"><svg viewBox="0 0 90 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="45" y1="0" x2="45" y2="28" stroke="#e7c462" stroke-width="2.4"/>
+      <polygon points="45,26 68,54 45,84 22,54" fill="#1d5e49" stroke="#e7c462" stroke-width="2"/>
+      <path d="M45 36L57 54L45 72L33 54Z" fill="#faeaad" opacity="0.3"/>
+      <path d="M28 84L45 102L62 84" stroke="#e7c462" stroke-width="1.6"/>
+      <line x1="45" y1="84" x2="45" y2="148" stroke="#e7c462" stroke-width="2"/>
+      <circle cx="45" cy="148" r="3.5" fill="#faeaad"/>
+    </svg></div>
+        <div class="mr-hanging is-right"><svg viewBox="0 0 90 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="45" y1="0" x2="45" y2="28" stroke="#e7c462" stroke-width="2.4"/>
+      <polygon points="45,26 68,54 45,84 22,54" fill="#1d5e49" stroke="#e7c462" stroke-width="2"/>
+      <path d="M45 36L57 54L45 72L33 54Z" fill="#faeaad" opacity="0.3"/>
+      <path d="M28 84L45 102L62 84" stroke="#e7c462" stroke-width="1.6"/>
+      <line x1="45" y1="84" x2="45" y2="148" stroke="#e7c462" stroke-width="2"/>
+      <circle cx="45" cy="148" r="3.5" fill="#faeaad"/>
+    </svg></div>
+      </div>
+
+      <div class="mr-inner">
+        <div class="mr-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 38L58 24L84 34L120 12L156 34L182 24L216 38" stroke="#e7c462" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="120,20 128,29 120,38 112,29" fill="rgba(250,234,173,0.3)" stroke="#faeaad" stroke-width="1.4"/>
+      <circle cx="58" cy="34" r="2.6" fill="#e7c462"/>
+      <circle cx="182" cy="34" r="2.6" fill="#e7c462"/>
+    </svg>
+        </div>
+        <div class="mr-hero-crest editable">Selembayung · Tenun Songket Siak</div>
+        <p class="mr-hero-eyebrow editable">Undangan Pernikahan Adat Melayu Riau</p>
+        <h1 class="editable">Rafi & Nadia</h1>
+        <p class="mr-hero-intro editable">Dengan mengharap limpahan rahmat dan ridho Allah SWT, kami mengundang Tuan/Puan/Bapak/Ibu/Saudara/i untuk menghadiri Majelis Pernikahan putra-putri kami.</p>
+        <p class="mr-hero-greet" id="mr-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mr-hero-date editable">Ahad, 7 November 2027 · Siak Sri Indrapura, Riau</div>
+
+        <div class="mr-countdown" data-countdown-date="2027-11-07T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mr-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mr-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mr-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mr-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mr-section is-alt">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-card mr-quote-box">
+          <p class="mr-quote-motif editable">Adat Bersendi Syarak, Syarak Bersendi Kitabullah</p>
+          <p class="mr-quote-text editable">“Dan segala sesuatu Kami ciptakan berpasang-pasangan supaya kamu mengingat kebesaran Allah.”</p>
+          <p class="mr-quote-source editable">QS. Adz-Dzariyat: 49 · Tunjuk Ajar Melayu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mr-section">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Pengantin Lelaki & Perempuan</p>
+          <h2 class="editable">Bersanding dalam Restu</h2>
+          <p class="editable">Atas berkat doa kedua orang tua dan keluarga besar, izinkan kami memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="mr-couple-grid">
+          <article class="mr-card mr-profile">
+            <div class="mr-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Melayu Riau" />
+            </div>
+            <p class="mr-profile-role editable">Mempelai Pria · Pengantin Lelaki</p>
+            <h3 class="editable">Tengku Rafi Al-Fathir, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Tengku H. Syarifuddin & Ibu Hj. Tengku Rosmawati</p>
+            <p class="mr-profile-origin editable">Pekanbaru · Provinsi Riau</p>
+          </article>
+
+          <article class="mr-card mr-profile">
+            <div class="mr-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Melayu Riau" />
+            </div>
+            <p class="mr-profile-role editable">Mempelai Wanita · Pengantin Perempuan</p>
+            <h3 class="editable">Wan Nadia Maharani, S.Farm.</h3>
+            <p class="editable">Putri bungsu dari Bapak H. Wan Iskandar Muda & Ibu Hj. Zulaikha</p>
+            <p class="mr-profile-origin editable">Siak Sri Indrapura · Kabupaten Siak, Riau</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mr-section is-alt">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Majelis Adat & Pernikahan</p>
+          <h2 class="editable">Susunan Acara Bahagia</h2>
+          <p class="editable">Merupakan kehormatan bagi kami apabila Tuan/Puan/Bapak/Ibu berkenan hadir memberi doa restu.</p>
+        </div>
+
+        <div class="mr-events-grid">
+          <article class="mr-card mr-event-card">
+            <span class="mr-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Berinai Curi & Tepung Tawar</h3>
+            <p class="mr-event-date editable">Sabtu, 6 November 2027</p>
+            <p class="editable">19.30 – 22.00 WIB</p>
+            <p class="editable mr-muted">Rumah Adat Melayu, Siak</p>
+          </article>
+
+          <article class="mr-card mr-event-card">
+            <span class="mr-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul & Khatam Al-Qur’an</h3>
+            <p class="mr-event-date editable">Ahad, 7 November 2027</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable mr-muted">Masjid Raya Sultan Syarif Hasyim</p>
+          </article>
+
+          <article class="mr-card mr-event-card">
+            <span class="mr-event-badge editable">Resepsi Adat</span>
+            <h3 class="editable">Bersanding & Jamuan Zamrud</h3>
+            <p class="mr-event-date editable">Ahad, 7 November 2027</p>
+            <p class="editable">11.30 – 16.00 WIB</p>
+            <p class="editable mr-muted">Gedung Tengku Mahratu, Siak</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mr-section">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Lokasi Majelis · Negeri Istana</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Gedung Tengku Mahratu · Jl. Sultan Syarif Kasim, Siak Sri Indrapura, Riau</p>
+        </div>
+
+        <div class="mr-card mr-map-card">
+          <div class="mr-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Melayu Riau Zamrud"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=0.7932,102.0493&output=embed">
+            </iframe>
+          </div>
+          <p class="mr-map-address editable">Jl. Sultan Syarif Kasim, Kp. Dalam, Siak Sri Indrapura, Riau 28671</p>
+          <a
+            class="mr-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=0.7932,102.0493"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mr-section is-alt">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Untaian Pantun · Kisah Cinta</p>
+          <h2 class="editable">Kasih Bersemi di Tepian Siak</h2>
+          <p class="editable">Seperti helai benang emas pada tenun Siak, dua langkah kami dirajut penuh adab dan kesetiaan.</p>
+        </div>
+
+        <div class="mr-timeline">
+          <article class="mr-card mr-story-item">
+            <div class="mr-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Pekanbaru</h3>
+              <p class="editable">Berkenalan melalui majelis silaturahmi budaya yang menyisipkan hangatnya obrolan serta kesamaan visi hidup.</p>
+            </div>
+          </article>
+
+          <article class="mr-card mr-story-item">
+            <div class="mr-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Merisik & Meminang Adat</h3>
+              <p class="editable">Kedua keluarga bertandang membawa tepak sirih dan kain songket emas sebagai tanda ikatan niat baik.</p>
+            </div>
+          </article>
+
+          <article class="mr-card mr-story-item">
+            <div class="mr-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Bersanding di Pelamin Zamrud</h3>
+              <p class="editable">Menapaki kehidupan rumah tangga dengan doa restu keluarga dan harapan berkah dunia akhirat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mr-section">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Galeri · Pesona Teluk Belanga</p>
+          <h2 class="editable">Keanggunan Melayu Siak</h2>
+          <p class="editable">Paduan mewah busana Kebaya Labuh, Teluk Belanga, dan kilau benang emas songket.</p>
+        </div>
+
+        <div class="mr-gallery-grid">
+          <div class="mr-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Melayu Riau" /></div>
+          <div class="mr-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Songket dan Perhiasan Adat Sumatera" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mr-section is-alt">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Tuan/Puan/Bapak/Ibu adalah hadiah paling bermakna. Bila berkenan mengirimkan tanda kasih:</p>
+        </div>
+
+        <div class="mr-gift-grid">
+          <article class="mr-gift-card">
+            <div class="mr-gift-seal" aria-hidden="true">TR</div>
+            <h3 class="editable">BRK Syariah</h3>
+            <code class="editable" data-copy-target>1082 1455 9012 3</code>
+            <p class="editable mr-muted">a.n. Tengku Rafi Al-Fathir</p>
+            <button type="button" class="mr-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="mr-gift-card">
+            <div class="mr-gift-seal" aria-hidden="true">WN</div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7184 5520 91</code>
+            <p class="editable mr-muted">a.n. Wan Nadia Maharani</p>
+            <button type="button" class="mr-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mr-section">
+      <div class="mr-inner mr-reveal">
+        <div class="mr-heading">
+          <p class="mr-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan ucapan serta doa terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mr-card mr-rsvp-wrap">
+          <div class="mr-rsvp-summary" id="mr-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mr-rsvp-form" class="mr-rsvp-form" novalidate>
+            <div class="mr-field">
+              <label for="mr-guest-input">Nama Lengkap</label>
+              <input id="mr-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mr-field-row">
+              <div class="mr-field">
+                <label for="mr-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mr-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mr-field">
+                <label for="mr-count-input">Jumlah Tamu</label>
+                <input id="mr-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mr-field">
+              <label for="mr-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mr-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mr-btn-primary mr-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mr-rsvp-list" class="mr-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mr-section mr-footer is-alt">
+      <div class="mr-inner mr-reveal">
+        <p class="mr-footer-title editable">Wassalamu'alaikum · Terima Kasih Beribu Makna</p>
+        <p class="mr-footer-text editable">Atas kehadiran dan doa restu Tuan/Puan/Bapak/Ibu/Saudara/i, kami menghaturkan sembah terima kasih.</p>
+        <a
+          class="mr-btn-primary"
+          href="https://wa.me/6281275561190?text=Assalamualaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20majelis%20Rafi%20%26%20Nadia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mr-footer-names editable">Rafi & Nadia</strong>
+        <p class="mr-footer-families editable">Keluarga Besar Tengku H. Syarifuddin & Keluarga Besar H. Wan Iskandar Muda</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mr-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Seruling Melayu">
+    <span class="mr-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mr-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mr-lightbox" class="mr-lightbox">
+    <button type="button" id="mr-lightbox-close" class="mr-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mr-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mr-toast" class="mr-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
