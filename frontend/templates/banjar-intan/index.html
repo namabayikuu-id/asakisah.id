@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2d2013" />
+  <title>Banjar Intan Kuning · Undangan Pernikahan Adat Banjar</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-01" />
+</head>
+<body class="bi-locked">
+  <div id="bi-diamonds" class="bi-diamonds" aria-hidden="true"></div>
+
+  <!-- Opening Cover -->
+  <div id="bi-cover" class="bi-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bi-cover-card">
+      <div class="bi-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 44L22 24L32 10L42 24L52 44H12Z" stroke="#ffe599" stroke-width="2" fill="rgba(240,196,77,0.18)"/>
+          <polygon points="32,20 40,31 32,42 24,31" fill="#f0c44d" opacity="0.88"/>
+          <line x1="10" y1="50" x2="54" y2="50" stroke="#f0c44d" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="bi-cover-sub">Assalamu'alaikum · Selamat Datang</p>
+      <p class="bi-cover-kicker">Baamar Galung · Adat Banjar</p>
+      <h2 class="bi-cover-names">Rizky &amp; Aulia</h2>
+      <p class="bi-cover-date">Sabtu, 11 Desember 2027 · Banjarmasin</p>
+      <div class="bi-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bi-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="bi-section bi-hero">
+      <div class="bi-inner">
+        <svg class="bi-bubungan-divider" viewBox="0 0 240 50" fill="none" aria-hidden="true">
+          <path d="M20 40L82 28L120 8L158 28L220 40" stroke="#f0c44d" stroke-width="2" fill="rgba(240,196,77,0.12)"/>
+          <polygon points="120,18 128,28 120,38 112,28" fill="#ffe599"/>
+        </svg>
+        <p class="bi-hero-motto editable">Kayuh Baimbai · Intan Sasirangan</p>
+        <p class="bi-eyebrow editable">Undangan Pernikahan Adat Banjar</p>
+        <h1 class="editable">Rizky Pratama &amp; Aulia Rahmah</h1>
+        <p class="bi-hero-lead editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara pernikahan adat Banjar putra-putri kami.</p>
+        <div class="bi-hero-date editable">Sabtu, 11 Desember 2027 · Banjarmasin</div>
+
+        <div class="bi-countdown" data-countdown-date="2027-12-11T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bi-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bi-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bi-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bi-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="bi-section is-alt">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-card bi-quote-box">
+          <p class="bi-quote-title editable">Waja Sampai Kaputing · Kayuh Baimbai</p>
+          <p class="bi-quote-text editable">“Dan segala sesuatu Kami ciptakan berpasang-pasangan supaya kamu mengingat kebesaran Allah. Semoga keduanya mendayung bahtera rumah tangga bersama dalam berkah dan kasih sayang.”</p>
+          <p class="bi-quote-ref editable">QS. Adz-Dzariyat : 49 · Falsafah Banjar</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="bi-section">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Pengantin Adat Baamar Galung</p>
+          <h2 class="editable">Kedua Mempelai</h2>
+          <p class="editable">Dengan restu kedua orang tua dan keluarga besar, kami memperkenalkan putra-putri kami.</p>
+        </div>
+
+        <div class="bi-couple-grid">
+          <article class="bi-card bi-profile">
+            <div class="bi-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Banjar" />
+            </div>
+            <p class="bi-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Muhammad Rizky Pratama, S.Kom.</h3>
+            <p class="editable">Putra dari Bapak H. Gusti Hairullah &amp; Ibu Hj. Norhayati</p>
+            <p class="bi-profile-meta editable">Martapura, Kalimantan Selatan</p>
+          </article>
+
+          <article class="bi-card bi-profile">
+            <div class="bi-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Banjar" />
+            </div>
+            <p class="bi-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Siti Aulia Rahmah, S.Ked.</h3>
+            <p class="editable">Putri dari Bapak H. Ahmad Syafi'i &amp; Ibu Hj. Khadijah</p>
+            <p class="bi-profile-meta editable">Banjarmasin Tengah, Kalsel</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="bi-section is-alt">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Badudus · Akad · Bausung</p>
+          <h2 class="editable">Rangkaian Acara Adat</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu menjadi kebahagiaan besar bagi keluarga kami.</p>
+        </div>
+
+        <div class="bi-events-grid">
+          <article class="bi-card bi-event-card">
+            <span class="bi-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Batamat Qur'an &amp; Badudus</h3>
+            <p class="bi-event-date editable">Jumat, 10 Desember 2027</p>
+            <p class="editable">14.00 – 17.00 WITA</p>
+            <p class="bi-event-place editable">Rumah Bubungan Tinggi Keluarga</p>
+          </article>
+
+          <article class="bi-card bi-event-card">
+            <span class="bi-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qobul</h3>
+            <p class="bi-event-date editable">Sabtu, 11 Desember 2027</p>
+            <p class="editable">08.30 – 10.00 WITA</p>
+            <p class="bi-event-place editable">Masjid Raya Sabilal Muhtadin</p>
+          </article>
+
+          <article class="bi-card bi-event-card">
+            <span class="bi-event-badge editable">Resepsi Adat</span>
+            <h3 class="editable">Bausung &amp; Walimatul Ursy</h3>
+            <p class="bi-event-date editable">Sabtu, 11 Desember 2027</p>
+            <p class="editable">11.30 – 15.30 WITA</p>
+            <p class="bi-event-place editable">Gedung Mahligai Pancasila · Sasirangan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="bi-section">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Lokasi Acara · Banjarmasin</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Gedung Mahligai Pancasila · Jl. Suprapto No. 1, Banjarmasin, Kalimantan Selatan</p>
+        </div>
+
+        <div class="bi-card bi-map-card">
+          <div class="bi-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan Banjarmasin"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-3.3194,114.5908&output=embed">
+            </iframe>
+          </div>
+          <p class="bi-map-addr editable">Jl. Suprapto No. 1, Antasan Besar, Banjarmasin Tengah 70123</p>
+          <a
+            class="bi-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-3.3194,114.5908"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="bi-section is-alt">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Kilau Intan · Kisah Cinta</p>
+          <h2 class="editable">Untaian Kasih Banua</h2>
+          <p class="editable">Setiap langkah dirajut oleh keikhlasan dan doa orang tua.</p>
+        </div>
+
+        <div class="bi-timeline">
+          <article class="bi-card bi-story-item">
+            <div class="bi-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Banjarmasin</h3>
+              <p class="editable">Berawal dari kolaborasi kegiatan sosial kesehatan dan teknologi di tepi Sungai Martapura.</p>
+            </div>
+          </article>
+
+          <article class="bi-card bi-story-item">
+            <div class="bi-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Basasuluh &amp; Badatang</h3>
+              <p class="editable">Prosesi pinangan adat Banjar berlangsung khidmat dan penuh kehangatan antara dua keluarga.</p>
+            </div>
+          </article>
+
+          <article class="bi-card bi-story-item">
+            <div class="bi-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Baamar Galung &amp; Akad Suci</h3>
+              <p class="editable">Menyatukan cinta dalam ikatan sah sebagai keluarga sakinah yang berkah dunia dan akhirat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="bi-section">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Galeri · Pesona Sasirangan</p>
+          <h2 class="editable">Kemilau Intan Kuning</h2>
+          <p class="editable">Potret keanggunan busana adat Banjar bertabur emas kuning keagungan.</p>
+        </div>
+
+        <div class="bi-gallery-grid">
+          <div class="bi-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Banjar" /></div>
+          <div class="bi-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Mahkota Baamar Galung dan Sasirangan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP DIGITAL -->
+    <section id="angpao" class="bi-section is-alt">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="bi-gift-grid">
+          <article class="bi-gift-card">
+            <div class="bi-gift-seal" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank Kalsel</h3>
+            <code class="editable" data-copy-target>0010 3004 9912 8</code>
+            <p class="editable">a.n. Muhammad Rizky Pratama</p>
+            <button type="button" class="bi-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="bi-gift-card">
+            <div class="bi-gift-seal" aria-hidden="true">AR</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>0310 0884 2219 3</code>
+            <p class="editable">a.n. Siti Aulia Rahmah</p>
+            <button type="button" class="bi-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="bi-section">
+      <div class="bi-inner bi-reveal">
+        <div class="bi-heading">
+          <p class="bi-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">RSVP &amp; Doa Restu</h2>
+          <p class="editable">Sampaikan ucapan terbaik dan konfirmasi kehadiran Anda pada acara kami.</p>
+        </div>
+
+        <div class="bi-card bi-rsvp-card">
+          <form id="bi-rsvp-form" class="bi-rsvp-form" novalidate>
+            <div class="bi-field">
+              <label for="bi-rsvp-name">Nama Tamu</label>
+              <input id="bi-rsvp-name" type="text" required maxlength="120" placeholder="Nama lengkap Bapak/Ibu/Saudara/i" />
+            </div>
+            <div class="bi-field-row">
+              <div class="bi-field">
+                <label for="bi-rsvp-att">Kehadiran</label>
+                <select id="bi-rsvp-att">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Tidak Hadir</option>
+                </select>
+              </div>
+              <div class="bi-field">
+                <label for="bi-rsvp-pax">Jumlah Tamu</label>
+                <input id="bi-rsvp-pax" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bi-field">
+              <label for="bi-rsvp-msg">Ucapan &amp; Doa</label>
+              <textarea id="bi-rsvp-msg" rows="3" maxlength="500" placeholder="Selamat Rizky & Aulia, semoga berkah dan langgeng..."></textarea>
+            </div>
+            <button type="submit" class="bi-btn-gold bi-rsvp-submit">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bi-wishes-list" class="bi-wishes-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="bi-section is-alt bi-footer">
+      <div class="bi-inner bi-reveal">
+        <p class="bi-footer-title editable">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="bi-footer-lead editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami haturkan terima kasih yang tulus.</p>
+        <a
+          class="bi-btn-gold"
+          href="https://wa.me/6281348009911?text=Assalamu%27alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Rizky%20%26%20Aulia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="editable">Rizky &amp; Aulia</strong>
+        <p class="bi-footer-family editable">Keluarga Besar Martapura &amp; Banjarmasin</p>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bi-bgm" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+  <button type="button" id="bi-music-btn" class="bi-music-btn" aria-label="Putar atau jeda musik" aria-pressed="false">♪</button>
+
+  <nav class="bi-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="bi-lightbox" class="bi-lightbox">
+    <button type="button" id="bi-lightbox-close" class="bi-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bi-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bi-toast" class="bi-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-01"></script>
+  <script src="editor.js?v=20261219-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

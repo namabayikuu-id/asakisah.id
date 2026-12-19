@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5c080c" />
+  <title>Batak Ulos Ragidup · Undangan Pernikahan Adat Batak Toba</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-01" />
+</head>
+<body class="bu-locked">
+  <div id="bu-threads" class="bu-threads" aria-hidden="true"></div>
+
+  <!-- Opening Cover -->
+  <div id="bu-cover" class="bu-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bu-gorga-bands" aria-hidden="true">
+      <div class="bu-gorga-strip is-top"></div>
+      <div class="bu-gorga-strip is-bottom"></div>
+    </div>
+
+    <div class="bu-cover-card">
+      <div class="bu-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 40L32 10L56 40H8Z" stroke="#f2cf84" stroke-width="2" fill="rgba(220,169,85,0.2)"/>
+          <path d="M16 40V52H48V40" stroke="#dca955" stroke-width="2"/>
+          <polygon points="32,20 39,29 32,38 25,29" fill="#f2cf84" opacity="0.88"/>
+        </svg>
+      </div>
+      <p class="bu-cover-greeting">Horas · Mauliate Godang</p>
+      <p class="bu-cover-kicker">Pesta Unjuk Adat Batak Toba</p>
+      <h2 class="bu-cover-names">Togar &amp; Tiara</h2>
+      <p class="bu-cover-date">Sabtu, 18 September 2027 · Balige, Toba</p>
+      <div class="bu-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bu-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="bu-section bu-hero">
+      <div class="bu-inner">
+        <svg class="bu-bolon-crest" viewBox="0 0 240 52" fill="none" aria-hidden="true">
+          <path d="M24 42L64 26L120 8L176 26L216 42H24Z" stroke="#dca955" stroke-width="2" fill="rgba(220,169,85,0.16)"/>
+          <polygon points="120,18 130,28 120,38 110,28" fill="#f2cf84"/>
+          <line x1="8" y1="46" x2="232" y2="46" stroke="#dca955" stroke-width="1.5" stroke-dasharray="6 4"/>
+        </svg>
+        <p class="bu-hero-motto editable">Dalihan Na Tolu · Ulos Ragidup</p>
+        <p class="bu-eyebrow editable">Undangan Pernikahan Adat Batak Toba</p>
+        <h1 class="editable">Togar Simanjuntak &amp; Tiara Hutabarat</h1>
+        <p class="bu-hero-lead editable">Dengan penuh sukacita dan ucapan syukur kepada Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Pemberkatan dan Pesta Unjuk adat kami.</p>
+        <div class="bu-hero-date editable">Sabtu, 18 September 2027 · Balige, Danau Toba</div>
+
+        <div class="bu-countdown" data-countdown-date="2027-09-18T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bu-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bu-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bu-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bu-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="bu-section is-alt">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-card bu-quote-box">
+          <p class="bu-quote-title editable">Somba Marhula-hula · Manat Mardongan Tubu · Elek Marboru</p>
+          <p class="bu-quote-text editable">“Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan. Kiranya damai sejahtera memerintah dalam hati mereka yang dipersatukan dalam satu rumah tangga.”</p>
+          <p class="bu-quote-ref editable">Kolose 3:14–15 · Falsafah Ulos Ragidup</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="bu-section">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Pangoli &amp; Oroan</p>
+          <h2 class="editable">Kedua Mempelai</h2>
+          <p class="editable">Dalam kasih dan restu keluarga besar serta natua-tua ni huta, kami memperkenalkan putra-putri kami.</p>
+        </div>
+
+        <div class="bu-couple-grid">
+          <article class="bu-card bu-profile">
+            <div class="bu-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Batak Toba" />
+            </div>
+            <p class="bu-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Togar Parlindungan Simanjuntak, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak St. Parlindungan Simanjuntak &amp; Ibu Rosmaida br. Sihombing</p>
+            <p class="bu-profile-meta editable">Marga Simanjuntak · Medan, Sumatera Utara</p>
+          </article>
+
+          <article class="bu-card bu-profile">
+            <div class="bu-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Batak Toba" />
+            </div>
+            <p class="bu-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Tiara Nauli Hutabarat, S.E.</h3>
+            <p class="editable">Putri kedua dari Bapak Ir. Maruli Hutabarat &amp; Ibu Dahlia br. Panjaitan</p>
+            <p class="bu-profile-meta editable">Boru Hutabarat · Balige, Toba</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="bu-section is-alt">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Martumpol · Pemberkatan · Pesta Unjuk</p>
+          <h2 class="editable">Rangkaian Upacara Adat</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu menjadi sukacita besar bagi kedua keluarga kami.</p>
+        </div>
+
+        <div class="bu-events-grid">
+          <article class="bu-card bu-event-card">
+            <span class="bu-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Marhusip &amp; Martumpol</h3>
+            <p class="bu-event-date editable">Sabtu, 11 September 2027</p>
+            <p class="editable">10.00 – 13.00 WIB</p>
+            <p class="bu-event-place editable">Gereja HKBP Balige, Toba</p>
+          </article>
+
+          <article class="bu-card bu-event-card">
+            <span class="bu-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="bu-event-date editable">Sabtu, 18 September 2027</p>
+            <p class="editable">09.00 – 11.00 WIB</p>
+            <p class="bu-event-place editable">Gereja HKBP Tampubolon, Balige</p>
+          </article>
+
+          <article class="bu-card bu-event-card">
+            <span class="bu-event-badge editable">Pesta Adat</span>
+            <h3 class="editable">Pesta Unjuk &amp; Mangulosi</h3>
+            <p class="bu-event-date editable">Sabtu, 18 September 2027</p>
+            <p class="editable">12.00 – 17.00 WIB</p>
+            <p class="bu-event-place editable">Sopo Godang Balige · Ulos / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="bu-section">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Lokasi Acara · Balige, Toba</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Sopo Godang Balige · Jl. Sisingamangaraja No. 48, Balige, Kabupaten Toba, Sumatera Utara</p>
+        </div>
+
+        <div class="bu-card bu-map-card">
+          <div class="bu-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan Balige Toba"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=2.3338,99.0644&output=embed">
+            </iframe>
+          </div>
+          <p class="bu-map-addr editable">Jl. Sisingamangaraja No. 48, Balige, Sumatera Utara 22312</p>
+          <a
+            class="bu-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=2.3338,99.0644"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="bu-section is-alt">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Benang Ulos · Kisah Cinta</p>
+          <h2 class="editable">Jejak Kasih di Tanah Toba</h2>
+          <p class="editable">Setiap helai benang tenun merajut perjalanan hati menuju satu ikatan suci.</p>
+        </div>
+
+        <div class="bu-timeline">
+          <article class="bu-card bu-story-item">
+            <div class="bu-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Medan</h3>
+              <p class="editable">Berawal dari proyek pengembangan pariwisata Danau Toba, kami pertama kali bertemu dalam diskusi pelestarian tenun Ulos.</p>
+            </div>
+          </article>
+
+          <article class="bu-card bu-story-item">
+            <div class="bu-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Marhori-hori Dinding</h3>
+              <p class="editable">Dua keluarga besar saling berkunjung dengan penuh kehangatan dan sepakat melanjutkan langkah dalam ikatan adat.</p>
+            </div>
+          </article>
+
+          <article class="bu-card bu-story-item">
+            <div class="bu-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Pemberkatan &amp; Mangulosi</h3>
+              <p class="editable">Menerima Ulos Hela sebagai simbol doa restu orang tua agar rumah tangga senantiasa diberkati dan rukun.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="bu-section">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Galeri · Warisan Gorga &amp; Ulos</p>
+          <h2 class="editable">Potret Kebahagiaan</h2>
+          <p class="editable">Momen penuh kehangatan menuju hari Pemberkatan dan Pesta Unjuk kami.</p>
+        </div>
+
+        <div class="bu-gallery-grid">
+          <div class="bu-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Batak Toba" /></div>
+          <div class="bu-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Tenun Ulos dan Ornamen Adat" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP DIGITAL -->
+    <section id="angpao" class="bu-section is-alt">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Tumpak &amp; Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah berkat terbesar bagi kami. Jika berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="bu-gift-grid">
+          <article class="bu-gift-card">
+            <div class="bu-gift-seal" aria-hidden="true">TS</div>
+            <h3 class="editable">Bank Sumut</h3>
+            <code class="editable" data-copy-target>1000 0204 8812 5</code>
+            <p class="editable">a.n. Togar Parlindungan Simanjuntak</p>
+            <button type="button" class="bu-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="bu-gift-card">
+            <div class="bu-gift-seal" aria-hidden="true">TH</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1050 0912 3340 2</code>
+            <p class="editable">a.n. Tiara Nauli Hutabarat</p>
+            <button type="button" class="bu-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP & BUKU TAMU -->
+    <section id="rsvp" class="bu-section">
+      <div class="bu-inner bu-reveal">
+        <div class="bu-heading">
+          <p class="bu-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">RSVP &amp; Doa Restu</h2>
+          <p class="editable">Tuliskan konfirmasi kehadiran serta ucapan doa terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bu-card bu-rsvp-card">
+          <form id="bu-rsvp-form" class="bu-rsvp-form" novalidate>
+            <div class="bu-field">
+              <label for="bu-rsvp-name">Nama Tamu</label>
+              <input id="bu-rsvp-name" name="guestName" type="text" required maxlength="120" placeholder="Nama lengkap Bapak/Ibu/Saudara/i" />
+            </div>
+            <div class="bu-field-row">
+              <div class="bu-field">
+                <label for="bu-rsvp-att">Kehadiran</label>
+                <select id="bu-rsvp-att" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Tidak Hadir</option>
+                </select>
+              </div>
+              <div class="bu-field">
+                <label for="bu-rsvp-pax">Jumlah Tamu</label>
+                <input id="bu-rsvp-pax" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bu-field">
+              <label for="bu-rsvp-msg">Ucapan &amp; Doa</label>
+              <textarea id="bu-rsvp-msg" name="message" rows="3" maxlength="500" placeholder="Horas! Selamat menempuh hidup baru..."></textarea>
+            </div>
+            <button type="submit" class="bu-btn-gold bu-rsvp-submit">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bu-wishes-list" class="bu-wishes-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="bu-section is-alt bu-footer">
+      <div class="bu-inner bu-reveal">
+        <p class="bu-footer-title editable">Mauliate Godang · Horas</p>
+        <p class="bu-footer-lead editable">Merupakan suatu kehormatan dan sukacita apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.</p>
+        <a
+          class="bu-btn-gold"
+          href="https://wa.me/6281361004455?text=Horas%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Togar%20%26%20Tiara"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="editable">Togar &amp; Tiara</strong>
+        <p class="bu-footer-family editable">Keluarga Besar Simanjuntak &amp; Hutabarat</p>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bu-bgm" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+  <button type="button" id="bu-music-btn" class="bu-music-btn" aria-label="Putar atau jeda musik" aria-pressed="false">♪</button>
+
+  <nav class="bu-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="bu-lightbox" class="bu-lightbox">
+    <button type="button" id="bu-lightbox-close" class="bu-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bu-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bu-toast" class="bu-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-01"></script>
+  <script src="editor.js?v=20261219-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
