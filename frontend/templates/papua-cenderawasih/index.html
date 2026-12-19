@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2b1e16" />
+  <meta name="description" content="Undangan pernikahan adat Papua bernuansa kayu eboni gelap (#2b1e16) dan emas Cenderawasih (#e8b948) dengan siluet burung surga, ukiran geometris Asmat, motif Noken, tipografi Cinzel, dan RSVP digital." />
+  <title>Papua Cenderawasih Emas · Undangan Pernikahan Adat Papua</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="pc-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="pc-particles" class="pc-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="pc-cover" class="pc-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pc-hangings" aria-hidden="true">
+      <div class="pc-hanging"><svg viewBox="0 0 80 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8b948" stroke-width="2.2"/>
+      <path d="M40 30 C24 44, 20 68, 30 92 C36 74, 40 58, 40 30 Z" fill="#443022" stroke="#e8b948" stroke-width="1.8"/>
+      <path d="M40 30 C56 44, 60 68, 50 92 C44 74, 40 58, 40 30 Z" fill="#e8b948" opacity="0.28" stroke="#fbe294" stroke-width="1.6"/>
+      <path d="M40 88 C30 112, 24 134, 28 158" stroke="#e8b948" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M40 88 C50 112, 56 134, 52 158" stroke="#fbe294" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="40" cy="56" r="4" fill="#fbe294"/>
+    </svg></div>
+      <div class="pc-hanging is-right"><svg viewBox="0 0 80 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8b948" stroke-width="2.2"/>
+      <path d="M40 30 C24 44, 20 68, 30 92 C36 74, 40 58, 40 30 Z" fill="#443022" stroke="#e8b948" stroke-width="1.8"/>
+      <path d="M40 30 C56 44, 60 68, 50 92 C44 74, 40 58, 40 30 Z" fill="#e8b948" opacity="0.28" stroke="#fbe294" stroke-width="1.6"/>
+      <path d="M40 88 C30 112, 24 134, 28 158" stroke="#e8b948" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M40 88 C50 112, 56 134, 52 158" stroke="#fbe294" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="40" cy="56" r="4" fill="#fbe294"/>
+    </svg></div>
+    </div>
+
+    <div class="pc-cover-card">
+      <div class="pc-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 40 C20 26, 26 20, 32 14 C38 20, 44 26, 52 40 C42 36, 36 38, 32 48 C28 38, 22 36, 12 40 Z" stroke="#fbe294" stroke-width="2" fill="rgba(232,185,72,0.18)"/>
+      <circle cx="32" cy="28" r="3.5" fill="#e8b948"/>
+    </svg></div>
+      <p class="pc-cover-sub">Syalom · Salam Kasih Nusantara</p>
+      <p class="pc-cover-kicker">Perayaan Kasih Adat Bumi Cenderawasih</p>
+      <h2 class="pc-cover-names">Yohanes &amp; Naomi</h2>
+      <p class="pc-cover-date">Sabtu, 05 Februari 2028 · Jayapura, Papua</p>
+      <div class="pc-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pc-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="pc-section pc-hero">
+      <div class="pc-hangings" aria-hidden="true">
+        <div class="pc-hanging"><svg viewBox="0 0 80 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8b948" stroke-width="2.2"/>
+      <path d="M40 30 C24 44, 20 68, 30 92 C36 74, 40 58, 40 30 Z" fill="#443022" stroke="#e8b948" stroke-width="1.8"/>
+      <path d="M40 30 C56 44, 60 68, 50 92 C44 74, 40 58, 40 30 Z" fill="#e8b948" opacity="0.28" stroke="#fbe294" stroke-width="1.6"/>
+      <path d="M40 88 C30 112, 24 134, 28 158" stroke="#e8b948" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M40 88 C50 112, 56 134, 52 158" stroke="#fbe294" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="40" cy="56" r="4" fill="#fbe294"/>
+    </svg></div>
+        <div class="pc-hanging is-right"><svg viewBox="0 0 80 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8b948" stroke-width="2.2"/>
+      <path d="M40 30 C24 44, 20 68, 30 92 C36 74, 40 58, 40 30 Z" fill="#443022" stroke="#e8b948" stroke-width="1.8"/>
+      <path d="M40 30 C56 44, 60 68, 50 92 C44 74, 40 58, 40 30 Z" fill="#e8b948" opacity="0.28" stroke="#fbe294" stroke-width="1.6"/>
+      <path d="M40 88 C30 112, 24 134, 28 158" stroke="#e8b948" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M40 88 C50 112, 56 134, 52 158" stroke="#fbe294" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="40" cy="56" r="4" fill="#fbe294"/>
+    </svg></div>
+      </div>
+
+      <div class="pc-inner">
+        <div class="pc-hero-ornament" aria-hidden="true"><svg viewBox="0 0 260 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M14 38 C56 12, 96 14, 130 34 C164 14, 204 12, 246 38" stroke="#e8b948" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M42 40 C76 26, 102 28, 130 40 C158 28, 184 26, 218 40" stroke="#fbe294" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
+      <circle cx="130" cy="18" r="4" fill="#fbe294"/>
+    </svg></div>
+        <div class="pc-hero-crest editable">Cenderawasih · Ukiran Asmat · Noken</div>
+        <p class="pc-hero-eyebrow editable">Undangan Pernikahan Adat Papua</p>
+        <h1 class="editable">Yohanes &amp; Naomi</h1>
+        <p class="pc-hero-intro editable">Dengan ucapan syukur kepada Tuhan Yang Maha Esa atas kasih dan penyertaan-Nya, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam Pemberkatan Nikah serta Resepsi putra-putri kami.</p>
+        <p class="pc-hero-greet" id="pc-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="pc-hero-date editable">Sabtu, 05 Februari 2028 · Jayapura, Papua</div>
+
+        <div class="pc-countdown" data-countdown-date="2028-02-05T10:00:00+09:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="pc-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pc-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pc-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pc-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="pc-section is-alt">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-card pc-quote-box">
+          <p class="pc-quote-motif editable">Emas Timur · Ikatan Kasih Abadi</p>
+          <p class="pc-quote-text editable">“Dan di atas semuanya itu: kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan.”</p>
+          <p class="pc-quote-source editable">Kolose 3:14 · Berkat Bumi Cenderawasih</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="pc-section">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Mempelai Pria & Mempelai Wanita</p>
+          <h2 class="editable">Dua Insan Dipersatukan</h2>
+          <p class="editable">Dengan sukacita dan restu kedua keluarga besar, kami memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="pc-couple-grid">
+          <article class="pc-card pc-profile">
+            <div class="pc-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Papua" />
+            </div>
+            <p class="pc-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Yohanes Korwa, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak Pdt. Marthen Korwa &amp; Ibu Maria Rumbiak</p>
+            <p class="pc-profile-origin editable">Biak · Papua</p>
+          </article>
+
+          <article class="pc-card pc-profile">
+            <div class="pc-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Papua" />
+            </div>
+            <p class="pc-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Naomi Wenda, S.Kep.</h3>
+            <p class="editable">Putri kedua dari Bapak Dr. Lukas Wenda &amp; Ibu Ruth Tabuni</p>
+            <p class="pc-profile-origin editable">Jayapura · Papua</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="pc-section is-alt">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Rangkaian Acara Pernikahan</p>
+          <h2 class="editable">Jadwal Hari Bahagia</h2>
+          <p class="editable">Doa restu dan kehadiran Bapak/Ibu/Saudara/i adalah sukacita besar bagi kedua keluarga kami.</p>
+        </div>
+
+        <div class="pc-events-grid">
+          <article class="pc-card pc-event-card">
+            <span class="pc-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Antar Mas Kawin &amp; Piring Gantung</h3>
+            <p class="pc-event-date editable">Jumat, 04 Februari 2028</p>
+            <p class="editable">15.00 – 18.00 WIT</p>
+            <p class="editable pc-muted">Kediaman Keluarga Wenda, Angkasa Jayapura</p>
+          </article>
+
+          <article class="pc-card pc-event-card">
+            <span class="pc-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="pc-event-date editable">Sabtu, 05 Februari 2028</p>
+            <p class="editable">10.00 – 11.30 WIT</p>
+            <p class="editable pc-muted">Gereja Pengharapan Jayapura</p>
+          </article>
+
+          <article class="pc-card pc-event-card">
+            <span class="pc-event-badge editable">Resepsi</span>
+            <h3 class="editable">Jamuan Kasih &amp; Pesta Adat</h3>
+            <p class="pc-event-date editable">Sabtu, 05 Februari 2028</p>
+            <p class="editable">13.00 – 17.00 WIT</p>
+            <p class="editable pc-muted">Cenderawasih Grand Pavilion, Jayapura</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="pc-section">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Lokasi Acara · Jayapura, Papua</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Cenderawasih Grand Pavilion · Jayapura Utara</p>
+        </div>
+
+        <div class="pc-card pc-map-card">
+          <div class="pc-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Papua Cenderawasih Emas"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-2.5337,140.7181&output=embed">
+            </iframe>
+          </div>
+          <p class="pc-map-address editable">Jl. Ahmad Yani, Gurabesi, Kec. Jayapura Utara, Kota Jayapura, Papua 99111</p>
+          <a
+            class="pc-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-2.5337,140.7181"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="pc-section is-alt">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Jejak Kasih & Doa</p>
+          <h2 class="editable">Kisah Di Ujung Timur</h2>
+          <p class="editable">Seperti indahnya Cenderawasih di ufuk pagi, kasih ini tumbuh murni dalam penyertaan Tuhan.</p>
+        </div>
+
+        <div class="pc-timeline">
+          <article class="pc-card pc-story-item">
+            <div class="pc-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Teluk Youtefa</h3>
+              <p class="editable">Bertemu dalam pelayanan pemuda dan kegiatan sosial pendidikan anak-anak di pesisir Jayapura.</p>
+            </div>
+          </article>
+
+          <article class="pc-card pc-story-item">
+            <div class="pc-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Lamaran &amp; Doa Keluarga</h3>
+              <p class="editable">Dua keluarga besar berkumpul penuh kehangatan menyampaikan niat baik dan restu pernikahan.</p>
+            </div>
+          </article>
+
+          <article class="pc-card pc-story-item">
+            <div class="pc-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Janji Suci Jayapura</h3>
+              <p class="editable">Memulai rumah tangga baru yang saling menguatkan dalam kasih, iman, dan pengharapan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="pc-section">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Galeri · Pesona Papua</p>
+          <h2 class="editable">Keagungan Cenderawasih Emas</h2>
+          <p class="editable">Perpaduan ukiran kayu eboni, anyaman Noken, dan kilau emas khas Bumi Cenderawasih.</p>
+        </div>
+
+        <div class="pc-gallery-grid">
+          <div class="pc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Papua" /></div>
+          <div class="pc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Ukiran Asmat dan Emas Cenderawasih" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="pc-section is-alt">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Kehadiran dan doa restu adalah berkat terindah. Bila berkenan memberi tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="pc-gift-grid">
+          <article class="pc-gift-card">
+            <div class="pc-gift-seal" aria-hidden="true">YK</div>
+            <h3 class="editable">Bank Papua</h3>
+            <code class="editable" data-copy-target>1000 2233 8877</code>
+            <p class="editable pc-muted">a.n. Yohanes Korwa</p>
+            <button type="button" class="pc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="pc-gift-card">
+            <div class="pc-gift-seal" aria-hidden="true">NW</div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0456 7890 1234</code>
+            <p class="editable pc-muted">a.n. Naomi Wenda</p>
+            <button type="button" class="pc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="pc-section">
+      <div class="pc-inner pc-reveal">
+        <div class="pc-heading">
+          <p class="pc-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu untuk kedua mempelai.</p>
+        </div>
+
+        <div class="pc-card pc-rsvp-wrap">
+          <div class="pc-rsvp-summary" id="pc-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="pc-rsvp-form" class="pc-rsvp-form" novalidate>
+            <div class="pc-field">
+              <label for="pc-guest-input">Nama Lengkap</label>
+              <input id="pc-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="pc-field-row">
+              <div class="pc-field">
+                <label for="pc-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="pc-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="pc-field">
+                <label for="pc-count-input">Jumlah Tamu</label>
+                <input id="pc-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="pc-field">
+              <label for="pc-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="pc-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="pc-btn-primary pc-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="pc-rsvp-list" class="pc-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="pc-section pc-footer is-alt">
+      <div class="pc-inner pc-reveal">
+        <p class="pc-footer-title editable">Terima Kasih · Wa Wa Wa</p>
+        <p class="pc-footer-text editable">Atas doa restu, kehadiran, dan cinta kasih seluruh keluarga besar serta sahabat terkasih.</p>
+        <a
+          class="pc-btn-primary"
+          href="https://wa.me/6281248881122?text=Syalom%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Yohanes%20%26%20Naomi"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pc-footer-names editable">Yohanes &amp; Naomi</strong>
+        <p class="pc-footer-families editable">Keluarga Besar Korwa &amp; Keluarga Besar Wenda</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="pc-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Harmoni Timur Papua">
+    <span class="pc-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="pc-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pc-lightbox" class="pc-lightbox">
+    <button type="button" id="pc-lightbox-close" class="pc-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pc-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pc-toast" class="pc-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
