@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f12" />
+  <meta name="description" content="Undangan pernikahan modern luxury bertema hitam obsidian marmer dan foil emas champagne bergaya Art Deco editorial, lengkap dengan hitung mundur, galeri lightbox, RSVP buku tamu, musik piano romantis, dan amplop digital." />
+  <title>Obsidian Noir Gold · Undangan Pernikahan Luxury Black & Gold</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="lng-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="lng-particles" class="lng-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lng-cover" class="lng-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lng-hangings" aria-hidden="true">
+      <div class="lng-hanging"><svg viewBox="0 0 90 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="0" x2="45" y2="34" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,32 58,64 45,96 32,64" fill="rgba(230,195,106,0.12)" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,44 52,64 45,84 38,64" stroke="#f8e4a8" stroke-width="1.1"/>
+          <line x1="45" y1="96" x2="45" y2="148" stroke="#e6c36a" stroke-width="1.2"/>
+          <circle cx="45" cy="152" r="2.5" fill="#e6c36a"/>
+        </svg></div>
+      <div class="lng-hanging is-right"><svg viewBox="0 0 90 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="0" x2="45" y2="34" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,32 58,64 45,96 32,64" fill="rgba(230,195,106,0.12)" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,44 52,64 45,84 38,64" stroke="#f8e4a8" stroke-width="1.1"/>
+          <line x1="45" y1="96" x2="45" y2="148" stroke="#e6c36a" stroke-width="1.2"/>
+          <circle cx="45" cy="152" r="2.5" fill="#e6c36a"/>
+        </svg></div>
+    </div>
+
+    <div class="lng-cover-card">
+      <div class="lng-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" stroke="#e6c36a" stroke-width="1.8" fill="rgba(230,195,106,0.08)"/>
+          <rect x="22" y="22" width="20" height="20" stroke="#f8e4a8" stroke-width="1.2"/>
+          <circle cx="32" cy="32" r="3" fill="#e6c36a"/>
+        </svg>
+      </div>
+      <p class="lng-cover-sub">The Wedding Celebration</p>
+      <p class="lng-cover-kicker">An Evening of Timeless Elegance</p>
+      <h2 class="lng-cover-names">Adrian & Clara</h2>
+      <p class="lng-cover-date">Sabtu, 27 November 2027 · Jakarta Selatan</p>
+      <div class="lng-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lng-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lng-section lng-hero">
+      <div class="lng-hangings" aria-hidden="true">
+        <div class="lng-hanging"><svg viewBox="0 0 90 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="0" x2="45" y2="34" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,32 58,64 45,96 32,64" fill="rgba(230,195,106,0.12)" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,44 52,64 45,84 38,64" stroke="#f8e4a8" stroke-width="1.1"/>
+          <line x1="45" y1="96" x2="45" y2="148" stroke="#e6c36a" stroke-width="1.2"/>
+          <circle cx="45" cy="152" r="2.5" fill="#e6c36a"/>
+        </svg></div>
+        <div class="lng-hanging is-right"><svg viewBox="0 0 90 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="45" y1="0" x2="45" y2="34" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,32 58,64 45,96 32,64" fill="rgba(230,195,106,0.12)" stroke="#e6c36a" stroke-width="1.6"/>
+          <polygon points="45,44 52,64 45,84 38,64" stroke="#f8e4a8" stroke-width="1.1"/>
+          <line x1="45" y1="96" x2="45" y2="148" stroke="#e6c36a" stroke-width="1.2"/>
+          <circle cx="45" cy="152" r="2.5" fill="#e6c36a"/>
+        </svg></div>
+      </div>
+
+      <div class="lng-inner">
+        <div class="lng-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="25" x2="96" y2="25" stroke="#e6c36a" stroke-width="1.4"/>
+          <line x1="144" y1="25" x2="220" y2="25" stroke="#e6c36a" stroke-width="1.4"/>
+          <polygon points="120,11 134,25 120,39 106,25" stroke="#f8e4a8" stroke-width="1.6" fill="rgba(230,195,106,0.16)"/>
+          <circle cx="120" cy="25" r="2.8" fill="#e6c36a"/>
+        </svg>
+        </div>
+        <div class="lng-hero-crest editable">Black-Tie Editorial · Obsidian & Gold</div>
+        <p class="lng-hero-eyebrow editable">You Are Cordially Invited</p>
+        <h1 class="editable">Adrian & Clara</h1>
+        <p class="lng-hero-intro editable">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Anda untuk menjadi saksi momen sakral dan perayaan malam pernikahan kami.</p>
+        <p class="lng-hero-greet" id="lng-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lng-hero-date editable">Sabtu, 27 November 2027 · Jakarta Selatan</div>
+
+        <div class="lng-countdown" data-countdown-date="2027-11-27T17:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="lng-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lng-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lng-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lng-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lng-section is-alt">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-card lng-quote-box">
+          <p class="lng-quote-motif editable">Love is composed of a single soul inhabiting two bodies.</p>
+          <p class="lng-quote-text editable">“In every quiet morning and every starlit evening, my heart finds its truest home right beside yours. Today we begin forever, surrounded by those we treasure most.”</p>
+          <p class="lng-quote-source editable">Janji Suci · Adrian & Clara</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="lng-section">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">The Bride & Groom</p>
+          <h2 class="editable">Two Souls, One Horizon</h2>
+          <p class="editable">Dengan restu hangat dari kedua keluarga besar, perkenankan kami memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="lng-couple-grid">
+          <article class="lng-card lng-profile">
+            <div class="lng-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Obsidian Noir Gold" />
+            </div>
+            <p class="lng-profile-role editable">The Groom · Mempelai Pria</p>
+            <h3 class="editable">Adrian Wijaya, M.B.A.</h3>
+            <p class="editable">Putra pertama dari Bapak Hendra Wijaya & Ibu Ratna Kusuma</p>
+            <p class="lng-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+
+          <article class="lng-card lng-profile">
+            <div class="lng-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Obsidian Noir Gold" />
+            </div>
+            <p class="lng-profile-role editable">The Bride · Mempelai Wanita</p>
+            <h3 class="editable">Clara Natasha Halim, B.Des.</h3>
+            <p class="editable">Putri bungsu dari Bapak Daniel Halim & Ibu Evelyn Santoso</p>
+            <p class="lng-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lng-section is-alt">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">Order of Events</p>
+          <h2 class="editable">Wedding Schedule</h2>
+          <p class="editable">Kehadiran Anda dalam setiap rangkaian acara akan menjadi kenangan yang tak ternilai bagi kami.</p>
+        </div>
+
+        <div class="lng-events-grid">
+          <article class="lng-card lng-event-card">
+            <span class="lng-event-badge editable">Afternoon</span>
+            <h3 class="editable">Family Tea Ceremony</h3>
+            <p class="lng-event-date editable">Sabtu, 27 November 2027</p>
+            <p class="editable">15.00 – 16.30 WIB</p>
+            <p class="editable lng-muted">Glasshouse Suite · Dharmawangsa Jakarta</p>
+          </article>
+
+          <article class="lng-card lng-event-card">
+            <span class="lng-event-badge editable">Sacred Vows</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="lng-event-date editable">Sabtu, 27 November 2027</p>
+            <p class="editable">17.00 – 18.30 WIB</p>
+            <p class="editable lng-muted">The Grand Chapel · Kebayoran Baru</p>
+          </article>
+
+          <article class="lng-card lng-event-card">
+            <span class="lng-event-badge editable">Black-Tie Gala</span>
+            <h3 class="editable">Evening Reception</h3>
+            <p class="lng-event-date editable">Sabtu, 27 November 2027</p>
+            <p class="editable">19.30 – 22.30 WIB</p>
+            <p class="editable lng-muted">The Ballroom · Dress Code: Black & Champagne</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lng-section">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">Venue & Directions</p>
+          <h2 class="editable">Lokasi Perayaan</h2>
+          <p class="editable">The Dharmawangsa Jakarta · Jl. Brawijaya Raya No. 26, Jakarta Selatan</p>
+        </div>
+
+        <div class="lng-card lng-map-card">
+          <div class="lng-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Obsidian Noir Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2564,106.8053&output=embed">
+            </iframe>
+          </div>
+          <p class="lng-map-address editable">Jl. Brawijaya Raya No. 26, Pulo, Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a
+            class="lng-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.2564,106.8053"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="lng-section is-alt">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">Our Chapters</p>
+          <h2 class="editable">The Story of Us</h2>
+          <p class="editable">Setiap pertemuan kecil telah membawa kami ke malam penuh cahaya ini.</p>
+        </div>
+
+        <div class="lng-timeline">
+          <article class="lng-card lng-story-item">
+            <div class="lng-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">First Encounter in Senopati</h3>
+              <p class="editable">Sebuah pameran seni dan secangkir kopi hangat menjadi awal dari percakapan yang seolah tak pernah ingin berakhir.</p>
+            </div>
+          </article>
+
+          <article class="lng-card lng-story-item">
+            <div class="lng-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">The Proposal at Dusk</h3>
+              <p class="editable">Di bawah langit senja tepi tebing Uluwatu, sebuah janji sederhana terucap untuk berjalan bersama seumur hidup.</p>
+            </div>
+          </article>
+
+          <article class="lng-card lng-story-item">
+            <div class="lng-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Beginning Our Forever</h3>
+              <p class="editable">Kini kami melangkah ke babak baru, mengundang keluarga dan sahabat terbaik untuk merayakan cinta ini bersama.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lng-section">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">Curated Moments</p>
+          <h2 class="editable">Editorial Gallery</h2>
+          <p class="editable">Potret intim dalam balutan monokrom gelap dan kilau keemasan yang abadi.</p>
+        </div>
+
+        <div class="lng-gallery-grid">
+          <div class="lng-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Prewedding Luxury Noir Gold" /></div>
+          <div class="lng-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Dekorasi Elegan Hitam & Emas" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lng-section is-alt">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">Wedding Gift</p>
+          <h2 class="editable">Tanda Kasih Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah anugerah terindah bagi kami. Apabila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="lng-gift-grid">
+          <article class="lng-gift-card">
+            <div class="lng-gift-seal" aria-hidden="true">AW</div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>7025 8819 4302</code>
+            <p class="editable lng-muted">a.n. Adrian Wijaya</p>
+            <button type="button" class="lng-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="lng-gift-card">
+            <div class="lng-gift-seal" aria-hidden="true">CN</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0093 6618 7</code>
+            <p class="editable lng-muted">a.n. Clara Natasha Halim</p>
+            <button type="button" class="lng-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lng-section">
+      <div class="lng-inner lng-reveal">
+        <div class="lng-heading">
+          <p class="lng-eyebrow editable">RSVP & Wishes</p>
+          <h2 class="editable">Konfirmasi & Ucapan</h2>
+          <p class="editable">Mohon konfirmasikan kehadiran Anda dan tinggalkan pesan hangat untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lng-card lng-rsvp-wrap">
+          <div class="lng-rsvp-summary" id="lng-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lng-rsvp-form" class="lng-rsvp-form" novalidate>
+            <div class="lng-field">
+              <label for="lng-guest-input">Nama Lengkap</label>
+              <input id="lng-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lng-field-row">
+              <div class="lng-field">
+                <label for="lng-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lng-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lng-field">
+                <label for="lng-count-input">Jumlah Tamu</label>
+                <input id="lng-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lng-field">
+              <label for="lng-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lng-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="lng-btn-primary lng-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lng-rsvp-list" class="lng-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lng-section lng-footer is-alt">
+      <div class="lng-inner lng-reveal">
+        <p class="lng-footer-title editable">With Endless Gratitude</p>
+        <p class="lng-footer-text editable">Terima kasih atas kehadiran, doa restu, serta kehangatan yang telah mewarnai hari istimewa kami.</p>
+        <a
+          class="lng-btn-primary"
+          href="https://wa.me/6281188992233?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Adrian%20%26%20Clara%20(Obsidian%20Noir%20Gold)."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lng-footer-names editable">Adrian & Clara</strong>
+        <p class="lng-footer-families editable">Keluarga Besar Hendra Wijaya & Keluarga Besar Daniel Halim</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lng-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Romantis">
+    <span class="lng-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lng-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lng-lightbox" class="lng-lightbox">
+    <button type="button" id="lng-lightbox-close" class="lng-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lng-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lng-toast" class="lng-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
