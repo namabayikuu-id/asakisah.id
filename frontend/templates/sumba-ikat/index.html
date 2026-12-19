@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a2515" />
+  <title>Sumba Tenun Ikat · Undangan Pernikahan Adat Sumba</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="si-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="si-particles" class="si-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="si-cover" class="si-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="si-hangings" aria-hidden="true">
+      <div class="si-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e0a958" stroke-width="2.2"/>
+      <polygon points="40,28 54,48 40,68 26,48" fill="#6a3822" stroke="#e0a958" stroke-width="1.8"/>
+      <polygon points="40,38 47,48 40,58 33,48" fill="#e0a958"/>
+      <path d="M32 82C32 74 48 74 48 82C48 92 43 96 40 96C37 96 32 92 32 82Z" fill="none" stroke="#f6d89f" stroke-width="2"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e0a958" stroke-width="1.6"/>
+      <line x1="34" y1="108" x2="34" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+      <line x1="46" y1="108" x2="46" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+    </svg></div>
+      <div class="si-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e0a958" stroke-width="2.2"/>
+      <polygon points="40,28 54,48 40,68 26,48" fill="#6a3822" stroke="#e0a958" stroke-width="1.8"/>
+      <polygon points="40,38 47,48 40,58 33,48" fill="#e0a958"/>
+      <path d="M32 82C32 74 48 74 48 82C48 92 43 96 40 96C37 96 32 92 32 82Z" fill="none" stroke="#f6d89f" stroke-width="2"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e0a958" stroke-width="1.6"/>
+      <line x1="34" y1="108" x2="34" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+      <line x1="46" y1="108" x2="46" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="si-cover-card">
+      <div class="si-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e0a958" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M22 22C20 30 22 42 29 44L32 39L35 44C42 42 44 30 42 22C42 18 37 16 32 16C27 16 22 18 22 22Z" fill="rgba(224,169,88,0.18)" stroke="#f6d89f" stroke-width="1.8"/>
+      <circle cx="32" cy="27" r="4" fill="#4a2515" stroke="#e0a958" stroke-width="1.6"/>
+    </svg></div>
+      <p class="si-cover-sub">Salam Kasih · Tabea</p>
+      <p class="si-cover-kicker">Upacara Pernikahan Adat Sumba Timur</p>
+      <h2 class="si-cover-names">Rendra & Intan</h2>
+      <p class="si-cover-date">Sabtu, 29 Januari 2028 · Waingapu</p>
+      <div class="si-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="si-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="si-section si-hero">
+      <div class="si-hangings" aria-hidden="true">
+        <div class="si-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e0a958" stroke-width="2.2"/>
+      <polygon points="40,28 54,48 40,68 26,48" fill="#6a3822" stroke="#e0a958" stroke-width="1.8"/>
+      <polygon points="40,38 47,48 40,58 33,48" fill="#e0a958"/>
+      <path d="M32 82C32 74 48 74 48 82C48 92 43 96 40 96C37 96 32 92 32 82Z" fill="none" stroke="#f6d89f" stroke-width="2"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e0a958" stroke-width="1.6"/>
+      <line x1="34" y1="108" x2="34" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+      <line x1="46" y1="108" x2="46" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+    </svg></div>
+        <div class="si-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e0a958" stroke-width="2.2"/>
+      <polygon points="40,28 54,48 40,68 26,48" fill="#6a3822" stroke="#e0a958" stroke-width="1.8"/>
+      <polygon points="40,38 47,48 40,58 33,48" fill="#e0a958"/>
+      <path d="M32 82C32 74 48 74 48 82C48 92 43 96 40 96C37 96 32 92 32 82Z" fill="none" stroke="#f6d89f" stroke-width="2"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e0a958" stroke-width="1.6"/>
+      <line x1="34" y1="108" x2="34" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+      <line x1="46" y1="108" x2="46" y2="124" stroke="#e0a958" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="si-inner">
+        <div class="si-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="120,6 134,24 120,42 106,24" fill="rgba(224,169,88,0.22)" stroke="#f6d89f" stroke-width="1.8"/>
+      <polygon points="84,18 92,24 84,30 76,24" stroke="#e0a958" stroke-width="1.5"/>
+      <polygon points="156,18 164,24 156,30 148,24" stroke="#e0a958" stroke-width="1.5"/>
+      <line x1="20" y1="24" x2="72" y2="24" stroke="#e0a958" stroke-width="1.4"/>
+      <line x1="168" y1="24" x2="220" y2="24" stroke="#e0a958" stroke-width="1.4"/>
+    </svg></div>
+        <div class="si-hero-crest editable">Tenun Ikat · Mamuli · Uma Mbatangu</div>
+        <p class="si-hero-eyebrow editable">Undangan Pernikahan Adat Sumba</p>
+        <h1 class="editable">Rendra & Intan</h1>
+        <p class="si-hero-intro editable">Dengan penuh rasa syukur kepada Tuhan Yang Maha Esa serta menjunjung adat luhur Marapu, kami mengundang Bapak/Ibu/Saudara/i menghadiri Pemberkatan dan Resepsi Pernikahan putra-putri kami.</p>
+        <p class="si-hero-greet" id="si-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="si-hero-date editable">Sabtu, 29 Januari 2028 · Waingapu</div>
+
+        <div class="si-countdown" data-countdown-date="2028-01-29T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="si-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="si-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="si-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="si-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="si-section is-alt">
+      <div class="si-inner si-reveal">
+        <div class="si-card si-quote-box">
+          <p class="si-quote-motif editable">Terikat Kuat Bagai Tenun Ikat Tanah Humba</p>
+          <p class="si-quote-text editable">“Ikatan kasih sejati laksana helai benang tenun ikat — dirajut dengan doa, kesetiaan, dan keteguhan yang diwariskan turun-temurun.”</p>
+          <p class="si-quote-source editable">Falsafah Adat Humba · Mazmur 127:1</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="si-section">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Kedua Mempelai</p>
+          <h2 class="editable">Umbu & Rambu Bersatu</h2>
+          <p class="editable">Atas berkat Tuhan dan restu kedua keluarga besar, kami memperkenalkan putra-putri kami.</p>
+        </div>
+
+        <div class="si-couple-grid">
+          <article class="si-card si-profile">
+            <div class="si-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Sumba" />
+            </div>
+            <p class="si-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Umbu Rendra Maramba, S.P.</h3>
+            <p class="editable">Putra pertama dari Bapak Umbu Yohanis Maramba & Ibu Rambu Maria Ledi</p>
+            <p class="si-profile-origin editable">Prailiu · Waingapu, Sumba Timur</p>
+          </article>
+
+          <article class="si-card si-profile">
+            <div class="si-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Sumba" />
+            </div>
+            <p class="si-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Rambu Intan Kareri, S.Kep.</h3>
+            <p class="editable">Putri kedua dari Bapak Umbu Lukas Kareri & Ibu Rambu Yosefina Hina</p>
+            <p class="si-profile-origin editable">Kambera · Sumba Timur, NTT</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="si-section is-alt">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Tata Upacara Adat</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran Bapak/Ibu merupakan kemuliaan dan sukacita besar bagi rumpun keluarga kami.</p>
+        </div>
+
+        <div class="si-events-grid">
+
+          <article class="si-card si-event-card">
+            <span class="si-event-badge editable">Adat Humba</span>
+            <h3 class="editable">Prosesi Belis & Mamuli</h3>
+            <p class="si-event-date editable">Jumat, 28 Januari 2028</p>
+            <p class="editable">15.00 – 18.00 WITA</p>
+            <p class="editable si-muted">Kampung Adat Prailiu, Waingapu</p>
+          </article>
+
+          <article class="si-card si-event-card">
+            <span class="si-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="si-event-date editable">Sabtu, 29 Januari 2028</p>
+            <p class="editable">09.00 – 11.00 WITA</p>
+            <p class="editable si-muted">GKS Jemaat Waingapu</p>
+          </article>
+
+          <article class="si-card si-event-card">
+            <span class="si-event-badge editable">Resepsi</span>
+            <h3 class="editable">Jamuan Kasih Tenun Ikat</h3>
+            <p class="si-event-date editable">Sabtu, 29 Januari 2028</p>
+            <p class="editable">18.00 – 21.30 WITA</p>
+            <p class="editable si-muted">Gedung Nasional Waingapu · Tenun / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="si-section">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Lokasi Acara · Sumba Timur</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Kampung Adat Prailiu & Gedung Nasional Waingapu · NTT</p>
+        </div>
+
+        <div class="si-card si-map-card">
+          <div class="si-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sumba Tenun Ikat"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-9.6562,120.2641&output=embed">
+            </iframe>
+          </div>
+          <p class="si-map-address editable">Jl. Jend. Sudirman, Prailiu, Kec. Kambera, Waingapu, Sumba Timur, NTT 87113</p>
+          <a
+            class="si-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-9.6562,120.2641"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="si-section is-alt">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Langkah Panjang di Tanah Humba</h2>
+          <p class="editable">Ditenun perlahan dengan ketulusan hingga menjadi kain kehidupan yang utuh.</p>
+        </div>
+
+        <div class="si-timeline">
+
+          <article class="si-card si-story-item">
+            <div class="si-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Senja di Bukit Wairinding</h3>
+              <p class="editable">Berkenalan dalam kegiatan pengabdian masyarakat dan dokumentasi motif tenun ikat Sumba Timur.</p>
+            </div>
+          </article>
+
+          <article class="si-card si-story-item">
+            <div class="si-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Penyerahan Mamuli Emas</h3>
+              <p class="editable">Kedua keluarga besar duduk bersama di rumah menara adat Uma Mbatangu mengikat kesepakatan kasih.</p>
+            </div>
+          </article>
+
+          <article class="si-card si-story-item">
+            <div class="si-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Janji Suci Pernikahan</h3>
+              <p class="editable">Memasuki kehidupan baru penuh rasa syukur dalam hangatnya doa dan tradisi leluhur.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="si-section">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Galeri · Pesona Humba</p>
+          <h2 class="editable">Keagungan Tenun Nusantara</h2>
+          <p class="editable">Warna tanah hangat dan kilau emas yang sarat makna warisan Timur Indonesia.</p>
+        </div>
+
+        <div class="si-gallery-grid">
+          <div class="si-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Nusantara" /></div>
+          <div class="si-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="si-section is-alt">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah sukacita terbesar kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="si-gift-grid">
+
+          <article class="si-gift-card">
+            <div class="si-gift-seal" aria-hidden="true">RM</div>
+            <h3 class="editable">Bank NTT</h3>
+            <code class="editable" data-copy-target>0050 2233 4455 1</code>
+            <p class="editable si-muted">a.n. Umbu Rendra Maramba</p>
+            <button type="button" class="si-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="si-gift-card">
+            <div class="si-gift-seal" aria-hidden="true">IK</div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0241 0105 7822 503</code>
+            <p class="editable si-muted">a.n. Rambu Intan Kareri</p>
+            <button type="button" class="si-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="si-section">
+      <div class="si-inner si-reveal">
+        <div class="si-heading">
+          <p class="si-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="si-card si-rsvp-wrap">
+          <div class="si-rsvp-summary" id="si-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="si-rsvp-form" class="si-rsvp-form" novalidate>
+            <div class="si-field">
+              <label for="si-guest-input">Nama Lengkap</label>
+              <input id="si-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="si-field-row">
+              <div class="si-field">
+                <label for="si-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="si-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="si-field">
+                <label for="si-count-input">Jumlah Tamu</label>
+                <input id="si-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="si-field">
+              <label for="si-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="si-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="si-btn-primary si-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="si-rsvp-list" class="si-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="si-section si-footer is-alt">
+      <div class="si-inner si-reveal">
+        <p class="si-footer-title editable">Terima Kasih & Tabea</p>
+        <p class="si-footer-text editable">Dengan penuh kerendahan hati kami menghaturkan terima kasih atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
+        <a
+          class="si-btn-primary"
+          href="https://wa.me/6281339005566?text=Salam%20kasih%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Rendra%20%26%20Intan"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="si-footer-names editable">Rendra & Intan</strong>
+        <p class="si-footer-families editable">Keluarga Besar Maramba & Keluarga Besar Kareri</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="si-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Nusantara Timur">
+    <span class="si-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="si-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="si-lightbox" class="si-lightbox">
+    <button type="button" id="si-lightbox-close" class="si-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="si-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="si-toast" class="si-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
