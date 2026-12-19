@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node automation/build-static-catalog.mjs",
+  "outputDirectory": "frontend",
+  "redirects": [
+    { "source": "/", "destination": "/catalog.html", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/catalog", "destination": "/catalog.html" },
+    { "source": "/landing", "destination": "/landing.html" },
+    { "source": "/storefront", "destination": "/storefront.html" },
+    { "source": "/admin", "destination": "/index.html" }
+  ]
+}

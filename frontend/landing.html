@@ -494,7 +494,10 @@
 
   <script>
     (() => {
-      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : `${location.protocol}//${location.hostname}:4000`;
+      const isLocalHost = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      const apiOrigin = isLocalHost
+        ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`
+        : location.origin;
       const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
       const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
       const $ = (s) => document.querySelector(s);
@@ -621,59 +624,89 @@
 
       // Load Live Platform Stats & Template Showcase
       async function boot() {
+        let data = null;
         try {
-          const res = await fetch(`${apiOrigin}/api/public/platform-landing`);
-          const data = await res.json();
-          if (!res.ok) return;
-          $('#m-templates').textContent = `${data.stats?.total_templates || 21}+`;
-          $('#m-sellers').textContent = `${data.stats?.active_sellers || 12}+`;
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 1500);
+          const res = await fetch(`${apiOrigin}/api/public/platform-landing`, { signal: controller.signal });
+          clearTimeout(timer);
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            data = await res.json();
+          }
+        } catch {
+          // fallback to static catalog below
+        }
 
-          const list = data.showcase || [];
-          $('#hero-deck').innerHTML = list.slice(0, 3).map((t) => `
-            <div class="deck-card" style="background:${esc(t.primary_color)}">
-              ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" />` : ''}
-              <div class="deck-cap">${esc(t.name)}</div>
+        if (!data) {
+          try {
+            const res = await fetch('templates-catalog.json');
+            if (res.ok) {
+              const staticCat = await res.json();
+              const all = Array.isArray(staticCat.templates) ? staticCat.templates : [];
+              const featured = all.filter((t) => t.is_featured);
+              const showcase = [...featured, ...all.filter((t) => !t.is_featured)].slice(0, 6);
+              data = {
+                stats: { total_templates: staticCat.total || all.length, active_sellers: 12 },
+                showcase,
+                reviews: []
+              };
+            }
+          } catch {
+            // ignore static fallback error
+          }
+        }
+
+        if (!data) return;
+
+        $('#m-templates').textContent = `${data.stats?.total_templates || 33}+`;
+        $('#m-sellers').textContent = `${data.stats?.active_sellers || 12}+`;
+
+        const list = data.showcase || [];
+        $('#hero-deck').innerHTML = list.slice(0, 3).map((t) => `
+          <div class="deck-card" style="background:${esc(t.primary_color)}">
+            ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" />` : ''}
+            <div class="deck-cap">${esc(t.name)}</div>
+          </div>
+        `).join('');
+
+        $('#showcase-grid').innerHTML = list.slice(0, 6).map((t) => `
+          <article class="tpl-card">
+            <div class="tpl-thumb" style="background:${esc(t.primary_color)}">
+              ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" />` : ''}
+              <span class="tpl-cat">${esc(t.category)}</span>
+              <h3>${esc(t.name)}</h3>
             </div>
-          `).join('');
+            <div class="tpl-body">
+              <span style="font-size:.82rem;color:var(--muted)">Rekomendasi jual: <strong style="color:var(--ink)">${money(t.base_price || 175000)}</strong></span>
+              ${t.has_files ? `<a class="btn btn-outline btn-sm" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Lihat Demo</a>` : ''}
+            </div>
+          </article>
+        `).join('');
 
-          $('#showcase-grid').innerHTML = list.slice(0, 6).map((t) => `
-            <article class="tpl-card">
-              <div class="tpl-thumb" style="background:${esc(t.primary_color)}">
-                ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" />` : ''}
-                <span class="tpl-cat">${esc(t.category)}</span>
-                <h3>${esc(t.name)}</h3>
-              </div>
-              <div class="tpl-body">
-                <span style="font-size:.82rem;color:var(--muted)">Rekomendasi jual: <strong style="color:var(--ink)">${money(t.base_price || 175000)}</strong></span>
-                ${t.has_files ? `<a class="btn btn-outline btn-sm" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Lihat Demo</a>` : ''}
+        const fallbackReviews = [
+          { author_name: 'Nadia Kusuma', author_role: 'Owner · Aksara Wedding Studio', rating: 5, comment: 'Minggu pertama gabung Orvia Invitation langsung closing 4 klien. Design Studio-nya bikin revisi teks & foto cuma hitungan menit!' },
+          { author_name: 'Dimas Pratama', author_role: 'Founder · Mahar Digital WO', rating: 5, comment: 'Fitur 2 paket harga (Terima Beres & Self-Edit) benar-benar menaikkan omzet kami. Klien suka banget dengan fitur kirim WA personal & QR buku tamu.' },
+          { author_name: 'Rina Wijaya', author_role: 'Creative Lead · Langit Senja Invitation', rating: 5, comment: 'Katalog adat Nusantaranya mewah dan terus bertambah otomatis. Website etalase white-label membuat brand kami tampil sangat profesional.' }
+        ];
+        const realReviews = Array.isArray(data.reviews) && data.reviews.length ? data.reviews : fallbackReviews;
+        const summary = data.review_summary || {};
+        const avg = summary.total ? Number(summary.avg_rating || 5).toFixed(1) : '5.0';
+        const countLabel = summary.total ? `${summary.total} Ulasan Partner Terverifikasi` : 'Review Partner Orvia Invitation';
+        $('#platform-rev-summary').textContent = `★★★★★ ${avg} / 5 · ${countLabel}`;
+        $('#platform-rev-grid').innerHTML = realReviews.slice(0, 6).map((r) => {
+          const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
+          return `
+            <article class="rev-card">
+              <div class="rev-stars" aria-label="Rating ${r.rating} dari 5">${stars}</div>
+              <p class="rev-quote">"${esc(r.comment)}"</p>
+              <div class="rev-author">
+                <strong>${esc(r.author_name)}</strong>
+                <small>${esc(r.author_role || 'Partner Seller Orvia Invitation')}</small>
               </div>
             </article>
-          `).join('');
-
-          const fallbackReviews = [
-            { author_name: 'Nadia Kusuma', author_role: 'Owner · Aksara Wedding Studio', rating: 5, comment: 'Minggu pertama gabung Orvia Invitation langsung closing 4 klien. Design Studio-nya bikin revisi teks & foto cuma hitungan menit!' },
-            { author_name: 'Dimas Pratama', author_role: 'Founder · Mahar Digital WO', rating: 5, comment: 'Fitur 2 paket harga (Terima Beres & Self-Edit) benar-benar menaikkan omzet kami. Klien suka banget dengan fitur kirim WA personal & QR buku tamu.' },
-            { author_name: 'Rina Wijaya', author_role: 'Creative Lead · Langit Senja Invitation', rating: 5, comment: 'Katalog adat Nusantaranya mewah dan terus bertambah otomatis. Website etalase white-label membuat brand kami tampil sangat profesional.' }
-          ];
-          const realReviews = Array.isArray(data.reviews) && data.reviews.length ? data.reviews : fallbackReviews;
-          const summary = data.review_summary || {};
-          const avg = summary.total ? Number(summary.avg_rating || 5).toFixed(1) : '5.0';
-          const countLabel = summary.total ? `${summary.total} Ulasan Partner Terverifikasi` : 'Review Partner Orvia Invitation';
-          $('#platform-rev-summary').textContent = `★★★★★ ${avg} / 5 · ${countLabel}`;
-          $('#platform-rev-grid').innerHTML = realReviews.slice(0, 6).map((r) => {
-            const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
-            return `
-              <article class="rev-card">
-                <div class="rev-stars" aria-label="Rating ${r.rating} dari 5">${stars}</div>
-                <p class="rev-quote">"${esc(r.comment)}"</p>
-                <div class="rev-author">
-                  <strong>${esc(r.author_name)}</strong>
-                  <small>${esc(r.author_role || 'Partner Seller Orvia Invitation')}</small>
-                </div>
-              </article>
-            `;
-          }).join('');
-        } catch { /* fallback to static counts */ }
+          `;
+        }).join('');
       }
       boot();
     })();
