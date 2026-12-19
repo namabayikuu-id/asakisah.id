@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7d0a0a" />
+  <title>Crimson Imlek · Undangan Pernikahan Adat Tionghoa</title>
+  <link rel="stylesheet" href="styles.css?v=20261208-01" />
+</head>
+<body class="cn-locked">
+  <!-- Floating Plum Blossom Petals & Gold Dust Layer -->
+  <div id="cn-petals" class="cn-petals" aria-hidden="true"></div>
+
+  <!-- Imperial Palace Gate Opening Cover -->
+  <div id="cn-cover" class="cn-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="cn-lanterns" aria-hidden="true">
+      <svg class="cn-lantern" viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="28" stroke="#e7c36a" stroke-width="3"/>
+        <rect x="34" y="26" width="32" height="10" rx="3" fill="#e7c36a"/>
+        <ellipse cx="50" cy="76" rx="38" ry="44" fill="#c81e1e" stroke="#e7c36a" stroke-width="2.5"/>
+        <ellipse cx="50" cy="76" rx="22" ry="43" fill="none" stroke="#fbe7a8" stroke-width="1.3" opacity="0.55"/>
+        <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fbe7a8">福</text>
+        <rect x="34" y="116" width="32" height="10" rx="3" fill="#e7c36a"/>
+        <line x1="50" y1="126" x2="50" y2="174" stroke="#e7c36a" stroke-width="3"/>
+        <line x1="43" y1="134" x2="40" y2="168" stroke="#f5c962" stroke-width="1.8"/>
+        <line x1="57" y1="134" x2="60" y2="168" stroke="#f5c962" stroke-width="1.8"/>
+      </svg>
+      <svg class="cn-lantern is-right" viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="28" stroke="#e7c36a" stroke-width="3"/>
+        <rect x="34" y="26" width="32" height="10" rx="3" fill="#e7c36a"/>
+        <ellipse cx="50" cy="76" rx="38" ry="44" fill="#c81e1e" stroke="#e7c36a" stroke-width="2.5"/>
+        <ellipse cx="50" cy="76" rx="22" ry="43" fill="none" stroke="#fbe7a8" stroke-width="1.3" opacity="0.55"/>
+        <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fbe7a8">囍</text>
+        <rect x="34" y="116" width="32" height="10" rx="3" fill="#e7c36a"/>
+        <line x1="50" y1="126" x2="50" y2="174" stroke="#e7c36a" stroke-width="3"/>
+        <line x1="43" y1="134" x2="40" y2="168" stroke="#f5c962" stroke-width="1.8"/>
+        <line x1="57" y1="134" x2="60" y2="168" stroke="#f5c962" stroke-width="1.8"/>
+      </svg>
+    </div>
+
+    <div class="cn-cover-card">
+      <div class="cn-shuangxi-seal" aria-hidden="true">囍</div>
+      <p class="cn-hanzi-sub">百年好合 · 永结同心</p>
+      <p style="margin:0;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:#f5dc96">The Wedding Celebration Of</p>
+      <h2 class="cn-cover-names">Kevin &amp; Mei Ling</h2>
+      <p style="margin:0;font-size:.86rem;color:#f8e6c1">Minggu, 14 Februari 2027</p>
+      <div class="cn-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="cn-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scalable Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="cn-section cn-hero">
+      <div class="cn-lanterns" aria-hidden="true">
+        <svg class="cn-lantern" viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="28" stroke="#e7c36a" stroke-width="3"/>
+          <rect x="34" y="26" width="32" height="10" rx="3" fill="#e7c36a"/>
+          <ellipse cx="50" cy="76" rx="38" ry="44" fill="#c81e1e" stroke="#e7c36a" stroke-width="2.5"/>
+          <ellipse cx="50" cy="76" rx="22" ry="43" fill="none" stroke="#fbe7a8" stroke-width="1.3" opacity="0.55"/>
+          <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fbe7a8">福</text>
+          <rect x="34" y="116" width="32" height="10" rx="3" fill="#e7c36a"/>
+          <line x1="50" y1="126" x2="50" y2="174" stroke="#e7c36a" stroke-width="3"/>
+        </svg>
+        <svg class="cn-lantern is-right" viewBox="0 0 100 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="28" stroke="#e7c36a" stroke-width="3"/>
+          <rect x="34" y="26" width="32" height="10" rx="3" fill="#e7c36a"/>
+          <ellipse cx="50" cy="76" rx="38" ry="44" fill="#c81e1e" stroke="#e7c36a" stroke-width="2.5"/>
+          <ellipse cx="50" cy="76" rx="22" ry="43" fill="none" stroke="#fbe7a8" stroke-width="1.3" opacity="0.55"/>
+          <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fbe7a8">囍</text>
+          <rect x="34" y="116" width="32" height="10" rx="3" fill="#e7c36a"/>
+          <line x1="50" y1="126" x2="50" y2="174" stroke="#e7c36a" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- Auspicious Clouds -->
+      <svg class="cn-cloud is-left" style="bottom:32px" viewBox="0 0 220 90" fill="#e7c36a" aria-hidden="true">
+        <path d="M24 68c16-24 44-28 66-10 14-20 46-22 64-4 14-10 34-4 42 14H24z"/>
+      </svg>
+      <svg class="cn-cloud is-right" style="top:140px" viewBox="0 0 220 90" fill="#e7c36a" aria-hidden="true">
+        <path d="M24 68c16-24 44-28 66-10 14-20 46-22 64-4 14-10 34-4 42 14H24z"/>
+      </svg>
+
+      <div class="cn-inner">
+        <div class="cn-shuangxi-seal" aria-hidden="true">囍</div>
+        <div class="cn-hero-crest editable">龙凤呈祥 · 百年好合</div>
+        <p class="cn-eyebrow editable" style="letter-spacing:.22em;text-transform:uppercase;color:#f3d69b;font-size:.78rem;margin:0">Undangan Pernikahan Adat Tionghoa</p>
+        <h1 class="editable">Kevin Wijaya &amp; Mei Ling Tan</h1>
+        <p class="editable" style="max-width:520px;margin:0 auto;color:#f7e8ca;font-size:.95rem">Dengan penuh suka cita, kami mengundang Anda untuk merayakan penyatuan dua keluarga dalam ikatan pernikahan yang penuh berkah.</p>
+        <div class="cn-hero-date editable">Minggu, 14 Februari 2027 · Jakarta</div>
+
+        <div class="cn-countdown" data-countdown-date="2027-02-14T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="cn-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="cn-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="cn-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="cn-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="cn-section is-alt">
+      <div class="cn-inner cn-reveal">
+        <div class="cn-card cn-quote-box">
+          <p class="cn-quote-hanzi editable">天作之合 · 永结同心</p>
+          <p class="cn-quote-text editable">“Dua jiwa yang dipersatukan oleh takdir, berjalan seiring dalam harmoni, kesetiaan, dan kebahagiaan seratus tahun lamanya.”</p>
+          <p class="editable" style="margin:0;color:#e7c36a;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase">Pepatah Pernikahan Tradisional Tionghoa</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="cn-section">
+      <svg class="cn-cloud is-left" style="top:30px" viewBox="0 0 220 90" fill="#e7c36a" aria-hidden="true">
+        <path d="M24 68c16-24 44-28 66-10 14-20 46-22 64-4 14-10 34-4 42 14H24z"/>
+      </svg>
+      <div class="cn-inner cn-reveal">
+        <div class="cn-heading">
+          <p class="cn-eyebrow editable">新郎 &amp; 新娘 · Mempelai</p>
+          <h2 class="editable">Dua Hati dalam Harmoni</h2>
+          <p class="editable">Dengan hormat dan sukacita, kedua keluarga besar mengundang Bapak/Ibu/Saudara/i untuk memberikan doa restu kepada putra-putri kami.</p>
+        </div>
+
+        <div class="cn-couple-grid">
+          <article class="cn-card cn-profile">
+            <div class="cn-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria" />
+            </div>
+            <p class="cn-profile-role editable">新郎 · Mempelai Pria</p>
+            <h3 class="editable">Kevin Wijaya, S.E.</h3>
+            <p class="editable">Putra pertama dari Bapak Hendra Wijaya &amp; Ibu Susanti Lim</p>
+            <p class="editable" style="margin-top:8px;color:#e7c36a;font-size:.8rem">@kevinwijaya</p>
+          </article>
+
+          <article class="cn-card cn-profile">
+            <div class="cn-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita" />
+            </div>
+            <p class="cn-profile-role editable">新娘 · Mempelai Wanita</p>
+            <h3 class="editable">Mei Ling Tan, B.Sc.</h3>
+            <p class="editable">Putri kedua dari Bapak Gunawan Tan &amp; Ibu Eveline Chen</p>
+            <p class="editable" style="margin-top:8px;color:#e7c36a;font-size:.8rem">@meilingtan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="cn-section is-alt">
+      <div class="cn-inner cn-reveal">
+        <div class="cn-heading">
+          <p class="cn-eyebrow editable">婚礼流程 · Rangkaian Acara</p>
+          <h2 class="editable">Hari Bahagia Kami</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah kebahagiaan terbesar bagi keluarga kami.</p>
+        </div>
+
+        <div class="cn-events-grid">
+          <article class="cn-card cn-event-card">
+            <span class="cn-event-badge editable">敬茶 · Tea Pai</span>
+            <h3 class="editable">Upacara Tea Pai</h3>
+            <p class="editable" style="color:#fbe7a8;font-weight:700">Minggu, 14 Februari 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable" style="opacity:.88">Lotus VIP Suite, Hotel Mulia Senayan</p>
+          </article>
+
+          <article class="cn-card cn-event-card">
+            <span class="cn-event-badge editable">婚礼 · Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="editable" style="color:#fbe7a8;font-weight:700">Minggu, 14 Februari 2027</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="editable" style="opacity:.88">Imperial Chapel Hall, Lt. 2</p>
+          </article>
+
+          <article class="cn-card cn-event-card">
+            <span class="cn-event-badge editable">喜宴 · Banquet</span>
+            <h3 class="editable">Resepsi &amp; Jamuan</h3>
+            <p class="editable" style="color:#fbe7a8;font-weight:700">Minggu, 14 Februari 2027</p>
+            <p class="editable">18.30 – 21.00 WIB</p>
+            <p class="editable" style="opacity:.88">Grand Ballroom · Dresscode: Merah / Emas / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION (100% Editable via Link / Embed / Coordinates) -->
+    <section id="lokasi" class="cn-section">
+      <div class="cn-inner cn-reveal">
+        <div class="cn-heading">
+          <p class="cn-eyebrow editable">宴会地点 · Lokasi Acara</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Grand Ballroom Hotel Mulia Senayan · Jl. Asia Afrika No. 8, Gelora, Tanah Abang, Jakarta Pusat</p>
+        </div>
+
+        <div class="cn-card" style="text-align:center">
+          <div class="cn-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2165,106.7985&output=embed">
+            </iframe>
+          </div>
+          <p class="editable" style="margin:0 0 14px;font-size:.9rem;color:#f7e8ca">Jl. Asia Afrika No. 8, Senayan, Jakarta Pusat 10270</p>
+          <a
+            class="cn-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.2165,106.7985"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="cn-section is-alt">
+      <div class="cn-inner cn-reveal">
+        <div class="cn-heading">
+          <p class="cn-eyebrow editable">缘分 · Kisah Cinta</p>
+          <h2 class="editable">Jejak Takdir Kami</h2>
+          <p class="editable">Setiap langkah membawa kami pada hari yang penuh syukur ini.</p>
+        </div>
+
+        <div class="cn-timeline">
+          <article class="cn-card cn-story-item">
+            <div class="cn-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Dipertemukan dalam jamuan perayaan Tahun Baru Imlek bersama sahabat di Jakarta. Percakapan hangat sore itu menjadi awal kisah kami.</p>
+            </div>
+          </article>
+
+          <article class="cn-card cn-story-item">
+            <div class="cn-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Lamaran &amp; Sangjit</h3>
+              <p class="editable">Dengan restu kedua keluarga besar, prosesi Sangjit dilaksanakan penuh haru, membawa simbol harapan, kelimpahan, dan keharmonisan.</p>
+            </div>
+          </article>
+
+          <article class="cn-card cn-story-item">
+            <div class="cn-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Menuju Pelaminan</h3>
+              <p class="editable">Kami siap mengikat janji suci untuk saling menjaga, menghormati, dan menua bersama sepanjang masa.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="cn-section">
+      <div class="cn-inner cn-reveal">
+        <div class="cn-heading">
+          <p class="cn-eyebrow editable">幸福瞬间 · Galeri</p>
+          <h2 class="editable">Momen Kebahagiaan</h2>
+          <p class="editable">Potret kenangan indah menuju hari pernikahan kami.</p>
+        </div>
+
+        <div class="cn-gallery-grid">
+          <div class="cn-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Momen Moon Gate &amp; Lampion" /></div>
+          <div class="cn-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Prosesi Tea Pai &amp; Sangjit" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ANGPAO DIGITAL SECTION -->
+    <section id="angpao" class="cn-section is-alt">
+      <div class="cn-inner cn-reveal">
+        <div class="cn-heading">
+          <p class="cn-eyebrow editable">电子红包 · Angpao Digital</p>
+          <h2 class="editable">Tanda Kasih &amp; Doa Restu</h2>
+          <p class="editable">Doa restu Anda merupakan hadiah terindah. Namun apabila berkenan menyampaikan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="cn-gift-grid">
+          <article class="cn-angpao">
+            <div class="cn-angpao-seal" aria-hidden="true">囍</div>
+            <h3 class="editable" style="margin:0;font-family:'Cinzel',serif;color:#fbe7a8">Bank BCA</h3>
+            <code class="editable" data-copy-target>5271 8890 4421</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Kevin Wijaya</p>
+            <button type="button" class="cn-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="cn-angpao">
+            <div class="cn-angpao-seal" aria-hidden="true">福</div>
+            <h3 class="editable" style="margin:0;font-family:'Cinzel',serif;color:#fbe7a8">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1220 0098 7761 2</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Mei Ling Tan</p>
+            <button type="button" class="cn-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="cn-section cn-footer">
+      <div class="cn-inner cn-reveal">
+        <p class="cn-footer-hanzi editable">百年好合 · 幸福美满</p>
+        <p class="editable" style="max-width:540px;margin:0 auto 20px;color:#f7e8ca">Merupakan kehormatan serta kebahagiaan besar bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="cn-btn-gold"
+          href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Kevin%20%26%20Mei%20Ling"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="editable">Kevin &amp; Mei Ling</strong>
+        <p class="editable" style="margin:6px 0 0;font-size:.8rem;color:#e7c36a">Keluarga Besar Wijaya &amp; Keluarga Besar Tan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Bottom Navigation -->
+  <nav class="cn-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Angpao</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="cn-lightbox" class="cn-lightbox">
+    <button type="button" id="cn-lightbox-close" class="cn-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="cn-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="cn-toast" class="cn-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261208-01"></script>
+  <script src="editor.js?v=20261208-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

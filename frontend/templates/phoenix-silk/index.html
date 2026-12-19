@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#820911" />
+  <title>Phoenix Silk Crimson · Undangan Pernikahan Sutra &amp; Phoenix</title>
+  <link rel="stylesheet" href="styles.css?v=20261210-02" />
+</head>
+<body class="ps-locked">
+  <!-- Falling Peony Petals & Silk Gold Dust -->
+  <div id="ps-petals" class="ps-petals" aria-hidden="true"></div>
+
+  <!-- Silk Fan & Phoenix Opening Cover -->
+  <div id="ps-cover" class="ps-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <svg class="ps-fan is-left" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <path d="M10 170 L10 22 A148 148 0 0 1 158 170 Z" fill="#a11420" stroke="#f2d179" stroke-width="2.5"/>
+      <path d="M10 170 L45 28 M10 170 L82 42 M10 170 L115 68 M10 170 L142 104 M10 170 L156 138" stroke="#f2d179" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="72" cy="112" r="22" fill="#d93b58" opacity="0.45"/>
+    </svg>
+    <svg class="ps-fan is-right" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <path d="M170 170 L170 22 A148 148 0 0 0 22 170 Z" fill="#a11420" stroke="#f2d179" stroke-width="2.5"/>
+      <path d="M170 170 L135 28 M170 170 L98 42 M170 170 L65 68 M170 170 L38 104 M170 170 L24 138" stroke="#f2d179" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="108" cy="112" r="22" fill="#d93b58" opacity="0.45"/>
+    </svg>
+
+    <div class="ps-cover-card">
+      <div class="ps-phoenix-crest" aria-hidden="true">
+        <svg viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M70 18 C48 24 22 44 16 74 C36 62 52 62 64 74 C48 84 40 96 42 108 C56 96 66 92 70 104 C74 92 84 96 98 108 C100 96 92 84 76 74 C88 62 104 62 124 74 C118 44 92 24 70 18 Z" fill="rgba(242,209,121,0.16)" stroke="#f2d179" stroke-width="2.2"/>
+          <circle cx="70" cy="56" r="20" fill="#6d070e" stroke="#f2d179" stroke-width="2"/>
+          <text x="70" y="64" text-anchor="middle" font-family="serif" font-size="24" fill="#fff0c2">鳳</text>
+        </svg>
+      </div>
+      <p class="ps-hanzi">凤凰于飞 · 琴瑟和鸣</p>
+      <p class="ps-kicker">The Silk Wedding Celebration Of</p>
+      <h2 class="ps-cover-names">Jonathan &amp; Felicia</h2>
+      <p class="ps-cover-date">Minggu, 11 April 2027</p>
+      <div class="ps-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Terhormat</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ps-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scalable Content -->
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="ps-section ps-hero">
+      <svg class="ps-hero-fan is-left" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M0 0 L150 0 A150 150 0 0 1 0 150 Z" fill="rgba(242,209,121,0.14)" stroke="#f2d179" stroke-width="1.6"/>
+        <path d="M0 0 L132 54 M0 0 L106 106 M0 0 L54 132" stroke="#f2d179" stroke-width="1" opacity="0.6"/>
+      </svg>
+      <svg class="ps-hero-fan is-right" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        <path d="M180 0 L30 0 A150 150 0 0 0 180 150 Z" fill="rgba(242,209,121,0.14)" stroke="#f2d179" stroke-width="1.6"/>
+        <path d="M180 0 L48 54 M180 0 L74 106 M180 0 L126 132" stroke="#f2d179" stroke-width="1" opacity="0.6"/>
+      </svg>
+
+      <div class="ps-inner">
+        <div class="ps-phoenix-seal" aria-hidden="true">囍</div>
+        <div class="ps-hanzi-hero editable">凤舞九天 · 花好月圆</div>
+        <p class="ps-eyebrow editable">Undangan Pernikahan Sutra &amp; Phoenix</p>
+        <h1 class="editable">Jonathan Tan &amp; Felicia Ong</h1>
+        <p class="ps-lead editable">Seindah burung phoenix menari di langit merah sutra dan bunga peony yang mekar sempurna, kami mengundang Anda merayakan hari pernikahan kami.</p>
+        <div class="ps-date-pill editable">Minggu, 11 April 2027 · Jakarta</div>
+
+        <div class="ps-countdown" data-countdown-date="2027-04-11T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ps-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ps-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ps-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ps-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="ps-section is-alt">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-card ps-quote">
+          <p class="ps-quote-hanzi editable">花好月圆 · 白头偕老</p>
+          <p class="ps-quote-text editable">“Bagaikan bunga peony yang mekar di bawah purnama penuh, semoga kasih kita senantiasa mewangi dan bersatu hingga rambut memutih.”</p>
+          <p class="ps-quote-src editable">Filosofi Cinta Sutra &amp; Peony</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="ps-section">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-heading">
+          <p class="ps-eyebrow editable">新郎 &amp; 新娘 · Mempelai</p>
+          <h2 class="editable">Pasangan Berbahagia</h2>
+          <p class="editable">Dengan penuh syukur kepada Tuhan Yang Maha Esa, kedua keluarga besar mengundang Anda menghadiri ikrar suci putra-putri kami.</p>
+        </div>
+
+        <div class="ps-couple-grid">
+          <article class="ps-card ps-profile">
+            <div class="ps-portrait image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria" />
+            </div>
+            <p class="ps-role editable">新郎 · Mempelai Pria</p>
+            <h3 class="editable">Jonathan Tan, S.Kom.</h3>
+            <p class="editable">Putra kedua dari Bapak Wijaya Tan &amp; Ibu Linda Santoso</p>
+            <p class="ps-handle editable">@jonathantan</p>
+          </article>
+
+          <article class="ps-card ps-profile">
+            <div class="ps-portrait image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita" />
+            </div>
+            <p class="ps-role editable">新娘 · Mempelai Wanita</p>
+            <h3 class="editable">Felicia Ong, B.A.</h3>
+            <p class="editable">Putri pertama dari Bapak Robert Ong &amp; Ibu Josephine Halim</p>
+            <p class="ps-handle editable">@feliciaong</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="ps-section is-alt">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-heading">
+          <p class="ps-eyebrow editable">喜庆流程 · Rangkaian Acara</p>
+          <h2 class="editable">Jadwal Perayaan</h2>
+          <p class="editable">Kami menantikan kehadiran hangat Bapak/Ibu/Saudara/i pada setiap momen istimewa ini.</p>
+        </div>
+
+        <div class="ps-events-grid">
+          <article class="ps-card ps-event">
+            <span class="ps-badge editable">敬茶 · Tea Pai</span>
+            <h3 class="editable">Upacara Tea Pai</h3>
+            <p class="ps-event-date editable">Minggu, 11 April 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="ps-muted editable">Peony Pavilion, Fairmont Jakarta</p>
+          </article>
+
+          <article class="ps-card ps-event">
+            <span class="ps-badge editable">证婚 · Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="ps-event-date editable">Minggu, 11 April 2027</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="ps-muted editable">Silk Sanctuary Hall, Lt. 2</p>
+          </article>
+
+          <article class="ps-card ps-event">
+            <span class="ps-badge editable">喜宴 · Reception</span>
+            <h3 class="editable">Resepsi &amp; Jamuan</h3>
+            <p class="ps-event-date editable">Minggu, 11 April 2027</p>
+            <p class="editable">18.30 – 21.00 WIB</p>
+            <p class="ps-muted editable">Grand Ballroom · Dresscode: Merah Sutra / Champagne</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="ps-section">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-heading">
+          <p class="ps-eyebrow editable">喜宴地点 · Lokasi Acara</p>
+          <h2 class="editable">Petunjuk Lokasi</h2>
+          <p class="editable">Fairmont Jakarta · Jl. Asia Afrika No. 8, Gelora Bung Karno, Jakarta Pusat</p>
+        </div>
+
+        <div class="ps-card ps-map-card">
+          <div class="ps-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2248,106.7995&output=embed">
+            </iframe>
+          </div>
+          <p class="editable ps-map-addr">Jl. Asia Afrika No. 8, Senayan, Jakarta Pusat 10270</p>
+          <a
+            class="ps-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.2248,106.7995"
+            target="_blank"
+            rel="noopener noreferrer">
+            Lihat di Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="ps-section is-alt">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-heading">
+          <p class="ps-eyebrow editable">三生缘 · Kisah Cinta</p>
+          <h2 class="editable">Benang Merah Takdir</h2>
+          <p class="editable">Kisah yang terjalin lembut bagai helaian sutra dari pertemuan pertama hingga hari bahagia.</p>
+        </div>
+
+        <div class="ps-timeline">
+          <article class="ps-card ps-story">
+            <div class="ps-year editable">2022</div>
+            <div>
+              <h3 class="editable">Benang Merah Pertama</h3>
+              <p class="editable">Dipertemukan pada festival musim semi di Jakarta, tawa dan cerita hangat membuka jalan indah bagi kebersamaan kami.</p>
+            </div>
+          </article>
+          <article class="ps-card ps-story">
+            <div class="ps-year editable">2025</div>
+            <div>
+              <h3 class="editable">Lamaran &amp; Sangjit</h3>
+              <p class="editable">Di tengah hamparan bunga peony merah, kedua keluarga merestui langkah kami menuju jenjang pernikahan.</p>
+            </div>
+          </article>
+          <article class="ps-card ps-story">
+            <div class="ps-year editable">2027</div>
+            <div>
+              <h3 class="editable">Hari Penyatuan</h3>
+              <p class="editable">Saatnya kami mengikat janji sehidup semati disaksikan keluarga besar dan para sahabat tercinta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="ps-section">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-heading">
+          <p class="ps-eyebrow editable">美好瞬间 · Galeri</p>
+          <h2 class="editable">Album Prewedding</h2>
+          <p class="editable">Bingkai kehangatan cinta dalam nuansa merah sutra dan emas.</p>
+        </div>
+
+        <div class="ps-gallery-grid">
+          <div class="ps-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Sutra Merah &amp; Phoenix Emas" /></div>
+          <div class="ps-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Prosesi Tea Pai &amp; Peony" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ANGPAO DIGITAL -->
+    <section id="angpao" class="ps-section is-alt">
+      <div class="ps-inner ps-reveal">
+        <div class="ps-heading">
+          <p class="ps-eyebrow editable">喜庆红包 · Angpao Digital</p>
+          <h2 class="editable">Tanda Kasih &amp; Berkah</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah kado terindah. Apabila berkenan memberikan tanda kasih, dapat disalurkan melalui rekening berikut:</p>
+        </div>
+
+        <div class="ps-gift-grid">
+          <article class="ps-angpao">
+            <div class="ps-angpao-seal" aria-hidden="true">鳳</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6042 1188 9903</code>
+            <p class="editable">a.n. Jonathan Tan</p>
+            <button type="button" class="ps-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+
+          <article class="ps-angpao">
+            <div class="ps-angpao-seal" aria-hidden="true">囍</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1030 0077 5412 8</code>
+            <p class="editable">a.n. Felicia Ong</p>
+            <button type="button" class="ps-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PENUTUP & WHATSAPP -->
+    <section id="konfirmasi" class="ps-section ps-footer">
+      <div class="ps-inner ps-reveal">
+        <p class="ps-footer-hanzi editable">凤凰于飞 · 幸福美满</p>
+        <p class="ps-footer-note editable">Atas kehadiran, perhatian, dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang sebesar-besarnya.</p>
+        <a
+          class="ps-btn-gold"
+          href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Jonathan%20%26%20Felicia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ps-footer-couple editable">Jonathan &amp; Felicia</strong>
+        <p class="ps-footer-family editable">Keluarga Besar Tan &amp; Keluarga Besar Ong</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ps-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Angpao</a>
+  </nav>
+
+  <dialog id="ps-lightbox" class="ps-lightbox">
+    <button type="button" id="ps-lightbox-close" class="ps-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ps-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ps-toast" class="ps-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261208-01"></script>
+  <script src="editor.js?v=20261208-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

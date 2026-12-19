@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f3d33" />
+  <title>Jade Dynasty Emerald · Undangan Pernikahan Giok &amp; Bambu</title>
+  <link rel="stylesheet" href="styles.css?v=20261210-02" />
+</head>
+<body class="jd-locked">
+  <!-- Floating Bamboo Leaves & Jade Gold Dust -->
+  <div id="jd-leaves" class="jd-leaves" aria-hidden="true"></div>
+
+  <!-- Circular Imperial Moon Gate Cover -->
+  <div id="jd-cover" class="jd-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="jd-moongate-card">
+      <div class="jd-seal" aria-hidden="true">玉</div>
+      <p class="jd-hanzi">金玉良缘 · 竹报平安</p>
+      <p class="jd-kicker">The Jade Dynasty Wedding Of</p>
+      <h2 class="jd-cover-names">Raymond &amp; Evelyn</h2>
+      <p class="jd-cover-date">Sabtu, 8 Mei 2027</p>
+      <div class="jd-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="jd-btn-gold btn-open-invitation" data-open-invitation>
+        Masuki Gerbang Bulan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scalable Content -->
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="jd-section jd-hero">
+      <div class="jd-inner">
+        <div class="jd-moongate-halo">
+          <div class="jd-seal" aria-hidden="true">囍</div>
+          <div class="jd-hanzi-hero editable">金玉满堂 · 百年好合</div>
+          <p class="jd-eyebrow editable">Undangan Pernikahan Giok Zamrud</p>
+          <h1 class="editable">Raymond Kusuma &amp; Evelyn Salim</h1>
+          <p class="jd-lead editable">Sebening batu giok zamrud dan sekokoh bambu di taman istana, kami mengundang Anda merayakan ikatan pernikahan penuh kedamaian ini.</p>
+          <div class="jd-date-pill editable">Sabtu, 8 Mei 2027 · Bandung</div>
+        </div>
+
+        <div class="jd-countdown" data-countdown-date="2027-05-08T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="jd-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="jd-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="jd-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="jd-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="jd-section is-alt">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-card jd-quote">
+          <p class="jd-quote-hanzi editable">珠联璧合 · 芝兰玉树</p>
+          <p class="jd-quote-text editable">“Bagaikan sepasang giok murni yang berpadu serasi, semoga cinta kami tumbuh tenang, teguh, dan membawa keberkahan bagi sesama.”</p>
+          <p class="jd-quote-src editable">Pepatah Harmoni Giok &amp; Bambu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="jd-section">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-heading">
+          <p class="jd-eyebrow editable">新郎 &amp; 新娘 · Mempelai</p>
+          <h2 class="editable">Dua Jiwa dalam Ketenangan</h2>
+          <p class="editable">Dengan rahmat Tuhan Yang Maha Kuasa, kedua keluarga mengundang Bapak/Ibu/Saudara/i untuk memberikan doa restu kepada putra-putri kami.</p>
+        </div>
+
+        <div class="jd-couple-grid">
+          <article class="jd-card jd-profile">
+            <div class="jd-portrait image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria" />
+            </div>
+            <p class="jd-role editable">新郎 · Mempelai Pria</p>
+            <h3 class="editable">Raymond Kusuma, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Budi Kusuma &amp; Ibu Irene Widjaja</p>
+            <p class="jd-handle editable">@raymondkusuma</p>
+          </article>
+
+          <article class="jd-card jd-profile">
+            <div class="jd-portrait image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita" />
+            </div>
+            <p class="jd-role editable">新娘 · Mempelai Wanita</p>
+            <h3 class="editable">Evelyn Salim, M.Arch.</h3>
+            <p class="editable">Putri kedua dari Bapak Hendri Salim &amp; Ibu Veronica Tjandra</p>
+            <p class="jd-handle editable">@evelynsalim</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="jd-section is-alt">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-heading">
+          <p class="jd-eyebrow editable">婚礼流程 · Rangkaian Acara</p>
+          <h2 class="editable">Jadwal Pernikahan</h2>
+          <p class="editable">Merupakan kebahagiaan besar bagi kami menyambut kehadiran Anda pada hari istimewa ini.</p>
+        </div>
+
+        <div class="jd-events-grid">
+          <article class="jd-card jd-event">
+            <span class="jd-badge editable">敬茶 · Tea Pai</span>
+            <h3 class="editable">Upacara Tea Pai</h3>
+            <p class="jd-event-date editable">Sabtu, 8 Mei 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="jd-muted editable">Jade Pavilion, Padma Hotel Bandung</p>
+          </article>
+
+          <article class="jd-card jd-event">
+            <span class="jd-badge editable">证婚 · Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="jd-event-date editable">Sabtu, 8 Mei 2027</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="jd-muted editable">Bamboo Garden Chapel</p>
+          </article>
+
+          <article class="jd-card jd-event">
+            <span class="jd-badge editable">喜宴 · Reception</span>
+            <h3 class="editable">Jamuan Resepsi</h3>
+            <p class="jd-event-date editable">Sabtu, 8 Mei 2027</p>
+            <p class="editable">18.00 – 21.00 WIB</p>
+            <p class="jd-muted editable">Emerald Grand Hall · Dresscode: Hijau Zamrud / Emas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="jd-section">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-heading">
+          <p class="jd-eyebrow editable">宴会地点 · Lokasi</p>
+          <h2 class="editable">Peta Menuju Venue</h2>
+          <p class="editable">Padma Hotel Bandung · Jl. Rancabentang No. 56–58, Ciumbuleuit, Bandung</p>
+        </div>
+
+        <div class="jd-card jd-map-card">
+          <div class="jd-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8689,107.6052&output=embed">
+            </iframe>
+          </div>
+          <p class="editable jd-map-addr">Jl. Rancabentang No. 56–58, Ciumbuleuit, Kec. Cidadap, Kota Bandung 40142</p>
+          <a
+            class="jd-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.8689,107.6052"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Arah Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="jd-section is-alt">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-heading">
+          <p class="jd-eyebrow editable">玉缘 · Kisah Cinta</p>
+          <h2 class="editable">Langkah Menuju Harmoni</h2>
+          <p class="editable">Dari perkenalan sederhana hingga keyakinan membangun rumah tangga bersama.</p>
+        </div>
+
+        <div class="jd-timeline">
+          <article class="jd-card jd-story">
+            <div class="jd-year editable">2021</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kota Kembang</h3>
+              <p class="editable">Berawal dari proyek desain arsitektur taman di Bandung, kecocokan cara pandang membuat kami cepat akrab.</p>
+            </div>
+          </article>
+          <article class="jd-card jd-story">
+            <div class="jd-year editable">2025</div>
+            <div>
+              <h3 class="editable">Pertunangan &amp; Sangjit</h3>
+              <p class="editable">Di bawah naungan pepohonan bambu yang teduh, kedua keluarga besar mengikat janji pertunangan kami.</p>
+            </div>
+          </article>
+          <article class="jd-card jd-story">
+            <div class="jd-year editable">2027</div>
+            <div>
+              <h3 class="editable">Gerbang Kehidupan Baru</h3>
+              <p class="editable">Dengan restu orang tua dan sahabat, kami siap melangkah melalui gerbang bulan menuju kehidupan pernikahan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="jd-section">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-heading">
+          <p class="jd-eyebrow editable">翠玉画廊 · Galeri</p>
+          <h2 class="editable">Galeri Kenangan</h2>
+          <p class="editable">Potret harmoni nuansa giok zamrud dan emas antik.</p>
+        </div>
+
+        <div class="jd-gallery-grid">
+          <div class="jd-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri 1" /></div>
+          <div class="jd-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ANGPAO DIGITAL -->
+    <section id="angpao" class="jd-section is-alt">
+      <div class="jd-inner jd-reveal">
+        <div class="jd-heading">
+          <p class="jd-eyebrow editable">翠玉礼金 · Angpao Digital</p>
+          <h2 class="editable">Tanda Kasih</h2>
+          <p class="editable">Doa restu Anda adalah anugerah terbesar. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="jd-gift-grid">
+          <article class="jd-angpao">
+            <div class="jd-angpao-seal" aria-hidden="true">玉</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7751 2039 8841</code>
+            <p class="editable">a.n. Raymond Kusuma</p>
+            <button type="button" class="jd-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+
+          <article class="jd-angpao">
+            <div class="jd-angpao-seal" aria-hidden="true">囍</div>
+            <h3 class="editable">Bank CIMB Niaga</h3>
+            <code class="editable" data-copy-target>7052 8891 4402</code>
+            <p class="editable">a.n. Evelyn Salim</p>
+            <button type="button" class="jd-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PENUTUP & WHATSAPP -->
+    <section id="konfirmasi" class="jd-section jd-footer">
+      <div class="jd-inner jd-reveal">
+        <p class="jd-footer-hanzi editable">金玉良缘 · 永结同心</p>
+        <p class="jd-footer-note editable">Terima kasih atas kehadiran, doa tulus, dan kehangatan yang Bapak/Ibu/Saudara/i berikan bagi awal perjalanan keluarga kami.</p>
+        <a
+          class="jd-btn-gold"
+          href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raymond%20%26%20Evelyn"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="jd-footer-couple editable">Raymond &amp; Evelyn</strong>
+        <p class="jd-footer-family editable">Keluarga Besar Kusuma &amp; Keluarga Besar Salim</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="jd-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Angpao</a>
+  </nav>
+
+  <dialog id="jd-lightbox" class="jd-lightbox">
+    <button type="button" id="jd-lightbox-close" class="jd-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="jd-lightbox-img" alt="Pratinjau galeri" />
+  </dialog>
+
+  <div id="jd-toast" class="jd-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261208-01"></script>
+  <script src="editor.js?v=20261208-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

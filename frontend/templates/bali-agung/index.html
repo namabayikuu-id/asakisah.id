@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4d1912" />
+  <title>Bali Agung Heritage · Undangan Pawiwahan Adat Bali</title>
+  <link rel="stylesheet" href="styles.css?v=20261208-01" />
+</head>
+<body class="ba-locked">
+  <!-- Falling Kamboja Petals & Temple Gold Sparks -->
+  <div id="ba-petals" class="ba-petals" aria-hidden="true"></div>
+
+  <!-- Candi Bentar Split Gate Opening Cover -->
+  <div id="ba-cover" class="ba-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ba-gate-half is-left" aria-hidden="true"></div>
+    <div class="ba-gate-half is-right" aria-hidden="true"></div>
+
+    <div class="ba-lamps" aria-hidden="true">
+      <svg class="ba-lamp" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="28" stroke="#e8b94c" stroke-width="3"/>
+        <polygon points="50,24 22,52 78,52" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+        <rect x="28" y="52" width="44" height="58" rx="6" fill="#6b241a" stroke="#e8b94c" stroke-width="2.2"/>
+        <circle cx="50" cy="81" r="14" fill="#fae094" opacity="0.82"/>
+        <polygon points="24,110 76,110 50,132" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+        <line x1="50" y1="132" x2="50" y2="165" stroke="#e8b94c" stroke-width="2.5"/>
+      </svg>
+      <svg class="ba-lamp is-right" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="28" stroke="#e8b94c" stroke-width="3"/>
+        <polygon points="50,24 22,52 78,52" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+        <rect x="28" y="52" width="44" height="58" rx="6" fill="#6b241a" stroke="#e8b94c" stroke-width="2.2"/>
+        <circle cx="50" cy="81" r="14" fill="#fae094" opacity="0.82"/>
+        <polygon points="24,110 76,110 50,132" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+        <line x1="50" y1="132" x2="50" y2="165" stroke="#e8b94c" stroke-width="2.5"/>
+      </svg>
+    </div>
+
+    <div class="ba-cover-card">
+      <div class="ba-crest-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 52V28L22 14L27 20V52H12Z" stroke="#fae094" stroke-width="2.2" fill="rgba(232,185,76,0.16)"/>
+          <path d="M52 52V28L42 14L37 20V52H52Z" stroke="#fae094" stroke-width="2.2" fill="rgba(232,185,76,0.16)"/>
+          <circle cx="32" cy="24" r="6" stroke="#e8b94c" stroke-width="2"/>
+          <path d="M8 52H56" stroke="#fae094" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="ba-sanskrit-sub">Om Swastyastu</p>
+      <p style="margin:0;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:#f5dc96">The Royal Pawiwahan Of</p>
+      <h2 class="ba-cover-names">Ida Bagus Putu &amp; Ni Luh Sari</h2>
+      <p style="margin:0;font-size:.86rem;color:#f8e6c1">Sabtu, 20 Maret 2027 · Ubud, Bali</p>
+      <div class="ba-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ba-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ba-section ba-hero">
+      <div class="ba-lamps" aria-hidden="true">
+        <svg class="ba-lamp" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="28" stroke="#e8b94c" stroke-width="3"/>
+          <polygon points="50,24 22,52 78,52" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+          <rect x="28" y="52" width="44" height="58" rx="6" fill="#6b241a" stroke="#e8b94c" stroke-width="2.2"/>
+          <circle cx="50" cy="81" r="14" fill="#fae094" opacity="0.82"/>
+          <polygon points="24,110 76,110 50,132" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+        </svg>
+        <svg class="ba-lamp is-right" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="28" stroke="#e8b94c" stroke-width="3"/>
+          <polygon points="50,24 22,52 78,52" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+          <rect x="28" y="52" width="44" height="58" rx="6" fill="#6b241a" stroke="#e8b94c" stroke-width="2.2"/>
+          <circle cx="50" cy="81" r="14" fill="#fae094" opacity="0.82"/>
+          <polygon points="24,110 76,110 50,132" fill="#8f3222" stroke="#e8b94c" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <div class="ba-inner">
+        <svg class="ba-patra-divider" viewBox="0 0 220 32" fill="none" aria-hidden="true">
+          <path d="M10 16C40 4 68 28 96 16C106 11 114 11 124 16C152 28 180 4 210 16" stroke="#e8b94c" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="110" cy="16" r="5" fill="#fae094"/>
+        </svg>
+        <div class="ba-hero-crest editable">Om Swastyastu · Pawiwahan Agung</div>
+        <p class="editable" style="letter-spacing:.22em;text-transform:uppercase;color:#f4d993;font-size:.78rem;margin:0">Undangan Pernikahan Adat Bali</p>
+        <h1 class="editable">Ida Bagus Putu &amp; Ni Luh Sari</h1>
+        <p class="editable" style="max-width:520px;margin:0 auto;color:#f7ead0;font-size:.95rem">Atas asung kerta wara nugraha Ida Sang Hyang Widhi Wasa, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara Pawiwahan kami.</p>
+        <div class="ba-hero-date editable">Sabtu, 20 Maret 2027 · Ubud, Bali</div>
+
+        <div class="ba-countdown" data-countdown-date="2027-03-20T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ba-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ba-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ba-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ba-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ba-section is-alt">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-card ba-quote-box">
+          <p class="ba-quote-sanskrit editable">Ihaiva Stam Ma Vi Yaustam</p>
+          <p class="ba-quote-text editable">“Di sinilah kalian berdua tinggal bersama, janganlah terpisahkan, capailah kebahagiaan hidup penuh sukacita bersama keturunan dan keluarga besar.”</p>
+          <p class="editable" style="margin:0;color:#e8b94c;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase">Reg Weda X.85.42 · Filosofi Pawiwahan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ba-section">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-heading">
+          <p class="ba-eyebrow editable">Sang Mempelai · Purusa &amp; Pradana</p>
+          <h2 class="editable">Dua Jiwa dalam Kesucian</h2>
+          <p class="editable">Dengan penuh rasa syukur kepada Hyang Widhi, kedua keluarga besar memohon doa restu bagi putra-putri kami.</p>
+        </div>
+
+        <div class="ba-couple-grid">
+          <article class="ba-card ba-profile">
+            <div class="ba-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Payas Agung" />
+            </div>
+            <p class="ba-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Ida Bagus Putu Mahendra, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Ida Bagus Nyoman Rai &amp; Ida Ayu Ketut Ratna</p>
+            <p class="editable" style="margin-top:8px;color:#e8b94c;font-size:.8rem">Griya Taman Agung, Ubud</p>
+          </article>
+
+          <article class="ba-card ba-profile">
+            <div class="ba-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Payas Agung" />
+            </div>
+            <p class="ba-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Ni Luh Putu Sari Dewi, S.E.</h3>
+            <p class="editable">Putri kedua dari Bapak I Wayan Sudira &amp; Ibu Ni Made Wati</p>
+            <p class="editable" style="margin-top:8px;color:#e8b94c;font-size:.8rem">Banjar Pengosekan, Gianyar</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ba-section is-alt">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-heading">
+          <p class="ba-eyebrow editable">Dewa Saksi · Rangkaian Upacara</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu menjadi kehormatan agung bagi keluarga kami.</p>
+        </div>
+
+        <div class="ba-events-grid">
+          <article class="ba-card ba-event-card">
+            <span class="ba-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Mepamit &amp; Mejauman</h3>
+            <p class="editable" style="color:#fae094;font-weight:700">Sabtu, 20 Maret 2027</p>
+            <p class="editable">08.00 – 10.00 WITA</p>
+            <p class="editable" style="opacity:.88">Merajan Agung Griya Ubud</p>
+          </article>
+
+          <article class="ba-card ba-event-card">
+            <span class="ba-event-badge editable">Upacara Utama</span>
+            <h3 class="editable">Pawiwahan (Mekala-Kalan)</h3>
+            <p class="editable" style="color:#fae094;font-weight:700">Sabtu, 20 Maret 2027</p>
+            <p class="editable">10.30 – 12.30 WITA</p>
+            <p class="editable" style="opacity:.88">Bale Agung Griya Taman Ubud</p>
+          </article>
+
+          <article class="ba-card ba-event-card">
+            <span class="ba-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Agung Bali</h3>
+            <p class="editable" style="color:#fae094;font-weight:700">Sabtu, 20 Maret 2027</p>
+            <p class="editable">18.00 – 21.00 WITA</p>
+            <p class="editable" style="opacity:.88">Pendopo Puri Ubud · Busana Adat Madya / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ba-section">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-heading">
+          <p class="ba-eyebrow editable">Lokasi Upacara · Bali</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Puri Taman Agung Ubud · Jl. Raya Ubud No. 88, Kecamatan Ubud, Kabupaten Gianyar, Bali</p>
+        </div>
+
+        <div class="ba-card" style="text-align:center">
+          <div class="ba-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pawiwahan Bali"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.5069,115.2625&output=embed">
+            </iframe>
+          </div>
+          <p class="editable" style="margin:0 0 14px;font-size:.9rem;color:#f7ead0">Jl. Raya Ubud No. 88, Gianyar, Bali 80571</p>
+          <a
+            class="ba-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-8.5069,115.2625"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ba-section is-alt">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-heading">
+          <p class="ba-eyebrow editable">Jejak Kasih · Kisah Cinta</p>
+          <h2 class="editable">Perjalanan Hati Kami</h2>
+          <p class="editable">Setiap langkah dirangkai oleh restu semesta menuju hari suci Pawiwahan.</p>
+        </div>
+
+        <div class="ba-timeline">
+          <article class="ba-card ba-story-item">
+            <div class="ba-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Pesta Kesenian Bali</h3>
+              <p class="editable">Saling mengenal saat berkolaborasi dalam pameran arsitektur tradisional dan seni tari di Taman Budaya Art Centre Denpasar.</p>
+            </div>
+          </article>
+
+          <article class="ba-card ba-story-item">
+            <div class="ba-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Ngidih &amp; Restu Keluarga</h3>
+              <p class="editable">Pertemuan hangat kedua keluarga besar di Gianyar untuk menyatukan niat suci menuju jenjang pernikahan adat.</p>
+            </div>
+          </article>
+
+          <article class="ba-card ba-story-item">
+            <div class="ba-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Upacara Pawiwahan Agung</h3>
+              <p class="editable">Memohon penyaksian Dewa Saksi, Bhuta Saksi, dan Manusa Saksi untuk membina rumah tangga yang rukun dan sejahtera.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ba-section">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-heading">
+          <p class="ba-eyebrow editable">Galeri · Kenangan Abadi</p>
+          <h2 class="editable">Momen Payas Agung</h2>
+          <p class="editable">Potret keanggunan budaya Bali menuju hari sakral kami.</p>
+        </div>
+
+        <div class="ba-gallery-grid">
+          <div class="ba-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Pasangan di Candi Bentar" /></div>
+          <div class="ba-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Canang, Patra Bali, dan Kamboja" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ba-section is-alt">
+      <div class="ba-inner ba-reveal">
+        <div class="ba-heading">
+          <p class="ba-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="ba-gift-grid">
+          <article class="ba-gift-card">
+            <div class="ba-gift-seal" aria-hidden="true">BA</div>
+            <h3 class="editable" style="margin:0;font-family:'Cinzel',serif;color:#fae094">Bank BPD Bali</h3>
+            <code class="editable" data-copy-target>0102 8877 4412</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Ida Bagus Putu Mahendra</p>
+            <button type="button" class="ba-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="ba-gift-card">
+            <div class="ba-gift-seal" aria-hidden="true">NS</div>
+            <h3 class="editable" style="margin:0;font-family:'Cinzel',serif;color:#fae094">Bank BCA</h3>
+            <code class="editable" data-copy-target>7721 5509 3318</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Ni Luh Putu Sari Dewi</p>
+            <button type="button" class="ba-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ba-section ba-footer">
+      <div class="ba-inner ba-reveal">
+        <p class="ba-footer-title editable">Om Shanti, Shanti, Shanti Om</p>
+        <p class="editable" style="max-width:540px;margin:0 auto 20px;color:#f7ead0">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+        <a
+          class="ba-btn-gold"
+          href="https://wa.me/6281234567891?text=Om%20Swastyastu%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20acara%20Pawiwahan%20Ida%20Bagus%20Putu%20%26%20Ni%20Luh%20Sari"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="editable">Ida Bagus Putu &amp; Ni Luh Sari</strong>
+        <p class="editable" style="margin:6px 0 0;font-size:.8rem;color:#e8b94c">Keluarga Griya Taman Agung &amp; Banjar Pengosekan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Bottom Navigation -->
+  <nav class="ba-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Tanda Kasih</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ba-lightbox" class="ba-lightbox">
+    <button type="button" id="ba-lightbox-close" class="ba-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ba-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ba-toast" class="ba-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261208-01"></script>
+  <script src="editor.js?v=20261208-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

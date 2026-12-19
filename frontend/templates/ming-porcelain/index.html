@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17375e" />
+  <title>Ming Porcelain Blue · Undangan Pernikahan Keramik Qinghua</title>
+  <link rel="stylesheet" href="styles.css?v=20261210-02" />
+</head>
+<body class="mp-locked">
+  <!-- Floating Cobalt Lotus Petals & Gilded Glaze Dust -->
+  <div id="mp-petals" class="mp-petals" aria-hidden="true"></div>
+
+  <!-- Qinghua Blue-and-White Porcelain Cover -->
+  <div id="mp-cover" class="mp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <svg class="mp-wave-top" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 H1200 V46 Q1050 96 900 46 T600 46 T300 46 T0 46 Z" fill="rgba(216,181,102,0.16)"/>
+    </svg>
+
+    <div class="mp-cover-card">
+      <div class="mp-lotus-seal" aria-hidden="true">
+        <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="55" cy="55" r="50" fill="#f6f8fc" stroke="#17375e" stroke-width="3"/>
+          <circle cx="55" cy="55" r="43" stroke="#d8b566" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M55 18 C43 34 43 52 55 64 C67 52 67 34 55 18 Z" fill="#2c5c94" opacity="0.22"/>
+          <path d="M26 52 C38 42 52 46 55 62 C41 64 30 60 26 52 Z" fill="#2c5c94" opacity="0.22"/>
+          <path d="M84 52 C72 42 58 46 55 62 C69 64 80 60 84 52 Z" fill="#2c5c94" opacity="0.22"/>
+          <text x="55" y="67" text-anchor="middle" font-family="serif" font-size="38" fill="#17375e">囍</text>
+        </svg>
+      </div>
+      <p class="mp-hanzi">青花雅韵 · 百年好合</p>
+      <p class="mp-kicker">The Qinghua Porcelain Wedding Of</p>
+      <h2 class="mp-cover-names">Nicholas &amp; Jessica</h2>
+      <p class="mp-cover-date">Minggu, 6 Juni 2027</p>
+      <div class="mp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Terhormat</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mp-btn-cobalt btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scalable Content -->
+  <main id="app">
+    <!-- 1. HERO (Deep Ming Cobalt with Porcelain Lotus Filigree) -->
+    <section id="sampul" class="mp-section mp-hero">
+      <svg class="mp-cloud is-left" style="top:36px" viewBox="0 0 240 90" fill="#d8b566" aria-hidden="true">
+        <path d="M22 68c18-26 48-30 70-12 16-22 50-24 68-4 16-10 38-4 46 16H22z"/>
+      </svg>
+      <svg class="mp-cloud is-right" style="bottom:36px" viewBox="0 0 240 90" fill="#d8b566" aria-hidden="true">
+        <path d="M22 68c18-26 48-30 70-12 16-22 50-24 68-4 16-10 38-4 46 16H22z"/>
+      </svg>
+
+      <div class="mp-inner">
+        <div class="mp-hero-medallion" aria-hidden="true">青花 · 囍</div>
+        <div class="mp-hanzi-hero editable">莲开并蒂 · 情定三生</div>
+        <p class="mp-eyebrow-light editable">Undangan Pernikahan Porselen Dinasti Ming</p>
+        <h1 class="editable">Nicholas Halim &amp; Jessica Tjioe</h1>
+        <p class="mp-lead editable">Seanggun lukisan biru kobalt di atas porselen putih yang abadi melintasi zaman, kami mengundang Anda merayakan hari pernikahan kami.</p>
+        <div class="mp-date-pill editable">Minggu, 6 Juni 2027 · Medan</div>
+
+        <div class="mp-countdown" data-countdown-date="2027-06-06T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE (Porcelain White Ceramic Section) -->
+    <section id="doa" class="mp-section is-porcelain">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-card mp-quote">
+          <p class="mp-quote-hanzi editable">并蒂莲开 · 永结同心</p>
+          <p class="mp-quote-text editable">“Dua bunga teratai yang tumbuh dari satu tangkai suci, melambangkan dua hati yang tulus bersatu dalam kasih dan kesetiaan sepanjang masa.”</p>
+          <p class="mp-quote-src editable">Filosofi Teratai Porselen Dinasti Ming</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mp-section is-soft">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">新郎 &amp; 新娘 · Mempelai</p>
+          <h2 class="editable">Dua Hati yang Dipersatukan</h2>
+          <p class="editable">Dengan mengucap syukur kepada Tuhan Yang Maha Esa, kedua keluarga besar mengundang Anda menghadiri pernikahan putra-putri kami.</p>
+        </div>
+
+        <div class="mp-couple-grid">
+          <article class="mp-card mp-profile">
+            <div class="mp-portrait image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria" />
+            </div>
+            <p class="mp-role editable">新郎 · Mempelai Pria</p>
+            <h3 class="editable">Nicholas Halim, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak Herman Halim &amp; Ibu Sylvia Gunawan</p>
+            <p class="mp-handle editable">@nicholashalim</p>
+          </article>
+
+          <article class="mp-card mp-profile">
+            <div class="mp-portrait image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita" />
+            </div>
+            <p class="mp-role editable">新娘 · Mempelai Wanita</p>
+            <h3 class="editable">Jessica Tjioe, S.E.</h3>
+            <p class="editable">Putri pertama dari Bapak Ferry Tjioe &amp; Ibu Patricia Liem</p>
+            <p class="mp-handle editable">@jessicatjioe</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mp-section is-porcelain">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">婚礼仪程 · Jadwal Acara</p>
+          <h2 class="editable">Rangkaian Prosesi</h2>
+          <p class="editable">Kehadiran Bapak/Ibu/Saudara/i merupakan kehormatan dan sukacita bagi keluarga besar kami.</p>
+        </div>
+
+        <div class="mp-events-grid">
+          <article class="mp-card mp-event">
+            <span class="mp-badge editable">敬茶 · Tea Pai</span>
+            <h3 class="editable">Upacara Tea Pai</h3>
+            <p class="mp-event-date editable">Minggu, 6 Juni 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="mp-muted editable">Lotus Porcelain Suite, JW Marriott Medan</p>
+          </article>
+
+          <article class="mp-card mp-event">
+            <span class="mp-badge editable">证婚 · Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="mp-event-date editable">Minggu, 6 Juni 2027</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="mp-muted editable">Qinghua Chapel Hall, Lt. 2</p>
+          </article>
+
+          <article class="mp-card mp-event">
+            <span class="mp-badge editable">喜宴 · Grand Banquet</span>
+            <h3 class="editable">Resepsi &amp; Jamuan</h3>
+            <p class="mp-event-date editable">Minggu, 6 Juni 2027</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="mp-muted editable">Grand Ballroom · Dresscode: Biru Kobalt / Putih / Emas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mp-section is-soft">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">喜宴地点 · Lokasi Acara</p>
+          <h2 class="editable">Petunjuk Menuju Venue</h2>
+          <p class="editable">JW Marriott Hotel Medan · Jl. Putri Hijau No. 10, Kesawan, Medan Barat</p>
+        </div>
+
+        <div class="mp-card mp-map-card">
+          <div class="mp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=3.5964,98.6780&output=embed">
+            </iframe>
+          </div>
+          <p class="editable mp-map-addr">Jl. Putri Hijau No. 10, Kesawan, Kec. Medan Barat, Kota Medan 20111</p>
+          <a
+            class="mp-btn-cobalt btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=3.5964,98.6780"
+            target="_blank"
+            rel="noopener noreferrer">
+            Buka Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="mp-section is-porcelain">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">蓝瓷情缘 · Kisah Cinta</p>
+          <h2 class="editable">Jejak Kisah Kami</h2>
+          <p class="editable">Setiap goresan biru di atas kanvas putih menyimpan cerita cinta yang tak lekang oleh waktu.</p>
+        </div>
+
+        <div class="mp-timeline">
+          <article class="mp-card mp-story">
+            <div class="mp-year editable">2022</div>
+            <div>
+              <h3 class="editable">Perkenalan Hangat</h3>
+              <p class="editable">Dipertemukan dalam jamuan teh keluarga di Medan. Percakapan sederhana berubah menjadi rasa saling memahami.</p>
+            </div>
+          </article>
+          <article class="mp-card mp-story">
+            <div class="mp-year editable">2025</div>
+            <div>
+              <h3 class="editable">Lamaran &amp; Sangjit</h3>
+              <p class="editable">Dibalut nuansa keramik biru-putih elegan, kedua keluarga besar mengesahkan langkah pertunangan kami.</p>
+            </div>
+          </article>
+          <article class="mp-card mp-story">
+            <div class="mp-year editable">2027</div>
+            <div>
+              <h3 class="editable">Ikatan Abadi</h3>
+              <p class="editable">Kami siap memulai rumah tangga baru dengan doa restu keluarga serta para sahabat tercinta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mp-section is-soft">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">青花画廊 · Galeri</p>
+          <h2 class="editable">Galeri Momen</h2>
+          <p class="editable">Kilas potret keanggunan porselen biru-putih dan bunga teratai.</p>
+        </div>
+
+        <div class="mp-gallery-grid">
+          <div class="mp-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri 1" /></div>
+          <div class="mp-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ANGPAO DIGITAL -->
+    <section id="angpao" class="mp-section is-porcelain">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">电子贺礼 · Angpao Digital</p>
+          <h2 class="editable">Tanda Kasih</h2>
+          <p class="editable">Doa restu dan kehadiran Anda adalah hadiah terindah. Apabila berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="mp-gift-grid">
+          <article class="mp-angpao">
+            <div class="mp-angpao-seal" aria-hidden="true">蓮</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0228 7761 9043</code>
+            <p class="editable">a.n. Nicholas Halim</p>
+            <button type="button" class="mp-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+
+          <article class="mp-angpao">
+            <div class="mp-angpao-seal" aria-hidden="true">囍</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1060 0045 8821 9</code>
+            <p class="editable">a.n. Jessica Tjioe</p>
+            <button type="button" class="mp-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PENUTUP & WHATSAPP -->
+    <section id="konfirmasi" class="mp-section mp-footer">
+      <div class="mp-inner mp-reveal">
+        <p class="mp-footer-hanzi editable">青花相映 · 永结同心</p>
+        <p class="mp-footer-note editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menyampaikan rasa hormat dan terima kasih yang mendalam.</p>
+        <a
+          class="mp-btn-gold"
+          href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Nicholas%20%26%20Jessica"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mp-footer-couple editable">Nicholas &amp; Jessica</strong>
+        <p class="mp-footer-family editable">Keluarga Besar Halim &amp; Keluarga Besar Tjioe</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Angpao</a>
+  </nav>
+
+  <dialog id="mp-lightbox" class="mp-lightbox">
+    <button type="button" id="mp-lightbox-close" class="mp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mp-lightbox-img" alt="Pratinjau galeri" />
+  </dialog>
+
+  <div id="mp-toast" class="mp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261208-01"></script>
+  <script src="editor.js?v=20261208-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

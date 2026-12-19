@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b0606" />
+  <title>Imperial Dragon Gold · Undangan Pernikahan Kekaisaran</title>
+  <link rel="stylesheet" href="styles.css?v=20261208-01" />
+</head>
+<body class="id-locked">
+  <!-- Rising Golden Embers & Imperial Sparkles -->
+  <div id="id-particles" class="id-particles" aria-hidden="true"></div>
+
+  <!-- Imperial Double Palace Gate Cover -->
+  <div id="id-cover" class="id-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="id-gate-panel is-left" aria-hidden="true"></div>
+    <div class="id-gate-panel is-right" aria-hidden="true"></div>
+
+    <div class="id-lanterns" aria-hidden="true">
+      <svg class="id-lantern" viewBox="0 0 100 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="26" stroke="#e8c266" stroke-width="3"/>
+        <rect x="33" y="24" width="34" height="10" rx="3" fill="#e8c266"/>
+        <ellipse cx="50" cy="76" rx="38" ry="44" fill="#9e1111" stroke="#e8c266" stroke-width="2.5"/>
+        <ellipse cx="50" cy="76" rx="22" ry="43" fill="none" stroke="#fce8b2" stroke-width="1.2" opacity="0.5"/>
+        <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fce8b2">龍</text>
+        <rect x="33" y="118" width="34" height="10" rx="3" fill="#e8c266"/>
+        <line x1="50" y1="128" x2="50" y2="178" stroke="#e8c266" stroke-width="3"/>
+        <line x1="42" y1="136" x2="39" y2="170" stroke="#f5d27a" stroke-width="1.8"/>
+        <line x1="58" y1="136" x2="61" y2="170" stroke="#f5d27a" stroke-width="1.8"/>
+      </svg>
+      <svg class="id-lantern is-right" viewBox="0 0 100 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="26" stroke="#e8c266" stroke-width="3"/>
+        <rect x="33" y="24" width="34" height="10" rx="3" fill="#e8c266"/>
+        <ellipse cx="50" cy="76" rx="38" ry="44" fill="#9e1111" stroke="#e8c266" stroke-width="2.5"/>
+        <ellipse cx="50" cy="76" rx="22" ry="43" fill="none" stroke="#fce8b2" stroke-width="1.2" opacity="0.5"/>
+        <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fce8b2">囍</text>
+        <rect x="33" y="118" width="34" height="10" rx="3" fill="#e8c266"/>
+        <line x1="50" y1="128" x2="50" y2="178" stroke="#e8c266" stroke-width="3"/>
+        <line x1="42" y1="136" x2="39" y2="170" stroke="#f5d27a" stroke-width="1.8"/>
+        <line x1="58" y1="136" x2="61" y2="170" stroke="#f5d27a" stroke-width="1.8"/>
+      </svg>
+    </div>
+
+    <div class="id-cover-card">
+      <div class="id-dragon-medallion" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="54" fill="#520404" stroke="#e8c266" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="46" stroke="#e8c266" stroke-width="1" stroke-dasharray="5 3" opacity="0.7"/>
+          <path d="M28 68 C22 44 40 24 64 26 C88 28 98 50 90 72 C84 88 64 96 46 90" stroke="#f8e19d" stroke-width="4" stroke-linecap="round"/>
+          <path d="M36 58 C34 42 48 34 62 35 C78 36 86 50 80 66" stroke="#e8c266" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="14" fill="#7c0808" stroke="#f8e19d" stroke-width="1.6"/>
+          <text x="60" y="67" text-anchor="middle" font-family="serif" font-size="22" fill="#fce8b2">囍</text>
+        </svg>
+      </div>
+      <p class="id-hanzi-sub">金龙呈祥 · 百年好合</p>
+      <p class="id-cover-kicker">The Imperial Wedding Of</p>
+      <h2 class="id-cover-names">Daniel &amp; Clarissa</h2>
+      <p class="id-cover-date">Sabtu, 20 Maret 2027</p>
+      <div class="id-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="id-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Gerbang Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scalable Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="id-section id-hero">
+      <div class="id-lanterns" aria-hidden="true">
+        <svg class="id-lantern" viewBox="0 0 100 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="26" stroke="#e8c266" stroke-width="3"/>
+          <rect x="33" y="24" width="34" height="10" rx="3" fill="#e8c266"/>
+          <ellipse cx="50" cy="76" rx="38" ry="44" fill="#9e1111" stroke="#e8c266" stroke-width="2.5"/>
+          <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fce8b2">龍</text>
+          <rect x="33" y="118" width="34" height="10" rx="3" fill="#e8c266"/>
+          <line x1="50" y1="128" x2="50" y2="178" stroke="#e8c266" stroke-width="3"/>
+        </svg>
+        <svg class="id-lantern is-right" viewBox="0 0 100 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="26" stroke="#e8c266" stroke-width="3"/>
+          <rect x="33" y="24" width="34" height="10" rx="3" fill="#e8c266"/>
+          <ellipse cx="50" cy="76" rx="38" ry="44" fill="#9e1111" stroke="#e8c266" stroke-width="2.5"/>
+          <text x="50" y="90" text-anchor="middle" font-family="serif" font-size="34" fill="#fce8b2">囍</text>
+          <rect x="33" y="118" width="34" height="10" rx="3" fill="#e8c266"/>
+          <line x1="50" y1="128" x2="50" y2="178" stroke="#e8c266" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- Golden Auspicious Clouds -->
+      <svg class="id-cloud is-left" style="bottom:36px" viewBox="0 0 240 90" fill="#e8c266" aria-hidden="true">
+        <path d="M22 68c18-26 48-30 70-12 16-22 50-24 68-4 16-10 38-4 46 16H22z"/>
+      </svg>
+      <svg class="id-cloud is-right" style="top:138px" viewBox="0 0 240 90" fill="#e8c266" aria-hidden="true">
+        <path d="M22 68c18-26 48-30 70-12 16-22 50-24 68-4 16-10 38-4 46 16H22z"/>
+      </svg>
+
+      <div class="id-inner">
+        <div class="id-dragon-banner" aria-hidden="true">
+          <svg viewBox="0 0 360 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 56 C52 24 98 22 134 48 C148 58 160 58 168 50" stroke="#e8c266" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 68 C74 42 108 42 136 60" stroke="#fce8b2" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+            <path d="M340 56 C308 24 262 22 226 48 C212 58 200 58 192 50" stroke="#e8c266" stroke-width="3" stroke-linecap="round"/>
+            <path d="M320 68 C286 42 252 42 224 60" stroke="#fce8b2" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="180" cy="46" r="28" fill="#5b0505" stroke="#e8c266" stroke-width="2.5"/>
+            <text x="180" y="57" text-anchor="middle" font-family="serif" font-size="30" fill="#fce8b2">囍</text>
+          </svg>
+        </div>
+
+        <div class="id-hero-crest editable">金龙腾跃 · 珠联璧合</div>
+        <p class="id-eyebrow editable">Imperial Chinese Wedding Celebration</p>
+        <h1 class="editable">Daniel Hartono &amp; Clarissa Lim</h1>
+        <p class="id-lead editable">Dengan penuh kemuliaan dan sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan penyatuan dua keluarga besar kami.</p>
+        <div class="id-hero-date editable">Sabtu, 20 Maret 2027 · Surabaya</div>
+
+        <div class="id-countdown" data-countdown-date="2027-03-20T10:00:00+07:00" aria-label="Hitung mundur pernikahan">
+          <div class="id-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="id-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="id-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="id-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. IMPERIAL BLESSING -->
+    <section id="doa" class="id-section is-alt">
+      <div class="id-inner id-reveal">
+        <div class="id-card id-quote-box">
+          <p class="id-quote-hanzi editable">龙凤呈祥 · 永结同心</p>
+          <p class="id-quote-text editable">“Ketika naga emas dan burung phoenix berpadu dalam harmoni, rumah tangga berdiri kokoh dalam keberkahan, kemakmuran, dan cinta abadi.”</p>
+          <p class="id-quote-src editable">Doa Restu Pernikahan Kekaisaran</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="id-section">
+      <div class="id-inner id-reveal">
+        <div class="id-heading">
+          <p class="id-eyebrow editable">新郎 &amp; 新娘 · Mempelai</p>
+          <h2 class="editable">Putra &amp; Putri Terkasih</h2>
+          <p class="editable">Atas berkat Tuhan Yang Maha Esa serta restu kedua orang tua, kami memohon doa dan kehadiran Anda pada hari bahagia kami.</p>
+        </div>
+
+        <div class="id-couple-grid">
+          <article class="id-card id-profile">
+            <div class="id-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria" />
+            </div>
+            <p class="id-profile-role editable">新郎 · Mempelai Pria</p>
+            <h3 class="editable">Daniel Hartono, M.B.A.</h3>
+            <p class="editable">Putra pertama dari Bapak Suryadi Hartono &amp; Ibu Ratna Kurniawan</p>
+            <p class="id-handle editable">@danielhartono</p>
+          </article>
+
+          <article class="id-card id-profile">
+            <div class="id-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita" />
+            </div>
+            <p class="id-profile-role editable">新娘 · Mempelai Wanita</p>
+            <h3 class="editable">Clarissa Lim, S.Ds.</h3>
+            <p class="editable">Putri pertama dari Bapak Antonius Lim &amp; Ibu Melissa Chandra</p>
+            <p class="id-handle editable">@clarissalim</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA -->
+    <section id="acara" class="id-section is-alt">
+      <div class="id-inner id-reveal">
+        <div class="id-heading">
+          <p class="id-eyebrow editable">婚礼仪程 · Jadwal Acara</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Setiap prosesi kami selenggarakan penuh khidmat dan kehangatan bersama orang-orang tercinta.</p>
+        </div>
+
+        <div class="id-events-grid">
+          <article class="id-card id-event-card">
+            <span class="id-event-badge editable">敬茶 · Tea Pai</span>
+            <h3 class="editable">Prosesi Tea Pai</h3>
+            <p class="id-event-date editable">Sabtu, 20 Maret 2027</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="id-muted editable">Golden Dragon Suite, Shangri-La Surabaya</p>
+          </article>
+
+          <article class="id-card id-event-card">
+            <span class="id-event-badge editable">证婚 · Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="id-event-date editable">Sabtu, 20 Maret 2027</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="id-muted editable">Imperial Chapel Hall, Lt. 3</p>
+          </article>
+
+          <article class="id-card id-event-card">
+            <span class="id-event-badge editable">喜宴 · Grand Banquet</span>
+            <h3 class="editable">Jamuan Resepsi</h3>
+            <p class="id-event-date editable">Sabtu, 20 Maret 2027</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="id-muted editable">Grand Ballroom · Dresscode: Merah Marun / Emas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI -->
+    <section id="lokasi" class="id-section">
+      <div class="id-inner id-reveal">
+        <div class="id-heading">
+          <p class="id-eyebrow editable">宴会地点 · Lokasi</p>
+          <h2 class="editable">Peta Menuju Venue</h2>
+          <p class="editable">Shangri-La Hotel Surabaya · Jl. Mayjen Sungkono No. 120, Pakis, Surabaya</p>
+        </div>
+
+        <div class="id-card id-map-card">
+          <div class="id-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Acara"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.2892,112.7192&output=embed">
+            </iframe>
+          </div>
+          <p class="editable id-map-addr">Jl. Mayjen Sungkono No. 120, Kec. Sawahan, Surabaya, Jawa Timur 60256</p>
+          <a
+            class="id-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-7.2892,112.7192"
+            target="_blank"
+            rel="noopener noreferrer">
+            Buka Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="id-section is-alt">
+      <div class="id-inner id-reveal">
+        <div class="id-heading">
+          <p class="id-eyebrow editable">良缘 · Perjalanan Cinta</p>
+          <h2 class="editable">Kisah Dua Keluarga</h2>
+          <p class="editable">Sebuah perjalanan indah yang dirajut oleh kesabaran dan kasih sayang.</p>
+        </div>
+
+        <div class="id-timeline">
+          <article class="id-card id-story-item">
+            <div class="id-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Awal Perjumpaan</h3>
+              <p class="editable">Kami dipertemukan dalam acara pameran seni budaya Tionghoa di Surabaya. Diskusi singkat sore itu berubah menjadi persahabatan hangat.</p>
+            </div>
+          </article>
+          <article class="id-card id-story-item">
+            <div class="id-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Prosesi Sangjit</h3>
+              <p class="editable">Kedua keluarga besar bersatu dalam upacara Sangjit yang penuh makna, simbol penghormatan dan doa restu leluhur.</p>
+            </div>
+          </article>
+          <article class="id-card id-story-item">
+            <div class="id-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Janji Suci Pernikahan</h3>
+              <p class="editable">Dengan hati penuh syukur, kami melangkah bersama menuju bab baru kehidupan sebagai suami dan istri.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="id-section">
+      <div class="id-inner id-reveal">
+        <div class="id-heading">
+          <p class="id-eyebrow editable">幸福画卷 · Galeri</p>
+          <h2 class="editable">Potret Kenangan</h2>
+          <p class="editable">Momen-momen berharga menjelang hari penyatuan kami.</p>
+        </div>
+
+        <div class="id-gallery-grid">
+          <div class="id-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Aula Kekaisaran &amp; Lampion Merah" /></div>
+          <div class="id-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Prosesi Tea Pai Naga Emas" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ANGPAO DIGITAL -->
+    <section id="angpao" class="id-section is-alt">
+      <div class="id-inner id-reveal">
+        <div class="id-heading">
+          <p class="id-eyebrow editable">金龙红包 · Angpao Digital</p>
+          <h2 class="editable">Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah hadiah terindah bagi kami. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="id-gift-grid">
+          <article class="id-angpao">
+            <div class="id-angpao-seal" aria-hidden="true">龍</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0882 4419 7730</code>
+            <p class="editable">a.n. Daniel Hartono</p>
+            <button type="button" class="id-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+
+          <article class="id-angpao">
+            <div class="id-angpao-seal" aria-hidden="true">囍</div>
+            <h3 class="editable">Bank OCBC</h3>
+            <code class="editable" data-copy-target>5118 0094 2215</code>
+            <p class="editable">a.n. Clarissa Lim</p>
+            <button type="button" class="id-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="id-section id-footer">
+      <div class="id-inner id-reveal">
+        <p class="id-footer-hanzi editable">龙凤呈祥 · 百年好合</p>
+        <p class="id-footer-note editable">Merupakan suatu kehormatan besar apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi pernikahan kami.</p>
+        <a
+          class="id-btn-gold"
+          href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Daniel%20%26%20Clarissa"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="id-footer-couple editable">Daniel &amp; Clarissa</strong>
+        <p class="id-footer-family editable">Keluarga Besar Hartono &amp; Keluarga Besar Lim</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="id-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Angpao</a>
+  </nav>
+
+  <dialog id="id-lightbox" class="id-lightbox">
+    <button type="button" id="id-lightbox-close" class="id-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="id-lightbox-img" alt="Pratinjau galeri" />
+  </dialog>
+
+  <div id="id-toast" class="id-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261208-01"></script>
+  <script src="editor.js?v=20261208-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

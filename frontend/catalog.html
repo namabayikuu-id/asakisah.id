@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Template · Orvia Invitation</title>
+  <meta name="description" content="Jelajahi seluruh koleksi desain undangan digital Orvia Invitation — adat Nusantara, Islami, Floral, Luxury, dan Modern yang siap custom penuh di Design Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --dark: #111827;
+      --lime: #e6ff66;
+      --gold: #d4a84f;
+      --paper: #f8fafc;
+      --surface: #ffffff;
+      --muted: #64748b;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    .hidden { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #fff;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; font-weight: 800; letter-spacing: -0.03em; font-size: 1.02rem; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--lime); color: var(--dark); display: grid; place-items: center; font-weight: 900; }
+    .nav-links { display: flex; gap: 1.35rem; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover, .nav-links a.active { color: var(--lime); }
+    .nav-actions { display: flex; gap: 0.55rem; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.68rem 1.2rem; border-radius: 999px; border: 1px solid transparent;
+      font: 700 0.84rem inherit; text-decoration: none; cursor: pointer;
+      transition: transform 0.16s, opacity 0.16s; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-lime { background: var(--lime); color: var(--dark); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    .btn-sm { padding: 0.5rem 0.92rem; font-size: 0.78rem; }
+    .btn-block { width: 100%; border-radius: 12px; padding: 0.85rem 1.2rem; }
+
+    /* Catalog Hero Header */
+    .hero-bar {
+      background: radial-gradient(circle at 85% 20%, rgba(230, 255, 102, 0.14), transparent 45%),
+                  linear-gradient(145deg, #0b1120 0%, #111827 65%, #1e293b 100%);
+      color: #fff; padding: 2.8rem 0 2.6rem;
+    }
+    .eyebrow {
+      display: inline-block; padding: 0.32rem 0.78rem; border-radius: 999px;
+      background: rgba(230, 255, 102, 0.12); border: 1px solid rgba(230, 255, 102, 0.28);
+      color: var(--lime); font: 500 0.7rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.85rem;
+    }
+    .hero-bar h1 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 3.8vw, 2.9rem); letter-spacing: -0.04em; line-height: 1.1; }
+    .hero-bar p { margin: 0; color: #cbd5e1; max-width: 640px; font-size: 0.96rem; }
+
+    /* Filter Toolbar */
+    .main-wrap { padding: 2rem 0 4.5rem; }
+    .toolbar {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.15rem;
+      display: grid; gap: 0.95rem; margin-bottom: 1.5rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .toolbar-top { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .search-box {
+      flex: 1; min-width: 220px; padding: 0.72rem 1rem; border: 1px solid #cbd5e1;
+      border-radius: 12px; font: inherit; font-size: 0.88rem; background: var(--paper);
+    }
+    .sort-select {
+      padding: 0.72rem 0.95rem; border: 1px solid #cbd5e1; border-radius: 12px;
+      font: 600 0.84rem inherit; background: #fff; color: var(--ink);
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cat-btn {
+      padding: 0.46rem 0.9rem; border-radius: 999px; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; font: 600 0.78rem inherit; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--dark); color: var(--lime); border-color: var(--dark); }
+    .count-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem; font-size: 0.84rem; color: var(--muted); flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Grid */
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+    .tpl-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tpl-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09); }
+    .tpl-thumb {
+      position: relative; min-height: 235px; padding: 1.25rem; display: flex; flex-direction: column;
+      justify-content: flex-end; overflow: hidden;
+    }
+    .tpl-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .tpl-card:hover .tpl-thumb img { transform: scale(1.05); }
+    .tpl-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,.08) 0%, rgba(15,23,42,.26) 45%, rgba(15,23,42,.88) 100%); }
+    .tpl-thumb > * { position: relative; z-index: 2; }
+    .tpl-cat {
+      align-self: flex-start; padding: 0.24rem 0.65rem; border-radius: 999px;
+      background: rgba(15,23,42,0.72); color: var(--lime); font: 500 0.66rem 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .tpl-thumb h3 { margin: 0.45rem 0 0; color: #fff; font: 700 1.5rem 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
+    .tpl-body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+    .tpl-body p { margin: 0; font-size: 0.83rem; color: var(--muted); flex: 1; }
+    .tpl-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.82rem; }
+    .tpl-actions { display: grid; grid-template-columns: 1fr 1.15fr; gap: 0.5rem; }
+
+    /* Show More */
+    .show-more-wrap { margin-top: 2.2rem; text-align: center; display: grid; justify-items: center; gap: 0.65rem; }
+    .empty { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 3rem 1.5rem; text-align: center; color: var(--muted); grid-column: 1 / -1; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 1rem; z-index: 60; }
+    .modal-card { width: min(100%, 480px); background: #fff; border-radius: 20px; padding: 1.6rem; max-height: 92vh; overflow: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .modal-head h2 { margin: 0; font-size: 1.25rem; }
+    .modal-close { border: 0; background: #f1f5f9; width: 34px; height: 34px; border-radius: 10px; font-size: 1.2rem; cursor: pointer; }
+    .form-grid { display: grid; gap: 0.85rem; }
+    .form-grid label { display: grid; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: #334155; }
+    .form-grid input { border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.72rem 0.85rem; font: inherit; font-size: 0.88rem; }
+    .msg-err { color: #dc2626; font-size: 0.82rem; margin: 0; min-height: 1rem; }
+
+    footer { background: var(--dark); color: #94a3b8; padding: 2.2rem 0; font-size: 0.84rem; }
+    @media (max-width: 920px) { .nav-links { display: none; } .tpl-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .tpl-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html" class="brand">
+        <span class="brand-mark">O</span>
+        <span>Orvia Invitation</span>
+      </a>
+      <nav class="nav-links">
+        <a href="landing.html#keunggulan">Keunggulan</a>
+        <a href="catalog.html" class="active">Katalog Template</a>
+        <a href="landing.html#profit">Kalkulator Profit</a>
+        <a href="landing.html#harga">Harga Partner</a>
+        <a href="landing.html#konsultasi">Minta Demo</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <button type="button" id="open-trial-nav" class="btn btn-lime btn-sm">Coba Gratis 14 Hari</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-bar">
+    <div class="container">
+      <span class="eyebrow">Katalog Resmi Orvia Invitation</span>
+      <h1>Koleksi Template Undangan Digital</h1>
+      <p>Seluruh desain siap dijual ulang dengan brand, subdomain/domain, dan harga Anda sendiri. Dilengkapi Design Studio visual penuh &amp; otomatis terus bertambah.</p>
+    </div>
+  </section>
+
+  <main class="container main-wrap">
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <input id="cat-search" class="search-box" type="search" placeholder="Cari tema undangan (contoh: Bali, Solo, Minang, Imlek, Islami, Floral)..." />
+        <select id="cat-sort" class="sort-select" aria-label="Urutkan template">
+          <option value="featured">Urutkan: Unggulan</option>
+          <option value="newest">Terbaru Ditambahkan</option>
+          <option value="price_asc">Harga Terendah</option>
+          <option value="price_desc">Harga Tertinggi</option>
+          <option value="name_asc">Nama A – Z</option>
+        </select>
+      </div>
+      <div id="cat-pills" class="cat-pills"></div>
+    </div>
+
+    <div class="count-bar">
+      <span id="cat-summary">Memuat katalog template…</span>
+      <a href="landing.html#konsultasi" style="color:var(--ink);font-weight:700;text-decoration:none">Butuh konsultasi paket partner? →</a>
+    </div>
+
+    <section id="cat-grid" class="tpl-grid"></section>
+
+    <div id="show-more-wrap" class="show-more-wrap hidden">
+      <button type="button" id="btn-show-more" class="btn btn-dark">Tampilkan Lebih Banyak (Show More) ↓</button>
+      <small id="show-more-hint" style="color:var(--muted)"></small>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Orvia Invitation</strong> — Platform White-Label Undangan Digital untuk Seller &amp; WO Indonesia.
+    </div>
+  </footer>
+
+  <!-- Instant 14-Day Seller Trial Modal -->
+  <div id="trial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Aktifkan Akun Seller Orvia (Trial 14 Hari)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:.82rem">Langsung aktif dengan subdomain gratis &amp; jual seluruh template ini.</p>
+        </div>
+        <button type="button" id="trial-close" class="modal-close">×</button>
+      </div>
+      <form id="trial-form" class="form-grid">
+        <label>Nama Usaha / Brand<input id="tr-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
+        <label>Subdomain Etalase (namabrand.orviainvitation.com)<input id="tr-domain" required placeholder="contoh: undangan-nusantara" /></label>
+        <label>No. WhatsApp Bisnis<input id="tr-wa" type="tel" required placeholder="081234567890" /></label>
+        <label>Email Login<input id="tr-email" type="email" required /></label>
+        <label>Password<input id="tr-password" type="password" required minlength="8" placeholder="Minimal 8 karakter" /></label>
+        <p id="tr-error" class="msg-err"></p>
+        <button type="submit" id="tr-submit" class="btn btn-dark btn-block">Buat Akun &amp; Mulai Jualan →</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : `${location.protocol}//${location.hostname}:4000`;
+      const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
+      const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
+      const $ = (s) => document.querySelector(s);
+
+      const PAGE_SIZE = 9;
+      const state = {
+        page: 1,
+        q: '',
+        category: '',
+        sort: 'featured',
+        items: [],
+        categories: [],
+        total: 0,
+        hasMore: false,
+        loading: false
+      };
+
+      let searchTimer = null;
+
+      function renderCategories() {
+        const totalAll = state.categories.reduce((sum, c) => sum + Number(c.count || 0), 0);
+        const pills = [{ category: '', label: `Semua (${totalAll})` }, ...state.categories.map((c) => ({ category: c.category, label: `${c.category} (${c.count})` }))];
+        $('#cat-pills').innerHTML = pills.map((p) => `
+          <button type="button" class="cat-btn ${state.category === p.category ? 'active' : ''}" data-cat="${esc(p.category)}">${esc(p.label)}</button>
+        `).join('');
+      }
+
+      function renderGrid() {
+        const grid = $('#cat-grid');
+        if (!state.items.length && !state.loading) {
+          grid.innerHTML = '<div class="empty"><h3>Template tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p></div>';
+        } else {
+          grid.innerHTML = state.items.map((t) => {
+            const demoHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
+            return `
+              <article class="tpl-card">
+                <div class="tpl-thumb" style="background:${esc(t.primary_color)}">
+                  ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" />` : ''}
+                  <span class="tpl-cat">${esc(t.category)}</span>
+                  <h3>${esc(t.name)}</h3>
+                </div>
+                <div class="tpl-body">
+                  <p>${esc(t.description || 'Desain undangan digital siap custom penuh di Design Studio.')}</p>
+                  <div class="tpl-meta">
+                    <span style="color:var(--muted)">Rekomendasi jual</span>
+                    <strong>${money(t.base_price || 175000)}</strong>
+                  </div>
+                  <div class="tpl-actions">
+                    ${t.has_files ? `<a class="btn btn-outline btn-sm" href="${demoHref}" target="_blank" rel="noopener">Lihat Demo</a>` : '<span></span>'}
+                    <button type="button" class="btn btn-dark btn-sm" data-sell-template="${esc(t.name)}">Jual Desain Ini</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+
+        $('#cat-summary').textContent = state.total
+          ? `Menampilkan ${state.items.length} dari ${state.total} template${state.category ? ` · Kategori ${state.category}` : ''}`
+          : '0 template ditemukan';
+
+        const moreWrap = $('#show-more-wrap');
+        if (state.hasMore) {
+          const remaining = Math.max(0, state.total - state.items.length);
+          moreWrap.classList.remove('hidden');
+          $('#btn-show-more').disabled = state.loading;
+          $('#btn-show-more').textContent = state.loading ? 'Memuat template…' : `Tampilkan Lebih Banyak (${Math.min(PAGE_SIZE, remaining)} lagi) ↓`;
+          $('#show-more-hint').textContent = `Tersisa ${remaining} template lagi · Dimuat bertahap agar ringan & hemat cache`;
+        } else {
+          moreWrap.classList.add('hidden');
+        }
+      }
+
+      async function fetchPage(reset = false) {
+        if (state.loading) return;
+        state.loading = true;
+        if (reset) {
+          state.page = 1;
+          state.items = [];
+        }
+        renderGrid();
+        try {
+          const params = new URLSearchParams({
+            page: String(state.page),
+            limit: String(PAGE_SIZE),
+            sort: state.sort
+          });
+          if (state.q) params.set('q', state.q);
+          if (state.category) params.set('category', state.category);
+          const res = await fetch(`${apiOrigin}/api/public/catalog?${params.toString()}`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Gagal memuat katalog.');
+          state.categories = data.categories || [];
+          state.items = reset ? (data.templates || []) : [...state.items, ...(data.templates || [])];
+          state.total = Number(data.pagination?.total || 0);
+          state.hasMore = Boolean(data.pagination?.hasMore);
+          renderCategories();
+        } catch (err) {
+          $('#cat-summary').textContent = err.message;
+        } finally {
+          state.loading = false;
+          renderGrid();
+        }
+      }
+
+      $('#cat-search').addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.q = e.target.value.trim();
+          fetchPage(true);
+        }, 250);
+      });
+
+      $('#cat-sort').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        fetchPage(true);
+      });
+
+      $('#cat-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        fetchPage(true);
+      });
+
+      $('#btn-show-more').addEventListener('click', () => {
+        if (!state.hasMore || state.loading) return;
+        state.page += 1;
+        fetchPage(false);
+      });
+
+      // Trial Modal
+      const openTrial = () => {
+        $('#tr-error').textContent = '';
+        $('#trial-modal').classList.remove('hidden');
+      };
+      $('#open-trial-nav').addEventListener('click', openTrial);
+      $('#trial-close').addEventListener('click', () => $('#trial-modal').classList.add('hidden'));
+      $('#cat-grid').addEventListener('click', (e) => {
+        if (e.target.closest('[data-sell-template]')) openTrial();
+      });
+
+      $('#trial-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#tr-error').textContent = '';
+        $('#tr-submit').disabled = true;
+        try {
+          const res = await fetch(`${apiOrigin}/api/auth/register-seller`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sellerName: $('#tr-name').value,
+              sellerDomain: $('#tr-domain').value,
+              whatsappNumber: $('#tr-wa').value,
+              email: $('#tr-email').value,
+              password: $('#tr-password').value
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || 'Gagal mendaftar seller.');
+          localStorage.setItem('admin_dashboard_token', data.token);
+          location.href = 'index.html';
+        } catch (err) {
+          $('#tr-error').textContent = err.message;
+        } finally {
+          $('#tr-submit').disabled = false;
+        }
+      });
+
+      fetchPage(true);
+    })();
+  </script>
+</body>
+</html>

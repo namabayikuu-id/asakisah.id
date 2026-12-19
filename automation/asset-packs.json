@@ -1,0 +1,35 @@
+{
+  "packs_root": "C:\\project\\test\\frontend\\assets\\template-packs",
+  "strategy": "quota_saver_v1",
+  "rule": "Generate ONLY 1 unique 9:16 Nano Banana hero-bg.jpg per template (no text, no watermark), and copy groom.jpg, bride.jpg, gallery-1.jpg, gallery-2.jpg from the best matching cultural pack below. If a new visual family (e.g., islami-elegan, modern-minimalis, floral-botanical, luxury-royal) does not exist yet in packs_root, generate its 4 pack portraits/gallery ONCE, save them into packs_root/<pack-name>/, and reuse them for all subsequent templates in that family.",
+  "packs": {
+    "jawa-keraton": {
+      "ready": true,
+      "matches": ["jawa", "solo", "jogja", "sunda", "cirebon", "madura", "banten", "kudus", "pekalongan", "banyuwangi", "betawi", "lasem"]
+    },
+    "bali-nusantara": {
+      "ready": true,
+      "matches": ["bali", "lombok", "sasak", "sumba", "flores", "timor", "toraja", "papua", "maluku", "minahasa", "ternate", "gorontalo", "dayak", "nias"]
+    },
+    "sumatra-melayu": {
+      "ready": true,
+      "matches": ["minang", "palembang", "melayu", "aceh", "lampung", "batak", "bugis", "makassar", "banjar", "jambi", "bengkulu", "bangka", "kutai", "sambas", "kendari", "palu"]
+    },
+    "tionghoa-imperial": {
+      "ready": true,
+      "matches": ["imlek", "chinese", "tionghoa", "dragon", "phoenix", "jade", "ming", "peony"]
+    },
+    "tionghoa-dynasty": {
+      "ready": true,
+      "matches": ["dynasty", "lantern", "oriental"]
+    },
+    "islami-elegan": {
+      "ready": false,
+      "matches": ["islami", "syari", "maroko", "andalusia", "madinah", "ramadhan", "khitan", "aqiqah"]
+    },
+    "floral-modern-luxury": {
+      "ready": false,
+      "matches": ["floral", "botanical", "garden", "sakura", "modern", "minimalis", "luxury", "royal", "gold", "velvet", "marble", "editorial", "ulang-tahun", "birthday"]
+    }
+  }
+}

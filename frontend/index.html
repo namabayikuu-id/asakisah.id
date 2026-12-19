@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Orvia Invitation · Platform Undangan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261209-05" />
+</head>
+<body>
+  <main id="login-view" class="login-layout">
+    <section class="brand-panel">
+      <p class="eyebrow">B2B2C Invitation Platform</p>
+      <h1>Satu platform template untuk semua seller &amp; klien.</h1>
+      <p>Master menyediakan katalog template. Seller menjual, mengedit di Design Studio, dan menerbitkan undangan untuk klien mereka.</p>
+    </section>
+    <section class="login-card">
+      <div class="mark">O</div>
+      <div class="auth-tabs">
+        <button type="button" id="auth-tab-login" class="active">Masuk</button>
+        <button type="button" id="auth-tab-register">Daftar Seller</button>
+      </div>
+      <div id="auth-login-pane">
+        <h2>Selamat datang</h2>
+        <p class="muted">Masuk ke Orvia Invitation.</p>
+        <form id="login-form">
+          <label>Email <input id="email" type="email" required autocomplete="email" /></label>
+          <label>Password <input id="password" type="password" required autocomplete="current-password" /></label>
+          <p id="login-error" class="form-error"></p>
+          <button type="submit">Masuk <span>→</span></button>
+        </form>
+      </div>
+      <div id="auth-register-pane" class="hidden">
+        <h2>Daftar Seller Baru</h2>
+        <p class="muted">Buka etalase undangan digital Anda sendiri (gratis uji coba 14 hari).</p>
+        <form id="register-seller-form">
+          <label>Nama Usaha / Brand <input id="reg-seller-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
+          <label>Slug / Domain Etalase <input id="reg-seller-domain" required placeholder="contoh: undangan-nusantara" /></label>
+          <label>No. WhatsApp Bisnis <input id="reg-seller-wa" type="tel" required placeholder="081234567890" /></label>
+          <label>Email Login <input id="reg-seller-email" type="email" required autocomplete="email" /></label>
+          <label>Password <input id="reg-seller-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" /></label>
+          <p id="register-error" class="form-error"></p>
+          <button type="submit">Daftar &amp; Masuk <span>→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <main id="dashboard-view" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="logo"><span class="mark">O</span> <span id="dashboard-label">Orvia Invitation</span></div>
+      <nav id="master-nav" class="hidden">
+        <a class="active" href="#master-overview" data-view="master-overview">Overview</a>
+        <a href="#users" data-view="users" data-permission="users.view">User management</a>
+        <a href="#roles" data-view="roles" data-permission="roles.view">Roles &amp; permissions</a>
+        <a href="#sellers" data-view="sellers" data-permission="sellers.view">Seller management</a>
+        <a href="#master-leads" data-view="master-leads" data-permission="sellers.view">Leads &amp; Landing Page</a>
+        <a href="#templates" data-view="templates" data-permission="templates.view">Template management</a>
+      </nav>
+      <nav id="seller-nav" class="hidden">
+        <a class="active" href="#seller-overview" data-view="seller-overview">Ringkasan</a>
+        <a href="#clients" data-view="clients">Manajemen klien</a>
+      </nav>
+      <button id="open-change-password" class="switch-dashboard" type="button" style="margin-top:auto">Ganti Password</button>
+      <button id="logout-button" class="logout" style="margin-top:.55rem">Keluar</button>
+    </aside>
+
+    <section class="content">
+      <header>
+        <div>
+          <p id="dashboard-eyebrow" class="eyebrow">Dashboard</p>
+          <h1>Halo, <span id="admin-name">Admin</span>.</h1>
+        </div>
+        <div id="system-status" class="status"><i></i> Sistem aktif</div>
+      </header>
+
+      <section id="master-overview-view" class="view-section"></section>
+
+      <section id="users-view" class="view-section hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Master dashboard</p>
+            <h2>User management</h2>
+            <p class="muted">Buat akun, tetapkan role, nonaktifkan akses, atau reset password.</p>
+          </div>
+          <button id="add-user-button" class="accent-button">Tambah user <span>+</span></button>
+        </div>
+        <article id="user-form-panel" class="panel user-form-panel hidden">
+          <div class="panel-title"><h2 id="user-form-title">Tambah user</h2><button id="close-user-form" class="icon-button">×</button></div>
+          <form id="user-form" class="user-form">
+            <input id="editing-user-id" type="hidden" />
+            <label>Nama<input id="user-display-name" required /></label>
+            <label>Email<input id="user-email" type="email" required /></label>
+            <label>Password<input id="user-password" type="password" minlength="8" /><small id="password-help">Wajib untuk user baru.</small></label>
+            <label>Role<select id="user-role" required></select></label>
+            <label class="switch-label"><input id="user-active" type="checkbox" checked /> Akun aktif</label>
+            <p id="user-form-error" class="form-error"></p>
+            <div class="form-actions">
+              <button id="cancel-user-form" type="button" class="secondary-button">Batal</button>
+              <button type="submit">Simpan <span>→</span></button>
+            </div>
+          </form>
+        </article>
+        <article class="panel table-panel">
+          <div class="panel-title"><h2>Daftar user</h2><span id="user-total">— user</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Sign in terakhir</th><th></th></tr></thead>
+              <tbody id="users-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section id="roles-view" class="view-section hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Master dashboard</p>
+            <h2>Roles &amp; permissions</h2>
+            <p class="muted">Role menentukan menu dan fitur yang dapat diakses tiap akun.</p>
+          </div>
+        </div>
+        <div id="role-cards" class="role-cards"></div>
+      </section>
+
+      <section id="sellers-view" class="view-section hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Master dashboard</p>
+            <h2>Seller management</h2>
+            <p class="muted">Kelola seller, domain, masa aktif, biaya langganan, etalase, dan invoice.</p>
+          </div>
+          <button id="add-seller-button" class="accent-button">Tambah seller <span>+</span></button>
+        </div>
+        <article id="seller-form-panel" class="panel user-form-panel hidden">
+          <div class="panel-title"><h2 id="seller-form-title">Tambah seller</h2><button id="close-seller-form" class="icon-button">×</button></div>
+          <form id="seller-form" class="user-form">
+            <input id="editing-seller-id" type="hidden" />
+            <label>Seller ID<input id="seller-code" required placeholder="SLR-001" /></label>
+            <label>Seller name<input id="seller-name" required placeholder="Nama bisnis" /></label>
+            <label>Seller email<input id="seller-email" type="email" required placeholder="owner@business.com" /></label>
+            <label>Seller domain<input id="seller-domain" required placeholder="business.com" /></label>
+            <label>Registered<input id="seller-registered" type="date" required /></label>
+            <label>Expiry date<input id="seller-expiry" type="date" required /></label>
+            <label>Biaya langganan (IDR)<input id="seller-billing-amount" type="number" min="0" required placeholder="2500000" /></label>
+            <label>Siklus tagihan<select id="seller-billing-cycle"><option value="yearly">Tahunan</option><option value="monthly">Bulanan</option></select></label>
+            <label>Status<select id="seller-status"><option value="active">Active</option><option value="suspended">Suspended</option><option value="expired">Expired</option></select></label>
+            <label>Catatan<textarea id="seller-notes" rows="2" placeholder="Opsional"></textarea></label>
+            <p id="seller-form-error" class="form-error"></p>
+            <div class="form-actions">
+              <button id="cancel-seller-form" type="button" class="secondary-button">Batal</button>
+              <button type="submit">Simpan seller <span>→</span></button>
+            </div>
+          </form>
+        </article>
+        <article class="panel table-panel">
+          <div class="panel-title"><h2>Daftar seller</h2><span id="seller-total">— seller</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Seller</th><th>Domain &amp; Klien</th><th>Expiry</th><th>Tagihan</th><th>Status</th><th></th></tr></thead>
+              <tbody id="sellers-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article id="seller-invoice-panel" class="panel invoice-panel hidden">
+          <div class="panel-title"><div><h2 id="seller-invoice-title">Invoice seller</h2><span id="seller-invoice-meta"></span></div><button id="close-seller-invoice" class="icon-button">×</button></div>
+          <div class="invoice-preview">
+            <p id="seller-invoice-summary"></p>
+            <div class="invoice-actions">
+              <button id="copy-seller-email" class="secondary-button">Salin teks email</button>
+              <a id="download-seller-pdf" class="download-button" target="_blank">Unduh PDF</a>
+            </div>
+            <label>Email siap kirim<textarea id="seller-email-text" rows="14" readonly></textarea></label>
+          </div>
+        </article>
+      </section>
+
+      <section id="seller-overview-view" class="view-section hidden">
+        <div class="stats">
+          <article><p>Klien aktif</p><strong id="client-count">—</strong><span>Total klien yang dikelola</span></article>
+          <article><p>Nilai pendapatan</p><strong id="revenue-total">—</strong><span>Nilai seluruh proyek</span></article>
+          <article><p>Undangan terpublikasi</p><strong id="deadline-count">—</strong><span id="deadline-caption">Deadline dekat: —</span></article>
+        </div>
+        <div class="panels">
+          <article class="panel"><div class="panel-title"><h2>Aktivitas terbaru</h2><span>Seller dashboard</span></div><ul id="seller-activity-list" class="activity-list"></ul></article>
+          <article class="panel"><div class="panel-title"><h2>Invoice terbuka</h2><span>Butuh tindak lanjut</span></div><div class="invoice-summary"><strong id="open-invoice-count">—</strong><span>draft, terkirim, atau terlambat</span></div></article>
+        </div>
+      </section>
+
+      <section id="clients-view" class="view-section hidden">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Seller dashboard</p>
+            <h2>Manajemen klien</h2>
+            <p class="muted">Pantau proyek undangan, harga jual, deadline, akses portal klien, dan invoice.</p>
+          </div>
+          <button id="add-client-button" class="accent-button">Tambah klien <span>+</span></button>
+        </div>
+        <article id="client-form-panel" class="panel user-form-panel hidden">
+          <div class="panel-title"><h2 id="client-form-title">Tambah klien</h2><button id="close-client-form" class="icon-button">×</button></div>
+          <form id="client-form" class="user-form">
+            <input id="editing-client-id" type="hidden" />
+            <label>Nama klien / Mempelai<input id="client-name" required placeholder="Contoh: Raka &amp; Dinda" /></label>
+            <label>ID klien<input id="client-code" required placeholder="CLN-001" /></label>
+            <label>Template undangan<select id="client-template" required><option value="">Pilih template</option></select></label>
+            <label>Harga jual / Pendapatan (IDR)<input id="client-revenue" type="number" min="0" required /></label>
+            <label>Status pembayaran<select id="client-payment-method"><option value="cash">Cash (Langsung Lunas)</option><option value="tempo">Tempo</option></select></label>
+            <label id="client-payment-due-field" class="hidden">Jatuh tempo pembayaran<input id="client-payment-due" type="date" /></label>
+            <label>Deadline pengerjaan<input id="client-deadline" type="date" required /></label>
+            <label>Status proyek<select id="client-status"><option value="active">Aktif</option><option value="on_hold">Ditunda</option><option value="completed">Selesai</option></select></label>
+            <p id="client-form-error" class="form-error"></p>
+            <div class="form-actions">
+              <button id="cancel-client-form" type="button" class="secondary-button">Batal</button>
+              <button type="submit">Simpan klien <span>→</span></button>
+            </div>
+          </form>
+        </article>
+        <article class="panel table-panel">
+          <div class="panel-title"><h2>Daftar klien</h2><span id="client-total">— klien</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Klien &amp; template</th><th>Pendapatan</th><th>Deadline</th><th>Invoice</th><th>Status</th><th></th></tr></thead>
+              <tbody id="clients-table"></tbody>
+            </table>
+          </div>
+        </article>
+        <article id="invoice-panel" class="panel invoice-panel hidden">
+          <div class="panel-title"><div><h2 id="invoice-client-name">Invoice klien</h2><span id="invoice-client-project"></span></div><button id="close-invoice-panel" class="icon-button">×</button></div>
+          <div id="invoice-list" class="invoice-list"></div>
+          <form id="invoice-form" class="invoice-form">
+            <h3>Buat invoice</h3>
+            <input id="invoice-client-id" type="hidden" />
+            <p class="muted">Nomor invoice dibuat otomatis saat disimpan.</p>
+            <label>Nilai invoice (IDR)<input id="invoice-amount" type="number" min="0" required /></label>
+            <label>Jatuh tempo<input id="invoice-due-date" type="date" /></label>
+            <label>Catatan<textarea id="invoice-notes" rows="2"></textarea></label>
+            <p id="invoice-form-error" class="form-error"></p>
+            <button type="submit">Simpan invoice <span>→</span></button>
+          </form>
+        </article>
+      </section>
+    </section>
+  </main>
+  <div id="change-password-modal" class="app-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="app-modal-card">
+      <div class="panel-title">
+        <div><h2>Ganti Password</h2><span>Berlaku untuk akun yang sedang login.</span></div>
+        <button id="close-change-password" class="icon-button" type="button">×</button>
+      </div>
+      <form id="change-password-form" class="invoice-form" style="margin-top:1rem">
+        <label>Password saat ini<input id="cpw-current" type="password" required autocomplete="current-password" /></label>
+        <label>Password baru<input id="cpw-new" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" /></label>
+        <label>Ulangi password baru<input id="cpw-confirm" type="password" required minlength="8" autocomplete="new-password" /></label>
+        <p id="cpw-status" class="form-error"></p>
+        <div class="form-actions">
+          <button id="cancel-change-password" type="button" class="secondary-button">Batal</button>
+          <button type="submit">Simpan Password <span>→</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="app.js?v=20261209-05"></script>
+</body>
+</html>

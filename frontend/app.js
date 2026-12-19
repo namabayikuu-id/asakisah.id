@@ -1,0 +1,3234 @@
+const API_ORIGIN = `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`;
+const API_URL = `${API_ORIGIN}/api`;
+
+const state = {
+  token: localStorage.getItem('admin_dashboard_token'),
+  profile: null,
+  sellerWorkspace: null,
+  dashboard: null,
+  users: [],
+  roles: [],
+  permissions: [],
+  sellers: [],
+  templates: [],
+  sellerCatalog: [],
+  sellerStorefront: null,
+  clientTemplates: [],
+  clients: [],
+  workspaceTasks: [],
+  workspaceCompleted: [],
+  activeGuestContext: null,
+  invoices: [],
+  invoiceDesign: null,
+  workspaceUploads: [],
+  clientPortal: null,
+  portalTemplates: [],
+  sellerTopups: [],
+  storefrontOrders: [],
+  checkoutTransactions: [],
+  sellerLeads: [],
+  sellerLeadsSummary: {},
+  masterPlatformReviews: [],
+  sellerClientReviews: [],
+  clientReviewState: { sellers: [], reviews: [] }
+};
+
+let sellerAccessTimer = null;
+let workspaceUploadType = null;
+let sellerRevenuePeriod = 'day';
+let sellerRevenueHistory = [];
+
+const $ = (selector) => document.querySelector(selector);
+const can = (permission) => state.profile?.permissions?.includes(permission);
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+})[char]);
+const money = (value, currency = 'IDR') => new Intl.NumberFormat('id-ID', {
+  style: 'currency', currency, maximumFractionDigits: 0
+}).format(Number(value || 0));
+
+const dateText = (value, withTime = false) => {
+  try {
+    if (!value) return 'Belum ada';
+    const raw = String(value);
+    const date = new Date(withTime || raw.includes('T') ? raw : `${raw}T00:00:00`);
+    if (Number.isNaN(date.valueOf())) return 'Tanggal tidak valid';
+    return new Intl.DateTimeFormat('id-ID', withTime ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' }).format(date);
+  } catch {
+    return 'Tanggal tidak valid';
+  }
+};
+
+const dateInputValue = (value) => {
+  if (!value) return '';
+  const match = String(value).match(/^\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : '';
+};
+
+const localToday = () => {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+};
+
+const statusText = (value) => ({
+  active: 'Aktif',
+  suspended: 'Dinonaktifkan',
+  expired: 'Kedaluwarsa',
+  on_hold: 'Ditunda',
+  completed: 'Selesai',
+  draft: 'Draft',
+  sent: 'Terkirim',
+  paid: 'Lunas',
+  overdue: 'Terlambat',
+  hadir: 'Hadir',
+  tidak_hadir: 'Tidak Hadir',
+  ragu: 'Masih Ragu'
+}[value] || value);
+
+async function copyText(message, feedbackEl = null, successText = 'Berhasil disalin!') {
+  try {
+    await navigator.clipboard.writeText(message);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = message;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  if (feedbackEl) {
+    feedbackEl.textContent = successText;
+    setTimeout(() => { if (feedbackEl) feedbackEl.textContent = ''; }, 2400);
+  } else {
+    alert(successText);
+  }
+}
+
+function buildPublicInvitationUrl(_templateSlug, publicSlug, guestName = '') {
+  const base = new URL(`/u/${encodeURIComponent(publicSlug)}`, API_ORIGIN);
+  if (guestName) base.searchParams.set('to', guestName);
+  return base.toString();
+}
+
+function templatePreviewHtml(t, titleText, subtitleHtml, extraStyle = '') {
+  const hasThumb = Boolean(t.thumbnail_url);
+  return `
+    <div class="template-preview ${hasThumb ? 'has-thumb' : ''}" style="${extraStyle}--template-primary:${escapeHtml(t.primary_color)};--template-accent:${escapeHtml(t.accent_color)};">
+      ${hasThumb ? `<img class="template-thumb-img" src="${escapeHtml(t.thumbnail_url)}" alt="${escapeHtml(titleText)}" loading="lazy" /><span class="template-thumb-scrim" aria-hidden="true"></span>` : ''}
+      <p>${escapeHtml(t.category)}</p>
+      <h3>${escapeHtml(titleText)}</h3>
+      <small>${subtitleHtml}</small>
+    </div>
+  `;
+}
+
+function parseBulkGuestsText(rawText) {
+  const knownSalutations = new Set(['bapak', 'ibu', 'bpk', 'bpk.', 'bapak/ibu/saudara/i', 'saudara/i', 'saudara', 'kak', 'mas', 'mbak', 'dr.', 'prof.', 'keluarga', 'kel.']);
+  const lines = String(rawText || '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const results = [];
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const delim = line.includes('\t') ? '\t' : (line.includes(';') ? ';' : ',');
+    const cols = line.split(delim).map((c) => c.trim().replace(/^["']|["']$/g, '').trim());
+    if (i === 0 && /^(sapaan|salutation|nama|name|guest)/i.test(cols[0])) continue;
+
+    let salutation = 'Bapak/Ibu/Saudara/i';
+    let guestName = '';
+    let phone = '';
+    let guestGroup = 'Umum';
+    let maxPax = 2;
+    let notes = '';
+
+    if (cols.length >= 2 && knownSalutations.has(cols[0].toLowerCase())) {
+      salutation = cols[0];
+      guestName = cols[1] || '';
+      phone = cols[2] || '';
+      guestGroup = cols[3] || 'Umum';
+      maxPax = Number(cols[4]) || 2;
+      notes = cols[5] || '';
+    } else {
+      guestName = cols[0] || '';
+      const rest = cols.slice(1);
+      for (const part of rest) {
+        if (!part) continue;
+        if (!phone && /^(\+?62|0)\d[\d\s-]{6,}$/.test(part)) {
+          phone = part;
+        } else if (/^\d{1,2}$/.test(part) && Number(part) >= 1 && Number(part) <= 20) {
+          maxPax = Number(part);
+        } else if (guestGroup === 'Umum') {
+          guestGroup = part;
+        } else {
+          notes = notes ? `${notes} ${part}` : part;
+        }
+      }
+    }
+
+    if (guestName) {
+      results.push({
+        salutation,
+        guestName: guestName.slice(0, 160),
+        phone,
+        guestGroup: guestGroup.slice(0, 80) || 'Umum',
+        maxPax: Math.max(1, Math.min(20, Math.round(maxPax) || 2)),
+        notes: notes.slice(0, 200)
+      });
+    }
+  }
+  return results;
+}
+
+function downloadCsvFile(filename, headers, rows) {
+  const escCsv = (val) => {
+    const s = String(val ?? '');
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const csv = [headers.map(escCsv).join(','), ...rows.map((r) => r.map(escCsv).join(','))].join('\r\n');
+  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildStorefrontUrl(identifier) {
+  const base = new URL('storefront.html', location.href);
+  base.searchParams.set('seller', identifier);
+  return base.toString();
+}
+
+async function api(path, options = {}) {
+  const response = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(state.token ? { Authorization: `Bearer ${state.token}` } : {}),
+      ...(options.headers || {})
+    }
+  });
+  const data = response.status === 204 ? null : await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data?.message || 'Terjadi kesalahan.');
+    error.status = response.status;
+    error.seller = data?.seller;
+    throw error;
+  }
+  return data;
+}
+
+// =============================================================================
+// NAVIGATION & ACCESS CONTROL
+// =============================================================================
+function sellerLocked() { return Boolean(state.sellerWorkspace?.is_locked); }
+
+function showSellerLock() {
+  ensureSellerLockUI();
+  const seller = state.sellerWorkspace || {};
+  $('#seller-nav').classList.add('hidden');
+  $('#system-status').classList.add('locked-status');
+  $('#system-status').innerHTML = '<i></i> Akses dinonaktifkan';
+  $('#seller-lock-expiry').textContent = seller.expiry_date
+    ? `Masa aktif berakhir ${dateText(seller.expiry_date)}.`
+    : 'Masa aktif seller tidak tersedia.';
+  $('#seller-lock-message').textContent = seller.effective_status === 'suspended'
+    ? 'Akun seller sedang dinonaktifkan oleh administrator. Hubungi administrator untuk mengaktifkan kembali akses.'
+    : 'Selesaikan pembayaran perpanjangan layanan. Setelah administrator mengubah status seller menjadi Active, seluruh fitur dapat digunakan kembali.';
+  showView('seller-locked');
+  if (!sellerAccessTimer) {
+    sellerAccessTimer = setInterval(async () => {
+      try {
+        const session = await api('/auth/me');
+        state.sellerWorkspace = session.sellerWorkspace;
+        if (!sellerLocked()) {
+          clearInterval(sellerAccessTimer);
+          sellerAccessTimer = null;
+          await setDashboard('seller');
+        }
+      } catch { /* normal auth handles expiry */ }
+    }, 15000);
+  }
+}
+
+function showError(error) {
+  console.error(error);
+  if (error.status === 423 && error.seller) {
+    state.sellerWorkspace = error.seller;
+    showSellerLock();
+    return;
+  }
+  alert(error.message);
+}
+
+function dashboardAccess(name) {
+  if (name === 'master') return can('users.view') || can('roles.view');
+  if (name === 'seller') return can('clients.view');
+  return can('client.portal.view');
+}
+
+function showView(view) {
+  document.querySelectorAll('.view-section').forEach((section) => section.classList.add('hidden'));
+  const target = $(`#${view}-view`);
+  if (!target) return;
+  target.classList.remove('hidden');
+  document.querySelectorAll('nav:not(.hidden) [data-view]').forEach((link) => {
+    link.classList.toggle('active', link.dataset.view === view);
+  });
+  if (view === 'users' || view === 'roles' || view === 'sellers' || view === 'templates' || view === 'master-leads') loadMasterData().catch(showError);
+  if (view === 'clients' || view === 'seller-overview') loadSellerData().catch(showError);
+  if (view === 'landingpages') loadSellerCatalog().catch(showError);
+  if (view === 'invoice-design') loadInvoiceDesign().catch(showError);
+  if (view === 'workspace') loadClientWorkspace().catch(showError);
+  if (view === 'client-overview' || view === 'client-orders') loadClientPortal().catch(showError);
+  if (view === 'client-templates') loadClientPortalTemplates().catch(showError);
+}
+
+async function setDashboard(name) {
+  if (!dashboardAccess(name)) return;
+  state.dashboard = name;
+  $('#master-nav').classList.toggle('hidden', name !== 'master');
+  $('#seller-nav').classList.toggle('hidden', name !== 'seller');
+  $('#client-nav').classList.toggle('hidden', name !== 'client');
+  $('#dashboard-label').textContent = name === 'master' ? 'Orvia Master' : name === 'seller' ? 'Orvia Seller' : 'Orvia Client';
+  $('#dashboard-eyebrow').textContent = name === 'master' ? 'Master dashboard' : name === 'seller' ? 'Seller dashboard' : 'Client dashboard';
+
+  if (name === 'master') {
+    if (sellerAccessTimer) { clearInterval(sellerAccessTimer); sellerAccessTimer = null; }
+    $('#system-status').classList.remove('locked-status');
+    $('#system-status').innerHTML = '<i></i> Sistem aktif';
+    await loadMasterData();
+    showView('master-overview');
+  } else if (name === 'client') {
+    if (sellerAccessTimer) { clearInterval(sellerAccessTimer); sellerAccessTimer = null; }
+    $('#system-status').classList.remove('locked-status');
+    $('#system-status').innerHTML = '<i></i> Portal aktif';
+    await loadClientPortal();
+    showView('client-overview');
+  } else if (sellerLocked()) {
+    showSellerLock();
+  } else {
+    $('#system-status').classList.remove('locked-status');
+    $('#system-status').innerHTML = '<i></i> Sistem aktif';
+    await loadSellerData();
+    showView('seller-overview');
+  }
+}
+
+// =============================================================================
+// MASTER DASHBOARD: FINANCE, USERS, ROLES, SELLERS, TEMPLATES
+// =============================================================================
+function ensureFinanceUI() {
+  const overview = $('#master-overview-view');
+  if (overview.dataset.ready) return;
+  overview.dataset.ready = 'true';
+  overview.innerHTML = `
+    <div class="stats finance-stats">
+      <article><p>Proyeksi pendapatan tahunan</p><strong id="finance-annual">—</strong><span>Akumulasi tagihan aktif seller</span></article>
+      <article><p>Jatuh tempo 30 hari</p><strong id="finance-due">—</strong><span id="finance-due-caption">Menunggu data seller</span></article>
+      <article><p>Seller &amp; Undangan</p><strong id="finance-sellers">—</strong><span id="finance-platform-caption">Template &amp; undangan terpublikasi</span></article>
+    </div>
+    <div class="panels finance-panels">
+      <article class="panel finance-chart-panel">
+        <div class="panel-title"><div><h2>Proyeksi pendapatan 6 bulan</h2><span>Tagihan bulanan dan tahunan berdasarkan expiry seller</span></div><span>Dalam IDR</span></div>
+        <div id="finance-chart" class="finance-chart-bars"></div>
+        <div class="finance-legend"><span><i class="monthly-key"></i>Bulanan</span><span><i class="yearly-key"></i>Tahunan</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><div><h2>Tagihan mendatang</h2><span>Seller dengan expiry terdekat</span></div><span>30 hari</span></div>
+        <ul id="finance-upcoming" class="activity-list"></ul>
+      </article>
+    </div>
+  `;
+}
+
+function renderFinance(data) {
+  ensureFinanceUI();
+  const summary = data.summary || {};
+  const projection = data.projection || [];
+  const upcoming = data.upcoming || [];
+  $('#finance-annual').textContent = money(summary.annual_projection);
+  $('#finance-due').textContent = money(summary.due_30_days);
+  $('#finance-sellers').textContent = `${summary.active_sellers || 0} seller`;
+  $('#finance-due-caption').textContent = `${summary.due_sellers || 0} seller jatuh tempo dalam 30 hari`;
+  $('#finance-platform-caption').textContent = `${summary.published_templates || 0} template · ${summary.published_invitations || 0} undangan publik`;
+
+  const highest = Math.max(1, ...projection.map((row) => Number(row.monthly_total || 0) + Number(row.yearly_total || 0)));
+  $('#finance-chart').innerHTML = projection.length ? projection.map((row) => {
+    const monthly = Number(row.monthly_total || 0);
+    const yearly = Number(row.yearly_total || 0);
+    const total = monthly + yearly;
+    const monthlyHeight = total ? Math.max(4, (monthly / highest) * 170) : 0;
+    const yearlyHeight = total ? Math.max(4, (yearly / highest) * 170) : 0;
+    return `<div class="finance-bar-group"><div class="finance-bar-stack" title="${escapeHtml(row.month_label)}: ${money(total)}"><i class="finance-bar-monthly" style="height:${monthlyHeight}px"></i><i class="finance-bar-yearly" style="height:${yearlyHeight}px"></i></div><strong>${escapeHtml(row.month_label)}</strong><small>${total ? money(total) : '—'}</small></div>`;
+  }).join('') : '<p class="muted">Belum ada proyeksi tagihan.</p>';
+
+  $('#finance-upcoming').innerHTML = upcoming.length
+    ? upcoming.map((seller) => `<li><div><strong>${escapeHtml(seller.seller_name)}</strong><small>${escapeHtml(seller.seller_domain)} · Expiry ${dateText(seller.expiry_date)}</small></div><div class="finance-upcoming-value"><strong>${money(seller.billing_amount, seller.billing_currency)}</strong><small>${seller.days_remaining >= 0 ? `${seller.days_remaining} hari lagi` : `${Math.abs(seller.days_remaining)} hari terlambat`}</small></div></li>`).join('')
+    : '<li class="muted">Tidak ada tagihan seller yang jatuh tempo dalam 30 hari.</li>';
+}
+
+function ensureRoleUI() {
+  if ($('#role-editor-panel')) return;
+  $('#role-cards').insertAdjacentHTML('afterend', '<article id="role-editor-panel" class="panel invoice-panel hidden"><div class="panel-title"><div><h2 id="role-editor-title">Role permissions</h2><span>Master Administrator selalu memiliki semua permission.</span></div><button id="close-role-editor" class="icon-button">×</button></div><form id="role-permission-form" class="permission-editor"><input id="editing-role-id" type="hidden" /><div id="permission-checkboxes" class="permission-checkboxes"></div><button type="submit">Simpan permission <span>→</span></button></form><div class="custom-permission"><h3>Custom permission</h3><form id="custom-permission-form" class="user-form"><label>Key<input id="custom-permission-key" placeholder="reports.export" /></label><label>Label<input id="custom-permission-label" placeholder="Export reports" /></label><label>Area<input id="custom-permission-area" placeholder="Reports" /></label><div class="form-actions"><button type="submit">Tambah permission <span>→</span></button></div></form><ul id="custom-permission-list" class="activity-list"></ul></div></article>');
+}
+
+function renderRoles() {
+  $('#role-cards').innerHTML = state.roles.map((role) => `<article class="role-card"><h3>${escapeHtml(role.name)}</h3><p>${escapeHtml(role.description)}</p><div class="permission-list">${role.permissions.map((p) => `<span>${escapeHtml(p)}</span>`).join('')}</div>${can('roles.manage') ? `<button class="table-action" style="margin-top:.85rem" data-manage-role="${role.id}">Kelola permission</button>` : ''}</article>`).join('');
+}
+
+function renderCustomPermissions() {
+  if (!$('#custom-permission-list')) return;
+  const customs = state.permissions.filter((p) => !p.is_system);
+  $('#custom-permission-list').innerHTML = customs.length
+    ? customs.map((p) => `<li><div><strong>${escapeHtml(p.permission_key)}</strong><small>${escapeHtml(p.label)} · ${escapeHtml(p.area)}</small></div><div><button class="table-action" data-edit-permission="${p.id}">Edit</button> <button class="table-action danger-action" data-delete-permission="${p.id}">Hapus</button></div></li>`).join('')
+    : '<li class="muted">Belum ada custom permission.</li>';
+}
+
+function openRoleEditor(role) {
+  ensureRoleUI();
+  $('#editing-role-id').value = role.id;
+  $('#role-editor-title').textContent = `Permission · ${role.name}`;
+  $('#permission-checkboxes').innerHTML = state.permissions.map((p) => `<label class="permission-check"><input type="checkbox" value="${escapeHtml(p.permission_key)}" ${role.permissions.includes(p.permission_key) ? 'checked' : ''} ${role.role_key === 'master_admin' ? 'disabled' : ''} /> <span><strong>${escapeHtml(p.label)}</strong><small>${escapeHtml(p.permission_key)} · ${escapeHtml(p.area)}</small></span></label>`).join('');
+  renderCustomPermissions();
+  $('#role-editor-panel').classList.remove('hidden');
+}
+
+function roleOptions(selected = '') {
+  $('#user-role').innerHTML = state.roles.map((role) => `<option value="${role.id}" ${role.role_key === selected ? 'selected' : ''}>${escapeHtml(role.name)}</option>`).join('');
+}
+
+function renderUsers() {
+  $('#user-total').textContent = `${state.users.length} user`;
+  $('#users-table').innerHTML = state.users.map((user) => {
+    const active = user.effective_is_active ?? user.is_active;
+    const note = user.status_reason === 'seller_expired' ? 'Seller expired' : user.status_reason === 'seller_suspended' ? 'Seller suspended' : '';
+    return `<tr><td><strong>${escapeHtml(user.display_name)}</strong><small>${escapeHtml(user.email)}</small></td><td>${escapeHtml(user.roles.join(', ') || 'No role')}</td><td><span class="status-pill ${active ? 'active' : 'disabled'}">${active ? 'Aktif' : 'Nonaktif'}</span>${note ? `<small>${note}</small>` : ''}</td><td>${dateText(user.last_login_at, true)}</td><td>${can('users.manage') ? `<button class="table-action" data-edit-user="${user.id}">Edit</button>` : ''}</td></tr>`;
+  }).join('');
+}
+
+function openUserForm(user = null) {
+  $('#user-form').reset();
+  $('#editing-user-id').value = user?.id || '';
+  $('#user-form-title').textContent = user ? `Edit ${user.display_name}` : 'Tambah user';
+  $('#user-display-name').value = user?.display_name || '';
+  $('#user-email').value = user?.email || '';
+  $('#user-email').disabled = Boolean(user);
+  $('#user-password').required = !user;
+  $('#password-help').textContent = user ? 'Kosongkan jika password tidak diubah.' : 'Wajib untuk user baru.';
+  $('#user-active').checked = user?.is_active ?? true;
+  $('#user-active').disabled = user?.id === state.profile.id;
+  roleOptions(user?.role_keys?.[0]);
+  $('#user-role').disabled = user?.id === state.profile.id;
+  $('#user-form-error').textContent = '';
+  $('#user-form-panel').classList.remove('hidden');
+}
+
+function ensureTemplateUI() {
+  if ($('#templates-view')) return;
+  $('#sellers-view').insertAdjacentHTML('afterend', `
+    <section id="templates-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Master dashboard</p>
+          <h2>Template management</h2>
+          <p class="muted">Kelola katalog master template undangan digital. Semua template yang tersedia dapat diedit langsung melalui Design Studio.</p>
+        </div>
+        <button id="add-template-button" class="accent-button">Tambah template <span>+</span></button>
+      </div>
+      <div class="template-toolbar">
+        <input id="template-search" placeholder="Cari nama atau slug template" />
+        <select id="template-category-filter">
+          <option value="">Semua kategori</option>
+          <option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option>
+        </select>
+        <select id="template-status-filter">
+          <option value="">Semua status</option>
+          <option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option>
+        </select>
+        <span id="template-total" class="muted"></span>
+      </div>
+      <article id="template-form-panel" class="panel user-form-panel hidden">
+        <div class="panel-title"><h2 id="template-form-title">Tambah template</h2><button id="close-template-form" class="icon-button">×</button></div>
+        <form id="template-form" class="user-form">
+          <input id="editing-template-id" type="hidden" />
+          <label>Template key<input id="template-key" required placeholder="ETERNAL-BLOOM" /></label>
+          <label>Nama template<input id="template-name" required placeholder="Eternal Bloom" /></label>
+          <label>Slug URL<input id="template-slug" required placeholder="eternal-bloom" /></label>
+          <label>Kategori<select id="template-category"><option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option></select></label>
+          <label>Harga rekomendasi dasar (IDR)<input id="template-base-price" type="number" min="0" value="150000" required /></label>
+          <label>Pasangan font<input id="template-font-pair" required placeholder="Cormorant Garamond + Manrope" /></label>
+          <label>Primary color<input id="template-primary" type="color" value="#40263b" /></label>
+          <label>Accent color<input id="template-accent" type="color" value="#f5c8dc" /></label>
+          <label>Status<select id="template-status"><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+          <label class="switch-label"><input id="template-featured" type="checkbox" /> Tampilkan sebagai unggulan</label>
+          <label style="grid-column:1/-1">Deskripsi<textarea id="template-description" rows="3" placeholder="Karakter dan penggunaan template"></textarea></label>
+          <p id="template-form-error" class="form-error"></p>
+          <div class="form-actions">
+            <button id="cancel-template-form" type="button" class="secondary-button">Batal</button>
+            <button type="submit">Simpan template <span>→</span></button>
+          </div>
+        </form>
+      </article>
+      <div id="template-grid" class="template-grid"></div>
+    </section>
+  `);
+}
+
+function templateStatus(value) { return ({ published: 'Published', draft: 'Draft', archived: 'Archived' }[value] || value); }
+
+function renderInvitationTemplates() {
+  if (!$('#template-grid')) return;
+  const search = ($('#template-search')?.value || '').trim().toLowerCase();
+  const category = $('#template-category-filter')?.value || '';
+  const status = $('#template-status-filter')?.value || '';
+  const templates = state.templates.filter((t) =>
+    (!search || `${t.name} ${t.slug} ${t.template_key}`.toLowerCase().includes(search))
+    && (!category || t.category === category)
+    && (!status || t.status === status)
+  );
+  $('#template-total').textContent = `${templates.length} dari ${state.templates.length} template`;
+  $('#template-grid').innerHTML = templates.length ? templates.map((t) => {
+    const url = `templates/${encodeURIComponent(t.slug)}/index.html`;
+    return `
+      <article class="template-card">
+        ${templatePreviewHtml(t, t.name, `${money(t.base_price || 0)} · ${t.usage_count || 0} klien`)}
+        <div class="template-card-body">
+          <div>
+            <h3>${escapeHtml(t.name)} ${t.is_featured ? '<span class="template-featured">Unggulan</span>' : ''}</h3>
+            <p>${escapeHtml(t.description || 'Belum ada deskripsi.')}</p>
+          </div>
+          <div class="template-meta">
+            <span>${escapeHtml(t.slug)}</span>
+            <span class="status-pill ${t.status === 'published' ? 'active' : 'disabled'}">${templateStatus(t.status)}</span>
+          </div>
+          <div class="template-actions" style="flex-wrap:wrap">
+            ${t.has_files ? `<a class="table-action template-preview-link" href="${url}" target="_blank" rel="noopener">Preview</a>` : ''}
+            ${t.has_files && can('templates.manage') ? `<a class="table-action primary-action template-preview-link" href="${url}?edit=1">Design Studio</a>` : ''}
+            ${can('templates.manage') ? `<button class="table-action" data-edit-template-meta="${t.id}">Info</button><button class="table-action danger-action" data-delete-template="${t.id}">Hapus</button>` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('') : '<p class="muted">Template tidak ditemukan.</p>';
+}
+
+function openTemplateForm(template = null) {
+  $('#template-form').reset();
+  $('#editing-template-id').value = template?.id || '';
+  $('#template-form-title').textContent = template ? `Edit info · ${template.name}` : 'Tambah template';
+  $('#template-key').value = template?.template_key || '';
+  $('#template-name').value = template?.name || '';
+  $('#template-slug').value = template?.slug || '';
+  $('#template-category').value = template?.category || 'Tradisional';
+  $('#template-base-price').value = template?.base_price ?? 150000;
+  $('#template-primary').value = template?.primary_color || '#40263b';
+  $('#template-accent').value = template?.accent_color || '#f5c8dc';
+  $('#template-font-pair').value = template?.font_pair || '';
+  $('#template-status').value = template?.status || 'published';
+  $('#template-featured').checked = template?.is_featured || false;
+  $('#template-description').value = template?.description || '';
+  $('#template-form-error').textContent = '';
+  $('#template-form-panel').classList.remove('hidden');
+}
+
+function ensureSellerRevenueUI() {
+  if (!$('#seller-login-password')) {
+    $('#seller-email').closest('label').insertAdjacentHTML('afterend', '<label>Password login seller<input id="seller-login-password" type="password" minlength="8" placeholder="Minimal 8 karakter" /><small id="seller-login-password-help">Wajib saat membuat seller baru.</small></label>');
+  }
+  if (!$('#seller-revenue-amount')) {
+    $('#seller-billing-amount').closest('label').insertAdjacentHTML('afterend', '<label>Target / Pendapatan tercatat (IDR)<input id="seller-revenue-amount" type="number" min="0" value="0" required placeholder="15000000" /></label>');
+  }
+  if (!$('#seller-preview-view')) {
+    $('#sellers-view').insertAdjacentHTML('afterend', '<section id="seller-preview-view" class="view-section hidden"><div class="section-heading"><div><p class="eyebrow">Seller dashboard preview</p><h2 id="seller-preview-name">Seller</h2><p id="seller-preview-domain" class="muted"></p></div><button id="back-to-sellers" class="secondary-button">← Kembali ke Seller Management</button></div><div class="stats"><article><p>Pendapatan seller</p><strong id="preview-revenue">—</strong><span>Nilai pendapatan tercatat</span></article><article><p>Proyek klien</p><strong id="preview-project-revenue">—</strong><span>Nilai total proyek klien</span></article><article><p>Klien</p><strong id="preview-client-count">—</strong><span id="preview-deadlines">Deadline dekat: —</span></article></div><div class="panels"><article class="panel"><div class="panel-title"><h2>Klien seller</h2><span>Proyek terbaru</span></div><ul id="preview-clients" class="activity-list"></ul></article><article class="panel"><div class="panel-title"><h2>Invoice seller</h2><span>Riwayat tagihan</span></div><ul id="preview-invoices" class="activity-list"></ul></article></div></section>');
+  }
+}
+
+function ensureSellerLockUI() {
+  if ($('#seller-locked-view')) return;
+  $('#seller-overview-view').insertAdjacentHTML('afterend', '<section id="seller-locked-view" class="view-section hidden"><article class="seller-lock-panel"><p class="eyebrow">Akses sementara dinonaktifkan</p><h2>Perpanjangan layanan diperlukan</h2><p id="seller-lock-expiry" class="seller-lock-expiry"></p><p id="seller-lock-message" class="muted"></p><div class="seller-lock-note">Pengelolaan klien, katalog template, workspace, dan invoice akan tersedia kembali setelah status seller diubah menjadi <strong>Active</strong> oleh administrator.</div></article></section>');
+}
+
+function showSellerDashboard(data) {
+  const { seller, stats, clients, invoices } = data;
+  document.querySelectorAll('.view-section').forEach((section) => section.classList.add('hidden'));
+  $('#seller-preview-view').classList.remove('hidden');
+  $('#seller-preview-name').textContent = seller.seller_name;
+  $('#seller-preview-domain').textContent = `${seller.seller_domain} · ${seller.seller_email}`;
+  $('#preview-revenue').textContent = money(seller.revenue_amount, seller.billing_currency);
+  $('#preview-project-revenue').textContent = money(stats.project_revenue, seller.billing_currency);
+  $('#preview-client-count').textContent = stats.clients;
+  $('#preview-deadlines').textContent = `Deadline dekat: ${stats.upcoming_deadlines}`;
+  $('#preview-clients').innerHTML = clients.length
+    ? clients.map((c) => `<li><div><strong>${escapeHtml(c.company_name)}</strong><small>${escapeHtml(c.project_name)} · ${dateText(c.deadline)}</small></div><span>${money(c.revenue, c.currency)}</span></li>`).join('')
+    : '<li class="muted">Belum ada klien yang terhubung ke seller ini.</li>';
+  $('#preview-invoices').innerHTML = invoices.length
+    ? invoices.map((i) => `<li><div><strong>${escapeHtml(i.invoice_number)}</strong><small>${dateText(i.issued_at, true)} · jatuh tempo ${dateText(i.due_date)}</small></div><span class="status-pill ${i.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(statusText(i.status))}</span></li>`).join('')
+    : '<li class="muted">Belum ada invoice.</li>';
+}
+
+function renderSellers() {
+  $('#seller-total').textContent = `${state.sellers.length} seller`;
+  $('#sellers-table').innerHTML = state.sellers.map((seller) => `
+    <tr>
+      <td><strong>${escapeHtml(seller.seller_name)}</strong><small>${escapeHtml(seller.seller_id)} · ${escapeHtml(seller.seller_email)}</small></td>
+      <td>${escapeHtml(seller.seller_domain)}<small>${seller.client_count || 0} klien · ${seller.published_count || 0} publik · Omzet ${money(seller.realized_client_revenue || 0)}</small></td>
+      <td>${dateText(seller.expiry_date)}<small>Terdaftar ${dateText(seller.registered_on)}</small></td>
+      <td>${money(seller.billing_amount, seller.billing_currency)}<small>${seller.billing_cycle === 'monthly' ? 'Bulanan' : 'Tahunan'}</small></td>
+      <td><span class="status-pill ${seller.effective_status === 'active' ? 'active' : 'disabled'}">${escapeHtml(statusText(seller.effective_status))}</span></td>
+      <td>
+        <button class="table-action" data-open-seller="${seller.id}">Buka Seller</button>
+        <a class="table-action template-preview-link" href="${escapeHtml(buildStorefrontUrl(seller.seller_domain))}" target="_blank" rel="noopener">Etalase ↗</a>
+        ${can('seller_invoices.manage') ? ` <button class="table-action" data-generate-seller-invoice="${seller.id}">Invoice</button>${seller.effective_status === 'expired' && seller.open_invoice_id ? ` <button class="table-action lime-action" data-confirm-seller-payment="${seller.open_invoice_id}">Konfirmasi bayar</button>` : ''}` : ''}
+        ${can('sellers.manage') ? ` <button class="table-action" data-edit-seller="${seller.id}">Edit</button> <button class="table-action danger-action" data-delete-seller="${seller.id}">Hapus</button>` : ''}
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" class="muted">Belum ada seller.</td></tr>';
+}
+
+function openSellerForm(seller = null) {
+  $('#seller-form').reset();
+  $('#editing-seller-id').value = seller?.id || '';
+  $('#seller-form-title').textContent = seller ? `Edit ${seller.seller_name}` : 'Tambah seller';
+  $('#seller-code').value = seller?.seller_id || '';
+  $('#seller-name').value = seller?.seller_name || '';
+  $('#seller-email').value = seller?.seller_email || '';
+  $('#seller-domain').value = seller?.seller_domain || '';
+  $('#seller-login-password').value = '';
+  $('#seller-login-password').required = !seller || !seller?.admin_id;
+  $('#seller-login-password-help').textContent = !seller
+    ? 'Wajib saat membuat seller baru.'
+    : seller.admin_id
+      ? 'Akun login sudah terhubung; password diubah dari User Management.'
+      : 'Seller lama belum memiliki akun login. Isi password untuk membuat akun Seller.';
+  $('#seller-registered').value = dateInputValue(seller?.registered_on) || localToday();
+  $('#seller-expiry').value = dateInputValue(seller?.expiry_date);
+  $('#seller-billing-amount').value = seller?.billing_amount ?? '';
+  $('#seller-revenue-amount').value = seller?.revenue_amount ?? 0;
+  $('#seller-billing-cycle').value = seller?.billing_cycle || 'yearly';
+  $('#seller-status').value = seller?.effective_status || seller?.status || 'active';
+  $('#seller-status').dataset.initialStatus = seller?.effective_status || seller?.status || 'active';
+  $('#seller-notes').value = seller?.notes || '';
+  $('#seller-form-error').textContent = '';
+  $('#seller-form-panel').classList.remove('hidden');
+}
+
+function showSellerInvoice(data) {
+  const { invoice, seller } = data;
+  $('#seller-invoice-title').textContent = `Invoice · ${invoice.invoice_number}`;
+  $('#seller-invoice-meta').textContent = `${seller.seller_name} · ${seller.seller_domain}`;
+  const duration = invoice.days_remaining >= 0 ? `${invoice.days_remaining} hari tersisa` : `${Math.abs(invoice.days_remaining)} hari terlambat`;
+  $('#seller-invoice-summary').textContent = `Masa aktif berakhir ${dateText(invoice.expiry_date)} (${duration}). Tagihan jatuh tempo: ${money(invoice.amount, invoice.currency)}.`;
+  $('#seller-email-text').value = invoice.email_text;
+  $('#download-seller-pdf').href = '#';
+  $('#download-seller-pdf').dataset.invoiceId = invoice.id;
+  $('#seller-invoice-panel').classList.remove('hidden');
+}
+
+function ensureMasterLeadsUI() {
+  if ($('#master-leads-view')) return;
+  $('#sellers-view').insertAdjacentHTML('afterend', `
+    <section id="master-leads-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Master dashboard · Akuisisi Seller B2B</p>
+          <h2>Leads &amp; Landing Page Utama</h2>
+          <p class="muted">Bagikan landing page utama untuk menjaring calon seller baru, pantau prospek masuk, dan konversi jadi akun seller dalam 1 klik.</p>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button id="copy-main-landing-link" type="button" class="secondary-button">Salin Link Landing Page</button>
+          <a id="open-main-landing-link" class="accent-button template-preview-link" style="padding:.85rem 1rem;border-radius:10px;font-weight:700" href="landing.html" target="_blank" rel="noopener">Buka Landing Page ↗</a>
+        </div>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <article><p>Total Leads</p><strong id="lead-stat-total">0</strong><span>Semua prospek masuk</span></article>
+        <article><p>Baru Masuk</p><strong id="lead-stat-new">0</strong><span>Perlu segera dihubungi</span></article>
+        <article><p>Dalam Follow-up</p><strong id="lead-stat-followup">0</strong><span>Dihubungi / potensial</span></article>
+        <article><p>Jadi Seller Aktif</p><strong id="lead-stat-converted">0</strong><span>Berhasil closing</span></article>
+      </div>
+      <div class="template-toolbar" style="margin-top:1rem">
+        <input id="lead-search" type="search" placeholder="Cari nama, usaha, WhatsApp, atau sumber UTM..." />
+        <select id="lead-status-filter">
+          <option value="">Semua status</option>
+          <option value="new">Baru Masuk</option>
+          <option value="contacted">Sudah Dihubungi</option>
+          <option value="qualified">Potensial / Siap Closing</option>
+          <option value="converted">Converted (Jadi Seller)</option>
+          <option value="lost">Tidak Lanjut</option>
+        </select>
+      </div>
+      <article class="panel table-panel">
+        <div class="panel-title"><h2>Daftar Leads Calon Seller</h2><span id="lead-total-caption">0 lead</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Prospek &amp; Usaha</th><th>Paket &amp; Target</th><th>Kontak &amp; Sumber</th><th>Status</th><th></th></tr></thead>
+            <tbody id="master-leads-table"></tbody>
+          </table>
+        </div>
+      </article>
+      <article id="master-platform-reviews-panel" class="panel seller-topup-panel">
+        <div class="panel-title"><div><h2>Review Partner Seller (Tampil di Landing Page Orvia Invitation)</h2><span>Moderasi ulasan seller yang ditampilkan di halaman utama.</span></div></div>
+        <div id="master-platform-reviews-list"></div>
+      </article>
+    </section>
+  `);
+}
+
+function renderMasterLeads() {
+  if (!$('#master-leads-table')) return;
+  const s = state.sellerLeadsSummary || {};
+  $('#lead-stat-total').textContent = s.total || 0;
+  $('#lead-stat-new').textContent = s.new_count || 0;
+  $('#lead-stat-followup').textContent = s.active_followup || 0;
+  $('#lead-stat-converted').textContent = s.converted_count || 0;
+
+  const q = ($('#lead-search')?.value || '').trim().toLowerCase();
+  const st = $('#lead-status-filter')?.value || '';
+  const list = (state.sellerLeads || []).filter((l) =>
+    (!q || `${l.full_name} ${l.business_name} ${l.whatsapp_number} ${l.email || ''} ${l.source}`.toLowerCase().includes(q))
+    && (!st || l.status === st)
+  );
+  $('#lead-total-caption').textContent = `${list.length} dari ${(state.sellerLeads || []).length} lead`;
+  const planLabels = { trial: 'Trial 14 Hari', monthly: 'Starter Bulanan', yearly: 'Partner Tahunan', enterprise: 'Agency / Custom' };
+
+  $('#master-leads-table').innerHTML = list.length ? list.map((l) => {
+    const waText = encodeURIComponent(`Halo Kak ${l.full_name} dari ${l.business_name}, terima kasih sudah mendaftar minat partner seller di Orvia Invitation (${planLabels[l.plan_interest] || l.plan_interest}). Apakah ada waktu 5 menit untuk kami bantu aktivasi akun & demo etalasenya?`);
+    const isConverted = l.status === 'converted';
+    return `
+      <tr>
+        <td>
+          <strong>${escapeHtml(l.business_name)}</strong>
+          <small style="display:block;color:#667085">${escapeHtml(l.full_name)}${l.notes ? ` · "${escapeHtml(l.notes)}"` : ''}</small>
+        </td>
+        <td>
+          <strong>${escapeHtml(planLabels[l.plan_interest] || l.plan_interest)}</strong>
+          <small style="display:block;color:#667085">Target: ${escapeHtml(l.estimated_monthly_clients || '-')} klien/bln</small>
+        </td>
+        <td>
+          <strong>+${escapeHtml(l.whatsapp_number)}</strong>
+          <small style="display:block;color:#667085">${escapeHtml(l.email || '-')} · ${escapeHtml(l.source || 'landing_page')} · ${dateText(l.created_at, true)}</small>
+        </td>
+        <td>
+          ${isConverted
+            ? `<span class="status-pill active">Seller · ${escapeHtml(l.converted_seller_code || 'Aktif')}</span>`
+            : `<select class="lead-status-select" data-lead-status="${l.id}" style="padding:.35rem .5rem;font-size:.76rem;border-radius:8px;border:1px solid #d4d8e0">
+                <option value="new" ${l.status === 'new' ? 'selected' : ''}>Baru Masuk</option>
+                <option value="contacted" ${l.status === 'contacted' ? 'selected' : ''}>Dihubungi</option>
+                <option value="qualified" ${l.status === 'qualified' ? 'selected' : ''}>Potensial</option>
+                <option value="lost" ${l.status === 'lost' ? 'selected' : ''}>Tidak Lanjut</option>
+              </select>`}
+        </td>
+        <td style="white-space:nowrap">
+          <a class="table-action wa-action template-preview-link" href="https://wa.me/${encodeURIComponent(l.whatsapp_number)}?text=${waText}" target="_blank" rel="noopener">Follow-up WA</a>
+          ${!isConverted && can('sellers.manage') ? `<button type="button" class="table-action primary-action" data-convert-lead="${l.id}">Jadikan Seller</button>` : ''}
+          ${can('sellers.manage') ? `<button type="button" class="table-action danger-action" data-delete-lead="${l.id}">Hapus</button>` : ''}
+        </td>
+      </tr>
+    `;
+  }).join('') : '<tr><td colspan="5" class="muted">Belum ada leads masuk. Bagikan link Landing Page Utama untuk mulai menjaring calon seller!</td></tr>';
+}
+
+function renderMasterPlatformReviews() {
+  const el = $('#master-platform-reviews-list');
+  if (!el) return;
+  const list = state.masterPlatformReviews || [];
+  el.innerHTML = list.length ? list.map((r) => `
+    <div class="sf-order-row">
+      <div>
+        <strong>${escapeHtml(r.author_name)} <span style="color:#d97706">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span> <span class="status-pill ${r.is_published ? 'active' : 'disabled'}">${r.is_published ? 'Tampil' : 'Disembunyikan'}</span></strong>
+        <small style="display:block;color:#667085;margin-top:.2rem">${escapeHtml(r.author_role || 'Partner Seller')} · ${dateText(r.updated_at || r.created_at, true)}</small>
+        <p style="margin:.35rem 0 0;font-size:.82rem;color:#334155">"${escapeHtml(r.comment)}"</p>
+      </div>
+      ${can('sellers.manage') ? `<button type="button" class="table-action" data-toggle-master-review="${r.id}" data-next-pub="${r.is_published ? '0' : '1'}">${r.is_published ? 'Sembunyikan' : 'Tampilkan'}</button>` : ''}
+    </div>
+  `).join('') : '<p class="muted" style="margin:1rem 0 0">Belum ada review masuk dari seller.</p>';
+}
+
+async function loadMasterData() {
+  const requests = [];
+  if (can('sellers.view')) {
+    requests.push(api('/master/finance').then(renderFinance));
+    requests.push(api('/master/seller-leads').then((data) => {
+      state.sellerLeads = data.leads || [];
+      state.sellerLeadsSummary = data.summary || {};
+      renderMasterLeads();
+    }).catch(() => {}));
+    requests.push(api('/master/platform-reviews').then((data) => {
+      state.masterPlatformReviews = data.reviews || [];
+      renderMasterPlatformReviews();
+    }).catch(() => {}));
+  }
+  if (can('users.view')) requests.push(api('/users').then((data) => { state.users = data.users; renderUsers(); }));
+  if (can('roles.view')) {
+    requests.push(Promise.all([api('/roles'), api('/permissions')]).then(([roleData, permData]) => {
+      state.roles = roleData.roles;
+      state.permissions = permData.permissions;
+      renderRoles();
+      roleOptions();
+      if ($('#role-editor-panel')) renderCustomPermissions();
+    }));
+  }
+  if (can('sellers.view')) requests.push(api('/sellers').then((data) => { state.sellers = data.sellers; renderSellers(); }));
+  if (can('templates.view')) requests.push(api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }));
+  await Promise.all(requests);
+  $('#add-user-button').classList.toggle('hidden', !can('users.manage'));
+  $('#add-seller-button').classList.toggle('hidden', !can('sellers.manage'));
+}
+
+// =============================================================================
+// SELLER DASHBOARD: OVERVIEW, CLIENTS, CATALOG/STOREFRONT, WORKSPACE, GUESTS
+// =============================================================================
+function ensureSellerOverviewExtras() {
+  if ($('#seller-revenue-chart')) return;
+  $('#seller-overview-view').insertAdjacentHTML('beforeend', `
+    <div class="panels seller-insight-panels">
+      <article class="panel seller-revenue-panel">
+        <div class="panel-title"><div><h2>Grafik pendapatan</h2><span id="seller-revenue-caption">Pendapatan lunas per hari</span></div><strong id="seller-revenue-total">Rp0</strong></div>
+        <div id="seller-revenue-periods" class="chart-periods"><button class="active" data-revenue-period="day">Hari</button><button data-revenue-period="week">Minggu</button><button data-revenue-period="month">Bulan</button></div>
+        <div id="seller-revenue-chart" class="seller-revenue-chart"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-title"><div><h2>Review Anda untuk Orvia Invitation</h2><span>Tampil di landing page utama Orvia</span></div></div>
+        <form id="seller-platform-review-form" class="invoice-form" style="margin-top:.85rem">
+          <label>Rating
+            <select id="spr-rating">
+              <option value="5" selected>★★★★★ (5 — Sangat Puas)</option>
+              <option value="4">★★★★☆ (4 — Puas)</option>
+              <option value="3">★★★☆☆ (3 — Cukup)</option>
+              <option value="2">★★☆☆☆ (2 — Kurang)</option>
+              <option value="1">★☆☆☆☆ (1 — Sangat Kurang)</option>
+            </select>
+          </label>
+          <label>Nama Tampilan<input id="spr-name" required maxlength="160" placeholder="Nama Anda" /></label>
+          <label>Nama Studio / Peran<input id="spr-role" maxlength="160" placeholder="Owner · Studio Undangan Anda" /></label>
+          <label>Ulasan Anda<textarea id="spr-comment" rows="3" required minlength="10" maxlength="1000" placeholder="Bagikan pengalaman Anda berjualan bersama Orvia Invitation..."></textarea></label>
+          <p id="spr-status" class="form-error" style="color:#14734c"></p>
+          <button type="submit">Simpan Review ke Orvia <span>→</span></button>
+        </form>
+      </article>
+    </div>
+  `);
+}
+
+function sellerDateKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
+function sellerWeekStart(date) { const v = new Date(date.getFullYear(), date.getMonth(), date.getDate()); v.setDate(v.getDate() - ((v.getDay() + 6) % 7)); return v; }
+function sellerMonthKey(date) { return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`; }
+
+function sellerRevenueBuckets(history, period) {
+  const now = new Date();
+  const buckets = [];
+  if (period === 'day') {
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
+      buckets.push({ key: sellerDateKey(date), label: new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short' }).format(date), value: 0 });
+    }
+  } else if (period === 'week') {
+    for (let offset = 7; offset >= 0; offset -= 1) {
+      const date = sellerWeekStart(new Date(now.getFullYear(), now.getMonth(), now.getDate() - (offset * 7)));
+      buckets.push({ key: sellerDateKey(date), label: new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'short' }).format(date), value: 0 });
+    }
+  } else if (period === 'month') {
+    for (let offset = 5; offset >= 0; offset -= 1) {
+      const date = new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      buckets.push({ key: sellerMonthKey(date), label: new Intl.DateTimeFormat('id-ID', { month: 'short', year: '2-digit' }).format(date), value: 0 });
+    }
+  }
+  const indexed = new Map(buckets.map((b) => [b.key, b]));
+  history.forEach((item) => {
+    const date = new Date(item.earned_at);
+    if (Number.isNaN(date.valueOf())) return;
+    const key = period === 'day' ? sellerDateKey(date) : period === 'week' ? sellerDateKey(sellerWeekStart(date)) : sellerMonthKey(date);
+    const bucket = indexed.get(key);
+    if (bucket) bucket.value += Number(item.amount || 0);
+  });
+  return buckets;
+}
+
+function renderSellerRevenueChart() {
+  ensureSellerOverviewExtras();
+  const buckets = sellerRevenueBuckets(sellerRevenueHistory, sellerRevenuePeriod);
+  const highest = Math.max(1, ...buckets.map((b) => b.value));
+  const names = { day: 'Pendapatan lunas per hari', week: 'Pendapatan lunas per minggu', month: 'Pendapatan lunas per bulan' };
+  $('#seller-revenue-caption').textContent = names[sellerRevenuePeriod];
+  $('#seller-revenue-total').textContent = money(buckets.reduce((t, b) => t + b.value, 0));
+  $('#seller-revenue-chart').innerHTML = buckets.map((b) => `<div class="seller-revenue-bar-group"><div class="seller-revenue-bar" title="${escapeHtml(b.label)}: ${money(b.value)}" style="height:${b.value ? Math.max(5, (b.value / highest) * 100) : 2}%"></div><strong>${escapeHtml(b.label)}</strong><small>${b.value ? money(b.value) : '—'}</small></div>`).join('');
+  document.querySelectorAll('[data-revenue-period]').forEach((btn) => btn.classList.toggle('active', btn.dataset.revenuePeriod === sellerRevenuePeriod));
+}
+
+function renderSellerOverview(data) {
+  ensureSellerOverviewExtras();
+  $('#client-count').textContent = data.stats.clients;
+  $('#revenue-total').textContent = money(data.stats.revenue);
+  $('#deadline-count').textContent = data.stats.published_invitations ?? 0;
+  if ($('#deadline-caption')) $('#deadline-caption').textContent = `Deadline 7 hari: ${data.stats.upcoming_deadlines || 0} klien`;
+  $('#open-invoice-count').textContent = data.stats.open_invoices;
+  $('#seller-activity-list').innerHTML = data.recentActivity.length
+    ? data.recentActivity.map((item) => `<li><div style="display:flex"><span class="event-dot"></span><div><strong>${escapeHtml(item.action.replaceAll('_', ' '))}</strong><small>${dateText(item.created_at, true)}</small></div></div></li>`).join('')
+    : '<li class="muted">Belum ada aktivitas.</li>';
+  sellerRevenueHistory = data.revenueHistory || [];
+  renderSellerRevenueChart();
+}
+
+function ensureInvoiceDesignUI() {
+  if ($('#invoice-design-view')) return;
+  $('#seller-nav').insertAdjacentHTML('beforeend', '<a href="#invoice-design" data-view="invoice-design" data-permission="clients.manage">Desain invoice</a>');
+  $('#clients-view').insertAdjacentHTML('afterend', '<section id="invoice-design-view" class="view-section hidden"><div class="section-heading"><div><p class="eyebrow">Seller dashboard</p><h2>Desain invoice</h2><p class="muted">Atur tampilan invoice PDF yang digunakan khusus untuk klien Anda.</p></div></div><div class="panels invoice-design-layout"><article class="panel"><div class="panel-title"><div><h2>Template invoice</h2><span>Identitas dan warna PDF</span></div></div><form id="invoice-design-form" class="user-form"><label>Nama bisnis<input id="invoice-design-business" required maxlength="160" /></label><label>Warna utama<input id="invoice-design-primary" type="color" value="#1f2937" /></label><label>Warna aksen<input id="invoice-design-accent" type="color" value="#e6ff66" /></label><label style="grid-column:1/-1">Catatan footer<textarea id="invoice-design-footer" rows="3" maxlength="280"></textarea></label><p id="invoice-design-error" class="form-error"></p><div class="form-actions"><button type="submit">Simpan desain <span>→</span></button></div></form></article><article class="panel invoice-design-preview-panel"><div class="panel-title"><div><h2>Pratinjau</h2><span>Contoh PDF invoice</span></div></div><div id="invoice-design-preview" class="invoice-design-preview"></div></article></div></section>');
+}
+
+function ensureSellerWorkspaceUI() {
+  if ($('#workspace-view')) return;
+  $('#seller-nav').insertAdjacentHTML('beforeend', `
+    <a href="#landingpages" data-view="landingpages" data-permission="clients.view">Katalog &amp; Etalase</a>
+    <a href="#workspace" data-view="workspace" data-workspace-toggle data-permission="clients.view" aria-expanded="false">Workspace Undangan <span class="workspace-nav-caret" aria-hidden="true">›</span></a>
+    <div id="workspace-subnav" class="workspace-subnav hidden">
+      <button type="button" class="workspace-subnav-parent" data-workspace-upload-toggle aria-expanded="false">Upload file <span aria-hidden="true">›</span></button>
+      <div id="workspace-upload-types" class="workspace-upload-types hidden">
+        <button type="button" data-workspace-upload-type="image">Gambar</button>
+        <button type="button" data-workspace-upload-type="music">Musik</button>
+      </div>
+    </div>
+  `);
+
+  $('#invoice-design-view').insertAdjacentHTML('afterend', `
+    <section id="landingpages-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Seller dashboard · Reseller Storefront</p>
+          <h2>Katalog &amp; Etalase Seller</h2>
+          <p class="muted">Pilih template dari platform yang ingin Anda jual, atur harga jual sendiri, dan bagikan link etalase ke calon klien Anda.</p>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button id="copy-storefront-link" type="button" class="secondary-button">Salin Link Etalase</button>
+          <a id="open-storefront-link" class="accent-button template-preview-link" style="padding:.85rem 1rem;border-radius:10px;font-weight:700" href="#" target="_blank" rel="noopener">Buka Etalase ↗</a>
+        </div>
+      </div>
+      <article class="panel" style="min-height:0;margin-bottom:1.25rem">
+        <div class="panel-title"><div><h2>Company Profile, Harga Paket &amp; Pembayaran Etalase</h2><span id="storefront-domain-label">Domain seller</span></div></div>
+        <form id="storefront-profile-form" class="user-form" style="margin-top:1rem;margin-bottom:0">
+          <label>Judul Hero Landing Page<input id="sf-hero-title" maxlength="200" placeholder="Wujudkan Undangan Digital Impian Anda" /></label>
+          <label>Tagline Singkat<input id="sf-tagline" maxlength="240" placeholder="Koleksi undangan digital elegan &amp; siap custom" /></label>
+          <label>Nomor WhatsApp Bisnis<input id="sf-whatsapp" type="tel" placeholder="6281234567890" /></label>
+          <label>Instagram (tanpa @)<input id="sf-instagram" maxlength="80" placeholder="undangan.nusantara" /></label>
+          <label>Alamat Studio / Kota<input id="sf-address" maxlength="240" placeholder="Jakarta Selatan, Indonesia" /></label>
+          <label>URL Logo Studio (opsional)<input id="sf-logo-url" maxlength="600" placeholder="https://..." /></label>
+          <label>Warna Utama Brand<input id="sf-brand-color" type="color" value="#1c1917" /></label>
+          <label>Warna Aksen Brand<input id="sf-accent-color" type="color" value="#d4a84f" /></label>
+          <label style="grid-column:1/-1">Tentang Studio / Company Profile<textarea id="sf-about" rows="3" maxlength="1200" placeholder="Ceritakan keunggulan dan gaya desain studio undangan Anda..."></textarea></label>
+          <label>Selisih Harga Paket "Bebas Edit Sendiri" (IDR)<input id="sf-selfedit-delta" type="number" step="5000" value="50000" /><small>Contoh: 50000 (+Rp50rb untuk akses edit studio mandiri) atau -25000 (lebih hemat).</small></label>
+          <label>Nama Bank Pembayaran<input id="sf-bank-name" maxlength="80" placeholder="Bank BCA / Mandiri / BRI" /></label>
+          <label>Nomor Rekening<input id="sf-bank-no" maxlength="60" placeholder="1234567890" /></label>
+          <label>Atas Nama Rekening<input id="sf-bank-owner" maxlength="120" placeholder="Nama pemilik rekening" /></label>
+          <label style="grid-column:1/-1">URL Gambar QRIS (opsional — kosongkan untuk QR otomatis)<input id="sf-qris-url" maxlength="600" placeholder="https://.../qris.png" /></label>
+          <div class="form-actions"><button type="submit">Simpan Landing Page &amp; Pembayaran <span>→</span></button></div>
+        </form>
+        <p id="sf-profile-status" class="form-error" style="margin-top:.65rem;color:#14734c"></p>
+      </article>
+      <div id="seller-catalog-grid" class="catalog-grid"></div>
+      <article id="seller-client-reviews-panel" class="panel seller-topup-panel" style="margin-top:1.5rem">
+        <div class="panel-title"><div><h2>Review Klien (Tampil di Landing Page Etalase Anda)</h2><span>Ulasan yang dikirim klien dari Client Portal.</span></div></div>
+        <div id="seller-client-reviews-list"></div>
+      </article>
+    </section>
+
+    <section id="workspace-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Seller dashboard</p>
+          <h2>Workspace Undangan</h2>
+          <p class="muted">Edit desain setiap klien di Design Studio, publikasikan link undangan, kelola daftar tamu, dan pantau RSVP.</p>
+        </div>
+      </div>
+      <div id="workspace-task-list" class="workspace-task-list"></div>
+      <h3 id="workspace-completed-heading" class="workspace-sub-heading hidden">Undangan Selesai</h3>
+      <div id="workspace-completed-list" class="workspace-task-list"></div>
+
+      <article id="guest-rsvp-panel" class="panel invoice-panel hidden">
+        <div class="panel-title">
+          <div>
+            <h2 id="guest-rsvp-title">Tamu &amp; RSVP</h2>
+            <span id="guest-rsvp-meta"></span>
+          </div>
+          <button id="close-guest-rsvp" class="icon-button">×</button>
+        </div>
+        <div class="guest-rsvp-grid">
+          <div>
+            <div class="panel-subbar">
+              <h3 style="margin:0;font-size:.95rem">Daftar Tamu &amp; Link Personal</h3>
+              <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                <button type="button" id="toggle-seller-bulk-import" class="table-action">Import Massal (CSV)</button>
+                <button type="button" id="export-seller-guests-csv" class="table-action">Export Tamu (.csv)</button>
+              </div>
+            </div>
+            <div id="seller-bulk-import-box" class="bulk-import-box hidden">
+              <div class="bulk-import-head">
+                <strong style="font-size:.82rem">Import Tamu Massal (Copy-Paste atau File CSV)</strong>
+                <input type="file" id="seller-bulk-file" accept=".csv,.txt" style="padding:.35rem;font-size:.74rem;max-width:220px" />
+              </div>
+              <textarea id="seller-bulk-text" rows="5" placeholder="Format per baris (bebas pilih):&#10;Budi Santoso&#10;Siti Rahma, 081234567890, Keluarga&#10;Bapak, Hendra Wijaya, 081298765432, VIP, 2"></textarea>
+              <div class="bulk-import-actions">
+                <span id="seller-bulk-count" class="muted" style="margin:0;font-size:.76rem">0 tamu siap diimpor</span>
+                <button type="button" id="seller-bulk-submit" class="table-action primary-action" style="margin-left:auto">Impor Semua Tamu</button>
+              </div>
+            </div>
+            <form id="guest-add-form" class="user-form" style="margin-top:0;margin-bottom:1rem">
+              <label>Nama tamu<input id="guest-name-input" required placeholder="Bpk. Ahmad &amp; Keluarga" /></label>
+              <label>Grup<input id="guest-group-input" placeholder="Keluarga / Kantor" value="Umum" /></label>
+              <label>WhatsApp (opsional)<input id="guest-phone-input" placeholder="62812..." /></label>
+              <label>Maks. orang<input id="guest-pax-input" type="number" min="1" max="20" value="2" /></label>
+              <div class="form-actions"><button type="submit">Tambah tamu <span>+</span></button></div>
+            </form>
+            <div id="guest-list"></div>
+          </div>
+          <div>
+            <div class="panel-subbar">
+              <h3 style="margin:0;font-size:.95rem">RSVP &amp; Ucapan Masuk</h3>
+              <button type="button" id="export-seller-rsvps-csv" class="table-action">Export RSVP (.csv)</button>
+            </div>
+            <div id="rsvp-list"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="workspace-upload-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Seller dashboard · Workspace</p>
+          <h2 id="workspace-upload-title">Upload file</h2>
+          <p id="workspace-upload-description" class="muted">Pilih jenis file yang akan diunggah.</p>
+        </div>
+      </div>
+      <article class="panel workspace-upload-panel">
+        <form id="workspace-upload-form" class="workspace-upload-form">
+          <label>Klien<select id="workspace-upload-client" required></select></label>
+          <label id="workspace-file-label" for="workspace-file-input">Pilih file<input id="workspace-file-input" type="file" required /></label>
+          <p id="workspace-file-status" class="muted workspace-file-status">Belum ada file yang dipilih.</p>
+          <p id="workspace-upload-error" class="form-error"></p>
+          <div class="form-actions"><button id="workspace-upload-submit" type="submit">Upload file <span>→</span></button></div>
+        </form>
+        <p class="workspace-upload-note">Maksimum ukuran file 3 MB. File ini langsung muncul di tab Unggah &amp; Musik pada Design Studio.</p>
+      </article>
+      <article class="panel workspace-upload-list-panel">
+        <div class="panel-title"><div><h2>File Anda</h2><span id="workspace-upload-list-caption">Belum ada file</span></div></div>
+        <div id="workspace-upload-list" class="workspace-upload-list"></div>
+      </article>
+    </section>
+  `);
+}
+
+// =============================================================================
+// SELLER CATALOG & STOREFRONT MANAGEMENT
+// =============================================================================
+function renderSellerClientReviews() {
+  const el = $('#seller-client-reviews-list');
+  if (!el) return;
+  const list = state.sellerClientReviews || [];
+  el.innerHTML = list.length ? list.map((r) => `
+    <div class="sf-order-row">
+      <div>
+        <strong>${escapeHtml(r.author_name)} <span style="color:#d97706">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span> <span class="status-pill ${r.is_published ? 'active' : 'disabled'}">${r.is_published ? 'Tampil di Etalase' : 'Disembunyikan'}</span></strong>
+        <small style="display:block;color:#667085;margin-top:.2rem">${escapeHtml(r.author_role || 'Klien')} · ${dateText(r.updated_at || r.created_at, true)}</small>
+        <p style="margin:.35rem 0 0;font-size:.82rem;color:#334155">"${escapeHtml(r.comment)}"</p>
+      </div>
+      ${can('clients.manage') ? `<button type="button" class="table-action" data-toggle-seller-review="${r.id}" data-next-pub="${r.is_published ? '0' : '1'}">${r.is_published ? 'Sembunyikan' : 'Tampilkan'}</button>` : ''}
+    </div>
+  `).join('') : '<p class="muted" style="margin:1rem 0 0">Belum ada ulasan dari klien. Klien dapat memberi review dari menu Ringkasan di Client Portal.</p>';
+}
+
+async function loadSellerCatalog() {
+  const [data, revData] = await Promise.all([
+    api('/seller/catalog'),
+    api('/seller/client-reviews').catch(() => ({ reviews: [] }))
+  ]);
+  state.sellerStorefront = data.storefront;
+  state.sellerCatalog = data.templates || [];
+  state.sellerClientReviews = revData.reviews || [];
+  renderSellerCatalog();
+  renderSellerClientReviews();
+}
+
+function renderSellerCatalog() {
+  const sf = state.sellerStorefront || {};
+  const pay = sf.payment_config || {};
+  const identifier = sf.seller_domain || sf.seller_id || '';
+  $('#storefront-domain-label').textContent = identifier ? `Domain / Etalase publik: ${identifier}` : 'Etalase publik seller';
+  $('#sf-hero-title').value = sf.hero_title || '';
+  $('#sf-tagline').value = sf.brand_tagline || '';
+  $('#sf-whatsapp').value = sf.whatsapp_number || '';
+  $('#sf-instagram').value = sf.instagram_handle || '';
+  $('#sf-address').value = sf.office_address || '';
+  $('#sf-logo-url').value = sf.logo_url || '';
+  $('#sf-brand-color').value = sf.brand_color || '#1c1917';
+  $('#sf-accent-color').value = sf.accent_color || '#d4a84f';
+  $('#sf-about').value = sf.about_text || '';
+  $('#sf-selfedit-delta').value = Number(sf.self_edit_price_delta ?? 50000);
+  $('#sf-bank-name').value = pay.bank_name || '';
+  $('#sf-bank-no').value = pay.bank_account_no || '';
+  $('#sf-bank-owner').value = pay.bank_account_name || '';
+  $('#sf-qris-url').value = pay.qris_image_url || '';
+  if (identifier) {
+    $('#open-storefront-link').href = buildStorefrontUrl(identifier);
+  }
+  $('#seller-catalog-grid').innerHTML = state.sellerCatalog.map((t) => `
+    <article class="catalog-card ${t.is_enabled ? '' : 'is-disabled'}" data-catalog-template="${t.id}">
+      ${templatePreviewHtml(t, t.custom_name || t.name, `Terima Beres: ${money(t.selling_price)} · Self-Edit: ${money(t.self_edit_price)}`, 'min-height:155px;')}
+      <form class="catalog-form" data-catalog-form="${t.id}">
+        <label class="switch-label"><input type="checkbox" name="isEnabled" ${t.is_enabled ? 'checked' : ''} /> Jual di etalase &amp; portal klien</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
+          <label>Harga Terima Beres (IDR)<input type="number" name="sellingPrice" min="0" value="${Number(t.selling_price || 0)}" required /></label>
+          <label>Harga Self-Edit (IDR)<input type="number" name="selfEditPrice" min="0" value="${Number(t.self_edit_price ?? t.selling_price ?? 0)}" required /></label>
+        </div>
+        <label>Nama tampil kustom (opsional)<input type="text" name="customName" value="${escapeHtml(t.custom_name || '')}" placeholder="${escapeHtml(t.name)}" /></label>
+        <div class="catalog-card-actions">
+          ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Preview</a>` : ''}
+          <button type="submit" class="table-action primary-action">Simpan</button>
+        </div>
+      </form>
+    </article>
+  `).join('') || '<p class="muted">Belum ada template published dari platform.</p>';
+}
+
+// =============================================================================
+// WORKSPACE TASKS, GUESTS & RSVPS
+// =============================================================================
+function renderWorkspaceCard(task) {
+  const started = task.workspace_status === 'in_progress';
+  const done = task.workspace_status === 'completed';
+  const pubUrl = task.public_slug ? buildPublicInvitationUrl(task.template_slug, task.public_slug) : '';
+  return `
+    <article class="workspace-task">
+      <div>
+        <div class="workspace-badges">
+          <span class="status-pill ${done ? 'active' : started ? 'active' : 'disabled'}">${done ? 'Selesai' : started ? 'Sedang dikerjakan' : 'Belum dimulai'}</span>
+          ${task.is_published ? `<span class="status-pill active">Publik · ${task.view_count || 0} views</span>` : '<span class="status-pill disabled">Draft</span>'}
+          ${task.allow_client_edit ? '<span class="status-pill active">Edit Klien: Aktif</span>' : ''}
+          <span class="status-pill" style="background:#f0f2f5;color:#475467">${task.guest_count || 0} tamu · ${task.rsvp_count || 0} RSVP</span>
+        </div>
+        <h3>${escapeHtml(task.company_name)}</h3>
+        <p>ID klien: ${escapeHtml(task.client_code || '-')} · Template: ${escapeHtml(task.template_name)}</p>
+        <small>Deadline: ${dateText(task.deadline)}${task.public_slug ? ` · Slug: ${escapeHtml(task.public_slug)}` : ''}</small>
+      </div>
+      <div class="workspace-task-actions">
+        <button class="table-action primary-action" data-start-workspace="${task.client_id}">${started || done ? 'Buka Design Studio' : 'Kerjakan di Studio'}</button>
+        <button class="table-action ${task.allow_client_edit ? 'lime-action' : ''}" data-toggle-client-edit="${task.client_id}" data-next-allow="${task.allow_client_edit ? '0' : '1'}">${task.allow_client_edit ? 'Kunci Edit Klien' : 'Izinkan Klien Edit'}</button>
+        ${task.is_published && pubUrl ? `<button class="table-action lime-action" data-copy-public-link="${escapeHtml(pubUrl)}">Salin Link WA</button>` : ''}
+        <button class="table-action" data-manage-guests="${task.client_id}">Tamu &amp; RSVP</button>
+        ${started ? `<button class="table-action" data-complete-workspace="${task.client_id}">Tandai selesai</button>` : ''}
+        ${done ? `<button class="table-action" data-reopen-workspace="${task.client_id}">Buka lagi</button>` : ''}
+      </div>
+    </article>
+  `;
+}
+
+function renderClientWorkspace(tasks, completed = []) {
+  state.workspaceTasks = tasks;
+  state.workspaceCompleted = completed;
+  $('#workspace-task-list').innerHTML = tasks.length
+    ? tasks.map(renderWorkspaceCard).join('')
+    : '<article class="panel workspace-empty"><h3>Semua tugas aktif selesai</h3><p class="muted">Buat klien baru di Manajemen Klien untuk memulai undangan baru.</p></article>';
+  $('#workspace-completed-heading').classList.toggle('hidden', !completed.length);
+  $('#workspace-completed-list').innerHTML = completed.map(renderWorkspaceCard).join('');
+}
+
+async function loadClientWorkspace() {
+  const data = await api('/client-workspace');
+  renderClientWorkspace(data.tasks || [], data.completed || []);
+}
+
+// =============================================================================
+// PERSONALIZATION TEMPLATES, FONT STYLES & MESSAGE RENDERER
+// =============================================================================
+const GUEST_FONT_OPTIONS = [
+  { label: 'Cormorant Garamond (Serif Elegan)', value: "'Cormorant Garamond', Georgia, serif" },
+  { label: 'Great Vibes (Kaligrafi Mewah)', value: "'Great Vibes', cursive" },
+  { label: 'Playfair Display (Klasik Editorial)', value: "'Playfair Display', Georgia, serif" },
+  { label: 'Cinzel (Kerajaan / Adat)', value: "'Cinzel', Georgia, serif" },
+  { label: 'Dancing Script (Romantis Halus)', value: "'Dancing Script', cursive" },
+  { label: 'Marcellus (Tradisional Rapi)', value: "'Marcellus', Georgia, serif" },
+  { label: 'Plus Jakarta Sans (Modern Bersih)', value: "'Plus Jakarta Sans', sans-serif" }
+];
+
+const MESSAGE_PRESETS = {
+  formal_islami: `Assalamu’alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+*{sapaan} {nama_tamu}*
+di tempat
+
+Dengan memohon rahmat dan ridho Allah SWT, tanpa mengurangi rasa hormat, perkenankan kami mengundang *{sapaan} {nama_tamu}* untuk menghadiri acara *{jenis_acara}* kami:
+
+*{nama_mempelai}*
+
+Hari / Tanggal : {tanggal_acara}
+Waktu          : {waktu_acara}
+Lokasi         : {lokasi_acara}
+Alamat         : {alamat_acara}
+
+Untuk informasi lengkap acara, petunjuk lokasi, serta konfirmasi kehadiran, silakan membuka tautan undangan digital khusus untuk Anda di bawah ini:
+{link_undangan}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila *{sapaan} {nama_tamu}* berkenan hadir serta memberikan doa restu.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh
+Hormat kami,
+*{nama_mempelai}*`,
+
+  formal_umum: `Kepada Yth.
+*{sapaan} {nama_tamu}*
+di tempat
+
+Dengan penuh rasa syukur dan kebahagiaan, kami bermaksud mengundang *{sapaan} {nama_tamu}* untuk hadir dan memberikan doa restu pada acara *{jenis_acara}* kami:
+
+*{nama_mempelai}*
+
+Hari / Tanggal : {tanggal_acara}
+Waktu          : {waktu_acara}
+Tempat         : {lokasi_acara}
+Alamat         : {alamat_acara}
+Kuota Undangan : {maks_tamu} orang
+
+Detail acara, peta lokasi, dan formulir konfirmasi kehadiran (RSVP) dapat dibuka melalui tautan undangan khusus berikut:
+{link_undangan}
+
+Kehadiran dan doa restu *{sapaan} {nama_tamu}* sangat berarti bagi kami. Terima kasih.
+
+Salam hangat,
+*{nama_mempelai}*`,
+
+  hangat_santai: `Halo *{sapaan} {nama_tamu}*!
+
+Kabar bahagia nih — kami akan melangsungkan acara *{jenis_acara}* *{nama_mempelai}* dan pastinya belum lengkap tanpa kehadiran kamu!
+
+Catat jadwalnya ya:
+Tanggal : {tanggal_acara}
+Waktu   : {waktu_acara}
+Lokasi  : {lokasi_acara} ({alamat_acara})
+
+Buka undangan digital personal untuk *{nama_tamu}* di sini ya (ada peta lokasi & kolom ucapan juga):
+{link_undangan}
+
+Ditunggu banget kehadirannya & mohon doanya ya!
+
+Salam hangat,
+*{nama_mempelai}*`,
+
+  adat_keluarga: `Salam Sejahtera & Hormat Kami,
+
+Kepada Yang Kami Hormati,
+*{sapaan} {nama_tamu}* ({grup_tamu})
+di tempat
+
+Dengan memohon berkat Tuhan Yang Maha Esa serta restu keluarga besar, kami mengundang *{sapaan} {nama_tamu}* untuk berkenan menghadiri prosesi *{jenis_acara}* kami:
+
+*{nama_mempelai}*
+
+Hari / Tanggal : {tanggal_acara}
+Pukul          : {waktu_acara}
+Bertempat di   : {lokasi_acara}
+Alamat Lengkap : {alamat_acara}
+
+Tautan undangan digital khusus atas nama *{sapaan} {nama_tamu}*:
+{link_undangan}
+
+Besar harapan kami atas kehadiran serta doa restu *{sapaan} {nama_tamu}*. Atas perhatiannya kami haturkan terima kasih.
+
+Hormat kami yang berbahagia,
+*{nama_mempelai}*`
+};
+
+function defaultShareConfig(order = {}) {
+  const existing = order.share_config || {};
+  return {
+    couple_names: existing.couple_names || order.invitation_title || order.company_name || 'Nama Mempelai',
+    event_title: existing.event_title || 'Pernikahan',
+    event_date: existing.event_date || (order.deadline ? dateText(order.deadline) : 'Sabtu, 20 Desember 2026'),
+    event_time: existing.event_time || '09.00 WIB – Selesai',
+    venue_name: existing.venue_name || 'Gedung Acara',
+    venue_address: existing.venue_address || 'Alamat lokasi acara',
+    guest_font_family: existing.guest_font_family || "'Cormorant Garamond', Georgia, serif",
+    guest_font_style: existing.guest_font_style || 'classic_serif',
+    message_preset: existing.message_preset || 'formal_islami',
+    message_template: existing.message_template || MESSAGE_PRESETS.formal_islami
+  };
+}
+
+function buildPersonalizedGuestMessage(config, guest, inviteUrl) {
+  const tpl = config.message_template || MESSAGE_PRESETS[config.message_preset] || MESSAGE_PRESETS.formal_islami;
+  const replacements = {
+    '{sapaan}': guest.salutation || 'Bapak/Ibu/Saudara/i',
+    '{nama_tamu}': guest.guest_name || 'Tamu Undangan',
+    '{grup_tamu}': guest.guest_group || 'Umum',
+    '{nama_mempelai}': config.couple_names || 'Mempelai',
+    '{jenis_acara}': config.event_title || 'Pernikahan',
+    '{tanggal_acara}': config.event_date || '-',
+    '{waktu_acara}': config.event_time || '-',
+    '{lokasi_acara}': config.venue_name || '-',
+    '{alamat_acara}': config.venue_address || '-',
+    '{link_undangan}': inviteUrl || '(Link aktif setelah undangan dipublikasikan)',
+    '{maks_tamu}': String(guest.max_pax || 2)
+  };
+  let output = tpl;
+  Object.entries(replacements).forEach(([token, value]) => {
+    output = output.split(token).join(value);
+  });
+  return output;
+}
+
+function updateClientPersonalizationPreview() {
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'client') return;
+  const cfg = readClientShareForm();
+  const sampleGuest = (ctx.guests && ctx.guests[0]) || {
+    salutation: 'Bapak',
+    guest_name: 'Budi Santoso',
+    guest_group: 'Keluarga',
+    max_pax: 2
+  };
+  const fullDisplay = `${sampleGuest.salutation} ${sampleGuest.guest_name}`.trim();
+  const fontCard = $('#client-font-preview-name');
+  if (fontCard) {
+    fontCard.textContent = fullDisplay;
+    fontCard.style.fontFamily = cfg.guest_font_family;
+    fontCard.style.textTransform = cfg.guest_font_style === 'royal_caps' ? 'uppercase' : 'none';
+    fontCard.style.letterSpacing = cfg.guest_font_style === 'royal_caps' ? '0.12em' : '0';
+    fontCard.style.fontStyle = cfg.guest_font_style === 'classic_serif' ? 'italic' : 'normal';
+    fontCard.style.fontSize = cfg.guest_font_style === 'romantic_script' ? '2rem' : '1.55rem';
+  }
+  const sampleUrl = ctx.publicSlug
+    ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullDisplay)
+    : `https://undangan.anda/?invitation=slug-undangan&to=${encodeURIComponent(fullDisplay)}`;
+  const msgPreview = $('#client-msg-live-preview');
+  if (msgPreview) msgPreview.textContent = buildPersonalizedGuestMessage(cfg, sampleGuest, sampleUrl);
+}
+
+function readClientShareForm() {
+  return {
+    couple_names: $('#cp-couple-names')?.value.trim() || '',
+    event_title: $('#cp-event-title')?.value.trim() || 'Pernikahan',
+    event_date: $('#cp-event-date')?.value.trim() || '',
+    event_time: $('#cp-event-time')?.value.trim() || '',
+    venue_name: $('#cp-venue-name')?.value.trim() || '',
+    venue_address: $('#cp-venue-address')?.value.trim() || '',
+    guest_font_family: $('#cp-guest-font')?.value || "'Cormorant Garamond', Georgia, serif",
+    guest_font_style: $('#cp-guest-font-style')?.value || 'classic_serif',
+    message_preset: $('#cp-msg-preset')?.value || 'formal_islami',
+    message_template: $('#cp-msg-template')?.value || MESSAGE_PRESETS.formal_islami
+  };
+}
+
+function fillClientShareForm(cfg) {
+  if (!$('#cp-couple-names')) return;
+  $('#cp-couple-names').value = cfg.couple_names || '';
+  $('#cp-event-title').value = cfg.event_title || 'Pernikahan';
+  $('#cp-event-date').value = cfg.event_date || '';
+  $('#cp-event-time').value = cfg.event_time || '';
+  $('#cp-venue-name').value = cfg.venue_name || '';
+  $('#cp-venue-address').value = cfg.venue_address || '';
+  $('#cp-guest-font').value = cfg.guest_font_family || "'Cormorant Garamond', Georgia, serif";
+  $('#cp-guest-font-style').value = cfg.guest_font_style || 'classic_serif';
+  $('#cp-msg-preset').value = cfg.message_preset || 'formal_islami';
+  $('#cp-msg-template').value = cfg.message_template || MESSAGE_PRESETS.formal_islami;
+  updateClientPersonalizationPreview();
+}
+
+function switchClientPortalPanelTab(tabName) {
+  document.querySelectorAll('#client-portal-tabs [data-cp-tab]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.cpTab === tabName);
+  });
+  ['personalize', 'guests', 'rsvps', 'checkin'].forEach((id) => {
+    const el = $(`#cp-tab-${id}`);
+    if (el) el.classList.toggle('hidden', id !== tabName);
+  });
+  if (tabName !== 'checkin') stopQrCameraScanner();
+}
+
+let activeQrStream = null;
+let activeQrRaf = null;
+
+function stopQrCameraScanner() {
+  if (activeQrRaf) { cancelAnimationFrame(activeQrRaf); activeQrRaf = null; }
+  if (activeQrStream) {
+    activeQrStream.getTracks().forEach((t) => t.stop());
+    activeQrStream = null;
+  }
+  const box = $('#cp-qr-video-box');
+  if (box) box.classList.add('hidden');
+  const btn = $('#cp-checkin-cam-btn');
+  if (btn) btn.textContent = 'Scan Kamera QR';
+}
+
+function renderClientCheckinTab() {
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'client') return;
+  const guests = ctx.guests || [];
+  const checkedIn = guests.filter((g) => Boolean(g.checked_in_at));
+  const totalPax = checkedIn.reduce((sum, g) => sum + Number(g.checked_in_pax || g.max_pax || 1), 0);
+  const statsEl = $('#cp-checkin-stats');
+  if (statsEl) {
+    statsEl.innerHTML = `<span><strong>${checkedIn.length}</strong> / ${guests.length} tamu sudah hadir</span> · <span style="color:#14734c"><strong>${totalPax}</strong> total orang masuk</span>`;
+  }
+  const listEl = $('#cp-checkin-list');
+  if (!listEl) return;
+  const q = ($('#cp-checkin-search')?.value || '').trim().toLowerCase();
+  const filtered = guests.filter((g) => !q || `${g.salutation} ${g.guest_name} ${g.checkin_code || ''} ${g.guest_group}`.toLowerCase().includes(q));
+  listEl.innerHTML = filtered.length ? filtered.map((g) => {
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const done = Boolean(g.checked_in_at);
+    return `
+      <div class="guest-row">
+        <div>
+          <strong>${escapeHtml(fullName)} ${g.checkin_code ? `<span class="checkin-code-pill">${escapeHtml(g.checkin_code)}</span>` : ''} <span class="status-pill ${done ? 'active' : 'disabled'}">${done ? `Hadir (${g.checked_in_pax || 1} org)` : 'Belum hadir'}</span></strong>
+          <small>${escapeHtml(g.guest_group || 'Umum')} · Kuota ${g.max_pax || 2} org${done ? ` · Check-in ${dateText(g.checked_in_at, true)}` : ''}</small>
+        </div>
+        <div class="guest-row-actions">
+          <button type="button" class="table-action ${done ? '' : 'wa-action'}" data-cp-checkin-guest="${g.id}" data-undo="${done ? '1' : '0'}" data-pax="${g.max_pax || 2}">${done ? 'Batalkan' : 'Check-in Hadir'}</button>
+        </div>
+      </div>
+    `;
+  }).join('') : '<p class="muted">Belum ada tamu terdaftar untuk check-in.</p>';
+}
+
+function renderClientPersonalizedGuestList() {
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'client') return;
+  const guests = ctx.guests || [];
+  const cfg = ctx.shareConfig || defaultShareConfig({});
+  const search = ($('#client-guest-search')?.value || '').trim().toLowerCase();
+  const filtered = guests.filter((g) => !search || `${g.salutation} ${g.guest_name} ${g.guest_group} ${g.phone || ''}`.toLowerCase().includes(search));
+  const sentCount = guests.filter((g) => g.sent_status === 'sent').length;
+
+  const statsEl = $('#client-guest-stats');
+  if (statsEl) {
+    statsEl.innerHTML = `<span><strong>${guests.length}</strong> total tamu</span> · <span style="color:#14734c"><strong>${sentCount}</strong> terkirim</span> · <span><strong>${guests.length - sentCount}</strong> belum dikirim</span>`;
+  }
+
+  $('#client-guest-list').innerHTML = filtered.length ? filtered.map((g) => {
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const inviteUrl = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+    const msg = buildPersonalizedGuestMessage(cfg, g, inviteUrl);
+    const isSent = g.sent_status === 'sent';
+    return `
+      <div class="guest-card-row" data-guest-card="${g.id}">
+        <div class="guest-card-top">
+          <div>
+            <strong>${escapeHtml(fullName)} ${g.checkin_code ? `<span class="checkin-code-pill">${escapeHtml(g.checkin_code)}</span>` : ''} <span class="status-pill ${isSent ? 'active' : 'disabled'}">${isSent ? 'Terkirim' : 'Belum dikirim'}</span></strong>
+            <small style="display:block;color:#667085;margin-top:.2rem">${escapeHtml(g.guest_group)} · Kuota ${g.max_pax} org${g.phone ? ` · WA: ${escapeHtml(g.phone)}` : ' · Belum ada no. HP'}${g.checked_in_at ? ` · Hadir (${g.checked_in_pax || 1} org)` : ''}${g.notes ? ` · ${escapeHtml(g.notes)}` : ''}</small>
+          </div>
+          <div class="guest-row-actions">
+            ${g.phone ? `<button type="button" class="table-action wa-action" data-send-wa-guest="${g.id}">Kirim WhatsApp</button>` : ''}
+            <button type="button" class="table-action lime-action" data-copy-guest-msg="${g.id}">Salin Pesan</button>
+            ${inviteUrl ? `<button type="button" class="table-action" data-copy-guest-link="${escapeHtml(inviteUrl)}" data-guest-label="${escapeHtml(fullName)}">Salin Link</button>` : ''}
+            <button type="button" class="table-action" data-toggle-guest-preview="${g.id}">Lihat Pesan</button>
+            <button type="button" class="table-action" data-toggle-sent-guest="${g.id}" data-next-sent="${isSent ? 'pending' : 'sent'}">${isSent ? 'Tandai Belum' : 'Tandai Terkirim'}</button>
+            <button type="button" class="table-action danger-action" data-delete-guest="${g.id}">Hapus</button>
+          </div>
+        </div>
+        <div class="guest-card-msg hidden" id="guest-msg-preview-${g.id}">${escapeHtml(msg)}</div>
+      </div>
+    `;
+  }).join('') : '<p class="muted">Belum ada data tamu yang tersimpan. Isi form di atas untuk menambahkan tamu pertama Anda.</p>';
+}
+
+async function openGuestRsvpPanel(clientId, mode = 'seller', initialTab = 'guests') {
+  const list = mode === 'seller' ? [...state.workspaceTasks, ...state.workspaceCompleted] : (state.clientPortal?.orders || []);
+  const item = list.find((entry) => Number(entry.client_id || entry.id) === Number(clientId));
+  if (!item) return;
+
+  const endpoint = mode === 'seller' ? `/client-workspace/${clientId}/guests` : `/client-portal/orders/${clientId}/guests`;
+  const data = await api(endpoint);
+  const shareConfig = defaultShareConfig({ ...item, share_config: data.shareConfig || item.share_config });
+
+  state.activeGuestContext = {
+    clientId: Number(clientId),
+    mode,
+    name: item.company_name,
+    templateSlug: item.template_slug,
+    publicSlug: item.public_slug,
+    isPublished: Boolean(item.is_published),
+    shareConfig,
+    guests: data.guests || [],
+    rsvps: data.rsvps || []
+  };
+
+  const panel = mode === 'seller' ? $('#guest-rsvp-panel') : $('#client-guest-rsvp-panel');
+  const titleEl = mode === 'seller' ? $('#guest-rsvp-title') : $('#client-guest-rsvp-title');
+  const metaEl = mode === 'seller' ? $('#guest-rsvp-meta') : $('#client-guest-rsvp-meta');
+  const rsvpBox = mode === 'seller' ? $('#rsvp-list') : $('#client-rsvp-list');
+
+  titleEl.textContent = mode === 'client' ? `Personalisasi & Daftar Tamu · ${item.company_name}` : `Tamu & RSVP · ${item.company_name}`;
+  metaEl.textContent = item.is_published && item.public_slug
+    ? `Link aktif: ?invitation=${item.public_slug}`
+    : 'Publikasikan undangan di Design Studio agar link tamu dapat dibuka publik.';
+
+  if (mode === 'client') {
+    fillClientShareForm(shareConfig);
+    renderClientPersonalizedGuestList();
+    renderClientCheckinTab();
+    switchClientPortalPanelTab(initialTab);
+  } else {
+    $('#guest-list').innerHTML = (data.guests || []).length ? data.guests.map((g) => {
+      const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+      const inviteUrl = item.public_slug ? buildPublicInvitationUrl(item.template_slug, item.public_slug, fullName) : '';
+      const done = Boolean(g.checked_in_at);
+      return `
+        <div class="guest-row">
+          <div>
+            <strong>${escapeHtml(fullName)} ${g.checkin_code ? `<span class="checkin-code-pill">${escapeHtml(g.checkin_code)}</span>` : ''} ${done ? `<span class="status-pill active">Hadir (${g.checked_in_pax || 1})</span>` : ''}</strong>
+            <small>${escapeHtml(g.guest_group)} · Maks ${g.max_pax} org${g.phone ? ` · ${escapeHtml(g.phone)}` : ''}</small>
+          </div>
+          <div class="guest-row-actions">
+            <button type="button" class="table-action ${done ? '' : 'wa-action'}" data-seller-checkin-guest="${g.id}" data-undo="${done ? '1' : '0'}" data-pax="${g.max_pax || 2}">${done ? 'Batal Hadir' : 'Check-in'}</button>
+            ${inviteUrl ? `<button type="button" class="table-action lime-action" data-copy-guest-link="${escapeHtml(inviteUrl)}" data-guest-label="${escapeHtml(fullName)}">Salin Link</button>` : ''}
+            <button type="button" class="table-action danger-action" data-delete-guest="${g.id}">Hapus</button>
+          </div>
+        </div>
+      `;
+    }).join('') : '<p class="muted">Belum ada tamu terdaftar.</p>';
+  }
+
+  rsvpBox.innerHTML = (data.rsvps || []).length ? data.rsvps.map((r) => `
+    <div class="guest-row">
+      <div>
+        <strong>${escapeHtml(r.guest_name)} <span class="status-pill ${r.attendance === 'hadir' ? 'active' : 'disabled'}">${escapeHtml(statusText(r.attendance))} (${r.guest_count})</span></strong>
+        <small>${escapeHtml(r.message || 'Tanpa ucapan.')} · ${dateText(r.created_at, true)}</small>
+      </div>
+      ${mode === 'seller' ? `<button type="button" class="table-action danger-action" data-delete-rsvp="${r.id}">Hapus</button>` : ''}
+    </div>
+  `).join('') : '<p class="muted">Belum ada konfirmasi RSVP masuk.</p>';
+
+  panel.classList.remove('hidden');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// =============================================================================
+// UPLOADS, INVOICE DESIGN, CLIENTS & INVOICES
+// =============================================================================
+function setWorkspaceUploadType(type) {
+  const isImage = type === 'image';
+  workspaceUploadType = type;
+  $('#workspace-upload-title').textContent = isImage ? 'Upload gambar' : 'Upload musik';
+  $('#workspace-upload-description').textContent = isImage ? 'Pilih gambar untuk kebutuhan undangan klien.' : 'Pilih musik untuk kebutuhan undangan klien.';
+  $('#workspace-file-label').childNodes[0].nodeValue = isImage ? 'Pilih gambar' : 'Pilih musik';
+  $('#workspace-file-input').accept = isImage ? 'image/*' : 'audio/*';
+  $('#workspace-file-input').value = '';
+  $('#workspace-file-status').textContent = 'Belum ada file yang dipilih.';
+  $('#workspace-upload-error').textContent = '';
+  renderWorkspaceUploadClientOptions();
+  loadWorkspaceUploads().catch(showError);
+  showView('workspace-upload');
+}
+
+function renderWorkspaceUploadClientOptions() {
+  $('#workspace-upload-client').innerHTML = `<option value="">Pilih klien</option>${state.clients.map((c) => `<option value="${c.id}">${escapeHtml(c.company_name)}${c.client_code ? ` (${escapeHtml(c.client_code)})` : ''}</option>`).join('')}`;
+}
+
+function formatFileSize(bytes) {
+  return bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function renderWorkspaceUploads() {
+  const uploads = state.workspaceUploads.filter((u) => u.file_type === workspaceUploadType);
+  $('#workspace-upload-list-caption').textContent = uploads.length ? `${uploads.length} file` : 'Belum ada file';
+  $('#workspace-upload-list').innerHTML = uploads.length
+    ? uploads.map((u) => `<article class="workspace-upload-item"><div><strong>${escapeHtml(u.original_name)}</strong><small>${escapeHtml(u.client_name)}${u.client_code ? ` · ${escapeHtml(u.client_code)}` : ''} · ${formatFileSize(Number(u.byte_size))} · ${dateText(u.created_at, true)}</small></div><div style="display:flex;gap:.45rem"><button class="table-action" data-download-workspace-upload="${u.id}">Unduh</button><button class="table-action danger-action" data-delete-workspace-upload="${u.id}">Hapus</button></div></article>`).join('')
+    : '<p class="muted">Belum ada file untuk jenis ini.</p>';
+}
+
+async function loadWorkspaceUploads() {
+  const data = await api('/workspace-uploads');
+  state.workspaceUploads = data.uploads;
+  renderWorkspaceUploads();
+}
+
+async function downloadWorkspaceUpload(uploadId) {
+  const response = await fetch(`${API_URL}/workspace-uploads/${uploadId}/download`, { headers: { Authorization: `Bearer ${state.token}` } });
+  if (!response.ok) throw new Error('File tidak dapat diunduh.');
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderInvoiceDesignPreview() {
+  const businessName = $('#invoice-design-business').value || 'Nama bisnis';
+  const primary = $('#invoice-design-primary').value || '#1f2937';
+  const accent = $('#invoice-design-accent').value || '#e6ff66';
+  const footer = $('#invoice-design-footer').value || 'Terima kasih atas kepercayaan Anda.';
+  $('#invoice-design-preview').innerHTML = `<div class="invoice-design-sheet"><header style="background:${escapeHtml(primary)}"><strong>${escapeHtml(businessName)}</strong><span style="color:${escapeHtml(accent)}">INVOICE</span></header><div><small>DITAGIHKAN KEPADA</small><h3>Nama klien</h3><p>Layanan undangan digital</p><hr /><strong>Total &nbsp; Rp1.000.000</strong><footer>${escapeHtml(footer)}</footer></div></div>`;
+}
+
+function renderInvoiceDesign(design) {
+  state.invoiceDesign = design;
+  $('#invoice-design-business').value = design.business_name || '';
+  $('#invoice-design-primary').value = design.primary_color || '#1f2937';
+  $('#invoice-design-accent').value = design.accent_color || '#e6ff66';
+  $('#invoice-design-footer').value = design.footer_note || '';
+  $('#invoice-design-error').textContent = '';
+  renderInvoiceDesignPreview();
+}
+
+async function loadInvoiceDesign() {
+  const data = await api('/invoice-design');
+  renderInvoiceDesign(data.design);
+}
+
+function renderClients() {
+  $('#client-total').textContent = `${state.clients.length} klien`;
+  $('#clients-table').innerHTML = state.clients.map((c) => `
+    <tr>
+      <td><strong>${escapeHtml(c.company_name)}</strong><small>${escapeHtml(c.client_code || '-')} · ${escapeHtml(c.template_name || c.project_name || 'Belum ada template')}${c.portal_email ? ` · Portal: ${escapeHtml(c.portal_email)}` : ''}</small></td>
+      <td>${money(c.revenue, c.currency)}<small>${money(c.paid_total, c.currency)} dibayar · ${c.payment_method === 'tempo' ? 'Tempo' : 'Cash'}</small></td>
+      <td>${dateText(c.deadline)}</td>
+      <td><span class="status-pill ${c.latest_invoice_status === 'paid' ? 'active' : 'disabled'}">${c.invoice_count ? statusText(c.latest_invoice_status) : 'Belum ada'}</span><small>${c.invoice_count} invoice</small></td>
+      <td><span class="status-pill ${c.status === 'active' ? 'active' : 'disabled'}">${statusText(c.status)}</span>${c.is_published ? '<small style="color:#14734c">● Publik</small>' : ''}</td>
+      <td>
+        <button class="table-action primary-action" data-quick-studio="${c.id}">Studio</button>
+        <button class="table-action" data-invoice-client="${c.id}">Invoice</button>
+        ${can('clients.manage') ? ` <button class="table-action" data-edit-client="${c.id}">Edit</button>` : ''}
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" class="muted">Belum ada klien.</td></tr>';
+}
+
+function renderSellerTopups() {
+  if (!$('#seller-topup-list')) return;
+  $('#seller-topup-list').innerHTML = state.sellerTopups.length
+    ? state.sellerTopups.map((t) => `<li><div><strong>${escapeHtml(t.company_name)} · ${money(t.amount)}</strong><small>${escapeHtml(t.note || 'Tanpa catatan')} · ${dateText(t.created_at, true)}</small></div><div class="seller-topup-actions"><span class="status-pill ${t.status === 'approved' ? 'active' : t.status === 'rejected' ? 'disabled' : ''}">${t.status === 'pending' ? 'Diproses' : t.status === 'approved' ? 'Disetujui' : 'Ditolak'}</span>${t.status === 'pending' && can('clients.manage') ? `<button class="table-action" data-approve-topup="${t.id}">Setujui</button><button class="table-action danger-action" data-reject-topup="${t.id}">Tolak</button>` : ''}</div></li>`).join('')
+    : '<li class="muted">Belum ada permintaan top up.</li>';
+}
+
+function renderStorefrontOrders() {
+  const el = $('#seller-storefront-orders-list');
+  if (!el) return;
+  const orders = state.storefrontOrders || [];
+  el.innerHTML = orders.length ? orders.map((o) => {
+    const isNew = o.status === 'new';
+    const statusLabel = o.status === 'converted' ? 'Jadi Klien' : o.status === 'rejected' ? 'Ditolak' : 'Baru Masuk';
+    return `
+      <div class="sf-order-row">
+        <div>
+          <strong>#ORD-${o.id} · ${escapeHtml(o.couple_names)} <span class="status-pill ${o.status === 'converted' ? 'active' : o.status === 'rejected' ? 'disabled' : ''}">${statusLabel}</span></strong>
+          <small style="display:block;color:#667085;margin-top:.25rem">Pemesan: ${escapeHtml(o.buyer_name)} · WA: ${escapeHtml(o.buyer_phone)} · Template: ${escapeHtml(o.template_name || '-')} (${money(o.quoted_price || 0)})</small>
+          <small style="display:block;color:#8791a1;margin-top:.15rem">Acara: ${dateText(o.event_date)} · Masuk: ${dateText(o.created_at, true)}${o.notes ? ` · Catatan: ${escapeHtml(o.notes)}` : ''}</small>
+        </div>
+        <div class="seller-topup-actions">
+          ${o.buyer_phone ? `<a class="table-action wa-action template-preview-link" href="https://wa.me/${encodeURIComponent(o.buyer_phone)}" target="_blank" rel="noopener">Chat WA</a>` : ''}
+          ${isNew && can('clients.manage') ? `<button type="button" class="table-action primary-action" data-convert-sf-order="${o.id}">Terima &amp; Buat Klien</button><button type="button" class="table-action danger-action" data-reject-sf-order="${o.id}">Tolak</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('') : '<p class="muted" style="margin:1rem 0 0">Belum ada pesanan masuk dari etalase publik.</p>';
+}
+
+function renderCheckoutTransactions() {
+  const el = $('#seller-checkout-tx-list');
+  if (!el) return;
+  const list = state.checkoutTransactions || [];
+  el.innerHTML = list.length ? list.map((tx) => {
+    const canConfirm = ['pending', 'awaiting_verification'].includes(tx.status);
+    const pillClass = tx.status === 'paid' ? 'active' : tx.status === 'cancelled' ? 'disabled' : '';
+    const statusLabel = ({
+      pending: 'Menunggu Bayar',
+      awaiting_verification: 'Ada Bukti Transfer',
+      paid: 'Lunas · Aktif',
+      expired: 'Kedaluwarsa',
+      cancelled: 'Dibatalkan'
+    })[tx.status] || tx.status;
+    return `
+      <div class="sf-order-row">
+        <div>
+          <strong>${escapeHtml(tx.order_ref)} · ${escapeHtml(tx.couple_names)} <span class="status-pill ${pillClass}">${statusLabel}</span></strong>
+          <small style="display:block;color:#667085;margin-top:.25rem">
+            ${escapeHtml(tx.template_name)} · Paket: <strong>${tx.package_tier === 'self_edit' ? 'Bebas Edit Sendiri' : 'Terima Beres'}</strong> · Total: <strong>${money(tx.total_amount)}</strong>${tx.unique_code ? ` (kode +${tx.unique_code})` : ''} · ${escapeHtml(tx.payment_method.toUpperCase())}
+          </small>
+          <small style="display:block;color:#8791a1;margin-top:.15rem">
+            Pembeli: ${escapeHtml(tx.buyer_name)} (${escapeHtml(tx.client_email || '-')}) · WA: ${escapeHtml(tx.buyer_phone)} · ${dateText(tx.created_at, true)}
+          </small>
+        </div>
+        <div class="seller-topup-actions">
+          ${tx.has_proof ? `<button type="button" class="table-action" data-view-tx-proof="${tx.id}">Lihat Bukti</button>` : ''}
+          ${canConfirm && can('clients.manage') ? `<button type="button" class="table-action wa-action" data-confirm-tx="${tx.id}">Konfirmasi Lunas &amp; Aktifkan</button><button type="button" class="table-action danger-action" data-cancel-tx="${tx.id}">Batalkan</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('') : '<p class="muted" style="margin:1rem 0 0">Belum ada transaksi checkout dari website etalase Anda.</p>';
+}
+
+async function loadSellerData() {
+  const [overview, clients, templates, topups, sfOrders, checkoutTx, myPlatformRev] = await Promise.all([
+    api('/seller/overview'),
+    api('/clients'),
+    api('/client-templates'),
+    api('/client-topups'),
+    api('/seller/storefront-orders').catch(() => ({ orders: [] })),
+    api('/seller/checkout-transactions').catch(() => ({ transactions: [] })),
+    api('/seller/platform-review').catch(() => ({ review: null, seller: null }))
+  ]);
+  renderSellerOverview(overview);
+  if ($('#spr-name')) {
+    const rev = myPlatformRev?.review;
+    const sel = myPlatformRev?.seller;
+    $('#spr-rating').value = String(rev?.rating || 5);
+    $('#spr-name').value = rev?.author_name || state.profile?.name || '';
+    $('#spr-role').value = rev?.author_role || (sel?.seller_name ? `Owner · ${sel.seller_name}` : '');
+    $('#spr-comment').value = rev?.comment || '';
+  }
+  state.clients = clients.clients;
+  state.clientTemplates = templates.templates;
+  state.sellerTopups = topups.topups;
+  state.storefrontOrders = sfOrders.orders || [];
+  state.checkoutTransactions = checkoutTx.transactions || [];
+  renderClients();
+  renderSellerTopups();
+  renderStorefrontOrders();
+  renderCheckoutTransactions();
+  $('#add-client-button').classList.toggle('hidden', !can('clients.manage'));
+}
+
+function renderClientTemplateOptions(selected = '') {
+  $('#client-template').innerHTML = `<option value="">Pilih template</option>${state.clientTemplates.map((t) => `<option value="${t.id}" data-price="${Number(t.selling_price || 0)}" ${Number(selected) === t.id ? 'selected' : ''}>${escapeHtml(t.name)}${t.selling_price ? ` — ${money(t.selling_price)}` : ''}</option>`).join('')}`;
+}
+
+function updateClientPaymentDueDate() {
+  const isTempo = $('#client-payment-method').value === 'tempo';
+  $('#client-payment-due-field').classList.toggle('hidden', !isTempo);
+  $('#client-payment-due').required = isTempo;
+  if (!isTempo) $('#client-payment-due').value = '';
+}
+
+function openClientForm(client = null) {
+  $('#client-form').reset();
+  $('#editing-client-id').value = client?.id || '';
+  $('#client-form-title').textContent = client ? `Edit ${client.company_name}` : 'Tambah klien';
+  $('#client-name').value = client?.company_name || '';
+  $('#client-code').value = client?.client_code || '';
+  $('#client-payment-method').value = client?.payment_method || 'cash';
+  $('#client-payment-due').value = dateInputValue(client?.payment_due_date);
+  $('#client-deadline').value = dateInputValue(client?.deadline);
+  $('#client-revenue').value = client?.revenue ?? '';
+  $('#client-status').value = client?.status || 'active';
+  $('#client-portal-email').value = client?.portal_email || '';
+  $('#client-portal-email').disabled = Boolean(client?.portal_email);
+  $('#client-portal-password').value = '';
+  renderClientTemplateOptions(client?.template_id);
+  updateClientPaymentDueDate();
+  $('#client-form-error').textContent = '';
+  $('#client-form-panel').classList.remove('hidden');
+}
+
+function renderInvoices() {
+  $('#invoice-list').innerHTML = state.invoices.length ? state.invoices.map((invoice) => {
+    const isCash = invoice.payment_method === 'cash';
+    const paymentNote = isCash ? 'Pembayaran cash · Lunas' : `Harus dibayar: ${dateText(invoice.due_date)}`;
+    return `
+      <div class="invoice-item">
+        <div>
+          <strong>${escapeHtml(invoice.invoice_number)} · ${money(invoice.amount, invoice.currency)}</strong>
+          <p>${paymentNote}${invoice.notes ? ` · ${escapeHtml(invoice.notes)}` : ''}</p>
+        </div>
+        <div class="invoice-item-actions">
+          <span class="status-pill ${invoice.status === 'paid' ? 'active' : 'disabled'}">${statusText(invoice.status)}</span>
+          <button class="table-action" data-download-invoice="${invoice.id}">Unduh PDF</button>
+          ${invoice.status === 'draft' && can('invoices.manage') ? `<button class="table-action" data-send-invoice="${invoice.id}">Tandai terkirim</button>` : ''}
+          ${invoice.status !== 'paid' && can('invoices.manage') ? `<button class="table-action lime-action" data-mark-invoice-paid="${invoice.id}">Tandai lunas</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('') : '<p class="muted">Belum ada invoice.</p>';
+}
+
+async function openInvoices(clientId) {
+  const data = await api(`/clients/${clientId}/invoices`);
+  state.invoices = data.invoices.map((invoice) => ({ ...invoice, payment_method: data.client.payment_method }));
+  $('#invoice-client-name').textContent = `Invoice · ${data.client.company_name}`;
+  $('#invoice-client-project').textContent = data.client.payment_method === 'cash'
+    ? 'Pembayaran cash akan langsung tercatat lunas.'
+    : `Tempo · jatuh tempo ${dateText(data.client.payment_due_date)}`;
+  $('#invoice-form').reset();
+  $('#invoice-client-id').value = clientId;
+  $('#invoice-amount').value = data.client.revenue;
+  $('#invoice-due-date').value = data.client.payment_method === 'tempo' ? dateInputValue(data.client.payment_due_date) : '';
+  $('#invoice-due-date').disabled = true;
+  $('#invoice-form-error').textContent = '';
+  renderInvoices();
+  $('#invoice-panel').classList.remove('hidden');
+}
+
+async function downloadClientInvoice(invoiceId) {
+  try {
+    const response = await fetch(`${API_URL}/invoices/${invoiceId}/pdf`, { headers: { Authorization: `Bearer ${state.token}` } });
+    if (!response.ok) throw new Error('PDF invoice tidak dapat dibuat.');
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `invoice-${invoiceId}.pdf`;
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (error) { showError(error); }
+}
+
+// =============================================================================
+// CLIENT PORTAL
+// =============================================================================
+function ensureClientPortalUI() {
+  if ($('#client-nav')) return;
+  $('#seller-nav').insertAdjacentHTML('afterend', '<nav id="client-nav" class="hidden"><a class="active" href="#client-overview" data-view="client-overview">Ringkasan</a><a href="#client-orders" data-view="client-orders">Undangan &amp; Pesanan</a><a href="#client-templates" data-view="client-templates">Browse template</a></nav>');
+  $('.content').insertAdjacentHTML('beforeend', `
+    <section id="client-overview-view" class="view-section hidden">
+      <div class="section-heading"><div><p class="eyebrow">Client portal</p><h2>Ringkasan akun</h2><p class="muted">Pantau saldo, status undangan digital, dan ajukan top up untuk pesanan Anda.</p></div></div>
+      <div class="stats">
+        <article><p>Saldo tersedia</p><strong id="client-balance">—</strong><span>Saldo dari semua pesanan</span></article>
+        <article><p>Pesanan aktif</p><strong id="client-order-count">—</strong><span>Terhubung ke akun ini</span></article>
+        <article><p>Top up diproses</p><strong id="client-topup-count">—</strong><span>Menunggu konfirmasi</span></article>
+      </div>
+      <div class="panels client-portal-panels">
+        <article class="panel client-topup-panel">
+          <div class="panel-title"><div><h2>Top up saldo</h2><span>Permintaan akan diproses oleh seller Anda.</span></div></div>
+          <form id="client-topup-form" class="invoice-form">
+            <label>Pesanan<select id="client-topup-order" required></select></label>
+            <label>Nominal (IDR)<input id="client-topup-amount" type="number" min="1000" step="1000" required /></label>
+            <label>Catatan<textarea id="client-topup-note" rows="2" placeholder="Contoh: Top up tambahan layanan"></textarea></label>
+            <p id="client-topup-error" class="form-error"></p>
+            <button type="submit">Kirim permintaan <span>→</span></button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><div><h2>Riwayat top up</h2><span>12 terbaru</span></div></div>
+          <ul id="client-topup-list" class="activity-list"></ul>
+        </article>
+      </div>
+      <article id="client-review-panel" class="panel seller-topup-panel" style="margin-top:1.15rem">
+        <div class="panel-title"><div><h2>Beri Review untuk Seller Anda</h2><span>Ulasan Anda akan tampil di landing page etalase seller.</span></div></div>
+        <form id="client-seller-review-form" class="user-form" style="margin-top:1rem">
+          <label>Pilih Seller<select id="csr-seller" required></select></label>
+          <label>Rating
+            <select id="csr-rating">
+              <option value="5" selected>★★★★★ (5 — Sangat Memuaskan)</option>
+              <option value="4">★★★★☆ (4 — Bagus)</option>
+              <option value="3">★★★☆☆ (3 — Cukup)</option>
+              <option value="2">★★☆☆☆ (2 — Kurang)</option>
+              <option value="1">★☆☆☆☆ (1 — Tidak Puas)</option>
+            </select>
+          </label>
+          <label>Nama Tampilan (mis. Nama Mempelai)<input id="csr-name" required maxlength="160" placeholder="Contoh: Raka &amp; Dinda" /></label>
+          <label>Keterangan / Tema Acara<input id="csr-role" maxlength="160" placeholder="Contoh: Pengantin · Template Bali Agung" /></label>
+          <label style="grid-column:1/-1">Ulasan Anda<textarea id="csr-comment" rows="3" required minlength="10" maxlength="1000" placeholder="Ceritakan pengalaman Anda memesan undangan digital di studio ini..."></textarea></label>
+          <p id="csr-status" class="form-error" style="grid-column:1/-1;color:#14734c"></p>
+          <div class="form-actions"><button type="submit">Kirim Review ke Etalase Seller <span>→</span></button></div>
+        </form>
+      </article>
+    </section>
+
+    <section id="client-orders-view" class="view-section hidden">
+      <div class="section-heading"><div><p class="eyebrow">Client portal</p><h2>Undangan &amp; Pesanan Saya</h2><p class="muted">Buka link undangan publik, kelola daftar tamu untuk link personal, dan baca ucapan RSVP tamu.</p></div></div>
+      <p id="client-copy-status" class="form-error" style="color:#14734c"></p>
+      <div id="client-order-list" class="client-order-list"></div>
+      <article id="client-guest-rsvp-panel" class="panel invoice-panel hidden">
+        <div class="panel-title">
+          <div><h2 id="client-guest-rsvp-title">Personalisasi &amp; Daftar Tamu</h2><span id="client-guest-rsvp-meta"></span></div>
+          <button id="close-client-guest-rsvp" class="icon-button">×</button>
+        </div>
+        <div id="client-portal-tabs" class="portal-tabs">
+          <button type="button" class="active" data-cp-tab="personalize">1. Template Pesan &amp; Font Tamu</button>
+          <button type="button" data-cp-tab="guests">2. Data Tamu &amp; Kirim Undangan</button>
+          <button type="button" data-cp-tab="rsvps">3. RSVP &amp; Ucapan Masuk</button>
+          <button type="button" data-cp-tab="checkin">4. Check-in QR Buku Tamu</button>
+        </div>
+
+        <div id="cp-tab-personalize">
+          <div class="guest-rsvp-grid" style="margin-top:0">
+            <form id="client-share-config-form" class="user-form" style="margin-top:0">
+              <label>Nama Mempelai / Tuan Rumah<input id="cp-couple-names" required placeholder="Contoh: Raka Pratama &amp; Dinda Ayu" /></label>
+              <label>Jenis Acara<input id="cp-event-title" required placeholder="Contoh: Akad &amp; Resepsi Pernikahan" /></label>
+              <label>Hari &amp; Tanggal Acara<input id="cp-event-date" required placeholder="Contoh: Sabtu, 20 Desember 2026" /></label>
+              <label>Waktu Acara<input id="cp-event-time" required placeholder="Contoh: 09.00 WIB – Selesai" /></label>
+              <label>Nama Lokasi / Gedung<input id="cp-venue-name" required placeholder="Contoh: Gedung Graha Saba Buana" /></label>
+              <label>Alamat Lengkap Lokasi<input id="cp-venue-address" required placeholder="Contoh: Jl. Letjen Suprapto No. 80B, Surakarta" /></label>
+              <label>Template Font Nama Tamu
+                <select id="cp-guest-font">
+                  ${GUEST_FONT_OPTIONS.map((f) => `<option value="${escapeHtml(f.value)}">${escapeHtml(f.label)}</option>`).join('')}
+                </select>
+              </label>
+              <label>Gaya Tampilan Nama Tamu
+                <select id="cp-guest-font-style">
+                  <option value="classic_serif">Klasik Elegan (Italic Serif)</option>
+                  <option value="romantic_script">Kaligrafi Romantis (Script Besar)</option>
+                  <option value="royal_caps">Kapital Kerajaan (Uppercase Spasi)</option>
+                  <option value="modern_clean">Modern Bersih (Bold)</option>
+                </select>
+              </label>
+              <label style="grid-column:1/-1">Preset Format Pesan Pengantar
+                <select id="cp-msg-preset">
+                  <option value="formal_islami">Formal Islami (Lengkap &amp; Sopan)</option>
+                  <option value="formal_umum">Formal Umum / Nasional</option>
+                  <option value="hangat_santai">Hangat &amp; Santai (Sahabat / Teman)</option>
+                  <option value="adat_keluarga">Adat / Keluarga Besar</option>
+                  <option value="custom">Tulis Format Kustom Sendiri</option>
+                </select>
+              </label>
+              <div style="grid-column:1/-1">
+                <span style="font-size:.76rem;font-weight:700;display:block;margin-bottom:.25rem">Sisipkan Variabel Otomatis (berubah sesuai tiap tamu):</span>
+                <div class="token-bar" id="cp-token-bar">
+                  <button type="button" class="token-btn" data-insert-token="{sapaan}">+{sapaan}</button>
+                  <button type="button" class="token-btn" data-insert-token="{nama_tamu}">+{nama_tamu}</button>
+                  <button type="button" class="token-btn" data-insert-token="{grup_tamu}">+{grup_tamu}</button>
+                  <button type="button" class="token-btn" data-insert-token="{nama_mempelai}">+{nama_mempelai}</button>
+                  <button type="button" class="token-btn" data-insert-token="{jenis_acara}">+{jenis_acara}</button>
+                  <button type="button" class="token-btn" data-insert-token="{tanggal_acara}">+{tanggal_acara}</button>
+                  <button type="button" class="token-btn" data-insert-token="{waktu_acara}">+{waktu_acara}</button>
+                  <button type="button" class="token-btn" data-insert-token="{lokasi_acara}">+{lokasi_acara}</button>
+                  <button type="button" class="token-btn" data-insert-token="{alamat_acara}">+{alamat_acara}</button>
+                  <button type="button" class="token-btn" data-insert-token="{link_undangan}">+{link_undangan}</button>
+                  <button type="button" class="token-btn" data-insert-token="{maks_tamu}">+{maks_tamu}</button>
+                </div>
+                <textarea id="cp-msg-template" rows="11" style="width:100%;font-size:.8rem;line-height:1.55" required></textarea>
+              </div>
+              <p id="cp-share-status" class="form-error" style="grid-column:1/-1;color:#14734c"></p>
+              <div class="form-actions">
+                <button type="submit">Simpan Personalisasi <span>→</span></button>
+              </div>
+            </form>
+
+            <div>
+              <h3 style="margin:0 0 .5rem;font-size:.92rem">Pratinjau Font Nama Tamu di Undangan</h3>
+              <p class="muted" style="margin:0 0 .5rem;font-size:.76rem">Tampilan nama tamu saat membuka tautan undangan digital Anda:</p>
+              <div class="font-preview-card">
+                <small>Kepada Yth.</small>
+                <strong id="client-font-preview-name">Bapak Budi Santoso</strong>
+              </div>
+              <h3 style="margin:1rem 0 .5rem;font-size:.92rem">Pratinjau Pesan Siap Kirim (Otomatis per Tamu)</h3>
+              <div id="client-msg-live-preview" class="msg-preview-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cp-tab-guests" class="hidden">
+          <form id="client-guest-add-form" class="user-form" style="margin-top:0;margin-bottom:1.1rem">
+            <label>Sapaan
+              <select id="client-guest-salutation">
+                <option value="Bapak">Bapak</option>
+                <option value="Ibu">Ibu</option>
+                <option value="Bapak/Ibu/Saudara/i" selected>Bapak/Ibu/Saudara/i</option>
+                <option value="Saudara/i">Saudara/i</option>
+                <option value="Kak">Kak</option>
+                <option value="Mas">Mas</option>
+                <option value="Mbak">Mbak</option>
+                <option value="dr.">dr.</option>
+                <option value="Prof.">Prof.</option>
+              </select>
+            </label>
+            <label>Nama Lengkap Tamu<input id="client-guest-name" required placeholder="Contoh: Budi Santoso &amp; Keluarga" /></label>
+            <label>Nomor Telepon / WhatsApp<input id="client-guest-phone" type="tel" placeholder="081234567890" /></label>
+            <label>Grup / Kategori<input id="client-guest-group" value="Umum" placeholder="Keluarga / Kantor / Sahabat" /></label>
+            <label>Kuota Orang<input id="client-guest-pax" type="number" min="1" max="20" value="2" /></label>
+            <label>Catatan Singkat (opsional)<input id="client-guest-notes" maxlength="200" placeholder="Meja VIP / Rekan divisi" /></label>
+            <div class="form-actions"><button type="submit">Simpan Data Tamu <span>+</span></button></div>
+          </form>
+          <div class="guest-stats-bar">
+            <div id="client-guest-stats"></div>
+            <div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-left:auto;align-items:center">
+              <button type="button" id="toggle-client-bulk-import" class="table-action">Import Massal (CSV / Teks)</button>
+              <button type="button" id="export-client-guests-csv" class="table-action">Export Tamu (.csv)</button>
+              <input id="client-guest-search" type="search" placeholder="Cari nama, grup, atau nomor telepon..." style="padding:.45rem .7rem;font-size:.78rem" />
+            </div>
+          </div>
+          <div id="client-bulk-import-box" class="bulk-import-box hidden">
+            <div class="bulk-import-head">
+              <strong style="font-size:.82rem">Import Daftar Tamu Massal (Tempel Daftar atau Upload CSV)</strong>
+              <input type="file" id="client-bulk-file" accept=".csv,.txt" style="padding:.35rem;font-size:.74rem;max-width:240px" />
+            </div>
+            <textarea id="client-bulk-text" rows="5" placeholder="Satu tamu per baris. Contoh:&#10;Budi Santoso&#10;Siti Rahma, 081234567890, Keluarga&#10;Bapak, Hendra Wijaya, 081298765432, VIP, 2, Meja Depan"></textarea>
+            <div class="bulk-import-actions">
+              <span id="client-bulk-count" class="muted" style="margin:0;font-size:.76rem">0 tamu siap diimpor</span>
+              <button type="button" id="client-bulk-submit" class="table-action primary-action" style="margin-left:auto">Impor Semua Tamu</button>
+            </div>
+          </div>
+          <div id="client-guest-list"></div>
+        </div>
+
+        <div id="cp-tab-rsvps" class="hidden">
+          <div class="panel-subbar">
+            <h3 style="margin:0;font-size:.95rem">Ucapan &amp; Konfirmasi Kehadiran Tamu</h3>
+            <button type="button" id="export-client-rsvps-csv" class="table-action">Export RSVP (.csv)</button>
+          </div>
+          <div id="client-rsvp-list"></div>
+        </div>
+
+        <div id="cp-tab-checkin" class="hidden">
+          <div class="guest-stats-bar">
+            <div id="cp-checkin-stats"></div>
+            <input id="cp-checkin-search" type="search" placeholder="Cari nama atau kode CHK-..." style="margin-left:auto;padding:.45rem .7rem;font-size:.78rem" />
+          </div>
+          <div class="checkin-bar">
+            <label style="gap:.3rem;font-size:.74rem">Kode QR Check-in<input id="cp-checkin-code" placeholder="Contoh: CHK-1-A1B2C3" style="padding:.58rem .75rem" /></label>
+            <label style="gap:.3rem;font-size:.74rem">Jumlah<input id="cp-checkin-pax" type="number" min="1" max="20" value="2" style="padding:.58rem .7rem" /></label>
+            <button type="button" id="cp-checkin-submit" class="table-action wa-action" style="padding:.62rem .95rem">Check-in</button>
+            <button type="button" id="cp-checkin-cam-btn" class="table-action primary-action" style="padding:.62rem .95rem">Scan Kamera QR</button>
+          </div>
+          <div id="cp-qr-video-box" class="qr-video-box hidden"><video id="cp-qr-video" playsinline muted></video></div>
+          <p id="cp-checkin-status" class="form-error" style="color:#14734c"></p>
+          <div id="cp-checkin-list"></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="client-templates-view" class="view-section hidden">
+      <div class="section-heading"><div><p class="eyebrow">Client portal</p><h2>Browse template</h2><p class="muted">Katalog template resmi yang ditawarkan oleh seller Anda.</p></div></div>
+      <div id="client-template-catalog" class="template-grid"></div>
+    </section>
+  `);
+
+  const clientActions = $('#client-form .form-actions');
+  clientActions.insertAdjacentHTML('beforebegin', '<label id="client-portal-email-field">Email akses dashboard client<input id="client-portal-email" type="email" placeholder="client@email.com" /><small>Opsional. Isi bersama password untuk membuat akun client.</small></label><label id="client-portal-password-field">Password dashboard client<input id="client-portal-password" type="password" minlength="8" placeholder="Minimal 8 karakter" /><small>Opsional. Isi jika ingin membuat/mereset password client.</small></label>');
+  $('#clients-view').insertAdjacentHTML('beforeend', '<article id="seller-checkout-tx-panel" class="panel seller-topup-panel"><div class="panel-title"><div><h2>Transaksi Checkout &amp; Verifikasi Pembayaran</h2><span>Konfirmasi lunas untuk otomatis mengaktifkan undangan &amp; akun klien.</span></div></div><div id="seller-checkout-tx-list"></div></article><article id="seller-storefront-orders-panel" class="panel seller-topup-panel"><div class="panel-title"><div><h2>Pesanan masuk dari Etalase</h2><span>Lead yang dikirim calon pembeli dari halaman etalase publik Anda.</span></div></div><div id="seller-storefront-orders-list"></div></article><article id="seller-topup-panel" class="panel seller-topup-panel"><div class="panel-title"><div><h2>Permintaan top up client</h2><span>Setujui setelah pembayaran diterima.</span></div></div><ul id="seller-topup-list" class="activity-list"></ul></article>');
+}
+
+function clientShareText(order) {
+  const pubUrl = order.is_published && order.public_slug ? `\nLink Undangan: ${buildPublicInvitationUrl(order.template_slug, order.public_slug)}` : '';
+  return `Halo, berikut detail pesanan saya.\n\nKlien: ${order.company_name}\nKode: ${order.client_code}\nSeller: ${order.seller_name || '-'}\nTemplate: ${order.template_name || '-'}\nStatus: ${statusText(order.status)}\nDeadline: ${dateText(order.deadline)}\nNilai pesanan: ${money(order.revenue, order.currency)}\nSaldo: ${money(order.balance, order.currency)}${pubUrl}\n\nTerima kasih.`;
+}
+
+function renderClientPortal() {
+  const data = state.clientPortal || { balance: 0, orders: [], topups: [] };
+  const orders = data.orders || [];
+  const topups = data.topups || [];
+  $('#client-balance').textContent = money(data.balance);
+  $('#client-order-count').textContent = orders.length;
+  $('#client-topup-count').textContent = topups.filter((t) => t.status === 'pending').length;
+  $('#client-topup-order').innerHTML = orders.length
+    ? orders.map((o) => `<option value="${o.id}">${escapeHtml(o.company_name)} · ${escapeHtml(o.client_code)}</option>`).join('')
+    : '<option value="">Belum ada pesanan</option>';
+  $('#client-topup-form button').disabled = !orders.length;
+  $('#client-topup-list').innerHTML = topups.length
+    ? topups.map((t) => `<li><div><strong>${money(t.amount)}</strong><small>${escapeHtml(t.note || 'Tanpa catatan')} · ${dateText(t.created_at, true)}</small></div><span class="status-pill ${t.status === 'approved' ? 'active' : t.status === 'rejected' ? 'disabled' : ''}">${escapeHtml(t.status === 'pending' ? 'Diproses' : t.status === 'approved' ? 'Disetujui' : 'Ditolak')}</span></li>`).join('')
+    : '<li class="muted">Belum ada permintaan top up.</li>';
+
+  $('#client-order-list').innerHTML = orders.length ? orders.map((order) => {
+    const pubUrl = order.is_published && order.public_slug ? buildPublicInvitationUrl(order.template_slug, order.public_slug) : '';
+    return `
+      <article class="panel client-order-card">
+        <div>
+          <p class="eyebrow">${escapeHtml(order.seller_name || 'Seller')}</p>
+          <h3>${escapeHtml(order.company_name)}</h3>
+          <p>${escapeHtml(order.client_code)} · ${escapeHtml(order.template_name || 'Template belum dipilih')}</p>
+          <dl>
+            <div><dt>Deadline</dt><dd>${dateText(order.deadline)}</dd></div>
+            <div><dt>Nilai pesanan</dt><dd>${money(order.revenue, order.currency)}</dd></div>
+            <div><dt>Views / RSVP</dt><dd>${order.view_count || 0} views · ${order.rsvp_count || 0} RSVP</dd></div>
+            <div><dt>Saldo</dt><dd>${money(order.balance, order.currency)}</dd></div>
+          </dl>
+        </div>
+        <div class="client-order-actions">
+          <span class="status-pill ${order.is_published ? 'active' : 'disabled'}">${order.is_published ? 'Undangan Publik' : statusText(order.status)}</span>
+          <div style="display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end">
+            ${pubUrl ? `<a class="table-action lime-action template-preview-link" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener">Buka Undangan ↗</a>` : ''}
+            ${order.allow_client_edit && order.template_slug ? `<a class="table-action primary-action template-preview-link" href="templates/${encodeURIComponent(order.template_slug)}/index.html?edit=1&amp;clientId=${order.id}&amp;portal=client">Edit Desain</a>` : ''}
+            <button class="table-action primary-action" data-client-personalize="${order.id}">Personalisasi &amp; Font</button>
+            <button class="table-action" data-client-manage-guests="${order.id}">Tamu (${order.guest_count || 0}) &amp; Kirim</button>
+            <button class="secondary-button" style="padding:.45rem .7rem;font-size:.74rem" data-share-client-order="${order.id}">Bagikan teks</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('') : '<article class="panel workspace-empty"><h3>Belum ada pesanan</h3><p class="muted">Pesanan akan muncul setelah seller menghubungkan akun ini.</p></article>';
+}
+
+function fillClientReviewFormForSeller(sellerId) {
+  const { sellers, reviews } = state.clientReviewState || { sellers: [], reviews: [] };
+  const s = sellers.find((x) => Number(x.seller_id) === Number(sellerId)) || sellers[0];
+  if (!s) return;
+  const rev = reviews.find((r) => Number(r.seller_id) === Number(s.seller_id));
+  $('#csr-rating').value = String(rev?.rating || 5);
+  $('#csr-name').value = rev?.author_name || s.company_name || state.profile?.name || '';
+  $('#csr-role').value = rev?.author_role || (s.template_name ? `Klien · ${s.template_name}` : 'Klien Terverifikasi');
+  $('#csr-comment').value = rev?.comment || '';
+}
+
+function renderClientReviewPanel() {
+  const select = $('#csr-seller');
+  if (!select) return;
+  const { sellers } = state.clientReviewState || { sellers: [] };
+  select.innerHTML = sellers.length
+    ? sellers.map((s) => `<option value="${s.seller_id}">${escapeHtml(s.seller_name)} (${escapeHtml(s.seller_domain)})</option>`).join('')
+    : '<option value="">Belum terhubung ke seller</option>';
+  const btn = $('#client-seller-review-form button[type="submit"]');
+  if (btn) btn.disabled = !sellers.length;
+  if (sellers.length) fillClientReviewFormForSeller(select.value);
+}
+
+async function loadClientPortal() {
+  const [data, revData] = await Promise.all([
+    api('/client-portal/overview'),
+    api('/client-portal/reviews').catch(() => ({ sellers: [], reviews: [] }))
+  ]);
+  state.clientPortal = data;
+  state.clientReviewState = { sellers: revData.sellers || [], reviews: revData.reviews || [] };
+  renderClientPortal();
+  renderClientReviewPanel();
+}
+
+async function loadClientPortalTemplates() {
+  const data = await api('/client-portal/templates');
+  state.portalTemplates = data.templates || [];
+  $('#client-template-catalog').innerHTML = state.portalTemplates.length ? state.portalTemplates.map((t) => `
+    <article class="template-card">
+      <a class="template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">
+        ${templatePreviewHtml(t, t.name, money(t.selling_price || 0))}
+      </a>
+      <div class="template-card-body">
+        <div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.description || 'Template undangan dari seller Anda.')}</p></div>
+        <div class="template-meta">
+          <span>${escapeHtml(t.seller_name)} · ${money(t.selling_price || 0)}</span>
+          ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Lihat demo</a>` : ''}
+        </div>
+      </div>
+    </article>
+  `).join('') : '<article class="panel workspace-empty"><h3>Katalog belum tersedia</h3><p class="muted">Belum ada template dari seller yang terhubung ke akun ini.</p></article>';
+}
+
+// =============================================================================
+// SESSION BOOT & EVENT LISTENERS
+// =============================================================================
+async function openDashboard() {
+  try {
+    const session = await api('/auth/me');
+    state.profile = session.admin;
+    state.sellerWorkspace = session.sellerWorkspace;
+    $('#admin-name').textContent = state.profile.display_name || state.profile.email;
+    document.querySelectorAll('[data-permission]').forEach((link) => {
+      link.classList.toggle('hidden', !can(link.dataset.permission));
+    });
+    const initial = location.hash.includes('client') && dashboardAccess('client')
+      ? 'client'
+      : location.hash.includes('seller') && dashboardAccess('seller')
+        ? 'seller'
+        : dashboardAccess('master')
+          ? 'master'
+          : dashboardAccess('seller')
+            ? 'seller'
+            : 'client';
+    if (!dashboardAccess(initial)) throw new Error('Akun ini belum memiliki akses dashboard.');
+    $('#login-view').classList.add('hidden');
+    $('#dashboard-view').classList.remove('hidden');
+    await setDashboard(initial);
+  } catch (error) {
+    localStorage.removeItem('admin_dashboard_token');
+    state.token = null;
+    $('#dashboard-view').classList.add('hidden');
+    $('#login-view').classList.remove('hidden');
+    $('#login-error').textContent = error.message;
+  }
+}
+
+ensureFinanceUI();
+ensureMasterLeadsUI();
+ensureTemplateUI();
+ensureSellerRevenueUI();
+ensureSellerLockUI();
+ensureInvoiceDesignUI();
+ensureSellerWorkspaceUI();
+ensureClientPortalUI();
+
+$('#back-to-sellers').addEventListener('click', () => showView('sellers'));
+
+$('#auth-tab-login')?.addEventListener('click', () => {
+  $('#auth-tab-login').classList.add('active');
+  $('#auth-tab-register').classList.remove('active');
+  $('#auth-login-pane').classList.remove('hidden');
+  $('#auth-register-pane').classList.add('hidden');
+});
+
+$('#auth-tab-register')?.addEventListener('click', () => {
+  $('#auth-tab-register').classList.add('active');
+  $('#auth-tab-login').classList.remove('active');
+  $('#auth-register-pane').classList.remove('hidden');
+  $('#auth-login-pane').classList.add('hidden');
+});
+
+$('#register-seller-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const btn = $('#register-seller-form button[type="submit"]');
+  $('#register-error').textContent = '';
+  btn.disabled = true;
+  try {
+    const result = await api('/auth/register-seller', {
+      method: 'POST',
+      body: JSON.stringify({
+        sellerName: $('#reg-seller-name').value,
+        sellerDomain: $('#reg-seller-domain').value,
+        whatsappNumber: $('#reg-seller-wa').value,
+        email: $('#reg-seller-email').value,
+        password: $('#reg-seller-password').value
+      })
+    });
+    state.token = result.token;
+    localStorage.setItem('admin_dashboard_token', state.token);
+    event.target.reset();
+    await openDashboard();
+  } catch (error) {
+    $('#register-error').textContent = error.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+const closeChangePasswordModal = () => {
+  $('#change-password-modal')?.classList.add('hidden');
+  $('#change-password-form')?.reset();
+  if ($('#cpw-status')) $('#cpw-status').textContent = '';
+};
+$('#open-change-password')?.addEventListener('click', () => $('#change-password-modal')?.classList.remove('hidden'));
+$('#close-change-password')?.addEventListener('click', closeChangePasswordModal);
+$('#cancel-change-password')?.addEventListener('click', closeChangePasswordModal);
+$('#change-password-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const statusEl = $('#cpw-status');
+  const nextPw = $('#cpw-new').value;
+  if (nextPw !== $('#cpw-confirm').value) {
+    statusEl.style.color = '#d03042';
+    statusEl.textContent = 'Konfirmasi password baru tidak cocok.';
+    return;
+  }
+  try {
+    const res = await api('/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword: $('#cpw-current').value, newPassword: nextPw })
+    });
+    statusEl.style.color = '#14734c';
+    statusEl.textContent = res.message || 'Password berhasil diperbarui.';
+    setTimeout(closeChangePasswordModal, 1200);
+  } catch (error) {
+    statusEl.style.color = '#d03042';
+    statusEl.textContent = error.message;
+  }
+});
+
+$('#login-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('#login-form button');
+  button.disabled = true;
+  try {
+    const result = await api('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email: $('#email').value, password: $('#password').value })
+    });
+    state.token = result.token;
+    localStorage.setItem('admin_dashboard_token', state.token);
+    await openDashboard();
+  } catch (error) {
+    $('#login-error').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.querySelectorAll('[data-view]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    showView(link.dataset.view);
+  });
+});
+
+// Master: Leads & Landing Page CRM
+$('#copy-main-landing-link')?.addEventListener('click', () => {
+  const url = new URL('landing.html', location.href).toString();
+  copyText(url, null, 'Link Landing Page Utama untuk akuisisi seller berhasil disalin!');
+});
+$('#lead-search')?.addEventListener('input', renderMasterLeads);
+$('#lead-status-filter')?.addEventListener('change', renderMasterLeads);
+$('#master-leads-table')?.addEventListener('change', async (event) => {
+  const leadId = Number(event.target.dataset.leadStatus);
+  if (!leadId) return;
+  try {
+    await api(`/master/seller-leads/${leadId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status: event.target.value })
+    });
+    await loadMasterData();
+  } catch (error) { showError(error); }
+});
+$('#master-leads-table')?.addEventListener('click', async (event) => {
+  const convertId = Number(event.target.dataset.convertLead);
+  const deleteId = Number(event.target.dataset.deleteLead);
+  try {
+    if (convertId && confirm('Konversi lead ini menjadi akun Seller aktif sekarang?')) {
+      const res = await api(`/master/seller-leads/${convertId}/convert`, { method: 'POST', body: JSON.stringify({}) });
+      await loadMasterData();
+      const c = res.credentials || {};
+      const credsText = `Akun Seller aktif!\nEmail: ${c.email}\nPassword: ${c.password}\nDomain Etalase: ${c.domain}\nLink Login: ${new URL('index.html', location.href).toString()}`;
+      copyText(credsText, null, `${res.message}\n\n${credsText}\n\n(Kredensial sudah otomatis disalin ke clipboard!)`);
+    }
+    if (deleteId && confirm('Hapus lead ini?')) {
+      await api(`/master/seller-leads/${deleteId}`, { method: 'DELETE' });
+      await loadMasterData();
+    }
+  } catch (error) { showError(error); }
+});
+
+// Master: Platform Reviews Moderation
+$('#master-platform-reviews-list')?.addEventListener('click', async (event) => {
+  const id = Number(event.target.dataset.toggleMasterReview);
+  if (!id) return;
+  try {
+    await api(`/master/platform-reviews/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isPublished: event.target.dataset.nextPub === '1' })
+    });
+    await loadMasterData();
+  } catch (error) { showError(error); }
+});
+
+// Seller: Review for Orvia Invitation + Client Review Moderation
+document.addEventListener('submit', async (event) => {
+  if (event.target.id === 'seller-platform-review-form') {
+    event.preventDefault();
+    const statusEl = $('#spr-status');
+    try {
+      const res = await api('/seller/platform-review', {
+        method: 'PUT',
+        body: JSON.stringify({
+          rating: Number($('#spr-rating').value || 5),
+          authorName: $('#spr-name').value,
+          authorRole: $('#spr-role').value,
+          comment: $('#spr-comment').value
+        })
+      });
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = res.message;
+    } catch (error) {
+      statusEl.style.color = '#d03042';
+      statusEl.textContent = error.message;
+    }
+  }
+  if (event.target.id === 'client-seller-review-form') {
+    event.preventDefault();
+    const statusEl = $('#csr-status');
+    try {
+      const res = await api('/client-portal/reviews', {
+        method: 'PUT',
+        body: JSON.stringify({
+          sellerId: Number($('#csr-seller').value),
+          rating: Number($('#csr-rating').value || 5),
+          authorName: $('#csr-name').value,
+          authorRole: $('#csr-role').value,
+          comment: $('#csr-comment').value
+        })
+      });
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = res.message;
+      await loadClientPortal();
+    } catch (error) {
+      statusEl.style.color = '#d03042';
+      statusEl.textContent = error.message;
+    }
+  }
+});
+
+$('#csr-seller')?.addEventListener('change', (event) => fillClientReviewFormForSeller(event.target.value));
+
+$('#seller-client-reviews-list')?.addEventListener('click', async (event) => {
+  const id = Number(event.target.dataset.toggleSellerReview);
+  if (!id) return;
+  try {
+    await api(`/seller/client-reviews/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isPublished: event.target.dataset.nextPub === '1' })
+    });
+    await loadSellerCatalog();
+  } catch (error) { showError(error); }
+});
+
+// Master: Templates
+$('#add-template-button').addEventListener('click', () => openTemplateForm());
+$('#close-template-form').addEventListener('click', () => $('#template-form-panel').classList.add('hidden'));
+$('#cancel-template-form').addEventListener('click', () => $('#template-form-panel').classList.add('hidden'));
+$('#template-search').addEventListener('input', renderInvitationTemplates);
+$('#template-category-filter').addEventListener('change', renderInvitationTemplates);
+$('#template-status-filter').addEventListener('change', renderInvitationTemplates);
+
+$('#template-grid').addEventListener('click', async (event) => {
+  const editMetaId = Number(event.target.dataset.editTemplateMeta);
+  const deleteId = Number(event.target.dataset.deleteTemplate);
+  if (editMetaId) {
+    const template = state.templates.find((item) => item.id === editMetaId);
+    if (template) openTemplateForm(template);
+  }
+  if (deleteId && confirm('Hapus template ini? Template tidak dapat dipulihkan.')) {
+    try {
+      await api(`/invitation-templates/${deleteId}`, { method: 'DELETE' });
+      await loadMasterData();
+    } catch (error) { showError(error); }
+  }
+});
+
+$('#template-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const id = Number($('#editing-template-id').value);
+  const body = {
+    templateKey: $('#template-key').value,
+    name: $('#template-name').value,
+    slug: $('#template-slug').value,
+    category: $('#template-category').value,
+    basePrice: Number($('#template-base-price').value || 0),
+    description: $('#template-description').value,
+    primaryColor: $('#template-primary').value,
+    accentColor: $('#template-accent').value,
+    fontPair: $('#template-font-pair').value,
+    status: $('#template-status').value,
+    isFeatured: $('#template-featured').checked
+  };
+  try {
+    await api(id ? `/invitation-templates/${id}` : '/invitation-templates', {
+      method: id ? 'PATCH' : 'POST',
+      body: JSON.stringify(body)
+    });
+    $('#template-form-panel').classList.add('hidden');
+    await loadMasterData();
+  } catch (error) { $('#template-form-error').textContent = error.message; }
+});
+
+// Master: Users
+$('#add-user-button').addEventListener('click', () => openUserForm());
+$('#close-user-form').addEventListener('click', () => $('#user-form-panel').classList.add('hidden'));
+$('#cancel-user-form').addEventListener('click', () => $('#user-form-panel').classList.add('hidden'));
+$('#users-table').addEventListener('click', (event) => {
+  const id = Number(event.target.dataset.editUser);
+  if (id) openUserForm(state.users.find((u) => u.id === id));
+});
+$('#user-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const id = Number($('#editing-user-id').value);
+  const password = $('#user-password').value;
+  const body = { displayName: $('#user-display-name').value, roleId: Number($('#user-role').value), isActive: $('#user-active').checked };
+  if (password) body.password = password;
+  if (!id) { body.email = $('#user-email').value; body.password = password; }
+  try {
+    await api(id ? `/users/${id}` : '/users', { method: id ? 'PATCH' : 'POST', body: JSON.stringify(body) });
+    $('#user-form-panel').classList.add('hidden');
+    await loadMasterData();
+  } catch (error) { $('#user-form-error').textContent = error.message; }
+});
+
+// Master: Sellers
+$('#add-seller-button').addEventListener('click', () => openSellerForm());
+$('#close-seller-form').addEventListener('click', () => $('#seller-form-panel').classList.add('hidden'));
+$('#cancel-seller-form').addEventListener('click', () => $('#seller-form-panel').classList.add('hidden'));
+$('#sellers-table').addEventListener('click', async (event) => {
+  const editId = Number(event.target.dataset.editSeller);
+  const deleteId = Number(event.target.dataset.deleteSeller);
+  const generateId = Number(event.target.dataset.generateSellerInvoice);
+  const openId = Number(event.target.dataset.openSeller);
+  const confirmInvoiceId = Number(event.target.dataset.confirmSellerPayment);
+  try {
+    if (openId) showSellerDashboard(await api(`/sellers/${openId}/dashboard`));
+    if (generateId) showSellerInvoice(await api(`/sellers/${generateId}/invoices/generate`, { method: 'POST' }));
+    if (editId) openSellerForm(state.sellers.find((s) => s.id === editId));
+    if (deleteId && confirm('Hapus seller ini? Akun login seller juga akan dinonaktifkan.')) {
+      await api(`/sellers/${deleteId}`, { method: 'DELETE' });
+      await loadMasterData();
+    }
+    if (confirmInvoiceId && confirm('Konfirmasi pembayaran invoice ini? Masa aktif seller akan diperpanjang otomatis.')) {
+      const result = await api(`/seller-invoices/${confirmInvoiceId}/confirm-payment`, { method: 'POST' });
+      alert(`Pembayaran dikonfirmasi. Expiry baru: ${dateText(result.seller.expiry_date)}.`);
+      await loadMasterData();
+    }
+  } catch (error) { showError(error); }
+});
+
+$('#seller-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const id = Number($('#editing-seller-id').value);
+  const status = $('#seller-status').value;
+  const body = {
+    sellerId: $('#seller-code').value,
+    sellerName: $('#seller-name').value,
+    sellerEmail: $('#seller-email').value,
+    sellerDomain: $('#seller-domain').value,
+    registered: $('#seller-registered').value,
+    expiryDate: $('#seller-expiry').value || null,
+    billingAmount: Number($('#seller-billing-amount').value),
+    revenueAmount: Number($('#seller-revenue-amount').value || 0),
+    billingCycle: $('#seller-billing-cycle').value,
+    billingCurrency: 'IDR',
+    status,
+    notes: $('#seller-notes').value,
+    loginPassword: $('#seller-login-password').value,
+    reactivateAccess: Boolean(id && status === 'active' && $('#seller-status').dataset.initialStatus !== 'active')
+  };
+  try {
+    await api(id ? `/sellers/${id}` : '/sellers', { method: id ? 'PATCH' : 'POST', body: JSON.stringify(body) });
+    $('#seller-form-panel').classList.add('hidden');
+    await loadMasterData();
+  } catch (error) { $('#seller-form-error').textContent = error.message; }
+});
+
+$('#close-seller-invoice').addEventListener('click', () => $('#seller-invoice-panel').classList.add('hidden'));
+$('#copy-seller-email').addEventListener('click', () => copyText($('#seller-email-text').value, null, 'Teks email invoice disalin!'));
+$('#download-seller-pdf').addEventListener('click', async (event) => {
+  event.preventDefault();
+  const invoiceId = Number(event.currentTarget.dataset.invoiceId);
+  if (!invoiceId) return;
+  try {
+    const response = await fetch(`${API_URL}/seller-invoices/${invoiceId}/pdf`, { headers: { Authorization: `Bearer ${state.token}` } });
+    if (!response.ok) throw new Error('PDF tidak dapat dibuat.');
+    const blob = await response.blob();
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `invoice-${invoiceId}.pdf`;
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch (error) { showError(error); }
+});
+
+// Seller: Clients & Invoices
+$('#add-client-button').addEventListener('click', () => openClientForm());
+$('#close-client-form').addEventListener('click', () => $('#client-form-panel').classList.add('hidden'));
+$('#cancel-client-form').addEventListener('click', () => $('#client-form-panel').classList.add('hidden'));
+$('#client-payment-method').addEventListener('change', updateClientPaymentDueDate);
+$('#client-template').addEventListener('change', (event) => {
+  const opt = event.target.selectedOptions[0];
+  const price = Number(opt?.dataset?.price || 0);
+  if (price > 0 && !$('#client-revenue').value) $('#client-revenue').value = price;
+});
+
+$('#clients-table').addEventListener('click', async (event) => {
+  const invoice = Number(event.target.dataset.invoiceClient);
+  const edit = Number(event.target.dataset.editClient);
+  const studio = Number(event.target.dataset.quickStudio);
+  if (invoice) openInvoices(invoice).catch(showError);
+  if (edit) openClientForm(state.clients.find((c) => c.id === edit));
+  if (studio) {
+    try {
+      const result = await api(`/client-workspace/${studio}/start`, { method: 'POST' });
+      window.location.assign(result.editorPath);
+    } catch (error) { showError(error); }
+  }
+});
+
+$('#client-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const id = Number($('#editing-client-id').value);
+  const body = {
+    clientName: $('#client-name').value,
+    clientCode: $('#client-code').value,
+    paymentMethod: $('#client-payment-method').value,
+    paymentDueDate: $('#client-payment-due').value || null,
+    deadline: $('#client-deadline').value,
+    revenue: Number($('#client-revenue').value),
+    templateId: Number($('#client-template').value),
+    status: $('#client-status').value,
+    portalEmail: $('#client-portal-email').value,
+    portalPassword: $('#client-portal-password').value
+  };
+  try {
+    await api(id ? `/clients/${id}` : '/clients', { method: id ? 'PATCH' : 'POST', body: JSON.stringify(body) });
+    $('#client-form-panel').classList.add('hidden');
+    await loadSellerData();
+  } catch (error) { $('#client-form-error').textContent = error.message; }
+});
+
+$('#seller-checkout-tx-list')?.addEventListener('click', async (event) => {
+  const proofId = Number(event.target.dataset.viewTxProof);
+  const confirmId = Number(event.target.dataset.confirmTx);
+  const cancelId = Number(event.target.dataset.cancelTx);
+  try {
+    if (proofId) {
+      const data = await api(`/seller/checkout-transactions/${proofId}/proof`);
+      const win = window.open('', '_blank', 'noopener');
+      if (win) {
+        win.document.write(`<!doctype html><title>${escapeHtml(data.name || 'Bukti Transfer')}</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#0f172a"><img src="${data.proof}" style="max-width:95vw;max-height:95vh;border-radius:12px" /></body>`);
+      }
+    }
+    if (confirmId && confirm('Konfirmasi pembayaran ini LUNAS? Undangan & akses klien akan langsung aktif.')) {
+      const res = await api(`/seller/checkout-transactions/${confirmId}/confirm`, { method: 'POST' });
+      await loadSellerData();
+      alert(res.message);
+    }
+    if (cancelId && confirm('Batalkan transaksi checkout ini?')) {
+      const res = await api(`/seller/checkout-transactions/${cancelId}/cancel`, { method: 'POST' });
+      await loadSellerData();
+      alert(res.message);
+    }
+  } catch (error) { showError(error); }
+});
+
+$('#seller-storefront-orders-list')?.addEventListener('click', async (event) => {
+  const convertId = Number(event.target.dataset.convertSfOrder);
+  const rejectId = Number(event.target.dataset.rejectSfOrder);
+  try {
+    if (convertId) {
+      const res = await api(`/seller/storefront-orders/${convertId}/convert`, { method: 'POST' });
+      await loadSellerData();
+      alert(res.message || 'Pesanan diterima dan dibuatkan klien!');
+    }
+    if (rejectId && confirm('Tolak pesanan etalase ini?')) {
+      await api(`/seller/storefront-orders/${rejectId}`, { method: 'PATCH', body: JSON.stringify({ status: 'rejected' }) });
+      await loadSellerData();
+    }
+  } catch (error) { showError(error); }
+});
+
+$('#seller-topup-list').addEventListener('click', async (event) => {
+  const approveId = Number(event.target.dataset.approveTopup);
+  const rejectId = Number(event.target.dataset.rejectTopup);
+  const topupId = approveId || rejectId;
+  if (!topupId) return;
+  try {
+    await api(`/client-topups/${topupId}`, { method: 'PATCH', body: JSON.stringify({ status: approveId ? 'approved' : 'rejected' }) });
+    await loadSellerData();
+  } catch (error) { showError(error); }
+});
+
+$('#close-invoice-panel').addEventListener('click', () => $('#invoice-panel').classList.add('hidden'));
+$('#invoice-list').addEventListener('click', async (event) => {
+  const downloadId = Number(event.target.dataset.downloadInvoice);
+  const sendId = Number(event.target.dataset.sendInvoice);
+  const paidId = Number(event.target.dataset.markInvoicePaid);
+  if (downloadId) downloadClientInvoice(downloadId);
+  if (sendId || paidId) {
+    try {
+      await api(`/invoices/${sendId || paidId}/status`, { method: 'PATCH', body: JSON.stringify({ status: paidId ? 'paid' : 'sent' }) });
+      await openInvoices(Number($('#invoice-client-id').value));
+      await loadSellerData();
+    } catch (error) { showError(error); }
+  }
+});
+
+$('#invoice-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const clientId = Number($('#invoice-client-id').value);
+  try {
+    await api(`/clients/${clientId}/invoices`, {
+      method: 'POST',
+      body: JSON.stringify({ amount: Number($('#invoice-amount').value), dueDate: $('#invoice-due-date').value || null, notes: $('#invoice-notes').value })
+    });
+    await openInvoices(clientId);
+    await loadSellerData();
+  } catch (error) { $('#invoice-form-error').textContent = error.message; }
+});
+
+// Seller: Catalog & Storefront
+$('#copy-storefront-link').addEventListener('click', () => {
+  const id = state.sellerStorefront?.seller_domain || state.sellerStorefront?.seller_id;
+  if (!id) return alert('Domain seller belum tersedia.');
+  copyText(buildStorefrontUrl(id), null, 'Link etalase seller berhasil disalin!');
+});
+
+$('#storefront-profile-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  try {
+    const data = await api('/seller/storefront-profile', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        heroTitle: $('#sf-hero-title').value,
+        brandTagline: $('#sf-tagline').value,
+        whatsappNumber: $('#sf-whatsapp').value,
+        instagramHandle: $('#sf-instagram').value,
+        officeAddress: $('#sf-address').value,
+        logoUrl: $('#sf-logo-url').value,
+        brandColor: $('#sf-brand-color').value,
+        accentColor: $('#sf-accent-color').value,
+        aboutText: $('#sf-about').value,
+        selfEditPriceDelta: Number($('#sf-selfedit-delta').value || 0),
+        paymentConfig: {
+          bank_name: $('#sf-bank-name').value,
+          bank_account_no: $('#sf-bank-no').value,
+          bank_account_name: $('#sf-bank-owner').value,
+          qris_image_url: $('#sf-qris-url').value
+        }
+      })
+    });
+    state.sellerStorefront = data.storefront;
+    $('#sf-profile-status').textContent = 'Company profile, harga paket, dan pengaturan pembayaran berhasil disimpan!';
+    setTimeout(() => { $('#sf-profile-status').textContent = ''; }, 3000);
+  } catch (error) { showError(error); }
+});
+
+$('#seller-catalog-grid').addEventListener('submit', async (event) => {
+  const form = event.target.closest('[data-catalog-form]');
+  if (!form) return;
+  event.preventDefault();
+  const templateId = Number(form.dataset.catalogForm);
+  const fd = new FormData(form);
+  try {
+    await api(`/seller/catalog/${templateId}`, {
+      method: 'PUT',
+      body: JSON.stringify({
+        isEnabled: form.querySelector('[name="isEnabled"]').checked,
+        sellingPrice: Number(fd.get('sellingPrice') || 0),
+        selfEditPrice: Number(fd.get('selfEditPrice') || 0),
+        customName: String(fd.get('customName') || '')
+      })
+    });
+    await loadSellerCatalog();
+    alert('Pengaturan template di etalase tersimpan.');
+  } catch (error) { showError(error); }
+});
+
+// Seller: Workspace, Guests & RSVPs
+const handleWorkspaceClick = async (event) => {
+  const startId = Number(event.target.dataset.startWorkspace);
+  const completeId = Number(event.target.dataset.completeWorkspace);
+  const reopenId = Number(event.target.dataset.reopenWorkspace);
+  const toggleClientEditId = Number(event.target.dataset.toggleClientEdit);
+  const guestId = Number(event.target.dataset.manageGuests);
+  const copyUrl = event.target.dataset.copyPublicLink;
+  try {
+    if (copyUrl) return copyText(copyUrl, null, 'Link undangan publik (dengan preview WA) disalin!');
+    if (startId) {
+      const result = await api(`/client-workspace/${startId}/start`, { method: 'POST' });
+      window.location.assign(result.editorPath);
+    }
+    if (toggleClientEditId) {
+      const allowClientEdit = event.target.dataset.nextAllow === '1';
+      const result = await api(`/client-workspace/${toggleClientEditId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ allowClientEdit })
+      });
+      await loadClientWorkspace();
+      alert(result.message || 'Pengaturan edit mandiri klien diperbarui.');
+    }
+    if (completeId && confirm('Tandai pekerjaan undangan ini selesai?')) {
+      await api(`/client-workspace/${completeId}`, { method: 'PATCH', body: JSON.stringify({ status: 'completed' }) });
+      await loadClientWorkspace();
+    }
+    if (reopenId) {
+      await api(`/client-workspace/${reopenId}`, { method: 'PATCH', body: JSON.stringify({ status: 'in_progress' }) });
+      await loadClientWorkspace();
+    }
+    if (guestId) await openGuestRsvpPanel(guestId, 'seller');
+  } catch (error) { showError(error); }
+};
+
+$('#workspace-task-list').addEventListener('click', handleWorkspaceClick);
+$('#workspace-completed-list').addEventListener('click', handleWorkspaceClick);
+$('#close-guest-rsvp').addEventListener('click', () => $('#guest-rsvp-panel').classList.add('hidden'));
+
+$('#guest-add-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const ctx = state.activeGuestContext;
+  if (!ctx) return;
+  try {
+    await api(`/client-workspace/${ctx.clientId}/guests`, {
+      method: 'POST',
+      body: JSON.stringify({
+        guestName: $('#guest-name-input').value,
+        guestGroup: $('#guest-group-input').value,
+        phone: $('#guest-phone-input').value,
+        maxPax: Number($('#guest-pax-input').value || 2)
+      })
+    });
+    event.target.reset();
+    $('#guest-group-input').value = 'Umum';
+    $('#guest-pax-input').value = '2';
+    await openGuestRsvpPanel(ctx.clientId, 'seller');
+    await loadClientWorkspace();
+  } catch (error) { showError(error); }
+});
+
+$('#guest-rsvp-panel').addEventListener('click', async (event) => {
+  const ctx = state.activeGuestContext;
+  if (!ctx) return;
+  const copyUrl = event.target.dataset.copyGuestLink;
+  const checkinGuestId = Number(event.target.dataset.sellerCheckinGuest);
+  const delGuest = Number(event.target.dataset.deleteGuest);
+  const delRsvp = Number(event.target.dataset.deleteRsvp);
+  if (copyUrl) return copyText(copyUrl, null, `Link personal untuk ${event.target.dataset.guestLabel} disalin!`);
+  try {
+    if (checkinGuestId) {
+      const undo = event.target.dataset.undo === '1';
+      const pax = Number(event.target.dataset.pax || 2);
+      const res = await api(`/client-workspace/${ctx.clientId}/guests/checkin`, {
+        method: 'POST',
+        body: JSON.stringify({ guestId: checkinGuestId, pax, undo })
+      });
+      await openGuestRsvpPanel(ctx.clientId, 'seller');
+      alert(res.message);
+      return;
+    }
+    if (delGuest && confirm('Hapus tamu ini?')) {
+      await api(`/client-workspace/${ctx.clientId}/guests/${delGuest}`, { method: 'DELETE' });
+      await openGuestRsvpPanel(ctx.clientId, 'seller');
+    }
+    if (delRsvp && confirm('Hapus ucapan RSVP ini?')) {
+      await api(`/client-workspace/${ctx.clientId}/rsvps/${delRsvp}`, { method: 'DELETE' });
+      await openGuestRsvpPanel(ctx.clientId, 'seller');
+    }
+  } catch (error) { showError(error); }
+});
+
+// Seller: Invoice Design & Uploads
+$('#invoice-design-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  try {
+    const result = await api('/invoice-design', {
+      method: 'PUT',
+      body: JSON.stringify({
+        businessName: $('#invoice-design-business').value,
+        primaryColor: $('#invoice-design-primary').value,
+        accentColor: $('#invoice-design-accent').value,
+        footerNote: $('#invoice-design-footer').value
+      })
+    });
+    renderInvoiceDesign(result.design);
+    $('#invoice-design-error').textContent = 'Desain invoice tersimpan.';
+  } catch (error) { $('#invoice-design-error').textContent = error.message; }
+});
+['#invoice-design-business', '#invoice-design-primary', '#invoice-design-accent', '#invoice-design-footer']
+  .forEach((sel) => $(sel).addEventListener('input', renderInvoiceDesignPreview));
+
+document.addEventListener('click', (event) => {
+  const period = event.target.dataset.revenuePeriod;
+  if (!period) return;
+  sellerRevenuePeriod = period;
+  renderSellerRevenueChart();
+});
+
+$('#seller-nav').addEventListener('click', (event) => {
+  const workspaceToggle = event.target.closest('[data-workspace-toggle]');
+  const uploadToggle = event.target.closest('[data-workspace-upload-toggle]');
+  const uploadType = event.target.closest('[data-workspace-upload-type]')?.dataset.workspaceUploadType;
+  if (workspaceToggle) {
+    const hidden = $('#workspace-subnav').classList.toggle('hidden');
+    workspaceToggle.setAttribute('aria-expanded', String(!hidden));
+  }
+  if (uploadToggle) {
+    const hidden = $('#workspace-upload-types').classList.toggle('hidden');
+    uploadToggle.setAttribute('aria-expanded', String(!hidden));
+  }
+  if (uploadType) setWorkspaceUploadType(uploadType);
+});
+
+$('#workspace-file-input').addEventListener('change', (event) => {
+  const file = event.target.files?.[0];
+  const validType = workspaceUploadType === 'image' ? file?.type.startsWith('image/') : file?.type.startsWith('audio/');
+  $('#workspace-file-status').textContent = file ? `Dipilih: ${file.name}` : 'Belum ada file yang dipilih.';
+  $('#workspace-upload-error').textContent = file && !validType ? 'Jenis file tidak sesuai dengan pilihan upload.' : '';
+});
+
+$('#workspace-upload-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const file = $('#workspace-file-input').files?.[0];
+  const isCorrectType = workspaceUploadType === 'image' ? file?.type.startsWith('image/') : file?.type.startsWith('audio/');
+  const button = $('#workspace-upload-submit');
+  try {
+    if (!workspaceUploadType || !file || !isCorrectType) throw new Error('Pilih file dengan jenis yang sesuai.');
+    if (file.size > 3 * 1024 * 1024) throw new Error('Ukuran file maksimum adalah 3 MB.');
+    button.disabled = true;
+    const contentBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1]);
+      reader.onerror = () => reject(new Error('File tidak dapat dibaca.'));
+      reader.readAsDataURL(file);
+    });
+    await api('/workspace-uploads', {
+      method: 'POST',
+      body: JSON.stringify({
+        clientId: Number($('#workspace-upload-client').value),
+        fileType: workspaceUploadType,
+        originalName: file.name,
+        mimeType: file.type,
+        contentBase64
+      })
+    });
+    event.target.reset();
+    $('#workspace-file-status').textContent = 'File berhasil diunggah.';
+    await loadWorkspaceUploads();
+  } catch (error) { $('#workspace-upload-error').textContent = error.message; } finally { button.disabled = false; }
+});
+
+$('#workspace-upload-list').addEventListener('click', async (event) => {
+  const downloadId = Number(event.target.dataset.downloadWorkspaceUpload);
+  const deleteId = Number(event.target.dataset.deleteWorkspaceUpload);
+  if (downloadId) downloadWorkspaceUpload(downloadId).catch(showError);
+  if (deleteId && confirm('Hapus file ini dari server?')) {
+    try {
+      await api(`/workspace-uploads/${deleteId}`, { method: 'DELETE' });
+      await loadWorkspaceUploads();
+    } catch (error) { showError(error); }
+  }
+});
+
+// Client Portal events
+$('#client-topup-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  try {
+    await api('/client-portal/topups', {
+      method: 'POST',
+      body: JSON.stringify({
+        clientId: Number($('#client-topup-order').value),
+        amount: Number($('#client-topup-amount').value),
+        note: $('#client-topup-note').value
+      })
+    });
+    event.target.reset();
+    $('#client-topup-error').textContent = 'Permintaan top up dikirim.';
+    await loadClientPortal();
+  } catch (error) { $('#client-topup-error').textContent = error.message; }
+});
+
+$('#client-order-list').addEventListener('click', (event) => {
+  const shareId = Number(event.target.dataset.shareClientOrder);
+  const guestOrderId = Number(event.target.dataset.clientManageGuests);
+  const personalizeId = Number(event.target.dataset.clientPersonalize);
+  if (shareId) {
+    const order = state.clientPortal?.orders?.find((item) => item.id === shareId);
+    if (order) copyText(clientShareText(order), $('#client-copy-status'), 'Teks pesanan berhasil disalin.');
+  }
+  if (personalizeId) openGuestRsvpPanel(personalizeId, 'client', 'personalize').catch(showError);
+  if (guestOrderId) openGuestRsvpPanel(guestOrderId, 'client', 'guests').catch(showError);
+});
+
+$('#close-client-guest-rsvp').addEventListener('click', () => $('#client-guest-rsvp-panel').classList.add('hidden'));
+
+$('#client-portal-tabs').addEventListener('click', (event) => {
+  const tab = event.target.closest('[data-cp-tab]')?.dataset.cpTab;
+  if (tab) switchClientPortalPanelTab(tab);
+});
+
+$('#cp-msg-preset').addEventListener('change', (event) => {
+  const preset = event.target.value;
+  if (MESSAGE_PRESETS[preset]) {
+    $('#cp-msg-template').value = MESSAGE_PRESETS[preset];
+  }
+  updateClientPersonalizationPreview();
+});
+
+['#cp-couple-names', '#cp-event-title', '#cp-event-date', '#cp-event-time', '#cp-venue-name', '#cp-venue-address', '#cp-guest-font', '#cp-guest-font-style', '#cp-msg-template']
+  .forEach((sel) => $(sel).addEventListener('input', updateClientPersonalizationPreview));
+
+$('#cp-token-bar').addEventListener('click', (event) => {
+  const token = event.target.closest('[data-insert-token]')?.dataset.insertToken;
+  if (!token) return;
+  const ta = $('#cp-msg-template');
+  const start = ta.selectionStart ?? ta.value.length;
+  const end = ta.selectionEnd ?? ta.value.length;
+  ta.value = `${ta.value.slice(0, start)}${token}${ta.value.slice(end)}`;
+  ta.focus();
+  ta.setSelectionRange(start + token.length, start + token.length);
+  $('#cp-msg-preset').value = 'custom';
+  updateClientPersonalizationPreview();
+});
+
+$('#client-share-config-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'client') return;
+  try {
+    const payload = readClientShareForm();
+    const res = await api(`/client-portal/orders/${ctx.clientId}/share-config`, {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    });
+    ctx.shareConfig = res.shareConfig;
+    if (res.publicSlug && !ctx.publicSlug) ctx.publicSlug = res.publicSlug;
+    renderClientPersonalizedGuestList();
+    $('#cp-share-status').textContent = 'Personalisasi pesan & font undangan tersimpan!';
+    setTimeout(() => { if ($('#cp-share-status')) $('#cp-share-status').textContent = ''; }, 2600);
+    await loadClientPortal();
+  } catch (error) { showError(error); }
+});
+
+$('#client-guest-search').addEventListener('input', renderClientPersonalizedGuestList);
+
+$('#client-guest-add-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const ctx = state.activeGuestContext;
+  if (!ctx) return;
+  try {
+    await api(`/client-portal/orders/${ctx.clientId}/guests`, {
+      method: 'POST',
+      body: JSON.stringify({
+        salutation: $('#client-guest-salutation').value,
+        guestName: $('#client-guest-name').value,
+        guestGroup: $('#client-guest-group').value,
+        phone: $('#client-guest-phone').value,
+        maxPax: Number($('#client-guest-pax').value || 2),
+        notes: $('#client-guest-notes').value
+      })
+    });
+    event.target.reset();
+    $('#client-guest-salutation').value = 'Bapak/Ibu/Saudara/i';
+    $('#client-guest-group').value = 'Umum';
+    $('#client-guest-pax').value = '2';
+    await openGuestRsvpPanel(ctx.clientId, 'client', 'guests');
+    await loadClientPortal();
+  } catch (error) { showError(error); }
+});
+
+$('#client-guest-rsvp-panel').addEventListener('click', async (event) => {
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'client') return;
+
+  const copyUrl = event.target.dataset.copyGuestLink;
+  if (copyUrl) return copyText(copyUrl, $('#client-copy-status'), `Link undangan untuk ${event.target.dataset.guestLabel} disalin!`);
+
+  const togglePreviewId = Number(event.target.dataset.toggleGuestPreview);
+  if (togglePreviewId) {
+    const box = $(`#guest-msg-preview-${togglePreviewId}`);
+    if (box) box.classList.toggle('hidden');
+    return;
+  }
+
+  const copyMsgId = Number(event.target.dataset.copyGuestMsg);
+  if (copyMsgId) {
+    const g = (ctx.guests || []).find((x) => Number(x.id) === copyMsgId);
+    if (!g) return;
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const url = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+    const msg = buildPersonalizedGuestMessage(ctx.shareConfig, g, url);
+    await copyText(msg, $('#client-copy-status'), `Pesan undangan personal untuk ${fullName} disalin!`);
+    return;
+  }
+
+  const waGuestId = Number(event.target.dataset.sendWaGuest);
+  if (waGuestId) {
+    const g = (ctx.guests || []).find((x) => Number(x.id) === waGuestId);
+    if (!g || !g.phone) return;
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const url = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+    const msg = buildPersonalizedGuestMessage(ctx.shareConfig, g, url);
+    window.open(`https://wa.me/${encodeURIComponent(g.phone)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    try {
+      await api(`/client-portal/orders/${ctx.clientId}/guests/${waGuestId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ sentStatus: 'sent' })
+      });
+      await openGuestRsvpPanel(ctx.clientId, 'client', 'guests');
+    } catch { /* ignore */ }
+    return;
+  }
+
+  const toggleSentId = Number(event.target.dataset.toggleSentGuest);
+  if (toggleSentId) {
+    try {
+      await api(`/client-portal/orders/${ctx.clientId}/guests/${toggleSentId}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ sentStatus: event.target.dataset.nextSent })
+      });
+      await openGuestRsvpPanel(ctx.clientId, 'client', 'guests');
+    } catch (error) { showError(error); }
+    return;
+  }
+
+  const cpCheckinId = Number(event.target.dataset.cpCheckinGuest);
+  if (cpCheckinId) {
+    try {
+      const undo = event.target.dataset.undo === '1';
+      const pax = Number(event.target.dataset.pax || 2);
+      const res = await api(`/client-portal/orders/${ctx.clientId}/guests/checkin`, {
+        method: 'POST',
+        body: JSON.stringify({ guestId: cpCheckinId, pax, undo })
+      });
+      if ($('#cp-checkin-status')) $('#cp-checkin-status').textContent = res.message;
+      await openGuestRsvpPanel(ctx.clientId, 'client', 'checkin');
+    } catch (error) { showError(error); }
+    return;
+  }
+
+  const delGuest = Number(event.target.dataset.deleteGuest);
+  if (delGuest && confirm('Hapus data tamu ini?')) {
+    try {
+      await api(`/client-portal/orders/${ctx.clientId}/guests/${delGuest}`, { method: 'DELETE' });
+      await openGuestRsvpPanel(ctx.clientId, 'client', 'guests');
+      await loadClientPortal();
+    } catch (error) { showError(error); }
+  }
+});
+
+$('#cp-checkin-search')?.addEventListener('input', renderClientCheckinTab);
+$('#cp-checkin-submit')?.addEventListener('click', async () => {
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'client') return;
+  const code = ($('#cp-checkin-code')?.value || '').trim();
+  if (!code) return alert('Masukkan atau scan kode QR check-in (contoh: CHK-...).');
+  try {
+    const res = await api(`/client-portal/orders/${ctx.clientId}/guests/checkin`, {
+      method: 'POST',
+      body: JSON.stringify({ code, pax: Number($('#cp-checkin-pax')?.value || 2) })
+    });
+    $('#cp-checkin-code').value = '';
+    if ($('#cp-checkin-status')) $('#cp-checkin-status').textContent = res.message;
+    await openGuestRsvpPanel(ctx.clientId, 'client', 'checkin');
+  } catch (error) {
+    if ($('#cp-checkin-status')) $('#cp-checkin-status').textContent = error.message;
+  }
+});
+
+$('#cp-checkin-cam-btn')?.addEventListener('click', async () => {
+  if (activeQrStream) {
+    stopQrCameraScanner();
+    return;
+  }
+  if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) {
+    alert('Browser Anda belum mendukung scan QR kamera langsung. Gunakan Chrome/Edge/Android terbaru atau ketik kode CHK-... secara manual.');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    activeQrStream = stream;
+    const video = $('#cp-qr-video');
+    video.srcObject = stream;
+    await video.play();
+    $('#cp-qr-video-box').classList.remove('hidden');
+    $('#cp-checkin-cam-btn').textContent = 'Tutup Kamera';
+    const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+    const scanLoop = async () => {
+      if (!activeQrStream) return;
+      try {
+        const codes = await detector.detect(video);
+        if (codes.length && codes[0].rawValue) {
+          $('#cp-checkin-code').value = codes[0].rawValue.trim();
+          stopQrCameraScanner();
+          $('#cp-checkin-submit').click();
+          return;
+        }
+      } catch { /* ignore frame error */ }
+      activeQrRaf = requestAnimationFrame(scanLoop);
+    };
+    activeQrRaf = requestAnimationFrame(scanLoop);
+  } catch (error) {
+    stopQrCameraScanner();
+    alert(`Kamera tidak dapat dibuka: ${error.message}`);
+  }
+});
+
+// Bulk Import & CSV Export (Client Portal & Seller Workspace)
+function bindBulkAndCsvControls(prefix, mode) {
+  const toggleBtn = $(`#toggle-${prefix}-bulk-import`);
+  const box = $(`#${prefix}-bulk-import-box`);
+  const fileInput = $(`#${prefix}-bulk-file`);
+  const textarea = $(`#${prefix}-bulk-text`);
+  const countEl = $(`#${prefix}-bulk-count`);
+  const submitBtn = $(`#${prefix}-bulk-submit`);
+  const exportGuestsBtn = $(`#export-${prefix}-guests-csv`);
+  const exportRsvpsBtn = $(`#export-${prefix}-rsvps-csv`);
+
+  const refreshCount = () => {
+    const parsed = parseBulkGuestsText(textarea?.value || '');
+    if (countEl) countEl.textContent = `${parsed.length} tamu siap diimpor`;
+  };
+
+  toggleBtn?.addEventListener('click', () => box?.classList.toggle('hidden'));
+  textarea?.addEventListener('input', refreshCount);
+  fileInput?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    textarea.value = await file.text();
+    refreshCount();
+  });
+
+  submitBtn?.addEventListener('click', async () => {
+    const ctx = state.activeGuestContext;
+    if (!ctx || ctx.mode !== mode) return;
+    const guests = parseBulkGuestsText(textarea.value);
+    if (!guests.length) return alert('Masukkan minimal 1 nama tamu untuk diimpor.');
+    try {
+      submitBtn.disabled = true;
+      const endpoint = mode === 'seller'
+        ? `/client-workspace/${ctx.clientId}/guests/bulk`
+        : `/client-portal/orders/${ctx.clientId}/guests/bulk`;
+      const res = await api(endpoint, { method: 'POST', body: JSON.stringify({ guests }) });
+      textarea.value = '';
+      if (fileInput) fileInput.value = '';
+      refreshCount();
+      box?.classList.add('hidden');
+      await openGuestRsvpPanel(ctx.clientId, mode, 'guests');
+      if (mode === 'seller') await loadClientWorkspace();
+      else await loadClientPortal();
+      alert(`Impor selesai: ${res.insertedCount} tamu ditambahkan${res.skippedCount ? `, ${res.skippedCount} dilewati (duplikat/kosong)` : ''}.`);
+    } catch (error) {
+      showError(error);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  exportGuestsBtn?.addEventListener('click', () => {
+    const ctx = state.activeGuestContext;
+    if (!ctx) return;
+    const list = ctx.guests || [];
+    if (!list.length) return alert('Belum ada data tamu untuk diekspor.');
+    const rows = list.map((g) => {
+      const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+      const link = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+      return [g.salutation || '', g.guest_name, g.phone || '', g.guest_group || 'Umum', g.max_pax || 2, g.sent_status === 'sent' ? 'Terkirim' : 'Belum', link, g.notes || ''];
+    });
+    downloadCsvFile(`daftar-tamu-${ctx.clientId}.csv`, ['Sapaan', 'Nama Tamu', 'WhatsApp', 'Grup', 'Kuota', 'Status Kirim', 'Link Undangan', 'Catatan'], rows);
+  });
+
+  exportRsvpsBtn?.addEventListener('click', () => {
+    const ctx = state.activeGuestContext;
+    if (!ctx) return;
+    const list = ctx.rsvps || [];
+    if (!list.length) return alert('Belum ada data RSVP untuk diekspor.');
+    const rows = list.map((r) => [r.guest_name, statusText(r.attendance), r.guest_count, r.message || '', dateText(r.created_at, true)]);
+    downloadCsvFile(`rsvp-ucapan-${ctx.clientId}.csv`, ['Nama Tamu', 'Kehadiran', 'Jumlah Tamu', 'Ucapan', 'Waktu'], rows);
+  });
+}
+
+bindBulkAndCsvControls('seller', 'seller');
+bindBulkAndCsvControls('client', 'client');
+
+// Roles & Permissions
+document.addEventListener('click', async (event) => {
+  const roleId = Number(event.target.dataset.manageRole);
+  const permissionId = Number(event.target.dataset.deletePermission);
+  const editPermissionId = Number(event.target.dataset.editPermission);
+  if (roleId) {
+    const role = state.roles.find((item) => item.id === roleId);
+    if (role) openRoleEditor(role);
+  }
+  if (event.target.id === 'close-role-editor') $('#role-editor-panel').classList.add('hidden');
+  if (permissionId && confirm('Hapus custom permission ini?')) {
+    try { await api(`/permissions/${permissionId}`, { method: 'DELETE' }); await loadMasterData(); } catch (error) { showError(error); }
+  }
+  if (editPermissionId) {
+    const permission = state.permissions.find((item) => item.id === editPermissionId);
+    const label = prompt('Label permission', permission?.label || '');
+    const area = prompt('Area permission', permission?.area || '');
+    if (label && area) {
+      try { await api(`/permissions/${editPermissionId}`, { method: 'PATCH', body: JSON.stringify({ label, area }) }); await loadMasterData(); } catch (error) { showError(error); }
+    }
+  }
+});
+
+document.addEventListener('submit', async (event) => {
+  if (event.target.id === 'role-permission-form') {
+    event.preventDefault();
+    const roleId = Number($('#editing-role-id').value);
+    const permissionKeys = [...document.querySelectorAll('#permission-checkboxes input:checked')].map((i) => i.value);
+    try { await api(`/roles/${roleId}/permissions`, { method: 'PATCH', body: JSON.stringify({ permissionKeys }) }); await loadMasterData(); } catch (error) { showError(error); }
+  }
+  if (event.target.id === 'custom-permission-form') {
+    event.preventDefault();
+    try {
+      await api('/permissions', {
+        method: 'POST',
+        body: JSON.stringify({
+          permissionKey: $('#custom-permission-key').value,
+          label: $('#custom-permission-label').value,
+          area: $('#custom-permission-area').value
+        })
+      });
+      event.target.reset();
+      await loadMasterData();
+    } catch (error) { showError(error); }
+  }
+});
+
+$('#logout-button').addEventListener('click', async () => {
+  try { await api('/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
+  localStorage.removeItem('admin_dashboard_token');
+  state.token = null;
+  $('#dashboard-view').classList.add('hidden');
+  $('#login-view').classList.remove('hidden');
+  $('#login-form').reset();
+});
+
+if (state.token) openDashboard();

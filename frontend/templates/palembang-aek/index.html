@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5c0d14" />
+  <title>Palembang Songket Emas · Undangan Pernikahan Adat Palembang</title>
+  <link rel="stylesheet" href="styles.css?v=20261210-01" />
+</head>
+<body class="pa-locked">
+  <!-- Shimmering Gold Songket Dust -->
+  <div id="pa-particles" class="pa-particles" aria-hidden="true"></div>
+
+  <!-- Royal Sriwijaya Songket Gate Cover -->
+  <div id="pa-cover" class="pa-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pa-gate is-left" aria-hidden="true"></div>
+    <div class="pa-gate is-right" aria-hidden="true"></div>
+
+    <div class="pa-cover-card">
+      <div class="pa-crown-crest" aria-hidden="true">
+        <svg viewBox="0 0 180 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 80 L40 34 L66 56 L90 16 L114 56 L140 34 L156 80 Z" fill="rgba(240,201,101,0.18)" stroke="#f0c965" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M36 80 L144 80 M44 88 L136 88" stroke="#f0c965" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="16" r="4.5" fill="#fff0be"/>
+          <circle cx="40" cy="34" r="3.5" fill="#f0c965"/>
+          <circle cx="140" cy="34" r="3.5" fill="#f0c965"/>
+          <circle cx="90" cy="56" r="8" fill="#5c0d14" stroke="#f0c965" stroke-width="1.8"/>
+        </svg>
+      </div>
+      <p class="pa-subtitle">Walimatul Ursy · Adat Palembang Darussalam</p>
+      <h2 class="pa-cover-names">Raditya &amp; Adinda</h2>
+      <p class="pa-cover-date">Minggu, 10 Oktober 2027</p>
+      <div class="pa-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Terhormat</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pa-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Scalable Content -->
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="pa-section pa-hero">
+      <div class="pa-inner">
+        <div class="pa-crest-pill editable">Aesan Gede · Songket Lepus</div>
+        <p class="pa-eyebrow editable">Undangan Pernikahan Adat Palembang</p>
+        <h1 class="editable">Kemas Raditya &amp; Nyimas Adinda</h1>
+        <p class="pa-lead editable">Bagai kilau benang emas pada tenun Songket Lepus di tepian Sungai Musi, kami mengundang Anda menghadiri hari suci penyatuan dua keluarga besar kami.</p>
+        <div class="pa-date-pill editable">Minggu, 10 Oktober 2027 · Palembang</div>
+
+        <div class="pa-countdown" data-countdown-date="2027-10-10T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="pa-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pa-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pa-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pa-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+
+      <!-- Subtle Golden Ampera Bridge Silhouette -->
+      <svg class="pa-ampera-silhouette" viewBox="0 0 980 120" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 104 L980 104" stroke="#f0c965" stroke-width="1.5" opacity="0.45"/>
+        <path d="M310 104 L310 24 L344 24 L344 104 M636 104 L636 24 L670 24 L670 104" stroke="#f0c965" stroke-width="2" opacity="0.5"/>
+        <path d="M310 38 L670 38 M344 58 L636 58 M60 104 Q185 52 310 44 M670 44 Q795 52 920 104" stroke="#f0c965" stroke-width="1.3" opacity="0.4"/>
+      </svg>
+    </section>
+
+    <!-- 2. DOA & FILOSOFI -->
+    <section id="doa" class="pa-section is-alt">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-card pa-quote">
+          <p class="pa-quote-motto editable">Kemegahan Sriwijaya · Kasih Abadi</p>
+          <p class="pa-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.”</p>
+          <p class="pa-quote-src editable">QS. Ar-Rum Ayat 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="pa-section">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-heading">
+          <p class="pa-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Putra &amp; Putri Terkasih</h2>
+          <p class="editable">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+        </div>
+
+        <div class="pa-couple-grid">
+          <article class="pa-card pa-profile">
+            <div class="pa-portrait image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Palembang" />
+            </div>
+            <p class="pa-role editable">Mempelai Pria</p>
+            <h3 class="editable">Kemas Raditya Pratama, S.E.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Kemas Hendra Wijaya &amp; Ibu Hj. Masayu Kartika</p>
+            <p class="pa-handle editable">@kemasraditya</p>
+          </article>
+
+          <article class="pa-card pa-profile">
+            <div class="pa-portrait image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Palembang" />
+            </div>
+            <p class="pa-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nyimas Adinda Kirana, S.Ars.</h3>
+            <p class="editable">Putri pertama dari Bapak H. Raden Iskandar &amp; Ibu Hj. Nyayu Suryani</p>
+            <p class="pa-handle editable">@nyimasadinda</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA -->
+    <section id="acara" class="pa-section is-alt">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-heading">
+          <p class="pa-eyebrow editable">Rangkaian Prosesi Adat</p>
+          <h2 class="editable">Jadwal Pernikahan</h2>
+          <p class="editable">Suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir pada setiap prosesi berikut.</p>
+        </div>
+
+        <div class="pa-events-grid">
+          <article class="pa-card pa-event">
+            <span class="pa-badge editable">Nganter Belanjo</span>
+            <h3 class="editable">Prosesi Hantaran</h3>
+            <p class="pa-event-date editable">Sabtu, 9 Oktober 2027</p>
+            <p class="editable">15.00 – 17.00 WIB</p>
+            <p class="pa-muted editable">Kediaman Mempelai Wanita · Ilir Barat I, Palembang</p>
+          </article>
+
+          <article class="pa-card pa-event">
+            <span class="pa-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul</h3>
+            <p class="pa-event-date editable">Minggu, 10 Oktober 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="pa-muted editable">Sriwijaya Grand Ballroom · The Zuri Palembang</p>
+          </article>
+
+          <article class="pa-card pa-event">
+            <span class="pa-badge editable">Resepsi</span>
+            <h3 class="editable">Persandingan Aesan Gede</h3>
+            <p class="pa-event-date editable">Minggu, 10 Oktober 2027</p>
+            <p class="editable">11.00 – 14.30 WIB</p>
+            <p class="pa-muted editable">Sriwijaya Grand Ballroom · Dresscode: Marun / Songket Emas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="pa-section">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-heading">
+          <p class="pa-eyebrow editable">Lokasi Acara</p>
+          <h2 class="editable">Peta Menuju Venue</h2>
+          <p class="editable">The Zuri Hotel Palembang · Jl. Radial No. 1371, 26 Ilir, Bukit Kecil, Palembang</p>
+        </div>
+
+        <div class="pa-card pa-map-card">
+          <div class="pa-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan Palembang"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-2.9813,104.7495&output=embed">
+            </iframe>
+          </div>
+          <p class="editable pa-map-addr">Jl. Radial No. 1371, 26 Ilir, Kec. Bukit Kecil, Kota Palembang, Sumatera Selatan 30134</p>
+          <a
+            class="pa-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-2.9813,104.7495"
+            target="_blank"
+            rel="noopener noreferrer">
+            Lihat di Google Maps ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="pa-section is-alt">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-heading">
+          <p class="pa-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Tenunan Kasih Sepanjang Masa</h2>
+          <p class="editable">Bagaikan benang emas yang dirajut penuh ketekunan, kisah kami bermuara pada ikatan suci.</p>
+        </div>
+
+        <div class="pa-timeline">
+          <article class="pa-card pa-story">
+            <div class="pa-year editable">2022</div>
+            <div>
+              <h3 class="editable">Awal Perkenalan</h3>
+              <p class="editable">Dipertemukan dalam proyek arsitektur budaya di tepi Sungai Musi, kebersamaan kami tumbuh dalam kehangatan.</p>
+            </div>
+          </article>
+          <article class="pa-card pa-story">
+            <div class="pa-year editable">2026</div>
+            <div>
+              <h3 class="editable">Meminang &amp; Mutus Kato</h3>
+              <p class="editable">Keluarga besar kedua belah pihak bersepakat dalam prosesi Mutus Kato yang penuh khidmat dan doa restu.</p>
+            </div>
+          </article>
+          <article class="pa-card pa-story">
+            <div class="pa-year editable">2027</div>
+            <div>
+              <h3 class="editable">Persandingan Aesan Gede</h3>
+              <p class="editable">Melangkah menuju pelaminan dengan doa agar rumah tangga kami senantiasa diberkahi Allah SWT.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="pa-section">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-heading">
+          <p class="pa-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Pesona Songket &amp; Aesan Gede</h2>
+          <p class="editable">Abadikan kehangatan cinta dalam balutan tenun emas kebanggaan bumi Sriwijaya.</p>
+        </div>
+
+        <div class="pa-gallery-grid">
+          <div class="pa-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Pelaminan Songket Emas Palembang" /></div>
+          <div class="pa-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Mahkota Aesan Gede &amp; Songket Lepus" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH -->
+    <section id="angpao" class="pa-section is-alt">
+      <div class="pa-inner pa-reveal">
+        <div class="pa-heading">
+          <p class="pa-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah karunia terindah. Apabila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="pa-gift-grid">
+          <article class="pa-gift-card">
+            <div class="pa-gift-crest" aria-hidden="true">KR</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0218 7745 9012</code>
+            <p class="editable">a.n. Kemas Raditya Pratama</p>
+            <button type="button" class="pa-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+
+          <article class="pa-gift-card">
+            <div class="pa-gift-crest" aria-hidden="true">NA</div>
+            <h3 class="editable">Bank Sumsel Babel</h3>
+            <code class="editable" data-copy-target>1400 9088 2214</code>
+            <p class="editable">a.n. Nyimas Adinda Kirana</p>
+            <button type="button" class="pa-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PENUTUP & WHATSAPP -->
+    <section id="konfirmasi" class="pa-section pa-footer">
+      <div class="pa-inner pa-reveal">
+        <p class="pa-footer-motto editable">Wassalamualaikum Wr. Wb.</p>
+        <p class="pa-footer-note editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang setulus-tulusnya.</p>
+        <a
+          class="pa-btn-gold"
+          href="https://wa.me/6281234567890?text=Assalamualaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raditya%20%26%20Adinda"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pa-footer-couple editable">Raditya &amp; Adinda</strong>
+        <p class="pa-footer-family editable">Keluarga Besar Kemas Hendra Wijaya &amp; Raden Iskandar</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="pa-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Tanda Kasih</a>
+  </nav>
+
+  <dialog id="pa-lightbox" class="pa-lightbox">
+    <button type="button" id="pa-lightbox-close" class="pa-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pa-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pa-toast" class="pa-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261210-01"></script>
+  <script src="editor.js?v=20261210-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

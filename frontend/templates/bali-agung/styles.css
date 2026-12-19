@@ -1,0 +1,832 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --ba-maroon-deep: #2d0c08;
+  --ba-maroon: #4d1912;
+  --ba-maroon-rich: #6b241a;
+  --ba-gold: #e8b94c;
+  --ba-gold-light: #fae094;
+  --ba-gold-dark: #a6761d;
+  --ba-ivory: #fdf7ec;
+  --ba-border: rgba(232, 185, 76, 0.42);
+  --ba-shadow: 0 22px 54px rgba(18, 4, 2, 0.56);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ba-ivory);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(232, 185, 76, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 82%, rgba(154, 48, 32, 0.34), transparent 44%),
+    linear-gradient(180deg, #33100b 0%, #4d1912 45%, #2b0b07 100%);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.ba-locked {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   ANIMATIONS: CANDI BENTAR GATE, KAMBOJA PETALS, PATRA AURA, TEMPLE LAMPS
+   ========================================================================== */
+@keyframes baLampSway {
+  0%, 100% { transform: rotate(-3.8deg); }
+  50% { transform: rotate(3.8deg); }
+}
+
+@keyframes baGoldGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 185, 76, 0.36), 0 12px 32px rgba(0, 0, 0, 0.42); }
+  50% { box-shadow: 0 0 0 13px rgba(232, 185, 76, 0), 0 16px 40px rgba(232, 185, 76, 0.25); }
+}
+
+@keyframes baPatraFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes baPetalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.9; }
+  88% { opacity: 0.72; }
+  100% {
+    transform: translate3d(var(--drift, 45px), 108vh, 0) rotate(310deg);
+    opacity: 0;
+  }
+}
+
+.ba-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 15;
+}
+
+.ba-petal {
+  position: absolute;
+  top: -26px;
+  width: var(--size, 13px);
+  height: var(--size, 13px);
+  background: radial-gradient(circle at 38% 38%, #fffdf7 25%, #f7d86b 75%, #e8b94c 100%);
+  border-radius: 75% 25% 70% 30% / 60% 70% 30% 40%;
+  opacity: 0;
+  animation: baPetalFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+.ba-petal.is-gold {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d2, #d89f2c);
+}
+
+/* Balinese Temple Hanging Lamps */
+.ba-lamps {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(10px, 4vw, 36px);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.ba-lamp {
+  width: clamp(54px, 13vw, 82px);
+  transform-origin: top center;
+  animation: baLampSway 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 10px 22px rgba(232, 185, 76, 0.42));
+}
+
+.ba-lamp.is-right {
+  animation-delay: -2.2s;
+}
+
+/* ==========================================================================
+   CANDI BENTAR SPLIT GATE COVER
+   ========================================================================== */
+.ba-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    linear-gradient(180deg, rgba(45, 12, 8, 0.72) 0%, rgba(30, 8, 5, 0.88) 100%),
+    url('assets/hero-bg.jpg') center/cover no-repeat;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.ba-gate-half {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: linear-gradient(180deg, rgba(66, 20, 14, 0.94), rgba(38, 10, 7, 0.96));
+  border-bottom: 3px solid var(--ba-gold);
+  pointer-events: none;
+  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 1;
+}
+
+.ba-gate-half.is-left {
+  left: 0;
+  border-right: 1px solid rgba(232, 185, 76, 0.35);
+}
+
+.ba-gate-half.is-right {
+  right: 0;
+  border-left: 1px solid rgba(232, 185, 76, 0.35);
+}
+
+.ba-cover.is-opened .ba-gate-half.is-left {
+  transform: translateX(-102%);
+}
+
+.ba-cover.is-opened .ba-gate-half.is-right {
+  transform: translateX(102%);
+}
+
+.ba-cover.is-opened,
+body.canva-studio-active .ba-cover {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ba-cover-card {
+  position: relative;
+  z-index: 4;
+  width: min(445px, 100%);
+  padding: clamp(28px, 6vw, 44px) clamp(20px, 5vw, 34px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(84, 28, 20, 0.94) 0%, rgba(45, 12, 8, 0.97) 100%);
+  border: 1.5px solid var(--ba-gold);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65), inset 0 0 0 6px rgba(232, 185, 76, 0.12);
+  text-align: center;
+}
+
+.ba-crest-seal {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #7d2a1e, #36100a);
+  border: 2px solid var(--ba-gold);
+  display: grid;
+  place-items: center;
+  animation: baGoldGlow 3.4s ease-in-out infinite;
+}
+
+.ba-crest-seal svg {
+  width: 52px;
+  height: 52px;
+}
+
+.ba-sanskrit-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.1rem, 3.2vw, 1.38rem);
+  letter-spacing: 0.14em;
+  color: var(--ba-gold);
+  margin: 0 0 6px;
+}
+
+.ba-cover-names {
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.85rem, 5.8vw, 2.65rem);
+  line-height: 1.15;
+  margin: 8px 0 10px;
+  color: var(--ba-gold-light);
+  letter-spacing: 0.04em;
+}
+
+.ba-guest-box {
+  margin: 18px auto 22px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(31, 8, 5, 0.58);
+  border: 1px dashed rgba(232, 185, 76, 0.55);
+}
+
+.ba-guest-box small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4d993;
+  margin-bottom: 4px;
+}
+
+.ba-guest-box strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.ba-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border: 1px solid #fff2ca;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fae094 0%, #e8b94c 55%, #b57e1d 100%);
+  color: #360f09;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ba-btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(232, 185, 76, 0.35);
+}
+
+/* ==========================================================================
+   MAIN SCALABLE INVITATION CONTAINER
+   ========================================================================== */
+main#app {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-bottom: 88px;
+  background: linear-gradient(180deg, #43140e 0%, #5c1e15 28%, #471610 64%, #310e09 100%);
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.55);
+  border-left: 1px solid rgba(232, 185, 76, 0.22);
+  border-right: 1px solid rgba(232, 185, 76, 0.22);
+}
+
+.ba-section {
+  position: relative;
+  padding: clamp(48px, 8vw, 84px) clamp(18px, 5vw, 48px);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(232, 185, 76, 0.18);
+}
+
+.ba-section.is-alt {
+  background: linear-gradient(180deg, rgba(42, 12, 8, 0.64), rgba(74, 24, 17, 0.45));
+}
+
+.ba-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ba-card {
+  position: relative;
+  padding: clamp(22px, 4.5vw, 34px);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(92, 31, 22, 0.86), rgba(48, 14, 10, 0.94));
+  border: 1px solid var(--ba-border);
+  box-shadow: var(--ba-shadow);
+  backdrop-filter: blur(4px);
+}
+
+.ba-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 185, 76, 0.22);
+  pointer-events: none;
+}
+
+.ba-patra-divider {
+  width: min(210px, 60%);
+  height: 28px;
+  margin: 0 auto 14px;
+  display: block;
+  animation: baPatraFloat 6s ease-in-out infinite;
+}
+
+.ba-heading {
+  text-align: center;
+  margin-bottom: clamp(24px, 5vw, 38px);
+}
+
+.ba-heading .ba-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ba-gold);
+}
+
+.ba-heading h2 {
+  margin: 0 0 8px;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.55rem, 4.6vw, 2.35rem);
+  color: var(--ba-gold-light);
+  letter-spacing: 0.04em;
+}
+
+.ba-heading p {
+  margin: 0 auto;
+  max-width: 560px;
+  color: rgba(253, 247, 236, 0.86);
+  font-size: 0.92rem;
+}
+
+/* Hero */
+.ba-hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: clamp(96px, 16vw, 130px);
+  background:
+    linear-gradient(180deg, rgba(45, 12, 8, 0.62) 0%, rgba(77, 25, 18, 0.56) 52%, rgba(42, 11, 7, 0.9) 100%),
+    url('assets/hero-bg.jpg') center/cover no-repeat;
+}
+
+.ba-hero-crest {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--ba-gold);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3.6vw, 1.65rem);
+  letter-spacing: 0.14em;
+}
+
+.ba-hero h1 {
+  margin: 8px 0 12px;
+  font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.05rem, 6.6vw, 3.45rem);
+  line-height: 1.12;
+  color: var(--ba-gold-light);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ba-hero-date {
+  display: inline-block;
+  margin: 10px 0 24px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--ba-border);
+  background: rgba(45, 12, 8, 0.6);
+  color: var(--ba-gold-light);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-size: 0.86rem;
+}
+
+.ba-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 1fr));
+  gap: 10px;
+  max-width: 440px;
+  margin: 22px auto 0;
+}
+
+.ba-cd-box {
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: rgba(45, 12, 8, 0.74);
+  border: 1px solid var(--ba-border);
+}
+
+.ba-cd-box strong {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.35rem, 4vw, 1.85rem);
+  color: var(--ba-gold-light);
+  line-height: 1.1;
+}
+
+.ba-cd-box span {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f3d790;
+}
+
+/* Quote */
+.ba-quote-box {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ba-quote-sanskrit {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+  color: var(--ba-gold);
+  letter-spacing: 0.16em;
+  margin: 0 0 12px;
+}
+
+.ba-quote-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 3.2vw, 1.44rem);
+  line-height: 1.65;
+  color: var(--ba-ivory);
+  margin: 0 0 12px;
+}
+
+/* Couple */
+.ba-couple-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ba-profile {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ba-portrait-frame {
+  width: min(215px, 68vw);
+  aspect-ratio: 3 / 4;
+  border-radius: 112px 112px 18px 18px;
+  padding: 7px;
+  background: linear-gradient(160deg, var(--ba-gold-light), var(--ba-gold-dark));
+  margin-bottom: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.ba-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 106px 106px 12px 12px;
+  display: block;
+}
+
+.ba-profile-role {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ba-gold);
+  margin: 0 0 4px;
+}
+
+.ba-profile h3 {
+  margin: 0 0 6px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.32rem;
+  color: var(--ba-gold-light);
+}
+
+.ba-profile p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(253, 247, 236, 0.88);
+}
+
+/* Events */
+.ba-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.ba-event-card {
+  text-align: center;
+}
+
+.ba-event-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(232, 185, 76, 0.16);
+  border: 1px solid var(--ba-border);
+  color: var(--ba-gold-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ba-event-card h3 {
+  margin: 0 0 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  color: var(--ba-gold-light);
+}
+
+.ba-event-card p {
+  margin: 4px 0;
+  font-size: 0.86rem;
+}
+
+/* Map */
+.ba-map-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 250px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--ba-gold);
+  margin-bottom: 16px;
+  background: #2e0d08;
+}
+
+.ba-map-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Timeline */
+.ba-timeline {
+  display: grid;
+  gap: 14px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.ba-story-item {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.ba-story-year {
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--ba-gold-light), var(--ba-gold-dark));
+  color: #350f08;
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.ba-story-item h3 {
+  margin: 0 0 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  color: var(--ba-gold-light);
+}
+
+.ba-story-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: rgba(253, 247, 236, 0.88);
+}
+
+/* Gallery */
+.ba-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.ba-gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--ba-border);
+  background: #2e0d08;
+  aspect-ratio: 4 / 3;
+}
+
+.ba-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.ba-gallery-item img:hover {
+  transform: scale(1.04);
+}
+
+/* Digital Gift */
+.ba-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.ba-gift-card {
+  position: relative;
+  text-align: center;
+  background: linear-gradient(180deg, #6b241a 0%, #44150f 100%);
+  border: 1.5px solid var(--ba-gold);
+  border-radius: 18px;
+  padding: 26px 20px;
+  box-shadow: var(--ba-shadow);
+}
+
+.ba-gift-seal {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fae094, #b57e1d);
+  color: #3b1009;
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.ba-gift-card code {
+  display: block;
+  margin: 8px 0 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(31, 8, 5, 0.55);
+  border: 1px dashed rgba(232, 185, 76, 0.5);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ba-gold-light);
+  letter-spacing: 0.08em;
+}
+
+.ba-copy-btn {
+  margin-top: 10px;
+  padding: 8px 16px;
+  border: 1px solid var(--ba-gold);
+  border-radius: 999px;
+  background: rgba(232, 185, 76, 0.16);
+  color: var(--ba-gold-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ba-copy-btn:hover {
+  background: var(--ba-gold);
+  color: #360f09;
+}
+
+/* Footer */
+.ba-footer {
+  text-align: center;
+  padding: 48px 20px 70px;
+}
+
+.ba-footer-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.9rem;
+  color: var(--ba-gold);
+  margin: 0 0 8px;
+}
+
+.ba-footer strong {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 1.45rem;
+  color: var(--ba-gold-light);
+  margin-top: 12px;
+}
+
+/* Bottom Navigation */
+.ba-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(45, 12, 8, 0.92);
+  border: 1px solid var(--ba-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+}
+
+.ba-nav a {
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--ba-gold-light);
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ba-nav a:hover {
+  background: rgba(232, 185, 76, 0.22);
+}
+
+body.canva-studio-active .ba-nav {
+  display: none !important;
+}
+
+/* Lightbox */
+dialog.ba-lightbox {
+  padding: 12px;
+  border: 1.5px solid var(--ba-gold);
+  border-radius: 16px;
+  background: #2b0b07;
+  max-width: min(92vw, 760px);
+}
+
+dialog.ba-lightbox::backdrop {
+  background: rgba(15, 3, 2, 0.84);
+}
+
+dialog.ba-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 10px;
+}
+
+.ba-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ba-gold);
+  background: #5c1e15;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Toast */
+.ba-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 250;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #280a06;
+  border: 1px solid var(--ba-gold);
+  color: var(--ba-gold-light);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.ba-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Scroll Reveal */
+.ba-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.ba-reveal.is-visible,
+body.canva-studio-active .ba-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 540px) {
+  .ba-story-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ba-story-year {
+    width: fit-content;
+    padding: 5px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-lamp, .ba-petal, .ba-crest-seal, .ba-patra-divider {
+    animation: none !important;
+  }
+}

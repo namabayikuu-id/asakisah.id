@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orvia Invitation · Platform Reseller Undangan Digital White-Label</title>
+  <meta name="description" content="Orvia Invitation — Platform B2B penyedia template undangan digital white-label untuk seller, WO, dan agensi kreatif. Website sendiri, Design Studio visual, checkout 2 paket, dan 100% margin untuk Anda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --dark: #111827;
+      --lime: #e6ff66;
+      --gold: #d4a84f;
+      --paper: #f8fafc;
+      --surface: #ffffff;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    .hidden { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(17, 24, 39, 0.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #fff;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fff; font-weight: 800; letter-spacing: -0.03em; font-size: 1.02rem; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--lime); color: var(--dark); display: grid; place-items: center; font-weight: 900; }
+    .nav-links { display: flex; gap: 1.35rem; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-actions { display: flex; gap: 0.55rem; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.72rem 1.25rem; border-radius: 999px; border: 1px solid transparent;
+      font: 700 0.86rem inherit; text-decoration: none; cursor: pointer;
+      transition: transform 0.16s, opacity 0.16s; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-lime { background: var(--lime); color: var(--dark); }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    .btn-sm { padding: 0.52rem 0.95rem; font-size: 0.78rem; }
+    .btn-block { width: 100%; border-radius: 12px; padding: 0.88rem 1.2rem; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 82% 20%, rgba(230, 255, 102, 0.16), transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(212, 168, 79, 0.16), transparent 42%),
+                  linear-gradient(145deg, #0b1120 0%, #111827 55%, #1e293b 100%);
+      color: #fff; padding: clamp(3.4rem, 7vw, 5.8rem) 0;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.8rem; align-items: center; }
+    .eyebrow {
+      display: inline-block; padding: 0.38rem 0.85rem; border-radius: 999px;
+      background: rgba(230, 255, 102, 0.12); border: 1px solid rgba(230, 255, 102, 0.3);
+      color: var(--lime); font: 500 0.72rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.15rem;
+    }
+    .hero h1 {
+      margin: 0 0 1.05rem; font-size: clamp(2.2rem, 4.5vw, 3.6rem); line-height: 1.08;
+      letter-spacing: -0.045em; font-weight: 800;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero p.lead { margin: 0 0 1.8rem; color: #cbd5e1; font-size: 1.04rem; max-width: 580px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.1rem; }
+    .hero-metrics { display: flex; flex-wrap: wrap; gap: 2rem; padding-top: 1.35rem; border-top: 1px solid rgba(255,255,255,0.12); }
+    .hero-metrics strong { display: block; font-size: 1.45rem; color: var(--lime); }
+    .hero-metrics span { font-size: 0.78rem; color: #94a3b8; }
+
+    /* Showcase Deck */
+    .hero-deck { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .deck-card {
+      position: absolute; width: 215px; height: 305px; border-radius: 22px; overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 30px 65px rgba(0,0,0,0.48); background: #1e293b;
+    }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .deck-cap {
+      position: absolute; inset: auto 0 0 0; padding: 0.85rem;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.88));
+      font-size: 0.78rem; font-weight: 700; color: #fff;
+    }
+    .deck-card:nth-child(1) { transform: translate(-90px, 18px) rotate(-8deg); z-index: 1; }
+    .deck-card:nth-child(2) { transform: translate(0, -10px) scale(1.06); z-index: 3; border-color: var(--lime); }
+    .deck-card:nth-child(3) { transform: translate(92px, 22px) rotate(8deg); z-index: 2; }
+
+    /* Sections */
+    .section { padding: clamp(3.2rem, 6vw, 5rem) 0; }
+    .section-white { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 2.6rem; }
+    .kicker { font: 600 0.72rem 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #475569; display: block; margin-bottom: 0.5rem; }
+    .section-head h2 { margin: 0 0 0.6rem; font-size: clamp(1.8rem, 3.2vw, 2.55rem); letter-spacing: -0.04em; line-height: 1.12; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+
+    /* Features */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .feat-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+    .feat-ico { width: 42px; height: 42px; border-radius: 12px; background: var(--dark); color: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.9rem; }
+    .feat-card h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+    .feat-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    /* ROI Calculator */
+    .calc-box {
+      background: linear-gradient(135deg, #111827, #1e293b); color: #fff;
+      border-radius: 24px; padding: clamp(1.75rem, 4vw, 2.8rem);
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center;
+    }
+    .calc-controls { display: grid; gap: 1.35rem; }
+    .calc-controls label { display: grid; gap: 0.45rem; font-size: 0.88rem; font-weight: 700; }
+    .calc-controls .val { color: var(--lime); font-family: 'DM Mono', monospace; }
+    .calc-controls input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
+    .calc-result {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px; padding: 1.6rem; display: grid; gap: 0.85rem;
+    }
+    .calc-row { display: flex; justify-content: space-between; font-size: 0.88rem; color: #cbd5e1; }
+    .calc-profit { border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 0.95rem; }
+    .calc-profit small { display: block; color: #94a3b8; font-size: 0.76rem; }
+    .calc-profit strong { font-size: 2rem; color: var(--lime); letter-spacing: -0.03em; }
+
+    /* Template Showcase */
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .tpl-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+    .tpl-thumb { position: relative; min-height: 220px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+    .tpl-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .tpl-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,.08), rgba(15,23,42,.85)); }
+    .tpl-thumb > * { position: relative; z-index: 2; }
+    .tpl-cat { align-self: flex-start; padding: 0.22rem 0.62rem; border-radius: 999px; background: rgba(15,23,42,0.7); color: var(--lime); font: 500 0.68rem 'DM Mono', monospace; text-transform: uppercase; }
+    .tpl-thumb h3 { margin: 0.45rem 0 0; color: #fff; font: 700 1.45rem 'Cormorant Garamond', Georgia, serif; }
+    .tpl-body { padding: 1rem 1.15rem 1.2rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+
+    /* Reviews */
+    .rev-summary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.95rem; border-radius: 999px; background: #fefce8; border: 1px solid #fde68a; color: #854d0e; font: 700 0.82rem inherit; margin-top: 0.85rem; }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .rev-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.45rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .rev-stars { color: #eab308; font-size: 1rem; letter-spacing: 0.12em; }
+    .rev-quote { margin: 0; color: #334155; font-size: 0.88rem; line-height: 1.65; flex: 1; }
+    .rev-author { border-top: 1px solid #f1f5f9; padding-top: 0.75rem; }
+    .rev-author strong { display: block; font-size: 0.9rem; color: var(--ink); }
+    .rev-author small { color: var(--muted); font-size: 0.76rem; }
+
+    /* Pricing Plans */
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; align-items: stretch; }
+    .plan-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .plan-card.popular {
+      background: var(--dark); color: #fff; border-color: var(--lime);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.22);
+    }
+    .plan-badge { align-self: flex-start; padding: 0.28rem 0.7rem; border-radius: 999px; font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase; background: #f1f5f9; color: #334155; }
+    .plan-card.popular .plan-badge { background: var(--lime); color: var(--dark); }
+    .plan-price { font-size: 1.95rem; font-weight: 800; letter-spacing: -0.04em; }
+    .plan-price small { font-size: 0.85rem; font-weight: 500; opacity: 0.72; }
+    .plan-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.86rem; flex: 1; }
+    .plan-list li::before { content: '✓ '; color: var(--green); font-weight: 800; }
+    .plan-card.popular .plan-list li::before { color: var(--lime); }
+
+    /* Lead Acquisition Form Section */
+    .lead-layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 2.2rem; align-items: start; }
+    .lead-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 1.8rem;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+    }
+    .form-grid { display: grid; gap: 0.9rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .form-grid label { display: grid; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: #334155; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.72rem 0.85rem; font: inherit; font-size: 0.88rem;
+    }
+    .msg-err { color: #dc2626; font-size: 0.82rem; margin: 0; min-height: 1rem; }
+    .lead-success { text-align: center; display: grid; gap: 0.85rem; padding: 1rem 0; }
+    .lead-success h3 { margin: 0; color: var(--green); font-size: 1.35rem; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 1rem; z-index: 60; }
+    .modal-card { width: min(100%, 480px); background: #fff; border-radius: 20px; padding: 1.6rem; max-height: 92vh; overflow: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+    .modal-head h2 { margin: 0; font-size: 1.3rem; }
+    .modal-close { border: 0; background: #f1f5f9; width: 34px; height: 34px; border-radius: 10px; font-size: 1.2rem; cursor: pointer; }
+
+    footer { background: var(--dark); color: #94a3b8; padding: 2.5rem 0; font-size: 0.84rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid, .feat-grid, .calc-box, .tpl-grid, .rev-grid, .plan-grid, .lead-layout { grid-template-columns: 1fr; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .hero-deck { min-height: 280px; }
+      .deck-card { width: 160px; height: 225px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">O</span>
+        <span>Orvia Invitation</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#profit">Kalkulator Profit</a>
+        <a href="catalog.html" target="_blank" rel="noopener">Katalog Template</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#harga">Harga Partner</a>
+        <a href="#konsultasi">Minta Demo</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <button type="button" id="open-trial-nav" class="btn btn-lime btn-sm">Coba Gratis 14 Hari</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Orvia Invitation · Platform Partner Reseller &amp; WO</span>
+        <h1>Punya Bisnis <span>Undangan Digital</span> Brand Sendiri Dalam 5 Menit.</h1>
+        <p class="lead">Jual puluhan desain undangan adat Nusantara hingga modern dengan website company profile &amp; subdomain gratis (atau custom domain sendiri). Bebas tentukan harga jual, 100% profit masuk ke rekening Anda.</p>
+        <div class="hero-cta">
+          <button type="button" id="open-trial-hero" class="btn btn-lime">Aktifkan Trial 14 Hari Gratis →</button>
+          <a href="#konsultasi" class="btn btn-ghost">Konsultasi &amp; Minta Penawaran</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong id="m-templates">21+</strong><span>Template Siap Jual &amp; Terus Bertambah</span></div>
+          <div><strong id="m-sellers">12+</strong><span>Partner Seller &amp; WO Aktif</span></div>
+          <div><strong>100%</strong><span>Margin Penjualan Milik Seller</span></div>
+        </div>
+      </div>
+      <div id="hero-deck" class="hero-deck"></div>
+    </div>
+  </section>
+
+  <section id="keunggulan" class="section section-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Infrastruktur Siap Jual</span>
+        <h2>Semua Yang Dibutuhkan Seller Untuk Langsung Closing</h2>
+        <p>Tanpa perlu menyewa programmer atau mendesain dari nol — fokus penuh pada pemasaran dan melayani klien Anda.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <div class="feat-ico">01</div>
+          <h3>Website Company Profile &amp; Pilihan Domain</h3>
+          <p>Setiap seller mendapat landing page personal lengkap dengan subdomain gratis (namabrand.orviainvitation.com) atau opsi custom domain sendiri untuk Partner Tahunan.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-ico">02</div>
+          <h3>Design Studio Visual Penuh</h3>
+          <p>Edit teks, ganti foto, atur warna, peta Google Maps, musik latar bawaan, hingga riwayat revisi langsung dari browser.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-ico">03</div>
+          <h3>2 Paket Harga (Terima Beres &amp; Self-Edit)</h3>
+          <p>Jual paket terima beres maupun paket bebas edit sendiri dengan harga berbeda per template untuk memaksimalkan omzet.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-ico">04</div>
+          <h3>Checkout Profesional &amp; Siap Payment Gateway</h3>
+          <p>Klien mendaftar dan checkout langsung di website Anda lengkap dengan QRIS, kode unik 3 digit, upload bukti, atau integrasi Midtrans.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-ico">05</div>
+          <h3>Portal Klien, Kirim WA &amp; Buku Tamu QR</h3>
+          <p>Klien Anda mendapat portal khusus untuk impor CSV tamu, kirim undangan personal via WA, pantau RSVP, dan scan QR check-in hari-H.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-ico">06</div>
+          <h3>Katalog Adat Nusantara Terus Bertambah</h3>
+          <p>Dari Bali, Solo, Minang, Imlek, Sunda, Batak, hingga Modern &amp; Islami — setiap desain baru otomatis tersedia di etalase Anda.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="profit" class="section">
+    <div class="container">
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div>
+            <span class="eyebrow" style="margin-bottom:.6rem">Simulasi Potensi Penghasilan</span>
+            <h2 style="margin:0 0 .45rem;font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.12">Balik Modal Dari 1 Klien Pertama Anda.</h2>
+            <p style="margin:0;color:#cbd5e1;font-size:.9rem">Geser slider untuk menghitung estimasi profit bersih bisnis undangan digital Anda setiap bulan.</p>
+          </div>
+          <label>
+            <span>Target Klien per Bulan: <strong id="calc-clients-val" class="val">12 klien</strong></span>
+            <input id="calc-clients" type="range" min="1" max="80" value="12" />
+          </label>
+          <label>
+            <span>Harga Jual Rata-Rata Anda: <strong id="calc-price-val" class="val">Rp 200.000</strong></span>
+            <input id="calc-price" type="range" min="100000" max="500000" step="25000" value="200000" />
+          </label>
+        </div>
+        <div class="calc-result">
+          <div class="calc-row"><span>Estimasi Omzet Kotor / Bulan</span><strong id="calc-gross">Rp 2.400.000</strong></div>
+          <div class="calc-row"><span>Biaya Langganan Platform</span><strong>Rp 150.000</strong></div>
+          <div class="calc-row"><span>Bagi Hasil / Komisi Transaksi</span><strong style="color:var(--lime)">Rp 0 (0%)</strong></div>
+          <div class="calc-profit">
+            <small>ESTIMASI PROFIT BERSIH / BULAN</small>
+            <strong id="calc-net">Rp 2.250.000</strong>
+          </div>
+          <a href="#konsultasi" class="btn btn-lime btn-block">Mulai Bangun Bisnis Saya →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog" class="section section-white">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Pratinjau Produk Yang Akan Anda Jual</span>
+        <h2>Kualitas Desain Premium Yang Mudah Dijual</h2>
+        <p>Semua template di bawah ini langsung siap masuk ke website etalase Anda dengan nama &amp; harga jual Anda sendiri.</p>
+      </div>
+      <div id="showcase-grid" class="tpl-grid"></div>
+      <div style="text-align:center;margin-top:2rem">
+        <a href="catalog.html" target="_blank" rel="noopener" class="btn btn-dark">Lihat Semua Koleksi Template →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Review Partner Seller</span>
+        <h2>Dipercaya Para Seller &amp; WO di Indonesia</h2>
+        <p>Ulasan langsung dari partner seller yang menjalankan bisnis undangan digital bersama Orvia Invitation.</p>
+        <div id="platform-rev-summary" class="rev-summary">★★★★★ 5.0 / 5 · Ulasan Partner Orvia</div>
+      </div>
+      <div id="platform-rev-grid" class="rev-grid"></div>
+    </div>
+  </section>
+
+  <section id="harga" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Paket Partner Seller</span>
+        <h2>Tanpa Bagi Hasil. Cukup Biaya Langganan Flat.</h2>
+        <p>Setiap paket sudah termasuk uji coba gratis 14 hari agar Anda bisa langsung mengetes dan mulai berjualan.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan-card">
+          <span class="plan-badge">Fleksibel · Subdomain Gratis</span>
+          <h3 style="margin:0">Starter Bulanan</h3>
+          <div class="plan-price">Rp 150.000 <small>/ bulan</small></div>
+          <ul class="plan-list">
+            <li>Mendapat <strong>Subdomain gratis</strong> (namabrand.orviainvitation.com)</li>
+            <li>Akses semua template published (21+ &amp; terus bertambah)</li>
+            <li>Website Company Profile &amp; Etalase Seller personal</li>
+            <li>Unlimited klien, daftar tamu, RSVP &amp; QR Check-in</li>
+            <li>Design Studio penuh + 2 paket harga jual (Terima Beres &amp; Self-Edit)</li>
+            <li>0% komisi penjualan — profit 100% milik Anda</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-block" data-select-plan="monthly">Pilih Starter Bulanan</button>
+        </article>
+        <article class="plan-card popular">
+          <span class="plan-badge">Hemat 20% · Paling Populer</span>
+          <h3 style="margin:0">Partner Tahunan</h3>
+          <div class="plan-price">Rp 1.440.000 <small>/ tahun</small></div>
+          <ul class="plan-list">
+            <li><strong>Bebas pilih domain:</strong> pakai <strong>Subdomain gratis</strong> atau hubungkan <strong>Custom Domain sendiri</strong> (.com / .id — biaya domain terpisah)</li>
+            <li>Semua fitur Starter Bulanan (hemat Rp 360.000/thn)</li>
+            <li>Otomatis mendapat seluruh koleksi 100 template baru</li>
+            <li>Bantuan setup profil etalase, domain &amp; pembayaran checkout</li>
+            <li>Prioritas dukungan teknis via WhatsApp</li>
+          </ul>
+          <button type="button" class="btn btn-lime btn-block" data-select-plan="yearly">Pilih Partner Tahunan →</button>
+        </article>
+        <article class="plan-card">
+          <span class="plan-badge">WO &amp; Agensi Besar</span>
+          <h3 style="margin:0">Agency / Enterprise</h3>
+          <div class="plan-price">Custom <small>/ penawaran</small></div>
+          <ul class="plan-list">
+            <li>Untuk Wedding Organizer &amp; agensi volume tinggi</li>
+            <li>Request template eksklusif khusus brand Anda</li>
+            <li>Integrasi Payment Gateway Midtrans/Tripay penuh</li>
+            <li>Multi-staf admin &amp; pendampingan onboarding tim</li>
+          </ul>
+          <button type="button" class="btn btn-dark btn-block" data-select-plan="enterprise">Hubungi Tim Kami</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="konsultasi" class="section section-white">
+    <div class="container lead-layout">
+      <div>
+        <span class="kicker">Akuisisi Partner Baru</span>
+        <h2 style="margin:0 0 .85rem;font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:-.04em;line-height:1.12">Tertarik Jadi Partner Seller? Tinggalkan Kontak Anda.</h2>
+        <p style="color:var(--muted);margin:0 0 1.35rem">Tim kami siap membantu demo langsung, aktivasi domain etalase Anda, dan strategi jualan paket Terima Beres vs Self-Edit agar cepat balik modal.</p>
+        <div style="display:grid;gap:.75rem;font-size:.88rem;color:#334155">
+          <div>✓ <strong>Respon cepat via WhatsApp</strong> dari tim onboarding kami</div>
+          <div>✓ <strong>Gratis uji coba 14 hari</strong> tanpa komitmen kartu kredit</div>
+          <div>✓ <strong>Bisa langsung jualan hari ini</strong> begitu akun diaktifkan</div>
+        </div>
+        <div style="margin-top:1.5rem">
+          <button type="button" id="open-trial-bottom" class="btn btn-dark">Atau Langsung Daftar Akun Trial Sekarang →</button>
+        </div>
+      </div>
+
+      <div class="lead-panel">
+        <form id="lead-capture-form" class="form-grid">
+          <h3 style="margin:0 0 .25rem;font-size:1.15rem">Formulir Pendaftaran Leads Partner Seller</h3>
+          <div class="form-row-2">
+            <label>Nama Lengkap<input id="lead-name" required placeholder="Contoh: Andi Pratama" /></label>
+            <label>Nama Usaha / WO / Studio<input id="lead-business" required placeholder="Contoh: Ruang Bahagia Studio" /></label>
+          </div>
+          <div class="form-row-2">
+            <label>No. WhatsApp Aktif<input id="lead-wa" type="tel" required placeholder="081234567890" /></label>
+            <label>Email (opsional)<input id="lead-email" type="email" placeholder="andi@studio.com" /></label>
+          </div>
+          <div class="form-row-2">
+            <label>Paket Yang Diminati
+              <select id="lead-plan">
+                <option value="trial">Uji Coba Gratis 14 Hari (Subdomain)</option>
+                <option value="monthly" selected>Starter Bulanan — Rp 150rb/bln (Subdomain)</option>
+                <option value="yearly">Partner Tahunan — Rp 1,44jt/thn (Subdomain / Custom Domain)</option>
+                <option value="enterprise">Agency / WO (Custom)</option>
+              </select>
+            </label>
+            <label>Pilihan Domain Etalase
+              <select id="lead-domain-pref">
+                <option value="Subdomain gratis (namabrand.orviainvitation.com)">Subdomain Gratis (.orviainvitation.com)</option>
+                <option value="Custom Domain sendiri (.com/.id — biaya terpisah, khusus Partner Tahunan/Agency)">Custom Domain Sendiri (biaya domain terpisah)</option>
+              </select>
+            </label>
+          </div>
+          <label>Estimasi Klien / Bulan
+            <select id="lead-est">
+              <option value="1-5">1 – 5 klien / bulan</option>
+              <option value="5-15" selected>5 – 15 klien / bulan</option>
+              <option value="15-40">15 – 40 klien / bulan</option>
+              <option value="40+">40+ klien / bulan (WO/Agensi)</option>
+            </select>
+          </label>
+          <label>Pertanyaan / Kebutuhan Anda (opsional)<textarea id="lead-notes" rows="3" placeholder="Ceritakan target pasar atau domain yang ingin Anda gunakan..."></textarea></label>
+          <p id="lead-error" class="msg-err"></p>
+          <button type="submit" id="lead-submit" class="btn btn-dark btn-block">Kirim Permintaan &amp; Dapatkan Demo →</button>
+        </form>
+
+        <div id="lead-success" class="lead-success hidden">
+          <div style="font-size:2.6rem;line-height:1">✓</div>
+          <h3>Data Anda Berhasil Terkirim!</h3>
+          <p id="lead-success-msg" style="margin:0;color:var(--muted);font-size:.9rem"></p>
+          <button type="button" id="lead-open-trial" class="btn btn-lime btn-block">Ingin Langsung Coba? Aktifkan Trial 14 Hari Sekarang →</button>
+          <button type="button" id="lead-reset" class="btn btn-outline btn-block">Kirim Formulir Lain</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Orvia Invitation</strong> — Platform White-Label Undangan Digital untuk Seller &amp; WO Indonesia.</div>
+    </div>
+  </footer>
+
+  <!-- Instant 14-Day Seller Trial Modal -->
+  <div id="trial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Aktifkan Akun Seller Orvia (Trial 14 Hari)</h2>
+          <p style="margin:4px 0 0;color:var(--muted);font-size:.82rem">Langsung aktif dengan subdomain gratis &amp; dashboard Seller Anda.</p>
+        </div>
+        <button type="button" id="trial-close" class="modal-close">×</button>
+      </div>
+      <form id="trial-form" class="form-grid">
+        <label>Nama Usaha / Brand<input id="tr-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
+        <label>Subdomain Etalase (namabrand.orviainvitation.com)<input id="tr-domain" required placeholder="contoh: undangan-nusantara" /></label>
+        <label>No. WhatsApp Bisnis<input id="tr-wa" type="tel" required placeholder="081234567890" /></label>
+        <label>Email Login<input id="tr-email" type="email" required /></label>
+        <label>Password<input id="tr-password" type="password" required minlength="8" placeholder="Minimal 8 karakter" /></label>
+        <p id="tr-error" class="msg-err"></p>
+        <button type="submit" id="tr-submit" class="btn btn-dark btn-block">Buat Akun &amp; Masuk Dashboard →</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : `${location.protocol}//${location.hostname}:4000`;
+      const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
+      const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
+      const $ = (s) => document.querySelector(s);
+
+      // Profit Calculator
+      function updateCalc() {
+        const clients = Number($('#calc-clients').value || 12);
+        const price = Number($('#calc-price').value || 200000);
+        const gross = clients * price;
+        const net = Math.max(0, gross - 150000);
+        $('#calc-clients-val').textContent = `${clients} klien`;
+        $('#calc-price-val').textContent = money(price);
+        $('#calc-gross').textContent = money(gross);
+        $('#calc-net').textContent = money(net);
+      }
+      $('#calc-clients').addEventListener('input', updateCalc);
+      $('#calc-price').addEventListener('input', updateCalc);
+      updateCalc();
+
+      // Auto-sync domain preference when Starter/Trial is selected
+      const syncDomainPrefByPlan = () => {
+        const plan = $('#lead-plan').value;
+        const domSel = $('#lead-domain-pref');
+        if (plan === 'monthly' || plan === 'trial') {
+          domSel.selectedIndex = 0;
+          domSel.options[1].disabled = true;
+        } else {
+          domSel.options[1].disabled = false;
+        }
+      };
+      $('#lead-plan').addEventListener('change', syncDomainPrefByPlan);
+      syncDomainPrefByPlan();
+
+      // Plan buttons scroll to lead form and preselect plan
+      document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('#lead-plan').value = btn.dataset.selectPlan;
+          syncDomainPrefByPlan();
+          $('#konsultasi').scrollIntoView({ behavior: 'smooth' });
+          $('#lead-name').focus();
+        });
+      });
+
+      // Instant Trial Modal
+      const openTrial = () => {
+        $('#tr-error').textContent = '';
+        if ($('#lead-business').value) $('#tr-name').value = $('#lead-business').value;
+        if ($('#lead-wa').value) $('#tr-wa').value = $('#lead-wa').value;
+        if ($('#lead-email').value) $('#tr-email').value = $('#lead-email').value;
+        $('#trial-modal').classList.remove('hidden');
+      };
+      ['#open-trial-nav', '#open-trial-hero', '#open-trial-bottom', '#lead-open-trial'].forEach((id) => {
+        $(id)?.addEventListener('click', openTrial);
+      });
+      $('#trial-close').addEventListener('click', () => $('#trial-modal').classList.add('hidden'));
+
+      $('#trial-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#tr-error').textContent = '';
+        $('#tr-submit').disabled = true;
+        try {
+          const res = await fetch(`${apiOrigin}/api/auth/register-seller`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              sellerName: $('#tr-name').value,
+              sellerDomain: $('#tr-domain').value,
+              whatsappNumber: $('#tr-wa').value,
+              email: $('#tr-email').value,
+              password: $('#tr-password').value
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || 'Gagal mendaftar seller.');
+          localStorage.setItem('admin_dashboard_token', data.token);
+          location.href = 'index.html';
+        } catch (err) {
+          $('#tr-error').textContent = err.message;
+        } finally {
+          $('#tr-submit').disabled = false;
+        }
+      });
+
+      // Lead Capture Form (tracks utm_source / utm_campaign if present)
+      const urlParams = new URLSearchParams(location.search);
+      const utmSource = [urlParams.get('utm_source'), urlParams.get('utm_campaign')].filter(Boolean).join(':') || 'landing_page';
+
+      $('#lead-capture-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#lead-error').textContent = '';
+        $('#lead-submit').disabled = true;
+        try {
+          const res = await fetch(`${apiOrigin}/api/public/seller-leads`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fullName: $('#lead-name').value,
+              businessName: $('#lead-business').value,
+              whatsappNumber: $('#lead-wa').value,
+              email: $('#lead-email').value,
+              planInterest: $('#lead-plan').value,
+              estimatedMonthlyClients: $('#lead-est').value,
+              notes: [`Domain: ${$('#lead-domain-pref').value}`, $('#lead-notes').value.trim()].filter(Boolean).join(' · '),
+              source: utmSource
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || 'Gagal mengirim formulir.');
+          $('#lead-capture-form').classList.add('hidden');
+          $('#lead-success').classList.remove('hidden');
+          $('#lead-success-msg').textContent = data.message;
+        } catch (err) {
+          $('#lead-error').textContent = err.message;
+        } finally {
+          $('#lead-submit').disabled = false;
+        }
+      });
+
+      $('#lead-reset').addEventListener('click', () => {
+        $('#lead-capture-form').reset();
+        $('#lead-capture-form').classList.remove('hidden');
+        $('#lead-success').classList.add('hidden');
+      });
+
+      // Load Live Platform Stats & Template Showcase
+      async function boot() {
+        try {
+          const res = await fetch(`${apiOrigin}/api/public/platform-landing`);
+          const data = await res.json();
+          if (!res.ok) return;
+          $('#m-templates').textContent = `${data.stats?.total_templates || 21}+`;
+          $('#m-sellers').textContent = `${data.stats?.active_sellers || 12}+`;
+
+          const list = data.showcase || [];
+          $('#hero-deck').innerHTML = list.slice(0, 3).map((t) => `
+            <div class="deck-card" style="background:${esc(t.primary_color)}">
+              ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" />` : ''}
+              <div class="deck-cap">${esc(t.name)}</div>
+            </div>
+          `).join('');
+
+          $('#showcase-grid').innerHTML = list.slice(0, 6).map((t) => `
+            <article class="tpl-card">
+              <div class="tpl-thumb" style="background:${esc(t.primary_color)}">
+                ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" />` : ''}
+                <span class="tpl-cat">${esc(t.category)}</span>
+                <h3>${esc(t.name)}</h3>
+              </div>
+              <div class="tpl-body">
+                <span style="font-size:.82rem;color:var(--muted)">Rekomendasi jual: <strong style="color:var(--ink)">${money(t.base_price || 175000)}</strong></span>
+                ${t.has_files ? `<a class="btn btn-outline btn-sm" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Lihat Demo</a>` : ''}
+              </div>
+            </article>
+          `).join('');
+
+          const fallbackReviews = [
+            { author_name: 'Nadia Kusuma', author_role: 'Owner · Aksara Wedding Studio', rating: 5, comment: 'Minggu pertama gabung Orvia Invitation langsung closing 4 klien. Design Studio-nya bikin revisi teks & foto cuma hitungan menit!' },
+            { author_name: 'Dimas Pratama', author_role: 'Founder · Mahar Digital WO', rating: 5, comment: 'Fitur 2 paket harga (Terima Beres & Self-Edit) benar-benar menaikkan omzet kami. Klien suka banget dengan fitur kirim WA personal & QR buku tamu.' },
+            { author_name: 'Rina Wijaya', author_role: 'Creative Lead · Langit Senja Invitation', rating: 5, comment: 'Katalog adat Nusantaranya mewah dan terus bertambah otomatis. Website etalase white-label membuat brand kami tampil sangat profesional.' }
+          ];
+          const realReviews = Array.isArray(data.reviews) && data.reviews.length ? data.reviews : fallbackReviews;
+          const summary = data.review_summary || {};
+          const avg = summary.total ? Number(summary.avg_rating || 5).toFixed(1) : '5.0';
+          const countLabel = summary.total ? `${summary.total} Ulasan Partner Terverifikasi` : 'Review Partner Orvia Invitation';
+          $('#platform-rev-summary').textContent = `★★★★★ ${avg} / 5 · ${countLabel}`;
+          $('#platform-rev-grid').innerHTML = realReviews.slice(0, 6).map((r) => {
+            const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
+            return `
+              <article class="rev-card">
+                <div class="rev-stars" aria-label="Rating ${r.rating} dari 5">${stars}</div>
+                <p class="rev-quote">"${esc(r.comment)}"</p>
+                <div class="rev-author">
+                  <strong>${esc(r.author_name)}</strong>
+                  <small>${esc(r.author_role || 'Partner Seller Orvia Invitation')}</small>
+                </div>
+              </article>
+            `;
+          }).join('');
+        } catch { /* fallback to static counts */ }
+      }
+      boot();
+    })();
+  </script>
+</body>
+</html>

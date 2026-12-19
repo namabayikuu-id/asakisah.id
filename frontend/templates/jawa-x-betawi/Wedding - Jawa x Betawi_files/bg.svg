@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="18%" r="88%">
+      <stop offset="0" stop-color="#433719"/>
+      <stop offset=".42" stop-color="#202020"/>
+      <stop offset="1" stop-color="#111111"/>
+    </radialGradient>
+    <pattern id="batik" width="72" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 36C18 18 54 18 72 36M0 36C18 54 54 54 72 36" fill="none" stroke="#d4be83" stroke-opacity=".075" stroke-width="1.5"/>
+      <circle cx="36" cy="36" r="3" fill="#d4be83" fill-opacity=".075"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="1280" fill="url(#glow)"/>
+  <rect width="720" height="1280" fill="url(#batik)"/>
+</svg>

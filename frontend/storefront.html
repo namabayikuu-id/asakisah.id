@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Undangan Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #1c1917;
+      --accent: #d4a84f;
+      --cream: #fbf9f5;
+      --surface: #ffffff;
+      --ink: #1c1917;
+      --muted: #64748b;
+      --line: #e7e5e4;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Sticky Glass Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251, 249, 245, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 70px;
+    }
+    .brand-link {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none; font-weight: 800; letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--brand); color: var(--accent);
+      display: grid; place-items: center; font: 700 1.25rem 'Cormorant Garamond', Georgia, serif;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-links { display: flex; gap: 1.4rem; align-items: center; font-size: 0.88rem; font-weight: 600; color: #44403c; }
+    .nav-links a { text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.72rem 1.2rem; border-radius: 999px; border: 1px solid transparent;
+      font: 700 0.85rem 'Plus Jakarta Sans', sans-serif;
+      text-decoration: none; cursor: pointer; transition: transform 0.16s, opacity 0.16s, box-shadow 0.16s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 10px 26px rgba(28, 25, 23, 0.16); }
+    .btn-accent { background: var(--accent); color: #1c1917; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #d6d3d1; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-sm { padding: 0.52rem 0.92rem; font-size: 0.78rem; }
+    .btn-block { width: 100%; border-radius: 12px; padding: 0.85rem 1.2rem; }
+
+    /* Editorial Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 85% 18%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 46%),
+                  linear-gradient(135deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 78%, #000) 100%);
+      color: #fafaf9;
+      padding: clamp(3.2rem, 7vw, 5.5rem) 0 clamp(3.6rem, 7vw, 5.8rem);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.8rem; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.36rem 0.85rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--accent); font: 500 0.7rem 'DM Mono', monospace;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.15rem;
+    }
+    .hero h1 {
+      margin: 0 0 1rem;
+      font: 600 clamp(2.25rem, 4.6vw, 3.7rem)/1.08 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.02em; color: #fff;
+    }
+    .hero-sub {
+      margin: 0 0 1.8rem; max-width: 560px; color: rgba(250, 250, 249, 0.82);
+      font-size: 1rem; line-height: 1.72;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.2rem; }
+    .hero-stats {
+      display: flex; flex-wrap: wrap; gap: 1.8rem;
+      padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .hero-stats div strong { display: block; font-size: 1.35rem; color: var(--accent); }
+    .hero-stats div span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.72); }
+
+    /* Hero Visual Deck */
+    .hero-deck {
+      position: relative; min-height: 390px; display: grid; place-items: center;
+    }
+    .deck-card {
+      position: absolute; width: 220px; height: 310px; border-radius: 22px; overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.42);
+      background: #292524; transition: transform 0.35s ease;
+    }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .deck-card .deck-cap {
+      position: absolute; inset: auto 0 0 0; padding: 0.9rem;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.85));
+      color: #fff; font-size: 0.78rem; font-weight: 700;
+    }
+    .deck-card:nth-child(1) { transform: translate(-88px, 16px) rotate(-8deg); z-index: 1; }
+    .deck-card:nth-child(2) { transform: translate(0, -10px) scale(1.06); z-index: 3; border-color: var(--accent); }
+    .deck-card:nth-child(3) { transform: translate(92px, 22px) rotate(8deg); z-index: 2; }
+
+    /* Sections */
+    .section { padding: clamp(3rem, 6vw, 4.8rem) 0; }
+    .section-alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 2.5rem; }
+    .section-head .kicker {
+      font: 500 0.72rem 'DM Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase;
+      color: color-mix(in srgb, var(--accent) 82%, #78350f); margin-bottom: 0.55rem; display: block;
+    }
+    .section-head h2 {
+      margin: 0 0 0.65rem;
+      font: 700 clamp(1.85rem, 3.4vw, 2.65rem)/1.12 'Cormorant Garamond', Georgia, serif;
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* About & Features */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2.2rem; align-items: start; }
+    .about-card {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 20px; padding: 1.75rem;
+    }
+    .about-card h3 { margin: 0 0 0.75rem; font: 700 1.6rem 'Cormorant Garamond', Georgia, serif; }
+    .about-card p { margin: 0 0 1.15rem; color: #44403c; font-size: 0.92rem; line-height: 1.75; }
+    .profile-meta { display: grid; gap: 0.5rem; font-size: 0.84rem; color: #57534e; }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .feat-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem;
+    }
+    .feat-icon {
+      width: 38px; height: 38px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 18%, #fff);
+      color: var(--brand); display: grid; place-items: center; font-size: 1.15rem; margin-bottom: 0.75rem;
+    }
+    .feat-card h4 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+    .feat-card p { margin: 0; font-size: 0.83rem; color: var(--muted); }
+
+    /* Package Comparison */
+    .tier-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; max-width: 900px; margin: 0 auto; }
+    .tier-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 1.75rem;
+      display: flex; flex-direction: column; gap: 0.9rem; position: relative;
+    }
+    .tier-card.featured {
+      border-color: var(--accent); background: linear-gradient(180deg, #fffdf7 0%, #fff 100%);
+      box-shadow: 0 18px 42px rgba(28, 25, 23, 0.08);
+    }
+    .tier-badge {
+      align-self: flex-start; padding: 0.25rem 0.65rem; border-radius: 999px;
+      font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;
+      background: #f5f5f4; color: #57534e;
+    }
+    .tier-card.featured .tier-badge { background: var(--brand); color: var(--accent); }
+    .tier-card h3 { margin: 0; font: 700 1.65rem 'Cormorant Garamond', Georgia, serif; }
+    .tier-price { font-size: 1.15rem; font-weight: 800; color: var(--brand); }
+    .tier-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.86rem; color: #44403c; }
+    .tier-list li::before { content: '✓ '; color: var(--green); font-weight: 800; }
+
+    /* Catalog Toolbar & Grid */
+    .catalog-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .cat-btn {
+      padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid #d6d3d1;
+      background: #fff; color: #44403c; font: 600 0.8rem inherit; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .search-input {
+      padding: 0.62rem 1rem; border: 1px solid #d6d3d1; border-radius: 999px;
+      background: #fff; min-width: 240px; font: inherit; font-size: 0.86rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.35rem; }
+    .card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(28, 25, 23, 0.1); }
+    .preview {
+      min-height: 235px; padding: 1.35rem; display: flex; flex-direction: column;
+      justify-content: flex-end; align-items: flex-start; text-align: left; position: relative; overflow: hidden;
+    }
+    .preview-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+      transition: transform 0.4s ease;
+    }
+    .card:hover .preview-img { transform: scale(1.05); }
+    .preview-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.26) 45%, rgba(15, 23, 42, 0.88) 100%);
+    }
+    .preview small, .preview h3 { position: relative; z-index: 2; }
+    .preview.has-thumb { color: #fff !important; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+    .cat-pill {
+      background: rgba(15, 23, 42, 0.68); color: var(--accent); padding: 4px 10px;
+      border-radius: 999px; font: 500 10px 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .preview h3 { margin: 8px 0 0; font: 600 1.55rem 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
+    .card-body { padding: 1.15rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; flex: 1; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .price-main { font-size: 1.15rem; font-weight: 800; color: var(--brand); }
+    .price-sub { font-size: 0.74rem; color: var(--muted); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0.55rem; }
+
+    /* Steps, Testimonials, FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .step-card {
+      background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem;
+    }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--brand); color: var(--accent);
+      display: grid; place-items: center; font: 700 0.82rem 'DM Mono', monospace; margin-bottom: 0.85rem;
+    }
+    .step-card h4 { margin: 0 0 0.4rem; font-size: 1rem; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .rev-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.42rem 0.9rem; border-radius: 999px; background: #fefce8; border: 1px solid #fde68a; color: #854d0e; font: 700 0.8rem inherit; margin-top: 0.75rem; }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+    .rev-card { background: var(--cream); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .rev-stars { color: #d97706; font-size: 1rem; letter-spacing: 0.1em; }
+    .rev-quote { margin: 0; color: #44403c; font-size: 0.87rem; line-height: 1.65; flex: 1; }
+    .rev-author { border-top: 1px solid var(--line); padding-top: 0.7rem; }
+    .rev-author strong { display: block; font-size: 0.88rem; }
+    .rev-author small { color: var(--muted); font-size: 0.75rem; }
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 0.75rem; }
+    .faq-list details {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem;
+    }
+    .faq-list summary { font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .faq-list details p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.86rem; }
+
+    /* Footer */
+    footer {
+      background: var(--brand); color: rgba(255, 255, 255, 0.8); padding: 3rem 0 2rem;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-inner h3 { margin: 0 0 0.35rem; color: #fff; font: 700 1.6rem 'Cormorant Garamond', Georgia, serif; }
+    .footer-bottom {
+      margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; font-size: 0.78rem; opacity: 0.72;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px); display: grid; place-items: center; padding: 1rem; z-index: 60;
+    }
+    .modal-card {
+      width: min(100%, 560px); background: #fff; border-radius: 20px; padding: 1.6rem;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.3); max-height: 92vh; overflow: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.1rem; }
+    .modal-head h2 { margin: 0; font: 700 1.55rem 'Cormorant Garamond', Georgia, serif; }
+    .modal-close { border: 0; background: #f5f5f4; width: 34px; height: 34px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; }
+    .tabs { display: flex; gap: 0.45rem; margin-bottom: 1.1rem; }
+    .tabs button {
+      flex: 1; padding: 0.62rem; border-radius: 10px; border: 0; font: 700 0.84rem inherit;
+      background: #f5f5f4; color: #57534e; cursor: pointer;
+    }
+    .tabs button.active { background: var(--brand); color: #fff; }
+    .form-grid { display: grid; gap: 0.85rem; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .form-grid label { display: grid; gap: 0.32rem; font-size: 0.78rem; font-weight: 700; color: #44403c; }
+    .form-grid input, .form-grid textarea, .form-grid select {
+      border: 1px solid #d6d3d1; border-radius: 10px; padding: 0.68rem 0.82rem; font: inherit; font-size: 0.88rem;
+    }
+    .msg-err { color: #dc2626; font-size: 0.82rem; margin: 0; min-height: 1.1rem; }
+    .msg-ok { color: var(--green); font-size: 0.84rem; margin: 0; font-weight: 600; }
+
+    /* Checkout Tier & Payment Picker */
+    .pkg-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+    .pkg-option {
+      border: 1.5px solid #d6d3d1; border-radius: 14px; padding: 0.85rem; cursor: pointer;
+      display: grid; gap: 0.25rem; transition: border-color 0.15s, background 0.15s;
+    }
+    .pkg-option.selected { border-color: var(--brand); background: #fafaf9; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .pkg-option strong { font-size: 0.86rem; }
+    .pkg-option span { font-size: 0.96rem; font-weight: 800; color: var(--brand); }
+    .pkg-option small { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+    .pay-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+    .pay-pill {
+      border: 1.5px solid #d6d3d1; border-radius: 10px; padding: 0.62rem 0.75rem;
+      background: #fff; font: 600 0.78rem inherit; text-align: left; cursor: pointer;
+    }
+    .pay-pill.selected { border-color: var(--brand); background: var(--brand); color: #fff; }
+    .summary-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1rem;
+      display: grid; gap: 0.42rem; font-size: 0.84rem;
+    }
+    .summary-line { display: flex; justify-content: space-between; gap: 1rem; }
+    .summary-total { border-top: 1px dashed #cbd5e1; padding-top: 0.55rem; margin-top: 0.25rem; font-size: 1rem; font-weight: 800; }
+
+    /* Payment Gateway Instruction Card */
+    .pg-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: 16px;
+      padding: 1.25rem; display: grid; gap: 0.75rem; text-align: center;
+    }
+    .pg-ref { font: 500 0.74rem 'DM Mono', monospace; color: #94a3b8; letter-spacing: 0.08em; }
+    .pg-amount { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; color: #e6ff66; }
+    .pg-timer { font: 500 0.78rem 'DM Mono', monospace; color: #fbbf24; }
+    .pg-bank {
+      background: rgba(255,255,255,0.08); border-radius: 12px; padding: 0.85rem;
+      display: grid; gap: 0.35rem; font-size: 0.84rem;
+    }
+    .pg-qris {
+      background: #fff; padding: 10px; border-radius: 12px; display: inline-block; margin: 0 auto;
+    }
+    .pg-qris img { width: 190px; height: 190px; object-fit: contain; display: block; }
+    .order-item {
+      border: 1px solid var(--line); border-radius: 14px; padding: 0.95rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-block; padding: 0.2rem 0.58rem; border-radius: 999px;
+      font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase;
+    }
+    .status-paid { background: #dcfce7; color: #166534; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-verify { background: #e0f2fe; color: #075985; }
+
+    .empty { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 3rem 1.5rem; text-align: center; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero-grid, .about-grid, .tier-grid, .steps-grid, .rev-grid { grid-template-columns: 1fr; }
+      .hero-deck { min-height: 290px; margin-top: 1rem; }
+      .deck-card { width: 165px; height: 230px; }
+      .deck-card:nth-child(1) { transform: translate(-64px, 12px) rotate(-7deg); }
+      .deck-card:nth-child(3) { transform: translate(64px, 14px) rotate(7deg); }
+      .features-grid, .pkg-options, .form-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand-link">
+        <span id="nav-logo" class="brand-mark">S</span>
+        <span id="nav-brand-name">Memuat Studio…</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#paket">Paket</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="btn-my-orders" class="btn btn-outline btn-sm hidden">Pesanan Saya</button>
+        <button type="button" id="btn-auth-trigger" class="btn btn-primary btn-sm">Masuk / Daftar</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span id="hero-domain" class="eyebrow">Studio Undangan Digital</span>
+        <h1 id="hero-title">Wujudkan Undangan Digital Impian Anda</h1>
+        <p id="hero-tagline" class="hero-sub">Koleksi desain adat Nusantara hingga modern elegan dengan personalisasi nama tamu, peta interaktif, musik pilihan, dan buku tamu QR.</p>
+        <div class="hero-cta">
+          <a href="#katalog" class="btn btn-accent">Jelajahi Katalog Desain →</a>
+          <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-ghost hidden">Konsultasi WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="stat-templates">—</strong><span>Desain Siap Custom</span></div>
+          <div><strong id="stat-clients">—</strong><span>Pasangan Terlayani</span></div>
+          <div><strong>Instan</strong><span>Aktif Setelah Lunas</span></div>
+        </div>
+      </div>
+      <div id="hero-deck" class="hero-deck"></div>
+    </div>
+  </section>
+
+  <section id="tentang" class="section section-alt">
+    <div class="container about-grid">
+      <div class="about-card">
+        <span style="font:500 .7rem 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Profil Studio</span>
+        <h3 id="about-heading">Tentang Kami</h3>
+        <p id="about-text">Kami membantu Anda membagikan momen bahagia lewat undangan digital yang personal, cepat diakses di semua perangkat, dan berkesan bagi setiap tamu.</p>
+        <div id="profile-meta" class="profile-meta"></div>
+      </div>
+      <div class="features-grid">
+        <article class="feat-card">
+          <div class="feat-icon">✉</div>
+          <h4>Nama Tamu Personal + Link WA</h4>
+          <p>Setiap tamu menerima sapaan &amp; link unik dengan pilihan font elegan, siap kirim 1 klik ke WhatsApp.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">✎</div>
+          <h4>Bebas Edit Visual di Studio</h4>
+          <p>Ubah teks, foto prewedding, warna, musik latar, hingga lokasi Google Maps langsung dari browser.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">▣</div>
+          <h4>Buku Tamu QR &amp; RSVP</h4>
+          <p>Pantau ucapan &amp; konfirmasi kehadiran real-time, lengkap dengan tiket QR untuk check-in hari-H.</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">♪</div>
+          <h4>Musik &amp; Peta Interaktif</h4>
+          <p>Tersedia perpustakaan musik tradisional hingga romantis serta penunjuk arah Google Maps akurat.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="paket" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Pilihan Paket Transparan</span>
+        <h2>Sesuaikan Dengan Kebutuhan Anda</h2>
+        <p>Pilih layanan terima beres oleh tim kami atau paket bebas edit sendiri kapan pun di Design Studio.</p>
+      </div>
+      <div class="tier-grid">
+        <article class="tier-card">
+          <span class="tier-badge">Paket Standar</span>
+          <h3>Terima Beres</h3>
+          <div id="tier-managed-price" class="tier-price">Sesuai harga katalog</div>
+          <ul class="tier-list">
+            <li>Desain undangan disiapkan &amp; dirapikan oleh tim studio kami</li>
+            <li>Akses penuh Client Portal (Daftar Tamu, Import CSV, Kirim WA)</li>
+            <li>Personalisasi font nama tamu &amp; format pesan undangan</li>
+            <li>RSVP ucapan tamu &amp; Tiket QR Buku Tamu hari-H</li>
+          </ul>
+        </article>
+        <article class="tier-card featured">
+          <span class="tier-badge">Paling Fleksibel · Self-Edit</span>
+          <h3>Bebas Edit Sendiri (Studio Pro)</h3>
+          <div id="tier-selfedit-price" class="tier-price">+Rp 50.000 dari harga katalog</div>
+          <ul class="tier-list">
+            <li>Semua fitur Paket Terima Beres</li>
+            <li>Akses langsung Design Studio 24/7 (ganti teks, foto, peta, musik sendiri)</li>
+            <li>Riwayat revisi otomatis — bisa pulihkan versi sebelumnya kapan saja</li>
+            <li>Langsung aktif detik itu juga setelah pembayaran terkonfirmasi</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Koleksi Desain</span>
+        <h2>Pilih Tema Undangan Favorit Anda</h2>
+        <p>Klik <strong>Lihat Demo</strong> untuk mencoba undangan langsung, lalu klik <strong>Beli Sekarang</strong> untuk memesan.</p>
+      </div>
+      <div class="catalog-toolbar">
+        <div id="sf-cat-pills" class="cat-pills"></div>
+        <input id="sf-search" class="search-input" type="search" placeholder="Cari adat, tema, atau warna..." />
+      </div>
+      <div id="sf-grid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="cara-pesan" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Alur Cepat</span>
+        <h2>3 Langkah Undangan Langsung Aktif</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">01</div>
+          <h4>Pilih Desain &amp; Daftar Akun</h4>
+          <p>Pilih tema dari katalog, klik Beli Sekarang, lalu buat akun klien Anda dalam 15 detik.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">02</div>
+          <h4>Pilih Paket &amp; Bayar di Checkout</h4>
+          <p>Tentukan paket Terima Beres atau Bebas Edit Sendiri, lalu selesaikan pembayaran via QRIS atau Transfer Bank.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">03</div>
+          <h4>Undangan &amp; Portal Langsung Aktif</h4>
+          <p>Begitu terverifikasi lunas, kelola daftar tamu, edit desain (untuk paket Self-Edit), dan sebar undangan Anda.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimoni" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Review Klien Kami</span>
+        <h2>Apa Kata Pasangan Yang Sudah Memesan</h2>
+        <p>Ulasan asli dari klien yang telah menggunakan layanan undangan digital kami.</p>
+        <div id="sf-rev-summary" class="rev-pill">★★★★★ 5.0 / 5 · Ulasan Klien</div>
+      </div>
+      <div id="sf-rev-grid" class="rev-grid"></div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Pertanyaan Umum</span>
+        <h2>Yang Sering Ditanyakan</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Apa bedanya Paket Terima Beres dengan Paket Bebas Edit Sendiri?</summary>
+          <p>Pada Paket Terima Beres, tim kami yang mengisikan desain undangan Anda, sementara Anda tetap mendapat portal klien untuk menambah tamu, kirim WA personal, dan cek RSVP/QR. Pada Paket Bebas Edit Sendiri, Anda langsung mendapat akses Design Studio untuk mengubah teks, foto, peta, dan musik kapan saja.</p>
+        </details>
+        <details>
+          <summary>Apakah saya harus membuat akun sebelum checkout?</summary>
+          <p>Ya, akun klien langsung dibuat saat Anda klik Beli di website ini. Akun tersebut dipakai untuk melacak transaksi, membuka Client Portal, dan mengelola daftar tamu undangan Anda.</p>
+        </details>
+        <details>
+          <summary>Berapa lama undangan aktif setelah pembayaran?</summary>
+          <p>Untuk pembayaran otomatis langsung aktif seketika. Untuk transfer bank/QRIS dengan kode unik, begitu bukti transfer diverifikasi oleh seller, undangan dan Client Portal Anda otomatis aktif.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h3 id="footer-brand">Studio Undangan Digital</h3>
+          <p id="footer-address" style="margin:0;font-size:.86rem;opacity:.82"></p>
+        </div>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap">
+          <a id="footer-ig" href="#" target="_blank" rel="noopener" class="btn btn-ghost btn-sm hidden">Instagram</a>
+          <a id="footer-wa" href="#" target="_blank" rel="noopener" class="btn btn-accent btn-sm hidden">Hubungi WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footer-copy">© 2026 Studio Undangan Digital.</span>
+        <span id="footer-domain-note"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: Client Auth (Login / Register on Seller's Domain) -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="auth-modal-title">Masuk atau Daftar Akun Klien</h2>
+          <p id="auth-modal-sub" style="margin:4px 0 0;color:var(--muted);font-size:.82rem">Akun Anda dipakai untuk checkout, memantau pesanan, dan mengelola daftar tamu.</p>
+        </div>
+        <button type="button" id="auth-close" class="modal-close">×</button>
+      </div>
+      <div class="tabs">
+        <button type="button" id="tab-client-register" class="active">Daftar Akun Baru</button>
+        <button type="button" id="tab-client-login">Sudah Punya Akun</button>
+      </div>
+      <form id="client-register-form" class="form-grid">
+        <label>Nama Lengkap<input id="reg-name" required placeholder="Contoh: Raka Pratama" /></label>
+        <label>Email Aktif<input id="reg-email" type="email" required autocomplete="email" placeholder="nama@email.com" /></label>
+        <label>Password<input id="reg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" /></label>
+        <p id="reg-error" class="msg-err"></p>
+        <button type="submit" id="reg-submit" class="btn btn-primary btn-block">Daftar &amp; Lanjut Checkout →</button>
+      </form>
+      <form id="client-login-form" class="form-grid hidden">
+        <label>Email<input id="login-email" type="email" required autocomplete="email" /></label>
+        <label>Password<input id="login-password" type="password" required autocomplete="current-password" /></label>
+        <p id="login-error" class="msg-err"></p>
+        <button type="submit" id="login-submit" class="btn btn-primary btn-block">Masuk &amp; Lanjutkan →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Multi-Step Checkout & Payment Gateway -->
+  <div id="checkout-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="co-title">Checkout Undangan</h2>
+          <p id="co-sub" style="margin:4px 0 0;color:var(--muted);font-size:.82rem"></p>
+        </div>
+        <button type="button" id="co-close" class="modal-close">×</button>
+      </div>
+
+      <!-- Step 1: Package & Order Form -->
+      <form id="co-step-form" class="form-grid">
+        <div>
+          <label style="margin-bottom:.45rem">1. Pilih Paket Layanan</label>
+          <div class="pkg-options">
+            <div class="pkg-option selected" data-pkg="managed">
+              <strong>Terima Beres</strong>
+              <span id="co-price-managed">Rp 0</span>
+              <small>Dikerjakan seller + Portal Tamu, WA Personal &amp; QR.</small>
+            </div>
+            <div class="pkg-option" data-pkg="self_edit">
+              <strong>Bebas Edit Sendiri</strong>
+              <span id="co-price-selfedit">Rp 0</span>
+              <small>Akses Design Studio 24/7 + semua fitur Portal Klien.</small>
+            </div>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <label>Nama Pemesan<input id="co-buyer-name" required /></label>
+          <label>No. WhatsApp<input id="co-buyer-phone" type="tel" required placeholder="081234567890" /></label>
+        </div>
+        <div class="form-row-2">
+          <label>Nama Mempelai / Judul Acara<input id="co-couple-names" required placeholder="Contoh: Raka &amp; Dinda" /></label>
+          <label>Tanggal Acara<input id="co-event-date" type="date" /></label>
+        </div>
+        <label>Catatan (opsional)<textarea id="co-notes" rows="2" placeholder="Nuansa warna atau permintaan khusus..."></textarea></label>
+        <div>
+          <label style="margin-bottom:.45rem">2. Metode Pembayaran</label>
+          <div class="pay-methods" id="co-pay-methods">
+            <button type="button" class="pay-pill selected" data-method="qris">QRIS (Semua E-Wallet &amp; Bank)</button>
+            <button type="button" class="pay-pill" data-method="va_bca">Transfer / VA BCA</button>
+            <button type="button" class="pay-pill" data-method="va_mandiri">Transfer / VA Mandiri</button>
+            <button type="button" class="pay-pill" data-method="ewallet">GoPay / OVO / DANA</button>
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-line"><span>Template</span><strong id="co-sum-tpl">-</strong></div>
+          <div class="summary-line"><span>Paket</span><strong id="co-sum-pkg">Terima Beres</strong></div>
+          <div class="summary-line summary-total"><span>Total Estimasi</span><span id="co-sum-total">Rp 0</span></div>
+        </div>
+        <p id="co-error" class="msg-err"></p>
+        <button type="submit" id="co-submit" class="btn btn-primary btn-block">Lanjut ke Pembayaran →</button>
+      </form>
+
+      <!-- Step 2: Payment Gateway Screen -->
+      <div id="co-step-pay" class="form-grid hidden">
+        <div class="pg-box">
+          <div class="pg-ref" id="pg-order-ref">PAY-000000</div>
+          <div class="pg-amount" id="pg-total-amount">Rp 0</div>
+          <div class="pg-timer" id="pg-countdown">Batas bayar: 24:00:00</div>
+          <div id="pg-qris-wrap" class="pg-qris"></div>
+          <div class="pg-bank" id="pg-bank-info"></div>
+          <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+            <button type="button" id="pg-copy-amount" class="btn btn-accent btn-sm">Salin Nominal Persis</button>
+            <button type="button" id="pg-copy-account" class="btn btn-ghost btn-sm">Salin No. Rekening</button>
+          </div>
+        </div>
+        <div class="summary-box">
+          <strong style="font-size:.82rem">Sudah transfer? Unggah bukti bayar untuk verifikasi cepat:</strong>
+          <input type="file" id="pg-proof-file" accept="image/*" style="font-size:.8rem" />
+          <p id="pg-proof-status" class="msg-ok"></p>
+        </div>
+        <button type="button" id="pg-midtrans-btn" class="btn btn-primary btn-block hidden">Buka Payment Gateway Midtrans →</button>
+        <button type="button" id="pg-simulate-btn" class="btn btn-accent btn-block">Simulasikan Pembayaran Lunas (Mode Uji Coba)</button>
+        <button type="button" id="pg-check-status" class="btn btn-outline btn-block">Cek Status Pembayaran</button>
+      </div>
+
+      <!-- Step 3: Paid & Instant Activation -->
+      <div id="co-step-done" class="form-grid hidden" style="text-align:center;padding:.5rem 0">
+        <div style="font-size:3rem;line-height:1">✓</div>
+        <h3 style="margin:0;font:700 1.7rem 'Cormorant Garamond',Georgia,serif;color:var(--green)">Pembayaran Berhasil &amp; Undangan Aktif!</h3>
+        <p id="co-done-desc" style="margin:0;color:var(--muted);font-size:.88rem"></p>
+        <a id="co-open-studio" href="#" class="btn btn-primary btn-block hidden">Buka Design Studio (Edit Sendiri) →</a>
+        <a id="co-open-portal" href="index.html" class="btn btn-accent btn-block">Buka Client Portal (Tamu, WA &amp; QR) →</a>
+        <button type="button" id="co-done-close" class="btn btn-outline btn-block">Kembali ke Etalase</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: My Orders -->
+  <div id="orders-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2>Pesanan &amp; Akun Saya</h2>
+          <p id="orders-user-info" style="margin:4px 0 0;color:var(--muted);font-size:.82rem"></p>
+        </div>
+        <button type="button" id="orders-close" class="modal-close">×</button>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap">
+        <a href="index.html" class="btn btn-primary btn-sm">Buka Client Portal Penuh ↗</a>
+        <button type="button" id="btn-client-logout" class="btn btn-outline btn-sm">Keluar Akun</button>
+      </div>
+      <div id="my-orders-list" class="form-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const explicitSeller = (params.get('seller') || '').trim();
+      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : `${location.protocol}//${location.hostname}:4000`;
+      const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
+      const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
+
+      const app = {
+        seller: null,
+        gateway: null,
+        templates: [],
+        activeCategory: '',
+        token: localStorage.getItem('admin_dashboard_token') || '',
+        user: null,
+        pendingTemplateId: null,
+        selectedTemplate: null,
+        selectedPkg: 'managed',
+        selectedMethod: 'qris',
+        activeTx: null,
+        countdownTimer: null
+      };
+
+      const $ = (s) => document.querySelector(s);
+
+      function storefrontApiBase() {
+        const id = app.seller?.seller_domain || explicitSeller || 'auto';
+        return `${apiOrigin}/api/public/storefront/${encodeURIComponent(id)}`;
+      }
+
+      async function apiFetch(url, options = {}) {
+        const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+        if (app.token) headers.Authorization = `Bearer ${app.token}`;
+        const res = await fetch(url, { ...options, headers });
+        const data = res.status === 204 ? null : await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.message || 'Permintaan gagal diproses.');
+        return data;
+      }
+
+      async function syncCurrentUser() {
+        if (!app.token) { app.user = null; renderAuthHeader(); return; }
+        try {
+          const me = await apiFetch(`${apiOrigin}/api/auth/me`);
+          app.user = me.admin;
+        } catch {
+          app.token = '';
+          app.user = null;
+          localStorage.removeItem('admin_dashboard_token');
+        }
+        renderAuthHeader();
+      }
+
+      function renderAuthHeader() {
+        const authBtn = $('#btn-auth-trigger');
+        const ordersBtn = $('#btn-my-orders');
+        if (app.user) {
+          authBtn.textContent = app.user.display_name || app.user.name || app.user.email;
+          ordersBtn.classList.remove('hidden');
+        } else {
+          authBtn.textContent = 'Masuk / Daftar';
+          ordersBtn.classList.add('hidden');
+        }
+      }
+
+      function applyBranding() {
+        const s = app.seller;
+        document.documentElement.style.setProperty('--brand', s.brand_color || '#1c1917');
+        document.documentElement.style.setProperty('--accent', s.accent_color || '#d4a84f');
+        document.title = `${s.seller_name} · Studio Undangan Digital`;
+
+        const initials = (s.seller_name || 'S').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+        $('#nav-logo').innerHTML = s.logo_url ? `<img src="${esc(s.logo_url)}" alt="${esc(s.seller_name)}" />` : esc(initials);
+        $('#nav-brand-name').textContent = s.seller_name;
+        $('#hero-domain').textContent = s.seller_domain;
+        $('#hero-title').textContent = s.hero_title;
+        $('#hero-tagline').textContent = s.brand_tagline;
+        $('#stat-templates').textContent = `${s.stats?.template_count || app.templates.length}+`;
+        $('#stat-clients').textContent = `${s.stats?.total_clients || 25}+`;
+
+        if (s.whatsapp_number) {
+          const waHref = `https://wa.me/${encodeURIComponent(s.whatsapp_number)}?text=${encodeURIComponent(`Halo ${s.seller_name}, saya ingin konsultasi pemesanan undangan digital.`)}`;
+          $('#hero-wa-btn').href = waHref;
+          $('#hero-wa-btn').classList.remove('hidden');
+          $('#footer-wa').href = waHref;
+          $('#footer-wa').classList.remove('hidden');
+        }
+        if (s.instagram_handle) {
+          const igHref = `https://instagram.com/${encodeURIComponent(s.instagram_handle)}`;
+          $('#footer-ig').href = igHref;
+          $('#footer-ig').textContent = `@${s.instagram_handle}`;
+          $('#footer-ig').classList.remove('hidden');
+        }
+
+        $('#about-heading').textContent = `Tentang ${s.seller_name}`;
+        $('#about-text').textContent = s.about_text;
+        const metaLines = [];
+        if (s.office_address) metaLines.push(`📍 ${esc(s.office_address)}`);
+        if (s.whatsapp_number) metaLines.push(`💬 WhatsApp: +${esc(s.whatsapp_number)}`);
+        if (s.instagram_handle) metaLines.push(`📷 Instagram: @${esc(s.instagram_handle)}`);
+        metaLines.push(`🌐 Domain Resmi: ${esc(s.seller_domain)}`);
+        $('#profile-meta').innerHTML = metaLines.map((l) => `<div>${l}</div>`).join('');
+
+        const delta = Number(s.self_edit_price_delta ?? 50000);
+        $('#tier-managed-price').textContent = 'Sesuai harga dasar katalog';
+        $('#tier-selfedit-price').textContent = delta > 0
+          ? `+${money(delta)} dari harga katalog`
+          : delta < 0
+            ? `Hemat ${money(Math.abs(delta))} dari harga katalog`
+            : 'Sama dengan harga katalog';
+
+        $('#footer-brand').textContent = s.seller_name;
+        $('#footer-address').textContent = s.office_address || s.brand_tagline;
+        $('#footer-copy').textContent = `© ${new Date().getFullYear()} ${s.seller_name}. Seluruh hak cipta dilindungi.`;
+        $('#footer-domain-note').textContent = `Etalase Resmi · ${s.seller_domain}`;
+
+        // Render 3 featured cards in Hero Deck
+        const deckItems = app.templates.filter((t) => t.thumbnail_url).slice(0, 3);
+        const picks = deckItems.length === 3 ? deckItems : app.templates.slice(0, 3);
+        $('#hero-deck').innerHTML = picks.map((t) => `
+          <div class="deck-card" style="background:${esc(t.primary_color)}">
+            ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" />` : ''}
+            <div class="deck-cap">${esc(t.name)}</div>
+          </div>
+        `).join('');
+
+        // Render Client Reviews for this Seller
+        const fallbackSfReviews = [
+          { author_name: 'Raka & Dinda', author_role: 'Pengantin · Paket Self-Edit', rating: 5, comment: 'Undangannya super elegan dan tamu-tamu memuji animasinya. Fitur kirim WA otomatis dengan nama tamu bikin sebar undangan cepat banget!' },
+          { author_name: 'Bima & Laras', author_role: 'Pengantin · Paket Terima Beres', rating: 5, comment: 'Pelayanan cepat, hasil rapi, dan peta Google Maps-nya langsung akurat ke gedung resepsi. Sangat merekomendasikan studio ini!' },
+          { author_name: 'Fajar & Aulia', author_role: 'Pengantin · Buku Tamu QR', rating: 5, comment: 'Check-in tamu di hari-H jadi modern dan tertib pakai QR Code. Semua ucapan doa dari tamu juga tersimpan rapi.' }
+        ];
+        const sfReviews = Array.isArray(app.reviews) && app.reviews.length ? app.reviews : fallbackSfReviews;
+        const revSum = app.reviewSummary || {};
+        const avg = revSum.total ? Number(revSum.avg_rating || 5).toFixed(1) : '5.0';
+        $('#sf-rev-summary').textContent = revSum.total
+          ? `★★★★★ ${avg} / 5 · ${revSum.total} Ulasan Klien Terverifikasi`
+          : `★★★★★ 5.0 / 5 · Review Klien ${s.seller_name}`;
+        $('#sf-rev-grid').innerHTML = sfReviews.slice(0, 6).map((r) => {
+          const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
+          return `
+            <article class="rev-card">
+              <div class="rev-stars" aria-label="Rating ${r.rating} dari 5">${stars}</div>
+              <p class="rev-quote">"${esc(r.comment)}"</p>
+              <div class="rev-author">
+                <strong>${esc(r.author_name)}</strong>
+                <small>${esc(r.author_role || 'Klien Terverifikasi')}</small>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderCatalog() {
+        const q = ($('#sf-search').value || '').trim().toLowerCase();
+        const list = app.templates.filter((t) =>
+          (!q || `${t.name} ${t.description} ${t.category}`.toLowerCase().includes(q))
+          && (!app.activeCategory || t.category === app.activeCategory)
+        );
+        const grid = $('#sf-grid');
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>Template tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p></div>';
+          return;
+        }
+        grid.innerHTML = list.map((t) => {
+          const previewHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
+          const minPrice = Math.min(t.managed_price, t.self_edit_price);
+          return `
+            <article class="card">
+              <div class="preview ${t.thumbnail_url ? 'has-thumb' : ''}" style="background:${esc(t.primary_color)};color:${esc(t.accent_color)}">
+                ${t.thumbnail_url ? `<img class="preview-img" src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" /><span class="preview-scrim" aria-hidden="true"></span>` : ''}
+                <small class="cat-pill">${esc(t.category)}</small>
+                <h3>${esc(t.name)}</h3>
+              </div>
+              <div class="card-body">
+                <div class="price-row">
+                  <span class="price-main">Mulai ${money(minPrice)}</span>
+                  <span class="price-sub">Self-Edit: ${money(t.self_edit_price)}</span>
+                </div>
+                <p>${esc(t.description || 'Desain undangan digital elegan siap custom penuh.')}</p>
+                <div class="card-actions">
+                  ${t.has_files ? `<a class="btn btn-outline btn-sm" href="${previewHref}" target="_blank" rel="noopener">Lihat Demo</a>` : '<span></span>'}
+                  <button type="button" class="btn btn-primary btn-sm" data-buy-template="${t.id}">Beli Sekarang</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openAuthModal(defaultTab = 'register') {
+        $('#reg-error').textContent = '';
+        $('#login-error').textContent = '';
+        const isReg = defaultTab === 'register';
+        $('#tab-client-register').classList.toggle('active', isReg);
+        $('#tab-client-login').classList.toggle('active', !isReg);
+        $('#client-register-form').classList.toggle('hidden', !isReg);
+        $('#client-login-form').classList.toggle('hidden', isReg);
+        $('#auth-modal').classList.remove('hidden');
+      }
+
+      function updateCheckoutSummary() {
+        const tpl = app.selectedTemplate;
+        if (!tpl) return;
+        const total = app.selectedPkg === 'self_edit' ? tpl.self_edit_price : tpl.managed_price;
+        $('#co-price-managed').textContent = money(tpl.managed_price);
+        $('#co-price-selfedit').textContent = money(tpl.self_edit_price);
+        $('#co-sum-tpl').textContent = tpl.name;
+        $('#co-sum-pkg').textContent = app.selectedPkg === 'self_edit' ? 'Bebas Edit Sendiri (Studio Pro)' : 'Terima Beres (Dikerjakan Seller)';
+        $('#co-sum-total').textContent = money(total);
+        document.querySelectorAll('.pkg-option').forEach((el) => el.classList.toggle('selected', el.dataset.pkg === app.selectedPkg));
+        document.querySelectorAll('.pay-pill').forEach((el) => el.classList.toggle('selected', el.dataset.method === app.selectedMethod));
+      }
+
+      function openCheckoutForTemplate(templateId) {
+        const tpl = app.templates.find((t) => Number(t.id) === Number(templateId));
+        if (!tpl) return;
+        if (!app.user) {
+          app.pendingTemplateId = tpl.id;
+          $('#auth-modal-sub').textContent = `Daftar atau masuk terlebih dahulu untuk membeli template "${tpl.name}".`;
+          openAuthModal('register');
+          return;
+        }
+        app.selectedTemplate = tpl;
+        app.selectedPkg = 'managed';
+        app.selectedMethod = 'qris';
+        app.activeTx = null;
+        clearInterval(app.countdownTimer);
+        $('#co-step-form').reset();
+        $('#co-buyer-name').value = app.user.display_name || app.user.name || '';
+        $('#co-error').textContent = '';
+        $('#co-title').textContent = `Checkout · ${tpl.name}`;
+        $('#co-sub').textContent = `Pembeli: ${app.user.email}`;
+        $('#co-step-form').classList.remove('hidden');
+        $('#co-step-pay').classList.add('hidden');
+        $('#co-step-done').classList.add('hidden');
+        updateCheckoutSummary();
+        $('#checkout-modal').classList.remove('hidden');
+      }
+
+      function showPaymentScreen(tx) {
+        app.activeTx = tx;
+        $('#co-step-form').classList.add('hidden');
+        $('#co-step-pay').classList.remove('hidden');
+        $('#co-step-done').classList.add('hidden');
+        $('#pg-order-ref').textContent = `${tx.order_ref} · ${tx.payment_method.toUpperCase()}`;
+        $('#pg-total-amount').textContent = money(tx.total_amount);
+        $('#pg-proof-status').textContent = tx.status === 'awaiting_verification' ? 'Bukti transfer sudah diterima — menunggu verifikasi seller.' : '';
+
+        const payCfg = app.seller.payment_config || {};
+        const qrisWrap = $('#pg-qris-wrap');
+        if (tx.payment_method === 'qris' || tx.payment_method === 'ewallet') {
+          const qrSrc = payCfg.qris_image_url
+            || `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(`${tx.order_ref}|IDR|${tx.total_amount}|${app.seller.seller_name}`)}`;
+          qrisWrap.innerHTML = `<img src="${esc(qrSrc)}" alt="QRIS Pembayaran" />`;
+          qrisWrap.classList.remove('hidden');
+        } else {
+          qrisWrap.classList.add('hidden');
+        }
+
+        $('#pg-bank-info').innerHTML = `
+          <div><strong>${esc(payCfg.bank_name || 'Bank Transfer')}</strong> · a.n. ${esc(payCfg.bank_account_name || app.seller.seller_name)}</div>
+          <div style="font:700 1.05rem 'DM Mono',monospace;letter-spacing:.08em;color:#fff">${esc(payCfg.bank_account_no || 'Hubungi Seller via WA')}</div>
+          ${tx.unique_code ? `<small style="color:#cbd5e1">Termasuk kode unik <strong>+${tx.unique_code}</strong> untuk verifikasi otomatis</small>` : ''}
+        `;
+
+        $('#pg-midtrans-btn').classList.toggle('hidden', !(tx.gateway_snap_token || tx.gateway_redirect_url));
+        $('#pg-simulate-btn').classList.toggle('hidden', !app.gateway?.sandbox_instant_enabled);
+
+        clearInterval(app.countdownTimer);
+        const tick = () => {
+          const diff = Math.max(0, new Date(tx.expires_at).getTime() - Date.now());
+          const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+          const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+          $('#pg-countdown').textContent = diff > 0 ? `Batas pembayaran: ${h}:${m}:${s}` : 'Transaksi kedaluwarsa';
+        };
+        tick();
+        app.countdownTimer = setInterval(tick, 1000);
+      }
+
+      function showPaidSuccess(fulfillment) {
+        clearInterval(app.countdownTimer);
+        $('#co-step-form').classList.add('hidden');
+        $('#co-step-pay').classList.add('hidden');
+        $('#co-step-done').classList.remove('hidden');
+        const allowEdit = Boolean(fulfillment?.allow_client_edit);
+        $('#co-done-desc').textContent = allowEdit
+          ? 'Paket Bebas Edit Sendiri Anda langsung aktif! Anda bisa langsung mengubah desain di Design Studio atau mengelola tamu di Client Portal.'
+          : 'Paket Terima Beres Anda aktif! Tim kami mulai menyiapkan desain, sementara Anda sudah bisa mengisi daftar tamu & personalisasi pesan di Client Portal.';
+        const studioBtn = $('#co-open-studio');
+        if (allowEdit && fulfillment?.template_slug && fulfillment?.client_id) {
+          studioBtn.href = `templates/${encodeURIComponent(fulfillment.template_slug)}/index.html?edit=1&clientId=${fulfillment.client_id}&portal=client`;
+          studioBtn.classList.remove('hidden');
+        } else {
+          studioBtn.classList.add('hidden');
+        }
+      }
+
+      async function openMyOrdersModal() {
+        if (!app.user) return openAuthModal('login');
+        $('#orders-user-info').textContent = `${app.user.display_name || app.user.name} (${app.user.email})`;
+        $('#my-orders-list').innerHTML = '<p style="color:var(--muted);font-size:.86rem">Memuat riwayat pesanan…</p>';
+        $('#orders-modal').classList.remove('hidden');
+        try {
+          const data = await apiFetch(`${storefrontApiBase()}/my-orders`);
+          const orders = data.orders || [];
+          $('#my-orders-list').innerHTML = orders.length ? orders.map((o) => {
+            const cls = o.status === 'paid' ? 'status-paid' : o.status === 'awaiting_verification' ? 'status-verify' : 'status-pending';
+            const label = o.status === 'paid' ? 'Lunas · Aktif' : o.status === 'awaiting_verification' ? 'Verifikasi' : o.status === 'cancelled' ? 'Batal' : 'Menunggu Bayar';
+            const editHref = o.status === 'paid' && o.allow_client_edit && o.created_client_id
+              ? `templates/${encodeURIComponent(o.template_slug)}/index.html?edit=1&clientId=${o.created_client_id}&portal=client` : '';
+            return `
+              <div class="order-item">
+                <div>
+                  <strong>${esc(o.couple_names)} · ${esc(o.template_name)}</strong>
+                  <div style="font-size:.76rem;color:var(--muted);margin-top:3px">${esc(o.order_ref)} · ${money(o.total_amount)} · ${o.package_tier === 'self_edit' ? 'Self-Edit' : 'Terima Beres'}</div>
+                </div>
+                <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
+                  <span class="status-pill ${cls}">${label}</span>
+                  ${o.status === 'pending' || o.status === 'awaiting_verification' ? `<button type="button" class="btn btn-primary btn-sm" data-resume-tx="${esc(o.order_ref)}">Bayar</button>` : ''}
+                  ${editHref ? `<a class="btn btn-accent btn-sm" href="${editHref}">Edit Desain</a>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('') : '<p style="color:var(--muted);font-size:.86rem">Belum ada pesanan di studio ini. Pilih desain di katalog untuk memulai!</p>';
+        } catch (err) {
+          $('#my-orders-list').innerHTML = `<p class="msg-err">${esc(err.message)}</p>`;
+        }
+      }
+
+      // Event Bindings
+      $('#sf-search').addEventListener('input', renderCatalog);
+      $('#sf-cat-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        app.activeCategory = btn.dataset.cat;
+        document.querySelectorAll('#sf-cat-pills .cat-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderCatalog();
+      });
+      $('#sf-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-buy-template]');
+        if (btn) openCheckoutForTemplate(btn.dataset.buyTemplate);
+      });
+
+      $('#btn-auth-trigger').addEventListener('click', () => app.user ? openMyOrdersModal() : openAuthModal('login'));
+      $('#btn-my-orders').addEventListener('click', openMyOrdersModal);
+      $('#auth-close').addEventListener('click', () => $('#auth-modal').classList.add('hidden'));
+      $('#co-close').addEventListener('click', () => { clearInterval(app.countdownTimer); $('#checkout-modal').classList.add('hidden'); });
+      $('#co-done-close').addEventListener('click', () => $('#checkout-modal').classList.add('hidden'));
+      $('#orders-close').addEventListener('click', () => $('#orders-modal').classList.add('hidden'));
+
+      $('#tab-client-register').addEventListener('click', () => openAuthModal('register'));
+      $('#tab-client-login').addEventListener('click', () => openAuthModal('login'));
+
+      $('#client-register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#reg-error').textContent = '';
+        $('#reg-submit').disabled = true;
+        try {
+          const data = await apiFetch(`${storefrontApiBase()}/auth/register`, {
+            method: 'POST',
+            body: JSON.stringify({
+              fullName: $('#reg-name').value,
+              email: $('#reg-email').value,
+              password: $('#reg-password').value
+            })
+          });
+          app.token = data.token;
+          app.user = data.user;
+          localStorage.setItem('admin_dashboard_token', data.token);
+          renderAuthHeader();
+          $('#auth-modal').classList.add('hidden');
+          if (app.pendingTemplateId) {
+            const id = app.pendingTemplateId;
+            app.pendingTemplateId = null;
+            openCheckoutForTemplate(id);
+          }
+        } catch (err) {
+          $('#reg-error').textContent = err.message;
+        } finally {
+          $('#reg-submit').disabled = false;
+        }
+      });
+
+      $('#client-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#login-error').textContent = '';
+        $('#login-submit').disabled = true;
+        try {
+          const data = await apiFetch(`${storefrontApiBase()}/auth/login`, {
+            method: 'POST',
+            body: JSON.stringify({ email: $('#login-email').value, password: $('#login-password').value })
+          });
+          app.token = data.token;
+          app.user = data.user;
+          localStorage.setItem('admin_dashboard_token', data.token);
+          renderAuthHeader();
+          $('#auth-modal').classList.add('hidden');
+          if (app.pendingTemplateId) {
+            const id = app.pendingTemplateId;
+            app.pendingTemplateId = null;
+            openCheckoutForTemplate(id);
+          }
+        } catch (err) {
+          $('#login-error').textContent = err.message;
+        } finally {
+          $('#login-submit').disabled = false;
+        }
+      });
+
+      $('#btn-client-logout').addEventListener('click', () => {
+        app.token = '';
+        app.user = null;
+        localStorage.removeItem('admin_dashboard_token');
+        renderAuthHeader();
+        $('#orders-modal').classList.add('hidden');
+      });
+
+      document.querySelectorAll('.pkg-option').forEach((el) => {
+        el.addEventListener('click', () => {
+          app.selectedPkg = el.dataset.pkg;
+          updateCheckoutSummary();
+        });
+      });
+      $('#co-pay-methods').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pay-pill');
+        if (!btn) return;
+        app.selectedMethod = btn.dataset.method;
+        updateCheckoutSummary();
+      });
+
+      $('#co-step-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#co-error').textContent = '';
+        $('#co-submit').disabled = true;
+        try {
+          const data = await apiFetch(`${storefrontApiBase()}/checkout`, {
+            method: 'POST',
+            body: JSON.stringify({
+              templateId: app.selectedTemplate.id,
+              packageTier: app.selectedPkg,
+              buyerName: $('#co-buyer-name').value,
+              buyerPhone: $('#co-buyer-phone').value,
+              coupleNames: $('#co-couple-names').value,
+              eventDate: $('#co-event-date').value,
+              notes: $('#co-notes').value,
+              paymentMethod: app.selectedMethod
+            })
+          });
+          showPaymentScreen(data.transaction);
+        } catch (err) {
+          $('#co-error').textContent = err.message;
+        } finally {
+          $('#co-submit').disabled = false;
+        }
+      });
+
+      $('#pg-copy-amount').addEventListener('click', async () => {
+        if (!app.activeTx) return;
+        await navigator.clipboard.writeText(String(Math.round(app.activeTx.total_amount))).catch(() => {});
+        $('#pg-proof-status').textContent = `Nominal ${money(app.activeTx.total_amount)} disalin!`;
+      });
+
+      $('#pg-copy-account').addEventListener('click', async () => {
+        const acc = app.seller?.payment_config?.bank_account_no || '';
+        await navigator.clipboard.writeText(acc).catch(() => {});
+        $('#pg-proof-status').textContent = `Nomor rekening ${acc} disalin!`;
+      });
+
+      $('#pg-proof-file').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !app.activeTx) return;
+        if (file.size > 2 * 1024 * 1024) return alert('Ukuran gambar maksimal 2 MB.');
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => reject(new Error('Gagal membaca file.'));
+            reader.readAsDataURL(file);
+          });
+          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(app.activeTx.order_ref)}/proof`, {
+            method: 'POST',
+            body: JSON.stringify({ fileName: file.name, proofBase64: base64 })
+          });
+          $('#pg-proof-status').textContent = res.message;
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('#pg-midtrans-btn').addEventListener('click', () => {
+        if (app.activeTx?.gateway_redirect_url) {
+          window.open(app.activeTx.gateway_redirect_url, '_blank', 'noopener');
+        }
+      });
+
+      $('#pg-simulate-btn').addEventListener('click', async () => {
+        if (!app.activeTx) return;
+        $('#pg-simulate-btn').disabled = true;
+        try {
+          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(app.activeTx.order_ref)}/simulate-paid`, { method: 'POST' });
+          showPaidSuccess(res.fulfillment);
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          $('#pg-simulate-btn').disabled = false;
+        }
+      });
+
+      $('#pg-check-status').addEventListener('click', async () => {
+        if (!app.activeTx) return;
+        try {
+          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(app.activeTx.order_ref)}`);
+          if (res.transaction.status === 'paid') {
+            showPaidSuccess({
+              client_id: res.transaction.created_client_id,
+              template_slug: res.transaction.template_slug,
+              allow_client_edit: res.transaction.allow_client_edit
+            });
+          } else {
+            $('#pg-proof-status').textContent = res.transaction.status === 'awaiting_verification'
+              ? 'Status: Menunggu verifikasi pembayaran oleh seller.'
+              : 'Status: Masih menunggu pembayaran.';
+          }
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      $('#my-orders-list').addEventListener('click', async (e) => {
+        const ref = e.target.dataset.resumeTx;
+        if (!ref) return;
+        try {
+          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(ref)}`);
+          $('#orders-modal').classList.add('hidden');
+          $('#co-title').textContent = `Pembayaran · ${res.transaction.template_name}`;
+          $('#co-sub').textContent = `Paket: ${res.transaction.package_tier === 'self_edit' ? 'Bebas Edit Sendiri' : 'Terima Beres'}`;
+          $('#checkout-modal').classList.remove('hidden');
+          showPaymentScreen(res.transaction);
+        } catch (err) { alert(err.message); }
+      });
+
+      async function boot() {
+        await syncCurrentUser();
+        try {
+          const url = explicitSeller
+            ? `${apiOrigin}/api/public/storefront/${encodeURIComponent(explicitSeller)}`
+            : `${apiOrigin}/api/public/storefront/resolve?host=${encodeURIComponent(location.hostname)}`;
+          const data = await apiFetch(url);
+          app.seller = data.seller;
+          app.gateway = data.payment_gateway;
+          app.templates = data.templates || [];
+          app.reviews = data.reviews || [];
+          app.reviewSummary = data.review_summary || {};
+          applyBranding();
+          const cats = ['', ...new Set(app.templates.map((t) => t.category).filter(Boolean))];
+          $('#sf-cat-pills').innerHTML = cats.map((c) => `<button type="button" class="cat-btn ${c === '' ? 'active' : ''}" data-cat="${esc(c)}">${esc(c || 'Semua Tema')}</button>`).join('');
+          renderCatalog();
+        } catch (err) {
+          $('#nav-brand-name').textContent = 'Etalase Belum Terhubung';
+          $('#hero-title').textContent = 'Domain Etalase Tidak Ditemukan';
+          $('#hero-tagline').textContent = `${err.message} Untuk pengujian lokal, buka dengan parameter ?seller=domain-seller Anda.`;
+          $('#sf-grid').innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(err.message)}</div>`;
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

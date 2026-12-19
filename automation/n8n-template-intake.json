@@ -1,0 +1,106 @@
+{
+  "id": "vrqF1Wb9qND9ECsI",
+  "name": "Template Intake via Codex (Manual)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7e7c6039-6b9c-4cf2-8e72-70e19ed61822",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5680/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {}
+      },
+      "id": "db1d9196-9d2e-4611-b9d2-e3cce35791e1",
+      "name": "Start Codex import",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "7d132a20-3f56-4c9c-96a5-12e299725a01",
+      "name": "Wait 15 seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [500, 0]
+    },
+    {
+      "parameters": {
+        "url": "=http://127.0.0.1:5680/runs/{{ $json.id }}",
+        "options": {}
+      },
+      "id": "83b03811-776f-45de-9c1c-bf19b471daf1",
+      "name": "Check validation result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [740, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "9f47d2a2-5313-403d-85e2-999ccc176e34",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b4dc4cac-cbd5-419d-8d57-2a42ff8d1c5d",
+      "name": "Is Codex still processing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [980, 0]
+    },
+    {
+      "parameters": {},
+      "id": "5f1cccd4-f8bc-4c75-8f7d-cba27fc35fb5",
+      "name": "Final result — inspect validation",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1220, 120]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Manual Trigger": { "main": [[{ "node": "Start Codex import", "type": "main", "index": 0 }]] },
+    "Start Codex import": { "main": [[{ "node": "Wait 15 seconds", "type": "main", "index": 0 }]] },
+    "Wait 15 seconds": { "main": [[{ "node": "Check validation result", "type": "main", "index": 0 }]] },
+    "Check validation result": { "main": [[{ "node": "Is Codex still processing?", "type": "main", "index": 0 }]] },
+    "Is Codex still processing?": {
+      "main": [
+        [{ "node": "Wait 15 seconds", "type": "main", "index": 0 }],
+        [{ "node": "Final result — inspect validation", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": []
+}

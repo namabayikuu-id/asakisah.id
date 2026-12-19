@@ -1,0 +1,4193 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import cors from 'cors';
+import bcrypt from 'bcryptjs';
+import PDFDocument from 'pdfkit';
+import { config, validateConfig } from './config.js';
+import { getAdminAccess, initializeDatabase, pool, writeAuditLog } from './db.js';
+import { createToken, requireActiveSeller, requireAuth, requirePermission } from './auth.js';
+import {
+  exportTemplateBundle,
+  getTemplateThumbnailUrl,
+  importTemplateBundle,
+  listTemplateSlugsOnDisk,
+  startTemplateFolderWatcher,
+  syncTemplatesFromDisk
+} from './templateSync.js';
+
+validateConfig();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const FRONTEND_TEMPLATES_DIR = path.resolve(__dirname, '../../frontend/templates');
+
+function templateHasFiles(slug) {
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return false;
+  try {
+    return fs.existsSync(path.join(FRONTEND_TEMPLATES_DIR, slug, 'index.html'));
+  } catch {
+    return false;
+  }
+}
+
+function slugifyText(value, fallback = 'undangan') {
+  const clean = String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 90);
+  return clean || fallback;
+}
+
+const app = express();
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || origin === 'null' || config.frontendOrigins.includes(origin) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origin is not allowed by CORS'));
+  }
+}));
+const defaultJsonParser = express.json({ limit: '6mb' });
+app.use((req, res, next) => {
+  if (req.path === '/api/invitation-templates/import-bundle') return next();
+  return defaultJsonParser(req, res, next);
+});
+
+app.get('/api/health', async (_req, res, next) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ status: 'ok' });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Safe Google Maps short-link resolver (SSRF-restricted to official Google Maps hosts)
+const ALLOWED_MAP_HOSTS = new Set([
+  'maps.app.goo.gl',
+  'goo.gl',
+  'google.com',
+  'www.google.com',
+  'maps.google.com',
+  'google.co.id',
+  'www.google.co.id'
+]);
+
+function extractMapInfoFromUrl(rawUrl) {
+  const result = { resolvedUrl: rawUrl, query: '', embedSrc: '', openUrl: rawUrl, coords: null };
+  try {
+    const u = new URL(rawUrl);
+    if (u.pathname.includes('/maps/embed')) {
+      result.embedSrc = rawUrl;
+      const pbQuery = u.searchParams.get('q');
+      if (pbQuery) {
+        result.query = pbQuery;
+        result.openUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pbQuery)}`;
+      }
+      return result;
+    }
+    const qParam = u.searchParams.get('q') || u.searchParams.get('query') || u.searchParams.get('destination');
+    const bangCoords = rawUrl.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+    const atCoords = rawUrl.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    const placeMatch = u.pathname.match(/\/maps\/place\/([^/]+)/);
+
+    if (bangCoords) {
+      result.coords = `${bangCoords[1]},${bangCoords[2]}`;
+      result.query = result.coords;
+    } else if (qParam) {
+      result.query = qParam.trim();
+      if (/^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(result.query)) result.coords = result.query.replace(/\s+/g, '');
+    } else if (atCoords) {
+      result.coords = `${atCoords[1]},${atCoords[2]}`;
+      result.query = placeMatch ? `${decodeURIComponent(placeMatch[1].replace(/\+/g, ' '))}` : result.coords;
+    } else if (placeMatch) {
+      result.query = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+    }
+
+    if (result.query) {
+      result.embedSrc = `https://www.google.com/maps?q=${encodeURIComponent(result.query)}&output=embed`;
+    }
+  } catch { /* ignore invalid URL */ }
+  return result;
+}
+
+app.post('/api/utils/resolve-map-link', requireAuth, async (req, res) => {
+  const input = String(req.body?.url || '').trim();
+  let parsed;
+  try {
+    parsed = new URL(input);
+  } catch {
+    return res.status(400).json({ message: 'Format URL Google Maps tidak valid.' });
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol) || !ALLOWED_MAP_HOSTS.has(parsed.hostname.toLowerCase())) {
+    return res.status(400).json({ message: 'Gunakan tautan resmi Google Maps (google.com/maps atau maps.app.goo.gl).' });
+  }
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const response = await fetch(input, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; InvitationStudio/1.0)' }
+    });
+    clearTimeout(timer);
+    const finalUrl = response.url || input;
+    const info = extractMapInfoFromUrl(finalUrl);
+    info.openUrl = input;
+    return res.json(info);
+  } catch {
+    const fallback = extractMapInfoFromUrl(input);
+    return res.json(fallback);
+  }
+});
+
+// =============================================================================
+// AUTHENTICATION
+// =============================================================================
+app.post('/api/auth/login', async (req, res, next) => {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const password = String(req.body.password || '');
+    if (!email || !password) return res.status(400).json({ message: 'Email and password are required.' });
+
+    const { rows } = await pool.query(
+      'SELECT id, email, display_name, password_hash, is_active FROM admins WHERE email = $1',
+      [email]
+    );
+    const admin = rows[0];
+    if (!admin || !(await bcrypt.compare(password, admin.password_hash))) {
+      return res.status(401).json({ message: 'Invalid email or password.' });
+    }
+    if (!admin.is_active) return res.status(403).json({ message: 'This account has been disabled.' });
+
+    await pool.query('UPDATE admins SET last_login_at = NOW() WHERE id = $1', [admin.id]);
+    await writeAuditLog(admin.id, 'login');
+    const access = await getAdminAccess(admin.id);
+    const token = createToken(access);
+    return res.json({
+      token,
+      admin: {
+        id: access.id,
+        email: access.email,
+        name: access.display_name,
+        roles: access.roles,
+        role_keys: access.role_keys,
+        permissions: access.permissions
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/auth/me', requireAuth, async (req, res, next) => {
+  try {
+    return res.json({ admin: req.admin, sellerWorkspace: req.sellerWorkspace });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/auth/logout', requireAuth, async (req, res, next) => {
+  try {
+    await writeAuditLog(req.admin.sub, 'logout');
+    res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/auth/change-password', requireAuth, async (req, res, next) => {
+  try {
+    const currentPassword = String(req.body?.currentPassword || '');
+    const newPassword = String(req.body?.newPassword || '');
+    if (!currentPassword || newPassword.length < 8 || newPassword.length > 128) {
+      return res.status(400).json({ message: 'Isi password saat ini dan password baru minimal 8 karakter.' });
+    }
+    const { rows } = await pool.query('SELECT id, password_hash FROM admins WHERE id = $1', [req.admin.id]);
+    if (!rows[0] || !(await bcrypt.compare(currentPassword, rows[0].password_hash))) {
+      return res.status(400).json({ message: 'Password saat ini tidak sesuai.' });
+    }
+    const nextHash = await bcrypt.hash(newPassword, 12);
+    await pool.query('UPDATE admins SET password_hash = $1 WHERE id = $2', [nextHash, req.admin.id]);
+    await writeAuditLog(req.admin.id, 'password_changed');
+    res.json({ message: 'Password berhasil diperbarui.' });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/auth/register-seller', async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const sellerName = String(req.body?.sellerName || '').trim().slice(0, 160);
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+    const rawDomain = String(req.body?.sellerDomain || '').trim().toLowerCase();
+    const sellerDomain = slugifyText(rawDomain || sellerName, 'seller').slice(0, 80);
+    const whatsappNumber = normalizePhoneDigits(req.body?.whatsappNumber);
+
+    if (!sellerName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8 || !sellerDomain) {
+      return res.status(400).json({ message: 'Isi nama usaha, email valid, domain/slug etalase, dan password minimal 8 karakter.' });
+    }
+
+    await client.query('BEGIN');
+    const roleRes = await client.query("SELECT id FROM roles WHERE role_key = 'seller'");
+    if (!roleRes.rows[0]) throw new Error('Role seller belum tersedia.');
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    const adminRes = await client.query(
+      'INSERT INTO admins (email, display_name, password_hash) VALUES ($1, $2, $3) RETURNING id',
+      [email, sellerName, passwordHash]
+    );
+    const adminId = adminRes.rows[0].id;
+    await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [adminId, roleRes.rows[0].id]);
+
+    const sellerCode = `SLR-${String(adminId).padStart(4, '0')}`;
+    const trialExpiry = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+    const sellerRes = await client.query(`
+      INSERT INTO sellers (
+        admin_id, seller_id, seller_name, seller_email, seller_domain,
+        whatsapp_number, brand_tagline, expiry_date, billing_amount, billing_cycle, status
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 150000, 'monthly', 'active')
+      RETURNING id, seller_id, seller_name, seller_domain, expiry_date
+    `, [
+      adminId, sellerCode, sellerName, email, sellerDomain, whatsappNumber,
+      `Katalog undangan digital resmi dari ${sellerName}.`, trialExpiry
+    ]);
+
+    await client.query('COMMIT');
+    await writeAuditLog(adminId, 'seller_self_registered', { sellerCode, sellerDomain });
+    const access = await getAdminAccess(adminId);
+    const token = createToken(access);
+    return res.status(201).json({
+      token,
+      admin: {
+        id: access.id,
+        email: access.email,
+        name: access.display_name,
+        roles: access.roles,
+        role_keys: access.role_keys,
+        permissions: access.permissions
+      },
+      seller: sellerRes.rows[0]
+    });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') {
+      return res.status(409).json({ message: 'Email atau domain etalase sudah terdaftar. Gunakan email/slug lain.' });
+    }
+    next(error);
+  } finally {
+    client.release();
+  }
+});
+
+// =============================================================================
+// CURATED BUILT-IN MUSIC LIBRARY
+// =============================================================================
+const MUSIC_LIBRARY = [
+  { id: 'gamelan-jawa', title: 'Gamelan Slendro Lembut', theme: 'Adat Jawa / Solo / Jogja', mood: 'Sakral & Hangat', file: 'assets/music/gamelan-jawa.wav' },
+  { id: 'bali-saron', title: 'Harmoni Pelog Bali', theme: 'Adat Bali & Nusantara', mood: 'Agung & Eksotis', file: 'assets/music/bali-saron.wav' },
+  { id: 'mandarin-guzheng', title: 'Guzheng Pentatonik Emas', theme: 'Imlek & Tionghoa', mood: 'Elegan & Klasik', file: 'assets/music/mandarin-guzheng.wav' },
+  { id: 'islami-oud', title: 'Alunan Hijaz Damai', theme: 'Islami & Syar\'i', mood: 'Khidmat & Tenang', file: 'assets/music/islami-oud.wav' },
+  { id: 'romantis-piano', title: 'Piano Romantis Lembut', theme: 'Modern & Floral', mood: 'Romantis & Intim', file: 'assets/music/romantis-piano.wav' },
+  { id: 'minang-seruling', title: 'Seruling & Talempong Nusantara', theme: 'Minang / Melayu / Adat', mood: 'Meriah & Tradisional', file: 'assets/music/minang-seruling.wav' }
+];
+const MUSIC_LIBRARY_MAP = new Map(MUSIC_LIBRARY.map((t) => [t.id, t]));
+
+app.get('/api/music-library', (_req, res) => {
+  res.json({ tracks: MUSIC_LIBRARY });
+});
+
+// =============================================================================
+// PUBLIC ENDPOINTS (NO LOGIN REQUIRED: GUEST INVITATIONS, OG SHARE, RSVPs, STOREFRONT)
+// =============================================================================
+function escapeHtmlAttr(value) {
+  return String(value ?? '').replace(/[&<>'"]/g, (ch) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  })[ch]);
+}
+
+function resolveFrontendBaseUrl(req) {
+  const queryOrigin = String(req.query?.app || '').trim();
+  if (queryOrigin && /^https?:\/\/[^/\s]+$/i.test(queryOrigin)) {
+    return queryOrigin.replace(/\/+$/, '');
+  }
+  const configured = config.frontendOrigins[0];
+  if (configured) return configured.replace(/\/+$/, '');
+  return `${req.protocol}://${req.hostname}:5500`;
+}
+
+async function handlePublicInvitationSharePage(req, res, next) {
+  try {
+    const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(publicSlug)) {
+      return res.status(400).send('Tautan undangan tidak valid.');
+    }
+    const { rows } = await pool.query(`
+      SELECT w.client_id, w.public_slug, w.invitation_title, w.share_config,
+        c.company_name, t.name AS template_name, t.slug AS template_slug,
+        s.seller_name,
+        (
+          SELECT u.id FROM workspace_uploads u
+          WHERE u.client_id = w.client_id AND u.file_type = 'image'
+          ORDER BY u.created_at DESC LIMIT 1
+        ) AS cover_upload_id
+      FROM client_template_workspaces w
+      JOIN clients c ON c.id = w.client_id
+      JOIN invitation_templates t ON t.id = w.template_id
+      LEFT JOIN sellers s ON s.admin_id = w.seller_id
+      WHERE w.public_slug = $1 AND w.is_published = TRUE
+    `, [publicSlug]);
+
+    const item = rows[0];
+    if (!item) {
+      return res.status(404).send('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Undangan Tidak Ditemukan</title></head><body style="font-family:sans-serif;text-align:center;padding:4rem"><h2>Undangan tidak ditemukan atau belum dipublikasikan.</h2></body></html>');
+    }
+
+    const cfg = item.share_config || {};
+    const guestTo = String(req.query?.to || '').trim().slice(0, 140);
+    const coupleNames = String(cfg.couple_names || item.invitation_title || item.company_name || 'Undangan Digital').trim();
+    const eventTitle = String(cfg.event_title || 'Pernikahan').trim();
+    const ogTitle = guestTo
+      ? `Undangan ${eventTitle} ${coupleNames} — Kepada Yth. ${guestTo}`
+      : `Undangan ${eventTitle} ${coupleNames}`;
+
+    const descParts = [];
+    if (guestTo) descParts.push(`Kepada Yth. ${guestTo}, kami mengundang Anda hadir pada acara ${eventTitle} ${coupleNames}.`);
+    else descParts.push(`Kami mengundang Anda hadir pada acara ${eventTitle} ${coupleNames}.`);
+    if (cfg.event_date) descParts.push(cfg.event_date);
+    if (cfg.event_time) descParts.push(cfg.event_time);
+    if (cfg.venue_name) descParts.push(cfg.venue_name);
+    const ogDescription = descParts.join(' · ').slice(0, 280);
+
+    const apiOrigin = `${req.protocol}://${req.get('host')}`;
+    const frontendBase = resolveFrontendBaseUrl(req);
+    const thumbRel = getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, item.template_slug);
+    const ogImage = item.cover_upload_id
+      ? `${apiOrigin}/api/public/invitations/${encodeURIComponent(publicSlug)}/assets/${item.cover_upload_id}`
+      : (thumbRel ? `${frontendBase}/${thumbRel}` : '');
+
+    const targetUrl = new URL(`${frontendBase}/templates/${encodeURIComponent(item.template_slug)}/index.html`);
+    targetUrl.searchParams.set('invitation', publicSlug);
+    if (guestTo) targetUrl.searchParams.set('to', guestTo);
+    const redirectHref = targetUrl.toString();
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=120');
+    return res.send(`<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtmlAttr(ogTitle)}</title>
+  <meta name="description" content="${escapeHtmlAttr(ogDescription)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${escapeHtmlAttr(item.seller_name || 'Undangan Digital')}" />
+  <meta property="og:title" content="${escapeHtmlAttr(ogTitle)}" />
+  <meta property="og:description" content="${escapeHtmlAttr(ogDescription)}" />
+  ${ogImage ? `<meta property="og:image" content="${escapeHtmlAttr(ogImage)}" />` : ''}
+  <meta property="og:url" content="${escapeHtmlAttr(`${apiOrigin}${req.originalUrl}`)}" />
+  <meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}" />
+  <meta name="twitter:title" content="${escapeHtmlAttr(ogTitle)}" />
+  <meta name="twitter:description" content="${escapeHtmlAttr(ogDescription)}" />
+  ${ogImage ? `<meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />` : ''}
+  <noscript><meta http-equiv="refresh" content="0;url=${escapeHtmlAttr(redirectHref)}" /></noscript>
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#111827;color:#f8fafc;text-align:center;padding:1.5rem">
+  <div>
+    <h1 style="font-size:1.35rem;margin:0 0 .5rem">${escapeHtmlAttr(coupleNames)}</h1>
+    <p style="opacity:.8;margin:0 0 1.2rem">Membuka undangan digital Anda…</p>
+    <a href="${escapeHtmlAttr(redirectHref)}" style="display:inline-block;padding:.75rem 1.25rem;border-radius:999px;background:#e6ff66;color:#111827;font-weight:700;text-decoration:none">Buka Undangan</a>
+  </div>
+  <script>window.location.replace(${JSON.stringify(redirectHref)});</script>
+</body>
+</html>`);
+  } catch (error) {
+    next(error);
+  }
+}
+
+app.get('/u/:publicSlug', handlePublicInvitationSharePage);
+app.get('/invite/:publicSlug', handlePublicInvitationSharePage);
+
+app.get('/api/public/invitations/:publicSlug', async (req, res, next) => {
+  try {
+    const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(publicSlug)) {
+      return res.status(400).json({ message: 'Slug undangan tidak valid.' });
+    }
+    const { rows } = await pool.query(`
+      SELECT w.client_id, w.public_slug, w.invitation_title, w.design_data, w.asset_data, w.share_config,
+        w.is_published, w.published_at, w.view_count,
+        c.company_name, c.deadline,
+        t.name AS template_name, t.slug AS template_slug,
+        s.seller_name, s.seller_domain, s.whatsapp_number AS seller_whatsapp, s.status AS seller_status
+      FROM client_template_workspaces w
+      JOIN clients c ON c.id = w.client_id
+      JOIN invitation_templates t ON t.id = w.template_id
+      LEFT JOIN sellers s ON s.admin_id = w.seller_id
+      WHERE w.public_slug = $1
+    `, [publicSlug]);
+
+    const item = rows[0];
+    if (!item || !item.is_published) {
+      return res.status(404).json({ message: 'Undangan belum dipublikasikan atau tidak ditemukan.' });
+    }
+    if (item.seller_status && item.seller_status !== 'active') {
+      return res.status(423).json({ message: 'Undangan sementara tidak aktif.' });
+    }
+
+    await pool.query(
+      'UPDATE client_template_workspaces SET view_count = view_count + 1 WHERE client_id = $1',
+      [item.client_id]
+    );
+
+    const guestTo = String(req.query?.to || '').trim();
+    const [rsvpStats, guestPassRes] = await Promise.all([
+      pool.query(`
+        SELECT COUNT(*)::int AS total,
+          COUNT(*) FILTER (WHERE attendance = 'hadir')::int AS attending,
+          COALESCE(SUM(guest_count) FILTER (WHERE attendance = 'hadir'), 0)::int AS total_pax
+        FROM invitation_rsvps
+        WHERE client_id = $1
+      `, [item.client_id]),
+      guestTo
+        ? pool.query(`
+            SELECT checkin_code, salutation, guest_name, guest_group, max_pax, checked_in_at
+            FROM invitation_guests
+            WHERE client_id = $1
+              AND (LOWER(guest_name) = LOWER($2) OR LOWER(TRIM(salutation || ' ' || guest_name)) = LOWER($2))
+            LIMIT 1
+          `, [item.client_id, guestTo])
+        : Promise.resolve({ rows: [] })
+    ]);
+
+    const presetId = item.asset_data?.backsound_preset;
+    const presetTrack = presetId ? MUSIC_LIBRARY_MAP.get(presetId) : null;
+
+    res.json({
+      invitation: {
+        public_slug: item.public_slug,
+        title: item.invitation_title || item.company_name,
+        template_slug: item.template_slug,
+        template_name: item.template_name,
+        seller_name: item.seller_name,
+        seller_domain: item.seller_domain,
+        seller_whatsapp: item.seller_whatsapp,
+        design: item.design_data || {},
+        assets: {
+          ...(item.asset_data || {}),
+          backsound_preset_file: presetTrack ? presetTrack.file : null,
+          backsound_preset_title: presetTrack ? presetTrack.title : null
+        },
+        share_config: item.share_config || {},
+        guest_pass: guestPassRes.rows[0] || null,
+        published_at: item.published_at,
+        view_count: Number(item.view_count || 0) + 1,
+        rsvp_summary: rsvpStats.rows[0]
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/public/invitations/:publicSlug/assets/:uploadId', async (req, res, next) => {
+  try {
+    const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
+    const uploadId = Number(req.params.uploadId);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(publicSlug) || !Number.isInteger(uploadId)) {
+      return res.status(400).json({ message: 'Permintaan aset tidak valid.' });
+    }
+    const { rows } = await pool.query(`
+      SELECT u.original_name, u.mime_type, u.file_data
+      FROM workspace_uploads u
+      JOIN client_template_workspaces w ON w.client_id = u.client_id AND w.seller_id = u.seller_id
+      WHERE w.public_slug = $1 AND w.is_published = TRUE AND u.id = $2
+    `, [publicSlug, uploadId]);
+    const upload = rows[0];
+    if (!upload) return res.status(404).json({ message: 'Aset tidak ditemukan.' });
+    res.setHeader('Content-Type', upload.mime_type);
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(upload.file_data);
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/public/invitations/:publicSlug/rsvps', async (req, res, next) => {
+  try {
+    const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
+    const workspace = await pool.query(
+      'SELECT client_id FROM client_template_workspaces WHERE public_slug = $1 AND is_published = TRUE',
+      [publicSlug]
+    );
+    if (!workspace.rows[0]) return res.status(404).json({ message: 'Undangan tidak ditemukan.' });
+    const clientId = workspace.rows[0].client_id;
+    const [list, summary] = await Promise.all([
+      pool.query(
+        'SELECT id, guest_name, attendance, guest_count, message, created_at FROM invitation_rsvps WHERE client_id = $1 ORDER BY created_at DESC LIMIT 60',
+        [clientId]
+      ),
+      pool.query(`
+        SELECT COUNT(*)::int AS total,
+          COUNT(*) FILTER (WHERE attendance = 'hadir')::int AS attending,
+          COUNT(*) FILTER (WHERE attendance = 'tidak_hadir')::int AS declined,
+          COUNT(*) FILTER (WHERE attendance = 'ragu')::int AS maybe,
+          COALESCE(SUM(guest_count) FILTER (WHERE attendance = 'hadir'), 0)::int AS total_pax
+        FROM invitation_rsvps WHERE client_id = $1
+      `, [clientId])
+    ]);
+    res.json({ rsvps: list.rows, summary: summary.rows[0] });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/public/invitations/:publicSlug/rsvps', async (req, res, next) => {
+  try {
+    const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
+    const guestName = String(req.body?.guestName || '').trim();
+    const attendance = String(req.body?.attendance || 'hadir').trim();
+    const guestCount = Number(req.body?.guestCount ?? 1);
+    const message = String(req.body?.message || '').trim();
+
+    if (!guestName || guestName.length > 160 || !['hadir', 'tidak_hadir', 'ragu'].includes(attendance)
+      || !Number.isInteger(guestCount) || guestCount < 0 || guestCount > 20 || message.length > 1000) {
+      return res.status(400).json({ message: 'Isi nama tamu, status kehadiran, jumlah tamu (0-20), dan ucapan dengan benar.' });
+    }
+
+    const workspace = await pool.query(
+      'SELECT client_id FROM client_template_workspaces WHERE public_slug = $1 AND is_published = TRUE',
+      [publicSlug]
+    );
+    if (!workspace.rows[0]) return res.status(404).json({ message: 'Undangan tidak ditemukan.' });
+
+    const { rows } = await pool.query(`
+      INSERT INTO invitation_rsvps (client_id, guest_name, attendance, guest_count, message)
+      VALUES ($1, $2, $3, $4, $5)
+      RETURNING id, guest_name, attendance, guest_count, message, created_at
+    `, [workspace.rows[0].client_id, guestName, attendance, attendance === 'tidak_hadir' ? 0 : Math.max(1, guestCount), message]);
+
+    res.status(201).json({ rsvp: rows[0] });
+  } catch (error) {
+    next(error);
+  }
+});
+
+function normalizeDomainHost(rawHost) {
+  return String(rawHost || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .split('/')[0]
+    .split(':')[0]
+    .replace(/^www\./, '');
+}
+
+async function resolveActiveSeller(req, explicitIdentifier = '') {
+  const cleanId = String(explicitIdentifier || '').trim().toLowerCase();
+  const candidates = [];
+  if (cleanId && cleanId !== 'auto') candidates.push(cleanId);
+  const queryHost = normalizeDomainHost(req.query?.host);
+  if (queryHost) candidates.push(queryHost);
+  const headerHost = normalizeDomainHost(req.headers['x-forwarded-host'] || req.headers.origin || req.headers.host);
+  if (headerHost && !['localhost', '127.0.0.1'].includes(headerHost)) candidates.push(headerHost);
+
+  for (const candidate of candidates) {
+    const res = await pool.query(`
+      SELECT id, admin_id, seller_id, seller_name, seller_domain, seller_email, whatsapp_number,
+        brand_tagline, brand_color, accent_color, hero_title, about_text, instagram_handle,
+        office_address, logo_url, self_edit_price_delta::float AS self_edit_price_delta,
+        COALESCE(payment_config, '{}'::jsonb) AS payment_config, status
+      FROM sellers
+      WHERE (LOWER(seller_domain) = $1 OR LOWER(seller_id) = $1) AND status = 'active'
+      LIMIT 1
+    `, [candidate]);
+    if (res.rows[0]?.admin_id) return res.rows[0];
+  }
+  return null;
+}
+
+async function buildStorefrontPayload(seller) {
+  await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+  const [templatesRes, statsRes, reviewsRes] = await Promise.all([
+    pool.query(`
+      SELECT t.id, t.template_key, t.slug, t.category, t.primary_color, t.accent_color, t.font_pair, t.is_featured,
+        COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
+        COALESCE(NULLIF(cat.custom_description, ''), t.description) AS description,
+        COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
+        cat.self_edit_price::float AS custom_self_edit_price,
+        COALESCE(cat.is_enabled, TRUE) AS is_enabled
+      FROM invitation_templates t
+      LEFT JOIN seller_template_catalog cat ON cat.template_id = t.id AND cat.seller_id = $1
+      WHERE t.status = 'published' AND COALESCE(cat.is_enabled, TRUE) = TRUE
+      ORDER BY COALESCE(cat.display_order, 0) ASC, t.is_featured DESC, t.name ASC
+    `, [seller.admin_id]),
+    pool.query(`
+      SELECT
+        (SELECT COUNT(*)::int FROM clients WHERE seller_id = $1) AS total_clients,
+        (SELECT COUNT(*)::int FROM client_template_workspaces WHERE seller_id = $1 AND is_published = TRUE) AS published_invitations
+    `, [seller.admin_id]),
+    pool.query(`
+      SELECT id, author_name, author_role, rating, comment, created_at
+      FROM platform_reviews
+      WHERE scope = 'seller' AND seller_id = $1 AND is_published = TRUE
+      ORDER BY updated_at DESC, created_at DESC
+      LIMIT 24
+    `, [seller.admin_id])
+  ]);
+
+  const sellerReviews = reviewsRes.rows;
+  const sellerAvgRating = sellerReviews.length
+    ? Number((sellerReviews.reduce((s, r) => s + Number(r.rating || 5), 0) / sellerReviews.length).toFixed(1))
+    : 5.0;
+
+  const delta = Number(seller.self_edit_price_delta ?? 50000);
+  const paymentCfg = seller.payment_config || {};
+  const isMidtrans = config.paymentGateway === 'midtrans' && Boolean(config.midtransServerKey);
+
+  return {
+    seller: {
+      seller_id: seller.seller_id,
+      seller_name: seller.seller_name,
+      seller_domain: seller.seller_domain,
+      whatsapp_number: seller.whatsapp_number,
+      brand_tagline: seller.brand_tagline || 'Koleksi undangan digital elegan & siap custom untuk hari spesial Anda.',
+      brand_color: seller.brand_color || '#1c1917',
+      accent_color: seller.accent_color || '#d4a84f',
+      hero_title: seller.hero_title || `Wujudkan Undangan Digital Impian Bersama ${seller.seller_name}`,
+      about_text: seller.about_text || `${seller.seller_name} menghadirkan undangan digital eksklusif bernuansa adat Nusantara hingga modern minimalis. Dilengkapi nama tamu personal, buku tamu QR, peta interaktif, dan musik latar pilihan.`,
+      instagram_handle: seller.instagram_handle || '',
+      office_address: seller.office_address || '',
+      logo_url: seller.logo_url || '',
+      self_edit_price_delta: delta,
+      payment_config: {
+        bank_name: paymentCfg.bank_name || 'Bank BCA',
+        bank_account_no: paymentCfg.bank_account_no || 'Belum diatur (hubungi seller)',
+        bank_account_name: paymentCfg.bank_account_name || seller.seller_name,
+        qris_image_url: paymentCfg.qris_image_url || '',
+        payment_note: paymentCfg.payment_note || 'Transfer sesuai nominal persis termasuk 3 digit kode unik agar verifikasi lebih cepat.'
+      },
+      stats: {
+        template_count: templatesRes.rows.length,
+        total_clients: Math.max(25, Number(statsRes.rows[0]?.total_clients || 0)),
+        published_invitations: Number(statsRes.rows[0]?.published_invitations || 0)
+      }
+    },
+    payment_gateway: {
+      mode: isMidtrans ? 'midtrans' : 'direct_pro',
+      sandbox_instant_enabled: !isMidtrans || !config.midtransIsProduction,
+      midtrans_client_key: isMidtrans ? config.midtransClientKey : null,
+      midtrans_snap_url: isMidtrans
+        ? (config.midtransIsProduction ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js')
+        : null
+    },
+    templates: templatesRes.rows.map((t) => {
+      const managedPrice = Number(t.selling_price || 0);
+      const selfEditPrice = t.custom_self_edit_price !== null && t.custom_self_edit_price !== undefined
+        ? Number(t.custom_self_edit_price)
+        : Math.max(0, managedPrice + delta);
+      return {
+        ...t,
+        managed_price: managedPrice,
+        self_edit_price: selfEditPrice,
+        has_files: templateHasFiles(t.slug),
+        thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
+      };
+    }),
+    reviews: sellerReviews,
+    review_summary: {
+      total: sellerReviews.length,
+      avg_rating: sellerAvgRating
+    }
+  };
+}
+
+app.get('/api/public/storefront/resolve', async (req, res, next) => {
+  try {
+    const seller = await resolveActiveSeller(req, req.query?.seller || '');
+    if (!seller) {
+      return res.status(404).json({ message: 'Etalase seller tidak ditemukan untuk domain ini.' });
+    }
+    res.json(await buildStorefrontPayload(seller));
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/public/storefront/:identifier', async (req, res, next) => {
+  try {
+    const seller = await resolveActiveSeller(req, req.params.identifier);
+    if (!seller) {
+      return res.status(404).json({ message: 'Etalase seller tidak ditemukan atau sedang nonaktif.' });
+    }
+    res.json(await buildStorefrontPayload(seller));
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Client Registration & Login Directly on Seller's Storefront
+app.post('/api/public/storefront/:identifier/auth/register', async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const seller = await resolveActiveSeller(req, req.params.identifier);
+    if (!seller) return res.status(404).json({ message: 'Etalase seller tidak ditemukan.' });
+    const fullName = String(req.body?.fullName || '').trim().slice(0, 100);
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+    if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
+      return res.status(400).json({ message: 'Isi nama lengkap, email valid, dan password minimal 8 karakter.' });
+    }
+
+    await connection.query('BEGIN');
+    const roleRes = await connection.query("SELECT id FROM roles WHERE role_key = 'client'");
+    if (!roleRes.rows[0]) throw new Error('Role client belum tersedia.');
+    const passwordHash = await bcrypt.hash(password, 12);
+    const adminRes = await connection.query(
+      'INSERT INTO admins (email, display_name, password_hash) VALUES ($1, $2, $3) RETURNING id',
+      [email, fullName, passwordHash]
+    );
+    const adminId = adminRes.rows[0].id;
+    await connection.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [adminId, roleRes.rows[0].id]);
+    await connection.query('COMMIT');
+
+    await writeAuditLog(adminId, 'storefront_client_registered', { sellerId: seller.seller_id });
+    const access = await getAdminAccess(adminId);
+    const token = createToken(access);
+    res.status(201).json({
+      token,
+      user: { id: access.id, email: access.email, name: access.display_name, role_keys: access.role_keys }
+    });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ message: 'Email ini sudah terdaftar. Silakan masuk menggunakan akun Anda.' });
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.post('/api/public/storefront/:identifier/auth/login', async (req, res, next) => {
+  try {
+    const seller = await resolveActiveSeller(req, req.params.identifier);
+    if (!seller) return res.status(404).json({ message: 'Etalase seller tidak ditemukan.' });
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+    if (!email || !password) return res.status(400).json({ message: 'Email dan password wajib diisi.' });
+    const { rows } = await pool.query('SELECT id, email, display_name, password_hash, is_active FROM admins WHERE email = $1', [email]);
+    const user = rows[0];
+    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+      return res.status(401).json({ message: 'Email atau password salah.' });
+    }
+    if (!user.is_active) return res.status(403).json({ message: 'Akun ini sedang nonaktif.' });
+    await pool.query('UPDATE admins SET last_login_at = NOW() WHERE id = $1', [user.id]);
+    const access = await getAdminAccess(user.id);
+    const token = createToken(access);
+    res.json({
+      token,
+      user: { id: access.id, email: access.email, name: access.display_name, role_keys: access.role_keys }
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/public/storefront/:identifier/my-orders', requireAuth, async (req, res, next) => {
+  try {
+    const seller = await resolveActiveSeller(req, req.params.identifier);
+    if (!seller) return res.status(404).json({ message: 'Etalase seller tidak ditemukan.' });
+    const { rows } = await pool.query(`
+      SELECT pt.id, pt.order_ref, pt.package_tier, pt.couple_names, pt.total_amount::float AS total_amount,
+        pt.unique_code, pt.payment_method, pt.status, pt.expires_at, pt.paid_at, pt.created_at,
+        pt.created_client_id, t.name AS template_name, t.slug AS template_slug,
+        w.public_slug, COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit
+      FROM payment_transactions pt
+      JOIN invitation_templates t ON t.id = pt.template_id
+      LEFT JOIN client_template_workspaces w ON w.client_id = pt.created_client_id
+      WHERE pt.seller_id = $1 AND pt.client_admin_id = $2
+      ORDER BY pt.created_at DESC
+      LIMIT 30
+    `, [seller.admin_id, req.admin.id]);
+    res.json({ orders: rows });
+  } catch (error) { next(error); }
+});
+
+// Hybrid Checkout & Payment Gateway Fulfillment
+async function fulfillPaidTransaction(connection, txRow) {
+  if (txRow.status === 'paid' && txRow.created_client_id) {
+    const existingWs = await connection.query(`
+      SELECT w.client_id, w.public_slug, w.allow_client_edit, t.slug AS template_slug
+      FROM client_template_workspaces w
+      JOIN invitation_templates t ON t.id = w.template_id
+      WHERE w.client_id = $1
+    `, [txRow.created_client_id]);
+    return existingWs.rows[0] || { client_id: txRow.created_client_id };
+  }
+
+  const [sellerRes, tplRes, userRes] = await Promise.all([
+    connection.query('SELECT id FROM sellers WHERE admin_id = $1', [txRow.seller_id]),
+    connection.query('SELECT id, name, slug, design_data FROM invitation_templates WHERE id = $1', [txRow.template_id]),
+    connection.query('SELECT email FROM admins WHERE id = $1', [txRow.client_admin_id])
+  ]);
+  const tpl = tplRes.rows[0];
+  const sellerProfileId = sellerRes.rows[0]?.id || null;
+  const clientEmail = userRes.rows[0]?.email || null;
+  const clientCode = `CHK-${String(txRow.id).padStart(4, '0')}`;
+  const deadline = txRow.event_date || new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+  const netRevenue = Math.max(0, Number(txRow.base_amount || 0) + Number(txRow.tier_adjustment || 0));
+  const allowClientEdit = txRow.package_tier === 'self_edit';
+
+  const clientInsert = await connection.query(`
+    INSERT INTO clients (
+      seller_id, seller_profile_id, client_admin_id, client_code, company_name, contact_name,
+      email, phone, project_name, revenue, currency, deadline, status, payment_method, template_id
+    )
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'IDR',$11,'active','cash',$12)
+    RETURNING id
+  `, [
+    txRow.seller_id, sellerProfileId, txRow.client_admin_id, clientCode, txRow.couple_names,
+    txRow.buyer_name, clientEmail, txRow.buyer_phone,
+    `Undangan (${allowClientEdit ? 'Self-Edit' : 'Terima Beres'}) — ${tpl?.name || 'Custom'}`,
+    netRevenue, deadline, txRow.template_id
+  ]);
+  const clientId = clientInsert.rows[0].id;
+
+  await connection.query('INSERT INTO client_wallets (client_id) VALUES ($1)', [clientId]);
+  await connection.query(`
+    INSERT INTO invoices (client_id, invoice_number, amount, currency, due_date, status, sent_at, paid_at, notes)
+    VALUES ($1, $2, $3, 'IDR', CURRENT_DATE, 'paid', NOW(), NOW(), $4)
+  `, [clientId, `INV-${txRow.order_ref}`, txRow.total_amount, `Pembayaran checkout ${txRow.payment_method.toUpperCase()} · Paket ${allowClientEdit ? 'Bebas Edit Sendiri' : 'Terima Beres'}`]);
+
+  const publicSlug = `${slugifyText(txRow.couple_names, 'undangan')}-${clientId}`;
+  const shareConfig = {
+    couple_names: txRow.couple_names,
+    event_title: 'Pernikahan',
+    event_date: txRow.event_date ? String(txRow.event_date) : '',
+    event_time: '',
+    venue_name: '',
+    venue_address: '',
+    guest_font_family: "'Cormorant Garamond', Georgia, serif",
+    guest_font_style: 'classic_serif',
+    message_preset: 'formal_islami',
+    message_template: ''
+  };
+
+  await connection.query(`
+    INSERT INTO client_template_workspaces (
+      client_id, seller_id, template_id, public_slug, invitation_title,
+      is_published, allow_client_edit, design_data, share_config, status
+    )
+    VALUES ($1,$2,$3,$4,$5,FALSE,$6,$7::jsonb,$8::jsonb,'in_progress')
+  `, [clientId, txRow.seller_id, txRow.template_id, publicSlug, txRow.couple_names, allowClientEdit, JSON.stringify(tpl?.design_data || {}), JSON.stringify(shareConfig)]);
+
+  await connection.query(
+    "UPDATE payment_transactions SET status = 'paid', paid_at = NOW(), created_client_id = $1, updated_at = NOW() WHERE id = $2",
+    [clientId, txRow.id]
+  );
+
+  return {
+    client_id: clientId,
+    public_slug: publicSlug,
+    allow_client_edit: allowClientEdit,
+    template_slug: tpl?.slug || ''
+  };
+}
+
+app.post('/api/public/storefront/:identifier/checkout', requireAuth, async (req, res, next) => {
+  try {
+    const seller = await resolveActiveSeller(req, req.params.identifier);
+    if (!seller) return res.status(404).json({ message: 'Etalase seller tidak ditemukan.' });
+
+    const templateId = Number(req.body?.templateId);
+    const packageTier = req.body?.packageTier === 'self_edit' ? 'self_edit' : 'managed';
+    const coupleNames = String(req.body?.coupleNames || '').trim().slice(0, 180);
+    const buyerName = String(req.body?.buyerName || req.admin.display_name || '').trim().slice(0, 160);
+    const buyerPhone = normalizePhoneDigits(req.body?.buyerPhone);
+    const rawDate = String(req.body?.eventDate || '').trim();
+    const eventDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : null;
+    const notes = String(req.body?.notes || '').trim().slice(0, 1000);
+    const allowedMethods = new Set(['qris', 'va_bca', 'va_mandiri', 'va_bri', 'va_bni', 'ewallet']);
+    const paymentMethod = allowedMethods.has(req.body?.paymentMethod) ? req.body.paymentMethod : 'qris';
+
+    if (!Number.isInteger(templateId) || !coupleNames || !buyerName || !buyerPhone) {
+      return res.status(400).json({ message: 'Lengkapi nama pemesan, nama mempelai/acara, nomor WhatsApp, dan template.' });
+    }
+
+    const tplRes = await pool.query(`
+      SELECT t.id, t.slug, COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
+        COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
+        cat.self_edit_price::float AS custom_self_edit_price
+      FROM invitation_templates t
+      LEFT JOIN seller_template_catalog cat ON cat.template_id = t.id AND cat.seller_id = $1
+      WHERE t.id = $2 AND t.status = 'published' AND COALESCE(cat.is_enabled, TRUE) = TRUE
+    `, [seller.admin_id, templateId]);
+    const tpl = tplRes.rows[0];
+    if (!tpl) return res.status(404).json({ message: 'Template tidak tersedia di etalase ini.' });
+
+    const baseAmount = Number(tpl.selling_price || 0);
+    const computedSelfEdit = tpl.custom_self_edit_price !== null && tpl.custom_self_edit_price !== undefined
+      ? Number(tpl.custom_self_edit_price)
+      : Math.max(0, baseAmount + Number(seller.self_edit_price_delta ?? 50000));
+    const tierAdjustment = packageTier === 'self_edit' ? (computedSelfEdit - baseAmount) : 0;
+    const subtotal = Math.max(0, baseAmount + tierAdjustment);
+    const isMidtrans = config.paymentGateway === 'midtrans' && Boolean(config.midtransServerKey);
+    const uniqueCode = isMidtrans ? 0 : (111 + crypto.randomInt(788));
+    const totalAmount = subtotal + uniqueCode;
+    const orderRef = `PAY-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+
+    let snapToken = null;
+    let redirectUrl = null;
+    let gatewayProvider = isMidtrans ? 'midtrans' : 'direct_pro';
+
+    if (isMidtrans) {
+      try {
+        const snapBase = config.midtransIsProduction
+          ? 'https://app.midtrans.com/snap/v1/transactions'
+          : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
+        const authHeader = `Basic ${Buffer.from(`${config.midtransServerKey}:`).toString('base64')}`;
+        const snapRes = await fetch(snapBase, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: authHeader },
+          body: JSON.stringify({
+            transaction_details: { order_id: orderRef, gross_amount: Math.round(totalAmount) },
+            item_details: [{ id: tpl.slug, price: Math.round(totalAmount), quantity: 1, name: `${tpl.name} (${packageTier === 'self_edit' ? 'Self-Edit' : 'Terima Beres'})`.slice(0, 50) }],
+            customer_details: { first_name: buyerName, email: req.admin.email, phone: buyerPhone }
+          })
+        });
+        const snapData = await snapRes.json().catch(() => ({}));
+        if (snapRes.ok && snapData.token) {
+          snapToken = snapData.token;
+          redirectUrl = snapData.redirect_url || null;
+        } else {
+          gatewayProvider = 'direct_pro';
+        }
+      } catch {
+        gatewayProvider = 'direct_pro';
+      }
+    }
+
+    const { rows } = await pool.query(`
+      INSERT INTO payment_transactions (
+        order_ref, seller_id, client_admin_id, template_id, package_tier, couple_names,
+        buyer_name, buyer_phone, event_date, notes, base_amount, tier_adjustment,
+        unique_code, total_amount, payment_method, gateway_provider,
+        gateway_snap_token, gateway_redirect_url, expires_at
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)
+      RETURNING *
+    `, [
+      orderRef, seller.admin_id, req.admin.id, tpl.id, packageTier, coupleNames,
+      buyerName, buyerPhone, eventDate, notes, baseAmount, tierAdjustment,
+      uniqueCode, totalAmount, paymentMethod, gatewayProvider,
+      snapToken, redirectUrl, expiresAt
+    ]);
+
+    await writeAuditLog(req.admin.id, 'checkout_transaction_created', { orderRef, sellerId: seller.seller_id, packageTier, totalAmount });
+    res.status(201).json({
+      transaction: { ...rows[0], template_name: tpl.name, template_slug: tpl.slug }
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/public/checkout/:orderRef', requireAuth, async (req, res, next) => {
+  try {
+    const orderRef = String(req.params.orderRef || '').trim().toUpperCase();
+    const { rows } = await pool.query(`
+      SELECT pt.*, t.name AS template_name, t.slug AS template_slug,
+        w.public_slug, COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit
+      FROM payment_transactions pt
+      JOIN invitation_templates t ON t.id = pt.template_id
+      LEFT JOIN client_template_workspaces w ON w.client_id = pt.created_client_id
+      WHERE pt.order_ref = $1 AND pt.client_admin_id = $2
+    `, [orderRef, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Transaksi tidak ditemukan.' });
+    res.json({ transaction: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/public/checkout/:orderRef/proof', requireAuth, async (req, res, next) => {
+  try {
+    const orderRef = String(req.params.orderRef || '').trim().toUpperCase();
+    const fileName = String(req.body?.fileName || 'bukti-transfer.jpg').trim().slice(0, 255);
+    const proofBase64 = String(req.body?.proofBase64 || '').trim();
+    if (!proofBase64 || proofBase64.length > 3_200_000) {
+      return res.status(400).json({ message: 'Upload gambar bukti transfer maksimal 2 MB.' });
+    }
+    const { rows } = await pool.query(`
+      UPDATE payment_transactions
+      SET payment_proof_base64 = $1, payment_proof_name = $2,
+          status = CASE WHEN status = 'pending' THEN 'awaiting_verification' ELSE status END,
+          updated_at = NOW()
+      WHERE order_ref = $3 AND client_admin_id = $4 AND status IN ('pending', 'awaiting_verification')
+      RETURNING id, order_ref, status, payment_proof_name
+    `, [proofBase64, fileName, orderRef, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Transaksi tidak ditemukan atau sudah diproses.' });
+    res.json({ transaction: rows[0], message: 'Bukti transfer diterima! Seller akan segera memverifikasi pembayaran Anda.' });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/public/checkout/:orderRef/simulate-paid', requireAuth, async (req, res, next) => {
+  if (config.paymentGateway === 'midtrans' && config.midtransIsProduction) {
+    return res.status(403).json({ message: 'Simulasi pembayaran tidak tersedia di mode produksi Midtrans.' });
+  }
+  const connection = await pool.connect();
+  try {
+    const orderRef = String(req.params.orderRef || '').trim().toUpperCase();
+    await connection.query('BEGIN');
+    const txRes = await connection.query(
+      'SELECT * FROM payment_transactions WHERE order_ref = $1 AND client_admin_id = $2 FOR UPDATE',
+      [orderRef, req.admin.id]
+    );
+    const tx = txRes.rows[0];
+    if (!tx) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Transaksi tidak ditemukan.' }); }
+    if (['cancelled', 'expired'].includes(tx.status)) {
+      await connection.query('ROLLBACK');
+      return res.status(400).json({ message: 'Transaksi sudah dibatalkan atau kedaluwarsa.' });
+    }
+    const fulfilled = await fulfillPaidTransaction(connection, tx);
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'checkout_payment_simulated_paid', { orderRef, clientId: fulfilled.client_id });
+    res.json({ message: 'Pembayaran berhasil dikonfirmasi! Undangan Anda langsung aktif.', fulfillment: fulfilled });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.post('/api/payments/webhook/midtrans', async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    if (!config.midtransServerKey) return res.status(503).json({ message: 'Midtrans belum dikonfigurasi.' });
+    const orderId = String(req.body?.order_id || '');
+    const statusCode = String(req.body?.status_code || '');
+    const grossAmount = String(req.body?.gross_amount || '');
+    const signatureKey = String(req.body?.signature_key || '');
+    const expected = crypto.createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${config.midtransServerKey}`).digest('hex');
+    if (!signatureKey || signatureKey !== expected) {
+      return res.status(403).json({ message: 'Invalid signature.' });
+    }
+    const txStatus = String(req.body?.transaction_status || '');
+    const fraudStatus = String(req.body?.fraud_status || 'accept');
+    const isSettled = txStatus === 'settlement' || (txStatus === 'capture' && fraudStatus === 'accept');
+
+    await connection.query('BEGIN');
+    const txRes = await connection.query('SELECT * FROM payment_transactions WHERE order_ref = $1 FOR UPDATE', [orderId]);
+    const tx = txRes.rows[0];
+    if (!tx) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Order not found.' }); }
+    if (isSettled) {
+      await fulfillPaidTransaction(connection, tx);
+    } else if (['cancel', 'deny', 'expire'].includes(txStatus)) {
+      await connection.query(
+        "UPDATE payment_transactions SET status = $1, updated_at = NOW() WHERE id = $2",
+        [txStatus === 'expire' ? 'expired' : 'cancelled', tx.id]
+      );
+    }
+    await connection.query('COMMIT');
+    res.json({ received: true });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.post('/api/public/storefront/:identifier/orders', async (req, res, next) => {
+  try {
+    const identifier = String(req.params.identifier || '').trim().toLowerCase();
+    const templateId = Number(req.body?.templateId);
+    const buyerName = String(req.body?.buyerName || '').trim().slice(0, 160);
+    const coupleNames = String(req.body?.coupleNames || '').trim().slice(0, 180);
+    const buyerPhone = normalizePhoneDigits(req.body?.buyerPhone);
+    const buyerEmail = String(req.body?.buyerEmail || '').trim().toLowerCase().slice(0, 255) || null;
+    const rawDate = String(req.body?.eventDate || '').trim();
+    const eventDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : null;
+    const notes = String(req.body?.notes || '').trim().slice(0, 1000);
+
+    if (!identifier || !Number.isInteger(templateId) || !buyerName || !coupleNames || !buyerPhone) {
+      return res.status(400).json({ message: 'Lengkapi nama pemesan, nama mempelai/acara, nomor WhatsApp, dan template pilihan.' });
+    }
+
+    const sellerRes = await pool.query(`
+      SELECT id, admin_id, seller_name, whatsapp_number
+      FROM sellers
+      WHERE (LOWER(seller_domain) = $1 OR LOWER(seller_id) = $1) AND status = 'active'
+      LIMIT 1
+    `, [identifier]);
+    const seller = sellerRes.rows[0];
+    if (!seller || !seller.admin_id) {
+      return res.status(404).json({ message: 'Etalase seller tidak ditemukan atau sedang nonaktif.' });
+    }
+
+    const tplRes = await pool.query(`
+      SELECT t.id, COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
+        COALESCE(cat.selling_price, t.base_price)::float AS selling_price
+      FROM invitation_templates t
+      LEFT JOIN seller_template_catalog cat ON cat.template_id = t.id AND cat.seller_id = $1
+      WHERE t.id = $2 AND t.status = 'published' AND COALESCE(cat.is_enabled, TRUE) = TRUE
+    `, [seller.admin_id, templateId]);
+    if (!tplRes.rows[0]) {
+      return res.status(404).json({ message: 'Template yang dipilih tidak tersedia di etalase ini.' });
+    }
+
+    const { rows } = await pool.query(`
+      INSERT INTO storefront_orders (
+        seller_id, template_id, buyer_name, couple_names, buyer_phone,
+        buyer_email, event_date, quoted_price, notes
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      RETURNING *
+    `, [seller.admin_id, templateId, buyerName, coupleNames, buyerPhone, buyerEmail, eventDate, tplRes.rows[0].selling_price, notes]);
+
+    const waText = [
+      `Halo ${seller.seller_name}, saya baru saja mengirim pesanan undangan digital (#ORD-${rows[0].id}):`,
+      `• Pemesan: ${buyerName}`,
+      `• Nama Mempelai / Acara: ${coupleNames}`,
+      `• Template: ${tplRes.rows[0].name}`,
+      eventDate ? `• Tanggal Acara: ${eventDate}` : null,
+      notes ? `• Catatan: ${notes}` : null
+    ].filter(Boolean).join('\n');
+    const waUrl = seller.whatsapp_number
+      ? `https://wa.me/${seller.whatsapp_number}?text=${encodeURIComponent(waText)}`
+      : null;
+
+    res.status(201).json({
+      order: { ...rows[0], template_name: tplRes.rows[0].name },
+      waUrl,
+      message: 'Pesanan berhasil dikirim ke seller!'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// =============================================================================
+// MASTER PLATFORM PUBLIC LANDING PAGE & B2B SELLER LEADS ACQUISITION CRM
+// =============================================================================
+app.get('/api/public/platform-landing', async (_req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const [templatesRes, countsRes, reviewsRes] = await Promise.all([
+      pool.query(`
+        SELECT id, name, slug, category, description, primary_color, accent_color, base_price::float AS base_price, is_featured
+        FROM invitation_templates
+        WHERE status = 'published'
+        ORDER BY is_featured DESC, created_at DESC, name ASC
+        LIMIT 12
+      `),
+      pool.query(`
+        SELECT
+          (SELECT COUNT(*)::int FROM invitation_templates WHERE status = 'published') AS total_templates,
+          (SELECT COUNT(*)::int FROM sellers WHERE status = 'active') AS active_sellers,
+          (SELECT COUNT(*)::int FROM client_template_workspaces WHERE is_published = TRUE) AS published_invitations
+      `),
+      pool.query(`
+        SELECT id, author_name, author_role, rating, comment, created_at
+        FROM platform_reviews
+        WHERE scope = 'platform' AND is_published = TRUE
+        ORDER BY updated_at DESC, created_at DESC
+        LIMIT 24
+      `)
+    ]);
+
+    const platformReviews = reviewsRes.rows;
+    const platformAvg = platformReviews.length
+      ? Number((platformReviews.reduce((s, r) => s + Number(r.rating || 5), 0) / platformReviews.length).toFixed(1))
+      : 5.0;
+
+    const allTemplates = templatesRes.rows.map((t) => ({
+      ...t,
+      has_files: templateHasFiles(t.slug),
+      thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
+    }));
+    // Prioritize templates with real raster cover thumbnails first for the showcase
+    allTemplates.sort((a, b) => {
+      const aJpg = a.thumbnail_url && /\.(jpe?g|webp|png)$/i.test(a.thumbnail_url) ? 1 : 0;
+      const bJpg = b.thumbnail_url && /\.(jpe?g|webp|png)$/i.test(b.thumbnail_url) ? 1 : 0;
+      return bJpg - aJpg;
+    });
+
+    res.json({
+      stats: {
+        total_templates: countsRes.rows[0]?.total_templates || allTemplates.length,
+        active_sellers: Math.max(12, Number(countsRes.rows[0]?.active_sellers || 0)),
+        published_invitations: Math.max(150, Number(countsRes.rows[0]?.published_invitations || 0))
+      },
+      plans: [
+        { id: 'monthly', name: 'Starter Bulanan', price: 150000, cycle: 'bulan', badge: 'Fleksibel', trial_days: 14 },
+        { id: 'yearly', name: 'Partner Tahunan', price: 1440000, cycle: 'tahun', badge: 'Hemat 20% · Populer', trial_days: 14 },
+        { id: 'enterprise', name: 'Agency & WO', price: 0, cycle: 'custom', badge: 'Skala Besar', trial_days: 14 }
+      ],
+      showcase: allTemplates.slice(0, 9),
+      reviews: platformReviews,
+      review_summary: {
+        total: platformReviews.length,
+        avg_rating: platformAvg
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// =============================================================================
+// REVIEWS: SELLER -> ORVIA LANDING PAGE & CLIENT -> SELLER STOREFRONT
+// =============================================================================
+app.get('/api/seller/platform-review', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const [reviewRes, sellerRes] = await Promise.all([
+      pool.query("SELECT * FROM platform_reviews WHERE scope = 'platform' AND author_admin_id = $1", [req.admin.id]),
+      pool.query('SELECT seller_name, seller_domain, office_address FROM sellers WHERE admin_id = $1', [req.admin.id])
+    ]);
+    res.json({ review: reviewRes.rows[0] || null, seller: sellerRes.rows[0] || null });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/seller/platform-review', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const rating = Number(req.body?.rating);
+    const authorName = String(req.body?.authorName || req.admin.display_name || '').trim().slice(0, 160);
+    const authorRole = String(req.body?.authorRole || '').trim().slice(0, 160);
+    const comment = String(req.body?.comment || '').trim().slice(0, 1000);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5 || !authorName || comment.length < 10) {
+      return res.status(400).json({ message: 'Isi rating (1-5), nama tampilan, dan ulasan minimal 10 karakter.' });
+    }
+    const existing = await pool.query("SELECT id FROM platform_reviews WHERE scope = 'platform' AND author_admin_id = $1", [req.admin.id]);
+    let saved;
+    if (existing.rows[0]) {
+      const updated = await pool.query(`
+        UPDATE platform_reviews
+        SET author_name = $1, author_role = $2, rating = $3, comment = $4, updated_at = NOW()
+        WHERE id = $5
+        RETURNING *
+      `, [authorName, authorRole, rating, comment, existing.rows[0].id]);
+      saved = updated.rows[0];
+    } else {
+      const inserted = await pool.query(`
+        INSERT INTO platform_reviews (scope, seller_id, author_admin_id, author_name, author_role, rating, comment, is_published)
+        VALUES ('platform', $1, $1, $2, $3, $4, $5, TRUE)
+        RETURNING *
+      `, [req.admin.id, authorName, authorRole, rating, comment]);
+      saved = inserted.rows[0];
+    }
+    await writeAuditLog(req.admin.id, 'seller_platform_review_saved', { rating });
+    res.json({ review: saved, message: 'Ulasan Anda tersimpan dan tampil di landing page Orvia Invitation!' });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/client-reviews', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT id, author_name, author_role, rating, comment, is_published, created_at, updated_at
+      FROM platform_reviews
+      WHERE scope = 'seller' AND seller_id = $1
+      ORDER BY updated_at DESC, created_at DESC
+      LIMIT 60
+    `, [req.admin.id]);
+    res.json({ reviews: rows });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/seller/client-reviews/:id', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const isPublished = Boolean(req.body?.isPublished);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID ulasan tidak valid.' });
+    const { rows } = await pool.query(
+      "UPDATE platform_reviews SET is_published = $1, updated_at = NOW() WHERE id = $2 AND scope = 'seller' AND seller_id = $3 RETURNING *",
+      [isPublished, id, req.admin.id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Ulasan tidak ditemukan.' });
+    res.json({ review: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/master/platform-reviews', requireAuth, requirePermission('sellers.view'), async (_req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT id, author_name, author_role, rating, comment, is_published, created_at, updated_at
+      FROM platform_reviews
+      WHERE scope = 'platform'
+      ORDER BY updated_at DESC, created_at DESC
+      LIMIT 80
+    `);
+    res.json({ reviews: rows });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/master/platform-reviews/:id', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const isPublished = Boolean(req.body?.isPublished);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID ulasan tidak valid.' });
+    const { rows } = await pool.query(
+      "UPDATE platform_reviews SET is_published = $1, updated_at = NOW() WHERE id = $2 AND scope = 'platform' RETURNING *",
+      [isPublished, id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Ulasan tidak ditemukan.' });
+    res.json({ review: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/reviews', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const [sellersRes, reviewsRes] = await Promise.all([
+      pool.query(`
+        SELECT DISTINCT ON (c.seller_id) c.seller_id, c.id AS client_order_id, c.company_name,
+          s.seller_name, s.seller_domain, t.name AS template_name
+        FROM clients c
+        JOIN sellers s ON s.admin_id = c.seller_id
+        LEFT JOIN invitation_templates t ON t.id = c.template_id
+        WHERE c.client_admin_id = $1
+        ORDER BY c.seller_id, c.created_at DESC
+      `, [req.admin.id]),
+      pool.query(
+        "SELECT * FROM platform_reviews WHERE scope = 'seller' AND author_admin_id = $1 ORDER BY updated_at DESC",
+        [req.admin.id]
+      )
+    ]);
+    res.json({ sellers: sellersRes.rows, reviews: reviewsRes.rows });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-portal/reviews', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const sellerId = Number(req.body?.sellerId);
+    const rating = Number(req.body?.rating);
+    const authorName = String(req.body?.authorName || req.admin.display_name || '').trim().slice(0, 160);
+    const authorRole = String(req.body?.authorRole || '').trim().slice(0, 160);
+    const comment = String(req.body?.comment || '').trim().slice(0, 1000);
+    if (!Number.isInteger(sellerId) || !Number.isInteger(rating) || rating < 1 || rating > 5 || !authorName || comment.length < 10) {
+      return res.status(400).json({ message: 'Pilih seller, rating (1-5), nama tampilan, dan ulasan minimal 10 karakter.' });
+    }
+    const orderRes = await pool.query(
+      'SELECT id FROM clients WHERE client_admin_id = $1 AND seller_id = $2 ORDER BY created_at DESC LIMIT 1',
+      [req.admin.id, sellerId]
+    );
+    if (!orderRes.rows[0]) {
+      return res.status(403).json({ message: 'Anda hanya dapat memberi ulasan untuk seller tempat Anda memesan.' });
+    }
+
+    const existing = await pool.query(
+      "SELECT id FROM platform_reviews WHERE scope = 'seller' AND author_admin_id = $1 AND seller_id = $2",
+      [req.admin.id, sellerId]
+    );
+    let saved;
+    if (existing.rows[0]) {
+      const updated = await pool.query(`
+        UPDATE platform_reviews
+        SET author_name = $1, author_role = $2, rating = $3, comment = $4, updated_at = NOW()
+        WHERE id = $5
+        RETURNING *
+      `, [authorName, authorRole, rating, comment, existing.rows[0].id]);
+      saved = updated.rows[0];
+    } else {
+      const inserted = await pool.query(`
+        INSERT INTO platform_reviews (scope, seller_id, author_admin_id, client_order_id, author_name, author_role, rating, comment, is_published)
+        VALUES ('seller', $1, $2, $3, $4, $5, $6, $7, TRUE)
+        RETURNING *
+      `, [sellerId, req.admin.id, orderRes.rows[0].id, authorName, authorRole, rating, comment]);
+      saved = inserted.rows[0];
+    }
+    await writeAuditLog(req.admin.id, 'client_seller_review_saved', { sellerId, rating });
+    res.json({ review: saved, message: 'Terima kasih! Ulasan Anda sudah tampil di halaman etalase seller.' });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/public/catalog', async (req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const page = Math.max(1, Number.parseInt(String(req.query?.page || '1'), 10) || 1);
+    const limit = Math.max(1, Math.min(24, Number.parseInt(String(req.query?.limit || '9'), 10) || 9));
+    const offset = (page - 1) * limit;
+    const q = String(req.query?.q || '').trim();
+    const category = String(req.query?.category || '').trim();
+    const sort = String(req.query?.sort || 'featured').trim();
+
+    const orderMap = {
+      featured: 'is_featured DESC, created_at DESC, name ASC',
+      newest: 'created_at DESC, id DESC',
+      price_asc: 'base_price ASC, name ASC',
+      price_desc: 'base_price DESC, name ASC',
+      name_asc: 'name ASC'
+    };
+    const orderSql = orderMap[sort] || orderMap.featured;
+
+    const whereParts = ["status = 'published'"];
+    const params = [];
+    if (category) {
+      params.push(category);
+      whereParts.push(`category = $${params.length}`);
+    }
+    if (q) {
+      params.push(`%${q}%`);
+      whereParts.push(`(name ILIKE $${params.length} OR slug ILIKE $${params.length} OR category ILIKE $${params.length} OR description ILIKE $${params.length})`);
+    }
+    const whereSql = whereParts.join(' AND ');
+
+    const [countRes, listRes, catsRes] = await Promise.all([
+      pool.query(`SELECT COUNT(*)::int AS total FROM invitation_templates WHERE ${whereSql}`, params),
+      pool.query(`
+        SELECT id, template_key, name, slug, category, description, primary_color, accent_color,
+          font_pair, base_price::float AS base_price, is_featured, created_at
+        FROM invitation_templates
+        WHERE ${whereSql}
+        ORDER BY ${orderSql}
+        LIMIT $${params.length + 1} OFFSET $${params.length + 2}
+      `, [...params, limit, offset]),
+      pool.query(`
+        SELECT category, COUNT(*)::int AS count
+        FROM invitation_templates
+        WHERE status = 'published'
+        GROUP BY category
+        ORDER BY count DESC, category ASC
+      `)
+    ]);
+
+    const total = countRes.rows[0]?.total || 0;
+    res.json({
+      templates: listRes.rows.map((t) => ({
+        ...t,
+        has_files: templateHasFiles(t.slug),
+        thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
+      })),
+      categories: catsRes.rows,
+      pagination: {
+        page,
+        limit,
+        total,
+        loaded: Math.min(offset + listRes.rows.length, total),
+        hasMore: offset + listRes.rows.length < total
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/public/seller-leads', async (req, res, next) => {
+  try {
+    const fullName = String(req.body?.fullName || '').trim().slice(0, 160);
+    const businessName = String(req.body?.businessName || '').trim().slice(0, 180);
+    const whatsappNumber = normalizePhoneDigits(req.body?.whatsappNumber);
+    const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 255) || null;
+    const allowedPlans = new Set(['trial', 'monthly', 'yearly', 'enterprise']);
+    const planInterest = allowedPlans.has(req.body?.planInterest) ? req.body.planInterest : 'monthly';
+    const estimatedMonthlyClients = String(req.body?.estimatedMonthlyClients || '5-15').trim().slice(0, 40);
+    const notes = String(req.body?.notes || '').trim().slice(0, 1000);
+    const source = String(req.body?.source || 'landing_page').trim().slice(0, 120) || 'landing_page';
+
+    if (!fullName || !businessName || !whatsappNumber) {
+      return res.status(400).json({ message: 'Isi nama lengkap, nama usaha/brand, dan nomor WhatsApp aktif Anda.' });
+    }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) {
+      return res.status(400).json({ message: 'Format email tidak valid.' });
+    }
+
+    const { rows } = await pool.query(`
+      INSERT INTO seller_leads (
+        full_name, business_name, whatsapp_number, email,
+        plan_interest, estimated_monthly_clients, notes, source
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+      RETURNING *
+    `, [fullName, businessName, whatsappNumber, email, planInterest, estimatedMonthlyClients, notes, source]);
+
+    res.status(201).json({
+      lead: rows[0],
+      message: 'Terima kasih! Data Anda telah kami terima dan tim kami akan segera menghubungi via WhatsApp.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/master/seller-leads', requireAuth, requirePermission('sellers.view'), async (_req, res, next) => {
+  try {
+    const [listRes, summaryRes] = await Promise.all([
+      pool.query(`
+        SELECT l.*, s.seller_id AS converted_seller_code, s.seller_domain AS converted_seller_domain
+        FROM seller_leads l
+        LEFT JOIN sellers s ON s.id = l.converted_seller_id
+        ORDER BY (l.status = 'new') DESC, (l.status = 'qualified') DESC, l.created_at DESC
+        LIMIT 200
+      `),
+      pool.query(`
+        SELECT
+          COUNT(*)::int AS total,
+          COUNT(*) FILTER (WHERE status = 'new')::int AS new_count,
+          COUNT(*) FILTER (WHERE status IN ('contacted', 'qualified'))::int AS active_followup,
+          COUNT(*) FILTER (WHERE status = 'converted')::int AS converted_count
+        FROM seller_leads
+      `)
+    ]);
+    res.json({ leads: listRes.rows, summary: summaryRes.rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/master/seller-leads/:id', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const allowedStatus = new Set(['new', 'contacted', 'qualified', 'converted', 'lost']);
+    const status = req.body?.status !== undefined ? String(req.body.status).trim() : null;
+    const adminNotes = req.body?.adminNotes !== undefined ? String(req.body.adminNotes).trim().slice(0, 1000) : null;
+    if (!Number.isInteger(id) || (status !== null && !allowedStatus.has(status))) {
+      return res.status(400).json({ message: 'Status lead tidak valid.' });
+    }
+    const { rows } = await pool.query(`
+      UPDATE seller_leads
+      SET status = COALESCE($1, status),
+          admin_notes = COALESCE($2, admin_notes),
+          updated_at = NOW()
+      WHERE id = $3
+      RETURNING *
+    `, [status, adminNotes, id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Lead tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'seller_lead_updated', { leadId: id, status: rows[0].status });
+    res.json({ lead: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/master/seller-leads/:id/convert', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID lead tidak valid.' });
+    await connection.query('BEGIN');
+    const leadRes = await connection.query('SELECT * FROM seller_leads WHERE id = $1 FOR UPDATE', [id]);
+    const lead = leadRes.rows[0];
+    if (!lead) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Lead tidak ditemukan.' }); }
+    if (lead.status === 'converted' && lead.converted_seller_id) {
+      await connection.query('ROLLBACK');
+      return res.status(409).json({ message: 'Lead ini sudah dikonversi menjadi Seller.' });
+    }
+
+    const email = (String(req.body?.email || lead.email || '').trim().toLowerCase())
+      || `${slugifyText(lead.business_name, 'seller')}.${lead.id}@partner.local`;
+    const tempPassword = String(req.body?.password || '').trim() || `Seller#${crypto.randomBytes(3).toString('hex')}`;
+    const sellerDomain = slugifyText(req.body?.sellerDomain || lead.business_name, `seller-${lead.id}`).slice(0, 80);
+    const billingCycle = lead.plan_interest === 'yearly' ? 'yearly' : 'monthly';
+    const billingAmount = billingCycle === 'yearly' ? 1440000 : 150000;
+    const expiryDays = billingCycle === 'yearly' ? 365 : 30;
+    const expiryDate = new Date(Date.now() + expiryDays * 86400000).toISOString().slice(0, 10);
+
+    const roleRes = await connection.query("SELECT id FROM roles WHERE role_key = 'seller'");
+    if (!roleRes.rows[0]) throw new Error('Role seller belum tersedia.');
+
+    const passwordHash = await bcrypt.hash(tempPassword, 12);
+    const adminRes = await connection.query(
+      'INSERT INTO admins (email, display_name, password_hash) VALUES ($1, $2, $3) RETURNING id',
+      [email, lead.business_name, passwordHash]
+    );
+    const adminId = adminRes.rows[0].id;
+    await connection.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [adminId, roleRes.rows[0].id]);
+
+    const sellerCode = `SLR-${String(adminId).padStart(4, '0')}`;
+    const sellerRes = await connection.query(`
+      INSERT INTO sellers (
+        admin_id, seller_id, seller_name, seller_email, seller_domain,
+        whatsapp_number, brand_tagline, expiry_date, billing_amount, billing_cycle, status, notes
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'active',$11)
+      RETURNING *
+    `, [
+      adminId, sellerCode, lead.business_name, email, sellerDomain, lead.whatsapp_number,
+      `Studio undangan digital resmi dari ${lead.business_name}.`, expiryDate, billingAmount, billingCycle,
+      `Converted dari Lead #${lead.id} (${lead.full_name})`
+    ]);
+
+    await connection.query(
+      "UPDATE seller_leads SET status = 'converted', converted_seller_id = $1, updated_at = NOW() WHERE id = $2",
+      [sellerRes.rows[0].id, lead.id]
+    );
+
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'seller_lead_converted', { leadId: lead.id, sellerId: sellerCode });
+    res.status(201).json({
+      seller: sellerRes.rows[0],
+      credentials: { email, password: tempPassword, domain: sellerDomain },
+      message: `Lead #${lead.id} berhasil dikonversi menjadi Seller aktif (${sellerCode})!`
+    });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') {
+      return res.status(409).json({ message: 'Email atau domain seller sudah terdaftar. Gunakan email/domain lain.' });
+    }
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.delete('/api/master/seller-leads/:id', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const { rows } = await pool.query('DELETE FROM seller_leads WHERE id = $1 RETURNING id', [id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Lead tidak ditemukan.' });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// CLIENT PORTAL
+// =============================================================================
+function normalizePhoneDigits(value) {
+  const digits = String(value || '').replace(/\D/g, '').slice(0, 25);
+  if (!digits) return null;
+  return digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
+}
+
+function sanitizeShareConfig(input = {}) {
+  const clean = (v, max = 200) => String(v || '').trim().slice(0, max);
+  const allowedStyles = new Set(['classic_serif', 'romantic_script', 'royal_caps', 'modern_clean']);
+  const allowedPresets = new Set(['formal_islami', 'formal_umum', 'hangat_santai', 'adat_keluarga', 'custom']);
+  const style = allowedStyles.has(input.guest_font_style) ? input.guest_font_style : 'classic_serif';
+  const preset = allowedPresets.has(input.message_preset) ? input.message_preset : 'formal_islami';
+  return {
+    couple_names: clean(input.couple_names, 160),
+    event_title: clean(input.event_title, 120) || 'Pernikahan',
+    event_date: clean(input.event_date, 120),
+    event_time: clean(input.event_time, 120),
+    venue_name: clean(input.venue_name, 160),
+    venue_address: clean(input.venue_address, 300),
+    guest_font_family: clean(input.guest_font_family, 120) || "'Cormorant Garamond', Georgia, serif",
+    guest_font_style: style,
+    message_preset: preset,
+    message_template: clean(input.message_template, 2500)
+  };
+}
+
+async function saveClientShareConfig(clientRow, shareConfig) {
+  const defaultSlug = `${slugifyText(clientRow.company_name, 'undangan')}-${clientRow.id}`;
+  const { rows } = await pool.query(`
+    INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, share_config, status)
+    VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'in_progress')
+    ON CONFLICT (client_id) DO UPDATE SET
+      share_config = EXCLUDED.share_config,
+      updated_at = NOW()
+    RETURNING share_config, public_slug, is_published
+  `, [clientRow.id, clientRow.seller_id, clientRow.template_id, defaultSlug, clientRow.company_name, JSON.stringify(shareConfig)]);
+  return rows[0];
+}
+
+async function portalOrders(adminId) {
+  const { rows } = await pool.query(`
+    SELECT c.id, c.client_code, c.company_name, c.project_name, c.revenue, c.currency, c.deadline, c.status,
+      c.seller_id, s.seller_name, s.seller_domain, s.whatsapp_number AS seller_whatsapp,
+      t.name AS template_name, t.slug AS template_slug,
+      w.public_slug, w.invitation_title, COALESCE(w.is_published, FALSE) AS is_published,
+      COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit,
+      COALESCE(w.share_config, '{}'::jsonb) AS share_config,
+      COALESCE(w.status, 'pending') AS workspace_status, COALESCE(w.view_count, 0)::int AS view_count,
+      COALESCE(cw.balance, 0)::float AS balance,
+      (SELECT COUNT(*)::int FROM invitation_rsvps r WHERE r.client_id = c.id) AS rsvp_count,
+      (SELECT COUNT(*)::int FROM invitation_guests g WHERE g.client_id = c.id) AS guest_count,
+      (SELECT COUNT(*)::int FROM invitation_guests g WHERE g.client_id = c.id AND g.sent_status = 'sent') AS guest_sent_count,
+      (SELECT status FROM invoices i WHERE i.client_id = c.id ORDER BY i.created_at DESC LIMIT 1) AS invoice_status
+    FROM clients c
+    JOIN sellers s ON s.admin_id = c.seller_id
+    LEFT JOIN invitation_templates t ON t.id = c.template_id
+    LEFT JOIN client_template_workspaces w ON w.client_id = c.id
+    LEFT JOIN client_wallets cw ON cw.client_id = c.id
+    WHERE c.client_admin_id = $1
+    ORDER BY c.created_at DESC
+  `, [adminId]);
+  return rows;
+}
+
+app.get('/api/client-portal/overview', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const orders = await portalOrders(req.admin.id);
+    const topups = await pool.query(`
+      SELECT tp.id, tp.client_id, tp.amount::float AS amount, tp.status, tp.note, tp.created_at, tp.processed_at
+      FROM client_topups tp JOIN clients c ON c.id = tp.client_id
+      WHERE c.client_admin_id = $1 ORDER BY tp.created_at DESC LIMIT 12
+    `, [req.admin.id]);
+    const balance = orders.reduce((total, order) => total + Number(order.balance || 0), 0);
+    res.json({ balance, orders, topups: topups.rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-portal/topups', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.body?.clientId);
+    const amount = Number(req.body?.amount);
+    const note = String(req.body?.note || '').trim();
+    if (!Number.isInteger(clientId) || !Number.isFinite(amount) || amount <= 0 || amount > 100000000 || note.length > 280) {
+      return res.status(400).json({ message: 'Data top up tidak valid.' });
+    }
+    const client = await pool.query('SELECT id FROM clients WHERE id = $1 AND client_admin_id = $2', [clientId, req.admin.id]);
+    if (!client.rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan pada akun Anda.' });
+    const { rows } = await pool.query(
+      'INSERT INTO client_topups (client_id, amount, note) VALUES ($1,$2,$3) RETURNING id, client_id, amount::float AS amount, status, note, created_at',
+      [clientId, amount, note]
+    );
+    await writeAuditLog(req.admin.id, 'client_topup_requested', { clientId, topupId: rows[0].id, amount });
+    res.status(201).json({ topup: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/templates', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const { rows } = await pool.query(`
+      SELECT t.id, t.slug, t.category, t.primary_color, t.accent_color,
+        COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
+        COALESCE(NULLIF(cat.custom_description, ''), t.description) AS description,
+        COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
+        s.seller_name, s.seller_domain
+      FROM (SELECT DISTINCT seller_id FROM clients WHERE client_admin_id = $1) cs
+      JOIN sellers s ON s.admin_id = cs.seller_id AND s.status = 'active'
+      CROSS JOIN invitation_templates t
+      LEFT JOIN seller_template_catalog cat ON cat.seller_id = cs.seller_id AND cat.template_id = t.id
+      WHERE t.status = 'published' AND COALESCE(cat.is_enabled, TRUE) = TRUE
+      ORDER BY s.seller_name, COALESCE(cat.display_order, 0), t.is_featured DESC, t.name
+    `, [req.admin.id]);
+    res.json({
+      templates: rows.map((t) => ({
+        ...t,
+        has_files: templateHasFiles(t.slug),
+        thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
+      }))
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/orders/:clientId/guests', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const owner = await pool.query(`
+      SELECT c.id, c.seller_id, c.company_name, c.template_id, COALESCE(w.share_config, '{}'::jsonb) AS share_config
+      FROM clients c
+      LEFT JOIN client_template_workspaces w ON w.client_id = c.id
+      WHERE c.id = $1 AND c.client_admin_id = $2
+    `, [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan.' });
+    const [guests, rsvps] = await Promise.all([
+      pool.query('SELECT id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, checkin_code, checked_in_at, checked_in_pax, notes, created_at FROM invitation_guests WHERE client_id = $1 ORDER BY created_at DESC', [clientId]),
+      pool.query('SELECT id, guest_name, attendance, guest_count, message, created_at FROM invitation_rsvps WHERE client_id = $1 ORDER BY created_at DESC', [clientId])
+    ]);
+    res.json({ guests: guests.rows, rsvps: rsvps.rows, shareConfig: owner.rows[0].share_config || {} });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-portal/orders/:clientId/share-config', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const owner = await pool.query('SELECT id, seller_id, company_name, template_id FROM clients WHERE id = $1 AND client_admin_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan.' });
+    if (!owner.rows[0].template_id) return res.status(400).json({ message: 'Pesanan ini belum memiliki template.' });
+    const shareConfig = sanitizeShareConfig(req.body || {});
+    const saved = await saveClientShareConfig(owner.rows[0], shareConfig);
+    await writeAuditLog(req.admin.id, 'client_share_config_updated', { clientId });
+    res.json({ shareConfig: saved.share_config, publicSlug: saved.public_slug });
+  } catch (error) { next(error); }
+});
+
+function generateCheckinCode(clientId) {
+  return `CHK-${clientId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+}
+
+async function processGuestCheckin(clientId, body = {}) {
+  const undo = Boolean(body.undo);
+  const code = String(body.code || '').trim().toUpperCase();
+  const guestId = body.guestId ? Number(body.guestId) : null;
+  const paxInput = body.pax !== undefined && body.pax !== null ? Number(body.pax) : null;
+
+  let target;
+  if (guestId && Number.isInteger(guestId)) {
+    target = await pool.query('SELECT * FROM invitation_guests WHERE id = $1 AND client_id = $2', [guestId, clientId]);
+  } else if (code) {
+    target = await pool.query('SELECT * FROM invitation_guests WHERE UPPER(checkin_code) = $1 AND client_id = $2', [code, clientId]);
+  } else {
+    throw Object.assign(new Error('Masukkan kode QR check-in atau pilih tamu.'), { status: 400 });
+  }
+  const guest = target.rows[0];
+  if (!guest) {
+    throw Object.assign(new Error('Kode QR / tamu tidak ditemukan pada daftar undangan ini.'), { status: 404 });
+  }
+
+  const pax = undo ? null : Math.max(1, Math.min(20, Number.isInteger(paxInput) ? paxInput : (guest.max_pax || 1)));
+  const { rows } = await pool.query(`
+    UPDATE invitation_guests
+    SET checked_in_at = CASE WHEN $1::boolean THEN NULL ELSE NOW() END,
+        checked_in_pax = $2
+    WHERE id = $3
+    RETURNING id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, checkin_code, checked_in_at, checked_in_pax, notes
+  `, [undo, pax, guest.id]);
+
+  return {
+    guest: rows[0],
+    alreadyCheckedIn: !undo && Boolean(guest.checked_in_at),
+    message: undo
+      ? `Check-in ${guest.guest_name} dibatalkan.`
+      : `${guest.salutation} ${guest.guest_name} berhasil check-in (${pax} orang)!`
+  };
+}
+
+async function bulkInsertGuests(clientId, sellerId, rawList) {
+  if (!Array.isArray(rawList) || rawList.length === 0 || rawList.length > 500) {
+    throw Object.assign(new Error('Kirim antara 1 hingga 500 data tamu dalam sekali impor.'), { status: 400 });
+  }
+  const inserted = [];
+  let skipped = 0;
+  for (const item of rawList) {
+    const salutation = String(item?.salutation || 'Bapak/Ibu/Saudara/i').trim().slice(0, 40) || 'Bapak/Ibu/Saudara/i';
+    const guestName = String(item?.guestName || item?.name || '').trim().slice(0, 160);
+    const guestGroup = (String(item?.guestGroup || item?.group || 'Umum').trim() || 'Umum').slice(0, 80);
+    const phone = normalizePhoneDigits(item?.phone);
+    const parsedPax = Number(item?.maxPax ?? item?.pax ?? 2);
+    const maxPax = Number.isInteger(parsedPax) && parsedPax >= 1 && parsedPax <= 20 ? parsedPax : 2;
+    const notes = String(item?.notes || '').trim().slice(0, 200);
+    if (!guestName) {
+      skipped += 1;
+      continue;
+    }
+    const checkinCode = generateCheckinCode(clientId);
+    const res = await pool.query(`
+      INSERT INTO invitation_guests (client_id, seller_id, salutation, guest_name, guest_group, phone, max_pax, checkin_code, notes)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      ON CONFLICT DO NOTHING
+      RETURNING id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, checkin_code, checked_in_at, checked_in_pax, notes, created_at
+    `, [clientId, sellerId, salutation, guestName, guestGroup, phone, maxPax, checkinCode, notes]);
+    if (res.rows[0]) inserted.push(res.rows[0]);
+    else skipped += 1;
+  }
+  return { insertedCount: inserted.length, skippedCount: skipped, guests: inserted };
+}
+
+app.post('/api/client-portal/orders/:clientId/guests/checkin', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID pesanan tidak valid.' });
+    const owner = await pool.query('SELECT id FROM clients WHERE id = $1 AND client_admin_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan.' });
+    const result = await processGuestCheckin(clientId, req.body || {});
+    res.json(result);
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ message: error.message });
+    next(error);
+  }
+});
+
+app.post('/api/client-portal/orders/:clientId/guests/bulk', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID pesanan tidak valid.' });
+    const owner = await pool.query('SELECT id, seller_id FROM clients WHERE id = $1 AND client_admin_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan.' });
+    const result = await bulkInsertGuests(clientId, owner.rows[0].seller_id, req.body?.guests);
+    await writeAuditLog(req.admin.id, 'client_guests_bulk_imported', { clientId, insertedCount: result.insertedCount, skippedCount: result.skippedCount });
+    res.status(201).json(result);
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ message: error.message });
+    next(error);
+  }
+});
+
+// Client Portal Self-Edit Design Studio (gated strictly by allow_client_edit = TRUE)
+async function getEditableClientWorkspace(clientId, clientAdminId) {
+  const { rows } = await pool.query(`
+    SELECT w.client_id, w.seller_id, w.design_data, w.public_slug, w.invitation_title,
+      w.is_published, w.allow_client_edit, w.asset_data,
+      c.company_name, t.name AS template_name, t.slug AS template_slug
+    FROM client_template_workspaces w
+    JOIN clients c ON c.id = w.client_id
+    JOIN invitation_templates t ON t.id = w.template_id
+    WHERE w.client_id = $1 AND c.client_admin_id = $2
+  `, [clientId, clientAdminId]);
+  return rows[0] || null;
+}
+
+app.get('/api/client-portal/orders/:clientId/design', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws) return res.status(404).json({ message: 'Workspace undangan belum dimulai oleh seller.' });
+    if (!ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri belum diaktifkan oleh seller Anda.' });
+    res.json({
+      design: ws.design_data || {},
+      meta: {
+        client_id: clientId,
+        company_name: ws.company_name,
+        public_slug: ws.public_slug,
+        invitation_title: ws.invitation_title || ws.company_name,
+        is_published: ws.is_published,
+        allow_client_edit: ws.allow_client_edit,
+        template_name: ws.template_name,
+        template_slug: ws.template_slug,
+        assets: ws.asset_data || {},
+        portal_mode: 'client'
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-portal/orders/:clientId/design', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws) return res.status(404).json({ message: 'Workspace undangan belum dimulai.' });
+    if (!ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri belum diaktifkan oleh seller Anda.' });
+    const serialized = JSON.stringify(req.body?.design);
+    const label = String(req.body?.label || 'Edit mandiri klien').trim();
+    if (!serialized || Array.isArray(req.body?.design) || serialized.length > 5_500_000) {
+      return res.status(400).json({ message: 'Data desain tidak valid atau terlalu besar.' });
+    }
+    await pool.query('UPDATE client_template_workspaces SET design_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2', [serialized, clientId]);
+    if (!req.body?.silent) {
+      await saveDesignRevision({ scope: 'workspace', clientId, savedBy: req.admin.id, label, designJson: serialized });
+    }
+    await writeAuditLog(req.admin.id, 'client_self_edit_design_saved', { clientId });
+    res.json({ message: 'Perubahan desain Anda tersimpan.' });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/orders/:clientId/revisions', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const { rows } = await pool.query(`
+      SELECT r.id, r.label, r.created_at, a.display_name AS saved_by_name
+      FROM design_revisions r
+      LEFT JOIN admins a ON a.id = r.saved_by
+      WHERE r.scope = 'workspace' AND r.client_id = $1
+      ORDER BY r.created_at DESC LIMIT 20
+    `, [clientId]);
+    res.json({ revisions: rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-portal/orders/:clientId/revisions/:revId/restore', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const revId = Number(req.params.revId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const rev = await pool.query("SELECT design_data FROM design_revisions WHERE id = $1 AND scope = 'workspace' AND client_id = $2", [revId, clientId]);
+    if (!rev.rows[0]) return res.status(404).json({ message: 'Revisi tidak ditemukan.' });
+    await pool.query('UPDATE client_template_workspaces SET design_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2', [JSON.stringify(rev.rows[0].design_data), clientId]);
+    res.json({ design: rev.rows[0].design_data, message: 'Versi desain dipulihkan.' });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/orders/:clientId/assets', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    res.json({ assets: ws.asset_data || {} });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-portal/orders/:clientId/assets', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const hasPreset = req.body?.backsoundPreset !== undefined;
+    const presetId = hasPreset && req.body.backsoundPreset ? String(req.body.backsoundPreset).trim() : null;
+    if (presetId && !MUSIC_LIBRARY_MAP.has(presetId)) {
+      return res.status(400).json({ message: 'Musik perpustakaan tidak ditemukan.' });
+    }
+    const backsoundUploadId = (req.body?.backsoundUploadId === null || req.body?.backsoundUploadId === undefined || presetId)
+      ? null
+      : Number(req.body.backsoundUploadId);
+    if (backsoundUploadId !== null && !Number.isInteger(backsoundUploadId)) {
+      return res.status(400).json({ message: 'Data backsound tidak valid.' });
+    }
+    if (backsoundUploadId !== null) {
+      const upload = await pool.query("SELECT id FROM workspace_uploads WHERE id = $1 AND client_id = $2 AND file_type = 'music'", [backsoundUploadId, clientId]);
+      if (!upload.rows[0]) return res.status(404).json({ message: 'File musik tidak ditemukan.' });
+    }
+    const nextAssets = { ...(ws.asset_data || {}) };
+    if (presetId) {
+      nextAssets.backsound_preset = presetId;
+      delete nextAssets.backsound_upload_id;
+    } else if (backsoundUploadId !== null) {
+      nextAssets.backsound_upload_id = backsoundUploadId;
+      delete nextAssets.backsound_preset;
+    } else {
+      delete nextAssets.backsound_upload_id;
+      delete nextAssets.backsound_preset;
+    }
+    const { rows } = await pool.query(
+      'UPDATE client_template_workspaces SET asset_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2 RETURNING asset_data',
+      [JSON.stringify(nextAssets), clientId]
+    );
+    res.json({ assets: rows[0]?.asset_data || {} });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/orders/:clientId/uploads', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const { rows } = await pool.query(`
+      SELECT id, client_id, file_type, original_name, mime_type, byte_size, created_at
+      FROM workspace_uploads WHERE client_id = $1 ORDER BY created_at DESC
+    `, [clientId]);
+    res.json({ uploads: rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-portal/orders/:clientId/uploads', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const upload = parseWorkspaceUpload({ ...(req.body || {}), clientId });
+    if (!upload) return res.status(400).json({ message: 'File tidak valid. Gunakan gambar atau musik hingga 3 MB.' });
+    const { rows } = await pool.query(`
+      INSERT INTO workspace_uploads (seller_id, client_id, file_type, original_name, mime_type, byte_size, file_data)
+      VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id, client_id, file_type, original_name, mime_type, byte_size, created_at
+    `, [ws.seller_id, clientId, upload.fileType, upload.originalName, upload.mimeType, upload.fileData.length, upload.fileData]);
+    res.status(201).json({ upload: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-portal/orders/:clientId/uploads/:uploadId/download', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const uploadId = Number(req.params.uploadId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const { rows } = await pool.query('SELECT original_name, mime_type, file_data FROM workspace_uploads WHERE id = $1 AND client_id = $2', [uploadId, clientId]);
+    if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
+    const filename = rows[0].original_name.replace(/[\r\n"]/g, '_');
+    res.setHeader('Content-Type', rows[0].mime_type);
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    res.send(rows[0].file_data);
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/client-portal/orders/:clientId/uploads/:uploadId', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const uploadId = Number(req.params.uploadId);
+    const ws = await getEditableClientWorkspace(clientId, req.admin.id);
+    if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const { rows } = await pool.query('DELETE FROM workspace_uploads WHERE id = $1 AND client_id = $2 RETURNING id', [uploadId, clientId]);
+    if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-portal/orders/:clientId/guests', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const salutation = String(req.body?.salutation || 'Bapak/Ibu/Saudara/i').trim().slice(0, 40) || 'Bapak/Ibu/Saudara/i';
+    const guestName = String(req.body?.guestName || '').trim();
+    const guestGroup = String(req.body?.guestGroup || 'Umum').trim() || 'Umum';
+    const phone = normalizePhoneDigits(req.body?.phone);
+    const maxPax = Number(req.body?.maxPax ?? 2);
+    const notes = String(req.body?.notes || '').trim().slice(0, 200);
+    if (!Number.isInteger(clientId) || !guestName || guestName.length > 160 || !Number.isInteger(maxPax) || maxPax < 1 || maxPax > 20) {
+      return res.status(400).json({ message: 'Data tamu tidak valid.' });
+    }
+    const owner = await pool.query('SELECT id, seller_id FROM clients WHERE id = $1 AND client_admin_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan.' });
+    const checkinCode = generateCheckinCode(clientId);
+    const { rows } = await pool.query(`
+      INSERT INTO invitation_guests (client_id, seller_id, salutation, guest_name, guest_group, phone, max_pax, checkin_code, notes)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      RETURNING id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, checkin_code, checked_in_at, checked_in_pax, notes, created_at
+    `, [clientId, owner.rows[0].seller_id, salutation, guestName, guestGroup.slice(0, 80), phone, maxPax, checkinCode, notes]);
+    res.status(201).json({ guest: rows[0] });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Nama tamu sudah ada dalam daftar.' });
+    next(error);
+  }
+});
+
+app.patch('/api/client-portal/orders/:clientId/guests/:guestId', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const guestId = Number(req.params.guestId);
+    const sentStatus = req.body?.sentStatus;
+    if (!Number.isInteger(clientId) || !Number.isInteger(guestId) || !['pending', 'sent'].includes(sentStatus)) {
+      return res.status(400).json({ message: 'Status kirim tamu tidak valid.' });
+    }
+    const { rows } = await pool.query(`
+      UPDATE invitation_guests g
+      SET sent_status = $1,
+          sent_at = CASE WHEN $1 = 'sent' THEN NOW() ELSE NULL END
+      FROM clients c
+      WHERE g.id = $2 AND g.client_id = $3 AND c.id = g.client_id AND c.client_admin_id = $4
+      RETURNING g.id, g.salutation, g.guest_name, g.guest_group, g.phone, g.max_pax, g.sent_status, g.sent_at, g.notes
+    `, [sentStatus, guestId, clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Tamu tidak ditemukan.' });
+    res.json({ guest: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/client-portal/orders/:clientId/guests/:guestId', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const guestId = Number(req.params.guestId);
+    const { rows } = await pool.query(`
+      DELETE FROM invitation_guests g
+      USING clients c
+      WHERE g.id = $1 AND g.client_id = $2 AND c.id = g.client_id AND c.client_admin_id = $3
+      RETURNING g.id
+    `, [guestId, clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Tamu tidak ditemukan.' });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// SELLER TOP-UP APPROVALS
+// =============================================================================
+app.get('/api/client-topups', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT tp.id, tp.client_id, tp.amount::float AS amount, tp.status, tp.note, tp.created_at, tp.processed_at,
+        c.company_name, c.client_code
+      FROM client_topups tp JOIN clients c ON c.id = tp.client_id
+      WHERE c.seller_id = $1 ORDER BY tp.status = 'pending' DESC, tp.created_at DESC LIMIT 30
+    `, [req.admin.id]);
+    res.json({ topups: rows });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/client-topups/:id', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const topupId = Number(req.params.id);
+    const status = String(req.body?.status || '');
+    if (!Number.isInteger(topupId) || !['approved', 'rejected'].includes(status)) return res.status(400).json({ message: 'Status top up tidak valid.' });
+    await connection.query('BEGIN');
+    const topup = await connection.query(`
+      SELECT tp.id, tp.client_id, tp.amount::float AS amount, tp.status
+      FROM client_topups tp JOIN clients c ON c.id = tp.client_id
+      WHERE tp.id = $1 AND c.seller_id = $2 FOR UPDATE
+    `, [topupId, req.admin.id]);
+    if (!topup.rows[0]) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Permintaan top up tidak ditemukan.' }); }
+    if (topup.rows[0].status !== 'pending') { await connection.query('ROLLBACK'); return res.status(409).json({ message: 'Permintaan top up sudah diproses.' }); }
+    const updated = await connection.query(`
+      UPDATE client_topups SET status = $1, processed_at = NOW()
+      WHERE id = $2 RETURNING id, client_id, amount::float AS amount, status, processed_at
+    `, [status, topupId]);
+    if (status === 'approved') {
+      await connection.query(`
+        INSERT INTO client_wallets (client_id, balance) VALUES ($1, $2)
+        ON CONFLICT (client_id) DO UPDATE SET balance = client_wallets.balance + EXCLUDED.balance, updated_at = NOW()
+      `, [topup.rows[0].client_id, topup.rows[0].amount]);
+    }
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'client_topup_processed', { topupId, clientId: topup.rows[0].client_id, status, amount: topup.rows[0].amount });
+    res.json({ topup: updated.rows[0] });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+// =============================================================================
+// MASTER OVERVIEW & FINANCE
+// =============================================================================
+app.get('/api/dashboard/overview', requireAuth, requirePermission('dashboard.view'), async (_req, res, next) => {
+  try {
+    const [adminCount, activity, recentAdmins, platformStats] = await Promise.all([
+      pool.query('SELECT COUNT(*)::int AS count FROM admins'),
+      pool.query('SELECT action, created_at FROM audit_logs ORDER BY created_at DESC LIMIT 6'),
+      pool.query('SELECT email, display_name, last_login_at FROM admins ORDER BY created_at DESC LIMIT 5'),
+      pool.query(`
+        SELECT
+          (SELECT COUNT(*)::int FROM invitation_templates WHERE status = 'published') AS published_templates,
+          (SELECT COUNT(*)::int FROM client_template_workspaces WHERE is_published = TRUE) AS published_invitations,
+          (SELECT COUNT(*)::int FROM clients) AS total_clients
+      `)
+    ]);
+    return res.json({
+      stats: { admins: adminCount.rows[0].count, activities: activity.rowCount, ...platformStats.rows[0] },
+      recentActivity: activity.rows,
+      recentAdmins: recentAdmins.rows
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/master/finance', requireAuth, requirePermission('sellers.view'), async (_req, res, next) => {
+  try {
+    const [summary, projection, upcoming] = await Promise.all([
+      pool.query(`
+        SELECT
+          COUNT(*) FILTER (WHERE status = 'active')::int AS active_sellers,
+          COALESCE(SUM(CASE WHEN status = 'active' AND billing_cycle = 'monthly' THEN billing_amount * 12 WHEN status = 'active' AND billing_cycle = 'yearly' THEN billing_amount ELSE 0 END), 0)::float AS annual_projection,
+          COALESCE(SUM(CASE WHEN status = 'active' AND expiry_date BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '30 days' THEN billing_amount ELSE 0 END), 0)::float AS due_30_days,
+          COUNT(*) FILTER (WHERE status = 'active' AND expiry_date BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '30 days')::int AS due_sellers,
+          (SELECT COUNT(*)::int FROM invitation_templates WHERE status = 'published') AS published_templates,
+          (SELECT COUNT(*)::int FROM client_template_workspaces WHERE is_published = TRUE) AS published_invitations
+        FROM sellers
+      `),
+      pool.query(`
+        WITH months AS (
+          SELECT date_trunc('month', CURRENT_DATE) + (n * INTERVAL '1 month') AS month_start
+          FROM generate_series(0, 5) AS g(n)
+        )
+        SELECT to_char(m.month_start, 'Mon') AS month_label,
+          COALESCE(SUM(CASE WHEN s.status = 'active' AND s.billing_cycle = 'monthly' THEN s.billing_amount ELSE 0 END), 0)::float AS monthly_total,
+          COALESCE(SUM(CASE WHEN s.status = 'active' AND s.billing_cycle = 'yearly' AND date_trunc('month', s.expiry_date) = m.month_start THEN s.billing_amount ELSE 0 END), 0)::float AS yearly_total
+        FROM months m LEFT JOIN sellers s ON s.status = 'active'
+        GROUP BY m.month_start ORDER BY m.month_start
+      `),
+      pool.query(`SELECT seller_name, seller_domain, expiry_date, billing_amount, billing_currency, billing_cycle, (expiry_date - CURRENT_DATE)::int AS days_remaining FROM sellers WHERE status = 'active' AND expiry_date BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '30 days' ORDER BY expiry_date LIMIT 6`)
+    ]);
+    res.json({ summary: summary.rows[0], projection: projection.rows, upcoming: upcoming.rows });
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// MASTER INVITATION TEMPLATES & REVISIONS
+// =============================================================================
+function validateInvitationTemplate(input) {
+  const templateKey = String(input.templateKey || '').trim().toUpperCase();
+  const name = String(input.name || '').trim();
+  const slug = String(input.slug || '').trim().toLowerCase();
+  const category = String(input.category || '').trim();
+  const description = String(input.description || '').trim();
+  const primaryColor = String(input.primaryColor || '').trim();
+  const accentColor = String(input.accentColor || '').trim();
+  const fontPair = String(input.fontPair || '').trim();
+  const basePrice = input.basePrice === undefined || input.basePrice === '' ? 150000 : Number(input.basePrice);
+  const status = String(input.status || 'draft').trim();
+  if (!/^[A-Z0-9][A-Z0-9-]{1,78}$/.test(templateKey) || !name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !category || !/^#[0-9a-f]{6}$/i.test(primaryColor) || !/^#[0-9a-f]{6}$/i.test(accentColor) || !fontPair || !Number.isFinite(basePrice) || basePrice < 0 || !['draft', 'published', 'archived'].includes(status)) return null;
+  return { templateKey, name, slug, category, description, primaryColor, accentColor, fontPair, basePrice, status, isFeatured: Boolean(input.isFeatured) };
+}
+
+async function saveDesignRevision({ scope, templateId = null, clientId = null, savedBy, label = '', designJson }) {
+  await pool.query(`
+    INSERT INTO design_revisions (scope, template_id, client_id, saved_by, label, design_data)
+    VALUES ($1, $2, $3, $4, $5, $6::jsonb)
+  `, [scope, templateId, clientId, savedBy, label.slice(0, 160), designJson]);
+
+  if (scope === 'workspace' && clientId) {
+    await pool.query(`
+      DELETE FROM design_revisions
+      WHERE scope = 'workspace' AND client_id = $1
+        AND id NOT IN (
+          SELECT id FROM design_revisions WHERE scope = 'workspace' AND client_id = $1 ORDER BY created_at DESC LIMIT 20
+        )
+    `, [clientId]);
+  } else if (scope === 'template' && templateId) {
+    await pool.query(`
+      DELETE FROM design_revisions
+      WHERE scope = 'template' AND template_id = $1
+        AND id NOT IN (
+          SELECT id FROM design_revisions WHERE scope = 'template' AND template_id = $1 ORDER BY created_at DESC LIMIT 20
+        )
+    `, [templateId]);
+  }
+}
+
+function hasValidTemplateSyncKey(req) {
+  const secret = config.templateSyncSecret;
+  if (!secret) return false;
+  const provided = String(req.headers['x-template-sync-key'] || '').trim();
+  if (!provided) return false;
+  const a = Buffer.from(secret, 'utf8');
+  const b = Buffer.from(provided, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function requireTemplateManageOrSyncKey(req, res, next) {
+  if (hasValidTemplateSyncKey(req)) {
+    req.syncAuthenticated = true;
+    return next();
+  }
+  return requireAuth(req, res, () => requirePermission('templates.manage')(req, res, next));
+}
+
+app.get('/api/invitation-templates', requireAuth, requirePermission('templates.view'), async (_req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const { rows } = await pool.query(`
+      SELECT t.*,
+        (SELECT COUNT(*)::int FROM clients c WHERE c.template_id = t.id) AS usage_count
+      FROM invitation_templates t
+      ORDER BY t.is_featured DESC, t.status = 'published' DESC, t.name ASC
+    `);
+    res.json({
+      templates: rows.map((row) => ({
+        ...row,
+        has_files: templateHasFiles(row.slug),
+        thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, row.slug)
+      }))
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/invitation-templates/sync-disk', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const result = await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR, { force: true });
+    await writeAuditLog(req.admin.id, 'invitation_templates_synced_from_disk', {
+      addedCount: result.added.length,
+      wiredCount: result.wired.length,
+      totalOnDisk: result.totalOnDisk
+    });
+    res.json({
+      message: result.added.length
+        ? `${result.added.length} template baru berhasil dideteksi dan dipublikasikan.`
+        : 'Semua folder template sudah tersinkronisasi.',
+      ...result
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/invitation-templates/catalog-sync', requireTemplateManageOrSyncKey, async (_req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const slugs = listTemplateSlugsOnDisk(FRONTEND_TEMPLATES_DIR);
+    res.json({ slugs, total: slugs.length });
+  } catch (error) { next(error); }
+});
+
+app.post(
+  '/api/invitation-templates/import-bundle',
+  express.json({ limit: '25mb' }),
+  requireTemplateManageOrSyncKey,
+  async (req, res, next) => {
+    try {
+      const result = await importTemplateBundle(FRONTEND_TEMPLATES_DIR, req.body);
+      if (req.admin?.id) {
+        await writeAuditLog(req.admin.id, 'invitation_template_bundle_imported', {
+          slug: result.template?.slug,
+          filesWritten: result.filesWritten
+        });
+      }
+      res.status(201).json({
+        message: 'Bundle template berhasil dipasang ke folder templates dan langsung aktif.',
+        ...result
+      });
+    } catch (error) {
+      if (error.status) return res.status(error.status).json({ message: error.message });
+      next(error);
+    }
+  }
+);
+
+app.get('/api/invitation-templates/:slug/export-bundle', requireTemplateManageOrSyncKey, async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const bundle = exportTemplateBundle(FRONTEND_TEMPLATES_DIR, slug);
+    if (!bundle) return res.status(404).json({ message: 'Folder template tidak ditemukan di disk.' });
+    res.json(bundle);
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/invitation-templates/:slug/design', requireAuth, requirePermission('templates.view'), async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const { rows } = await pool.query('SELECT id, name, slug, design_data FROM invitation_templates WHERE slug = $1', [slug]);
+    if (!rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
+    return res.json({ design: rows[0].design_data || {}, template: { id: rows[0].id, name: rows[0].name, slug: rows[0].slug } });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/invitation-templates/:slug/design', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const design = req.body?.design;
+    const label = String(req.body?.label || 'Simpan template').trim();
+    const serialized = JSON.stringify(design);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !design || Array.isArray(design) || serialized.length > 5_500_000) {
+      return res.status(400).json({ message: 'Data desain tidak valid atau terlalu besar.' });
+    }
+    const { rows } = await pool.query(
+      'UPDATE invitation_templates SET design_data = $1::jsonb, updated_at = NOW() WHERE slug = $2 RETURNING id, slug',
+      [serialized, slug]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
+    await saveDesignRevision({ scope: 'template', templateId: rows[0].id, savedBy: req.admin.id, label, designJson: serialized });
+    await writeAuditLog(req.admin.id, 'invitation_template_design_updated', { slug });
+    return res.json({ message: 'Desain master template tersimpan.' });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/invitation-templates/:slug/revisions', requireAuth, requirePermission('templates.view'), async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const { rows } = await pool.query(`
+      SELECT r.id, r.label, r.created_at, a.display_name AS saved_by_name
+      FROM design_revisions r
+      JOIN invitation_templates t ON t.id = r.template_id
+      LEFT JOIN admins a ON a.id = r.saved_by
+      WHERE r.scope = 'template' AND t.slug = $1
+      ORDER BY r.created_at DESC LIMIT 20
+    `, [slug]);
+    res.json({ revisions: rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/invitation-templates/:slug/revisions/:revId/restore', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const revId = Number(req.params.revId);
+    if (!Number.isInteger(revId)) return res.status(400).json({ message: 'ID revisi tidak valid.' });
+    const rev = await pool.query(`
+      SELECT r.design_data, t.id AS template_id
+      FROM design_revisions r
+      JOIN invitation_templates t ON t.id = r.template_id
+      WHERE r.id = $1 AND r.scope = 'template' AND t.slug = $2
+    `, [revId, slug]);
+    if (!rev.rows[0]) return res.status(404).json({ message: 'Revisi tidak ditemukan.' });
+    await pool.query('UPDATE invitation_templates SET design_data = $1::jsonb, updated_at = NOW() WHERE id = $2', [JSON.stringify(rev.rows[0].design_data), rev.rows[0].template_id]);
+    res.json({ design: rev.rows[0].design_data, message: 'Versi desain dipulihkan.' });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/invitation-templates', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const template = validateInvitationTemplate(req.body);
+    if (!template) return res.status(400).json({ message: 'Informasi template tidak valid.' });
+    const { rows } = await pool.query(`
+      INSERT INTO invitation_templates (template_key, name, slug, category, description, primary_color, accent_color, font_pair, base_price, status, is_featured)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *
+    `, [template.templateKey, template.name, template.slug, template.category, template.description, template.primaryColor, template.accentColor, template.fontPair, template.basePrice, template.status, template.isFeatured]);
+    await writeAuditLog(req.admin.id, 'invitation_template_created', { templateKey: template.templateKey });
+    res.status(201).json({ template: { ...rows[0], has_files: templateHasFiles(rows[0].slug) } });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Template key atau slug sudah digunakan.' });
+    next(error);
+  }
+});
+
+app.patch('/api/invitation-templates/:id', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id); const template = validateInvitationTemplate(req.body);
+    if (!Number.isInteger(id) || !template) return res.status(400).json({ message: 'Informasi template tidak valid.' });
+    const { rows } = await pool.query(`
+      UPDATE invitation_templates SET template_key=$1, name=$2, slug=$3, category=$4, description=$5, primary_color=$6, accent_color=$7, font_pair=$8, base_price=$9, status=$10, is_featured=$11, updated_at=NOW()
+      WHERE id=$12 RETURNING *
+    `, [template.templateKey, template.name, template.slug, template.category, template.description, template.primaryColor, template.accentColor, template.fontPair, template.basePrice, template.status, template.isFeatured, id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'invitation_template_updated', { templateKey: template.templateKey });
+    res.json({ template: { ...rows[0], has_files: templateHasFiles(rows[0].slug) } });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Template key atau slug sudah digunakan.' });
+    next(error);
+  }
+});
+
+app.delete('/api/invitation-templates/:id', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'Invalid template id.' });
+    const { rows } = await pool.query('DELETE FROM invitation_templates WHERE id = $1 RETURNING template_key', [id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'invitation_template_deleted', { templateKey: rows[0].template_key });
+    res.status(204).end();
+  } catch (error) {
+    if (error.code === '23503') return res.status(409).json({ message: 'Template sedang digunakan oleh workspace klien aktif dan tidak dapat dihapus.' });
+    next(error);
+  }
+});
+
+// =============================================================================
+// SELLER DASHBOARD, RESELLER CATALOG & STOREFRONT
+// =============================================================================
+app.get('/api/seller/overview', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const [clientStats, invoiceStats, activity, revenueHistory] = await Promise.all([
+      pool.query(`
+        SELECT COUNT(*)::int AS clients,
+          COALESCE(SUM(revenue), 0)::float AS revenue,
+          COUNT(*) FILTER (WHERE status = 'active' AND deadline BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '7 days')::int AS upcoming_deadlines,
+          (SELECT COUNT(*)::int FROM client_template_workspaces w WHERE w.seller_id = $1 AND w.is_published = TRUE) AS published_invitations
+        FROM clients WHERE seller_id = $1
+      `, [req.admin.id]),
+      pool.query(`SELECT COUNT(*)::int AS invoices, COUNT(*) FILTER (WHERE i.status IN ('draft', 'sent', 'overdue'))::int AS open_invoices FROM invoices i JOIN clients c ON c.id = i.client_id WHERE c.seller_id = $1`, [req.admin.id]),
+      pool.query(`SELECT action, created_at FROM audit_logs WHERE admin_id = $1 ORDER BY created_at DESC LIMIT 6`, [req.admin.id]),
+      pool.query(`
+        SELECT COALESCE(i.paid_at, i.created_at) AS earned_at, i.amount, i.currency
+        FROM invoices i
+        JOIN clients c ON c.id = i.client_id
+        WHERE c.seller_id = $1
+          AND i.status = 'paid'
+          AND COALESCE(i.paid_at, i.created_at) >= CURRENT_DATE - INTERVAL '6 months'
+        ORDER BY earned_at ASC
+      `, [req.admin.id])
+    ]);
+    res.json({ stats: { ...clientStats.rows[0], ...invoiceStats.rows[0] }, recentActivity: activity.rows, revenueHistory: revenueHistory.rows });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const [sellerRow, templates] = await Promise.all([
+      pool.query(`
+        SELECT seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
+          brand_color, accent_color, hero_title, about_text, instagram_handle, office_address,
+          logo_url, self_edit_price_delta::float AS self_edit_price_delta,
+          COALESCE(payment_config, '{}'::jsonb) AS payment_config
+        FROM sellers WHERE admin_id = $1
+      `, [req.admin.id]),
+      pool.query(`
+        SELECT t.id, t.template_key, t.name, t.slug, t.category, t.description, t.primary_color, t.accent_color, t.font_pair,
+          t.base_price::float AS base_price, t.is_featured,
+          COALESCE(cat.is_enabled, TRUE) AS is_enabled,
+          COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
+          cat.self_edit_price::float AS custom_self_edit_price,
+          COALESCE(cat.custom_name, '') AS custom_name,
+          COALESCE(cat.custom_description, '') AS custom_description,
+          COALESCE(cat.display_order, 0) AS display_order,
+          (SELECT COUNT(*)::int FROM clients c WHERE c.seller_id = $1 AND c.template_id = t.id) AS seller_usage_count
+        FROM invitation_templates t
+        LEFT JOIN seller_template_catalog cat ON cat.template_id = t.id AND cat.seller_id = $1
+        WHERE t.status = 'published'
+        ORDER BY COALESCE(cat.display_order, 0) ASC, t.is_featured DESC, t.name ASC
+      `, [req.admin.id])
+    ]);
+    const delta = Number(sellerRow.rows[0]?.self_edit_price_delta ?? 50000);
+    res.json({
+      storefront: sellerRow.rows[0] || null,
+      templates: templates.rows.map((t) => {
+        const sellingPrice = Number(t.selling_price || 0);
+        const selfEditPrice = t.custom_self_edit_price !== null && t.custom_self_edit_price !== undefined
+          ? Number(t.custom_self_edit_price)
+          : Math.max(0, sellingPrice + delta);
+        return {
+          ...t,
+          self_edit_price: selfEditPrice,
+          has_files: templateHasFiles(t.slug),
+          thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
+        };
+      })
+    });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const templateId = Number(req.params.templateId);
+    const isEnabled = Boolean(req.body?.isEnabled);
+    const sellingPrice = Number(req.body?.sellingPrice);
+    const hasSelfEditPrice = req.body?.selfEditPrice !== undefined && req.body?.selfEditPrice !== '' && req.body?.selfEditPrice !== null;
+    const selfEditPrice = hasSelfEditPrice ? Number(req.body.selfEditPrice) : null;
+    const customName = String(req.body?.customName || '').trim().slice(0, 160);
+    const customDescription = String(req.body?.customDescription || '').trim().slice(0, 500);
+    const displayOrder = Number.isInteger(Number(req.body?.displayOrder)) ? Number(req.body.displayOrder) : 0;
+
+    if (!Number.isInteger(templateId) || !Number.isFinite(sellingPrice) || sellingPrice < 0
+      || (selfEditPrice !== null && (!Number.isFinite(selfEditPrice) || selfEditPrice < 0))) {
+      return res.status(400).json({ message: 'Pengaturan katalog template tidak valid.' });
+    }
+    const exists = await pool.query('SELECT id FROM invitation_templates WHERE id = $1 AND status = $2', [templateId, 'published']);
+    if (!exists.rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
+
+    const { rows } = await pool.query(`
+      INSERT INTO seller_template_catalog (seller_id, template_id, is_enabled, selling_price, self_edit_price, custom_name, custom_description, display_order)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      ON CONFLICT (seller_id, template_id) DO UPDATE SET
+        is_enabled = EXCLUDED.is_enabled,
+        selling_price = EXCLUDED.selling_price,
+        self_edit_price = EXCLUDED.self_edit_price,
+        custom_name = EXCLUDED.custom_name,
+        custom_description = EXCLUDED.custom_description,
+        display_order = EXCLUDED.display_order,
+        updated_at = NOW()
+      RETURNING *
+    `, [req.admin.id, templateId, isEnabled, sellingPrice, selfEditPrice, customName || null, customDescription || null, displayOrder]);
+
+    await writeAuditLog(req.admin.id, 'seller_catalog_updated', { templateId, isEnabled, sellingPrice, selfEditPrice });
+    res.json({ catalogItem: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const whatsappNumber = String(req.body?.whatsappNumber || '').replace(/\D/g, '').slice(0, 25);
+    const normalizedWa = whatsappNumber.startsWith('0') ? `62${whatsappNumber.slice(1)}` : whatsappNumber;
+    const brandTagline = String(req.body?.brandTagline || '').trim().slice(0, 240);
+    const brandColor = /^#[0-9a-f]{6}$/i.test(String(req.body?.brandColor || '').trim()) ? String(req.body.brandColor).trim() : '#1c1917';
+    const accentColor = /^#[0-9a-f]{6}$/i.test(String(req.body?.accentColor || '').trim()) ? String(req.body.accentColor).trim() : '#d4a84f';
+    const heroTitle = String(req.body?.heroTitle || '').trim().slice(0, 200);
+    const aboutText = String(req.body?.aboutText || '').trim().slice(0, 1200);
+    const instagramHandle = String(req.body?.instagramHandle || '').trim().replace(/^@+/, '').slice(0, 80);
+    const officeAddress = String(req.body?.officeAddress || '').trim().slice(0, 240);
+    const logoUrl = String(req.body?.logoUrl || '').trim().slice(0, 600);
+    const parsedDelta = Number(req.body?.selfEditPriceDelta ?? 50000);
+    const selfEditPriceDelta = Number.isFinite(parsedDelta) ? Math.max(-500000, Math.min(5000000, parsedDelta)) : 50000;
+    const rawPay = req.body?.paymentConfig && typeof req.body.paymentConfig === 'object' ? req.body.paymentConfig : {};
+    const paymentConfig = {
+      bank_name: String(rawPay.bank_name || '').trim().slice(0, 80),
+      bank_account_no: String(rawPay.bank_account_no || '').trim().slice(0, 60),
+      bank_account_name: String(rawPay.bank_account_name || '').trim().slice(0, 120),
+      qris_image_url: String(rawPay.qris_image_url || '').trim().slice(0, 600),
+      payment_note: String(rawPay.payment_note || '').trim().slice(0, 300)
+    };
+
+    const { rows } = await pool.query(`
+      UPDATE sellers
+      SET whatsapp_number = $1, brand_tagline = $2, brand_color = $3, accent_color = $4,
+          hero_title = $5, about_text = $6, instagram_handle = $7, office_address = $8,
+          logo_url = $9, self_edit_price_delta = $10, payment_config = $11::jsonb, updated_at = NOW()
+      WHERE admin_id = $12
+      RETURNING seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
+        brand_color, accent_color, hero_title, about_text, instagram_handle, office_address,
+        logo_url, self_edit_price_delta::float AS self_edit_price_delta, payment_config
+    `, [
+      normalizedWa || null, brandTagline || null, brandColor, accentColor,
+      heroTitle || null, aboutText || null, instagramHandle || null, officeAddress || null,
+      logoUrl || null, selfEditPriceDelta, JSON.stringify(paymentConfig), req.admin.id
+    ]);
+    if (!rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'seller_storefront_updated');
+    res.json({ storefront: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/checkout-transactions', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT pt.id, pt.order_ref, pt.package_tier, pt.couple_names, pt.buyer_name, pt.buyer_phone,
+        pt.event_date, pt.notes, pt.base_amount::float AS base_amount, pt.tier_adjustment::float AS tier_adjustment,
+        pt.unique_code, pt.total_amount::float AS total_amount, pt.payment_method, pt.gateway_provider,
+        pt.payment_proof_name, (pt.payment_proof_base64 IS NOT NULL) AS has_proof,
+        pt.status, pt.expires_at, pt.paid_at, pt.created_client_id, pt.created_at,
+        t.name AS template_name, a.email AS client_email
+      FROM payment_transactions pt
+      JOIN invitation_templates t ON t.id = pt.template_id
+      LEFT JOIN admins a ON a.id = pt.client_admin_id
+      WHERE pt.seller_id = $1
+      ORDER BY (pt.status = 'awaiting_verification') DESC, (pt.status = 'pending') DESC, pt.created_at DESC
+      LIMIT 60
+    `, [req.admin.id]);
+    res.json({ transactions: rows });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/checkout-transactions/:id/proof', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const { rows } = await pool.query(
+      'SELECT payment_proof_base64, payment_proof_name FROM payment_transactions WHERE id = $1 AND seller_id = $2',
+      [id, req.admin.id]
+    );
+    if (!rows[0]?.payment_proof_base64) return res.status(404).json({ message: 'Bukti transfer belum diunggah.' });
+    res.json({ proof: rows[0].payment_proof_base64, name: rows[0].payment_proof_name });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/seller/checkout-transactions/:id/confirm', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID transaksi tidak valid.' });
+    await connection.query('BEGIN');
+    const txRes = await connection.query(
+      'SELECT * FROM payment_transactions WHERE id = $1 AND seller_id = $2 FOR UPDATE',
+      [id, req.admin.id]
+    );
+    const tx = txRes.rows[0];
+    if (!tx) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Transaksi tidak ditemukan.' }); }
+    const fulfilled = await fulfillPaidTransaction(connection, tx);
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'seller_confirmed_checkout_payment', { orderRef: tx.order_ref, clientId: fulfilled.client_id });
+    res.json({ message: `Pembayaran ${tx.order_ref} dikonfirmasi lunas! Undangan & akun klien otomatis aktif.`, fulfillment: fulfilled });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.post('/api/seller/checkout-transactions/:id/cancel', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const { rows } = await pool.query(
+      "UPDATE payment_transactions SET status = 'cancelled', updated_at = NOW() WHERE id = $1 AND seller_id = $2 AND status IN ('pending', 'awaiting_verification') RETURNING id, order_ref",
+      [id, req.admin.id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Transaksi tidak ditemukan atau tidak bisa dibatalkan.' });
+    res.json({ message: `Transaksi ${rows[0].order_ref} dibatalkan.` });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/storefront-orders', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT o.*, t.name AS template_name, t.slug AS template_slug
+      FROM storefront_orders o
+      LEFT JOIN invitation_templates t ON t.id = o.template_id
+      WHERE o.seller_id = $1
+      ORDER BY (o.status = 'new') DESC, o.created_at DESC
+      LIMIT 60
+    `, [req.admin.id]);
+    res.json({ orders: rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/seller/storefront-orders/:id/convert', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const orderId = Number(req.params.id);
+    if (!Number.isInteger(orderId)) return res.status(400).json({ message: 'ID pesanan tidak valid.' });
+    await connection.query('BEGIN');
+    const orderRes = await connection.query(`
+      SELECT o.*, t.name AS template_name, t.design_data
+      FROM storefront_orders o
+      LEFT JOIN invitation_templates t ON t.id = o.template_id
+      WHERE o.id = $1 AND o.seller_id = $2 FOR UPDATE OF o
+    `, [orderId, req.admin.id]);
+    const order = orderRes.rows[0];
+    if (!order) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Pesanan etalase tidak ditemukan.' }); }
+    if (order.status === 'converted' && order.converted_client_id) {
+      await connection.query('ROLLBACK');
+      return res.status(409).json({ message: 'Pesanan ini sudah dikonversi menjadi klien.' });
+    }
+
+    const clientCode = `ORD-${String(order.id).padStart(4, '0')}`;
+    const sellerRowId = req.sellerWorkspace?.seller_row_id || null;
+    const deadline = order.event_date || new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+    const insertedClient = await connection.query(`
+      INSERT INTO clients (
+        seller_id, seller_profile_id, client_code, company_name, contact_name, email, phone,
+        project_name, revenue, currency, deadline, status, payment_method, template_id
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'IDR',$10,'active','cash',$11)
+      RETURNING *
+    `, [
+      req.admin.id, sellerRowId, clientCode, order.couple_names, order.buyer_name,
+      order.buyer_email, order.buyer_phone, `Undangan — ${order.template_name || 'Custom'}`,
+      order.quoted_price || 0, deadline, order.template_id
+    ]);
+    const newClient = insertedClient.rows[0];
+    await connection.query('INSERT INTO client_wallets (client_id) VALUES ($1)', [newClient.id]);
+
+    if (order.template_id) {
+      const publicSlug = `${slugifyText(order.couple_names, 'undangan')}-${newClient.id}`;
+      await connection.query(`
+        INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, design_data, status)
+        VALUES ($1,$2,$3,$4,$5,$6::jsonb,'in_progress')
+      `, [newClient.id, req.admin.id, order.template_id, publicSlug, order.couple_names, JSON.stringify(order.design_data || {})]);
+    }
+
+    await connection.query(
+      "UPDATE storefront_orders SET status = 'converted', converted_client_id = $1, updated_at = NOW() WHERE id = $2",
+      [newClient.id, order.id]
+    );
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'storefront_order_converted', { orderId: order.id, clientId: newClient.id });
+    res.status(201).json({ client: newClient, message: `Pesanan #${order.id} diterima dan dibuatkan workspace klien!` });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.patch('/api/seller/storefront-orders/:id', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const orderId = Number(req.params.id);
+    const status = String(req.body?.status || '');
+    if (!Number.isInteger(orderId) || !['new', 'rejected'].includes(status)) {
+      return res.status(400).json({ message: 'Status pesanan tidak valid.' });
+    }
+    const { rows } = await pool.query(
+      'UPDATE storefront_orders SET status = $1, updated_at = NOW() WHERE id = $2 AND seller_id = $3 RETURNING *',
+      [status, orderId, req.admin.id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Pesanan tidak ditemukan.' });
+    res.json({ order: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-templates', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const { rows } = await pool.query(`
+      SELECT t.id, t.template_key,
+        COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
+        t.slug, t.category,
+        COALESCE(cat.selling_price, t.base_price)::float AS selling_price
+      FROM invitation_templates t
+      LEFT JOIN seller_template_catalog cat ON cat.template_id = t.id AND cat.seller_id = $1
+      WHERE t.status = 'published' AND COALESCE(cat.is_enabled, TRUE) = TRUE
+      ORDER BY COALESCE(cat.display_order, 0) ASC, t.is_featured DESC, t.name ASC
+    `, [req.admin.id]);
+    res.json({ templates: rows });
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// CLIENT WORKSPACES, PUBLISHING, REVISIONS, GUESTS & RSVPS
+// =============================================================================
+app.get('/api/client-workspace', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT c.id AS client_id, c.company_name, c.client_code, c.deadline, c.status AS client_status,
+        t.id AS template_id, t.name AS template_name, t.slug AS template_slug,
+        COALESCE(w.status, 'pending') AS workspace_status, w.updated_at AS workspace_updated_at,
+        w.public_slug, w.invitation_title, COALESCE(w.is_published, FALSE) AS is_published,
+        COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit,
+        w.published_at, COALESCE(w.view_count, 0)::int AS view_count,
+        (SELECT COUNT(*)::int FROM invitation_guests g WHERE g.client_id = c.id) AS guest_count,
+        (SELECT COUNT(*)::int FROM invitation_rsvps r WHERE r.client_id = c.id) AS rsvp_count
+      FROM clients c
+      JOIN invitation_templates t ON t.id = c.template_id
+      LEFT JOIN client_template_workspaces w ON w.client_id = c.id
+      WHERE c.seller_id = $1
+      ORDER BY (COALESCE(w.status, 'pending') = 'completed') ASC, c.deadline NULLS LAST, c.created_at DESC
+    `, [req.admin.id]);
+    const tasks = rows.filter((row) => row.client_status !== 'completed' && row.workspace_status !== 'completed');
+    const completed = rows.filter((row) => row.client_status === 'completed' || row.workspace_status === 'completed');
+    res.json({ tasks, completed });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-workspace/:clientId/start', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+    const clientInfo = await pool.query(`
+      SELECT c.id, c.company_name, c.template_id, t.slug AS template_slug, t.name AS template_name, t.design_data
+      FROM clients c
+      JOIN invitation_templates t ON t.id = c.template_id
+      WHERE c.id = $1 AND c.seller_id = $2
+    `, [clientId, req.admin.id]);
+    const info = clientInfo.rows[0];
+    if (!info) return res.status(404).json({ message: 'Klien dengan template belum ditemukan.' });
+
+    const defaultSlug = `${slugifyText(info.company_name, 'undangan')}-${clientId}`;
+    await pool.query(`
+      INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, design_data, status)
+      VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'in_progress')
+      ON CONFLICT (client_id) DO UPDATE SET
+        template_id = EXCLUDED.template_id,
+        public_slug = COALESCE(client_template_workspaces.public_slug, EXCLUDED.public_slug),
+        invitation_title = COALESCE(client_template_workspaces.invitation_title, EXCLUDED.invitation_title),
+        status = 'in_progress',
+        completed_at = NULL,
+        updated_at = NOW()
+    `, [clientId, req.admin.id, info.template_id, defaultSlug, info.company_name, JSON.stringify(info.design_data || {})]);
+
+    const { rows } = await pool.query(`
+      SELECT w.client_id, w.status, w.public_slug, w.invitation_title, w.is_published,
+        c.company_name, t.name AS template_name, t.slug AS template_slug
+      FROM client_template_workspaces w
+      JOIN clients c ON c.id = w.client_id
+      JOIN invitation_templates t ON t.id = w.template_id
+      WHERE w.client_id = $1 AND w.seller_id = $2
+    `, [clientId, req.admin.id]);
+    await writeAuditLog(req.admin.id, 'client_workspace_started', { clientId });
+    res.status(201).json({ workspace: rows[0], editorPath: `templates/${rows[0].template_slug}/index.html?edit=1&clientId=${clientId}` });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-workspace/:clientId/meta', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+    const { rows } = await pool.query(`
+      SELECT w.client_id, w.public_slug, w.invitation_title, w.is_published, COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit, w.published_at, w.view_count,
+        w.status, w.asset_data, c.company_name, c.client_code,
+        t.name AS template_name, t.slug AS template_slug
+      FROM client_template_workspaces w
+      JOIN clients c ON c.id = w.client_id
+      JOIN invitation_templates t ON t.id = w.template_id
+      WHERE w.client_id = $1 AND w.seller_id = $2
+    `, [clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+    res.json({ workspace: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-workspace/:clientId/design', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const { rows } = await pool.query(`
+      SELECT w.design_data, w.public_slug, w.invitation_title, w.is_published, w.asset_data,
+        c.company_name, t.name AS template_name, t.slug AS template_slug
+      FROM client_template_workspaces w
+      JOIN clients c ON c.id = w.client_id
+      JOIN invitation_templates t ON t.id = w.template_id
+      WHERE w.client_id = $1 AND w.seller_id = $2 AND c.seller_id = $2
+    `, [clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+    res.json({
+      design: rows[0].design_data || {},
+      meta: {
+        client_id: clientId,
+        company_name: rows[0].company_name,
+        public_slug: rows[0].public_slug,
+        invitation_title: rows[0].invitation_title || rows[0].company_name,
+        is_published: rows[0].is_published,
+        template_name: rows[0].template_name,
+        template_slug: rows[0].template_slug,
+        assets: rows[0].asset_data || {}
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-workspace/:clientId/design', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const serialized = JSON.stringify(req.body?.design);
+    const label = String(req.body?.label || 'Simpan desain').trim();
+    if (!Number.isInteger(clientId) || !serialized || Array.isArray(req.body?.design) || serialized.length > 5_500_000) {
+      return res.status(400).json({ message: 'Data desain tidak valid atau terlalu besar.' });
+    }
+    const { rows } = await pool.query(`
+      UPDATE client_template_workspaces w
+      SET design_data = $1::jsonb, updated_at = NOW()
+      FROM clients c
+      WHERE w.client_id = $2 AND w.seller_id = $3 AND c.id = w.client_id AND c.seller_id = $3
+      RETURNING w.client_id
+    `, [serialized, clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+    if (!req.body?.silent) {
+      await saveDesignRevision({ scope: 'workspace', clientId, savedBy: req.admin.id, label, designJson: serialized });
+    }
+    await writeAuditLog(req.admin.id, 'client_workspace_design_updated', { clientId });
+    res.json({ message: 'Desain klien tersimpan.' });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-workspace/:clientId/publish', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const rawSlug = String(req.body?.publicSlug || '').trim().toLowerCase();
+    const publicSlug = slugifyText(rawSlug, `undangan-${clientId}`);
+    const invitationTitle = String(req.body?.invitationTitle || '').trim().slice(0, 180);
+    const isPublished = Boolean(req.body?.isPublished);
+
+    if (!Number.isInteger(clientId) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(publicSlug)) {
+      return res.status(400).json({ message: 'Slug publik hanya boleh huruf kecil, angka, dan tanda hubung (-).' });
+    }
+
+    const { rows } = await pool.query(`
+      UPDATE client_template_workspaces w
+      SET public_slug = $1,
+          invitation_title = COALESCE(NULLIF($2, ''), w.invitation_title),
+          is_published = $3,
+          published_at = CASE WHEN $3 THEN COALESCE(w.published_at, NOW()) ELSE w.published_at END,
+          updated_at = NOW()
+      FROM invitation_templates t
+      WHERE w.client_id = $4 AND w.seller_id = $5 AND t.id = w.template_id
+      RETURNING w.client_id, w.public_slug, w.invitation_title, w.is_published, w.published_at, t.slug AS template_slug
+    `, [publicSlug, invitationTitle, isPublished, clientId, req.admin.id]);
+
+    if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'client_workspace_published', { clientId, publicSlug, isPublished });
+    res.json({
+      workspace: rows[0],
+      publicPath: `templates/${rows[0].template_slug}/index.html?invitation=${encodeURIComponent(rows[0].public_slug)}`
+    });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Slug undangan ini sudah dipakai undangan lain. Pilih nama slug lain.' });
+    next(error);
+  }
+});
+
+app.get('/api/client-workspace/:clientId/revisions', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const { rows } = await pool.query(`
+      SELECT r.id, r.label, r.created_at, a.display_name AS saved_by_name
+      FROM design_revisions r
+      JOIN client_template_workspaces w ON w.client_id = r.client_id
+      LEFT JOIN admins a ON a.id = r.saved_by
+      WHERE r.scope = 'workspace' AND r.client_id = $1 AND w.seller_id = $2
+      ORDER BY r.created_at DESC LIMIT 20
+    `, [clientId, req.admin.id]);
+    res.json({ revisions: rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-workspace/:clientId/revisions/:revId/restore', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const revId = Number(req.params.revId);
+    if (!Number.isInteger(clientId) || !Number.isInteger(revId)) return res.status(400).json({ message: 'Parameter revisi tidak valid.' });
+    const rev = await pool.query(`
+      SELECT r.design_data
+      FROM design_revisions r
+      JOIN client_template_workspaces w ON w.client_id = r.client_id
+      WHERE r.id = $1 AND r.scope = 'workspace' AND r.client_id = $2 AND w.seller_id = $3
+    `, [revId, clientId, req.admin.id]);
+    if (!rev.rows[0]) return res.status(404).json({ message: 'Revisi tidak ditemukan.' });
+    await pool.query(
+      'UPDATE client_template_workspaces SET design_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2 AND seller_id = $3',
+      [JSON.stringify(rev.rows[0].design_data), clientId, req.admin.id]
+    );
+    res.json({ design: rev.rows[0].design_data, message: 'Versi desain klien dipulihkan.' });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-workspace/:clientId/assets', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+    const { rows } = await pool.query(
+      'SELECT asset_data FROM client_template_workspaces WHERE client_id = $1 AND seller_id = $2',
+      [clientId, req.admin.id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+    res.json({ assets: rows[0].asset_data || {} });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-workspace/:clientId/assets', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const hasPreset = req.body?.backsoundPreset !== undefined;
+    const presetId = hasPreset && req.body.backsoundPreset ? String(req.body.backsoundPreset).trim() : null;
+    if (presetId && !MUSIC_LIBRARY_MAP.has(presetId)) {
+      return res.status(400).json({ message: 'Musik perpustakaan tidak ditemukan.' });
+    }
+    const backsoundUploadId = (req.body?.backsoundUploadId === null || req.body?.backsoundUploadId === undefined || presetId)
+      ? null
+      : Number(req.body.backsoundUploadId);
+    if (!Number.isInteger(clientId) || (backsoundUploadId !== null && !Number.isInteger(backsoundUploadId))) {
+      return res.status(400).json({ message: 'Data backsound tidak valid.' });
+    }
+    if (backsoundUploadId !== null) {
+      const upload = await pool.query(
+        "SELECT id FROM workspace_uploads WHERE id = $1 AND seller_id = $2 AND client_id = $3 AND file_type = 'music'",
+        [backsoundUploadId, req.admin.id, clientId]
+      );
+      if (!upload.rows[0]) return res.status(404).json({ message: 'File musik tidak ditemukan pada workspace klien ini.' });
+    }
+    const current = await pool.query(
+      'SELECT asset_data FROM client_template_workspaces WHERE client_id = $1 AND seller_id = $2',
+      [clientId, req.admin.id]
+    );
+    if (!current.rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+    const nextAssets = { ...(current.rows[0].asset_data || {}) };
+    if (presetId) {
+      nextAssets.backsound_preset = presetId;
+      delete nextAssets.backsound_upload_id;
+    } else if (backsoundUploadId !== null) {
+      nextAssets.backsound_upload_id = backsoundUploadId;
+      delete nextAssets.backsound_preset;
+    } else {
+      delete nextAssets.backsound_upload_id;
+      delete nextAssets.backsound_preset;
+    }
+    const { rows } = await pool.query(
+      'UPDATE client_template_workspaces SET asset_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2 AND seller_id = $3 RETURNING asset_data',
+      [JSON.stringify(nextAssets), clientId, req.admin.id]
+    );
+    await writeAuditLog(req.admin.id, 'workspace_backsound_updated', { clientId, uploadId: backsoundUploadId, presetId });
+    res.json({ assets: rows[0].asset_data });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/client-workspace/:clientId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const hasStatus = req.body?.status !== undefined;
+    const hasAllowClientEdit = typeof req.body?.allowClientEdit === 'boolean';
+    const status = hasStatus ? String(req.body.status || '') : null;
+    if (!Number.isInteger(clientId) || (!hasStatus && !hasAllowClientEdit) || (hasStatus && !['completed', 'in_progress'].includes(status))) {
+      return res.status(400).json({ message: 'Pembaruan workspace tidak valid.' });
+    }
+
+    if (hasAllowClientEdit) {
+      const clientInfo = await pool.query(`
+        SELECT c.id, c.company_name, c.template_id, t.design_data
+        FROM clients c
+        JOIN invitation_templates t ON t.id = c.template_id
+        WHERE c.id = $1 AND c.seller_id = $2
+      `, [clientId, req.admin.id]);
+      if (!clientInfo.rows[0]) return res.status(404).json({ message: 'Klien dengan template belum ditemukan.' });
+      const info = clientInfo.rows[0];
+      const defaultSlug = `${slugifyText(info.company_name, 'undangan')}-${clientId}`;
+      await pool.query(`
+        INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, design_data, allow_client_edit, status)
+        VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, 'in_progress')
+        ON CONFLICT (client_id) DO UPDATE SET
+          allow_client_edit = EXCLUDED.allow_client_edit,
+          updated_at = NOW()
+      `, [clientId, req.admin.id, info.template_id, defaultSlug, info.company_name, JSON.stringify(info.design_data || {}), req.body.allowClientEdit]);
+      await writeAuditLog(req.admin.id, 'client_workspace_self_edit_toggled', { clientId, allowClientEdit: req.body.allowClientEdit });
+    }
+
+    if (hasStatus) {
+      const { rows } = await pool.query(`
+        UPDATE client_template_workspaces
+        SET status = $1,
+            completed_at = CASE WHEN $1 = 'completed' THEN NOW() ELSE NULL END,
+            updated_at = NOW()
+        WHERE client_id = $2 AND seller_id = $3
+        RETURNING client_id, status, allow_client_edit
+      `, [status, clientId, req.admin.id]);
+      if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
+      await writeAuditLog(req.admin.id, status === 'completed' ? 'client_workspace_completed' : 'client_workspace_reopened', { clientId });
+      return res.json({ workspace: rows[0], message: status === 'completed' ? 'Tugas klien ditandai selesai.' : 'Workspace dibuka kembali.' });
+    }
+
+    const updated = await pool.query(
+      'SELECT client_id, status, allow_client_edit FROM client_template_workspaces WHERE client_id = $1 AND seller_id = $2',
+      [clientId, req.admin.id]
+    );
+    return res.json({
+      workspace: updated.rows[0],
+      message: req.body.allowClientEdit ? 'Klien kini diizinkan mengedit desain undangannya sendiri.' : 'Akses edit mandiri klien dinonaktifkan.'
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-workspace/:clientId/guests', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const owner = await pool.query(`
+      SELECT c.id, c.company_name, c.template_id, COALESCE(w.share_config, '{}'::jsonb) AS share_config
+      FROM clients c
+      LEFT JOIN client_template_workspaces w ON w.client_id = c.id
+      WHERE c.id = $1 AND c.seller_id = $2
+    `, [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan.' });
+    const [guests, rsvps] = await Promise.all([
+      pool.query('SELECT id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, checkin_code, checked_in_at, checked_in_pax, notes, created_at FROM invitation_guests WHERE client_id = $1 ORDER BY created_at DESC', [clientId]),
+      pool.query('SELECT id, guest_name, attendance, guest_count, message, created_at FROM invitation_rsvps WHERE client_id = $1 ORDER BY created_at DESC', [clientId])
+    ]);
+    res.json({ guests: guests.rows, rsvps: rsvps.rows, shareConfig: owner.rows[0].share_config || {} });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/client-workspace/:clientId/share-config', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const owner = await pool.query('SELECT id, seller_id, company_name, template_id FROM clients WHERE id = $1 AND seller_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan.' });
+    if (!owner.rows[0].template_id) return res.status(400).json({ message: 'Klien belum memiliki template.' });
+    const shareConfig = sanitizeShareConfig(req.body || {});
+    const saved = await saveClientShareConfig(owner.rows[0], shareConfig);
+    await writeAuditLog(req.admin.id, 'workspace_share_config_updated', { clientId });
+    res.json({ shareConfig: saved.share_config, publicSlug: saved.public_slug });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/client-workspace/:clientId/guests/checkin', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+    const owner = await pool.query('SELECT id FROM clients WHERE id = $1 AND seller_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan.' });
+    const result = await processGuestCheckin(clientId, req.body || {});
+    res.json(result);
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ message: error.message });
+    next(error);
+  }
+});
+
+app.post('/api/client-workspace/:clientId/guests/bulk', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+    const owner = await pool.query('SELECT id FROM clients WHERE id = $1 AND seller_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan.' });
+    const result = await bulkInsertGuests(clientId, req.admin.id, req.body?.guests);
+    await writeAuditLog(req.admin.id, 'workspace_guests_bulk_imported', { clientId, insertedCount: result.insertedCount, skippedCount: result.skippedCount });
+    res.status(201).json(result);
+  } catch (error) {
+    if (error.status) return res.status(error.status).json({ message: error.message });
+    next(error);
+  }
+});
+
+app.post('/api/client-workspace/:clientId/guests', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const salutation = String(req.body?.salutation || 'Bapak/Ibu/Saudara/i').trim().slice(0, 40) || 'Bapak/Ibu/Saudara/i';
+    const guestName = String(req.body?.guestName || '').trim();
+    const guestGroup = String(req.body?.guestGroup || 'Umum').trim() || 'Umum';
+    const phone = normalizePhoneDigits(req.body?.phone);
+    const maxPax = Number(req.body?.maxPax ?? 2);
+    const notes = String(req.body?.notes || '').trim().slice(0, 200);
+    if (!Number.isInteger(clientId) || !guestName || guestName.length > 160 || !Number.isInteger(maxPax) || maxPax < 1 || maxPax > 20) {
+      return res.status(400).json({ message: 'Data tamu tidak valid.' });
+    }
+    const owner = await pool.query('SELECT id FROM clients WHERE id = $1 AND seller_id = $2', [clientId, req.admin.id]);
+    if (!owner.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan.' });
+    const checkinCode = generateCheckinCode(clientId);
+    const { rows } = await pool.query(`
+      INSERT INTO invitation_guests (client_id, seller_id, salutation, guest_name, guest_group, phone, max_pax, checkin_code, notes)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      RETURNING id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, checkin_code, checked_in_at, checked_in_pax, notes, created_at
+    `, [clientId, req.admin.id, salutation, guestName, guestGroup.slice(0, 80), phone, maxPax, checkinCode, notes]);
+    res.status(201).json({ guest: rows[0] });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Nama tamu sudah ada.' });
+    next(error);
+  }
+});
+
+app.patch('/api/client-workspace/:clientId/guests/:guestId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const guestId = Number(req.params.guestId);
+    const sentStatus = req.body?.sentStatus;
+    if (!Number.isInteger(clientId) || !Number.isInteger(guestId) || !['pending', 'sent'].includes(sentStatus)) {
+      return res.status(400).json({ message: 'Status kirim tamu tidak valid.' });
+    }
+    const { rows } = await pool.query(`
+      UPDATE invitation_guests
+      SET sent_status = $1,
+          sent_at = CASE WHEN $1 = 'sent' THEN NOW() ELSE NULL END
+      WHERE id = $2 AND client_id = $3 AND seller_id = $4
+      RETURNING id, salutation, guest_name, guest_group, phone, max_pax, sent_status, sent_at, notes
+    `, [sentStatus, guestId, clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Tamu tidak ditemukan.' });
+    res.json({ guest: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/client-workspace/:clientId/guests/:guestId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const guestId = Number(req.params.guestId);
+    const { rows } = await pool.query(
+      'DELETE FROM invitation_guests WHERE id = $1 AND client_id = $2 AND seller_id = $3 RETURNING id',
+      [guestId, clientId, req.admin.id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'Tamu tidak ditemukan.' });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/client-workspace/:clientId/rsvps/:rsvpId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const rsvpId = Number(req.params.rsvpId);
+    const { rows } = await pool.query(`
+      DELETE FROM invitation_rsvps r
+      USING clients c
+      WHERE r.id = $1 AND r.client_id = $2 AND c.id = r.client_id AND c.seller_id = $3
+      RETURNING r.id
+    `, [rsvpId, clientId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'RSVP tidak ditemukan.' });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// WORKSPACE UPLOADS
+// =============================================================================
+const workspaceUploadMimeTypes = {
+  image: new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']),
+  music: new Set(['audio/mpeg', 'audio/mp3', 'audio/ogg', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/aac'])
+};
+
+function parseWorkspaceUpload(input) {
+  const clientId = Number(input.clientId);
+  const fileType = String(input.fileType || '').trim();
+  const originalName = String(input.originalName || '').trim().replace(/[\r\n\\/]/g, '_');
+  const mimeType = String(input.mimeType || '').trim().toLowerCase();
+  const base64 = String(input.contentBase64 || '').trim();
+  const validBase64 = base64.length > 0 && base64.length % 4 === 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(base64);
+  if (!Number.isInteger(clientId) || !workspaceUploadMimeTypes[fileType]?.has(mimeType) || !originalName || originalName.length > 255 || !validBase64) return null;
+  const fileData = Buffer.from(base64, 'base64');
+  if (!fileData.length || fileData.length > 3 * 1024 * 1024) return null;
+  return { clientId, fileType, originalName, mimeType, fileData };
+}
+
+app.get('/api/workspace-uploads', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const clientId = req.query.clientId === undefined ? null : Number(req.query.clientId);
+    if (clientId !== null && !Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+    const { rows } = await pool.query(`
+      SELECT u.id, u.client_id, c.company_name AS client_name, c.client_code, u.file_type,
+        u.original_name, u.mime_type, u.byte_size, u.created_at
+      FROM workspace_uploads u
+      JOIN clients c ON c.id = u.client_id AND c.seller_id = u.seller_id
+      WHERE u.seller_id = $1 AND ($2::int IS NULL OR u.client_id = $2)
+      ORDER BY u.created_at DESC
+    `, [req.admin.id, clientId]);
+    res.json({ uploads: rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/workspace-uploads', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const upload = parseWorkspaceUpload(req.body || {});
+    if (!upload) return res.status(400).json({ message: 'File tidak valid. Gunakan gambar atau musik hingga 3 MB.' });
+    const client = await pool.query('SELECT id, company_name FROM clients WHERE id = $1 AND seller_id = $2', [upload.clientId, req.admin.id]);
+    if (!client.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan pada workspace Anda.' });
+    const { rows } = await pool.query(`
+      INSERT INTO workspace_uploads (seller_id, client_id, file_type, original_name, mime_type, byte_size, file_data)
+      VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id, client_id, file_type, original_name, mime_type, byte_size, created_at
+    `, [req.admin.id, upload.clientId, upload.fileType, upload.originalName, upload.mimeType, upload.fileData.length, upload.fileData]);
+    await writeAuditLog(req.admin.id, 'workspace_file_uploaded', { uploadId: rows[0].id, clientId: upload.clientId, fileType: upload.fileType });
+    res.status(201).json({ upload: { ...rows[0], client_name: client.rows[0].company_name } });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/workspace-uploads/:id/download', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const uploadId = Number(req.params.id);
+    if (!Number.isInteger(uploadId)) return res.status(400).json({ message: 'ID file tidak valid.' });
+    const { rows } = await pool.query(`
+      SELECT u.original_name, u.mime_type, u.file_data
+      FROM workspace_uploads u
+      JOIN clients c ON c.id = u.client_id AND c.seller_id = u.seller_id
+      WHERE u.id = $1 AND u.seller_id = $2
+    `, [uploadId, req.admin.id]);
+    const upload = rows[0];
+    if (!upload) return res.status(404).json({ message: 'File tidak ditemukan di workspace Anda.' });
+    const filename = upload.original_name.replace(/[\r\n"]/g, '_');
+    res.setHeader('Content-Type', upload.mime_type);
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    res.send(upload.file_data);
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/workspace-uploads/:id', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const uploadId = Number(req.params.id);
+    if (!Number.isInteger(uploadId)) return res.status(400).json({ message: 'ID file tidak valid.' });
+    const { rows } = await pool.query(
+      'DELETE FROM workspace_uploads WHERE id = $1 AND seller_id = $2 RETURNING id, client_id',
+      [uploadId, req.admin.id]
+    );
+    if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'workspace_file_deleted', { uploadId, clientId: rows[0].client_id });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// SELLER INVOICE DESIGN
+// =============================================================================
+function defaultInvoiceDesign(admin) {
+  return {
+    business_name: admin.display_name || admin.email || 'Orvia Invitation',
+    primary_color: '#1f2937',
+    accent_color: '#e6ff66',
+    footer_note: 'Terima kasih atas kepercayaan Anda.'
+  };
+}
+
+function parseInvoiceDesign(input) {
+  const businessName = String(input.businessName || '').trim();
+  const primaryColor = String(input.primaryColor || '').trim();
+  const accentColor = String(input.accentColor || '').trim();
+  const footerNote = String(input.footerNote || '').trim();
+  const color = /^#[0-9a-f]{6}$/i;
+  if (!businessName || businessName.length > 160 || !color.test(primaryColor) || !color.test(accentColor) || footerNote.length > 280) return null;
+  return { businessName, primaryColor, accentColor, footerNote: footerNote || 'Terima kasih atas kepercayaan Anda.' };
+}
+
+app.get('/api/invoice-design', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query('SELECT business_name, primary_color, accent_color, footer_note FROM seller_invoice_designs WHERE seller_id = $1', [req.admin.id]);
+    res.json({ design: rows[0] || defaultInvoiceDesign(req.admin) });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/invoice-design', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const design = parseInvoiceDesign(req.body);
+    if (!design) return res.status(400).json({ message: 'Desain invoice tidak valid.' });
+    const { rows } = await pool.query(`
+      INSERT INTO seller_invoice_designs (seller_id, business_name, primary_color, accent_color, footer_note)
+      VALUES ($1,$2,$3,$4,$5)
+      ON CONFLICT (seller_id) DO UPDATE SET business_name=EXCLUDED.business_name, primary_color=EXCLUDED.primary_color,
+        accent_color=EXCLUDED.accent_color, footer_note=EXCLUDED.footer_note, updated_at=NOW()
+      RETURNING business_name, primary_color, accent_color, footer_note
+    `, [req.admin.id, design.businessName, design.primaryColor, design.accentColor, design.footerNote]);
+    await writeAuditLog(req.admin.id, 'invoice_design_updated');
+    res.json({ design: rows[0] });
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// MASTER SELLER MANAGEMENT
+// =============================================================================
+function normalizeDomain(value) {
+  return String(value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
+
+function validateSeller(input) {
+  const sellerId = String(input.sellerId || '').trim().toUpperCase();
+  const sellerName = String(input.sellerName || '').trim();
+  const sellerEmail = String(input.sellerEmail || '').trim().toLowerCase();
+  const sellerDomain = normalizeDomain(input.sellerDomain);
+  const registered = input.registered || null;
+  const expiryDate = input.expiryDate || null;
+  const billingAmount = Number(input.billingAmount);
+  const revenueAmount = Number(input.revenueAmount || 0);
+  const billingCycle = String(input.billingCycle || 'yearly');
+  const billingCurrency = String(input.billingCurrency || 'IDR').toUpperCase();
+  const status = String(input.status || 'active');
+  if (!/^[A-Z0-9][A-Z0-9-]{1,48}$/.test(sellerId) || !sellerName || !/^\S+@\S+\.\S+$/.test(sellerEmail) || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(sellerDomain) || !registered || !Number.isFinite(billingAmount) || billingAmount < 0 || !Number.isFinite(revenueAmount) || revenueAmount < 0 || !['monthly', 'yearly'].includes(billingCycle) || !/^[A-Z]{3}$/.test(billingCurrency) || !['active', 'suspended', 'expired'].includes(status)) return null;
+  return { sellerId, sellerName, sellerEmail, sellerDomain, registered, expiryDate, billingAmount, revenueAmount, billingCycle, billingCurrency, status, notes: String(input.notes || '').trim() || null };
+}
+
+async function createLinkedSeller(client, adminId, displayName, email) {
+  const sellerCode = `SLR-${String(adminId).padStart(5, '0')}`;
+  let domain = normalizeDomain(email.split('@')[1] || '');
+  const duplicate = domain ? await client.query('SELECT id FROM sellers WHERE seller_domain = $1', [domain]) : { rowCount: 1 };
+  if (duplicate.rowCount) domain = `${sellerCode.toLowerCase()}.local`;
+  const { rows } = await client.query(`
+    INSERT INTO sellers (admin_id, seller_id, seller_name, seller_email, seller_domain, registered_on, billing_amount, revenue_amount, billing_cycle, billing_currency, status, notes)
+    VALUES ($1,$2,$3,$4,$5,CURRENT_DATE,0,0,'yearly','IDR','active','Created from User Management')
+    ON CONFLICT (admin_id) DO UPDATE SET seller_name = EXCLUDED.seller_name, seller_email = EXCLUDED.seller_email, updated_at = NOW()
+    RETURNING *
+  `, [adminId, sellerCode, displayName, email, domain]);
+  return rows[0];
+}
+
+app.get('/api/sellers', requireAuth, requirePermission('sellers.view'), async (_req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT s.id, s.admin_id, s.seller_id, s.seller_name, s.seller_email, s.seller_domain, s.whatsapp_number,
+        s.registered_on, s.expiry_date, s.billing_amount, s.revenue_amount, s.billing_cycle, s.billing_currency,
+        s.status, s.notes, s.created_at, s.updated_at, s.status AS effective_status,
+        (SELECT COUNT(*)::int FROM clients c WHERE c.seller_id = s.admin_id) AS client_count,
+        (SELECT COUNT(*)::int FROM client_template_workspaces w WHERE w.seller_id = s.admin_id AND w.is_published = TRUE) AS published_count,
+        COALESCE((SELECT SUM(c.revenue)::float FROM clients c WHERE c.seller_id = s.admin_id), 0) AS realized_client_revenue,
+        (SELECT id FROM seller_invoices i WHERE i.seller_row_id = s.id AND i.status IN ('draft', 'sent', 'overdue') ORDER BY i.issued_at DESC LIMIT 1) AS open_invoice_id
+      FROM sellers s ORDER BY s.created_at DESC
+    `);
+    res.json({ sellers: rows });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/sellers/:id/overview', requireAuth, requirePermission('sellers.view'), async (req, res, next) => {
+  try {
+    const sellerId = Number(req.params.id);
+    if (!Number.isInteger(sellerId)) return res.status(400).json({ message: 'Invalid seller id.' });
+    const sellerResult = await pool.query('SELECT s.*, s.status AS effective_status FROM sellers s WHERE s.id = $1', [sellerId]);
+    const seller = sellerResult.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Seller not found.' });
+    const invoices = await pool.query('SELECT id, invoice_number, amount, currency, expiry_date, days_remaining, issued_at, due_date, status FROM seller_invoices WHERE seller_row_id = $1 ORDER BY issued_at DESC', [sellerId]);
+    const invoiceStats = await pool.query(`SELECT COUNT(*)::int AS total, COALESCE(SUM(amount) FILTER (WHERE status = 'paid'), 0)::float AS paid_total, COUNT(*) FILTER (WHERE status IN ('draft', 'sent', 'overdue'))::int AS open_total FROM seller_invoices WHERE seller_row_id = $1`, [sellerId]);
+    res.json({ seller, invoices: invoices.rows, invoiceStats: invoiceStats.rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/sellers/:id/dashboard', requireAuth, requirePermission('sellers.view'), async (req, res, next) => {
+  try {
+    const sellerId = Number(req.params.id);
+    if (!Number.isInteger(sellerId)) return res.status(400).json({ message: 'Invalid seller id.' });
+    const sellerResult = await pool.query('SELECT s.*, s.status AS effective_status FROM sellers s WHERE s.id = $1', [sellerId]);
+    const seller = sellerResult.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Seller not found.' });
+    const [clientStats, clients, sellerInvoices] = await Promise.all([
+      seller.admin_id ? pool.query(`SELECT COUNT(*)::int AS clients, COALESCE(SUM(revenue), 0)::float AS project_revenue, COUNT(*) FILTER (WHERE status = 'active' AND deadline BETWEEN CURRENT_DATE AND CURRENT_DATE + INTERVAL '7 days')::int AS upcoming_deadlines FROM clients WHERE seller_id = $1`, [seller.admin_id]) : Promise.resolve({ rows: [{ clients: 0, project_revenue: 0, upcoming_deadlines: 0 }] }),
+      seller.admin_id ? pool.query(`SELECT c.company_name, COALESCE(t.name, c.project_name, 'Undangan') AS project_name, c.revenue, c.currency, c.deadline, c.status FROM clients c LEFT JOIN invitation_templates t ON t.id = c.template_id WHERE c.seller_id = $1 ORDER BY c.deadline NULLS LAST, c.created_at DESC LIMIT 8`, [seller.admin_id]) : Promise.resolve({ rows: [] }),
+      pool.query('SELECT invoice_number, amount, currency, status, expiry_date, due_date, issued_at FROM seller_invoices WHERE seller_row_id = $1 ORDER BY issued_at DESC LIMIT 6', [sellerId])
+    ]);
+    res.json({ seller, stats: clientStats.rows[0], clients: clients.rows, invoices: sellerInvoices.rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/sellers', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const seller = validateSeller(req.body);
+    const loginPassword = String(req.body.loginPassword || '');
+    if (!seller || loginPassword.length < 8) return res.status(400).json({ message: 'Seller details and a login password of at least 8 characters are required.' });
+    const role = await client.query("SELECT id FROM roles WHERE role_key = 'seller'");
+    if (!role.rows[0]) return res.status(500).json({ message: 'Seller role is not configured.' });
+    await client.query('BEGIN');
+    const passwordHash = await bcrypt.hash(loginPassword, 12);
+    const admin = await client.query('INSERT INTO admins (email, display_name, password_hash) VALUES ($1,$2,$3) RETURNING id', [seller.sellerEmail, seller.sellerName, passwordHash]);
+    await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1,$2)', [admin.rows[0].id, role.rows[0].id]);
+    const { rows } = await client.query(`
+      INSERT INTO sellers (admin_id, seller_id, seller_name, seller_email, seller_domain, registered_on, expiry_date, billing_amount, revenue_amount, billing_cycle, billing_currency, status, notes)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *
+    `, [admin.rows[0].id, seller.sellerId, seller.sellerName, seller.sellerEmail, seller.sellerDomain, seller.registered, seller.expiryDate, seller.billingAmount, seller.revenueAmount, seller.billingCycle, seller.billingCurrency, seller.status, seller.notes]);
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'seller_created', { sellerId: rows[0].seller_id });
+    res.status(201).json({ seller: rows[0] });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ message: 'Seller ID, email, or domain already exists.' });
+    next(error);
+  } finally { client.release(); }
+});
+
+app.patch('/api/sellers/:id', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    const seller = validateSeller(req.body);
+    if (!Number.isInteger(id) || !seller) return res.status(400).json({ message: 'Invalid seller details.' });
+    const loginPassword = String(req.body.loginPassword || '');
+    await client.query('BEGIN');
+    const { rows } = await client.query(`
+      UPDATE sellers SET seller_id=$1, seller_name=$2, seller_email=$3, seller_domain=$4, registered_on=$5, expiry_date=$6, billing_amount=$7, revenue_amount=$8, billing_cycle=$9, billing_currency=$10, status=$11, notes=$12,
+        access_override = CASE WHEN $14::boolean AND $15 = 'active' THEN TRUE WHEN $15 <> 'active' THEN FALSE ELSE access_override END,
+        access_reactivated_at = CASE WHEN $14::boolean AND $15 = 'active' THEN NOW() WHEN $15 <> 'active' THEN NULL ELSE access_reactivated_at END, updated_at=NOW()
+      WHERE id=$13 RETURNING *
+    `, [seller.sellerId, seller.sellerName, seller.sellerEmail, seller.sellerDomain, seller.registered, seller.expiryDate, seller.billingAmount, seller.revenueAmount, seller.billingCycle, seller.billingCurrency, seller.status, seller.notes, id, Boolean(req.body.reactivateAccess), seller.status]);
+    if (!rows[0]) { await client.query('ROLLBACK'); return res.status(404).json({ message: 'Seller not found.' }); }
+    if (!rows[0].admin_id) {
+      if (loginPassword.length < 8) { await client.query('ROLLBACK'); return res.status(400).json({ message: 'A login password of at least 8 characters is required to link this seller account.' }); }
+      const role = await client.query("SELECT id FROM roles WHERE role_key = 'seller'");
+      const passwordHash = await bcrypt.hash(loginPassword, 12);
+      const admin = await client.query('INSERT INTO admins (email, display_name, password_hash) VALUES ($1,$2,$3) RETURNING id', [seller.sellerEmail, seller.sellerName, passwordHash]);
+      await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1,$2)', [admin.rows[0].id, role.rows[0].id]);
+      rows[0] = (await client.query('UPDATE sellers SET admin_id = $1 WHERE id = $2 RETURNING *', [admin.rows[0].id, id])).rows[0];
+    } else {
+      await client.query('UPDATE admins SET display_name = $1, email = $2 WHERE id = $3', [seller.sellerName, seller.sellerEmail, rows[0].admin_id]);
+    }
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'seller_updated', { sellerId: rows[0].seller_id });
+    res.json({ seller: rows[0] });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ message: 'Seller ID, email, or domain already exists.' });
+    next(error);
+  } finally { client.release(); }
+});
+
+app.delete('/api/sellers/:id', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'Invalid seller id.' });
+    await client.query('BEGIN');
+    const { rows } = await client.query('DELETE FROM sellers WHERE id = $1 RETURNING seller_id, admin_id', [id]);
+    if (!rows[0]) { await client.query('ROLLBACK'); return res.status(404).json({ message: 'Seller not found.' }); }
+    if (rows[0].admin_id) {
+      await client.query('UPDATE admins SET is_active = FALSE WHERE id = $1', [rows[0].admin_id]);
+    }
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'seller_deleted', { sellerId: rows[0].seller_id });
+    res.status(204).end();
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally { client.release(); }
+});
+
+function sellerInvoiceMessage(seller, invoiceNumber, daysRemaining) {
+  const amount = new Intl.NumberFormat('id-ID', { style: 'currency', currency: seller.billing_currency, maximumFractionDigits: 0 }).format(Number(seller.billing_amount));
+  const expiry = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(`${toDateOnly(seller.expiry_date)}T00:00:00`));
+  const duration = daysRemaining >= 0 ? `${daysRemaining} hari` : `telah melewati ${Math.abs(daysRemaining)} hari`;
+  const cycle = seller.billing_cycle === 'monthly' ? 'bulanan' : 'tahunan';
+  return `Subjek: Invoice perpanjangan layanan ${seller.seller_name} - ${invoiceNumber}\n\nHalo ${seller.seller_name},\n\nMasa aktif layanan untuk domain ${seller.seller_domain} akan berakhir pada ${expiry} (${duration}).\n\nBerikut tagihan perpanjangan layanan ${cycle}:\nNomor invoice: ${invoiceNumber}\nTotal tagihan: ${amount}\nJatuh tempo: ${expiry}\n\nMohon lakukan pembayaran sebelum tanggal jatuh tempo agar layanan tetap aktif.\n\nTerima kasih,\nTim Orvia Invitation`;
+}
+
+function toDateOnly(value) {
+  if (!value) return null;
+  if (value instanceof Date) {
+    const year = value.getFullYear();
+    const month = String(value.getMonth() + 1).padStart(2, '0');
+    const day = String(value.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+  const match = String(value).match(/^\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : null;
+}
+
+app.post('/api/sellers/:id/invoices/generate', requireAuth, requirePermission('seller_invoices.manage'), async (req, res, next) => {
+  try {
+    const sellerId = Number(req.params.id);
+    const sellerResult = await pool.query('SELECT * FROM sellers WHERE id = $1', [sellerId]);
+    const seller = sellerResult.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Seller not found.' });
+    const expiryDate = toDateOnly(seller.expiry_date);
+    if (!expiryDate || Number(seller.billing_amount) <= 0) return res.status(400).json({ message: 'Set expiry date and billing amount before generating an invoice.' });
+    const daysRemaining = Math.ceil((new Date(`${expiryDate}T00:00:00`).getTime() - Date.now()) / 86400000);
+    const placeholder = `TMP-${Date.now()}-${Math.floor(Math.random() * 1000000)}`;
+    const inserted = await pool.query(`
+      INSERT INTO seller_invoices (seller_row_id, invoice_number, amount, currency, billing_cycle, expiry_date, days_remaining, due_date, email_text)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$6,$8) RETURNING id
+    `, [seller.id, placeholder, seller.billing_amount, seller.billing_currency, seller.billing_cycle, expiryDate, daysRemaining, 'Generating invoice']);
+    const invoiceNumber = `INV-${seller.seller_id}-${String(inserted.rows[0].id).padStart(5, '0')}`;
+    const emailText = sellerInvoiceMessage(seller, invoiceNumber, daysRemaining);
+    const { rows } = await pool.query('UPDATE seller_invoices SET invoice_number = $1, email_text = $2 WHERE id = $3 RETURNING *', [invoiceNumber, emailText, inserted.rows[0].id]);
+    await writeAuditLog(req.admin.id, 'seller_invoice_generated', { sellerId: seller.seller_id, invoiceNumber });
+    res.status(201).json({ invoice: rows[0], seller });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/seller-invoices/:id/confirm-payment', requireAuth, requirePermission('seller_invoices.manage'), async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const invoiceId = Number(req.params.id);
+    if (!Number.isInteger(invoiceId)) return res.status(400).json({ message: 'Invalid invoice id.' });
+    await client.query('BEGIN');
+    const result = await client.query(`
+      SELECT i.*, s.id AS seller_row_id, s.seller_id, s.seller_name, s.expiry_date AS seller_expiry_date, s.billing_cycle
+      FROM seller_invoices i JOIN sellers s ON s.id = i.seller_row_id
+      WHERE i.id = $1 FOR UPDATE OF i, s
+    `, [invoiceId]);
+    const invoice = result.rows[0];
+    if (!invoice) { await client.query('ROLLBACK'); return res.status(404).json({ message: 'Seller invoice not found.' }); }
+    if (invoice.status === 'paid') { await client.query('ROLLBACK'); return res.status(409).json({ message: 'Invoice ini sudah dikonfirmasi lunas.' }); }
+    const sellerUpdate = await client.query(`
+      UPDATE sellers
+      SET expiry_date = CASE WHEN billing_cycle = 'monthly'
+            THEN (GREATEST(COALESCE(expiry_date, CURRENT_DATE), CURRENT_DATE) + INTERVAL '1 month')::date
+            ELSE (GREATEST(COALESCE(expiry_date, CURRENT_DATE), CURRENT_DATE) + INTERVAL '1 year')::date END,
+          status = 'active', access_override = FALSE, access_reactivated_at = NULL, updated_at = NOW()
+      WHERE id = $1 RETURNING *
+    `, [invoice.seller_row_id]);
+    const paidInvoice = await client.query("UPDATE seller_invoices SET status = 'paid', paid_at = NOW() WHERE id = $1 RETURNING *", [invoiceId]);
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'seller_invoice_paid', { sellerId: invoice.seller_id, invoiceNumber: invoice.invoice_number, billingCycle: invoice.billing_cycle });
+    res.json({ invoice: paidInvoice.rows[0], seller: sellerUpdate.rows[0] });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally { client.release(); }
+});
+
+app.get('/api/seller-invoices/:id/pdf', requireAuth, requirePermission('seller_invoices.manage'), async (req, res, next) => {
+  try {
+    const invoiceId = Number(req.params.id);
+    const result = await pool.query(`
+      SELECT i.*, s.seller_id, s.seller_name, s.seller_email, s.seller_domain
+      FROM seller_invoices i JOIN sellers s ON s.id = i.seller_row_id WHERE i.id = $1
+    `, [invoiceId]);
+    const invoice = result.rows[0];
+    if (!invoice) return res.status(404).json({ message: 'Invoice not found.' });
+    const amount = new Intl.NumberFormat('id-ID', { style: 'currency', currency: invoice.currency, maximumFractionDigits: 0 }).format(Number(invoice.amount));
+    const expiry = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(`${toDateOnly(invoice.expiry_date)}T00:00:00`));
+    const duration = invoice.days_remaining >= 0 ? `${invoice.days_remaining} hari tersisa` : `${Math.abs(invoice.days_remaining)} hari terlambat`;
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${invoice.invoice_number}.pdf"`);
+    const pdf = new PDFDocument({ size: 'A4', margin: 52 });
+    pdf.pipe(res);
+    pdf.rect(52, 52, 491, 58).fill('#111827');
+    pdf.fillColor('#e6ff66').fontSize(9).text('ORVIA INVITATION', 70, 68, { characterSpacing: 1.8 });
+    pdf.fillColor('#ffffff').fontSize(22).text('INVOICE', 70, 83);
+    pdf.fillColor('#111827').fontSize(10).text(`Invoice no.  ${invoice.invoice_number}`, 52, 137);
+    pdf.text(`Issued        ${new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(invoice.issued_at))}`, 52, 154);
+    pdf.moveTo(52, 178).lineTo(543, 178).strokeColor('#e7e9ee').stroke();
+    pdf.fillColor('#667085').fontSize(9).text('BILL TO', 52, 198); pdf.fillColor('#111827').fontSize(13).text(invoice.seller_name, 52, 214); pdf.fontSize(10).text(invoice.seller_email, 52, 234).text(invoice.seller_domain, 52, 250);
+    pdf.fillColor('#667085').fontSize(9).text('SERVICE PERIOD', 345, 198); pdf.fillColor('#111827').fontSize(11).text(invoice.billing_cycle === 'monthly' ? 'Monthly renewal' : 'Yearly renewal', 345, 214).fontSize(10).text(`Expiry: ${expiry}`, 345, 234).text(duration, 345, 250);
+    pdf.moveTo(52, 290).lineTo(543, 290).strokeColor('#e7e9ee').stroke();
+    pdf.fillColor('#667085').fontSize(9).text('DESCRIPTION', 52, 308); pdf.text('AMOUNT', 448, 308, { width: 95, align: 'right' });
+    pdf.fillColor('#111827').fontSize(11).text(`Renewal service for ${invoice.seller_domain}`, 52, 333); pdf.fontSize(12).text(amount, 448, 333, { width: 95, align: 'right' });
+    pdf.moveTo(52, 365).lineTo(543, 365).strokeColor('#e7e9ee').stroke();
+    pdf.fontSize(11).text('TOTAL DUE', 52, 386); pdf.fontSize(18).text(amount, 418, 381, { width: 125, align: 'right' });
+    pdf.fillColor('#667085').fontSize(10).text(`Payment due: ${expiry}`, 52, 425).text('Please complete payment before the expiry date to keep the service active.', 52, 445, { width: 440 });
+    pdf.fillColor('#98a1b0').fontSize(8).text('Generated by Orvia Invitation', 52, 760, { align: 'center', width: 491 });
+    pdf.end();
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// SELLER CLIENT MANAGEMENT & CLIENT INVOICING
+// =============================================================================
+app.get('/api/clients', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT c.*,
+        t.name AS template_name, t.slug AS template_slug,
+        a.email AS portal_email,
+        w.public_slug, COALESCE(w.is_published, FALSE) AS is_published, COALESCE(w.status, 'pending') AS workspace_status,
+        COALESCE(SUM(i.amount) FILTER (WHERE i.status = 'paid'), 0)::float AS paid_total,
+        COUNT(i.id)::int AS invoice_count,
+        (SELECT status FROM invoices li WHERE li.client_id = c.id ORDER BY li.created_at DESC LIMIT 1) AS latest_invoice_status
+      FROM clients c
+      LEFT JOIN invitation_templates t ON t.id = c.template_id
+      LEFT JOIN admins a ON a.id = c.client_admin_id
+      LEFT JOIN client_template_workspaces w ON w.client_id = c.id
+      LEFT JOIN invoices i ON i.client_id = c.id
+      WHERE c.seller_id = $1
+      GROUP BY c.id, t.id, a.id, w.client_id
+      ORDER BY c.deadline NULLS LAST, c.created_at DESC
+    `, [req.admin.id]);
+    res.json({ clients: rows });
+  } catch (error) { next(error); }
+});
+
+function parseClientInput(input, isEdit = false) {
+  const clientName = String(input.clientName || '').trim();
+  const clientCode = String(input.clientCode || '').trim();
+  const paymentMethod = String(input.paymentMethod || '').trim();
+  const paymentDueDate = input.paymentDueDate ? String(input.paymentDueDate).trim() : null;
+  const deadline = input.deadline ? String(input.deadline).trim() : null;
+  const revenue = Number(input.revenue);
+  const templateId = Number(input.templateId);
+  const status = input.status ? String(input.status).trim() : 'active';
+  const portalEmail = String(input.portalEmail || '').trim().toLowerCase();
+  const portalPassword = String(input.portalPassword || '');
+  const validDate = (value) => !value || /^\d{4}-\d{2}-\d{2}$/.test(value);
+
+  if (!clientName || !clientCode || !['cash', 'tempo'].includes(paymentMethod) || !['active', 'on_hold', 'completed'].includes(status)
+    || !validDate(deadline) || !validDate(paymentDueDate) || (paymentMethod === 'tempo' && !paymentDueDate)
+    || !Number.isFinite(revenue) || revenue < 0 || !Number.isInteger(templateId) || templateId < 1) {
+    return null;
+  }
+  if (!isEdit && Boolean(portalEmail) !== Boolean(portalPassword)) return null;
+  if (portalEmail && !/^\S+@\S+\.\S+$/.test(portalEmail)) return null;
+  if (portalPassword && portalPassword.length < 8) return null;
+
+  return { clientName, clientCode, paymentMethod, paymentDueDate: paymentMethod === 'tempo' ? paymentDueDate : null, deadline, revenue, templateId, status, portalEmail, portalPassword };
+}
+
+async function publishedTemplateExists(templateId) {
+  const result = await pool.query('SELECT id, name FROM invitation_templates WHERE id = $1 AND status = $2', [templateId, 'published']);
+  return result.rows[0] || null;
+}
+
+app.post('/api/clients', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const client = parseClientInput(req.body, false);
+    if (!client) return res.status(400).json({ message: 'Data klien atau akses dashboard client tidak valid.' });
+    const tpl = await publishedTemplateExists(client.templateId);
+    if (!tpl) return res.status(400).json({ message: 'Template yang dipilih tidak tersedia.' });
+    await connection.query('BEGIN');
+    let clientAdminId = null;
+    if (client.portalEmail) {
+      const role = await connection.query("SELECT id FROM roles WHERE role_key = 'client'");
+      if (!role.rows[0]) throw new Error('Role client belum dikonfigurasi.');
+      const passwordHash = await bcrypt.hash(client.portalPassword, 12);
+      const account = await connection.query(
+        'INSERT INTO admins (email, display_name, password_hash) VALUES ($1,$2,$3) RETURNING id',
+        [client.portalEmail, client.clientName, passwordHash]
+      );
+      await connection.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1,$2)', [account.rows[0].id, role.rows[0].id]);
+      clientAdminId = account.rows[0].id;
+    }
+    const sellerRowId = req.sellerWorkspace?.seller_row_id || null;
+    const { rows } = await connection.query(`
+      INSERT INTO clients (seller_id, seller_profile_id, client_admin_id, client_code, company_name, project_name, revenue, currency, deadline, status, payment_method, payment_due_date, template_id)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,'IDR',$8,'active',$9,$10,$11) RETURNING *
+    `, [req.admin.id, sellerRowId, clientAdminId, client.clientCode, client.clientName, `Undangan — ${tpl.name}`, client.revenue, client.deadline, client.paymentMethod, client.paymentDueDate, client.templateId]);
+    await connection.query('INSERT INTO client_wallets (client_id) VALUES ($1)', [rows[0].id]);
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'client_created', { clientId: rows[0].id, clientCode: client.clientCode, clientName: client.clientName, hasPortalAccount: Boolean(clientAdminId) });
+    res.status(201).json({ client: rows[0] });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ message: 'ID klien atau email akses sudah digunakan.' });
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.patch('/api/clients/:id', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const clientId = Number(req.params.id);
+    const client = parseClientInput(req.body, true);
+    if (!Number.isInteger(clientId) || !client) return res.status(400).json({ message: 'Data klien tidak valid.' });
+    const tpl = await publishedTemplateExists(client.templateId);
+    if (!tpl) return res.status(400).json({ message: 'Template yang dipilih tidak tersedia.' });
+
+    await connection.query('BEGIN');
+    const existing = await connection.query(
+      'SELECT id, client_admin_id, template_id FROM clients WHERE id = $1 AND seller_id = $2 FOR UPDATE',
+      [clientId, req.admin.id]
+    );
+    if (!existing.rows[0]) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Client not found.' }); }
+
+    let clientAdminId = existing.rows[0].client_admin_id;
+    if (!clientAdminId && client.portalEmail) {
+      if (!client.portalPassword) {
+        await connection.query('ROLLBACK');
+        return res.status(400).json({ message: 'Isi password minimal 8 karakter untuk membuat akun Client Portal.' });
+      }
+      const role = await connection.query("SELECT id FROM roles WHERE role_key = 'client'");
+      const passwordHash = await bcrypt.hash(client.portalPassword, 12);
+      const account = await connection.query(
+        'INSERT INTO admins (email, display_name, password_hash) VALUES ($1,$2,$3) RETURNING id',
+        [client.portalEmail, client.clientName, passwordHash]
+      );
+      await connection.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1,$2)', [account.rows[0].id, role.rows[0].id]);
+      clientAdminId = account.rows[0].id;
+    } else if (clientAdminId) {
+      if (client.portalPassword) {
+        const passwordHash = await bcrypt.hash(client.portalPassword, 12);
+        await connection.query('UPDATE admins SET display_name = $1, password_hash = $2 WHERE id = $3', [client.clientName, passwordHash, clientAdminId]);
+      } else {
+        await connection.query('UPDATE admins SET display_name = $1 WHERE id = $2', [client.clientName, clientAdminId]);
+      }
+    }
+
+    const { rows } = await connection.query(`
+      UPDATE clients
+      SET client_admin_id=$1, client_code=$2, company_name=$3, project_name=$4, revenue=$5, currency='IDR',
+          deadline=$6, status=$7, payment_method=$8, payment_due_date=$9, template_id=$10, updated_at=NOW()
+      WHERE id=$11 AND seller_id=$12 RETURNING *
+    `, [clientAdminId, client.clientCode, client.clientName, `Undangan — ${tpl.name}`, client.revenue, client.deadline, client.status, client.paymentMethod, client.paymentDueDate, client.templateId, clientId, req.admin.id]);
+
+    if (existing.rows[0].template_id !== client.templateId) {
+      await connection.query(
+        'UPDATE client_template_workspaces SET template_id = $1, updated_at = NOW() WHERE client_id = $2 AND seller_id = $3',
+        [client.templateId, clientId, req.admin.id]
+      );
+    }
+
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'client_updated', { clientId });
+    res.json({ client: rows[0] });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ message: 'ID klien atau email akses sudah digunakan.' });
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.get('/api/clients/:id/invoices', requireAuth, requireActiveSeller, requirePermission('invoices.view'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.id);
+    const client = await pool.query('SELECT id, company_name, project_name, revenue, currency, payment_method, payment_due_date FROM clients WHERE id = $1 AND seller_id = $2', [clientId, req.admin.id]);
+    if (!client.rows[0]) return res.status(404).json({ message: 'Client not found.' });
+    const invoices = await pool.query('SELECT * FROM invoices WHERE client_id = $1 ORDER BY created_at DESC', [clientId]);
+    res.json({ client: client.rows[0], invoices: invoices.rows });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/clients/:id/invoices', requireAuth, requireActiveSeller, requirePermission('invoices.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.id);
+    const amount = Number(req.body.amount);
+    if (!Number.isInteger(clientId) || !Number.isFinite(amount) || amount < 0) return res.status(400).json({ message: 'Nilai invoice harus valid.' });
+    const client = await pool.query('SELECT id, currency, payment_method, payment_due_date FROM clients WHERE id = $1 AND seller_id = $2', [clientId, req.admin.id]);
+    if (!client.rows[0]) return res.status(404).json({ message: 'Client not found.' });
+    const paymentMethod = client.rows[0].payment_method || 'cash';
+    const dueDate = paymentMethod === 'tempo' ? client.rows[0].payment_due_date : null;
+    if (paymentMethod === 'tempo' && !dueDate) return res.status(400).json({ message: 'Client tempo harus memiliki tanggal jatuh tempo pembayaran.' });
+    const status = paymentMethod === 'cash' ? 'paid' : 'draft';
+    const sentAt = status === 'paid' ? new Date() : null;
+    const paidAt = status === 'paid' ? new Date() : null;
+    const { rows } = await pool.query(`
+      WITH generated AS (SELECT nextval('invoices_id_seq') AS id)
+      INSERT INTO invoices (id, client_id, invoice_number, amount, currency, due_date, status, sent_at, paid_at, notes)
+      SELECT generated.id, $1,
+        'INV-S' || $9::text || '-' || TO_CHAR(CURRENT_DATE, 'YYYYMMDD') || '-' || LPAD(generated.id::text, 6, '0'),
+        $2,$3,$4,$5,$6,$7,$8
+      FROM generated
+      RETURNING *
+    `, [clientId, amount, client.rows[0].currency, dueDate, status, sentAt, paidAt, req.body.notes?.trim() || null, req.admin.id]);
+    await writeAuditLog(req.admin.id, 'invoice_created', { invoiceId: rows[0].id, clientId });
+    res.status(201).json({ invoice: rows[0] });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Invoice number already exists.' });
+    next(error);
+  }
+});
+
+app.patch('/api/invoices/:id/status', requireAuth, requireActiveSeller, requirePermission('invoices.manage'), async (req, res, next) => {
+  try {
+    const invoiceId = Number(req.params.id);
+    const status = String(req.body.status || '');
+    if (!Number.isInteger(invoiceId) || !['draft', 'sent', 'paid', 'overdue'].includes(status)) return res.status(400).json({ message: 'Invalid invoice status.' });
+    const { rows } = await pool.query(`
+      UPDATE invoices i SET
+        status = CASE WHEN c.payment_method = 'cash' THEN 'paid' ELSE $1::varchar END,
+        due_date = CASE WHEN c.payment_method = 'tempo' THEN c.payment_due_date ELSE NULL END,
+        sent_at = CASE WHEN c.payment_method = 'cash' THEN COALESCE(i.sent_at, NOW()) WHEN $1::varchar IN ('sent', 'paid') AND i.sent_at IS NULL THEN NOW() ELSE i.sent_at END,
+        paid_at = CASE WHEN c.payment_method = 'cash' OR $1::varchar = 'paid' THEN COALESCE(i.paid_at, NOW()) ELSE NULL END
+      FROM clients c WHERE i.client_id = c.id AND i.id = $2 AND c.seller_id = $3 RETURNING i.*
+    `, [status, invoiceId, req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Invoice not found.' });
+    await writeAuditLog(req.admin.id, 'invoice_status_updated', { invoiceId, status: rows[0].status });
+    res.json({ invoice: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/invoices/:id/pdf', requireAuth, requireActiveSeller, requirePermission('invoices.view'), async (req, res, next) => {
+  try {
+    const invoiceId = Number(req.params.id);
+    if (!Number.isInteger(invoiceId)) return res.status(400).json({ message: 'Invalid invoice id.' });
+    const { rows } = await pool.query(`
+      SELECT i.*, c.company_name, c.client_code, c.payment_method, c.payment_due_date, c.deadline,
+        t.name AS template_name, s.seller_name, s.seller_email, s.seller_domain,
+        d.business_name, d.primary_color, d.accent_color, d.footer_note
+      FROM invoices i
+      JOIN clients c ON c.id = i.client_id
+      LEFT JOIN invitation_templates t ON t.id = c.template_id
+      LEFT JOIN sellers s ON s.admin_id = c.seller_id
+      LEFT JOIN seller_invoice_designs d ON d.seller_id = c.seller_id
+      WHERE i.id = $1 AND c.seller_id = $2
+    `, [invoiceId, req.admin.id]);
+    const invoice = rows[0];
+    if (!invoice) return res.status(404).json({ message: 'Invoice not found.' });
+
+    const design = {
+      businessName: invoice.business_name || invoice.seller_name || req.admin.display_name || 'Orvia Invitation',
+      primaryColor: invoice.primary_color || '#1f2937',
+      accentColor: invoice.accent_color || '#e6ff66',
+      footerNote: invoice.footer_note || 'Terima kasih atas kepercayaan Anda.'
+    };
+    const formatMoney = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: invoice.currency || 'IDR', maximumFractionDigits: 0 }).format(Number(value || 0));
+    const formatDate = (value) => {
+      if (!value) return '-';
+      const date = value instanceof Date ? value : new Date(`${String(value).slice(0, 10)}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? '-' : new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(date);
+    };
+    const isPaid = invoice.status === 'paid' || invoice.payment_method === 'cash';
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="invoice-${invoice.invoice_number}.pdf"`);
+    const pdf = new PDFDocument({ size: 'A4', margin: 52 });
+    pdf.on('error', next);
+    pdf.pipe(res);
+    pdf.rect(0, 0, 595, 156).fill(design.primaryColor);
+    pdf.fillColor('#ffffff').fontSize(25).font('Helvetica-Bold').text(design.businessName, 52, 48, { width: 325 });
+    pdf.font('Helvetica').fontSize(10).fillColor('#e5e7eb').text(invoice.seller_domain || invoice.seller_email || '', 52, 84);
+    pdf.fillColor(design.accentColor).font('Helvetica-Bold').fontSize(26).text('INVOICE', 400, 55, { width: 143, align: 'right' });
+    pdf.fillColor('#ffffff').font('Helvetica').fontSize(10).text(invoice.invoice_number, 400, 91, { width: 143, align: 'right' });
+
+    pdf.fillColor('#6b7280').fontSize(9).text('NAMA KLIEN', 52, 194);
+    pdf.fillColor('#111827').font('Helvetica-Bold').fontSize(15).text(invoice.company_name || 'Klien', 52, 210);
+    pdf.font('Helvetica').fontSize(10).fillColor('#4b5563').text(`ID Klien: ${invoice.client_code || '-'}`, 52, 234);
+    if (invoice.template_name) pdf.text(`Template: ${invoice.template_name}`, 52, 250);
+
+    pdf.fillColor('#6b7280').fontSize(9).text('RINCIAN INVOICE', 360, 194);
+    pdf.fillColor('#111827').fontSize(10).text(`Tanggal dibuat: ${formatDate(invoice.created_at)}`, 360, 210);
+    pdf.text(invoice.payment_method === 'cash' ? 'Metode pembayaran: Cash' : 'Metode pembayaran: Tempo', 360, 226);
+    pdf.text(isPaid ? 'Status pembayaran: LUNAS' : `Jatuh tempo: ${formatDate(invoice.due_date)}`, 360, 242);
+
+    pdf.roundedRect(52, 292, 491, 46, 4).fill('#f3f4f6');
+    pdf.fillColor('#4b5563').fontSize(9).text('DESKRIPSI', 68, 309);
+    pdf.text('TOTAL', 420, 309, { width: 105, align: 'right' });
+    pdf.fillColor('#111827').font('Helvetica-Bold').fontSize(11).text(`Layanan undangan digital${invoice.template_name ? ` — ${invoice.template_name}` : ''}`, 68, 357);
+    pdf.fontSize(13).text(formatMoney(invoice.amount), 400, 357, { width: 125, align: 'right' });
+    pdf.moveTo(52, 388).lineTo(543, 388).strokeColor('#d1d5db').stroke();
+    pdf.fontSize(11).text('TOTAL', 68, 408);
+    pdf.fontSize(20).fillColor(design.primaryColor).text(formatMoney(invoice.amount), 360, 400, { width: 165, align: 'right' });
+
+    const paymentTitle = isPaid ? 'PEMBAYARAN TELAH LUNAS' : 'PEMBAYARAN TEMPO';
+    const paymentText = isPaid ? 'Invoice ini sudah tercatat lunas. Terima kasih atas pembayarannya.' : `Mohon selesaikan pembayaran paling lambat ${formatDate(invoice.due_date)}.`;
+    pdf.roundedRect(52, 468, 491, 72, 5).fill(isPaid ? '#ecfdf5' : '#fffbeb');
+    pdf.fillColor(isPaid ? '#047857' : '#92400e').font('Helvetica-Bold').fontSize(11).text(paymentTitle, 68, 486);
+    pdf.font('Helvetica').fontSize(10).text(paymentText, 68, 506, { width: 440 });
+    pdf.fillColor('#6b7280').fontSize(9).text(design.footerNote, 52, 748, { width: 491, align: 'center' });
+    pdf.end();
+  } catch (error) { next(error); }
+});
+
+// =============================================================================
+// USERS, ROLES & PERMISSIONS
+// =============================================================================
+app.get('/api/users', requireAuth, requirePermission('users.view'), async (_req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT a.id, a.email, a.display_name, a.is_active, a.last_login_at, a.created_at,
+        CASE WHEN a.is_active AND EXISTS (SELECT 1 FROM sellers s WHERE s.admin_id = a.id AND s.status IN ('expired', 'suspended')) THEN FALSE ELSE a.is_active END AS effective_is_active,
+        CASE WHEN EXISTS (SELECT 1 FROM sellers s WHERE s.admin_id = a.id AND s.status = 'expired') THEN 'seller_expired'
+          WHEN EXISTS (SELECT 1 FROM sellers s WHERE s.admin_id = a.id AND s.status = 'suspended') THEN 'seller_suspended' ELSE NULL END AS status_reason,
+        COALESCE(array_agg(DISTINCT r.name) FILTER (WHERE r.id IS NOT NULL), '{}') AS roles,
+        COALESCE(array_agg(DISTINCT r.role_key) FILTER (WHERE r.id IS NOT NULL), '{}') AS role_keys
+      FROM admins a
+      LEFT JOIN admin_roles ar ON ar.admin_id = a.id
+      LEFT JOIN roles r ON r.id = ar.role_id
+      GROUP BY a.id
+      ORDER BY a.created_at DESC
+    `);
+    res.json({ users: rows });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/roles', requireAuth, requirePermission('roles.view'), async (_req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT r.id, r.role_key, r.name, r.description, r.is_system,
+        COALESCE(array_agg(p.permission_key ORDER BY p.permission_key) FILTER (WHERE p.id IS NOT NULL), '{}') AS permissions
+      FROM roles r
+      LEFT JOIN role_permissions rp ON rp.role_id = r.id
+      LEFT JOIN permissions p ON p.id = rp.permission_id
+      GROUP BY r.id
+      ORDER BY r.id
+    `);
+    res.json({ roles: rows });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/permissions', requireAuth, requirePermission('roles.view'), async (_req, res, next) => {
+  try {
+    const { rows } = await pool.query('SELECT id, permission_key, label, area, is_system FROM permissions ORDER BY area, permission_key');
+    res.json({ permissions: rows });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/roles/:id/permissions', requireAuth, requirePermission('roles.manage'), async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const roleId = Number(req.params.id);
+    const permissionKeys = Array.isArray(req.body.permissionKeys) ? [...new Set(req.body.permissionKeys.map(String))] : null;
+    if (!Number.isInteger(roleId) || !permissionKeys) return res.status(400).json({ message: 'Provide a valid role and permission list.' });
+    const role = await client.query('SELECT id, role_key FROM roles WHERE id = $1', [roleId]);
+    if (!role.rows[0] || !['master_admin', 'seller', 'client'].includes(role.rows[0].role_key)) return res.status(400).json({ message: 'Only Master Administrator, Seller, and Client roles are available.' });
+    const valid = await client.query('SELECT permission_key FROM permissions WHERE permission_key = ANY($1::text[])', [permissionKeys]);
+    if (valid.rowCount !== permissionKeys.length) return res.status(400).json({ message: 'One or more permissions do not exist.' });
+    await client.query('BEGIN');
+    await client.query('DELETE FROM role_permissions WHERE role_id = $1', [roleId]);
+    const keys = role.rows[0].role_key === 'master_admin'
+      ? (await client.query('SELECT permission_key FROM permissions')).rows.map((item) => item.permission_key)
+      : permissionKeys;
+    if (keys.length) await client.query('INSERT INTO role_permissions (role_id, permission_id) SELECT $1, id FROM permissions WHERE permission_key = ANY($2::text[])', [roleId, keys]);
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'role_permissions_updated', { role: role.rows[0].role_key });
+    res.json({ message: 'Permissions updated.' });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally { client.release(); }
+});
+
+app.post('/api/permissions', requireAuth, requirePermission('roles.manage'), async (req, res, next) => {
+  try {
+    const permissionKey = String(req.body.permissionKey || '').trim().toLowerCase();
+    const label = String(req.body.label || '').trim();
+    const area = String(req.body.area || '').trim();
+    if (!/^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/.test(permissionKey) || !label || !area) return res.status(400).json({ message: 'Permission key must use area.action format, with a label and area.' });
+    const { rows } = await pool.query('INSERT INTO permissions (permission_key, label, area, is_system) VALUES ($1,$2,$3,FALSE) RETURNING *', [permissionKey, label, area]);
+    await writeAuditLog(req.admin.id, 'permission_created', { permissionKey });
+    res.status(201).json({ permission: rows[0] });
+  } catch (error) {
+    if (error.code === '23505') return res.status(409).json({ message: 'Permission key already exists.' });
+    next(error);
+  }
+});
+
+app.patch('/api/permissions/:id', requireAuth, requirePermission('roles.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id); const label = String(req.body.label || '').trim(); const area = String(req.body.area || '').trim();
+    if (!Number.isInteger(id) || !label || !area) return res.status(400).json({ message: 'Label and area are required.' });
+    const { rows } = await pool.query('UPDATE permissions SET label = $1, area = $2 WHERE id = $3 AND NOT is_system RETURNING *', [label, area, id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Custom permission not found.' });
+    await writeAuditLog(req.admin.id, 'permission_updated', { permissionKey: rows[0].permission_key });
+    res.json({ permission: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/permissions/:id', requireAuth, requirePermission('roles.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id); if (!Number.isInteger(id)) return res.status(400).json({ message: 'Invalid permission id.' });
+    const { rows } = await pool.query('DELETE FROM permissions WHERE id = $1 AND NOT is_system RETURNING permission_key', [id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Custom permission not found.' });
+    await writeAuditLog(req.admin.id, 'permission_deleted', { permissionKey: rows[0].permission_key });
+    res.status(204).end();
+  } catch (error) { next(error); }
+});
+
+app.post('/api/users', requireAuth, requirePermission('users.manage'), async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const displayName = String(req.body.displayName || '').trim();
+    const password = String(req.body.password || '');
+    const roleId = Number(req.body.roleId);
+    if (!/^\S+@\S+\.\S+$/.test(email) || !displayName || password.length < 8 || !Number.isInteger(roleId)) {
+      return res.status(400).json({ message: 'Provide a display name, valid email, password of at least 8 characters, and role.' });
+    }
+    const role = await client.query('SELECT id, name, role_key FROM roles WHERE id = $1', [roleId]);
+    if (!role.rows[0]) return res.status(400).json({ message: 'Selected role does not exist.' });
+    await client.query('BEGIN');
+    const passwordHash = await bcrypt.hash(password, 12);
+    const newUser = await client.query(
+      'INSERT INTO admins (email, display_name, password_hash) VALUES ($1, $2, $3) RETURNING id, email, display_name, is_active',
+      [email, displayName, passwordHash]
+    );
+    await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [newUser.rows[0].id, roleId]);
+    if (role.rows[0].role_key === 'seller') await createLinkedSeller(client, newUser.rows[0].id, displayName, email);
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'user_created', { userId: newUser.rows[0].id, role: role.rows[0].name });
+    return res.status(201).json({ user: newUser.rows[0] });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') return res.status(409).json({ message: 'An account with that email already exists.' });
+    return next(error);
+  } finally { client.release(); }
+});
+
+app.patch('/api/users/:id', requireAuth, requirePermission('users.manage'), async (req, res, next) => {
+  const userId = Number(req.params.id);
+  const client = await pool.connect();
+  try {
+    if (!Number.isInteger(userId)) return res.status(400).json({ message: 'Invalid user id.' });
+    const target = await client.query(`
+      SELECT a.id, a.is_active, a.email, a.display_name, r.role_key
+      FROM admins a LEFT JOIN admin_roles ar ON ar.admin_id = a.id LEFT JOIN roles r ON r.id = ar.role_id
+      WHERE a.id = $1
+    `, [userId]);
+    if (!target.rows[0]) return res.status(404).json({ message: 'User not found.' });
+    if (userId === req.admin.id && (req.body.isActive === false || req.body.roleId)) {
+      return res.status(400).json({ message: 'You cannot disable or change your own access role.' });
+    }
+    const displayName = typeof req.body.displayName === 'string' ? req.body.displayName.trim() : null;
+    const isActive = typeof req.body.isActive === 'boolean' ? req.body.isActive : null;
+    const password = typeof req.body.password === 'string' ? req.body.password : null;
+    const roleId = req.body.roleId ? Number(req.body.roleId) : null;
+    if (displayName !== null && !displayName) return res.status(400).json({ message: 'Display name cannot be empty.' });
+    if (password !== null && password.length < 8) return res.status(400).json({ message: 'Password must be at least 8 characters.' });
+    let selectedRole = null;
+    if (roleId !== null) {
+      const role = await client.query('SELECT id, role_key FROM roles WHERE id = $1', [roleId]);
+      if (!role.rows[0]) return res.status(400).json({ message: 'Selected role does not exist.' });
+      selectedRole = role.rows[0];
+      if (target.rows[0].role_key === 'master_admin' && selectedRole.role_key !== 'master_admin') {
+        const masters = await client.query("SELECT COUNT(*)::int AS count FROM admins a JOIN admin_roles ar ON ar.admin_id = a.id JOIN roles r ON r.id = ar.role_id WHERE r.role_key = 'master_admin' AND a.is_active");
+        if (masters.rows[0].count <= 1) return res.status(400).json({ message: 'At least one active master administrator is required.' });
+      }
+    }
+    await client.query('BEGIN');
+    if (displayName !== null) await client.query('UPDATE admins SET display_name = $1 WHERE id = $2', [displayName, userId]);
+    if (isActive !== null) await client.query('UPDATE admins SET is_active = $1 WHERE id = $2', [isActive, userId]);
+    if (password !== null && password) await client.query('UPDATE admins SET password_hash = $1 WHERE id = $2', [await bcrypt.hash(password, 12), userId]);
+    if (roleId !== null) {
+      await client.query('DELETE FROM admin_roles WHERE admin_id = $1', [userId]);
+      await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [userId, selectedRole.id]);
+    }
+    const finalName = displayName ?? target.rows[0].display_name;
+    const finalEmail = target.rows[0].email;
+    const finalRoleKey = selectedRole?.role_key ?? target.rows[0].role_key;
+    if (finalRoleKey === 'seller') await createLinkedSeller(client, userId, finalName, finalEmail);
+    if (target.rows[0].role_key === 'seller' && finalRoleKey === 'seller' && displayName !== null) {
+      await client.query('UPDATE sellers SET seller_name = $1, updated_at = NOW() WHERE admin_id = $2', [finalName, userId]);
+    }
+    await client.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'user_updated', { userId });
+    const user = await getAdminAccess(userId);
+    return res.json({ user });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    return next(error);
+  } finally { client.release(); }
+});
+
+app.use((error, _req, res, _next) => {
+  console.error(error);
+  const status = error.message === 'Origin is not allowed by CORS' ? 403 : 500;
+  res.status(status).json({ message: status === 403 ? error.message : 'Unexpected server error.' });
+});
+
+initializeDatabase()
+  .then(async () => {
+    const syncInfo = await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR, { force: true });
+    startTemplateFolderWatcher(FRONTEND_TEMPLATES_DIR);
+    console.log(
+      `[TemplateAutoSync] Ready (${syncInfo.totalOnDisk} templates on disk, ${syncInfo.added.length} newly registered)`
+    );
+    app.listen(config.port, () => console.log(`API listening on http://localhost:${config.port}`));
+  })
+  .catch((error) => {
+    console.error('Unable to initialize PostgreSQL:', error.message);
+    process.exit(1);
+  });

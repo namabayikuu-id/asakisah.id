@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#14110F" />
+  <title>Undangan Pernikahan Adat Jawa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="editor.css?v=20261120-01" />
+</head>
+<body>
+  <div class="cover" id="cover" aria-modal="true" role="dialog" aria-labelledby="cover-title">
+    <div class="batik-mark" aria-hidden="true"></div>
+    <div class="cover__inner">
+      <p class="eyebrow">Pawiwahan</p>
+      <p class="cover__pretitle">The Wedding of</p>
+      <h1 id="cover-title">Raras <span>&amp;</span> Wira</h1>
+      <p class="cover__to">Kepada Yth. Bapak/Ibu/Saudara/i<br /><strong id="guest-name">Tamu Undangan</strong></p>
+      <button class="button button--gold" id="open-invitation" type="button">Buka Undangan</button>
+      <p class="cover__note">Mohon maaf apabila ada kesalahan penulisan nama atau gelar.</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="home">
+    <a class="brand" href="#home" aria-label="Kembali ke awal">RW<span>✦</span></a>
+    <nav class="desktop-nav" aria-label="Navigasi undangan">
+      <a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#galeri">Galeri</a><a href="#hadiah">Hadiah</a><a href="#rsvp">RSVP</a>
+    </nav>
+    <button id="sound-toggle" class="sound-button" type="button" aria-label="Nyalakan atau matikan musik">♫</button>
+  </header>
+
+  <main>
+    <section class="hero section section--dark">
+      <div class="hero__ornament" aria-hidden="true">◇</div>
+      <p class="eyebrow">Akad &amp; Resepsi</p>
+      <h2>Raras Ayu<br /><span>&amp;</span><br />Wira Pradipta</h2>
+      <p class="hero__date" id="hero-date">Sabtu, 21 Juni 2026</p>
+      <a class="text-link" href="#acara">Simpan Tanggalnya <span>↓</span></a>
+    </section>
+
+    <section class="section quote" aria-labelledby="quote-title">
+      <p class="eyebrow">Pangajab</p>
+      <h2 id="quote-title">“Saking katresnan, tumuwuh pangajab; saking pangajab, kapanggih kabegjan.”</h2>
+      <p>Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menjadi saksi ikrar suci kami.</p>
+    </section>
+
+    <section class="section couple" id="mempelai" aria-labelledby="couple-title">
+      <div class="section-heading"><p class="eyebrow">Mempelai</p><h2 id="couple-title">Satu rasa, satu tujuan</h2></div>
+      <div class="couple-grid" id="couple-grid"></div>
+    </section>
+
+    <section class="section section--sogan countdown-section" aria-labelledby="countdown-title">
+      <p class="eyebrow">Menuju Hari Bahagia</p><h2 id="countdown-title">Kami menanti kehadiran Anda</h2>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="acara" aria-labelledby="event-title">
+      <div class="section-heading"><p class="eyebrow">Rangkaian Acara</p><h2 id="event-title">Pranatan Pawiwahan</h2></div>
+      <div class="event-grid" id="event-grid"></div>
+      <div class="map-card"><iframe id="map-frame" title="Peta lokasi acara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div><p class="eyebrow">Lokasi</p><h3 id="venue-name">Pendopo Ndalem</h3><p id="venue-address"></p><a id="maps-link" class="button button--outline" target="_blank" rel="noreferrer">Buka Google Maps</a></div></div>
+    </section>
+
+    <section class="section gallery-section" id="galeri" aria-labelledby="gallery-title">
+      <div class="section-heading"><p class="eyebrow">Galeri</p><h2 id="gallery-title">Glimpses of Us</h2></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="section section--parchment" id="hadiah" aria-labelledby="gift-title">
+      <div class="section-heading"><p class="eyebrow">Tanda Kasih</p><h2 id="gift-title">Amplop Digital</h2><p>Kehadiran dan doa Anda adalah hadiah terindah. Bagi yang berkenan, tanda kasih dapat dikirim melalui rekening berikut.</p></div>
+      <div class="gift-grid" id="gift-grid"></div>
+    </section>
+
+    <section class="section rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <div class="section-heading"><p class="eyebrow">Konfirmasi Kehadiran</p><h2 id="rsvp-title">RSVP &amp; Ucapan Doa</h2></div>
+      <div class="rsvp-grid"><form id="rsvp-form" class="rsvp-form"><label>Nama<input name="name" required maxlength="70" placeholder="Nama Anda" /></label><label>Kehadiran<select name="attendance" required><option value="Hadir">Hadir</option><option value="Ragu">Ragu</option><option value="Tidak Hadir">Tidak Hadir</option></select></label><label>Jumlah Tamu<input name="guests" type="number" min="1" max="10" value="1" required /></label><label class="full">Ucapan &amp; Doa<textarea name="message" rows="4" required maxlength="280" placeholder="Tuliskan ucapan terbaik Anda"></textarea></label><button class="button button--dark" type="submit">Kirim RSVP</button></form><div class="guestbook"><h3>Ucapan Terbaru</h3><div id="guestbook-list" aria-live="polite"></div></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><p>Terima kasih atas doa dan restu Anda.</p><strong>Raras &amp; Wira</strong></footer>
+  <nav class="mobile-nav" aria-label="Navigasi cepat"><a href="#mempelai">Mempelai</a><a href="#acara">Acara</a><a href="#galeri">Galeri</a><a href="#rsvp">RSVP</a></nav>
+  <dialog class="lightbox" id="lightbox"><button class="lightbox__close" aria-label="Tutup foto" type="button">×</button><img id="lightbox-image" alt="Foto galeri diperbesar" /></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js?v=20261120-01"></script>
+  <script src="editor.js?v=20261120-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
