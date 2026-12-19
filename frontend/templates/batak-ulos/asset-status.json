@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19T16:01:32.490Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Batak Ulos Ragidup\" (Tradisional Indonesian heritage theme). Featuring authentic Tenun Ulos Ragidup, ukiran Gorga Batak Toba, Rumah Bolon & Sortali, rich color harmony of #5c080c and warm #dca955 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": null
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Batak Ulos Ragidup\" (Tenun Ulos Ragidup, ukiran Gorga Batak Toba, Rumah Bolon & Sortali), palette #5c080c with #dca955 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Batak Ulos Ragidup\" (Tenun Ulos Ragidup, ukiran Gorga Batak Toba, Rumah Bolon & Sortali), palette #5c080c with #dca955 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Batak Ulos Ragidup\" (Tenun Ulos Ragidup, ukiran Gorga Batak Toba, Rumah Bolon & Sortali), couple standing gracefully in an ornate heritage venue with palette #5c080c and #dca955, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Batak Ulos Ragidup\" featuring authentic Tenun Ulos Ragidup, ukiran Gorga Batak Toba, Rumah Bolon & Sortali, decor details in #5c080c and #dca955 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}

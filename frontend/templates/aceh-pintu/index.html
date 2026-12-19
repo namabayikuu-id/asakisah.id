@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f1111" />
+  <title>Aceh Pintu Khop · Undangan Walimatul Ursy Adat Aceh</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-02" />
+</head>
+<body class="ap-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="ap-particles" class="ap-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ap-cover" class="ap-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ap-hangings" aria-hidden="true">
+      <div class="ap-hanging"><svg viewBox="0 0 84 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="30" stroke="#e8c474" stroke-width="2.4"/>
+          <path d="M24 54C24 38 32 30 42 28C52 30 60 38 60 54H24Z" fill="#6b1818" stroke="#e8c474" stroke-width="2"/>
+          <rect x="26" y="54" width="32" height="50" rx="5" fill="#4f1111" stroke="#e8c474" stroke-width="2"/>
+          <path d="M34 96V70C34 64 42 60 42 60C42 60 50 64 50 70V96H34Z" fill="#fae4a8" opacity="0.56"/>
+          <polygon points="42,126 28,104 56,104" fill="#6b1818" stroke="#e8c474" stroke-width="1.8"/>
+          <line x1="42" y1="126" x2="42" y2="156" stroke="#e8c474" stroke-width="2"/>
+        </svg></div>
+      <div class="ap-hanging is-right"><svg viewBox="0 0 84 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="30" stroke="#e8c474" stroke-width="2.4"/>
+          <path d="M24 54C24 38 32 30 42 28C52 30 60 38 60 54H24Z" fill="#6b1818" stroke="#e8c474" stroke-width="2"/>
+          <rect x="26" y="54" width="32" height="50" rx="5" fill="#4f1111" stroke="#e8c474" stroke-width="2"/>
+          <path d="M34 96V70C34 64 42 60 42 60C42 60 50 64 50 70V96H34Z" fill="#fae4a8" opacity="0.56"/>
+          <polygon points="42,126 28,104 56,104" fill="#6b1818" stroke="#e8c474" stroke-width="1.8"/>
+          <line x1="42" y1="126" x2="42" y2="156" stroke="#e8c474" stroke-width="2"/>
+        </svg></div>
+    </div>
+
+    <div class="ap-cover-card">
+      <div class="ap-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 52V32C14 19 22 11 32 9C42 11 50 19 50 32V52H14Z" stroke="#fae4a8" stroke-width="2" fill="rgba(232,196,116,0.16)"/>
+          <path d="M22 52V35C22 25 27 20 32 19C37 20 42 25 42 35V52" stroke="#e8c474" stroke-width="1.8"/>
+          <path d="M18 32H46" stroke="#e8c474" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="32" cy="28" r="3.5" fill="#fae4a8"/>
+        </svg>
+      </div>
+      <p class="ap-cover-sub">Assalamu'alaikum · Saleum Seujahtra</p>
+      <p class="ap-cover-kicker">Walimatul Ursy Daro Baro & Linto Baro</p>
+      <h2 class="ap-cover-names">Rayhan & Nayla</h2>
+      <p class="ap-cover-date">Ahad, 24 Oktober 2027 · Banda Aceh</p>
+      <div class="ap-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ap-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ap-section ap-hero">
+      <div class="ap-hangings" aria-hidden="true">
+        <div class="ap-hanging"><svg viewBox="0 0 84 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="30" stroke="#e8c474" stroke-width="2.4"/>
+          <path d="M24 54C24 38 32 30 42 28C52 30 60 38 60 54H24Z" fill="#6b1818" stroke="#e8c474" stroke-width="2"/>
+          <rect x="26" y="54" width="32" height="50" rx="5" fill="#4f1111" stroke="#e8c474" stroke-width="2"/>
+          <path d="M34 96V70C34 64 42 60 42 60C42 60 50 64 50 70V96H34Z" fill="#fae4a8" opacity="0.56"/>
+          <polygon points="42,126 28,104 56,104" fill="#6b1818" stroke="#e8c474" stroke-width="1.8"/>
+          <line x1="42" y1="126" x2="42" y2="156" stroke="#e8c474" stroke-width="2"/>
+        </svg></div>
+        <div class="ap-hanging is-right"><svg viewBox="0 0 84 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="30" stroke="#e8c474" stroke-width="2.4"/>
+          <path d="M24 54C24 38 32 30 42 28C52 30 60 38 60 54H24Z" fill="#6b1818" stroke="#e8c474" stroke-width="2"/>
+          <rect x="26" y="54" width="32" height="50" rx="5" fill="#4f1111" stroke="#e8c474" stroke-width="2"/>
+          <path d="M34 96V70C34 64 42 60 42 60C42 60 50 64 50 70V96H34Z" fill="#fae4a8" opacity="0.56"/>
+          <polygon points="42,126 28,104 56,104" fill="#6b1818" stroke="#e8c474" stroke-width="1.8"/>
+          <line x1="42" y1="126" x2="42" y2="156" stroke="#e8c474" stroke-width="2"/>
+        </svg></div>
+      </div>
+
+      <div class="ap-inner">
+        <div class="ap-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 42C52 38 78 16 120 8C162 16 188 38 222 42" stroke="#e8c474" stroke-width="2" stroke-linecap="round"/>
+          <path d="M68 42C80 28 96 20 120 18C144 20 160 28 172 42" stroke="#fae4a8" stroke-width="1.6"/>
+          <circle cx="120" cy="30" r="4.5" fill="#fae4a8"/>
+          <circle cx="92" cy="34" r="2.2" fill="#e8c474"/>
+          <circle cx="148" cy="34" r="2.2" fill="#e8c474"/>
+        </svg>
+        </div>
+        <div class="ap-hero-crest editable">Pintu Khop · Sulaman Kasab Emas</div>
+        <p class="ap-hero-eyebrow editable">Undangan Pernikahan Adat Aceh</p>
+        <h1 class="editable">Rayhan & Nayla</h1>
+        <p class="ap-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Akad Nikah serta Intat Linto & Tueng Daro Baro putra-putri kami.</p>
+        <p class="ap-hero-greet" id="ap-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ap-hero-date editable">Ahad, 24 Oktober 2027 · Banda Aceh</div>
+
+        <div class="ap-countdown" data-countdown-date="2027-10-24T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ap-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ap-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ap-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ap-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ap-section is-alt">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-card ap-quote-box">
+          <p class="ap-quote-motif editable">Hukom ngon Adat Lagee Zat ngon Sifeut</p>
+          <p class="ap-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri supaya kamu cenderung dan merasa tenteram kepadanya.”</p>
+          <p class="ap-quote-source editable">QS. Ar-Rum: 21 · Khazanah Aceh</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ap-section">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Linto Baro & Daro Baro</p>
+          <h2 class="editable">Dua Insan dalam Keberkahan</h2>
+          <p class="editable">Dengan penuh syukur kepada Allah SWT, kedua keluarga besar memohon doa restu bagi putra-putri kami.</p>
+        </div>
+
+        <div class="ap-couple-grid">
+          <article class="ap-card ap-profile">
+            <div class="ap-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Linto Baro Mempelai Pria Adat Aceh" />
+            </div>
+            <p class="ap-profile-role editable">Linto Baro · Mempelai Pria</p>
+            <h3 class="editable">Teuku Rayhan Alfarisi, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak Teuku H. Iskandar Muda & Ibu Cut Hj. Mariam</p>
+            <p class="ap-profile-origin editable">Kuta Alam · Banda Aceh</p>
+          </article>
+
+          <article class="ap-card ap-profile">
+            <div class="ap-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Daro Baro Mempelai Wanita Adat Aceh" />
+            </div>
+            <p class="ap-profile-role editable">Daro Baro · Mempelai Wanita</p>
+            <h3 class="editable">Cut Nayla Salsabila, M.Psi.</h3>
+            <p class="editable">Putri kedua dari Bapak Ir. Teuku Zulkifli & Ibu Hj. Nurhayati</p>
+            <p class="ap-profile-origin editable">Baiturrahman · Banda Aceh</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ap-section is-alt">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Ranub Kong Haba · Rangkaian Acara</p>
+          <h2 class="editable">Jadwal Walimatul Ursy</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu/Saudara/i merupakan kemuliaan bagi keluarga besar kami.</p>
+        </div>
+
+        <div class="ap-events-grid">
+          <article class="ap-card ap-event-card">
+            <span class="ap-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Boh Gaca & Peusijuek</h3>
+            <p class="ap-event-date editable">Sabtu, 23 Oktober 2027</p>
+            <p class="editable">15.30 – 17.30 WIB</p>
+            <p class="editable ap-muted">Rumoh Aceh Keluarga Baiturrahman</p>
+          </article>
+
+          <article class="ap-card ap-event-card">
+            <span class="ap-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qobul Suci</h3>
+            <p class="ap-event-date editable">Ahad, 24 Oktober 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable ap-muted">Masjid Raya Baiturrahman, Banda Aceh</p>
+          </article>
+
+          <article class="ap-card ap-event-card">
+            <span class="ap-event-badge editable">Resepsi Adat</span>
+            <h3 class="editable">Tueng Daro Baro & Khanduri</h3>
+            <p class="ap-event-date editable">Ahad, 24 Oktober 2027</p>
+            <p class="editable">11.30 – 16.00 WIB</p>
+            <p class="editable ap-muted">Balai Meuseuraya Aceh · Busana Adat / Muslim</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ap-section">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Lokasi Khanduri · Banda Aceh</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Balai Meuseuraya Aceh · Jl. Teuku Nyak Arief, Banda Aceh, Aceh</p>
+        </div>
+
+        <div class="ap-card ap-map-card">
+          <div class="ap-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Aceh Pintu Khop"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=5.5536,95.3171&output=embed">
+            </iframe>
+          </div>
+          <p class="ap-map-address editable">Jl. Teuku Nyak Arief No. 45, Banda Aceh 23114</p>
+          <a
+            class="ap-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=5.5536,95.3171"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ap-section is-alt">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Sulaman Kasab · Kisah Cinta</p>
+          <h2 class="editable">Ikatan Doa & Restu</h2>
+          <p class="editable">Sebagaimana sulaman Kasab Aceh yang berkilau indah, takdir Allah mempertemukan dua hati pada waktunya.</p>
+        </div>
+
+        <div class="ap-timeline">
+          <article class="ap-card ap-story-item">
+            <div class="ap-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Serambi Mekkah</h3>
+              <p class="editable">Dipertemukan pada simposium budaya dan arsitektur Islam di Banda Aceh dalam semangat menjaga warisan tanah rencong.</p>
+            </div>
+          </article>
+
+          <article class="ap-card ap-story-item">
+            <div class="ap-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Ba Ranub & Tunangan</h3>
+              <p class="editable">Prosesi Ranub Kong Haba berlangsung khidmat membawa sirih persaudaraan dari dua keluarga besar.</p>
+            </div>
+          </article>
+
+          <article class="ap-card ap-story-item">
+            <div class="ap-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Peusijuek & Akad Suci</h3>
+              <p class="editable">Memulai lembaran baru sebagai keluarga sakinah, mawaddah, warahmah dalam lindungan Allah SWT.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ap-section">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Galeri · Kemegahan Pintu Aceh</p>
+          <h2 class="editable">Potret Linto & Daro Baro</h2>
+          <p class="editable">Kilau sulaman Kasab emas dan kelembutan tradisi Aceh dalam setiap bingkai.</p>
+        </div>
+
+        <div class="ap-gallery-grid">
+          <div class="ap-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Aceh Elegan" /></div>
+          <div class="ap-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Busana Adat dan Ornamen Kasab Emas" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ap-section is-alt">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Anda merupakan kado terindah bagi kami. Bila berkenan memberikan tanda kasih, dapat disalurkan melalui rekening berikut:</p>
+        </div>
+
+        <div class="ap-gift-grid">
+          <article class="ap-gift-card">
+            <div class="ap-gift-seal" aria-hidden="true">TR</div>
+            <h3 class="editable">Bank Aceh Syariah</h3>
+            <code class="editable" data-copy-target>0100 2201 9945 1</code>
+            <p class="editable ap-muted">a.n. Teuku Rayhan Alfarisi</p>
+            <button type="button" class="ap-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="ap-gift-card">
+            <div class="ap-gift-seal" aria-hidden="true">CN</div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7189 4402 3310</code>
+            <p class="editable ap-muted">a.n. Cut Nayla Salsabila</p>
+            <button type="button" class="ap-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ap-section">
+      <div class="ap-inner ap-reveal">
+        <div class="ap-heading">
+          <p class="ap-eyebrow editable">Buku Tamu & Konfirmasi</p>
+          <h2 class="editable">Ucapan & Doa Restu</h2>
+          <p class="editable">Mohon konfirmasi kehadiran Anda serta titipkan doa terbaik untuk Linto Baro dan Daro Baro.</p>
+        </div>
+
+        <div class="ap-card ap-rsvp-wrap">
+          <div class="ap-rsvp-summary" id="ap-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ap-rsvp-form" class="ap-rsvp-form" novalidate>
+            <div class="ap-field">
+              <label for="ap-guest-input">Nama Lengkap</label>
+              <input id="ap-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ap-field-row">
+              <div class="ap-field">
+                <label for="ap-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ap-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ap-field">
+                <label for="ap-count-input">Jumlah Tamu</label>
+                <input id="ap-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ap-field">
+              <label for="ap-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ap-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="ap-btn-primary ap-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ap-rsvp-list" class="ap-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ap-section ap-footer is-alt">
+      <div class="ap-inner ap-reveal">
+        <p class="ap-footer-title editable">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="ap-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih. Seulamat teuka di acara bahagia kami.</p>
+        <a
+          class="ap-btn-primary"
+          href="https://wa.me/6281269988772?text=Assalamualaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Walimatul%20Ursy%20Rayhan%20%26%20Nayla"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ap-footer-names editable">Rayhan & Nayla</strong>
+        <p class="ap-footer-families editable">Keluarga Besar Teuku Iskandar & Keluarga Besar Teuku Zulkifli</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ap-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Hijaz">
+    <span class="ap-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ap-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ap-lightbox" class="ap-lightbox">
+    <button type="button" id="ap-lightbox-close" class="ap-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ap-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ap-toast" class="ap-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-02"></script>
+  <script src="editor.js?v=20261219-02"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-19T14:37:27.730Z",
-    "last_batch_completed_at": "2026-12-19T14:45:29.922Z",
-    "next_eligible_at": "2026-12-19T20:37:27.730Z"
+    "last_batch_started_at": "2026-12-19T16:01:11.243Z",
+    "last_batch_completed_at": "2026-12-19T16:04:38.614Z",
+    "next_eligible_at": "2026-12-19T22:01:11.243Z"
   },
   "items": [
     {
@@ -204,8 +204,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Tenun Ulos Ragidup, ukiran Gorga Batak Toba, Rumah Bolon & Sortali",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T16:04:38.542Z"
     },
     {
       "index": 15,
@@ -218,8 +218,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 180000,
       "motifs": "Motif Pintu Aceh, sulaman Kasab emas, busana Daro Baro & Linto Baro",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T16:04:38.542Z"
     },
     {
       "index": 16,
@@ -232,8 +232,8 @@
       "font_pair": "Cormorant Garamond + Great Vibes + Manrope",
       "base_price": 170000,
       "motifs": "Buket bunga peony cat air, kelopak merah muda jatuh lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T16:04:38.542Z"
     },
     {
       "index": 17,
@@ -246,8 +246,8 @@
       "font_pair": "Marcellus + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Paes Ageng Yogyakarta, batik Kawung hijau zamrud, pendopo keraton",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T16:04:38.542Z"
     },
     {
       "index": 18,
@@ -260,8 +260,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Baamar Galung Pancar Matahari, kain Sasirangan, Rumah Bubungan Tinggi",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T16:04:38.542Z"
     },
     {
       "index": 19,
@@ -274,8 +274,8 @@
       "font_pair": "Marcellus + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Tenun Songket Sade Lombok, busana Lambung, lumbung adat Sasak",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T16:04:38.542Z"
     },
     {
       "index": 20,

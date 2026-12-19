@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3b2316" />
+  <title>Sasak Lombok Tenun · Undangan Nyongkolan Adat Sasak</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-02" />
+</head>
+<body class="sl-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="sl-particles" class="sl-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="sl-cover" class="sl-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="sl-hangings" aria-hidden="true">
+      <div class="sl-hanging"><svg viewBox="0 0 84 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="28" stroke="#dfa84f" stroke-width="2.4"/>
+          <path d="M22 64C22 42 32 28 42 26C52 28 62 42 62 64H22Z" fill="#563320" stroke="#dfa84f" stroke-width="2"/>
+          <rect x="28" y="64" width="28" height="28" rx="4" fill="#3b2316" stroke="#dfa84f" stroke-width="1.8"/>
+          <circle cx="42" cy="78" r="7" fill="#f5d28e" opacity="0.65"/>
+          <line x1="42" y1="92" x2="42" y2="148" stroke="#dfa84f" stroke-width="2"/>
+        </svg></div>
+      <div class="sl-hanging is-right"><svg viewBox="0 0 84 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="28" stroke="#dfa84f" stroke-width="2.4"/>
+          <path d="M22 64C22 42 32 28 42 26C52 28 62 42 62 64H22Z" fill="#563320" stroke="#dfa84f" stroke-width="2"/>
+          <rect x="28" y="64" width="28" height="28" rx="4" fill="#3b2316" stroke="#dfa84f" stroke-width="1.8"/>
+          <circle cx="42" cy="78" r="7" fill="#f5d28e" opacity="0.65"/>
+          <line x1="42" y1="92" x2="42" y2="148" stroke="#dfa84f" stroke-width="2"/>
+        </svg></div>
+    </div>
+
+    <div class="sl-cover-card">
+      <div class="sl-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 44C16 26 24 14 32 10C40 14 48 26 48 44H16Z" stroke="#f5d28e" stroke-width="2" fill="rgba(223,168,79,0.18)"/>
+          <path d="M22 44V54H42V44" stroke="#dfa84f" stroke-width="2"/>
+          <path d="M24 34L32 24L40 34" stroke="#f5d28e" stroke-width="1.6"/>
+          <circle cx="32" cy="36" r="3" fill="#f5d28e"/>
+        </svg>
+      </div>
+      <p class="sl-cover-sub">Assalamu'alaikum · Tabeq</p>
+      <p class="sl-cover-kicker">Walimatul Ursy & Nyongkolan Adat Sasak</p>
+      <h2 class="sl-cover-names">Raditya & Dinda</h2>
+      <p class="sl-cover-date">Ahad, 19 Desember 2027 · Mataram, Lombok</p>
+      <div class="sl-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="sl-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="sl-section sl-hero">
+      <div class="sl-hangings" aria-hidden="true">
+        <div class="sl-hanging"><svg viewBox="0 0 84 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="28" stroke="#dfa84f" stroke-width="2.4"/>
+          <path d="M22 64C22 42 32 28 42 26C52 28 62 42 62 64H22Z" fill="#563320" stroke="#dfa84f" stroke-width="2"/>
+          <rect x="28" y="64" width="28" height="28" rx="4" fill="#3b2316" stroke="#dfa84f" stroke-width="1.8"/>
+          <circle cx="42" cy="78" r="7" fill="#f5d28e" opacity="0.65"/>
+          <line x1="42" y1="92" x2="42" y2="148" stroke="#dfa84f" stroke-width="2"/>
+        </svg></div>
+        <div class="sl-hanging is-right"><svg viewBox="0 0 84 162" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="42" y1="0" x2="42" y2="28" stroke="#dfa84f" stroke-width="2.4"/>
+          <path d="M22 64C22 42 32 28 42 26C52 28 62 42 62 64H22Z" fill="#563320" stroke="#dfa84f" stroke-width="2"/>
+          <rect x="28" y="64" width="28" height="28" rx="4" fill="#3b2316" stroke="#dfa84f" stroke-width="1.8"/>
+          <circle cx="42" cy="78" r="7" fill="#f5d28e" opacity="0.65"/>
+          <line x1="42" y1="92" x2="42" y2="148" stroke="#dfa84f" stroke-width="2"/>
+        </svg></div>
+      </div>
+
+      <div class="sl-inner">
+        <div class="sl-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 38L72 38L96 24L120 10L144 24L168 38L220 38" stroke="#dfa84f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 38C98 28 108 22 120 22C132 22 142 28 152 38" stroke="#f5d28e" stroke-width="1.5"/>
+          <circle cx="120" cy="31" r="3.5" fill="#f5d28e"/>
+        </svg>
+        </div>
+        <div class="sl-hero-crest editable">Tenun Songket Sade · Lumbung Sasak</div>
+        <p class="sl-hero-eyebrow editable">Undangan Pernikahan Adat Sasak Lombok</p>
+        <h1 class="editable">Raditya & Dinda</h1>
+        <p class="sl-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Akad Nikah serta prosesi Nyongkolan putra-putri kami.</p>
+        <p class="sl-hero-greet" id="sl-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="sl-hero-date editable">Ahad, 19 Desember 2027 · Mataram, Lombok</div>
+
+        <div class="sl-countdown" data-countdown-date="2027-12-19T08:30:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="sl-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="sl-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="sl-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="sl-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="sl-section is-alt">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-card sl-quote-box">
+          <p class="sl-quote-motif editable">Patut · Patuh · Patju · Tindih & Maliq</p>
+          <p class="sl-quote-text editable">“Semoga Allah menghimpun yang terserak dari keduanya, memberkati ikatan ini, dan menjadikannya sumber ketenteraman serta keberkahan bagi keluarga besar.”</p>
+          <p class="sl-quote-source editable">Doa Pernikahan · Falsafah Sasak</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="sl-section">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Pengantin Pria & Pengantin Wanita</p>
+          <h2 class="editable">Dua Hati Bersulam Tenun</h2>
+          <p class="editable">Dengan penuh syukur kepada Allah SWT, perkenankan kami memohon doa restu bagi putra-putri kami.</p>
+        </div>
+
+        <div class="sl-couple-grid">
+          <article class="sl-card sl-profile">
+            <div class="sl-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Sasak Lombok" />
+            </div>
+            <p class="sl-profile-role editable">Mempelai Pria · Lalu</p>
+            <h3 class="editable">Lalu Raditya Mahendra, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bapak Lalu H. Ahmad Fauzi & Ibu Baiq Hj. Aminah</p>
+            <p class="sl-profile-origin editable">Praya · Lombok Tengah, NTB</p>
+          </article>
+
+          <article class="sl-card sl-profile">
+            <div class="sl-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Busana Lambung Sasak" />
+            </div>
+            <p class="sl-profile-role editable">Mempelai Wanita · Baiq</p>
+            <h3 class="editable">Baiq Dinda Lestari, S.Psi.</h3>
+            <p class="editable">Putri kedua dari Bapak Drs. H. Lalu Wiratma & Ibu Baiq Sri Rahayu</p>
+            <p class="sl-profile-origin editable">Cakranegara · Mataram, Lombok</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="sl-section is-alt">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Rangkaian Adat Sasak</p>
+          <h2 class="editable">Jadwal Hari Bahagia</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu/Saudara/i merupakan kehormatan terbesar bagi kami sekeluarga.</p>
+        </div>
+
+        <div class="sl-events-grid">
+          <article class="sl-card sl-event-card">
+            <span class="sl-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Sejati & Sorong Serah</h3>
+            <p class="sl-event-date editable">Sabtu, 18 Desember 2027</p>
+            <p class="editable">15.00 – 17.30 WITA</p>
+            <p class="editable sl-muted">Bale Adat Keluarga Cakranegara</p>
+          </article>
+
+          <article class="sl-card sl-event-card">
+            <span class="sl-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qobul Suci</h3>
+            <p class="sl-event-date editable">Ahad, 19 Desember 2027</p>
+            <p class="editable">08.30 – 10.00 WITA</p>
+            <p class="editable sl-muted">Masjid Hubbul Wathan Islamic Center</p>
+          </article>
+
+          <article class="sl-card sl-event-card">
+            <span class="sl-event-badge editable">Nyongkolan</span>
+            <h3 class="editable">Resepsi & Gendang Beleq</h3>
+            <p class="sl-event-date editable">Ahad, 19 Desember 2027</p>
+            <p class="editable">11.30 – 16.00 WITA</p>
+            <p class="editable sl-muted">Taman Budaya Mataram · Songket / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="sl-section">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Lokasi Acara · Mataram, Lombok</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Taman Budaya Mataram · Jl. Majapahit No. 2, Mataram, Nusa Tenggara Barat</p>
+        </div>
+
+        <div class="sl-card sl-map-card">
+          <div class="sl-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sasak Lombok Tenun"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.5833,116.1167&output=embed">
+            </iframe>
+          </div>
+          <p class="sl-map-address editable">Jl. Majapahit No. 2, Gomong, Mataram, NTB 83126</p>
+          <a
+            class="sl-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-8.5833,116.1167"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="sl-section is-alt">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Tenun Sade · Kisah Cinta</p>
+          <h2 class="editable">Jalinan Kasih di Bumi Gora</h2>
+          <p class="editable">Seperti motif Songket Sade yang ditenun dengan kesabaran, perjalanan cinta kami terangkai penuh makna.</p>
+        </div>
+
+        <div class="sl-timeline">
+          <article class="sl-card sl-story-item">
+            <div class="sl-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kaki Rinjani</h3>
+              <p class="editable">Berawal dari kegiatan sosial pendidikan dan pelestarian tenun tradisional di Desa Adat Sade, Lombok Tengah.</p>
+            </div>
+          </article>
+
+          <article class="sl-card sl-story-item">
+            <div class="sl-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Selabar & Sorong Serah</h3>
+              <p class="editable">Dua keluarga besar bertemu dalam suasana adat yang santun, menyepakati ikatan suci yang diridhoi orang tua.</p>
+            </div>
+          </article>
+
+          <article class="sl-card sl-story-item">
+            <div class="sl-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Nyongkolan Penuh Syukur</h3>
+              <p class="editable">Berjalan beriringan menuju babak baru kehidupan rumah tangga yang tenteram dan saling menyayangi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="sl-section">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Galeri · Pesona Tenun Lombok</p>
+          <h2 class="editable">Keanggunan Adat Sasak</h2>
+          <p class="editable">Nuansa hangat terakota, tenun Songket Sade, dan keemasan adat Bumi Gora.</p>
+        </div>
+
+        <div class="sl-gallery-grid">
+          <div class="sl-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Sasak Nusantara" /></div>
+          <div class="sl-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Busana dan Tenun Songket Tradisional" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="sl-section is-alt">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Anda adalah kado terindah bagi kami. Apabila berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="sl-gift-grid">
+          <article class="sl-gift-card">
+            <div class="sl-gift-seal" aria-hidden="true">LR</div>
+            <h3 class="editable">Bank NTB Syariah</h3>
+            <code class="editable" data-copy-target>0010 2299 4411 6</code>
+            <p class="editable sl-muted">a.n. Lalu Raditya Mahendra</p>
+            <button type="button" class="sl-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="sl-gift-card">
+            <div class="sl-gift-seal" aria-hidden="true">BD</div>
+            <h3 class="editable">Bank BSI</h3>
+            <code class="editable" data-copy-target>7155 8830 2241</code>
+            <p class="editable sl-muted">a.n. Baiq Dinda Lestari</p>
+            <button type="button" class="sl-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="sl-section">
+      <div class="sl-inner sl-reveal">
+        <div class="sl-heading">
+          <p class="sl-eyebrow editable">Buku Tamu & Konfirmasi</p>
+          <h2 class="editable">Ucapan & Doa Restu</h2>
+          <p class="editable">Mohon konfirmasi kehadiran dan tinggalkan doa terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="sl-card sl-rsvp-wrap">
+          <div class="sl-rsvp-summary" id="sl-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="sl-rsvp-form" class="sl-rsvp-form" novalidate>
+            <div class="sl-field">
+              <label for="sl-guest-input">Nama Lengkap</label>
+              <input id="sl-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="sl-field-row">
+              <div class="sl-field">
+                <label for="sl-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="sl-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="sl-field">
+                <label for="sl-count-input">Jumlah Tamu</label>
+                <input id="sl-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="sl-field">
+              <label for="sl-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="sl-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="sl-btn-primary sl-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="sl-rsvp-list" class="sl-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="sl-section sl-footer is-alt">
+      <div class="sl-inner sl-reveal">
+        <p class="sl-footer-title editable">Wassalamu'alaikum · Tampiasih</p>
+        <p class="sl-footer-text editable">Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang tulus.</p>
+        <a
+          class="sl-btn-primary"
+          href="https://wa.me/6281917788990?text=Assalamualaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raditya%20%26%20Dinda"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="sl-footer-names editable">Raditya & Dinda</strong>
+        <p class="sl-footer-families editable">Keluarga Besar Lalu Ahmad Fauzi & Keluarga Besar Lalu Wiratma</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="sl-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Harmoni Nusantara">
+    <span class="sl-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="sl-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="sl-lightbox" class="sl-lightbox">
+    <button type="button" id="sl-lightbox-close" class="sl-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="sl-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="sl-toast" class="sl-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-02"></script>
+  <script src="editor.js?v=20261219-02"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

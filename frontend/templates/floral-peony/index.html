@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fdf4f5" />
+  <title>Blush Peony Romance · Undangan Pernikahan Botanical Floral</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-02" />
+</head>
+<body class="fp-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="fp-particles" class="fp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fp-cover" class="fp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fp-hangings" aria-hidden="true">
+      <div class="fp-hanging"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 0C40 28 24 52 14 78" stroke="#b04862" stroke-width="1.4" opacity="0.5"/>
+          <path d="M44 0C48 26 60 44 68 66" stroke="#c9788e" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="18" cy="76" r="12" fill="rgba(216,122,147,0.24)" stroke="#b04862" stroke-width="1.2"/>
+          <circle cx="18" cy="76" r="5" fill="rgba(176,72,98,0.42)"/>
+          <circle cx="64" cy="64" r="9" fill="rgba(242,188,203,0.48)" stroke="#c9788e" stroke-width="1.1"/>
+        </svg></div>
+      <div class="fp-hanging is-right"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 0C40 28 24 52 14 78" stroke="#b04862" stroke-width="1.4" opacity="0.5"/>
+          <path d="M44 0C48 26 60 44 68 66" stroke="#c9788e" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="18" cy="76" r="12" fill="rgba(216,122,147,0.24)" stroke="#b04862" stroke-width="1.2"/>
+          <circle cx="18" cy="76" r="5" fill="rgba(176,72,98,0.42)"/>
+          <circle cx="64" cy="64" r="9" fill="rgba(242,188,203,0.48)" stroke="#c9788e" stroke-width="1.1"/>
+        </svg></div>
+    </div>
+
+    <div class="fp-cover-card">
+      <div class="fp-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="24" stroke="#b04862" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <path d="M32 16C35 23 42 23 42 30C42 37 32 45 32 45C32 45 22 37 22 30C22 23 29 23 32 16Z" stroke="#b04862" stroke-width="1.8" fill="rgba(176,72,98,0.14)"/>
+          <circle cx="32" cy="29" r="3" fill="#b04862"/>
+        </svg>
+      </div>
+      <p class="fp-cover-sub">The Wedding Of</p>
+      <p class="fp-cover-kicker">A Garden Celebration of Love</p>
+      <h2 class="fp-cover-names">Daniel & Clarissa</h2>
+      <p class="fp-cover-date">Sabtu, 6 November 2027 · Lembang, Bandung</p>
+      <div class="fp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fp-section fp-hero">
+      <div class="fp-hangings" aria-hidden="true">
+        <div class="fp-hanging"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 0C40 28 24 52 14 78" stroke="#b04862" stroke-width="1.4" opacity="0.5"/>
+          <path d="M44 0C48 26 60 44 68 66" stroke="#c9788e" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="18" cy="76" r="12" fill="rgba(216,122,147,0.24)" stroke="#b04862" stroke-width="1.2"/>
+          <circle cx="18" cy="76" r="5" fill="rgba(176,72,98,0.42)"/>
+          <circle cx="64" cy="64" r="9" fill="rgba(242,188,203,0.48)" stroke="#c9788e" stroke-width="1.1"/>
+        </svg></div>
+        <div class="fp-hanging is-right"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M44 0C40 28 24 52 14 78" stroke="#b04862" stroke-width="1.4" opacity="0.5"/>
+          <path d="M44 0C48 26 60 44 68 66" stroke="#c9788e" stroke-width="1.2" opacity="0.45"/>
+          <circle cx="18" cy="76" r="12" fill="rgba(216,122,147,0.24)" stroke="#b04862" stroke-width="1.2"/>
+          <circle cx="18" cy="76" r="5" fill="rgba(176,72,98,0.42)"/>
+          <circle cx="64" cy="64" r="9" fill="rgba(242,188,203,0.48)" stroke="#c9788e" stroke-width="1.1"/>
+        </svg></div>
+      </div>
+
+      <div class="fp-inner">
+        <div class="fp-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 24C60 24 84 12 120 24C156 36 180 24 218 24" stroke="#b04862" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="120" cy="24" r="7" stroke="#b04862" stroke-width="1.5" fill="rgba(255,255,255,0.8)"/>
+          <circle cx="120" cy="24" r="2.6" fill="#b04862"/>
+          <ellipse cx="98" cy="20" rx="6" ry="3" transform="rotate(-18 98 20)" fill="rgba(176,72,98,0.22)"/>
+          <ellipse cx="142" cy="28" rx="6" ry="3" transform="rotate(-18 142 28)" fill="rgba(176,72,98,0.22)"/>
+        </svg>
+        </div>
+        <div class="fp-hero-crest editable">Blush Peony Romance</div>
+        <p class="fp-hero-eyebrow editable">Save Our Date · Garden Wedding</p>
+        <h1 class="editable">Daniel & Clarissa</h1>
+        <p class="fp-hero-intro editable">Dengan penuh sukacita dan rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk turut merayakan awal kisah baru kami dalam suasana taman yang hangat dan penuh cinta.</p>
+        <p class="fp-hero-greet" id="fp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fp-hero-date editable">Sabtu, 6 November 2027 · Lembang, Bandung</div>
+
+        <div class="fp-countdown" data-countdown-date="2027-11-06T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="fp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fp-section is-alt">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-card fp-quote-box">
+          <p class="fp-quote-motif editable">Two Hearts, One Forever Bloom</p>
+          <p class="fp-quote-text editable">“Kasih itu sabar; kasih itu murah hati; ia tidak cemburu. Ia tidak memegahkan diri dan tidak sombong. Ia menutupi segala sesuatu, percaya segala sesuatu, mengharapkan segala sesuatu, sabar menanggung segala sesuatu.”</p>
+          <p class="fp-quote-source editable">1 Korintus 13:4-7</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="fp-section">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">The Bride & Groom</p>
+          <h2 class="editable">Dua Hati Bersemi</h2>
+          <p class="editable">Dengan restu kedua orang tua tercinta, izinkan kami memperkenalkan dua insan yang berbahagia.</p>
+        </div>
+
+        <div class="fp-couple-grid">
+          <article class="fp-card fp-profile">
+            <div class="fp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Blush Peony" />
+            </div>
+            <p class="fp-profile-role editable">The Groom</p>
+            <h3 class="editable">Daniel Pratama Wijaya, B.Sc.</h3>
+            <p class="editable">Putra pertama dari Bapak Hendra Wijaya & Ibu Mei Ling Kusuma</p>
+            <p class="fp-profile-origin editable">Setiabudi · Bandung</p>
+          </article>
+
+          <article class="fp-card fp-profile">
+            <div class="fp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Blush Peony" />
+            </div>
+            <p class="fp-profile-role editable">The Bride</p>
+            <h3 class="editable">Clarissa Nadia Putri, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bapak Budi Santoso & Ibu Ratna Dewi</p>
+            <p class="fp-profile-origin editable">Ciumbuleuit · Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fp-section is-alt">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">Wedding Schedule</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kami sangat menantikan kehadiran Anda untuk berbagi tawa, doa, dan kenangan manis bersama kami.</p>
+        </div>
+
+        <div class="fp-events-grid">
+          <article class="fp-card fp-event-card">
+            <span class="fp-event-badge editable">Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan Taman</h3>
+            <p class="fp-event-date editable">Sabtu, 6 November 2027</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable fp-muted">Glasshouse Chapel, Lembang</p>
+          </article>
+
+          <article class="fp-card fp-event-card">
+            <span class="fp-event-badge editable">Tea & Mingle</span>
+            <h3 class="editable">Garden Cocktail Hour</h3>
+            <p class="fp-event-date editable">Sabtu, 6 November 2027</p>
+            <p class="editable">11.00 – 12.30 WIB</p>
+            <p class="editable fp-muted">Peony Courtyard Terrace, Bandung</p>
+          </article>
+
+          <article class="fp-card fp-event-card">
+            <span class="fp-event-badge editable">Reception</span>
+            <h3 class="editable">Intimate Luncheon</h3>
+            <p class="fp-event-date editable">Sabtu, 6 November 2027</p>
+            <p class="editable">12.30 – 15.30 WIB</p>
+            <p class="editable fp-muted">Orangerie Hall · Soft Pastel / Garden Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fp-section">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">Venue Location · Bandung</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">The Peony Orangerie · Jl. Raya Lembang No. 118, Bandung Barat, Jawa Barat</p>
+        </div>
+
+        <div class="fp-card fp-map-card">
+          <div class="fp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Blush Peony Romance"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8115,107.6177&output=embed">
+            </iframe>
+          </div>
+          <p class="fp-map-address editable">Jl. Raya Lembang No. 118, Lembang, Bandung Barat 40391</p>
+          <a
+            class="fp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.8115,107.6177"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="fp-section is-alt">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">Our Love Story</p>
+          <h2 class="editable">Mekar Seiring Waktu</h2>
+          <p class="editable">Sebagaimana kelopak peony yang mekar perlahan, cinta kami tumbuh hangat di setiap musim.</p>
+        </div>
+
+        <div class="fp-timeline">
+          <article class="fp-card fp-story-item">
+            <div class="fp-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Kopi Sore di Braga</h3>
+              <p class="editable">Berawal dari percakapan ringan tentang desain dan fotografi di sebuah kedai kecil di pusat kota Bandung.</p>
+            </div>
+          </article>
+
+          <article class="fp-card fp-story-item">
+            <div class="fp-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Lamaran di Kebun Bunga</h3>
+              <p class="editable">Di bawah langit senja Lembang, sebuah janji sederhana terucap untuk saling menjaga dan berjalan bersama selamanya.</p>
+            </div>
+          </article>
+
+          <article class="fp-card fp-story-item">
+            <div class="fp-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Janji Suci Abadi</h3>
+              <p class="editable">Mengikat cinta dalam pernikahan yang hangat bersama keluarga dan sahabat terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fp-section">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">Sweet Gallery</p>
+          <h2 class="editable">Potret Romantis Kami</h2>
+          <p class="editable">Momen manis yang kami simpan sebagai pengingat betapa indahnya perjalanan ini.</p>
+        </div>
+
+        <div class="fp-gallery-grid">
+          <div class="fp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Romantis Blush Peony" /></div>
+          <div class="fp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Dekorasi Bunga Peony dan Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fp-section is-alt">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">Wedding Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Kehadiran Anda sudah menjadi hadiah terindah. Apabila berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="fp-gift-grid">
+          <article class="fp-gift-card">
+            <div class="fp-gift-seal" aria-hidden="true">DP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>2801 4450 9123</code>
+            <p class="editable fp-muted">a.n. Daniel Pratama Wijaya</p>
+            <button type="button" class="fp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="fp-gift-card">
+            <div class="fp-gift-seal" aria-hidden="true">CN</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1310 0987 6542 1</code>
+            <p class="editable fp-muted">a.n. Clarissa Nadia Putri</p>
+            <button type="button" class="fp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fp-section">
+      <div class="fp-inner fp-reveal">
+        <div class="fp-heading">
+          <p class="fp-eyebrow editable">RSVP & Wishes</p>
+          <h2 class="editable">Ucapan & Konfirmasi</h2>
+          <p class="editable">Mohon konfirmasikan kehadiran Anda dan tinggalkan pesan hangat untuk perjalanan baru kami.</p>
+        </div>
+
+        <div class="fp-card fp-rsvp-wrap">
+          <div class="fp-rsvp-summary" id="fp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fp-rsvp-form" class="fp-rsvp-form" novalidate>
+            <div class="fp-field">
+              <label for="fp-guest-input">Nama Lengkap</label>
+              <input id="fp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fp-field-row">
+              <div class="fp-field">
+                <label for="fp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fp-field">
+                <label for="fp-count-input">Jumlah Tamu</label>
+                <input id="fp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fp-field">
+              <label for="fp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="fp-btn-primary fp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fp-rsvp-list" class="fp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fp-section fp-footer is-alt">
+      <div class="fp-inner fp-reveal">
+        <p class="fp-footer-title editable">With All Our Love</p>
+        <p class="fp-footer-text editable">Terima kasih atas doa, restu, dan kehangatan cinta yang Anda bagikan di hari istimewa kami.</p>
+        <a
+          class="fp-btn-primary"
+          href="https://wa.me/6281322114455?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Daniel%20%26%20Clarissa"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fp-footer-names editable">Daniel & Clarissa</strong>
+        <p class="fp-footer-families editable">Keluarga Besar Wijaya & Keluarga Besar Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Piano Romantis">
+    <span class="fp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fp-lightbox" class="fp-lightbox">
+    <button type="button" id="fp-lightbox-close" class="fp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fp-toast" class="fp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-02"></script>
+  <script src="editor.js?v=20261219-02"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
