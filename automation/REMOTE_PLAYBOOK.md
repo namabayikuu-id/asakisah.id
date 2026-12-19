@@ -13,7 +13,7 @@ Gunakan panduan ini saat menjalankan pembuatan batch template dari **Antigravity
 - Baca `automation/templates-100-queue.json` dan `automation/asset-packs.json`.
 - Ambil **6 item pertama** dengan `"status": "pending"` (sesuai `batch_size`, default `6`).
 - Lewati item jika foldernya sudah ada dan lengkap di `frontend/templates/<slug>/`. Jika sudah ada lengkap di disk tapi masih `pending`, tandai `done` terlebih dahulu.
-- Jika semua 100 item sudah `done`, laporkan selesai tanpa membuat perubahan baru.
+- Jika semua 200 item sudah `done`, laporkan selesai tanpa membuat perubahan baru.
 
 ### 2. Siapkan Artwork Nano Banana (Mode Hemat Kuota + Anti-Macet Limit)
 Gunakan aturan di `automation/asset-packs.json` dengan **standar ukuran konsisten**:
@@ -99,4 +99,4 @@ Setiap folder `frontend/templates/<slug>/` **wajib** memiliki:
 - Commit dengan pesan jelas, misalnya:
   `feat(templates): add batch <N> (<slug1>, <slug2>, ...)`
 - Push ke remote GitHub (ke `main` jika diizinkan, atau ke branch baru + buka PR jika environment cloud memakai branch terpisah).
-- Tutup dengan laporan singkat dalam Bahasa Indonesia: daftar template yang berhasil dibuat, progres terbaru (`X/100`), dan status push/branch GitHub agar pengguna tinggal `git pull` di laptop.
+- Tutup dengan laporan singkat dalam Bahasa Indonesia: daftar template yang berhasil dibuat, progres terbaru (`X/200`), dan status push/branch GitHub agar pengguna tinggal `git pull` di laptop.

@@ -58,7 +58,7 @@
     },
     "tionghoa-imperial": {
       "ready": true,
-      "matches": ["imlek", "chinese", "tionghoa", "dragon", "phoenix", "jade", "ming", "peony"]
+      "matches": ["imlek", "chinese", "tionghoa", "dragon", "phoenix", "jade", "ming", "peony", "peranakan", "sangjit", "teapai"]
     },
     "tionghoa-dynasty": {
       "ready": true,
@@ -66,11 +66,11 @@
     },
     "islami-elegan": {
       "ready": true,
-      "matches": ["islami", "syari", "maroko", "andalusia", "madinah", "ramadhan", "khitan", "aqiqah"]
+      "matches": ["islami", "syari", "maroko", "andalusia", "madinah", "ramadhan", "khitan", "khitanan", "aqiqah", "quba", "nabawi", "damascus", "cordoba", "safa", "marwah", "istanbul", "fez", "baitullah", "taj"]
     },
     "floral-modern-luxury": {
       "ready": false,
-      "matches": ["floral", "botanical", "garden", "sakura", "modern", "minimalis", "luxury", "royal", "gold", "velvet", "marble", "editorial", "ulang-tahun", "birthday"]
+      "matches": ["floral", "botanical", "garden", "sakura", "modern", "minimalis", "luxury", "royal", "gold", "velvet", "marble", "editorial", "ulang-tahun", "birthday", "sweet17", "lamaran", "syukuran"]
     }
   }
 }
