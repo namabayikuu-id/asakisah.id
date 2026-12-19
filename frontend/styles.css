@@ -107,3 +107,41 @@
 .sf-order-row { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:.9rem 0; border-bottom:1px solid #f0f1f4; flex-wrap:wrap; }
 .sf-order-row:last-child { border-bottom:0; }
 @media (max-width:800px) { .catalog-storefront-grid, .guest-rsvp-grid, .checkin-bar { grid-template-columns:1fr; } }
+
+/* Nano Banana AI Photo Audit & Consistent Upload Manager */
+.nav-pill-badge { display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px; padding:0 6px; margin-left:6px; border-radius:999px; background:#f59e0b; color:#111827; font-size:.7rem; font-weight:800; line-height:1; }
+.nav-pill-badge.is-zero { background:#dcfce7; color:#166534; }
+.template-placeholder-badge { display:inline-flex; align-items:center; gap:.25rem; padding:.18rem .5rem; border-radius:999px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; font-size:.7rem; font-weight:700; }
+.asset-spec-banner { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem 1.2rem; padding:1rem 1.2rem; margin:1rem 0; border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; }
+.asset-spec-chips { display:flex; flex-wrap:wrap; gap:.5rem; }
+.asset-spec-chip { display:inline-flex; align-items:center; gap:.35rem; padding:.38rem .72rem; border-radius:999px; background:#ffffff; border:1px solid #cbd5e1; font-size:.76rem; color:#1e293b; font-weight:600; }
+.asset-spec-chip strong { color:#0f172a; }
+.asset-audit-list { display:grid; gap:1rem; margin-top:1rem; }
+.asset-audit-card { background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:1.15rem; box-shadow:0 6px 20px rgba(15,23,42,.04); }
+.asset-audit-card.needs-fix { border-color:#f59e0b; box-shadow:0 8px 24px rgba(245,158,11,.10); }
+.asset-audit-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; padding-bottom:.9rem; border-bottom:1px solid #f1f5f9; }
+.asset-audit-title { display:flex; align-items:center; gap:.75rem; }
+.asset-color-dot { width:34px; height:34px; border-radius:10px; border:2px solid rgba(15,23,42,.12); flex-shrink:0; }
+.asset-audit-title h3 { margin:0; font-size:1.02rem; }
+.asset-audit-title small { display:block; color:#64748b; font-size:.78rem; margin-top:.15rem; }
+.asset-slots-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:.9rem; margin-top:1rem; }
+.asset-slot-card { display:flex; flex-direction:column; gap:.65rem; padding:.8rem; border-radius:12px; border:1px solid #e2e8f0; background:#fcfcfd; }
+.asset-slot-card.is-placeholder, .asset-slot-card.is-missing { border-color:#f59e0b; background:#fffbeb; }
+.asset-slot-preview { position:relative; width:100%; height:170px; border-radius:10px; overflow:hidden; background:#0f172a; display:flex; align-items:center; justify-content:center; }
+.asset-slot-preview img { width:100%; height:100%; object-fit:cover; display:block; }
+.asset-slot-missing-box { color:#fca5a5; font-size:.82rem; font-weight:700; text-align:center; padding:1rem; }
+.asset-status-tag { position:absolute; top:8px; left:8px; padding:.22rem .55rem; border-radius:999px; font-size:.68rem; font-weight:800; letter-spacing:.03em; text-transform:uppercase; }
+.asset-status-tag.is-placeholder { background:#f59e0b; color:#111827; }
+.asset-status-tag.is-missing { background:#dc2626; color:#ffffff; }
+.asset-status-tag.is-pack { background:#e0e7ff; color:#3730a3; }
+.asset-status-tag.is-ready { background:#16a34a; color:#ffffff; }
+.asset-size-tag { position:absolute; bottom:8px; right:8px; padding:.18rem .48rem; border-radius:6px; background:rgba(15,23,42,.78); color:#f8fafc; font-size:.68rem; font-weight:700; }
+.asset-slot-meta { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; }
+.asset-slot-meta strong { font-size:.86rem; color:#0f172a; }
+.asset-slot-meta code { font-size:.72rem; color:#475569; background:#f1f5f9; padding:.1rem .4rem; border-radius:5px; }
+.asset-fallback-note { margin:0; font-size:.72rem; color:#92400e; background:#fef3c7; padding:.3rem .5rem; border-radius:6px; }
+.asset-prompt-box { width:100%; min-height:74px; max-height:110px; resize:vertical; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.71rem; line-height:1.4; padding:.5rem .58rem; border-radius:8px; border:1px solid #cbd5e1; background:#ffffff; color:#334155; }
+.asset-slot-actions { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:auto; }
+.asset-slot-actions button { flex:1 1 auto; font-size:.76rem; padding:.45rem .6rem; }
+.asset-upload-feedback { margin:.5rem 0 0; font-size:.82rem; font-weight:600; color:#15803d; }
+@media (max-width:720px) { .asset-slots-grid { grid-template-columns:1fr; } }

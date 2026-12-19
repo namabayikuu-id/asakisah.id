@@ -275,7 +275,7 @@ function showView(view) {
   document.querySelectorAll('nav:not(.hidden) [data-view]').forEach((link) => {
     link.classList.toggle('active', link.dataset.view === view);
   });
-  if (view === 'users' || view === 'roles' || view === 'sellers' || view === 'templates' || view === 'master-leads') loadMasterData().catch(showError);
+  if (view === 'users' || view === 'roles' || view === 'sellers' || view === 'templates' || view === 'master-leads' || view === 'master-assets') loadMasterData().catch(showError);
   if (view === 'clients' || view === 'seller-overview') loadSellerData().catch(showError);
   if (view === 'landingpages') loadSellerCatalog().catch(showError);
   if (view === 'invoice-design') loadInvoiceDesign().catch(showError);
@@ -500,11 +500,15 @@ function renderInvitationTemplates() {
           </div>
           <div class="template-meta">
             <span>${escapeHtml(t.slug)}</span>
-            <span class="status-pill ${t.status === 'published' ? 'active' : 'disabled'}">${templateStatus(t.status)}</span>
+            <div style="display:flex;gap:.35rem;align-items:center;flex-wrap:wrap">
+              ${Number(t.asset_pending_count || 0) > 0 ? `<span class="template-placeholder-badge">Perlu Ganti Foto (${t.asset_pending_count})</span>` : ''}
+              <span class="status-pill ${t.status === 'published' ? 'active' : 'disabled'}">${templateStatus(t.status)}</span>
+            </div>
           </div>
           <div class="template-actions" style="flex-wrap:wrap">
             ${t.has_files ? `<a class="table-action template-preview-link" href="${url}" target="_blank" rel="noopener">Preview</a>` : ''}
             ${t.has_files && can('templates.manage') ? `<a class="table-action primary-action template-preview-link" href="${url}?edit=1">Design Studio</a>` : ''}
+            ${Number(t.asset_pending_count || 0) > 0 && can('templates.manage') ? `<button class="table-action" data-jump-asset-audit="${escapeHtml(t.slug)}">Perbaiki Foto AI</button>` : ''}
             ${can('templates.manage') ? `<button class="table-action" data-edit-template-meta="${t.id}">Info</button><button class="table-action danger-action" data-delete-template="${t.id}">Hapus</button>` : ''}
           </div>
         </div>
@@ -531,6 +535,338 @@ function openTemplateForm(template = null) {
   $('#template-form-error').textContent = '';
   $('#template-form-panel').classList.remove('hidden');
 }
+
+function ensureMasterAssetsAuditUI() {
+  if ($('#master-assets-view')) return;
+  const anchor = $('#templates-view') || $('#sellers-view');
+  anchor.insertAdjacentHTML('afterend', `
+    <section id="master-assets-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Master dashboard · Nano Banana Asset Manager</p>
+          <h2>Audit &amp; Perbaikan Foto Nano Banana</h2>
+          <p class="muted">Pantau template yang masih memakai foto sementara (placeholder) saat limit Nano Banana, salin referensi prompt, lalu upload foto pengganti — ukuran otomatis di-crop &amp; resize presisi sesuai standar.</p>
+        </div>
+        <button id="refresh-assets-audit-btn" type="button" class="secondary-button">Refresh Audit ↻</button>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+        <article><p>Total Template</p><strong id="asset-stat-total">0</strong><span id="asset-stat-modern-caption">0 template modern</span></article>
+        <article><p>Perlu Ganti Foto</p><strong id="asset-stat-needs-fix" style="color:#d97706">0</strong><span>Template dengan placeholder / hilang</span></article>
+        <article><p>Slot Menunggu Upload</p><strong id="asset-stat-pending-slots">0</strong><span>Total foto belum diganti</span></article>
+        <article><p>Template Siap</p><strong id="asset-stat-ready" style="color:#15803d">0</strong><span>Semua foto sudah lengkap</span></article>
+      </div>
+      <div class="asset-spec-banner">
+        <div>
+          <strong style="display:block;font-size:.86rem;color:#0f172a">Standar Ukuran Foto Konsisten (Auto Crop &amp; Resize Saat Upload)</strong>
+          <small style="color:#64748b">Upload gambar JPG/PNG/WebP ukuran berapa pun — sistem otomatis crop center &amp; resize presisi ke ukuran di kanan (JPEG 90%).</small>
+        </div>
+        <div class="asset-spec-chips">
+          <span class="asset-spec-chip"><strong>Cover Hero:</strong> 1080×1920 (9:16)</span>
+          <span class="asset-spec-chip"><strong>Mempelai:</strong> 900×1200 (3:4)</span>
+          <span class="asset-spec-chip"><strong>Galeri:</strong> 1200×900 (4:3)</span>
+        </div>
+      </div>
+      <div class="template-toolbar">
+        <input id="asset-audit-search" type="search" placeholder="Cari nama atau slug template..." />
+        <select id="asset-audit-filter">
+          <option value="modern">Semua Template Modern</option>
+          <option value="needs_fix">Perlu Ganti Foto (Placeholder / Hilang)</option>
+          <option value="has_pack">Memakai Asset Pack (Bisa Upgrade)</option>
+          <option value="complete">Semua Foto Siap</option>
+          <option value="all">Semua (Termasuk Legacy)</option>
+        </select>
+      </div>
+      <p id="asset-audit-feedback" class="asset-upload-feedback hidden"></p>
+      <div id="master-assets-list" class="asset-audit-list"></div>
+      <input id="master-asset-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+    </section>
+  `);
+}
+
+function normalizeImageToExactDimensions(file, targetWidth, targetHeight) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+      img.onload = () => {
+        const w = Math.max(100, Number(targetWidth) || 1080);
+        const h = Math.max(100, Number(targetHeight) || 1920);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Center-crop (object-fit: cover) to preserve exact aspect ratio without stretching
+        const srcRatio = img.width / img.height;
+        const dstRatio = w / h;
+        let sx = 0;
+        let sy = 0;
+        let sw = img.width;
+        let sh = img.height;
+        if (srcRatio > dstRatio) {
+          sw = img.height * dstRatio;
+          sx = (img.width - sw) / 2;
+        } else if (srcRatio < dstRatio) {
+          sh = img.width / dstRatio;
+          sy = (img.height - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.90));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function showAssetAuditFeedback(message, isError = false) {
+  const el = $('#asset-audit-feedback');
+  if (!el) return;
+  el.textContent = message;
+  el.style.color = isError ? '#b91c1c' : '#15803d';
+  el.classList.remove('hidden');
+  clearTimeout(showAssetAuditFeedback._timer);
+  showAssetAuditFeedback._timer = setTimeout(() => el.classList.add('hidden'), 5000);
+}
+
+async function loadMasterAssetsAudit() {
+  const data = await api('/master/template-assets-audit');
+  state.templateAssetsAudit = data;
+  renderMasterAssetsAudit();
+}
+
+function renderMasterAssetsAudit() {
+  const report = state.templateAssetsAudit;
+  const summary = report?.summary || { total_templates: 0, modern_templates: 0, needs_fix_count: 0, ready_count: 0, pending_slots_count: 0 };
+  const badge = $('#nav-asset-badge');
+  if (badge) {
+    const count = Number(summary.needs_fix_count || 0);
+    badge.textContent = String(count);
+    badge.classList.toggle('hidden', count === 0);
+    badge.classList.toggle('is-zero', count === 0);
+  }
+  if (!$('#master-assets-list')) return;
+
+  $('#asset-stat-total').textContent = summary.total_templates || 0;
+  $('#asset-stat-modern-caption').textContent = `${summary.modern_templates || 0} template modern`;
+  $('#asset-stat-needs-fix').textContent = summary.needs_fix_count || 0;
+  $('#asset-stat-pending-slots').textContent = summary.pending_slots_count || 0;
+  $('#asset-stat-ready').textContent = summary.ready_count || 0;
+
+  const search = ($('#asset-audit-search')?.value || '').trim().toLowerCase();
+  const filter = $('#asset-audit-filter')?.value || 'modern';
+  const allTemplates = report?.templates || [];
+  const filtered = allTemplates.filter((item) => {
+    if (search && !`${item.name} ${item.slug} ${item.category}`.toLowerCase().includes(search)) return false;
+    if (filter === 'modern') return item.architecture === 'modern';
+    if (filter === 'needs_fix') return item.overall_status === 'needs_fix';
+    if (filter === 'has_pack') return item.architecture === 'modern' && item.pack_reused_count > 0;
+    if (filter === 'complete') return item.architecture === 'modern' && item.overall_status === 'complete';
+    return true;
+  });
+
+  if (!filtered.length) {
+    $('#master-assets-list').innerHTML = `<article class="panel"><p class="muted" style="margin:0">${filter === 'needs_fix' ? 'Semua template sudah memiliki foto siap pakai — belum ada placeholder yang menunggu perbaikan.' : 'Tidak ada template yang cocok dengan filter ini.'}</p></article>`;
+    return;
+  }
+
+  const slotStatusMeta = {
+    placeholder: { label: 'Placeholder · Perlu Ganti', cls: 'is-placeholder' },
+    missing: { label: 'File Hilang', cls: 'is-missing' },
+    pack_reused: { label: 'Asset Pack', cls: 'is-pack' },
+    custom_ready: { label: 'Unik · Siap', cls: 'is-ready' }
+  };
+
+  $('#master-assets-list').innerHTML = filtered.map((item) => {
+    const isNeedsFix = item.overall_status === 'needs_fix';
+    const previewHref = `templates/${encodeURIComponent(item.slug)}/index.html`;
+    if (item.architecture === 'legacy') {
+      return `
+        <article class="asset-audit-card">
+          <div class="asset-audit-head">
+            <div class="asset-audit-title">
+              <span class="asset-color-dot" style="background:linear-gradient(135deg,${escapeHtml(item.primary_color)},${escapeHtml(item.accent_color)})"></span>
+              <div>
+                <h3>${escapeHtml(item.name)}</h3>
+                <small>${escapeHtml(item.slug)} · ${escapeHtml(item.category)} · Template Legacy</small>
+              </div>
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <span class="status-pill active">Legacy Aktif</span>
+              <a class="table-action template-preview-link" href="${previewHref}" target="_blank" rel="noopener">Preview ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    return `
+      <article class="asset-audit-card ${isNeedsFix ? 'needs-fix' : ''}" data-audit-template="${escapeHtml(item.slug)}">
+        <div class="asset-audit-head">
+          <div class="asset-audit-title">
+            <span class="asset-color-dot" style="background:linear-gradient(135deg,${escapeHtml(item.primary_color)},${escapeHtml(item.accent_color)})"></span>
+            <div>
+              <h3>${item.queue_index ? `#${item.queue_index} · ` : ''}${escapeHtml(item.name)}</h3>
+              <small>${escapeHtml(item.slug)} · ${escapeHtml(item.category)} · Unik: ${item.custom_ready_count}/5 · Asset Pack: ${item.pack_reused_count}</small>
+            </div>
+          </div>
+          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+            ${isNeedsFix
+              ? `<span class="template-placeholder-badge">Perlu Ganti ${item.pending_count} Foto</span>`
+              : '<span class="status-pill active">Semua Foto Siap</span>'}
+            <a class="table-action template-preview-link" href="${previewHref}" target="_blank" rel="noopener">Preview Template ↗</a>
+          </div>
+        </div>
+        <div class="asset-slots-grid">
+          ${item.slots.map((slot) => {
+            const st = slotStatusMeta[slot.status] || slotStatusMeta.custom_ready;
+            const isPlaceholderOrMissing = slot.status === 'placeholder' || slot.status === 'missing';
+            return `
+              <div class="asset-slot-card ${st.cls}">
+                <div class="asset-slot-preview">
+                  ${slot.current_url
+                    ? `<img src="${escapeHtml(slot.current_url)}" alt="${escapeHtml(item.name)} - ${escapeHtml(slot.label)}" loading="lazy" />`
+                    : '<div class="asset-slot-missing-box">File foto belum ada</div>'}
+                  <span class="asset-status-tag ${st.cls}">${st.label}</span>
+                  <span class="asset-size-tag">${slot.target_width}×${slot.target_height} · ${slot.aspect_ratio}</span>
+                </div>
+                <div class="asset-slot-meta">
+                  <strong>${escapeHtml(slot.label)}</strong>
+                  <code>${escapeHtml(slot.file)}${slot.file_size_kb ? ` · ${slot.file_size_kb} KB` : ''}</code>
+                </div>
+                ${slot.status === 'placeholder' && slot.source_fallback
+                  ? `<p class="asset-fallback-note">Sementara memakai: ${escapeHtml(slot.source_fallback)}${slot.reason ? ` (${escapeHtml(slot.reason)})` : ''}</p>`
+                  : ''}
+                <label style="display:grid;gap:.25rem;margin:0">
+                  <small style="font-size:.7rem;font-weight:700;color:#475569">Referensi Prompt Nano Banana (${slot.aspect_ratio}):</small>
+                  <textarea class="asset-prompt-box" readonly>${escapeHtml(slot.prompt)}</textarea>
+                </label>
+                <div class="asset-slot-actions">
+                  <button type="button" class="secondary-button" data-copy-asset-prompt data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}">Salin Prompt</button>
+                  ${can('templates.manage') ? `
+                    <button type="button" class="primary-action" data-upload-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-w="${slot.target_width}" data-h="${slot.target_height}">Upload &amp; Ganti</button>
+                    <button type="button" class="table-action" data-toggle-asset-status data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-next-status="${isPlaceholderOrMissing ? 'custom_ready' : 'placeholder'}">${isPlaceholderOrMissing ? 'Tandai Oke' : 'Tandai Perlu Ganti'}</button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+let pendingAssetUploadTarget = null;
+
+document.addEventListener('input', (event) => {
+  if (event.target.id === 'asset-audit-search') renderMasterAssetsAudit();
+});
+
+document.addEventListener('change', async (event) => {
+  if (event.target.id === 'asset-audit-filter') {
+    renderMasterAssetsAudit();
+    return;
+  }
+  if (event.target.id === 'master-asset-file-input') {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !pendingAssetUploadTarget) return;
+    const { slug, slotFile, targetWidth, targetHeight } = pendingAssetUploadTarget;
+    pendingAssetUploadTarget = null;
+    try {
+      showAssetAuditFeedback(`Memproses & menyesuaikan ukuran ${slotFile} ke ${targetWidth}×${targetHeight} px...`);
+      const imageDataUrl = await normalizeImageToExactDimensions(file, targetWidth, targetHeight);
+      const res = await api(`/master/template-assets/${encodeURIComponent(slug)}/upload`, {
+        method: 'POST',
+        body: JSON.stringify({ slotFile, imageDataUrl })
+      });
+      showAssetAuditFeedback(res.message || `Foto ${slotFile} berhasil diganti (${targetWidth}×${targetHeight} px).`);
+      await Promise.all([
+        loadMasterAssetsAudit(),
+        api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
+      ]);
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal mengunggah foto pengganti.', true);
+    }
+  }
+});
+
+document.addEventListener('click', async (event) => {
+  const jumpBtn = event.target.closest('[data-jump-asset-audit]');
+  if (jumpBtn) {
+    const slug = jumpBtn.dataset.jumpAssetAudit;
+    showView('master-assets');
+    if ($('#asset-audit-search')) $('#asset-audit-search').value = slug;
+    if ($('#asset-audit-filter')) $('#asset-audit-filter').value = 'needs_fix';
+    renderMasterAssetsAudit();
+    return;
+  }
+
+  if (event.target.id === 'refresh-assets-audit-btn') {
+    try {
+      showAssetAuditFeedback('Memindai ulang seluruh folder template...');
+      await loadMasterAssetsAudit();
+      showAssetAuditFeedback('Audit foto Nano Banana diperbarui.');
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal memuat audit.', true);
+    }
+    return;
+  }
+
+  const copyBtn = event.target.closest('[data-copy-asset-prompt]');
+  if (copyBtn) {
+    const card = copyBtn.closest('.asset-slot-card');
+    const promptText = card?.querySelector('.asset-prompt-box')?.value || '';
+    if (!promptText) return;
+    try {
+      await navigator.clipboard.writeText(promptText);
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = 'Tersalin ✓';
+      setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+      showAssetAuditFeedback(`Prompt untuk ${copyBtn.dataset.slug}/${copyBtn.dataset.slot} disalin ke clipboard.`);
+    } catch {
+      showAssetAuditFeedback('Salin manual dari kotak prompt di atas.', true);
+    }
+    return;
+  }
+
+  const uploadBtn = event.target.closest('[data-upload-asset-slot]');
+  if (uploadBtn) {
+    pendingAssetUploadTarget = {
+      slug: uploadBtn.dataset.slug,
+      slotFile: uploadBtn.dataset.slot,
+      targetWidth: Number(uploadBtn.dataset.w) || 1080,
+      targetHeight: Number(uploadBtn.dataset.h) || 1920
+    };
+    $('#master-asset-file-input')?.click();
+    return;
+  }
+
+  const toggleBtn = event.target.closest('[data-toggle-asset-status]');
+  if (toggleBtn) {
+    const slug = toggleBtn.dataset.slug;
+    const slotFile = toggleBtn.dataset.slot;
+    const nextStatus = toggleBtn.dataset.nextStatus;
+    try {
+      await api(`/master/template-assets/${encodeURIComponent(slug)}/mark`, {
+        method: 'PATCH',
+        body: JSON.stringify({ slotFile, status: nextStatus })
+      });
+      await Promise.all([
+        loadMasterAssetsAudit(),
+        api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
+      ]);
+      showAssetAuditFeedback(`Status ${slug}/${slotFile} diubah ke ${nextStatus === 'placeholder' ? 'Perlu Ganti Foto' : 'Sudah Oke'}.`);
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal mengubah status foto.', true);
+    }
+  }
+});
 
 function ensureSellerRevenueUI() {
   if (!$('#seller-login-password')) {
@@ -769,7 +1105,13 @@ async function loadMasterData() {
     }));
   }
   if (can('sellers.view')) requests.push(api('/sellers').then((data) => { state.sellers = data.sellers; renderSellers(); }));
-  if (can('templates.view')) requests.push(api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }));
+  if (can('templates.view')) {
+    requests.push(api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }));
+    requests.push(api('/master/template-assets-audit').then((data) => {
+      state.templateAssetsAudit = data;
+      renderMasterAssetsAudit();
+    }).catch(() => {}));
+  }
   await Promise.all(requests);
   $('#add-user-button').classList.toggle('hidden', !can('users.manage'));
   $('#add-seller-button').classList.toggle('hidden', !can('sellers.manage'));
@@ -2127,6 +2469,7 @@ async function openDashboard() {
 ensureFinanceUI();
 ensureMasterLeadsUI();
 ensureTemplateUI();
+ensureMasterAssetsAuditUI();
 ensureSellerRevenueUI();
 ensureSellerLockUI();
 ensureInvoiceDesignUI();

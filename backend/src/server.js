@@ -10,12 +10,16 @@ import { config, validateConfig } from './config.js';
 import { getAdminAccess, initializeDatabase, pool, writeAuditLog } from './db.js';
 import { createToken, requireActiveSeller, requireAuth, requirePermission } from './auth.js';
 import {
+  auditAllTemplateAssets,
   exportTemplateBundle,
+  getTemplateAssetSummary,
   getTemplateThumbnailUrl,
   importTemplateBundle,
   listTemplateSlugsOnDisk,
+  saveTemplateAssetUpload,
   startTemplateFolderWatcher,
-  syncTemplatesFromDisk
+  syncTemplatesFromDisk,
+  updateTemplateAssetMark
 } from './templateSync.js';
 
 validateConfig();
@@ -23,6 +27,7 @@ validateConfig();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const FRONTEND_TEMPLATES_DIR = path.resolve(__dirname, '../../frontend/templates');
+const AUTOMATION_DIR = path.resolve(__dirname, '../../automation');
 
 function templateHasFiles(slug) {
   if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return false;
@@ -56,6 +61,7 @@ app.use(cors({
 const defaultJsonParser = express.json({ limit: '6mb' });
 app.use((req, res, next) => {
   if (req.path === '/api/invitation-templates/import-bundle') return next();
+  if (/^\/api\/master\/template-assets\/[^/]+\/upload$/i.test(req.path)) return next();
   return defaultJsonParser(req, res, next);
 });
 
@@ -2328,11 +2334,80 @@ app.get('/api/invitation-templates', requireAuth, requirePermission('templates.v
       ORDER BY t.is_featured DESC, t.status = 'published' DESC, t.name ASC
     `);
     res.json({
-      templates: rows.map((row) => ({
-        ...row,
-        has_files: templateHasFiles(row.slug),
-        thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, row.slug)
-      }))
+      templates: rows.map((row) => {
+        const assetSummary = getTemplateAssetSummary(FRONTEND_TEMPLATES_DIR, row.slug);
+        return {
+          ...row,
+          has_files: templateHasFiles(row.slug),
+          thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, row.slug),
+          asset_pending_count: assetSummary.pending_count,
+          asset_placeholder_files: assetSummary.placeholder_files
+        };
+      })
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/master/template-assets-audit', requireAuth, requirePermission('templates.view'), async (_req, res, next) => {
+  try {
+    await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+    const report = auditAllTemplateAssets(FRONTEND_TEMPLATES_DIR, AUTOMATION_DIR);
+    res.json(report);
+  } catch (error) { next(error); }
+});
+
+app.post(
+  '/api/master/template-assets/:slug/upload',
+  express.json({ limit: '12mb' }),
+  requireAuth,
+  requirePermission('templates.manage'),
+  async (req, res, next) => {
+    try {
+      const slug = String(req.params.slug || '').trim().toLowerCase();
+      const slotFile = String(req.body?.slotFile || req.body?.slot_file || '').trim();
+      const imageDataUrl = String(req.body?.imageDataUrl || req.body?.image_data_url || '');
+      const result = await saveTemplateAssetUpload(
+        FRONTEND_TEMPLATES_DIR,
+        slug,
+        slotFile,
+        imageDataUrl,
+        AUTOMATION_DIR
+      );
+      await writeAuditLog(req.admin.id, 'template_asset_replaced', {
+        slug,
+        slotFile,
+        fileSizeKb: result.file_size_kb
+      });
+      res.json({
+        message: `Foto ${slotFile} pada template ${slug} berhasil diganti dan otomatis diperbarui.`,
+        ...result
+      });
+    } catch (error) { next(error); }
+  }
+);
+
+app.patch('/api/master/template-assets/:slug/mark', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const slotFile = String(req.body?.slotFile || req.body?.slot_file || '').trim();
+    const status = req.body?.status ? String(req.body.status).trim() : undefined;
+    const prompt = typeof req.body?.prompt === 'string' ? req.body.prompt : undefined;
+    const reason = typeof req.body?.reason === 'string' ? req.body.reason : undefined;
+    const result = updateTemplateAssetMark(
+      FRONTEND_TEMPLATES_DIR,
+      slug,
+      slotFile,
+      { status, prompt, reason },
+      AUTOMATION_DIR
+    );
+    await writeAuditLog(req.admin.id, 'template_asset_status_updated', {
+      slug,
+      slotFile,
+      status: result.record.status
+    });
+    res.json({
+      message: `Status foto ${slotFile} pada template ${slug} diperbarui.`,
+      ...result
     });
   } catch (error) { next(error); }
 });

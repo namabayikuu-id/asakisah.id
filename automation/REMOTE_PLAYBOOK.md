@@ -15,17 +15,31 @@ Gunakan panduan ini saat menjalankan pembuatan batch template dari **Antigravity
 - Lewati item jika foldernya sudah ada dan lengkap di `frontend/templates/<slug>/`. Jika sudah ada lengkap di disk tapi masih `pending`, tandai `done` terlebih dahulu.
 - Jika semua 100 item sudah `done`, laporkan selesai tanpa membuat perubahan baru.
 
-### 2. Siapkan Artwork Nano Banana (Mode Hemat Kuota — Asset Pack)
-Gunakan aturan di `automation/asset-packs.json`:
-- Untuk **setiap template baru**, generate **HANYA 1 gambar unik 9:16** memakai tool `image-generator` (Nano Banana):
+### 2. Siapkan Artwork Nano Banana (Mode Hemat Kuota + Anti-Macet Limit)
+Gunakan aturan di `automation/asset-packs.json` dengan **standar ukuran konsisten**:
+- `hero-bg.jpg`: **1080×1920 px (`9:16`)** — Cover / Hero Utama
+- `groom.jpg` & `bride.jpg`: **900×1200 px (`3:4`)** — Foto Mempelai
+- `gallery-1.jpg` & `gallery-2.jpg`: **1200×900 px (`4:3`)** — Galeri Prewedding
+
+Langkah pembuatan gambar:
+- Untuk **setiap template baru**, coba generate **HANYA 1 gambar unik 9:16** memakai tool `image-generator` (Nano Banana):
   - Simpan ke `frontend/templates/<slug>/assets/hero-bg.jpg`
-  - Prompt harus sesuai adat/tema, warna `primary_color` & `accent_color`, dan motif dari item antrean.
-  - **Wajib tanpa teks, tanpa huruf, tanpa watermark**, resolusi tinggi, estetik editorial premium.
+  - Prompt harus sesuai adat/tema, warna `primary_color` & `accent_color`, dan motif dari item antrean (**wajib tanpa teks, tanpa huruf, tanpa watermark**).
+  - Setelah berhasil, catat statusnya:
+    `node automation/mark-asset-status.mjs ready <slug> hero-bg.jpg custom_ready`
 - Untuk 4 foto lainnya (`groom.jpg`, `bride.jpg`, `gallery-1.jpg`, `gallery-2.jpg`):
   - Cocokkan tema template dengan pack di `frontend/assets/template-packs/<pack-name>/` berdasarkan daftar `matches` di `automation/asset-packs.json`.
-  - Jika pack sudah `"ready": true`, cukup **copy** 4 file tersebut ke `frontend/templates/<slug>/assets/`.
-  - Jika pack masih `"ready": false` (misalnya `floral-modern-luxury` saat pertama kali dipakai), generate 4 file pack tersebut **SEKALI SAJA** menggunakan `image-generator`, simpan ke `frontend/assets/template-packs/<pack-name>/`, ubah `"ready": true` di `automation/asset-packs.json`, lalu copy ke folder template.
-- **Dilarang** memakai file `.svg` sebagai thumbnail/cover utama atau gambar ilustrasi besar (semua visual utama harus `.jpg` hasil Nano Banana).
+  - Jika pack sudah `"ready": true`, copy 4 file tersebut ke `frontend/templates/<slug>/assets/`, lalu tandai:
+    `node automation/mark-asset-status.mjs ready <slug> <slotFile> pack_reused <pack-name>/<slotFile>`
+  - Jika pack masih `"ready": false` (misalnya `floral-modern-luxury`), coba generate 4 file pack tersebut sekali saja; **jika kena limit**, sementara copy dari pack terdekat (`jawa-keraton` / `bali-nusantara` / `sumatra-melayu`) dan tandai sebagai `placeholder`.
+- **ATURAN WAJIB ANTI-MACET (Jika Nano Banana terkena limit / HTTP 429 / Quota Exhausted / error):**
+  - **DILARANG menghentikan atau membatalkan batch!** Lanjutkan pembuatan seluruh 6 template HTML/CSS/JS sampai selesai penuh!
+  - Untuk setiap template yang belum sempat mendapat `hero-bg.jpg` (atau slot lain) dari Nano Banana, jalankan 1 perintah fallback berikut agar template tetap tampil dengan foto asli sementara sekaligus **ditandai otomatis untuk Administrator Dashboard (`Audit Foto AI`)**:
+    ```bash
+    node automation/mark-asset-status.mjs fallback <slug> hero-bg.jpg <fallback_hero_path_dari_asset-packs.json> nano_banana_rate_limit
+    ```
+  - Perintah tersebut otomatis menyalin foto sementara ke `frontend/templates/<slug>/assets/hero-bg.jpg` **dan** menulis `frontend/templates/<slug>/asset-status.json` lengkap dengan referensi prompt Nano Banana dan target ukuran `1080x1920`, sehingga Administrator cukup membuka menu **Audit Foto AI**, salin prompt, dan upload penggantinya kapan saja!
+- **Dilarang** memakai file `.svg` sebagai thumbnail/cover utama atau gambar ilustrasi besar (semua visual utama harus `.jpg`).
 
 ### 3. Bangun Folder Template Lengkap & Auto-Editable
 Ikuti pola kualitas dari template referensi:

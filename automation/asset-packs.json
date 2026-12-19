@@ -1,7 +1,48 @@
 {
   "packs_root": "frontend/assets/template-packs",
-  "strategy": "quota_saver_v1",
-  "rule": "Generate ONLY 1 unique 9:16 Nano Banana hero-bg.jpg per template (no text, no watermark), and copy groom.jpg, bride.jpg, gallery-1.jpg, gallery-2.jpg from the best matching cultural pack below. If a new visual family (e.g., islami-elegan, modern-minimalis, floral-botanical, luxury-royal) does not exist yet in packs_root, generate its 4 pack portraits/gallery ONCE, save them into packs_root/<pack-name>/, and reuse them for all subsequent templates in that family.",
+  "strategy": "quota_saver_v2_non_blocking",
+  "rule": "Generate ONLY 1 unique 9:16 Nano Banana hero-bg.jpg per template (no text, no watermark), and copy groom.jpg, bride.jpg, gallery-1.jpg, gallery-2.jpg from the best matching cultural pack below. If a new visual family does not exist yet in packs_root, generate its 4 pack portraits/gallery ONCE, save them into packs_root/<pack-name>/, and reuse them. NEVER abort or pause a batch when Nano Banana hits rate limit (HTTP 429 / quota exhausted): immediately copy the closest existing real .jpg photo as temporary placeholder and record it in frontend/templates/<slug>/asset-status.json using `node automation/mark-asset-status.mjs fallback <slug> <slot> <fallbackRelPath> nano_banana_rate_limit` so Administrator can replace it anytime from Dashboard > Audit Foto AI.",
+  "slot_specs": {
+    "hero-bg.jpg": {
+      "label": "Cover / Hero Utama",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16"
+    },
+    "groom.jpg": {
+      "label": "Foto Mempelai Pria",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4"
+    },
+    "bride.jpg": {
+      "label": "Foto Mempelai Wanita",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4"
+    },
+    "gallery-1.jpg": {
+      "label": "Galeri Prewedding 1",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3"
+    },
+    "gallery-2.jpg": {
+      "label": "Galeri Prewedding 2",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3"
+    }
+  },
+  "fallback_hero_sources": {
+    "jawa-keraton": "frontend/templates/keraton-solo/assets/hero-bg.jpg",
+    "bali-nusantara": "frontend/templates/bali-agung/assets/hero-bg.jpg",
+    "sumatra-melayu": "frontend/templates/minang-bundo/assets/hero-bg.jpg",
+    "tionghoa-imperial": "frontend/templates/imperial-dragon/assets/hero-bg.jpg",
+    "tionghoa-dynasty": "frontend/templates/jade-dynasty/assets/hero-bg.jpg",
+    "islami-elegan": "frontend/templates/islami-andalusia/assets/hero-bg.jpg",
+    "floral-modern-luxury": "frontend/templates/sunda-priangan/assets/hero-bg.jpg"
+  },
   "packs": {
     "jawa-keraton": {
       "ready": true,

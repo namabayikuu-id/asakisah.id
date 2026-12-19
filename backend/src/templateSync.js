@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pool } from './db.js';
@@ -208,7 +209,15 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   const templateDir = path.join(templatesDir, slug);
   if (!fs.existsSync(templateDir)) return null;
 
-  const encodeRelPath = (rel) => `templates/${encodeURIComponent(slug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+  const encodeRelPath = (rel, fullPath) => {
+    const encoded = `templates/${encodeURIComponent(slug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+    try {
+      const mtime = Math.floor(fs.statSync(fullPath).mtimeMs);
+      return `${encoded}?v=${mtime}`;
+    } catch {
+      return encoded;
+    }
+  };
 
   const preferred = [
     'assets/hero-bg.jpg',
@@ -227,8 +236,9 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   ];
 
   for (const rel of preferred) {
-    if (fs.existsSync(path.join(templateDir, rel))) {
-      return encodeRelPath(rel);
+    const candidatePath = path.join(templateDir, rel);
+    if (fs.existsSync(candidatePath)) {
+      return encodeRelPath(rel, candidatePath);
     }
   }
 
@@ -272,7 +282,7 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
 
   if (!candidates.length) return null;
   candidates.sort((a, b) => (b.score - a.score) || (b.size - a.size));
-  return encodeRelPath(candidates[0].rel);
+  return encodeRelPath(candidates[0].rel, path.join(templateDir, candidates[0].rel));
 }
 
 export async function syncTemplatesFromDisk(templatesDir, { force = false, minIntervalMs = 3000 } = {}) {
@@ -464,5 +474,452 @@ export async function importTemplateBundle(templatesDir, payload) {
     template: rows[0] ? { ...rows[0], has_files: true } : null,
     filesWritten: prepared.length,
     sync: syncResult
+  };
+}
+
+// =============================================================================
+// NANO BANANA ASSET AUDIT, PROMPT REFERENCE & CONSISTENT UPLOAD PIPELINE
+// =============================================================================
+export const TEMPLATE_ASSET_SLOTS = [
+  {
+    file: 'hero-bg.jpg',
+    label: 'Cover / Hero Utama',
+    target_width: 1080,
+    target_height: 1920,
+    aspect_ratio: '9:16',
+    orientation: 'Portrait Full-Screen',
+    required_unique: true
+  },
+  {
+    file: 'groom.jpg',
+    label: 'Foto Mempelai Pria',
+    target_width: 900,
+    target_height: 1200,
+    aspect_ratio: '3:4',
+    orientation: 'Portrait',
+    required_unique: false
+  },
+  {
+    file: 'bride.jpg',
+    label: 'Foto Mempelai Wanita',
+    target_width: 900,
+    target_height: 1200,
+    aspect_ratio: '3:4',
+    orientation: 'Portrait',
+    required_unique: false
+  },
+  {
+    file: 'gallery-1.jpg',
+    label: 'Galeri Prewedding 1',
+    target_width: 1200,
+    target_height: 900,
+    aspect_ratio: '4:3',
+    orientation: 'Landscape',
+    required_unique: false
+  },
+  {
+    file: 'gallery-2.jpg',
+    label: 'Galeri Prewedding 2',
+    target_width: 1200,
+    target_height: 900,
+    aspect_ratio: '4:3',
+    orientation: 'Landscape',
+    required_unique: false
+  }
+];
+
+const ALLOWED_ASSET_SLOT_MAP = new Map(TEMPLATE_ASSET_SLOTS.map((slot) => [slot.file, slot]));
+
+function sha256File(filePath) {
+  try {
+    const buf = fs.readFileSync(filePath);
+    return crypto.createHash('sha256').update(buf).digest('hex');
+  } catch {
+    return null;
+  }
+}
+
+function collectPackHashes(templatesDir) {
+  const packsDir = path.resolve(templatesDir, '..', 'assets', 'template-packs');
+  const hashes = new Map();
+  if (!fs.existsSync(packsDir)) return hashes;
+  try {
+    const packs = fs.readdirSync(packsDir, { withFileTypes: true }).filter((d) => d.isDirectory());
+    for (const pack of packs) {
+      const packPath = path.join(packsDir, pack.name);
+      const files = fs.readdirSync(packPath, { withFileTypes: true }).filter((f) => f.isFile() && /\.(jpe?g|png|webp)$/i.test(f.name));
+      for (const file of files) {
+        const h = sha256File(path.join(packPath, file.name));
+        if (h) hashes.set(h, `${pack.name}/${file.name}`);
+      }
+    }
+  } catch {
+    // ignore pack read errors
+  }
+  return hashes;
+}
+
+function loadQueueMetaBySlug(automationDir) {
+  const map = new Map();
+  if (!automationDir) return map;
+  const queuePath = path.join(automationDir, 'templates-100-queue.json');
+  if (!fs.existsSync(queuePath)) return map;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
+    for (const item of parsed.items || []) {
+      if (item?.slug) map.set(item.slug, item);
+    }
+  } catch {
+    // ignore malformed queue file
+  }
+  return map;
+}
+
+export function buildDefaultNanoBananaPrompt(slot, meta) {
+  const name = meta.name || titleFromSlug(meta.slug);
+  const motifs = meta.motifs || meta.description || `ornamen khas tema ${name}`;
+  const primary = meta.primaryColor || '#2c1e1a';
+  const accent = meta.accentColor || '#e2c16b';
+  const category = meta.category || 'Tradisional';
+
+  if (slot.file === 'hero-bg.jpg') {
+    return `Vertical 9:16 (${slot.target_width}x${slot.target_height}px) luxury wedding invitation cover background for "${name}" (${category} Indonesian heritage theme). Featuring authentic ${motifs}, rich color harmony of ${primary} and warm ${accent} gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art painting finish, crisp depth of field, NO text, NO letters, NO numbers, NO people blocking center, NO watermark.`;
+  }
+  if (slot.file === 'groom.jpg') {
+    return `Vertical 3:4 (${slot.target_width}x${slot.target_height}px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by "${name}" (${motifs}), refined color palette ${primary} with ${accent} gold details, soft studio and heritage architecture lighting, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.`;
+  }
+  if (slot.file === 'bride.jpg') {
+    return `Vertical 3:4 (${slot.target_width}x${slot.target_height}px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by "${name}" (${motifs}), harmonious palette of ${primary} and ${accent} gold accents, graceful radiant expression, soft cinematic golden hour lighting, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.`;
+  }
+  if (slot.file === 'gallery-1.jpg') {
+    return `Horizontal 4:3 (${slot.target_width}x${slot.target_height}px) romantic luxury Indonesian prewedding photograph styled for "${name}" (${motifs}), couple standing gracefully in an ornate heritage venue with palette ${primary} and ${accent}, cinematic warm lighting, magazine-grade composition, sharp focus, NO text, NO watermark.`;
+  }
+  return `Horizontal 4:3 (${slot.target_width}x${slot.target_height}px) intimate luxury editorial wedding celebration scene for "${name}" featuring authentic ${motifs}, floral & cultural decor details in ${primary} and ${accent} tones, soft candlelight bokeh, warm romantic ambiance, ultra-detailed photography, NO text, NO watermark.`;
+}
+
+export function readTemplateAssetStatus(templateDir) {
+  const statusPath = path.join(templateDir, 'asset-status.json');
+  if (!fs.existsSync(statusPath)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed;
+    }
+  } catch {
+    // ignore malformed asset-status.json
+  }
+  return null;
+}
+
+export function writeTemplateAssetStatus(templateDir, statusDoc) {
+  const statusPath = path.join(templateDir, 'asset-status.json');
+  const nextDoc = {
+    version: 1,
+    updated_at: new Date().toISOString(),
+    assets: statusDoc?.assets && typeof statusDoc.assets === 'object' ? statusDoc.assets : {}
+  };
+  fs.writeFileSync(statusPath, `${JSON.stringify(nextDoc, null, 2)}\n`, 'utf8');
+  return nextDoc;
+}
+
+export function getTemplateAssetSummary(templatesDir, slug) {
+  if (!slug || !SLUG_REGEX.test(slug)) {
+    return { pending_count: 0, placeholder_files: [], missing_files: [], has_placeholder: false };
+  }
+  const templateDir = path.join(templatesDir, slug);
+  if (!fs.existsSync(templateDir)) {
+    return { pending_count: 0, placeholder_files: [], missing_files: [], has_placeholder: false };
+  }
+  const statusDoc = readTemplateAssetStatus(templateDir);
+  const assetsDir = path.join(templateDir, 'assets');
+  const hasModernAssets = fs.existsSync(assetsDir) || Boolean(statusDoc);
+  if (!hasModernAssets) {
+    return { pending_count: 0, placeholder_files: [], missing_files: [], has_placeholder: false };
+  }
+  const placeholderFiles = [];
+  const missingFiles = [];
+  for (const slot of TEMPLATE_ASSET_SLOTS) {
+    const filePath = path.join(assetsDir, slot.file);
+    const exists = fs.existsSync(filePath);
+    const recorded = statusDoc?.assets?.[slot.file];
+    if (!exists) {
+      if (slot.required_unique || statusDoc) missingFiles.push(slot.file);
+    } else if (recorded?.status === 'placeholder') {
+      placeholderFiles.push(slot.file);
+    }
+  }
+  const pendingCount = placeholderFiles.length + missingFiles.length;
+  return {
+    pending_count: pendingCount,
+    placeholder_files: placeholderFiles,
+    missing_files: missingFiles,
+    has_placeholder: pendingCount > 0
+  };
+}
+
+export function auditAllTemplateAssets(templatesDir, automationDir = null) {
+  const slugs = listTemplateSlugsOnDisk(templatesDir);
+  const queueMap = loadQueueMetaBySlug(automationDir);
+  const packHashes = collectPackHashes(templatesDir);
+  const items = [];
+
+  for (const slug of slugs) {
+    const templateDir = path.join(templatesDir, slug);
+    const manifest = readTemplateManifest(templateDir, slug);
+    const queueItem = queueMap.get(slug) || null;
+    const statusDoc = readTemplateAssetStatus(templateDir);
+    const assetsDir = path.join(templateDir, 'assets');
+    const hasHeroBg = fs.existsSync(path.join(assetsDir, 'hero-bg.jpg'));
+    const hasModernLayout = hasHeroBg || Boolean(statusDoc) || Boolean(queueItem);
+
+    const mergedMeta = {
+      slug,
+      name: queueItem?.name || manifest.name,
+      category: queueItem?.category || manifest.category,
+      primaryColor: queueItem?.primary_color || manifest.primaryColor,
+      accentColor: queueItem?.accent_color || manifest.accentColor,
+      motifs: queueItem?.motifs || manifest.description
+    };
+
+    if (!hasModernLayout) {
+      items.push({
+        slug,
+        name: mergedMeta.name,
+        category: mergedMeta.category,
+        primary_color: mergedMeta.primaryColor,
+        accent_color: mergedMeta.accentColor,
+        queue_index: null,
+        architecture: 'legacy',
+        overall_status: 'legacy_ok',
+        pending_count: 0,
+        pack_reused_count: 0,
+        custom_ready_count: 0,
+        thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
+        updated_at: null,
+        slots: []
+      });
+      continue;
+    }
+
+    const slots = TEMPLATE_ASSET_SLOTS.map((slot) => {
+      const filePath = path.join(assetsDir, slot.file);
+      const exists = fs.existsSync(filePath);
+      const recorded = statusDoc?.assets?.[slot.file] || null;
+      let fileSizeKb = 0;
+      let mtimeMs = 0;
+      let matchedPack = null;
+
+      if (exists) {
+        try {
+          const stat = fs.statSync(filePath);
+          fileSizeKb = Math.max(1, Math.round(stat.size / 1024));
+          mtimeMs = Math.floor(stat.mtimeMs);
+          const hash = sha256File(filePath);
+          if (hash && packHashes.has(hash)) {
+            matchedPack = packHashes.get(hash);
+          }
+        } catch {
+          // ignore stat errors
+        }
+      }
+
+      let status;
+      let reason = recorded?.reason || null;
+      let sourceFallback = recorded?.source_fallback || matchedPack || null;
+
+      if (!exists) {
+        status = 'missing';
+        reason = reason || 'file_missing';
+      } else if (recorded?.status && ['placeholder', 'pack_reused', 'custom_ready'].includes(recorded.status)) {
+        status = recorded.status;
+      } else if (slot.required_unique && matchedPack) {
+        status = 'placeholder';
+        reason = reason || 'pack_fallback_detected';
+      } else if (!slot.required_unique && matchedPack) {
+        status = 'pack_reused';
+      } else {
+        status = 'custom_ready';
+      }
+
+      return {
+        file: slot.file,
+        label: slot.label,
+        status,
+        required_unique: slot.required_unique,
+        target_width: Number(recorded?.target_width) || slot.target_width,
+        target_height: Number(recorded?.target_height) || slot.target_height,
+        aspect_ratio: recorded?.aspect_ratio || slot.aspect_ratio,
+        orientation: slot.orientation,
+        current_url: exists
+          ? `templates/${encodeURIComponent(slug)}/assets/${encodeURIComponent(slot.file)}?v=${mtimeMs}`
+          : null,
+        file_size_kb: fileSizeKb,
+        prompt: recorded?.prompt || buildDefaultNanoBananaPrompt(slot, mergedMeta),
+        source_fallback: sourceFallback,
+        reason,
+        uploaded_at: recorded?.uploaded_at || null
+      };
+    });
+
+    const pendingCount = slots.filter((s) => s.status === 'placeholder' || s.status === 'missing').length;
+    const packReusedCount = slots.filter((s) => s.status === 'pack_reused').length;
+    const customReadyCount = slots.filter((s) => s.status === 'custom_ready').length;
+    const overallStatus = pendingCount > 0 ? 'needs_fix' : 'complete';
+
+    items.push({
+      slug,
+      name: mergedMeta.name,
+      category: mergedMeta.category,
+      primary_color: mergedMeta.primaryColor,
+      accent_color: mergedMeta.accentColor,
+      motifs: mergedMeta.motifs,
+      queue_index: queueItem?.index || null,
+      architecture: 'modern',
+      overall_status: overallStatus,
+      pending_count: pendingCount,
+      pack_reused_count: packReusedCount,
+      custom_ready_count: customReadyCount,
+      thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
+      updated_at: statusDoc?.updated_at || null,
+      slots
+    });
+  }
+
+  // Sort: needs_fix first (highest pending count first), then modern complete, then legacy
+  const rank = { needs_fix: 0, complete: 1, legacy_ok: 2 };
+  items.sort((a, b) =>
+    (rank[a.overall_status] - rank[b.overall_status])
+    || (b.pending_count - a.pending_count)
+    || ((a.queue_index ?? 9999) - (b.queue_index ?? 9999))
+    || a.name.localeCompare(b.name)
+  );
+
+  const summary = {
+    total_templates: items.length,
+    modern_templates: items.filter((i) => i.architecture === 'modern').length,
+    needs_fix_count: items.filter((i) => i.overall_status === 'needs_fix').length,
+    ready_count: items.filter((i) => i.overall_status !== 'needs_fix').length,
+    pending_slots_count: items.reduce((sum, i) => sum + i.pending_count, 0),
+    slot_specs: TEMPLATE_ASSET_SLOTS
+  };
+
+  return { summary, templates: items };
+}
+
+export async function saveTemplateAssetUpload(templatesDir, slug, slotFile, imageDataUrl, automationDir = null) {
+  if (!SLUG_REGEX.test(slug)) {
+    throw Object.assign(new Error('Slug template tidak valid.'), { status: 400 });
+  }
+  const slot = ALLOWED_ASSET_SLOT_MAP.get(slotFile);
+  if (!slot) {
+    throw Object.assign(new Error(`Slot foto tidak diizinkan: ${slotFile}`), { status: 400 });
+  }
+  const templateDir = path.resolve(templatesDir, slug);
+  if (!fs.existsSync(path.join(templateDir, 'index.html'))) {
+    throw Object.assign(new Error('Folder template tidak ditemukan.'), { status: 404 });
+  }
+  const match = String(imageDataUrl || '').match(/^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\r\n]+)$/i);
+  if (!match) {
+    throw Object.assign(new Error('Format gambar tidak valid. Gunakan JPG, PNG, atau WebP.'), { status: 400 });
+  }
+  const buffer = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+  if (!buffer.length || buffer.length > 8 * 1024 * 1024) {
+    throw Object.assign(new Error('Ukuran gambar harus di bawah 8 MB.'), { status: 400 });
+  }
+
+  const assetsDir = path.join(templateDir, 'assets');
+  fs.mkdirSync(assetsDir, { recursive: true });
+  const targetPath = path.join(assetsDir, slot.file);
+  fs.writeFileSync(targetPath, buffer);
+
+  const manifest = readTemplateManifest(templateDir, slug);
+  const queueItem = loadQueueMetaBySlug(automationDir).get(slug) || null;
+  const mergedMeta = {
+    slug,
+    name: queueItem?.name || manifest.name,
+    category: queueItem?.category || manifest.category,
+    primaryColor: queueItem?.primary_color || manifest.primaryColor,
+    accentColor: queueItem?.accent_color || manifest.accentColor,
+    motifs: queueItem?.motifs || manifest.description
+  };
+
+  const existing = readTemplateAssetStatus(templateDir) || { version: 1, assets: {} };
+  const prevSlot = existing.assets?.[slot.file] || {};
+  existing.assets = existing.assets || {};
+  existing.assets[slot.file] = {
+    ...prevSlot,
+    status: 'custom_ready',
+    target_width: slot.target_width,
+    target_height: slot.target_height,
+    aspect_ratio: slot.aspect_ratio,
+    prompt: prevSlot.prompt || buildDefaultNanoBananaPrompt(slot, mergedMeta),
+    source_fallback: null,
+    reason: null,
+    uploaded_at: new Date().toISOString()
+  };
+  writeTemplateAssetStatus(templateDir, existing);
+
+  await syncTemplatesFromDisk(templatesDir, { force: true });
+  const stat = fs.statSync(targetPath);
+  return {
+    slug,
+    slot_file: slot.file,
+    status: 'custom_ready',
+    file_size_kb: Math.max(1, Math.round(stat.size / 1024)),
+    current_url: `templates/${encodeURIComponent(slug)}/assets/${encodeURIComponent(slot.file)}?v=${Math.floor(stat.mtimeMs)}`,
+    thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
+    summary: getTemplateAssetSummary(templatesDir, slug)
+  };
+}
+
+export function updateTemplateAssetMark(templatesDir, slug, slotFile, { status, prompt, reason } = {}, automationDir = null) {
+  if (!SLUG_REGEX.test(slug)) {
+    throw Object.assign(new Error('Slug template tidak valid.'), { status: 400 });
+  }
+  const slot = ALLOWED_ASSET_SLOT_MAP.get(slotFile);
+  if (!slot) {
+    throw Object.assign(new Error(`Slot foto tidak diizinkan: ${slotFile}`), { status: 400 });
+  }
+  const templateDir = path.resolve(templatesDir, slug);
+  if (!fs.existsSync(path.join(templateDir, 'index.html'))) {
+    throw Object.assign(new Error('Folder template tidak ditemukan.'), { status: 404 });
+  }
+  const allowedStatuses = new Set(['placeholder', 'pack_reused', 'custom_ready']);
+  if (status && !allowedStatuses.has(status)) {
+    throw Object.assign(new Error('Status aset tidak valid.'), { status: 400 });
+  }
+
+  const manifest = readTemplateManifest(templateDir, slug);
+  const queueItem = loadQueueMetaBySlug(automationDir).get(slug) || null;
+  const mergedMeta = {
+    slug,
+    name: queueItem?.name || manifest.name,
+    category: queueItem?.category || manifest.category,
+    primaryColor: queueItem?.primary_color || manifest.primaryColor,
+    accentColor: queueItem?.accent_color || manifest.accentColor,
+    motifs: queueItem?.motifs || manifest.description
+  };
+
+  const existing = readTemplateAssetStatus(templateDir) || { version: 1, assets: {} };
+  const prevSlot = existing.assets?.[slot.file] || {};
+  existing.assets = existing.assets || {};
+  existing.assets[slot.file] = {
+    ...prevSlot,
+    status: status || prevSlot.status || 'placeholder',
+    target_width: slot.target_width,
+    target_height: slot.target_height,
+    aspect_ratio: slot.aspect_ratio,
+    prompt: typeof prompt === 'string' && prompt.trim()
+      ? prompt.trim().slice(0, 1500)
+      : (prevSlot.prompt || buildDefaultNanoBananaPrompt(slot, mergedMeta)),
+    reason: status === 'custom_ready' ? null : (reason ?? prevSlot.reason ?? 'marked_by_admin'),
+    updated_at: new Date().toISOString()
+  };
+  const saved = writeTemplateAssetStatus(templateDir, existing);
+  return {
+    slug,
+    slot_file: slot.file,
+    record: saved.assets[slot.file],
+    summary: getTemplateAssetSummary(templatesDir, slug)
   };
 }
