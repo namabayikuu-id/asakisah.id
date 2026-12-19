@@ -640,7 +640,13 @@ export async function initializeDatabase() {
       ('MING-PORCELAIN', 'Ming Porcelain Blue', 'ming-porcelain', 'Tradisional', 'Undangan pernikahan klasik bertema porselen biru-putih Dinasti Ming (Qinghua) dengan pinggiran emas, motif bunga teratai biru kobalt, gelombang porselen, dan angpao digital.', '#17375e', '#d8b566', 'Playfair Display + Noto Serif SC + Manrope', 'published', FALSE),
       ('BALI-AGUNG', 'Bali Agung Heritage', 'bali-agung', 'Tradisional', 'Undangan pernikahan adat Bali bernuansa merah marun agung dan emas Patra Bali dengan gerbang Candi Bentar berbelah, ukiran Bali klasik, animasi bunga Kamboja jatuh, dan angpao digital.', '#4d1912', '#e8b94c', 'Cinzel + Cormorant Garamond + Manrope', 'published', FALSE),
       ('KERATON-SOLO', 'Keraton Solo Sogan', 'keraton-solo', 'Tradisional', 'Undangan pernikahan adat Jawa Surakarta bernuansa cokelat sogan dan emas keraton dengan motif Gunungan Wayang, batik Parang Sogan, ukiran gebyok emas, dan animasi kelopak melati jatuh.', '#2c1a10', '#d6a94e', 'Cormorant Garamond + Plus Jakarta Sans', 'published', FALSE),
-      ('MINANG-BUNDO', 'Minang Bundo Kanduang', 'minang-bundo', 'Tradisional', 'Undangan pernikahan adat Minangkabau bernuansa merah marun agung dan emas songket dengan siluet atap Rumah Gadang bergonjong, mahkota Suntiang emas, tenun Songket Pandai Sikek, dan angpao digital.', '#6e0c0c', '#eab84b', 'Cinzel + Cormorant Garamond + Work Sans', 'published', FALSE)
+      ('MINANG-BUNDO', 'Minang Bundo Kanduang', 'minang-bundo', 'Tradisional', 'Undangan pernikahan adat Minangkabau bernuansa merah marun agung dan emas songket dengan siluet atap Rumah Gadang bergonjong, mahkota Suntiang emas, tenun Songket Pandai Sikek, dan angpao digital.', '#6e0c0c', '#eab84b', 'Cinzel + Cormorant Garamond + Work Sans', 'published', FALSE),
+      ('BUGIS-MAKASSAR', 'Bugis Makassar Silk', 'bugis-makassar', 'Tradisional', 'Undangan pernikahan adat Bugis Makassar bernuansa merah marun sutra Sengkang dan emas Kerajaan Gowa dengan siluet perahu Pinisi layar emas, motif tenun Lontara, animasi kelopak melati & benang sutra, dan angpao digital.', '#691022', '#e8c05f', 'Cinzel + Manrope', 'published', FALSE),
+      ('PALEMBANG-AEK', 'Palembang Songket Emas', 'palembang-aek', 'Tradisional', 'Undangan pernikahan adat Palembang Sumatera Selatan bernuansa merah marun kesultanan dan emas Songket Lepus dengan mahkota Aesan Gede, siluet Jembatan Ampera, atap Rumah Limas, animasi kelopak melati & kilau benang emas, serta angpao digital.', '#5c0d14', '#f0c965', 'Cinzel + Playfair Display + Manrope', 'published', FALSE),
+      ('TORAJA-TONGKONAN', 'Toraja Tongkonan', 'toraja-tongkonan', 'Tradisional', 'Undangan pernikahan adat Toraja bernuansa merah tanah liat Tongkonan, hitam arang, dan emas ukiran Paqtedong dengan siluet atap Tongkonan berhalus, animasi ukiran Passura'' & kelopak edelweis emas, serta tanda kasih digital.', '#4a1410', '#e0b354', 'Cinzel + Manrope', 'published', FALSE),
+      ('SUNDA-PRIANGAN', 'Sunda Priangan Siger', 'sunda-priangan', 'Tradisional', 'Undangan pernikahan adat Sunda Priangan bernuansa cokelat umber hangat dan emas Siger Sunda dengan mahkota Siger berkilau, untaian ronce melati jatuh lembut, kebaya Sunda & batik Mega, serta angpao digital.', '#3c2e1e', '#d9ab4e', 'Marcellus + Dancing Script + Manrope', 'published', FALSE),
+      ('ISLAMI-ANDALUSIA', 'Andalusia Islamic Arch', 'islami-andalusia', 'Luxury', 'Undangan pernikahan Islami mewah bertema arsitektur Alhambra Andalusia bernuansa hijau zamrud dalam dan emas antik dengan lengkung tapal kuda, kaligrafi Arab elegan, lentera Maroko berayun berpendar, dan tanda kasih digital.', '#14332a', '#e0be68', 'Cinzel + Amiri + Plus Jakarta Sans', 'published', FALSE),
+      ('LAMPUNG-SIGER', 'Lampung Siger Emas', 'lampung-siger', 'Tradisional', 'Undangan pernikahan adat Lampung bernuansa merah marun agung dan emas Siger Pepadun dengan siluet mahkota Siger Lampung sembilan ruji, motif tenun Tapis benang emas berkilau, animasi kelopak melati & bara emas, serta angpao digital.', '#5e0e14', '#f2ca5c', 'Cinzel + Playfair Display + Manrope', 'published', FALSE)
     ON CONFLICT (template_key) DO NOTHING;
 
     UPDATE invitation_templates
@@ -757,6 +763,84 @@ export async function initializeDatabase() {
         status = 'published',
         updated_at = NOW()
     WHERE template_key = 'MINANG-BUNDO';
+
+    UPDATE invitation_templates
+    SET name = 'Bugis Makassar Silk',
+        slug = 'bugis-makassar',
+        category = 'Tradisional',
+        description = 'Undangan pernikahan adat Bugis Makassar bernuansa merah marun sutra Sengkang dan emas Kerajaan Gowa dengan siluet perahu Pinisi layar emas, motif tenun Lontara, animasi kelopak melati & benang sutra, dan angpao digital.',
+        primary_color = '#691022',
+        accent_color = '#e8c05f',
+        font_pair = 'Cinzel + Manrope',
+        base_price = 180000,
+        status = 'published',
+        updated_at = NOW()
+    WHERE template_key = 'BUGIS-MAKASSAR';
+
+    UPDATE invitation_templates
+    SET name = 'Palembang Songket Emas',
+        slug = 'palembang-aek',
+        category = 'Tradisional',
+        description = 'Undangan pernikahan adat Palembang Sumatera Selatan bernuansa merah marun kesultanan dan emas Songket Lepus dengan mahkota Aesan Gede, siluet Jembatan Ampera, atap Rumah Limas, animasi kelopak melati & kilau benang emas, serta angpao digital.',
+        primary_color = '#5c0d14',
+        accent_color = '#f0c965',
+        font_pair = 'Cinzel + Playfair Display + Manrope',
+        base_price = 185000,
+        status = 'published',
+        updated_at = NOW()
+    WHERE template_key = 'PALEMBANG-AEK';
+
+    UPDATE invitation_templates
+    SET name = 'Toraja Tongkonan',
+        slug = 'toraja-tongkonan',
+        category = 'Tradisional',
+        description = 'Undangan pernikahan adat Toraja bernuansa merah tanah liat Tongkonan, hitam arang, dan emas ukiran Paqtedong dengan siluet atap Tongkonan berhalus, animasi ukiran Passura'' & kelopak edelweis emas, serta tanda kasih digital.',
+        primary_color = '#4a1410',
+        accent_color = '#e0b354',
+        font_pair = 'Cinzel + Manrope',
+        base_price = 180000,
+        status = 'published',
+        updated_at = NOW()
+    WHERE template_key = 'TORAJA-TONGKONAN';
+
+    UPDATE invitation_templates
+    SET name = 'Sunda Priangan Siger',
+        slug = 'sunda-priangan',
+        category = 'Tradisional',
+        description = 'Undangan pernikahan adat Sunda Priangan bernuansa cokelat umber hangat dan emas Siger Sunda dengan mahkota Siger berkilau, untaian ronce melati jatuh lembut, kebaya Sunda & batik Mega, serta angpao digital.',
+        primary_color = '#3c2e1e',
+        accent_color = '#d9ab4e',
+        font_pair = 'Marcellus + Dancing Script + Manrope',
+        base_price = 175000,
+        status = 'published',
+        updated_at = NOW()
+    WHERE template_key = 'SUNDA-PRIANGAN';
+
+    UPDATE invitation_templates
+    SET name = 'Andalusia Islamic Arch',
+        slug = 'islami-andalusia',
+        category = 'Luxury',
+        description = 'Undangan pernikahan Islami mewah bertema arsitektur Alhambra Andalusia bernuansa hijau zamrud dalam dan emas antik dengan lengkung tapal kuda, kaligrafi Arab elegan, lentera Maroko berayun berpendar, dan tanda kasih digital.',
+        primary_color = '#14332a',
+        accent_color = '#e0be68',
+        font_pair = 'Cinzel + Amiri + Plus Jakarta Sans',
+        base_price = 180000,
+        status = 'published',
+        updated_at = NOW()
+    WHERE template_key = 'ISLAMI-ANDALUSIA';
+
+    UPDATE invitation_templates
+    SET name = 'Lampung Siger Emas',
+        slug = 'lampung-siger',
+        category = 'Tradisional',
+        description = 'Undangan pernikahan adat Lampung bernuansa merah marun agung dan emas Siger Pepadun dengan siluet mahkota Siger Lampung sembilan ruji, motif tenun Tapis benang emas berkilau, animasi kelopak melati & bara emas, serta angpao digital.',
+        primary_color = '#5e0e14',
+        accent_color = '#f2ca5c',
+        font_pair = 'Cinzel + Playfair Display + Manrope',
+        base_price = 180000,
+        status = 'published',
+        updated_at = NOW()
+    WHERE template_key = 'LAMPUNG-SIGER';
   `);
 
   const existing = await pool.query('SELECT id FROM admins WHERE email = $1', [config.adminEmail]);

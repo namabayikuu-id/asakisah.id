@@ -30,18 +30,19 @@
     openBtn?.addEventListener('click', openInvitation);
   }
 
-  // Rising Toraja highland golden embers
-  const emberLayer = document.querySelector('#tt-embers');
-  if (emberLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (let i = 0; i < 18; i += 1) {
-      const e = document.createElement('span');
-      e.className = 'tt-ember';
-      e.style.left = `${(i * 5.4 + (i % 4) * 2.3) % 98}%`;
-      e.style.setProperty('--size', `${4 + (i % 4) * 2}px`);
-      e.style.setProperty('--dur', `${9 + (i % 6) * 1.8}s`);
-      e.style.setProperty('--delay', `${-(i * 1.15)}s`);
-      e.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (20 + (i % 4) * 14)}px`);
-      emberLayer.appendChild(e);
+  // Spawn floating Passura' gold embers & highland mist motes
+  const moteLayer = document.querySelector('#tt-motes');
+  if (moteLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const count = 20;
+    for (let i = 0; i < count; i += 1) {
+      const p = document.createElement('span');
+      p.className = `tt-mote${i % 2 === 0 ? ' is-gold' : ''}`;
+      p.style.left = `${(i * 5.6 + (i % 3) * 2.5) % 97}%`;
+      p.style.setProperty('--size', `${8 + (i % 5) * 2.1}px`);
+      p.style.setProperty('--dur', `${10 + (i % 6) * 2.2}s`);
+      p.style.setProperty('--delay', `${-(i * 1.3)}s`);
+      p.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (20 + (i % 4) * 14)}px`);
+      moteLayer.appendChild(p);
     }
   }
 
@@ -51,20 +52,24 @@
     const targetTime = new Date(cdWrap.dataset.countdownDate).getTime();
     const updateCountdown = () => {
       const diff = Math.max(0, targetTime - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
       const set = (id, val) => {
         const el = document.querySelector(id);
         if (el) el.textContent = String(val).padStart(2, '0');
       };
-      set('#cd-days', Math.floor(diff / 86400000));
-      set('#cd-hours', Math.floor((diff % 86400000) / 3600000));
-      set('#cd-mins', Math.floor((diff % 3600000) / 60000));
-      set('#cd-secs', Math.floor((diff % 60000) / 1000));
+      set('#cd-days', days);
+      set('#cd-hours', hours);
+      set('#cd-mins', mins);
+      set('#cd-secs', secs);
     };
     updateCountdown();
     setInterval(updateCountdown, 1000);
   }
 
-  // Scroll Reveal
+  // Scroll reveal
   const reveals = [...document.querySelectorAll('.tt-reveal')];
   if ('IntersectionObserver' in window && !isEditMode) {
     const io = new IntersectionObserver((entries) => {
@@ -80,7 +85,7 @@
     reveals.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Copy Account Number
+  // Copy bank account number
   document.querySelectorAll('[data-copy-account]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const code = btn.closest('.tt-gift-card')?.querySelector('[data-copy-target]')?.textContent?.replace(/\s+/g, '') || '';

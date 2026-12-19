@@ -1,5 +1,5 @@
 {
-  "packs_root": "C:\\project\\test\\frontend\\assets\\template-packs",
+  "packs_root": "frontend/assets/template-packs",
   "strategy": "quota_saver_v1",
   "rule": "Generate ONLY 1 unique 9:16 Nano Banana hero-bg.jpg per template (no text, no watermark), and copy groom.jpg, bride.jpg, gallery-1.jpg, gallery-2.jpg from the best matching cultural pack below. If a new visual family (e.g., islami-elegan, modern-minimalis, floral-botanical, luxury-royal) does not exist yet in packs_root, generate its 4 pack portraits/gallery ONCE, save them into packs_root/<pack-name>/, and reuse them for all subsequent templates in that family.",
   "packs": {
@@ -24,7 +24,7 @@
       "matches": ["dynasty", "lantern", "oriental"]
     },
     "islami-elegan": {
-      "ready": false,
+      "ready": true,
       "matches": ["islami", "syari", "maroko", "andalusia", "madinah", "ramadhan", "khitan", "aqiqah"]
     },
     "floral-modern-luxury": {

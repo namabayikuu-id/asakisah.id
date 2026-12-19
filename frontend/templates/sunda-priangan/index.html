@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3c2e1e" />
+  <title>Sunda Priangan Siger · Undangan Pernikahan Adat Sunda</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-01" />
+</head>
+<body class="sp-locked">
+  <!-- Falling Ronce Melati & Golden Firefly Motes -->
+  <div id="sp-jasmine" class="sp-jasmine" aria-hidden="true"></div>
+
+  <!-- Sunda Priangan Opening Cover -->
+  <div id="sp-cover" class="sp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="sp-garlands" aria-hidden="true">
+      <svg class="sp-garland" viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="0" x2="40" y2="150" stroke="#d9ab4e" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="40" cy="28" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="56" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="84" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="112" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="142" r="7" fill="#f6dc99" stroke="#d9ab4e" stroke-width="2"/>
+      </svg>
+      <svg class="sp-garland is-right" viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="40" y1="0" x2="40" y2="150" stroke="#d9ab4e" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="40" cy="28" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="56" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="84" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="112" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        <circle cx="40" cy="142" r="7" fill="#f6dc99" stroke="#d9ab4e" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="sp-cover-card">
+      <div class="sp-siger-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 42C14 26 22 18 32 14C42 18 50 26 54 42L44 38L32 24L20 38L10 42Z" stroke="#f6dc99" stroke-width="2" fill="rgba(217,171,78,0.22)"/>
+          <circle cx="32" cy="13" r="3" fill="#f6dc99"/>
+          <path d="M16 48H48" stroke="#d9ab4e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="sp-cover-sub">Sampurasun · Wilujeng Sumping</p>
+      <p style="margin:0;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:#edd08c">Walimatul Ursy Adat Sunda Priangan</p>
+      <h2 class="sp-cover-names">Raka Wirakusumah &amp; Nenden Larasati</h2>
+      <p style="margin:0;font-size:.86rem;color:#f8e6c1">Sabtu, 7 Agustus 2027 · Bandung, Jawa Barat</p>
+      <div class="sp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="sp-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="sp-section sp-hero">
+      <div class="sp-garlands" aria-hidden="true">
+        <svg class="sp-garland" viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="0" x2="40" y2="150" stroke="#d9ab4e" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="40" cy="28" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+          <circle cx="40" cy="56" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+          <circle cx="40" cy="84" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+          <circle cx="40" cy="112" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        </svg>
+        <svg class="sp-garland is-right" viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="0" x2="40" y2="150" stroke="#d9ab4e" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="40" cy="28" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+          <circle cx="40" cy="56" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+          <circle cx="40" cy="84" r="9" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+          <circle cx="40" cy="112" r="8" fill="#fcf6ea" stroke="#d9ab4e" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="sp-inner">
+        <svg class="sp-siger-crown" viewBox="0 0 220 48" fill="none" aria-hidden="true">
+          <path d="M22 38C46 22 76 14 110 8C144 14 174 22 198 38L164 32L110 18L56 32L22 38Z" stroke="#d9ab4e" stroke-width="2.2" fill="rgba(217,171,78,0.16)"/>
+          <circle cx="110" cy="8" r="4" fill="#f6dc99"/>
+        </svg>
+        <div class="sp-hero-crest editable">Silih Asah · Silih Asih · Silih Asuh</div>
+        <p class="editable" style="letter-spacing:.22em;text-transform:uppercase;color:#edd08c;font-size:.78rem;margin:0">Undangan Pernikahan Adat Sunda Priangan</p>
+        <h1 class="editable">Raka Wirakusumah &amp; Nenden Larasati</h1>
+        <p class="editable" style="max-width:520px;margin:0 auto;color:#f7e8ca;font-size:.95rem">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri upacara pernikahan adat Sunda putra-putri kami.</p>
+        <div class="sp-hero-date editable">Sabtu, 7 Agustus 2027 · Bandung</div>
+
+        <div class="sp-countdown" data-countdown-date="2027-08-07T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="sp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="sp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="sp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="sp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="sp-section is-alt">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-card sp-quote-box">
+          <p class="sp-quote-motif editable">Sareundeuk Saigel · Sabobot Sapihanean</p>
+          <p class="sp-quote-text editable">“Semoga Allah SWT melimpahkan keberkahan dalam ikatan pernikahan kami, menjadikan keluarga yang sakinah, mawaddah, warahmah dalam naungan ridho-Nya.”</p>
+          <p class="editable" style="margin:0;color:#d9ab4e;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase">Doa Keberkahan · Parahyangan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="sp-section">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-heading">
+          <p class="sp-eyebrow editable">Panganten Sunda Priangan</p>
+          <h2 class="editable">Kedua Mempelai</h2>
+          <p class="editable">Dengan restu kedua orang tua dan sesepuh keluarga, kami memohon doa restu Bapak/Ibu/Saudara/i.</p>
+        </div>
+
+        <div class="sp-couple-grid">
+          <article class="sp-card sp-profile">
+            <div class="sp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Beskap Sunda" />
+            </div>
+            <p class="sp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raka Wirakusumah, S.Ars.</h3>
+            <p class="editable">Putra dari Bapak Ir. H. Dedi Kusumah &amp; Ibu Hj. Imas Suryani</p>
+            <p class="editable" style="margin-top:8px;color:#d9ab4e;font-size:.8rem">Dago Pakar · Bandung</p>
+          </article>
+
+          <article class="sp-card sp-profile">
+            <div class="sp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Siger Sunda Melati" />
+            </div>
+            <p class="sp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nenden Larasati Putri, M.Psi.</h3>
+            <p class="editable">Putri dari Bapak Drs. Asep Hidayat &amp; Ibu Hj. Euis Kartini</p>
+            <p class="editable" style="margin-top:8px;color:#d9ab4e;font-size:.8rem">Cianjur · Tatar Priangan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="sp-section is-alt">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-heading">
+          <p class="sp-eyebrow editable">Sawer &amp; Mapag Panganten</p>
+          <h2 class="editable">Rangkaian Upacara Adat</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu merupakan kehormatan dan kebahagiaan bagi kami.</p>
+        </div>
+
+        <div class="sp-events-grid">
+          <article class="sp-card sp-event-card">
+            <span class="sp-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Ngeuyeuk Seureuh &amp; Siraman</h3>
+            <p class="editable" style="color:#f6dc99;font-weight:700">Jumat, 6 Agustus 2027</p>
+            <p class="editable">15.30 – 18.00 WIB</p>
+            <p class="editable" style="opacity:.88">Bumi Pendopo Keluarga · Setiabudi</p>
+          </article>
+
+          <article class="sp-card sp-event-card">
+            <span class="sp-event-badge editable">Akad Suci</span>
+            <h3 class="editable">Akad Nikah &amp; Sungkeman</h3>
+            <p class="editable" style="color:#f6dc99;font-weight:700">Sabtu, 7 Agustus 2027</p>
+            <p class="editable">08.00 – 10.00 WIB</p>
+            <p class="editable" style="opacity:.88">Pendopo Agung Bumi Sangkuriang, Bandung</p>
+          </article>
+
+          <article class="sp-card sp-event-card">
+            <span class="sp-event-badge editable">Resepsi Adat</span>
+            <h3 class="editable">Mapag Panganten &amp; Sawer</h3>
+            <p class="editable" style="color:#f6dc99;font-weight:700">Sabtu, 7 Agustus 2027</p>
+            <p class="editable">11.00 – 15.00 WIB</p>
+            <p class="editable" style="opacity:.88">Gedung Sate Paviliun · Kebaya / Batik</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="sp-section">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-heading">
+          <p class="sp-eyebrow editable">Lokasi Acara · Bandung</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Bumi Sangkuriang · Jl. Kiputih No. 12, Ciumbuleuit, Bandung, Jawa Barat</p>
+        </div>
+
+        <div class="sp-card" style="text-align:center">
+          <div class="sp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan Bandung"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8768,107.6042&output=embed">
+            </iframe>
+          </div>
+          <p class="editable" style="margin:0 0 14px;font-size:.9rem;color:#f7e8ca">Jl. Kiputih No. 12, Ciumbuleuit, Bandung 40142</p>
+          <a
+            class="sp-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.8768,107.6042"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="sp-section is-alt">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-heading">
+          <p class="sp-eyebrow editable">Carita Asih · Kisah Cinta</p>
+          <h2 class="editable">Jalinan Kasih Priangan</h2>
+          <p class="editable">Dari perbukitan sejuk Bandung menuju ikatan suci yang diridhoi keluarga.</p>
+        </div>
+
+        <div class="sp-timeline">
+          <article class="sp-card sp-story-item">
+            <div class="sp-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kota Kembang</h3>
+              <p class="editable">Dipertemukan dalam pameran arsitektur heritage dan kriya batik Priangan di Jalan Braga, Bandung.</p>
+            </div>
+          </article>
+
+          <article class="sp-card sp-story-item">
+            <div class="sp-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Seserahan &amp; Neundeun Omong</h3>
+              <p class="editable">Silaturahmi dua keluarga besar di Cianjur dalam suasana hangat penuh kekeluargaan.</p>
+            </div>
+          </article>
+
+          <article class="sp-card sp-story-item">
+            <div class="sp-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Siger &amp; Ronce Melati Suci</h3>
+              <p class="editable">Melangkah menuju pelaminan suci dalam adat Sunda Priangan di bawah naungan doa restu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="sp-section">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-heading">
+          <p class="sp-eyebrow editable">Galeri · Kebaya &amp; Siger</p>
+          <h2 class="editable">Keanggunan Adat Sunda</h2>
+          <p class="editable">Momen berharga dalam balutan Siger Sunda, ronce melati, dan kain batik tulis Priangan.</p>
+        </div>
+
+        <div class="sp-gallery-grid">
+          <div class="sp-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Mempelai Adat Sunda Priangan" /></div>
+          <div class="sp-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Mahkota Siger Sunda dan Untaian Melati" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="sp-section is-alt">
+      <div class="sp-inner sp-reveal">
+        <div class="sp-heading">
+          <p class="sp-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika berkenan berbagi tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="sp-gift-grid">
+          <article class="sp-gift-card">
+            <div class="sp-gift-seal" aria-hidden="true">RW</div>
+            <h3 class="editable" style="margin:0;font-family:'Marcellus',serif;color:#f6dc99">Bank BJB</h3>
+            <code class="editable" data-copy-target>0012 4489 7710 1</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Raka Wirakusumah</p>
+            <button type="button" class="sp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="sp-gift-card">
+            <div class="sp-gift-seal" aria-hidden="true">NL</div>
+            <h3 class="editable" style="margin:0;font-family:'Marcellus',serif;color:#f6dc99">Bank BCA</h3>
+            <code class="editable" data-copy-target>4371 8820 5541</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Nenden Larasati Putri</p>
+            <button type="button" class="sp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="sp-section sp-footer">
+      <div class="sp-inner sp-reveal">
+        <p class="sp-footer-title editable">Hatur Nuhun · Wassalamu'alaikum</p>
+        <p class="editable" style="max-width:540px;margin:0 auto 20px;color:#f7e8ca">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="sp-btn-gold"
+          href="https://wa.me/6281222334455?text=Sampurasun%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raka%20%26%20Nenden"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="editable">Raka Wirakusumah &amp; Nenden Larasati</strong>
+        <p class="editable" style="margin:6px 0 0;font-size:.8rem;color:#d9ab4e">Keluarga Besar Tatar Priangan Bandung &amp; Cianjur</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="sp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Tanda Kasih</a>
+  </nav>
+
+  <dialog id="sp-lightbox" class="sp-lightbox">
+    <button type="button" id="sp-lightbox-close" class="sp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="sp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="sp-toast" class="sp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-01"></script>
+  <script src="editor.js?v=20261219-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

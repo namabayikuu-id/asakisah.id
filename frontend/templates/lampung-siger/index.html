@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5e0e14" />
+  <title>Lampung Siger Emas · Undangan Pernikahan Adat Lampung</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-01" />
+</head>
+<body class="ls-locked">
+  <!-- Floating Tapis Gold Sparks & Jasmine Petals -->
+  <div id="ls-sparks" class="ls-sparks" aria-hidden="true"></div>
+
+  <!-- Lampung Siger Emas Opening Cover -->
+  <div id="ls-cover" class="ls-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ls-tassels" aria-hidden="true">
+      <svg class="ls-tassel" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="28" stroke="#f2ca5c" stroke-width="3"/>
+        <polygon points="50,24 22,56 78,56" fill="#82171f" stroke="#f2ca5c" stroke-width="2.2"/>
+        <rect x="30" y="56" width="40" height="44" rx="6" fill="#5e0e14" stroke="#f2ca5c" stroke-width="2.2"/>
+        <polygon points="50,66 62,78 50,90 38,78" fill="#ffeaa0" opacity="0.88"/>
+        <line x1="50" y1="100" x2="50" y2="162" stroke="#f2ca5c" stroke-width="2.5"/>
+        <line x1="40" y1="106" x2="36" y2="150" stroke="#f2ca5c" stroke-width="1.6"/>
+        <line x1="60" y1="106" x2="64" y2="150" stroke="#f2ca5c" stroke-width="1.6"/>
+      </svg>
+      <svg class="ls-tassel is-right" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="0" x2="50" y2="28" stroke="#f2ca5c" stroke-width="3"/>
+        <polygon points="50,24 22,56 78,56" fill="#82171f" stroke="#f2ca5c" stroke-width="2.2"/>
+        <rect x="30" y="56" width="40" height="44" rx="6" fill="#5e0e14" stroke="#f2ca5c" stroke-width="2.2"/>
+        <polygon points="50,66 62,78 50,90 38,78" fill="#ffeaa0" opacity="0.88"/>
+        <line x1="50" y1="100" x2="50" y2="162" stroke="#f2ca5c" stroke-width="2.5"/>
+        <line x1="40" y1="106" x2="36" y2="150" stroke="#f2ca5c" stroke-width="1.6"/>
+        <line x1="60" y1="106" x2="64" y2="150" stroke="#f2ca5c" stroke-width="1.6"/>
+      </svg>
+    </div>
+
+    <div class="ls-cover-card">
+      <div class="ls-siger-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 42L14 26L20 34L26 20L32 12L38 20L44 34L50 26L56 42H8Z" stroke="#ffeaa0" stroke-width="2" fill="rgba(242,202,92,0.22)"/>
+          <path d="M12 48H52" stroke="#f2ca5c" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="32" cy="27" r="3.5" fill="#ffeaa0"/>
+        </svg>
+      </div>
+      <p class="ls-cover-sub">Tabik Pun · Assalamu'alaikum</p>
+      <p style="margin:0;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:#f4d88c">Begawi Cakak Pepadun Adat Lampung</p>
+      <h2 class="ls-cover-names">Sutan Alamsyah &amp; Ratu Ayu</h2>
+      <p style="margin:0;font-size:.86rem;color:#f8e6c1">Ahad, 22 Agustus 2027 · Bandar Lampung</p>
+      <div class="ls-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ls-btn-gold btn-open-invitation" data-open-invitation>
+        Buka Undangan <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ls-section ls-hero">
+      <div class="ls-tassels" aria-hidden="true">
+        <svg class="ls-tassel" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="28" stroke="#f2ca5c" stroke-width="3"/>
+          <polygon points="50,24 22,56 78,56" fill="#82171f" stroke="#f2ca5c" stroke-width="2.2"/>
+          <rect x="30" y="56" width="40" height="44" rx="6" fill="#5e0e14" stroke="#f2ca5c" stroke-width="2.2"/>
+          <polygon points="50,66 62,78 50,90 38,78" fill="#ffeaa0" opacity="0.88"/>
+        </svg>
+        <svg class="ls-tassel is-right" viewBox="0 0 100 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="50" y1="0" x2="50" y2="28" stroke="#f2ca5c" stroke-width="3"/>
+          <polygon points="50,24 22,56 78,56" fill="#82171f" stroke="#f2ca5c" stroke-width="2.2"/>
+          <rect x="30" y="56" width="40" height="44" rx="6" fill="#5e0e14" stroke="#f2ca5c" stroke-width="2.2"/>
+          <polygon points="50,66 62,78 50,90 38,78" fill="#ffeaa0" opacity="0.88"/>
+        </svg>
+      </div>
+
+      <div class="ls-inner">
+        <svg class="ls-siger-crown" viewBox="0 0 220 48" fill="none" aria-hidden="true">
+          <path d="M18 38L36 22L54 30L76 16L110 8L144 16L166 30L184 22L202 38H18Z" stroke="#f2ca5c" stroke-width="2.2" fill="rgba(242,202,92,0.18)"/>
+          <circle cx="110" cy="24" r="4" fill="#ffeaa0"/>
+        </svg>
+        <div class="ls-hero-crest editable">Sang Bumi Ruwa Jurai · Piil Pesenggiri</div>
+        <p class="editable" style="letter-spacing:.22em;text-transform:uppercase;color:#f4d88c;font-size:.78rem;margin:0">Undangan Pernikahan Adat Lampung</p>
+        <h1 class="editable">Sutan Alamsyah &amp; Ratu Ayu</h1>
+        <p class="editable" style="max-width:520px;margin:0 auto;color:#f7e8ca;font-size:.95rem">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan adat Lampung putra-putri kami.</p>
+        <div class="ls-hero-date editable">Ahad, 22 Agustus 2027 · Bandar Lampung</div>
+
+        <div class="ls-countdown" data-countdown-date="2027-08-22T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ls-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ls-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ls-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ls-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ls-section is-alt">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-card ls-quote-box">
+          <p class="ls-quote-motif editable">Nengah Nyappur · Sakai Sambayan</p>
+          <p class="ls-quote-text editable">“Semoga Allah SWT melimpahkan keberkahan kepada kedua mempelai, menyatukan hati mereka dalam ketenteraman, serta melanggengkan kasih sayang hingga akhir hayat.”</p>
+          <p class="editable" style="margin:0;color:#f2ca5c;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase">Doa Keberkahan · Falsafah Lampung</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ls-section">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-heading">
+          <p class="ls-eyebrow editable">Pengantin Adat Siger Pepadun</p>
+          <h2 class="editable">Kedua Mempelai</h2>
+          <p class="editable">Dengan restu para penyimbang adat serta kedua orang tua, kami memohon doa restu Bapak/Ibu.</p>
+        </div>
+
+        <div class="ls-couple-grid">
+          <article class="ls-card ls-profile">
+            <div class="ls-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Lampung" />
+            </div>
+            <p class="ls-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Sutan Alamsyah Putra, S.H.</h3>
+            <p class="editable">Putra dari Bapak H. Hi. Zainal Abidin &amp; Ibu Hj. Siti Fatimah</p>
+            <p class="editable" style="margin-top:8px;color:#f2ca5c;font-size:.8rem">Lampung Tengah · Marga Unyi</p>
+          </article>
+
+          <article class="ls-card ls-profile">
+            <div class="ls-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Siger Lampung" />
+            </div>
+            <p class="ls-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Ratu Ayu Kusuma, M.Ak.</h3>
+            <p class="editable">Putri dari Bapak Ir. Hi. Syahril Marga &amp; Ibu Hj. Kartika Dewi</p>
+            <p class="editable" style="margin-top:8px;color:#f2ca5c;font-size:.8rem">Teluk Betung · Bandar Lampung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ls-section is-alt">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-heading">
+          <p class="ls-eyebrow editable">Begawi &amp; Resepsi Adat</p>
+          <h2 class="editable">Jadwal Upacara Adat</h2>
+          <p class="editable">Kehadiran Bapak/Ibu/Saudara/i merupakan kehormatan dan kebahagiaan bagi keluarga besar kami.</p>
+        </div>
+
+        <div class="ls-events-grid">
+          <article class="ls-card ls-event-card">
+            <span class="ls-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Nyubuk &amp; Cakak Pepadun</h3>
+            <p class="editable" style="color:#ffeaa0;font-weight:700">Sabtu, 21 Agustus 2027</p>
+            <p class="editable">15.30 – 18.00 WIB</p>
+            <p class="editable" style="opacity:.88">Nuwo Sesat Keluarga Teluk Betung</p>
+          </article>
+
+          <article class="ls-card ls-event-card">
+            <span class="ls-event-badge editable">Akad Suci</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="editable" style="color:#ffeaa0;font-weight:700">Ahad, 22 Agustus 2027</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable" style="opacity:.88">Masjid Al-Furqon, Bandar Lampung</p>
+          </article>
+
+          <article class="ls-card ls-event-card">
+            <span class="ls-event-badge editable">Resepsi Adat</span>
+            <h3 class="editable">Walimatul Ursy &amp; Tari Sigeh</h3>
+            <p class="editable" style="color:#ffeaa0;font-weight:700">Ahad, 22 Agustus 2027</p>
+            <p class="editable">11.30 – 15.30 WIB</p>
+            <p class="editable" style="opacity:.88">Gedung Mahan Agung · Kain Tapis / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ls-section">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-heading">
+          <p class="ls-eyebrow editable">Lokasi Acara · Bandar Lampung</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Balai Keratun Mahan Agung · Jl. Dr. Susilo No. 1, Bandar Lampung, Lampung</p>
+        </div>
+
+        <div class="ls-card" style="text-align:center">
+          <div class="ls-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pernikahan Bandar Lampung"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-5.4292,105.2610&output=embed">
+            </iframe>
+          </div>
+          <p class="editable" style="margin:0 0 14px;font-size:.9rem;color:#f7e8ca">Jl. Dr. Susilo No. 1, Teluk Betung Utara, Bandar Lampung 35212</p>
+          <a
+            class="ls-btn-gold btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-5.4292,105.2610"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ls-section is-alt">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-heading">
+          <p class="ls-eyebrow editable">Sulaman Tapis · Kisah Cinta</p>
+          <h2 class="editable">Untaian Benang Emas</h2>
+          <p class="editable">Perjalanan cinta yang disulam oleh kesabaran dan restu kedua keluarga besar.</p>
+        </div>
+
+        <div class="ls-timeline">
+          <article class="ls-card ls-story-item">
+            <div class="ls-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Festival Krakatau</h3>
+              <p class="editable">Dipertemukan dalam pelestarian tenun Tapis Lampung dan seni tari Sigeh Penguten di Bandar Lampung.</p>
+            </div>
+          </article>
+
+          <article class="ls-card ls-story-item">
+            <div class="ls-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Nunang &amp; Musyawarah Adat</h3>
+              <p class="editable">Prosesi pertunangan dan perundingan penyimbang adat dua marga berlangsung penuh kehormatan.</p>
+            </div>
+          </article>
+
+          <article class="ls-card ls-story-item">
+            <div class="ls-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Mahkota Siger &amp; Akad Suci</h3>
+              <p class="editable">Menyatukan dua keluarga besar dalam ikatan pernikahan yang penuh berkah dan kebahagiaan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ls-section">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-heading">
+          <p class="ls-eyebrow editable">Galeri · Kain Tapis Lampung</p>
+          <h2 class="editable">Kemegahan Siger Pepadun</h2>
+          <p class="editable">Potret busana adat Lampung berhias sulaman Tapis benang emas yang agung.</p>
+        </div>
+
+        <div class="ls-gallery-grid">
+          <div class="ls-gallery-item"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Pengantin Adat Lampung Siger" /></div>
+          <div class="ls-gallery-item"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Mahkota Siger Pepadun dan Kain Tapis" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ls-section is-alt">
+      <div class="ls-inner ls-reveal">
+        <div class="ls-heading">
+          <p class="ls-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Anda merupakan anugerah terindah. Apabila berkenan memberikan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="ls-gift-grid">
+          <article class="ls-gift-card">
+            <div class="ls-gift-seal" aria-hidden="true">SA</div>
+            <h3 class="editable" style="margin:0;font-family:'Cinzel',serif;color:#ffeaa0">Bank Lampung</h3>
+            <code class="editable" data-copy-target>3800 0301 9921 4</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Sutan Alamsyah Putra</p>
+            <button type="button" class="ls-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="ls-gift-card">
+            <div class="ls-gift-seal" aria-hidden="true">RA</div>
+            <h3 class="editable" style="margin:0;font-family:'Cinzel',serif;color:#ffeaa0">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1140 0892 4412 8</code>
+            <p class="editable" style="margin:0;font-size:.86rem">a.n. Ratu Ayu Kusuma</p>
+            <button type="button" class="ls-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ls-section ls-footer">
+      <div class="ls-inner ls-reveal">
+        <p class="ls-footer-title editable">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="editable" style="max-width:540px;margin:0 auto 20px;color:#f7e8ca">Merupakan kehormatan besar bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="ls-btn-gold"
+          href="https://wa.me/6281272233445?text=Tabik%20Pun%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Sutan%20Alamsyah%20%26%20Ratu%20Ayu"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="editable">Sutan Alamsyah &amp; Ratu Ayu</strong>
+        <p class="editable" style="margin:6px 0 0;font-size:.8rem;color:#f2ca5c">Keluarga Besar Lampung Pepadun &amp; Saibatin</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="ls-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Tanda Kasih</a>
+  </nav>
+
+  <dialog id="ls-lightbox" class="ls-lightbox">
+    <button type="button" id="ls-lightbox-close" class="ls-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ls-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ls-toast" class="ls-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-01"></script>
+  <script src="editor.js?v=20261219-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

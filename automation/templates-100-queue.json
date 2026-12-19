@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-10T11:03:40.051Z",
-    "last_batch_completed_at": "2026-12-10T11:05:51.446Z",
-    "next_eligible_at": "2026-12-10T17:03:40.051Z"
+    "last_batch_started_at": "2026-12-19T14:37:27.730Z",
+    "last_batch_completed_at": "2026-12-19T14:45:29.922Z",
+    "next_eligible_at": "2026-12-19T20:37:27.730Z"
   },
   "items": [
     {
@@ -120,8 +120,8 @@
       "font_pair": "Cinzel + Manrope",
       "base_price": 180000,
       "motifs": "Baju Bodo sutra Sengkang, perahu Pinisi emas, ornamen kerajaan Gowa",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T14:45:30.000Z"
     },
     {
       "index": 9,
@@ -134,8 +134,8 @@
       "font_pair": "Cinzel + Playfair Display + Manrope",
       "base_price": 185000,
       "motifs": "Mahkota Aesan Gede, tenun Songket Lepus emas, Jembatan Ampera siluet",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T14:45:30.000Z"
     },
     {
       "index": 10,
@@ -148,8 +148,8 @@
       "font_pair": "Cinzel + Manrope",
       "base_price": 180000,
       "motifs": "Rumah adat Tongkonan, ukiran Paqtedong merah-hitam-emas, busana adat Toraja",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T14:45:30.000Z"
     },
     {
       "index": 11,
@@ -162,8 +162,8 @@
       "font_pair": "Marcellus + Dancing Script + Manrope",
       "base_price": 175000,
       "motifs": "Mahkota Siger Sunda, ronce melati jatuh, kebaya Sunda & batik Mega",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T14:45:30.000Z"
     },
     {
       "index": 12,
@@ -176,8 +176,8 @@
       "font_pair": "Cinzel + Amiri + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Lengkung Alhambra, kaligrafi Islami, lentera Maroko berpendar",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T14:45:30.000Z"
     },
     {
       "index": 13,
@@ -190,8 +190,8 @@
       "font_pair": "Cinzel + Playfair Display + Manrope",
       "base_price": 180000,
       "motifs": "Mahkota Siger Pepadun Lampung, kain Tapis benang emas berkilau",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-19T14:45:30.000Z"
     },
     {
       "index": 14,
