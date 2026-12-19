@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19T19:04:09.763Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/keraton-solo/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Cirebon Mega Mendung\" (Tradisional Indonesian heritage theme). Featuring authentic Awan batik Mega Mendung biru keraton & emas, gapura Keraton Kasepuhan, rich color harmony of #1b3556 and warm #d8b560 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Cirebon Mega Mendung\" (Awan batik Mega Mendung biru keraton & emas, gapura Keraton Kasepuhan), palette #1b3556 with #d8b560 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Cirebon Mega Mendung\" (Awan batik Mega Mendung biru keraton & emas, gapura Keraton Kasepuhan), palette #1b3556 with #d8b560 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Cirebon Mega Mendung\" (Awan batik Mega Mendung biru keraton & emas, gapura Keraton Kasepuhan), couple standing gracefully in an ornate heritage venue with palette #1b3556 and #d8b560, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Cirebon Mega Mendung\" featuring authentic Awan batik Mega Mendung biru keraton & emas, gapura Keraton Kasepuhan, decor details in #1b3556 and #d8b560 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}

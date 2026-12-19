@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-19T19:04:09.965Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/minang-bundo/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Melayu Riau Zamrud\" (Tradisional Indonesian heritage theme). Featuring authentic Ukiran Selembayung, tenun Siak emas, busana Teluk Belanga & Kebaya Labuh, rich color harmony of #144535 and warm #e7c462 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Melayu Riau Zamrud\" (Ukiran Selembayung, tenun Siak emas, busana Teluk Belanga & Kebaya Labuh), palette #144535 with #e7c462 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Melayu Riau Zamrud\" (Ukiran Selembayung, tenun Siak emas, busana Teluk Belanga & Kebaya Labuh), palette #144535 with #e7c462 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Melayu Riau Zamrud\" (Ukiran Selembayung, tenun Siak emas, busana Teluk Belanga & Kebaya Labuh), couple standing gracefully in an ornate heritage venue with palette #144535 and #e7c462, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Melayu Riau Zamrud\" featuring authentic Ukiran Selembayung, tenun Siak emas, busana Teluk Belanga & Kebaya Labuh, decor details in #144535 and #e7c462 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}
