@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#631c14" />
+  <title>Betawi Gigi Balang · Undangan Pernikahan Adat Betawi</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="bo-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="bo-particles" class="bo-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bo-cover" class="bo-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bo-hangings" aria-hidden="true">
+      <div class="bo-hanging"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="34" stroke="#f0c154" stroke-width="1.8"/>
+      <path d="M44 34L22 58M44 34L66 58M44 34L30 78M44 34L58 78M44 34V94" stroke="#f0c154" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="66" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="30" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="58" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="44" cy="96" r="5" fill="#fce49d"/>
+    </svg></div>
+      <div class="bo-hanging is-right"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="34" stroke="#f0c154" stroke-width="1.8"/>
+      <path d="M44 34L22 58M44 34L66 58M44 34L30 78M44 34L58 78M44 34V94" stroke="#f0c154" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="66" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="30" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="58" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="44" cy="96" r="5" fill="#fce49d"/>
+    </svg></div>
+    </div>
+
+    <div class="bo-cover-card">
+      <div class="bo-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="26" stroke="#f0c154" stroke-width="1.6"/>
+      <polygon points="14,38 20,28 26,38 32,28 38,38 44,28 50,38" stroke="#fce49d" stroke-width="2" fill="rgba(240,193,84,0.18)" stroke-linejoin="round"/>
+      <circle cx="32" cy="19" r="3.2" fill="#f0c154"/>
+      <line x1="16" y1="44" x2="48" y2="44" stroke="#f0c154" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+      </div>
+      <p class="bo-cover-sub">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="bo-cover-kicker">Palang Pintu · Walimatul Ursy Betawi</p>
+      <h2 class="bo-cover-names">Dimas & Nadira</h2>
+      <p class="bo-cover-date">Sabtu, 29 Mei 2027 · Setu Babakan, Jakarta</p>
+      <div class="bo-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bo-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bo-section bo-hero">
+      <div class="bo-hangings" aria-hidden="true">
+        <div class="bo-hanging"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="34" stroke="#f0c154" stroke-width="1.8"/>
+      <path d="M44 34L22 58M44 34L66 58M44 34L30 78M44 34L58 78M44 34V94" stroke="#f0c154" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="66" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="30" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="58" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="44" cy="96" r="5" fill="#fce49d"/>
+    </svg></div>
+        <div class="bo-hanging is-right"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="34" stroke="#f0c154" stroke-width="1.8"/>
+      <path d="M44 34L22 58M44 34L66 58M44 34L30 78M44 34L58 78M44 34V94" stroke="#f0c154" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="22" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="66" cy="58" r="4" fill="#fce49d"/>
+      <circle cx="30" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="58" cy="78" r="4" fill="#f0c154"/>
+      <circle cx="44" cy="96" r="5" fill="#fce49d"/>
+    </svg></div>
+      </div>
+
+      <div class="bo-inner">
+        <div class="bo-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polyline points="20,30 34,16 48,30 62,16 76,30 90,16 104,30 120,14 136,30 150,16 164,30 178,16 192,30 206,16 220,30" stroke="#f0c154" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      <circle cx="120" cy="24" r="3" fill="#fce49d"/>
+    </svg>
+        </div>
+        <div class="bo-hero-crest editable">Gigi Balang · Betawi Asli</div>
+        <p class="bo-hero-eyebrow editable">Undangan Pernikahan Dandanan Care Haji & None</p>
+        <h1 class="editable">Dimas & Nadira</h1>
+        <p class="bo-hero-intro editable">Dengan mengharap rahmat Allah SWT dan doa restu para sesepuh, kami mengundang Bapak/Ibu/Encang/Encing/Saudara/i untuk hadir dalam hari bahagia kami.</p>
+        <p class="bo-hero-greet" id="bo-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bo-hero-date editable">Sabtu, 29 Mei 2027 · Setu Babakan, Jakarta</div>
+
+        <div class="bo-countdown" data-countdown-date="2027-05-29T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bo-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bo-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bo-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bo-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bo-section is-alt">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-card bo-quote-box">
+          <p class="bo-quote-motif editable">Kembang Kelapa Berayun Tinggi, Gigi Balang Penjaga Hati</p>
+          <p class="bo-quote-text editable">“Semoga Allah menghimpun yang terserak dari keduanya, memberkati mereka berdua, meningkatkan kualitas keturunannya, serta menjadikannya pembuka pintu rahmat.”</p>
+          <p class="bo-quote-source editable">Doa Pengantin · Tradisi Betawi & QS. Ar-Rum: 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="bo-section">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">Mempelai · Abang & None Betawi</p>
+          <h2 class="editable">Dua Hati Bersatu di Tanah Betawi</h2>
+          <p class="editable">Dengan kerendahan hati dan syukur, izinkan kami memperkenalkan kedua mempelai yang berbahagia.</p>
+        </div>
+
+        <div class="bo-couple-grid">
+          <article class="bo-card bo-profile">
+            <div class="bo-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Care Haji Betawi" />
+            </div>
+            <p class="bo-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bang Dimas Fadillah, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Maman Abdurahman & Ibu Hj. Jubaedah</p>
+            <p class="bo-profile-origin editable">Condet · Jakarta Timur</p>
+          </article>
+
+          <article class="bo-card bo-profile">
+            <div class="bo-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Care None Betawi" />
+            </div>
+            <p class="bo-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Mpok Nadira Rahmawati, S.I.Kom.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Ridwan Sanusi & Ibu Hj. Nurhayati</p>
+            <p class="bo-profile-origin editable">Setu Babakan · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bo-section is-alt">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">Rangkaian Acara · Setu Babakan</p>
+          <h2 class="editable">Jadwal Hari Hajatan</h2>
+          <p class="editable">Kagak lengkap hajatan tanpa kehadiran serta doa restu Encang, Encing, Nyak, Babe, dan para sahabat.</p>
+        </div>
+
+        <div class="bo-events-grid">
+          <article class="bo-card bo-event-card">
+            <span class="bo-event-badge editable">Tradisi</span>
+            <h3 class="editable">Prosesi Palang Pintu</h3>
+            <p class="bo-event-date editable">Sabtu, 29 Mei 2027</p>
+            <p class="editable">08.00 – 09.00 WIB</p>
+            <p class="editable bo-muted">Pelataran Kampung Betawi, Setu Babakan</p>
+          </article>
+
+          <article class="bo-card bo-event-card">
+            <span class="bo-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qabul Suci</h3>
+            <p class="bo-event-date editable">Sabtu, 29 Mei 2027</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable bo-muted">Pendopo Agung Setu Babakan</p>
+          </article>
+
+          <article class="bo-card bo-event-card">
+            <span class="bo-event-badge editable">Resepsi</span>
+            <h3 class="editable">Hajatan & Tanjidor</h3>
+            <p class="bo-event-date editable">Sabtu, 29 Mei 2027</p>
+            <p class="editable">11.30 – 15.00 WIB</p>
+            <p class="editable bo-muted">Balai Budaya Betawi · Batik / Kebaya / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bo-section">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">Lokasi Hajatan · Jakarta Selatan</p>
+          <h2 class="editable">Petunjuk Arah Lokasi</h2>
+          <p class="editable">Perkampungan Budaya Betawi Setu Babakan · Jagakarsa, Jakarta Selatan</p>
+        </div>
+
+        <div class="bo-card bo-map-card">
+          <div class="bo-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Betawi Gigi Balang"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.3414,106.8240&output=embed">
+            </iframe>
+          </div>
+          <p class="bo-map-address editable">Jl. RM. Kahfi II, Srengseng Sawah, Jagakarsa, Jakarta Selatan 12640</p>
+          <a
+            class="bo-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.3414,106.8240"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="bo-section is-alt">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">Cerita Cinta · Abang & None</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari canda pantun hingga janji sehidup semati yang diridhoi orang tua.</p>
+        </div>
+
+        <div class="bo-timeline">
+          <article class="bo-card bo-story-item">
+            <div class="bo-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Festival Kampung Betawi</h3>
+              <p class="editable">Pertama kali berbincang hangat saat menjadi panitia acara budaya dan kuliner khas Jakarta Selatan.</p>
+            </div>
+          </article>
+
+          <article class="bo-card bo-story-item">
+            <div class="bo-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Ngelamar Bawa Roti Buaya</h3>
+              <p class="editable">Sepasang roti buaya menjadi simbol kesetiaan saat rombongan keluarga Condet datang meminang.</p>
+            </div>
+          </article>
+
+          <article class="bo-card bo-story-item">
+            <div class="bo-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Palang Pintu & Akad Nikah</h3>
+              <p class="editable">Menutup babak perkenalan dengan ikatan suci yang penuh syukur dan keberkahan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bo-section">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">Galeri · Potret Hajatan</p>
+          <h2 class="editable">Kenangan Adat Betawi</h2>
+          <p class="editable">Semarak warna marun dan emas Gigi Balang dalam bingkai cinta kami.</p>
+        </div>
+
+        <div class="bo-gallery-grid">
+          <div class="bo-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Pasangan Adat Betawi Gigi Balang" /></div>
+          <div class="bo-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Ornamen Kembang Kelapa dan Gigi Balang" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bo-section is-alt">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Kehadiran dan doa restu Anda sudah lebih dari cukup. Jika berkenan mengirimkan tanda kasih:</p>
+        </div>
+
+        <div class="bo-gift-grid">
+          <article class="bo-gift-card">
+            <div class="bo-gift-seal" aria-hidden="true">DF</div>
+            <h3 class="editable">Bank DKI</h3>
+            <code class="editable" data-copy-target>3012 8845 0019</code>
+            <p class="editable bo-muted">a.n. Dimas Fadillah</p>
+            <button type="button" class="bo-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="bo-gift-card">
+            <div class="bo-gift-seal" aria-hidden="true">NR</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4971 2208 6634</code>
+            <p class="editable bo-muted">a.n. Nadira Rahmawati</p>
+            <button type="button" class="bo-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bo-section">
+      <div class="bo-inner bo-reveal">
+        <div class="bo-heading">
+          <p class="bo-eyebrow editable">RSVP & Ucapan</p>
+          <h2 class="editable">Buku Tamu & Kehadiran</h2>
+          <p class="editable">Kabarin kehadiran Anda dan titip pantun atau doa terbaik buat kedua mempelai.</p>
+        </div>
+
+        <div class="bo-card bo-rsvp-wrap">
+          <div class="bo-rsvp-summary" id="bo-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bo-rsvp-form" class="bo-rsvp-form" novalidate>
+            <div class="bo-field">
+              <label for="bo-guest-input">Nama Lengkap</label>
+              <input id="bo-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bo-field-row">
+              <div class="bo-field">
+                <label for="bo-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bo-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bo-field">
+                <label for="bo-count-input">Jumlah Tamu</label>
+                <input id="bo-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bo-field">
+              <label for="bo-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bo-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="bo-btn-primary bo-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bo-rsvp-list" class="bo-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bo-section bo-footer is-alt">
+      <div class="bo-inner bo-reveal">
+        <p class="bo-footer-title editable">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="bo-footer-text editable">Terima kasih banyak atas kehadiran serta doa restu Encang, Encing, Bapak, Ibu, dan Saudara/i sekalian.</p>
+        <a
+          class="bo-btn-primary"
+          href="https://wa.me/6281388776655?text=Assalamualaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Dimas%20%26%20Nadira"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bo-footer-names editable">Dimas & Nadira</strong>
+        <p class="bo-footer-families editable">Keluarga Besar H. Maman Abdurahman & Keluarga Besar H. Ridwan Sanusi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bo-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Irama Tradisi">
+    <span class="bo-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bo-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bo-lightbox" class="bo-lightbox">
+    <button type="button" id="bo-lightbox-close" class="bo-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bo-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bo-toast" class="bo-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

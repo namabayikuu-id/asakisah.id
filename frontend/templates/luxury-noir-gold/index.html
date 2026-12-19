@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0f12" />
+  <title>Obsidian Noir Gold · Black Tie Wedding Invitation</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="ng-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="ng-particles" class="ng-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ng-cover" class="ng-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ng-hangings" aria-hidden="true">
+      <div class="ng-hanging"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="70" stroke="#e6c36a" stroke-width="1.2"/>
+      <rect x="34" y="70" width="20" height="20" transform="rotate(45 44 80)" stroke="#fae6a7" stroke-width="1.4" fill="rgba(230,195,106,0.14)"/>
+      <circle cx="44" cy="80" r="3" fill="#fae6a7"/>
+      <line x1="44" y1="96" x2="44" y2="128" stroke="#e6c36a" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="44" cy="132" r="2.6" fill="#e6c36a"/>
+    </svg></div>
+      <div class="ng-hanging is-right"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="70" stroke="#e6c36a" stroke-width="1.2"/>
+      <rect x="34" y="70" width="20" height="20" transform="rotate(45 44 80)" stroke="#fae6a7" stroke-width="1.4" fill="rgba(230,195,106,0.14)"/>
+      <circle cx="44" cy="80" r="3" fill="#fae6a7"/>
+      <line x1="44" y1="96" x2="44" y2="128" stroke="#e6c36a" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="44" cy="132" r="2.6" fill="#e6c36a"/>
+    </svg></div>
+    </div>
+
+    <div class="ng-cover-card">
+      <div class="ng-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" stroke="#e6c36a" stroke-width="1.6"/>
+      <rect x="19" y="19" width="26" height="26" transform="rotate(45 32 32)" stroke="#fae6a7" stroke-width="1.1" opacity="0.72"/>
+      <circle cx="32" cy="32" r="5" fill="#e6c36a"/>
+    </svg>
+      </div>
+      <p class="ng-cover-sub">The Wedding Celebration</p>
+      <p class="ng-cover-kicker">Black Tie · Obsidian Noir Edition</p>
+      <h2 class="ng-cover-names">Adrian & Vania</h2>
+      <p class="ng-cover-date">Sabtu, 15 Mei 2027 · Jakarta Selatan</p>
+      <div class="ng-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ng-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ng-section ng-hero">
+      <div class="ng-hangings" aria-hidden="true">
+        <div class="ng-hanging"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="70" stroke="#e6c36a" stroke-width="1.2"/>
+      <rect x="34" y="70" width="20" height="20" transform="rotate(45 44 80)" stroke="#fae6a7" stroke-width="1.4" fill="rgba(230,195,106,0.14)"/>
+      <circle cx="44" cy="80" r="3" fill="#fae6a7"/>
+      <line x1="44" y1="96" x2="44" y2="128" stroke="#e6c36a" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="44" cy="132" r="2.6" fill="#e6c36a"/>
+    </svg></div>
+        <div class="ng-hanging is-right"><svg viewBox="0 0 88 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="70" stroke="#e6c36a" stroke-width="1.2"/>
+      <rect x="34" y="70" width="20" height="20" transform="rotate(45 44 80)" stroke="#fae6a7" stroke-width="1.4" fill="rgba(230,195,106,0.14)"/>
+      <circle cx="44" cy="80" r="3" fill="#fae6a7"/>
+      <line x1="44" y1="96" x2="44" y2="128" stroke="#e6c36a" stroke-width="1.2" opacity="0.7"/>
+      <circle cx="44" cy="132" r="2.6" fill="#e6c36a"/>
+    </svg></div>
+      </div>
+
+      <div class="ng-inner">
+        <div class="ng-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="23" x2="102" y2="23" stroke="#e6c36a" stroke-width="1.2"/>
+      <line x1="138" y1="23" x2="222" y2="23" stroke="#e6c36a" stroke-width="1.2"/>
+      <rect x="110" y="13" width="20" height="20" transform="rotate(45 120 23)" stroke="#fae6a7" stroke-width="1.4" fill="rgba(230,195,106,0.12)"/>
+      <circle cx="120" cy="23" r="2.5" fill="#fae6a7"/>
+    </svg>
+        </div>
+        <div class="ng-hero-crest editable">Obsidian Noir Gold</div>
+        <p class="ng-hero-eyebrow editable">An Evening of Timeless Devotion</p>
+        <h1 class="editable">Adrian & Vania</h1>
+        <p class="ng-hero-intro editable">Together with our families, we joyfully invite you to celebrate the beginning of our forever in an intimate black-tie evening.</p>
+        <p class="ng-hero-greet" id="ng-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ng-hero-date editable">Sabtu, 15 Mei 2027 · Jakarta Selatan</div>
+
+        <div class="ng-countdown" data-countdown-date="2027-05-15T18:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ng-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ng-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ng-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ng-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ng-section is-alt">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-card ng-quote-box">
+          <p class="ng-quote-motif editable">Forever Begins in Quiet Radiance</p>
+          <p class="ng-quote-text editable">“Love does not consist in gazing at each other, but in looking outward together in the same direction with grace, patience, and enduring trust.”</p>
+          <p class="ng-quote-source editable">Timeless Vow · Editorial Noir</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ng-section">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">The Groom & The Bride</p>
+          <h2 class="editable">Two Souls, One Legacy</h2>
+          <p class="editable">With gratitude and love, we honor the families who guided our paths to this evening.</p>
+        </div>
+
+        <div class="ng-couple-grid">
+          <article class="ng-card ng-profile">
+            <div class="ng-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Obsidian Noir Gold" />
+            </div>
+            <p class="ng-profile-role editable">The Groom</p>
+            <h3 class="editable">Adrian Mahesa Kusuma, M.B.A.</h3>
+            <p class="editable">Putra pertama dari Bapak Gunawan Kusuma & Ibu Linda Hartono</p>
+            <p class="ng-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+
+          <article class="ng-card ng-profile">
+            <div class="ng-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Obsidian Noir Gold" />
+            </div>
+            <p class="ng-profile-role editable">The Bride</p>
+            <h3 class="editable">Vania Aurelia Halim, B.Des.</h3>
+            <p class="editable">Putri kedua dari Bapak Hendri Halim & Ibu Evelyn Sutanto</p>
+            <p class="ng-profile-origin editable">Pondok Indah · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ng-section is-alt">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">Order of Events</p>
+          <h2 class="editable">The Evening Itinerary</h2>
+          <p class="editable">Kindly grace us with your presence in black-tie or evening formal attire.</p>
+        </div>
+
+        <div class="ng-events-grid">
+          <article class="ng-card ng-event-card">
+            <span class="ng-event-badge editable">Ceremony</span>
+            <h3 class="editable">Intimate Vow Exchange</h3>
+            <p class="ng-event-date editable">Sabtu, 15 Mei 2027</p>
+            <p class="editable">16.30 – 17.30 WIB</p>
+            <p class="editable ng-muted">The Conservatory Pavilion, Dharmawangsa</p>
+          </article>
+
+          <article class="ng-card ng-event-card">
+            <span class="ng-event-badge editable">Cocktail Hour</span>
+            <h3 class="editable">Champagne & Jazz Soiree</h3>
+            <p class="ng-event-date editable">Sabtu, 15 Mei 2027</p>
+            <p class="editable">17.30 – 18.45 WIB</p>
+            <p class="editable ng-muted">Obsidian Courtyard, Jakarta Selatan</p>
+          </article>
+
+          <article class="ng-card ng-event-card">
+            <span class="ng-event-badge editable">Gala Dinner</span>
+            <h3 class="editable">Black Tie Reception</h3>
+            <p class="ng-event-date editable">Sabtu, 15 Mei 2027</p>
+            <p class="editable">19.00 – 22.00 WIB</p>
+            <p class="editable ng-muted">Grand Ballroom · Dress Code: Noir & Gold</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ng-section">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">Venue Location · South Jakarta</p>
+          <h2 class="editable">Directions & Arrival</h2>
+          <p class="editable">The Dharmawangsa Jakarta · Jl. Brawijaya Raya No. 26, Kebayoran Baru</p>
+        </div>
+
+        <div class="ng-card ng-map-card">
+          <div class="ng-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Obsidian Noir Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2564,106.8035&output=embed">
+            </iframe>
+          </div>
+          <p class="ng-map-address editable">Jl. Brawijaya Raya No. 26, Pulo, Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a
+            class="ng-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.2564,106.8035"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ng-section is-alt">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">Our Chronicle</p>
+          <h2 class="editable">Moments Written in Gold</h2>
+          <p class="editable">Every chapter brought us closer to this unforgettable night.</p>
+        </div>
+
+        <div class="ng-timeline">
+          <article class="ng-card ng-story-item">
+            <div class="ng-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Gallery Opening in Senopati</h3>
+              <p class="editable">A chance conversation beneath warm gallery lights turned into hours of shared laughter and curiosity.</p>
+            </div>
+          </article>
+
+          <article class="ng-card ng-story-item">
+            <div class="ng-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">A Promise at Dusk</h3>
+              <p class="editable">Above the quiet skyline of Jakarta, a simple promise marked the beginning of a lifetime together.</p>
+            </div>
+          </article>
+
+          <article class="ng-card ng-story-item">
+            <div class="ng-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">The Obsidian Gala</h3>
+              <p class="editable">Celebrating our vows surrounded by family, closest friends, and timeless music.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ng-section">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">Curated Portraits</p>
+          <h2 class="editable">Editorial Gallery</h2>
+          <p class="editable">Selected frames capturing stillness, elegance, and golden light.</p>
+        </div>
+
+        <div class="ng-gallery-grid">
+          <div class="ng-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Obsidian Noir" /></div>
+          <div class="ng-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Dekorasi Emas dan Hitam Obsidian" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ng-section is-alt">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">Wedding Gift</p>
+          <h2 class="editable">With Love & Gratitude</h2>
+          <p class="editable">Your presence is the greatest gift we could ask for. Should you wish to send a token of appreciation:</p>
+        </div>
+
+        <div class="ng-gift-grid">
+          <article class="ng-gift-card">
+            <div class="ng-gift-seal" aria-hidden="true">AM</div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>0358 9912 4401</code>
+            <p class="editable ng-muted">a.n. Adrian Mahesa Kusuma</p>
+            <button type="button" class="ng-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="ng-gift-card">
+            <div class="ng-gift-seal" aria-hidden="true">VA</div>
+            <h3 class="editable">Bank Permata</h3>
+            <code class="editable" data-copy-target>4120 7788 5320</code>
+            <p class="editable ng-muted">a.n. Vania Aurelia Halim</p>
+            <button type="button" class="ng-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ng-section">
+      <div class="ng-inner ng-reveal">
+        <div class="ng-heading">
+          <p class="ng-eyebrow editable">RSVP & Wishes</p>
+          <h2 class="editable">Confirm Your Presence</h2>
+          <p class="editable">Kindly respond before 1 May 2027 and share your warm wishes for our journey.</p>
+        </div>
+
+        <div class="ng-card ng-rsvp-wrap">
+          <div class="ng-rsvp-summary" id="ng-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ng-rsvp-form" class="ng-rsvp-form" novalidate>
+            <div class="ng-field">
+              <label for="ng-guest-input">Nama Lengkap</label>
+              <input id="ng-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ng-field-row">
+              <div class="ng-field">
+                <label for="ng-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ng-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ng-field">
+                <label for="ng-count-input">Jumlah Tamu</label>
+                <input id="ng-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ng-field">
+              <label for="ng-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ng-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="ng-btn-primary ng-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ng-rsvp-list" class="ng-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ng-section ng-footer is-alt">
+      <div class="ng-inner ng-reveal">
+        <p class="ng-footer-title editable">With Deepest Appreciation</p>
+        <p class="ng-footer-text editable">Thank you for being part of our story and celebrating this milestone evening with us.</p>
+        <a
+          class="ng-btn-primary"
+          href="https://wa.me/6281199887766?text=Hello%2C%20I%20would%20like%20to%20confirm%20my%20attendance%20for%20Adrian%20%26%20Vania"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ng-footer-names editable">Adrian & Vania</strong>
+        <p class="ng-footer-families editable">The Kusuma Family & The Halim Family</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ng-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Piano Romantis">
+    <span class="ng-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ng-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ng-lightbox" class="ng-lightbox">
+    <button type="button" id="ng-lightbox-close" class="ng-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ng-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ng-toast" class="ng-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
