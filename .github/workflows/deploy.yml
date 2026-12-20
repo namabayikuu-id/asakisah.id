@@ -1,0 +1,26 @@
+name: Deploy production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Deploy on server
+        env:
+          DEPLOY_KEY: ${{ secrets.ASAKISAH_DEPLOY_KEY }}
+        run: |
+          set -eu
+          test -n "$DEPLOY_KEY"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' 'asakisah.id ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF36h/XH55DN1TDmzVi2BT6YcsXsSeYl4YHWbZMtl1a5' > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15 ubuntu@asakisah.id
