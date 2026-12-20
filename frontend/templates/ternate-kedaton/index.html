@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a2b45" />
+  <meta name="description" content="Undangan pernikahan adat Ternate bernuansa biru safir (#1a2b45) dan emas (#e8c468) dengan inspirasi Kedaton Kesultanan Ternate, motif rempah & brokat kerajaan, tipografi Cinzel, Cormorant Garamond, dan Manrope, peta lokasi, RSVP, dan amplop digital." />
+  <title>Ternate Kedaton Sultan · Undangan Pernikahan Adat Ternate</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-07" />
+</head>
+<body class="tk-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="tk-particles" class="tk-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="tk-cover" class="tk-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="tk-hangings" aria-hidden="true">
+      <div class="tk-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e8c468" stroke-width="2"/>
+      <path d="M24 44C24 32 40 24 40 24C40 24 56 32 56 44V62C56 70 40 78 40 78C40 78 24 70 24 62V44Z" fill="#1a2b45" stroke="#e8c468" stroke-width="1.6"/>
+      <path d="M32 47C32 40 40 35 40 35C40 35 48 40 48 47V58C48 63 40 67 40 67C40 67 32 63 32 58V47Z" fill="rgba(232,196,104,0.2)" stroke="#f9e3a4" stroke-width="1.2"/>
+      <circle cx="40" cy="51" r="3.5" fill="#f9e3a4"/>
+      <line x1="40" y1="78" x2="40" y2="132" stroke="#e8c468" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+    </svg></div>
+      <div class="tk-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e8c468" stroke-width="2"/>
+      <path d="M24 44C24 32 40 24 40 24C40 24 56 32 56 44V62C56 70 40 78 40 78C40 78 24 70 24 62V44Z" fill="#1a2b45" stroke="#e8c468" stroke-width="1.6"/>
+      <path d="M32 47C32 40 40 35 40 35C40 35 48 40 48 47V58C48 63 40 67 40 67C40 67 32 63 32 58V47Z" fill="rgba(232,196,104,0.2)" stroke="#f9e3a4" stroke-width="1.2"/>
+      <circle cx="40" cy="51" r="3.5" fill="#f9e3a4"/>
+      <line x1="40" y1="78" x2="40" y2="132" stroke="#e8c468" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+    </svg></div>
+    </div>
+
+    <div class="tk-cover-card">
+      <div class="tk-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e8c468" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M18 42V30C18 22 32 14 32 14C32 14 46 22 46 30V42H18Z" fill="rgba(232,196,104,0.18)" stroke="#f9e3a4" stroke-width="1.5"/>
+      <circle cx="32" cy="30" r="4" fill="#e8c468"/>
+      <line x1="16" y1="46" x2="48" y2="46" stroke="#e8c468" stroke-width="1.8"/>
+    </svg></div>
+      <p class="tk-cover-sub">Assalamu'alaikum · Moloku Kie Raha</p>
+      <p class="tk-cover-kicker">Walimatul Ursy · Adat Kedaton Ternate</p>
+      <h2 class="tk-cover-names">Farhan & Nadira</h2>
+      <p class="tk-cover-date">Sabtu, 7 Oktober 2028 · Kota Ternate</p>
+      <div class="tk-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="tk-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="tk-section tk-hero">
+      <div class="tk-hangings" aria-hidden="true">
+        <div class="tk-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e8c468" stroke-width="2"/>
+      <path d="M24 44C24 32 40 24 40 24C40 24 56 32 56 44V62C56 70 40 78 40 78C40 78 24 70 24 62V44Z" fill="#1a2b45" stroke="#e8c468" stroke-width="1.6"/>
+      <path d="M32 47C32 40 40 35 40 35C40 35 48 40 48 47V58C48 63 40 67 40 67C40 67 32 63 32 58V47Z" fill="rgba(232,196,104,0.2)" stroke="#f9e3a4" stroke-width="1.2"/>
+      <circle cx="40" cy="51" r="3.5" fill="#f9e3a4"/>
+      <line x1="40" y1="78" x2="40" y2="132" stroke="#e8c468" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+    </svg></div>
+        <div class="tk-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e8c468" stroke-width="2"/>
+      <path d="M24 44C24 32 40 24 40 24C40 24 56 32 56 44V62C56 70 40 78 40 78C40 78 24 70 24 62V44Z" fill="#1a2b45" stroke="#e8c468" stroke-width="1.6"/>
+      <path d="M32 47C32 40 40 35 40 35C40 35 48 40 48 47V58C48 63 40 67 40 67C40 67 32 63 32 58V47Z" fill="rgba(232,196,104,0.2)" stroke="#f9e3a4" stroke-width="1.2"/>
+      <circle cx="40" cy="51" r="3.5" fill="#f9e3a4"/>
+      <line x1="40" y1="78" x2="40" y2="132" stroke="#e8c468" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e8c468" stroke-width="1.1"/>
+    </svg></div>
+      </div>
+
+      <div class="tk-inner">
+        <div class="tk-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="86" y2="22" stroke="#e8c468" stroke-width="1.3"/>
+      <line x1="154" y1="22" x2="224" y2="22" stroke="#e8c468" stroke-width="1.3"/>
+      <path d="M98 30C106 14 114 10 120 10C126 10 134 14 142 30H98Z" fill="rgba(232,196,104,0.18)" stroke="#f9e3a4" stroke-width="1.5"/>
+      <circle cx="120" cy="22" r="3.5" fill="#e8c468"/>
+    </svg></div>
+        <div class="tk-hero-crest editable">Kedaton Kesultanan · Motif Rempah · Brokat Biru Emas</div>
+        <p class="tk-hero-eyebrow editable">Undangan Pernikahan Adat Maluku Utara</p>
+        <h1 class="editable">Farhan & Nadira</h1>
+        <p class="tk-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT serta menjunjung tinggi tradisi Adat Se Atorang Kesultanan Ternate, kami mengundang Bapak/Ibu/Saudara/i menghadiri Akad Nikah dan Resepsi kami.</p>
+        <p class="tk-hero-greet" id="tk-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="tk-hero-date editable">Sabtu, 7 Oktober 2028 · Kota Ternate</div>
+
+        <div class="tk-countdown" data-countdown-date="2028-10-07T09:00:00+09:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="tk-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="tk-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="tk-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="tk-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="tk-section is-alt">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-card tk-quote-box">
+          <p class="tk-quote-motif editable">Marasai Se Ngolo · Adat Se Atorang</p>
+          <p class="tk-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup agar kamu cenderung dan merasa tenteram kepadanya, serta dijadikan-Nya kasih dan sayang di antara kamu.”</p>
+          <p class="tk-quote-source editable">QS. Ar-Rum: 21 · Khazanah Kesultanan Ternate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="tk-section">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Kedua Mempelai · Brokat Safir Emas</p>
+          <h2 class="editable">Pertemuan Dua Hati di Negeri Rempah</h2>
+          <p class="editable">Dengan penuh rasa syukur dan doa restu keluarga besar, kami memperkenalkan kedua mempelai terkasih.</p>
+        </div>
+
+        <div class="tk-couple-grid">
+          <article class="tk-card tk-profile">
+            <div class="tk-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Ternate" />
+            </div>
+            <p class="tk-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Farhan Sultan Alkatiri, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Syarif Alkatiri & Ibu Hj. Aminah Bahmid</p>
+            <p class="tk-profile-origin editable">Ternate Tengah · Maluku Utara</p>
+          </article>
+
+          <article class="tk-card tk-profile">
+            <div class="tk-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Ternate" />
+            </div>
+            <p class="tk-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadira Safira Iskandar, S.E.</h3>
+            <p class="editable">Putri bungsu dari Bapak H. Abdullah Iskandar & Ibu Hj. Rukmini Djaafar</p>
+            <p class="tk-profile-origin editable">Soa Sio · Kota Ternate, Maluku Utara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="tk-section is-alt">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Tata Upacara · Adat Ternate</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi kemuliaan dan keberkahan bagi kami.</p>
+        </div>
+
+        <div class="tk-events-grid">
+
+          <article class="tk-card tk-event-card">
+            <span class="tk-event-badge editable">Adat Ternate</span>
+            <h3 class="editable">Rorasa & Malam Barinai</h3>
+            <p class="tk-event-date editable">Jumat, 6 Oktober 2028</p>
+            <p class="editable">19.30 – 21.30 WIT</p>
+            <p class="editable tk-muted">Kedaton Keluarga Besar Soa Sio, Ternate</p>
+          </article>
+
+          <article class="tk-card tk-event-card">
+            <span class="tk-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Penuh Berkah</h3>
+            <p class="tk-event-date editable">Sabtu, 7 Oktober 2028</p>
+            <p class="editable">09.00 – 11.00 WIT</p>
+            <p class="editable tk-muted">Masjid Raya Al-Munawwar, Kota Ternate</p>
+          </article>
+
+          <article class="tk-card tk-event-card">
+            <span class="tk-event-badge editable">Resepsi</span>
+            <h3 class="editable">Jamuan Kedaton Biru-Emas</h3>
+            <p class="tk-event-date editable">Sabtu, 7 Oktober 2028</p>
+            <p class="editable">19.00 – 22.00 WIT</p>
+            <p class="editable tk-muted">Bela Hotel Grand Ballroom Ternate · Busana Brokat / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="tk-section">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Lokasi Acara · Kota Ternate</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Masjid Raya Al-Munawwar & Bela Hotel Ballroom</p>
+        </div>
+
+        <div class="tk-card tk-map-card">
+          <div class="tk-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Ternate Kedaton Sultan"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=0.7893,127.3820&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="tk-map-address editable">Jl. Sultan Khairun, Soa Sio, Kec. Ternate Utara, Kota Ternate, Maluku Utara 97723</p>
+          <a
+            class="tk-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=0.7893,127.3820"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="tk-section is-alt">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Dari Kaki Gamalama ke Pelaminan</h2>
+          <p class="editable">Dipersatukan oleh takdir, doa keluarga, dan keindahan tradisi Moloku Kie Raha.</p>
+        </div>
+
+        <div class="tk-timeline">
+
+          <article class="tk-card tk-story-item">
+            <div class="tk-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kaki Gunung Gamalama</h3>
+              <p class="editable">Berkenalan dalam simposium sejarah rempah cengkeh dan pala di pelataran Benteng Oranje.</p>
+            </div>
+          </article>
+
+          <article class="tk-card tk-story-item">
+            <div class="tk-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Khitbah & Adat Se Atorang</h3>
+              <p class="editable">Dua keluarga besar bersilaturahmi penuh hormat mengikat janji pernikahan sesuai tradisi Kesultanan.</p>
+            </div>
+          </article>
+
+          <article class="tk-card tk-story-item">
+            <div class="tk-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Resepsi Kedaton Sultan</h3>
+              <p class="editable">Mengenakan busana brokat biru safir berbenang emas menyatukan doa restu dua keluarga.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="tk-section">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Galeri · Brokat Safir & Rempah Emas</p>
+          <h2 class="editable">Kemegahan Kedaton Ternate</h2>
+          <p class="editable">Biru safir laut Maluku dan emas rempah melambangkan keteduhan jiwa, keluhuran adab, dan kesetiaan abadi.</p>
+        </div>
+
+        <div class="tk-gallery-grid">
+          <div class="tk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Ternate Kedaton Sultan" /></div>
+          <div class="tk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Ternate Kedaton Sultan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="tk-section is-alt">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="tk-gift-grid">
+
+          <article class="tk-gift-card">
+            <div class="tk-gift-seal" aria-hidden="true">FA</div>
+            <h3 class="editable">Bank BSI</h3>
+            <code class="editable" data-copy-target>7198 4402 18</code>
+            <p class="editable tk-muted">a.n. Farhan Sultan Alkatiri</p>
+            <button type="button" class="tk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="tk-gift-card">
+            <div class="tk-gift-seal" aria-hidden="true">NI</div>
+            <h3 class="editable">Bank Maluku Malut</h3>
+            <code class="editable" data-copy-target>0601 0294 8815 2</code>
+            <p class="editable tk-muted">a.n. Nadira Safira Iskandar</p>
+            <button type="button" class="tk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="tk-section">
+      <div class="tk-inner tk-reveal">
+        <div class="tk-heading">
+          <p class="tk-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="tk-card tk-rsvp-wrap">
+          <div class="tk-rsvp-summary" id="tk-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="tk-rsvp-form" class="tk-rsvp-form" novalidate>
+            <div class="tk-field">
+              <label for="tk-guest-input">Nama Lengkap</label>
+              <input id="tk-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="tk-field-row">
+              <div class="tk-field">
+                <label for="tk-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="tk-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="tk-field">
+                <label for="tk-count-input">Jumlah Tamu</label>
+                <input id="tk-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="tk-field">
+              <label for="tk-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="tk-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="tk-btn-primary tk-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="tk-rsvp-list" class="tk-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="tk-section tk-footer is-alt">
+      <div class="tk-inner tk-reveal">
+        <p class="tk-footer-title editable">Jazakumullahu Khairan · Terima Kasih</p>
+        <p class="tk-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih sebesar-besarnya. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="tk-btn-primary"
+          href="https://wa.me/6281240001840?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Farhan%20%26%20Nadira"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="tk-footer-names editable">Farhan & Nadira</strong>
+        <p class="tk-footer-families editable">Keluarga Besar H. Syarif Alkatiri & Keluarga Besar H. Abdullah Iskandar</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="tk-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Rempah Kesultanan Ternate">
+    <span class="tk-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="tk-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="tk-lightbox" class="tk-lightbox">
+    <button type="button" id="tk-lightbox-close" class="tk-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="tk-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="tk-toast" class="tk-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-07"></script>
+  <script src="editor.js?v=20261220-07"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

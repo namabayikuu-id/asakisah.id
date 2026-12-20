@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#362112" />
+  <meta name="description" content="Undangan pernikahan adat Kudus bernuansa kayu jati gelap (#362112) dan emas ukiran (#dfba68) dengan inspirasi Menara Kudus, ukiran Gebyok Kudus, dan batik pesisir klasik, tipografi Cormorant Garamond dan Manrope, peta lokasi, RSVP, dan amplop digital." />
+  <title>Kudus Gebyok Pesisir · Undangan Pernikahan Adat Kudus</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-07" />
+</head>
+<body class="kg-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="kg-particles" class="kg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="kg-cover" class="kg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="kg-hangings" aria-hidden="true">
+      <div class="kg-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#dfba68" stroke-width="2"/>
+      <polygon points="28,24 52,24 56,36 24,36" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <rect x="28" y="36" width="24" height="22" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <path d="M36 58V44C36 41 44 41 44 44V58" fill="rgba(223,186,104,0.22)" stroke="#f4dca0" stroke-width="1.2"/>
+      <polygon points="22,58 58,58 54,72 26,72" fill="rgba(223,186,104,0.18)" stroke="#dfba68" stroke-width="1.4"/>
+      <line x1="40" y1="72" x2="40" y2="132" stroke="#dfba68" stroke-width="1.5"/>
+      <line x1="33" y1="88" x2="33" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+      <line x1="47" y1="88" x2="47" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+    </svg></div>
+      <div class="kg-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#dfba68" stroke-width="2"/>
+      <polygon points="28,24 52,24 56,36 24,36" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <rect x="28" y="36" width="24" height="22" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <path d="M36 58V44C36 41 44 41 44 44V58" fill="rgba(223,186,104,0.22)" stroke="#f4dca0" stroke-width="1.2"/>
+      <polygon points="22,58 58,58 54,72 26,72" fill="rgba(223,186,104,0.18)" stroke="#dfba68" stroke-width="1.4"/>
+      <line x1="40" y1="72" x2="40" y2="132" stroke="#dfba68" stroke-width="1.5"/>
+      <line x1="33" y1="88" x2="33" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+      <line x1="47" y1="88" x2="47" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+    </svg></div>
+    </div>
+
+    <div class="kg-cover-card">
+      <div class="kg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="44" height="44" rx="10" fill="rgba(223,186,104,0.1)" stroke="#dfba68" stroke-width="1.5"/>
+      <path d="M22 48V26L32 14L42 26V48" fill="none" stroke="#f4dca0" stroke-width="1.5"/>
+      <path d="M28 48V34C28 31 36 31 36 34V48" fill="rgba(223,186,104,0.24)" stroke="#dfba68" stroke-width="1.3"/>
+      <line x1="16" y1="48" x2="48" y2="48" stroke="#dfba68" stroke-width="1.6"/>
+    </svg></div>
+      <p class="kg-cover-sub">Assalamu'alaikum · Kota Menara</p>
+      <p class="kg-cover-kicker">Walimatul Ursy · Gebyok & Batik Kudusan</p>
+      <h2 class="kg-cover-names">Hafidz & Nabila</h2>
+      <p class="kg-cover-date">Minggu, 19 November 2028 · Kabupaten Kudus</p>
+      <div class="kg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="kg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="kg-section kg-hero">
+      <div class="kg-hangings" aria-hidden="true">
+        <div class="kg-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#dfba68" stroke-width="2"/>
+      <polygon points="28,24 52,24 56,36 24,36" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <rect x="28" y="36" width="24" height="22" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <path d="M36 58V44C36 41 44 41 44 44V58" fill="rgba(223,186,104,0.22)" stroke="#f4dca0" stroke-width="1.2"/>
+      <polygon points="22,58 58,58 54,72 26,72" fill="rgba(223,186,104,0.18)" stroke="#dfba68" stroke-width="1.4"/>
+      <line x1="40" y1="72" x2="40" y2="132" stroke="#dfba68" stroke-width="1.5"/>
+      <line x1="33" y1="88" x2="33" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+      <line x1="47" y1="88" x2="47" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+    </svg></div>
+        <div class="kg-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#dfba68" stroke-width="2"/>
+      <polygon points="28,24 52,24 56,36 24,36" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <rect x="28" y="36" width="24" height="22" fill="#362112" stroke="#dfba68" stroke-width="1.5"/>
+      <path d="M36 58V44C36 41 44 41 44 44V58" fill="rgba(223,186,104,0.22)" stroke="#f4dca0" stroke-width="1.2"/>
+      <polygon points="22,58 58,58 54,72 26,72" fill="rgba(223,186,104,0.18)" stroke="#dfba68" stroke-width="1.4"/>
+      <line x1="40" y1="72" x2="40" y2="132" stroke="#dfba68" stroke-width="1.5"/>
+      <line x1="33" y1="88" x2="33" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+      <line x1="47" y1="88" x2="47" y2="116" stroke="#dfba68" stroke-width="1.1"/>
+    </svg></div>
+      </div>
+
+      <div class="kg-inner">
+        <div class="kg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="88" y2="22" stroke="#dfba68" stroke-width="1.3"/>
+      <line x1="152" y1="22" x2="224" y2="22" stroke="#dfba68" stroke-width="1.3"/>
+      <rect x="102" y="12" width="36" height="20" rx="4" fill="rgba(223,186,104,0.15)" stroke="#f4dca0" stroke-width="1.4"/>
+      <path d="M114 32V21C114 17 126 17 126 21V32" fill="rgba(223,186,104,0.3)" stroke="#dfba68" stroke-width="1.2"/>
+    </svg></div>
+        <div class="kg-hero-crest editable">Menara Kudus · Ukiran Gebyok · Batik Pesisir</div>
+        <p class="kg-hero-eyebrow editable">Undangan Pernikahan Adat Pesisir Jawa</p>
+        <h1 class="editable">Hafidz & Nabila</h1>
+        <p class="kg-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT serta mengharap doa restu Bapak/Ibu/Saudara/i, kami bermaksud menyelenggarakan Akad Nikah dan Walimatul Ursy pernikahan putra-putri kami.</p>
+        <p class="kg-hero-greet" id="kg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="kg-hero-date editable">Minggu, 19 November 2028 · Kabupaten Kudus</div>
+
+        <div class="kg-countdown" data-countdown-date="2028-11-19T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="kg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="kg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="kg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="kg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="kg-section is-alt">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-card kg-quote-box">
+          <p class="kg-quote-motif editable">Gusjigang · Bagus, Ngaji, lan Dagang</p>
+          <p class="kg-quote-text editable">“Semoga Allah memberkahi kalian berdua dalam kebaikan dan menghimpun kalian dalam rumah tangga yang sakinah, mawaddah, wa rahmah sepanjang waktu.”</p>
+          <p class="kg-quote-source editable">Doa Keberkahan Walimah · Kearifan Luhur Kudus</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="kg-section">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Kedua Mempelai · Kudus Kulon & Gebog</p>
+          <h2 class="editable">Pertemuan Dua Hati di Pelataran Menara</h2>
+          <p class="editable">Dengan penuh rasa syukur dan doa restu keluarga besar, kami memperkenalkan kedua mempelai terkasih.</p>
+        </div>
+
+        <div class="kg-couple-grid">
+          <article class="kg-card kg-profile">
+            <div class="kg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Kudus" />
+            </div>
+            <p class="kg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Hafidz Maulana Hakim, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Ahmad Hakim & Ibu Hj. Khadijah Rahmawati</p>
+            <p class="kg-profile-origin editable">Kudus Kulon · Kabupaten Kudus, Jawa Tengah</p>
+          </article>
+
+          <article class="kg-card kg-profile">
+            <div class="kg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Kudus" />
+            </div>
+            <p class="kg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nabila Putri Az-Zahra, S.Psi.</h3>
+            <p class="editable">Putri bungsu dari Bapak H. Lukman Fauzi & Ibu Hj. Siti Mariam</p>
+            <p class="kg-profile-origin editable">Gebog · Kabupaten Kudus, Jawa Tengah</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="kg-section is-alt">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Tata Upacara · Pesisir Kudus</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi keberkahan tersendiri bagi keluarga besar kami.</p>
+        </div>
+
+        <div class="kg-events-grid">
+
+          <article class="kg-card kg-event-card">
+            <span class="kg-event-badge editable">Adat Pesisir</span>
+            <h3 class="editable">Pengajian & Siraman Gebyok</h3>
+            <p class="kg-event-date editable">Sabtu, 18 November 2028</p>
+            <p class="editable">13.30 – 16.30 WIB</p>
+            <p class="editable kg-muted">Joglo Ukiran Kudus Kulon, Kudus</p>
+          </article>
+
+          <article class="kg-card kg-event-card">
+            <span class="kg-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Penuh Khidmat</h3>
+            <p class="kg-event-date editable">Minggu, 19 November 2028</p>
+            <p class="editable">08.00 – 10.00 WIB</p>
+            <p class="editable kg-muted">Masjid Menara Kudus (Al-Aqsha), Kauman</p>
+          </article>
+
+          <article class="kg-card kg-event-card">
+            <span class="kg-event-badge editable">Resepsi</span>
+            <h3 class="editable">Walimatul Ursy Gebyok Pesisir</h3>
+            <p class="kg-event-date editable">Minggu, 19 November 2028</p>
+            <p class="editable">11.30 – 15.00 WIB</p>
+            <p class="editable kg-muted">Griptha Hotel Grand Ballroom Kudus · Batik Kudusan / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="kg-section">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Lokasi Acara · Kabupaten Kudus</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Masjid Menara Kudus & Griptha Hotel Ballroom</p>
+        </div>
+
+        <div class="kg-card kg-map-card">
+          <div class="kg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Kudus Gebyok Pesisir"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8042,110.8325&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="kg-map-address editable">Jl. Menara No. 1, Pejaten, Kauman, Kec. Kota Kudus, Jawa Tengah 59315</p>
+          <a
+            class="kg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8042,110.8325"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="kg-section is-alt">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Kisah Kasih di Kota Kretek</h2>
+          <p class="editable">Dipersatukan oleh takdir, doa para sesepuh, dan kelembutan tradisi pesisir.</p>
+        </div>
+
+        <div class="kg-timeline">
+
+          <article class="kg-card kg-story-item">
+            <div class="kg-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Pelataran Menara Kudus</h3>
+              <p class="editable">Berawal dari silaturahmi komunitas literasi dan pelestarian ukiran gebyok klasik Kudusan.</p>
+            </div>
+          </article>
+
+          <article class="kg-card kg-story-item">
+            <div class="kg-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Khitbah & Syukuran Keluarga</h3>
+              <p class="editable">Doa restu para sesepuh dan kedua orang tua mengiringi langkah kami menuju pernikahan.</p>
+            </div>
+          </article>
+
+          <article class="kg-card kg-story-item">
+            <div class="kg-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Resepsi Gebyok Pesisir</h3>
+              <p class="editable">Mengukir awal perjalanan rumah tangga di bawah naungan keindahan adat pesisir yang hangat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="kg-section">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Galeri · Ukiran Jati & Batik Pesisir</p>
+          <h2 class="editable">Keanggunan Gebyok Kudus</h2>
+          <p class="editable">Kehangatan kayu jati berukir dan kilau emas melambangkan keteguhan hati serta keharmonisan rumah tangga.</p>
+        </div>
+
+        <div class="kg-gallery-grid">
+          <div class="kg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Kudus Gebyok Pesisir" /></div>
+          <div class="kg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Kudus Gebyok Pesisir" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="kg-section is-alt">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="kg-gift-grid">
+
+          <article class="kg-gift-card">
+            <div class="kg-gift-seal" aria-hidden="true">HM</div>
+            <h3 class="editable">Bank Jateng</h3>
+            <code class="editable" data-copy-target>2014 0883 2195</code>
+            <p class="editable kg-muted">a.n. Hafidz Maulana Hakim</p>
+            <button type="button" class="kg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="kg-gift-card">
+            <div class="kg-gift-seal" aria-hidden="true">NP</div>
+            <h3 class="editable">Bank BSI</h3>
+            <code class="editable" data-copy-target>7204 8819 34</code>
+            <p class="editable kg-muted">a.n. Nabila Putri Az-Zahra</p>
+            <button type="button" class="kg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="kg-section">
+      <div class="kg-inner kg-reveal">
+        <div class="kg-heading">
+          <p class="kg-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="kg-card kg-rsvp-wrap">
+          <div class="kg-rsvp-summary" id="kg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="kg-rsvp-form" class="kg-rsvp-form" novalidate>
+            <div class="kg-field">
+              <label for="kg-guest-input">Nama Lengkap</label>
+              <input id="kg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="kg-field-row">
+              <div class="kg-field">
+                <label for="kg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="kg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="kg-field">
+                <label for="kg-count-input">Jumlah Tamu</label>
+                <input id="kg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="kg-field">
+              <label for="kg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="kg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="kg-btn-primary kg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="kg-rsvp-list" class="kg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="kg-section kg-footer is-alt">
+      <div class="kg-inner kg-reveal">
+        <p class="kg-footer-title editable">Matur Nuwun & Barakallahu Fiikum</p>
+        <p class="kg-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih sebesar-besarnya. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="kg-btn-primary"
+          href="https://wa.me/6281228001843?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Hafidz%20%26%20Nabila"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="kg-footer-names editable">Hafidz & Nabila</strong>
+        <p class="kg-footer-families editable">Keluarga Besar H. Ahmad Hakim & Keluarga Besar H. Lukman Fauzi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="kg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Klasik Pesisir Kudus">
+    <span class="kg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="kg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="kg-lightbox" class="kg-lightbox">
+    <button type="button" id="kg-lightbox-close" class="kg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="kg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="kg-toast" class="kg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-07"></script>
+  <script src="editor.js?v=20261220-07"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
