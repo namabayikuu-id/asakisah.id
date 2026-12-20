@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#47161e" />
+  <title>Bengkulu Kain Besurek · Undangan Pernikahan Adat Bengkulu</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-06" />
+</head>
+<body class="bb-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="bb-particles" class="bb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bb-cover" class="bb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bb-hangings" aria-hidden="true">
+      <div class="bb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e6be6c" stroke-width="2.2"/>
+      <circle cx="40" cy="52" r="20" fill="#47161e" stroke="#e6be6c" stroke-width="1.8"/>
+      <circle cx="40" cy="52" r="8" fill="#e6be6c"/>
+      <circle cx="40" cy="39" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="40" cy="65" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="27" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="53" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <line x1="40" y1="72" x2="40" y2="128" stroke="#e6be6c" stroke-width="1.5"/>
+    </svg></div>
+      <div class="bb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e6be6c" stroke-width="2.2"/>
+      <circle cx="40" cy="52" r="20" fill="#47161e" stroke="#e6be6c" stroke-width="1.8"/>
+      <circle cx="40" cy="52" r="8" fill="#e6be6c"/>
+      <circle cx="40" cy="39" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="40" cy="65" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="27" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="53" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <line x1="40" y1="72" x2="40" y2="128" stroke="#e6be6c" stroke-width="1.5"/>
+    </svg></div>
+    </div>
+
+    <div class="bb-cover-card">
+      <div class="bb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e6be6c" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <circle cx="32" cy="20" r="7" fill="rgba(230,190,108,0.2)" stroke="#f8e2b2" stroke-width="1.5"/>
+      <circle cx="32" cy="44" r="7" fill="rgba(230,190,108,0.2)" stroke="#f8e2b2" stroke-width="1.5"/>
+      <circle cx="20" cy="32" r="7" fill="rgba(230,190,108,0.2)" stroke="#f8e2b2" stroke-width="1.5"/>
+      <circle cx="44" cy="32" r="7" fill="rgba(230,190,108,0.2)" stroke="#f8e2b2" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="6" fill="#e6be6c"/>
+    </svg></div>
+      <p class="bb-cover-sub">Assalamu'alaikum · Sekundang Setungguan</p>
+      <p class="bb-cover-kicker">Walimatul Ursy · Adat Kain Besurek</p>
+      <h2 class="bb-cover-names">Farhan & Dinda</h2>
+      <p class="bb-cover-date">Sabtu, 24 Juni 2028 · Kota Bengkulu</p>
+      <div class="bb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bb-section bb-hero">
+      <div class="bb-hangings" aria-hidden="true">
+        <div class="bb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e6be6c" stroke-width="2.2"/>
+      <circle cx="40" cy="52" r="20" fill="#47161e" stroke="#e6be6c" stroke-width="1.8"/>
+      <circle cx="40" cy="52" r="8" fill="#e6be6c"/>
+      <circle cx="40" cy="39" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="40" cy="65" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="27" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="53" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <line x1="40" y1="72" x2="40" y2="128" stroke="#e6be6c" stroke-width="1.5"/>
+    </svg></div>
+        <div class="bb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e6be6c" stroke-width="2.2"/>
+      <circle cx="40" cy="52" r="20" fill="#47161e" stroke="#e6be6c" stroke-width="1.8"/>
+      <circle cx="40" cy="52" r="8" fill="#e6be6c"/>
+      <circle cx="40" cy="39" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="40" cy="65" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="27" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <circle cx="53" cy="52" r="5" fill="#f8e2b2" opacity="0.8"/>
+      <line x1="40" y1="72" x2="40" y2="128" stroke="#e6be6c" stroke-width="1.5"/>
+    </svg></div>
+      </div>
+
+      <div class="bb-inner">
+        <div class="bb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="86" y2="22" stroke="#e6be6c" stroke-width="1.3"/>
+      <line x1="154" y1="22" x2="224" y2="22" stroke="#e6be6c" stroke-width="1.3"/>
+      <circle cx="120" cy="22" r="10" stroke="#f8e2b2" stroke-width="1.5" fill="rgba(230,190,108,0.18)"/>
+      <circle cx="120" cy="22" r="3.5" fill="#e6be6c"/>
+      <circle cx="102" cy="22" r="3" fill="#e6be6c"/>
+      <circle cx="138" cy="22" r="3" fill="#e6be6c"/>
+    </svg></div>
+        <div class="bb-hero-crest editable">Kain Besurek · Bunga Rafflesia · Bumi Rafflesia</div>
+        <p class="bb-hero-eyebrow editable">Undangan Pernikahan Adat Bengkulu</p>
+        <h1 class="editable">Farhan & Dinda</h1>
+        <p class="bb-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri Akad Nikah dan Resepsi Pernikahan kami dalam nuansa adat Bengkulu.</p>
+        <p class="bb-hero-greet" id="bb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bb-hero-date editable">Sabtu, 24 Juni 2028 · Kota Bengkulu</div>
+
+        <div class="bb-countdown" data-countdown-date="2028-06-24T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bb-section is-alt">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-card bb-quote-box">
+          <p class="bb-quote-motif editable">Sekundang Setungguan Seio Sekato</p>
+          <p class="bb-quote-arabic editable" dir="rtl" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+          <p class="bb-quote-text editable">“Maha Suci Allah yang telah menciptakan pasangan-pasangan semuanya, baik dari apa yang ditumbuhkan oleh bumi dan dari diri mereka sendiri maupun dari apa yang tidak mereka ketahui.”</p>
+          <p class="bb-quote-source editable">QS. Yasin: 36 · Warisan Luhur Bengkulu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="bb-section">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Kedua Mempelai · Putra & Putri</p>
+          <h2 class="editable">Dua Hati dalam Doa & Restu</h2>
+          <p class="editable">Dengan memohon keberkahan-Nya, kedua keluarga besar dengan penuh syukur memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="bb-couple-grid">
+          <article class="bb-card bb-profile">
+            <div class="bb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Bengkulu" />
+            </div>
+            <p class="bb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Muhammad Farhan Saputra, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Herman Saputra & Ibu Hj. Rosdiana</p>
+            <p class="bb-profile-origin editable">Ratu Samban · Kota Bengkulu</p>
+          </article>
+
+          <article class="bb-card bb-profile">
+            <div class="bb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Bengkulu" />
+            </div>
+            <p class="bb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Dinda Kartika Sari, S.Keb.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Suryadi & Ibu Hj. Ratna Dewi</p>
+            <p class="bb-profile-origin editable">Curup · Rejang Lebong, Bengkulu</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bb-section is-alt">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Tata Upacara · Bumi Rafflesia</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah kado terindah bagi langkah awal kami.</p>
+        </div>
+
+        <div class="bb-events-grid">
+
+          <article class="bb-card bb-event-card">
+            <span class="bb-event-badge editable">Adat Bengkulu</span>
+            <h3 class="editable">Malam Bainai & Berasan</h3>
+            <p class="bb-event-date editable">Jumat, 23 Juni 2028</p>
+            <p class="editable">19.00 – 21.00 WIB</p>
+            <p class="editable bb-muted">Kediaman Mempelai Wanita, Curup</p>
+          </article>
+
+          <article class="bb-card bb-event-card">
+            <span class="bb-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Suci</h3>
+            <p class="bb-event-date editable">Sabtu, 24 Juni 2028</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable bb-muted">Masjid Raya Baitul Izzah, Bengkulu</p>
+          </article>
+
+          <article class="bb-card bb-event-card">
+            <span class="bb-event-badge editable">Resepsi</span>
+            <h3 class="editable">Walimah Kain Besurek</h3>
+            <p class="bb-event-date editable">Sabtu, 24 Juni 2028</p>
+            <p class="editable">11.00 – 15.00 WIB</p>
+            <p class="editable bb-muted">Grage Hotel Horizon · Batik Besurek / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bb-section">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Lokasi Acara · Kota Bengkulu</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Masjid Raya Baitul Izzah & Grage Hotel Horizon</p>
+        </div>
+
+        <div class="bb-card bb-map-card">
+          <div class="bb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Bengkulu Kain Besurek"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-3.7873,102.2521&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bb-map-address editable">Jl. Nala No. 142, Pantai Panjang, Kec. Ratu Samban, Kota Bengkulu 38223</p>
+          <a
+            class="bb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-3.7873,102.2521"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="bb-section is-alt">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Bersemi di Pesisir Pantai Panjang</h2>
+          <p class="editable">Terukir indah dengan doa, keikhlasan, dan saling menguatkan dalam setiap musim.</p>
+        </div>
+
+        <div class="bb-timeline">
+
+          <article class="bb-card bb-story-item">
+            <div class="bb-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kota Bengkulu</h3>
+              <p class="editable">Berawal dari kolaborasi komunitas literasi dan pameran Kain Besurek di Pantai Panjang.</p>
+            </div>
+          </article>
+
+          <article class="bb-card bb-story-item">
+            <div class="bb-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Berasan & Lamaran Keluarga</h3>
+              <p class="editable">Silaturahmi dua keluarga di sejuknya kota Curup membawa restu dan kepastian.</p>
+            </div>
+          </article>
+
+          <article class="bb-card bb-story-item">
+            <div class="bb-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Resepsi Suci</h3>
+              <p class="editable">Memulai lembaran rumah tangga baru yang diridhoi Allah SWT.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bb-section">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Galeri · Bunga Rafflesia Emas</p>
+          <h2 class="editable">Keanggunan Kain Besurek</h2>
+          <p class="editable">Sentuhan burgundy hangat dan sulaman emas yang memancarkan keagungan tradisi.</p>
+        </div>
+
+        <div class="bb-gallery-grid">
+          <div class="bb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Bengkulu Kain Besurek" /></div>
+          <div class="bb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Bengkulu Kain Besurek" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bb-section is-alt">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="bb-gift-grid">
+
+          <article class="bb-gift-card">
+            <div class="bb-gift-seal" aria-hidden="true">FS</div>
+            <h3 class="editable">Bank Bengkulu</h3>
+            <code class="editable" data-copy-target>0010 2154 8832 0</code>
+            <p class="editable bb-muted">a.n. Muhammad Farhan Saputra</p>
+            <button type="button" class="bb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="bb-gift-card">
+            <div class="bb-gift-seal" aria-hidden="true">DK</div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7198 4412 6053</code>
+            <p class="editable bb-muted">a.n. Dinda Kartika Sari</p>
+            <button type="button" class="bb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bb-section">
+      <div class="bb-inner bb-reveal">
+        <div class="bb-heading">
+          <p class="bb-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bb-card bb-rsvp-wrap">
+          <div class="bb-rsvp-summary" id="bb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bb-rsvp-form" class="bb-rsvp-form" novalidate>
+            <div class="bb-field">
+              <label for="bb-guest-input">Nama Lengkap</label>
+              <input id="bb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bb-field-row">
+              <div class="bb-field">
+                <label for="bb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bb-field">
+                <label for="bb-count-input">Jumlah Tamu</label>
+                <input id="bb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bb-field">
+              <label for="bb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="bb-btn-primary bb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bb-rsvp-list" class="bb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bb-section bb-footer is-alt">
+      <div class="bb-inner bb-reveal">
+        <p class="bb-footer-title editable">Terima Kasih & Wassalamu'alaikum</p>
+        <p class="bb-footer-text editable">Atas kehadiran serta doa restu yang tulus, kami mengucapkan terima kasih sebesar-besarnya. Semoga Allah SWT membalas segala kebaikan Bapak/Ibu/Saudara/i.</p>
+        <a
+          class="bb-btn-primary"
+          href="https://wa.me/6281273002406?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Farhan%20%26%20Dinda"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bb-footer-names editable">Farhan & Dinda</strong>
+        <p class="bb-footer-families editable">Keluarga Besar H. Herman Saputra & Keluarga Besar H. Suryadi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud & Syahdu Bengkulu">
+    <span class="bb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bb-lightbox" class="bb-lightbox">
+    <button type="button" id="bb-lightbox-close" class="bb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bb-toast" class="bb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-06"></script>
+  <script src="editor.js?v=20261220-06"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

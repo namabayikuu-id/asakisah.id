@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b1414" />
+  <title>Madura Batik Gentongan · Undangan Pernikahan Adat Madura</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-06" />
+</head>
+<body class="mb-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="mb-particles" class="mb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mb-cover" class="mb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mb-hangings" aria-hidden="true">
+      <div class="mb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c068" stroke-width="2.2"/>
+      <path d="M40 28C54 36 58 58 40 76C22 58 26 36 40 28Z" fill="#6b1414" stroke="#e8c068" stroke-width="1.8"/>
+      <path d="M40 38C48 44 49 56 40 66C31 56 32 44 40 38Z" fill="#e8c068" opacity="0.88"/>
+      <circle cx="40" cy="84" r="5" fill="#f9e3a8"/>
+      <line x1="40" y1="89" x2="40" y2="132" stroke="#e8c068" stroke-width="1.6"/>
+      <line x1="32" y1="98" x2="32" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+      <line x1="48" y1="98" x2="48" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+    </svg></div>
+      <div class="mb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c068" stroke-width="2.2"/>
+      <path d="M40 28C54 36 58 58 40 76C22 58 26 36 40 28Z" fill="#6b1414" stroke="#e8c068" stroke-width="1.8"/>
+      <path d="M40 38C48 44 49 56 40 66C31 56 32 44 40 38Z" fill="#e8c068" opacity="0.88"/>
+      <circle cx="40" cy="84" r="5" fill="#f9e3a8"/>
+      <line x1="40" y1="89" x2="40" y2="132" stroke="#e8c068" stroke-width="1.6"/>
+      <line x1="32" y1="98" x2="32" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+      <line x1="48" y1="98" x2="48" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="mb-cover-card">
+      <div class="mb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e8c068" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M32 13C40 22 44 30 32 46C20 30 24 22 32 13Z" fill="rgba(232,192,104,0.2)" stroke="#f9e3a8" stroke-width="1.7"/>
+      <path d="M18 32C24 28 28 28 32 34C36 28 40 28 46 32C40 36 36 38 32 46C28 38 24 36 18 32Z" stroke="#e8c068" stroke-width="1.4" fill="rgba(232,192,104,0.14)"/>
+      <circle cx="32" cy="31" r="2.6" fill="#f9e3a8"/>
+    </svg></div>
+      <p class="mb-cover-sub">Assalamu'alaikum · Bhâjâr Ka Bhângsa</p>
+      <p class="mb-cover-kicker">Walimatul Ursy · Adat Keraton Sumenep</p>
+      <h2 class="mb-cover-names">Arya & Nurul</h2>
+      <p class="mb-cover-date">Sabtu, 18 Maret 2028 · Sumenep, Madura</p>
+      <div class="mb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mb-section mb-hero">
+      <div class="mb-hangings" aria-hidden="true">
+        <div class="mb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c068" stroke-width="2.2"/>
+      <path d="M40 28C54 36 58 58 40 76C22 58 26 36 40 28Z" fill="#6b1414" stroke="#e8c068" stroke-width="1.8"/>
+      <path d="M40 38C48 44 49 56 40 66C31 56 32 44 40 38Z" fill="#e8c068" opacity="0.88"/>
+      <circle cx="40" cy="84" r="5" fill="#f9e3a8"/>
+      <line x1="40" y1="89" x2="40" y2="132" stroke="#e8c068" stroke-width="1.6"/>
+      <line x1="32" y1="98" x2="32" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+      <line x1="48" y1="98" x2="48" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+    </svg></div>
+        <div class="mb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c068" stroke-width="2.2"/>
+      <path d="M40 28C54 36 58 58 40 76C22 58 26 36 40 28Z" fill="#6b1414" stroke="#e8c068" stroke-width="1.8"/>
+      <path d="M40 38C48 44 49 56 40 66C31 56 32 44 40 38Z" fill="#e8c068" opacity="0.88"/>
+      <circle cx="40" cy="84" r="5" fill="#f9e3a8"/>
+      <line x1="40" y1="89" x2="40" y2="132" stroke="#e8c068" stroke-width="1.6"/>
+      <line x1="32" y1="98" x2="32" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+      <line x1="48" y1="98" x2="48" y2="118" stroke="#e8c068" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="mb-inner">
+        <div class="mb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="84" y2="22" stroke="#e8c068" stroke-width="1.3"/>
+      <line x1="156" y1="22" x2="224" y2="22" stroke="#e8c068" stroke-width="1.3"/>
+      <path d="M96 22C106 10 114 14 120 22C126 14 134 10 144 22C134 34 126 30 120 22C114 30 106 34 96 22Z" stroke="#f9e3a8" stroke-width="1.6" fill="rgba(232,192,104,0.2)"/>
+      <circle cx="120" cy="22" r="3" fill="#e8c068"/>
+    </svg></div>
+        <div class="mb-hero-crest editable">Batik Gentongan · Pesa'an & Kebaya Rancongan</div>
+        <p class="mb-hero-eyebrow editable">Undangan Pernikahan Adat Madura</p>
+        <h1 class="editable">Arya & Nurul</h1>
+        <p class="mb-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT serta menjunjung tinggi kehangatan adat Madura, kami mengundang Bapak/Ibu/Saudara/i menghadiri Akad Nikah dan Resepsi Pernikahan kami.</p>
+        <p class="mb-hero-greet" id="mb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mb-hero-date editable">Sabtu, 18 Maret 2028 · Sumenep, Madura</div>
+
+        <div class="mb-countdown" data-countdown-date="2028-03-18T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-card mb-quote-box">
+          <p class="mb-quote-motif editable">Abhântal Ombâ' Asapo' Angèn</p>
+          <p class="mb-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, serta dijadikan-Nya rasa kasih dan sayang.”</p>
+          <p class="mb-quote-source editable">QS. Ar-Rum: 21 · Kearifan Luhur Madura</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Kedua Mempelai · Potra & Potre</p>
+          <h2 class="editable">Dua Jiwa dalam Ikatan Mulia</h2>
+          <p class="editable">Dengan ridho Allah SWT dan restu kedua keluarga besar, kami memperkenalkan kedua mempelai yang akan melangkah menuju mahligai rumah tangga.</p>
+        </div>
+
+        <div class="mb-couple-grid">
+          <article class="mb-card mb-profile">
+            <div class="mb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Madura" />
+            </div>
+            <p class="mb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raden Bagus Arya Wijaya, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Ahmad Wijaya & Ibu Hj. Rahmawati</p>
+            <p class="mb-profile-origin editable">Sumenep · Pulau Garam, Madura</p>
+          </article>
+
+          <article class="mb-card mb-profile">
+            <div class="mb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Madura" />
+            </div>
+            <p class="mb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Siti Nurul Hidayah, S.Pd.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Mohammad Hasan & Ibu Hj. Sulistiani</p>
+            <p class="mb-profile-origin editable">Tanjung Bumi · Bangkalan, Madura</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Tata Upacara · Adat Madura</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan untaian doa restu Bapak/Ibu/Saudara/i menjadi keberkahan terindah bagi kedua keluarga.</p>
+        </div>
+
+        <div class="mb-events-grid">
+
+          <article class="mb-card mb-event-card">
+            <span class="mb-event-badge editable">Adat Madura</span>
+            <h3 class="editable">Seserahan & Nyarong</h3>
+            <p class="mb-event-date editable">Jumat, 17 Maret 2028</p>
+            <p class="editable">15.00 – 17.30 WIB</p>
+            <p class="editable mb-muted">Kediaman Mempelai Wanita, Tanjung Bumi</p>
+          </article>
+
+          <article class="mb-card mb-event-card">
+            <span class="mb-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Suci</h3>
+            <p class="mb-event-date editable">Sabtu, 18 Maret 2028</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable mb-muted">Masjid Jamik Sumenep</p>
+          </article>
+
+          <article class="mb-card mb-event-card">
+            <span class="mb-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Agung Gentongan</h3>
+            <p class="mb-event-date editable">Sabtu, 18 Maret 2028</p>
+            <p class="editable">12.00 – 16.00 WIB</p>
+            <p class="editable mb-muted">Pendopo Agung Keraton Sumenep · Batik Madura</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Lokasi Acara · Kabupaten Sumenep</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Pendopo Agung Keraton Sumenep & Masjid Jamik</p>
+        </div>
+
+        <div class="mb-card mb-map-card">
+          <div class="mb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Madura Batik Gentongan"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.0079,113.8617&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mb-map-address editable">Jl. Dr. Sutomo No. 6, Pajagalan, Kec. Kota Sumenep, Kabupaten Sumenep, Jawa Timur 69416</p>
+          <a
+            class="mb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.0079,113.8617"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Dari Jembatan Suramadu ke Pelaminan</h2>
+          <p class="editable">Merajut kisah dengan kesabaran, rasa hormat kepada orang tua, dan ketulusan hati.</p>
+        </div>
+
+        <div class="mb-timeline">
+
+          <article class="mb-card mb-story-item">
+            <div class="mb-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Pameran Batik Tanjung Bumi</h3>
+              <p class="editable">Berawal dari kecintaan yang sama pada filosofi warna merah Gentongan yang direndam berbulan-bulan.</p>
+            </div>
+          </article>
+
+          <article class="mb-card mb-story-item">
+            <div class="mb-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Pinangan Keluarga Besar</h3>
+              <p class="editable">Rombongan keluarga Sumenep bersilaturahmi ke Bangkalan menyampaikan niat baik dalam hangatnya tradisi.</p>
+            </div>
+          </article>
+
+          <article class="mb-card mb-story-item">
+            <div class="mb-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Menuju Sakinah Mawaddah Warahmah</h3>
+              <p class="editable">Mengikat janji suci pernikahan di bawah atap ukir Pendopo Agung Sumenep.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Galeri · Pesona Pulau Garam</p>
+          <h2 class="editable">Kilau Merah Gentongan</h2>
+          <p class="editable">Perpaduan berani merah marun dan emas klasik yang melambangkan keteguhan cinta.</p>
+        </div>
+
+        <div class="mb-gallery-grid">
+          <div class="mb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Madura Batik Gentongan" /></div>
+          <div class="mb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Madura Batik Gentongan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="mb-gift-grid">
+
+          <article class="mb-gift-card">
+            <div class="mb-gift-seal" aria-hidden="true">AW</div>
+            <h3 class="editable">Bank Jatim</h3>
+            <code class="editable" data-copy-target>0052 4481 9032 1</code>
+            <p class="editable mb-muted">a.n. Raden Bagus Arya Wijaya</p>
+            <button type="button" class="mb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="mb-gift-card">
+            <div class="mb-gift-seal" aria-hidden="true">NH</div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0094 0105 7821 504</code>
+            <p class="editable mb-muted">a.n. Siti Nurul Hidayah</p>
+            <button type="button" class="mb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mb-card mb-rsvp-wrap">
+          <div class="mb-rsvp-summary" id="mb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mb-rsvp-form" class="mb-rsvp-form" novalidate>
+            <div class="mb-field">
+              <label for="mb-guest-input">Nama Lengkap</label>
+              <input id="mb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mb-field-row">
+              <div class="mb-field">
+                <label for="mb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mb-field">
+                <label for="mb-count-input">Jumlah Tamu</label>
+                <input id="mb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mb-field">
+              <label for="mb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mb-btn-primary mb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mb-rsvp-list" class="mb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mb-section mb-footer is-alt">
+      <div class="mb-inner mb-reveal">
+        <p class="mb-footer-title editable">Matur Sakalangkong</p>
+        <p class="mb-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="mb-btn-primary"
+          href="https://wa.me/6281234008821?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Arya%20%26%20Nurul"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mb-footer-names editable">Arya & Nurul</strong>
+        <p class="mb-footer-families editable">Keluarga Besar H. Ahmad Wijaya & Keluarga Besar H. Mohammad Hasan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Klasik Madura & Gamelan">
+    <span class="mb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mb-lightbox" class="mb-lightbox">
+    <button type="button" id="mb-lightbox-close" class="mb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mb-toast" class="mb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-06"></script>
+  <script src="editor.js?v=20261220-06"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
