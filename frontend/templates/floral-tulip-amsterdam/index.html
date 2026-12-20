@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5e2c3e" />
+  <meta name="description" content="Undangan pernikahan Floral Tulip Garden bernuansa berry burgundy (#5e2c3e) dan pastel blush tulip (#f0c4c8) dengan motif buket tulip musim semi romantis dan pita sutra." />
+  <title>Floral Tulip Garden · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-24" />
+</head>
+<body class="fta-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fta-particles" class="fta-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fta-cover" class="fta-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fta-hangings" aria-hidden="true">
+      <div class="fta-hanging"><svg viewBox="0 0 80 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 Q38 40 40 94" stroke="#f0c4c8" stroke-width="1.5"/>
+      <path d="M30 82 Q40 76 50 82" stroke="#5e2c3e" stroke-width="1.3" fill="none"/>
+      <path d="M40 94 C31 94 27 108 32 124 C36 130 44 130 48 124 C53 108 49 94 40 94 Z" fill="rgba(240,196,200,0.82)" stroke="#5e2c3e" stroke-width="1.1"/>
+      <path d="M40 98 C37 106 37 116 40 124 C43 116 43 106 40 98 Z" fill="rgba(94,44,62,0.22)"/>
+      <path d="M34 126 Q26 142 29 156" stroke="#f0c4c8" stroke-width="1.3"/>
+      <path d="M46 126 Q54 142 51 156" stroke="#f0c4c8" stroke-width="1.3"/>
+    </svg></div>
+      <div class="fta-hanging is-right"><svg viewBox="0 0 80 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 Q38 40 40 94" stroke="#f0c4c8" stroke-width="1.5"/>
+      <path d="M30 82 Q40 76 50 82" stroke="#5e2c3e" stroke-width="1.3" fill="none"/>
+      <path d="M40 94 C31 94 27 108 32 124 C36 130 44 130 48 124 C53 108 49 94 40 94 Z" fill="rgba(240,196,200,0.82)" stroke="#5e2c3e" stroke-width="1.1"/>
+      <path d="M40 98 C37 106 37 116 40 124 C43 116 43 106 40 98 Z" fill="rgba(94,44,62,0.22)"/>
+      <path d="M34 126 Q26 142 29 156" stroke="#f0c4c8" stroke-width="1.3"/>
+      <path d="M46 126 Q54 142 51 156" stroke="#f0c4c8" stroke-width="1.3"/>
+    </svg></div>
+    </div>
+    <div class="fta-cover-card">
+      <div class="fta-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="32" rx="21" ry="24" stroke="#5e2c3e" stroke-width="1.2" fill="rgba(240,196,200,0.22)"/>
+      <path d="M32 45 V28" stroke="#5e2c3e" stroke-width="1.3"/>
+      <path d="M24 27 C24 19 28 16 32 22 C36 16 40 19 40 27 C40 32 36 35 32 35 C28 35 24 32 24 27 Z" fill="#f0c4c8" stroke="#5e2c3e" stroke-width="1.1"/>
+      <path d="M26 42 Q32 38 38 42" stroke="#8b4259" stroke-width="1.1" fill="none"/>
+    </svg></div>
+      <p class="fta-cover-sub">Springtime Love Celebration</p>
+      <p class="fta-cover-kicker">The Floral Wedding · Tulip Garden</p>
+      <h2 class="fta-cover-names">Reza & Clarissa</h2>
+      <p class="fta-cover-date">Sabtu, 27 Januari 2029 · Bandung Barat</p>
+      <div class="fta-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fta-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fta-section fta-hero">
+      <div class="fta-hangings" aria-hidden="true">
+        <div class="fta-hanging"><svg viewBox="0 0 80 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 Q38 40 40 94" stroke="#f0c4c8" stroke-width="1.5"/>
+      <path d="M30 82 Q40 76 50 82" stroke="#5e2c3e" stroke-width="1.3" fill="none"/>
+      <path d="M40 94 C31 94 27 108 32 124 C36 130 44 130 48 124 C53 108 49 94 40 94 Z" fill="rgba(240,196,200,0.82)" stroke="#5e2c3e" stroke-width="1.1"/>
+      <path d="M40 98 C37 106 37 116 40 124 C43 116 43 106 40 98 Z" fill="rgba(94,44,62,0.22)"/>
+      <path d="M34 126 Q26 142 29 156" stroke="#f0c4c8" stroke-width="1.3"/>
+      <path d="M46 126 Q54 142 51 156" stroke="#f0c4c8" stroke-width="1.3"/>
+    </svg></div>
+        <div class="fta-hanging is-right"><svg viewBox="0 0 80 182" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 Q38 40 40 94" stroke="#f0c4c8" stroke-width="1.5"/>
+      <path d="M30 82 Q40 76 50 82" stroke="#5e2c3e" stroke-width="1.3" fill="none"/>
+      <path d="M40 94 C31 94 27 108 32 124 C36 130 44 130 48 124 C53 108 49 94 40 94 Z" fill="rgba(240,196,200,0.82)" stroke="#5e2c3e" stroke-width="1.1"/>
+      <path d="M40 98 C37 106 37 116 40 124 C43 116 43 106 40 98 Z" fill="rgba(94,44,62,0.22)"/>
+      <path d="M34 126 Q26 142 29 156" stroke="#f0c4c8" stroke-width="1.3"/>
+      <path d="M46 126 Q54 142 51 156" stroke="#f0c4c8" stroke-width="1.3"/>
+    </svg></div>
+      </div>
+      <div class="fta-inner fta-hero-panel">
+        <div class="fta-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="26" x2="90" y2="26" stroke="#f0c4c8" stroke-width="1.4"/>
+      <line x1="150" y1="26" x2="224" y2="26" stroke="#f0c4c8" stroke-width="1.4"/>
+      <path d="M110 26 C110 18 115 14 120 20 C125 14 130 18 130 26 C130 32 125 34 120 34 C115 34 110 32 110 26 Z" fill="rgba(240,196,200,0.72)" stroke="#5e2c3e" stroke-width="1"/>
+      <circle cx="80" cy="26" r="2.6" fill="#5e2c3e"/>
+      <circle cx="160" cy="26" r="2.6" fill="#5e2c3e"/>
+    </svg></div>
+        <div class="fta-hero-crest editable">Buket Tulip Pastel · Kebun Musim Semi · Pita Sutra</div>
+        <p class="fta-hero-eyebrow editable">Undangan Pernikahan Musim Semi</p>
+        <h1 class="editable">Reza & Clarissa</h1>
+        <p class="fta-hero-intro editable">Dengan sukacita dan kehangatan hati, kami mengundang Bapak/Ibu/Saudara/i untuk turut merayakan awal perjalanan cinta kami di tengah mekarnya kebun tulip Lembang.</p>
+        <p class="fta-hero-greet" id="fta-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fta-hero-date editable">Sabtu, 27 Januari 2029 · Bandung Barat</div>
+
+        <div class="fta-countdown" data-countdown-date="2029-01-27T09:30:00+07:00" aria-label="Hitung mundur hari bahagia Reza & Clarissa">
+          <div class="fta-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fta-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fta-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fta-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fta-section is-alt">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-card fta-quote-box">
+          <p class="fta-quote-motif editable">Puisi Musim Semi · Mekar Bersama</p>
+          <p class="fta-quote-extra editable">Untaian Cinta</p>
+          <p class="fta-quote-text editable">“Bagai bunga tulip yang selalu mekar menyambut hangatnya cahaya musim semi, semoga cinta kami senantiasa bersemi lembut, tulus, dan penuh warna sepanjang waktu.”</p>
+          <p class="fta-quote-source editable">Reza & Clarissa · Lembang 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fta-section">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Reza & Clarissa</h2>
+          <p class="editable">Bersama doa restu kedua keluarga besar, kami siap mengukir lembaran kehidupan baru yang dipenuhi kasih sayang.</p>
+        </div>
+
+        <div class="fta-couple-grid">
+          <article class="fta-card fta-profile">
+            <div class="fta-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Tulip Garden" />
+            </div>
+            <p class="fta-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Reza Daniswara Pratama, S.E.</h3>
+            <p class="editable">Putra pertama dari Bpk. Hendro Daniswara & Ibu Maya Kusumawati</p>
+            <p class="fta-profile-origin editable">Dago Pakar · Kota Bandung</p>
+          </article>
+
+          <article class="fta-card fta-profile">
+            <div class="fta-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Tulip Garden" />
+            </div>
+            <p class="fta-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Clarissa Putri Maharani, S.Psi.</h3>
+            <p class="editable">Putri pertama dari Bpk. Antonius Wibowo & Ibu Yulianti Wijaya</p>
+            <p class="fta-profile-origin editable">Lembang · Bandung Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fta-section is-alt">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Rangkaian Acara · Spring Reception</p>
+          <h2 class="editable">Upacara Janji &amp; Resepsi Kebun</h2>
+          <p class="editable">Dress code: Nuansa pastel blush, burgundy lembut, krem gading, atau rosewood.</p>
+        </div>
+
+        <div class="fta-events-grid">
+          <article class="fta-card fta-event-card">
+            <span class="fta-event-badge editable">Ceremony</span>
+            <h3 class="editable">Ikrar Janji Suci</h3>
+            <p class="fta-event-date editable">Sabtu, 27 Januari 2029</p>
+            <p class="editable">09.30 – 11.00 WIB</p>
+            <p class="editable fta-muted">Chapel Taman Tulip, Lembang</p>
+          </article>
+          <article class="fta-card fta-event-card">
+            <span class="fta-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Spring Luncheon Reception</h3>
+            <p class="fta-event-date editable">Sabtu, 27 Januari 2029</p>
+            <p class="editable">11.30 – 13.30 WIB</p>
+            <p class="editable fta-muted">Paviliun Tulip · Bandung Barat</p>
+          </article>
+          <article class="fta-card fta-event-card">
+            <span class="fta-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Garden Tea & Toast</h3>
+            <p class="fta-event-date editable">Sabtu, 27 Januari 2029</p>
+            <p class="editable">14.00 – 16.00 WIB</p>
+            <p class="editable fta-muted">Paviliun Tulip · Bandung Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fta-section">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Lokasi Acara · Bandung Barat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Paviliun Tulip & Taman Musim Semi Lembang</p>
+        </div>
+
+        <div class="fta-card fta-map-card">
+          <div class="fta-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Tulip Garden"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8174,107.6186&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fta-map-address editable">Jl. Raya Tangkuban Parahu, Cikole, Kec. Lembang, Kab. Bandung Barat 40391</p>
+          <a
+            class="fta-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8174,107.6186"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fta-section is-alt">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Jejak Romansa · Pita Sutra</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dimulai dari buket tulip sederhana di penghujung hujan hingga janji setia yang mengikat hati kami.</p>
+        </div>
+
+        <div class="fta-timeline">
+          <article class="fta-card fta-story-item">
+            <div class="fta-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Buket Pertama</h3>
+              <p class="editable">Awal kisah manis saat kami menghadiri festival bunga dan menikmati kopi hangat bersama di Lembang.</p>
+            </div>
+          </article>
+          <article class="fta-card fta-story-item">
+            <div class="fta-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Pertunangan Keluarga</h3>
+              <p class="editable">Dua keluarga bersilaturahmi dengan penuh tawa dan memberikan restu terbaik.</p>
+            </div>
+          </article>
+          <article class="fta-card fta-story-item">
+            <div class="fta-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Perayaan Cinta</h3>
+              <p class="editable">Mengucapkan janji suci di hadapan sahabat dan keluarga di taman musim semi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fta-section">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Tulip Pastel & Pita Sutra</h2>
+          <p class="editable">Potret manis bernuansa merah berry elegan, kelopak tulip pastel, dan cahaya lembut.</p>
+        </div>
+
+        <div class="fta-gallery-grid">
+          <div class="fta-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Tulip Garden 1" /></div>
+          <div class="fta-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Tulip Garden 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fta-section is-alt">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fta-gift-grid">
+          <article class="fta-gift-card">
+            <div class="fta-gift-seal" aria-hidden="true"><span>RD</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7741 3029 8810</code>
+            <p class="editable fta-muted">a.n. Reza Daniswara Pratama</p>
+            <button type="button" class="fta-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fta-gift-card">
+            <div class="fta-gift-seal" aria-hidden="true"><span>CP</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1300 0482 1193 7</code>
+            <p class="editable fta-muted">a.n. Clarissa Putri Maharani</p>
+            <button type="button" class="fta-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fta-section">
+      <div class="fta-inner fta-reveal">
+        <div class="fta-heading">
+          <p class="fta-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fta-card fta-rsvp-wrap">
+          <div class="fta-rsvp-summary" id="fta-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fta-rsvp-form" class="fta-rsvp-form" novalidate>
+            <div class="fta-field">
+              <label for="fta-guest-input">Nama Lengkap</label>
+              <input id="fta-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fta-field-row">
+              <div class="fta-field">
+                <label for="fta-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fta-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fta-field">
+                <label for="fta-count-input">Jumlah Tamu</label>
+                <input id="fta-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fta-field">
+              <label for="fta-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fta-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Reza & Clarissa..." required></textarea>
+            </div>
+            <button type="submit" class="fta-btn-primary fta-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fta-rsvp-list" class="fta-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fta-section fta-footer is-alt">
+      <div class="fta-inner fta-reveal">
+        <p class="fta-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fta-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fta-btn-primary"
+          href="https://wa.me/6281266662029?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Reza%20%26%20Clarissa."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fta-footer-names editable">Reza & Clarissa</strong>
+        <p class="fta-footer-families editable">Keluarga Bpk. Hendro Daniswara & Keluarga Bpk. Antonius Wibowo</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fta-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Musim Semi Tulip">
+    <span class="fta-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fta-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fta-lightbox" class="fta-lightbox">
+    <button type="button" id="fta-lightbox-close" class="fta-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fta-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fta-toast" class="fta-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-24"></script>
+  <script src="editor.js?v=20261221-24"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

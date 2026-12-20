@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2f4538" />
+  <meta name="description" content="Undangan pernikahan Botanical Eucalyptus Mist bernuansa hijau hutan taman kaca (#2f4538) dan bingkai emas tipis (#d6c7a1) dengan aksen daun eucalyptus cat air lembut." />
+  <title>Botanical Eucalyptus Mist · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-24" />
+</head>
+<body class="bem-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="bem-particles" class="bem-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bem-cover" class="bem-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bem-hangings" aria-hidden="true">
+      <div class="bem-hanging"><svg viewBox="0 0 82 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 C35 38 48 80 39 148" stroke="#2f4538" stroke-width="1.3"/>
+      <ellipse cx="26" cy="30" rx="12" ry="8" transform="rotate(-22 26 30)" fill="rgba(77,107,89,0.44)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="52" cy="54" rx="12" ry="8" transform="rotate(24 52 54)" fill="rgba(126,158,136,0.48)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="28" cy="82" rx="11" ry="7.5" transform="rotate(-28 28 82)" fill="rgba(77,107,89,0.38)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <ellipse cx="50" cy="112" rx="10" ry="7" transform="rotate(20 50 112)" fill="rgba(126,158,136,0.42)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <circle cx="39" cy="152" r="3" fill="#d6c7a1"/>
+    </svg></div>
+      <div class="bem-hanging is-right"><svg viewBox="0 0 82 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 C35 38 48 80 39 148" stroke="#2f4538" stroke-width="1.3"/>
+      <ellipse cx="26" cy="30" rx="12" ry="8" transform="rotate(-22 26 30)" fill="rgba(77,107,89,0.44)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="52" cy="54" rx="12" ry="8" transform="rotate(24 52 54)" fill="rgba(126,158,136,0.48)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="28" cy="82" rx="11" ry="7.5" transform="rotate(-28 28 82)" fill="rgba(77,107,89,0.38)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <ellipse cx="50" cy="112" rx="10" ry="7" transform="rotate(20 50 112)" fill="rgba(126,158,136,0.42)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <circle cx="39" cy="152" r="3" fill="#d6c7a1"/>
+    </svg></div>
+    </div>
+    <div class="bem-cover-card">
+      <div class="bem-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="22" stroke="#d6c7a1" stroke-width="1.3"/>
+      <circle cx="32" cy="32" r="19" stroke="#2f4538" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+      <path d="M32 46 V18" stroke="#2f4538" stroke-width="1.2"/>
+      <ellipse cx="24" cy="34" rx="7" ry="4.5" transform="rotate(-25 24 34)" fill="rgba(77,107,89,0.40)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="40" cy="30" rx="7" ry="4.5" transform="rotate(25 40 30)" fill="rgba(126,158,136,0.46)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="32" cy="20" rx="4" ry="6" fill="rgba(214,199,161,0.48)" stroke="#2f4538" stroke-width="0.9"/>
+    </svg></div>
+      <p class="bem-cover-sub">With Love &amp; Gratitude</p>
+      <p class="bem-cover-kicker">Botanical Wedding · Eucalyptus Glasshouse</p>
+      <h2 class="bem-cover-names">Bintang & Kania</h2>
+      <p class="bem-cover-date">Sabtu, 13 Januari 2029 · Kota Bogor</p>
+      <div class="bem-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bem-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bem-section bem-hero">
+      <div class="bem-hangings" aria-hidden="true">
+        <div class="bem-hanging"><svg viewBox="0 0 82 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 C35 38 48 80 39 148" stroke="#2f4538" stroke-width="1.3"/>
+      <ellipse cx="26" cy="30" rx="12" ry="8" transform="rotate(-22 26 30)" fill="rgba(77,107,89,0.44)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="52" cy="54" rx="12" ry="8" transform="rotate(24 52 54)" fill="rgba(126,158,136,0.48)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="28" cy="82" rx="11" ry="7.5" transform="rotate(-28 28 82)" fill="rgba(77,107,89,0.38)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <ellipse cx="50" cy="112" rx="10" ry="7" transform="rotate(20 50 112)" fill="rgba(126,158,136,0.42)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <circle cx="39" cy="152" r="3" fill="#d6c7a1"/>
+    </svg></div>
+        <div class="bem-hanging is-right"><svg viewBox="0 0 82 178" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0 C35 38 48 80 39 148" stroke="#2f4538" stroke-width="1.3"/>
+      <ellipse cx="26" cy="30" rx="12" ry="8" transform="rotate(-22 26 30)" fill="rgba(77,107,89,0.44)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="52" cy="54" rx="12" ry="8" transform="rotate(24 52 54)" fill="rgba(126,158,136,0.48)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="28" cy="82" rx="11" ry="7.5" transform="rotate(-28 28 82)" fill="rgba(77,107,89,0.38)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <ellipse cx="50" cy="112" rx="10" ry="7" transform="rotate(20 50 112)" fill="rgba(126,158,136,0.42)" stroke="#d6c7a1" stroke-width="0.9"/>
+      <circle cx="39" cy="152" r="3" fill="#d6c7a1"/>
+    </svg></div>
+      </div>
+      <div class="bem-inner bem-hero-panel">
+        <div class="bem-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="21" x2="90" y2="21" stroke="#d6c7a1" stroke-width="1.2"/>
+      <line x1="150" y1="21" x2="224" y2="21" stroke="#d6c7a1" stroke-width="1.2"/>
+      <ellipse cx="107" cy="21" rx="9.5" ry="4.8" transform="rotate(-14 107 21)" fill="rgba(77,107,89,0.34)" stroke="#2f4538" stroke-width="0.9"/>
+      <ellipse cx="133" cy="21" rx="9.5" ry="4.8" transform="rotate(14 133 21)" fill="rgba(126,158,136,0.38)" stroke="#2f4538" stroke-width="0.9"/>
+      <circle cx="120" cy="21" r="2.6" fill="#d6c7a1" stroke="#2f4538" stroke-width="0.8"/>
+    </svg></div>
+        <div class="bem-hero-crest editable">Eucalyptus Mist · Taman Kaca Pagi · Bingkai Emas</div>
+        <p class="bem-hero-eyebrow editable">Undangan Pernikahan Taman Botani</p>
+        <h1 class="editable">Bintang & Kania</h1>
+        <p class="bem-hero-intro editable">Dengan penuh kebahagiaan dan rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir menjadi saksi janji suci kami di tengah teduhnya taman kaca Kebun Raya Bogor.</p>
+        <p class="bem-hero-greet" id="bem-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bem-hero-date editable">Sabtu, 13 Januari 2029 · Kota Bogor</div>
+
+        <div class="bem-countdown" data-countdown-date="2029-01-13T09:00:00+07:00" aria-label="Hitung mundur hari bahagia Bintang & Kania">
+          <div class="bem-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bem-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bem-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bem-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bem-section is-alt">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-card bem-quote-box">
+          <p class="bem-quote-motif editable">Filosofi Taman · Tumbuh dalam Teduh</p>
+          <p class="bem-quote-extra editable">Catatan Cinta</p>
+          <p class="bem-quote-text editable">“Seperti ranting eucalyptus yang tetap harum dan meneduhkan di tengah kabut pagi, semoga cinta kami senantiasa bertumbuh dalam kesetiaan, tawa, dan saling menjaga.”</p>
+          <p class="bem-quote-source editable">Bintang & Kania · Bogor 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="bem-section">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Bintang & Kania</h2>
+          <p class="editable">Dengan restu kedua orang tua serta orang-orang tercinta, kami mengikat janji untuk melangkah bersama menuju masa depan yang hangat.</p>
+        </div>
+
+        <div class="bem-couple-grid">
+          <article class="bem-card bem-profile">
+            <div class="bem-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Botanical Eucalyptus Mist" />
+            </div>
+            <p class="bem-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bintang Prakoso Wijaya, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bpk. Teguh Prakoso & Ibu Endang Lestari</p>
+            <p class="bem-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+
+          <article class="bem-card bem-profile">
+            <div class="bem-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Botanical Eucalyptus Mist" />
+            </div>
+            <p class="bem-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Kania Larasati Putri, S.I.Kom.</h3>
+            <p class="editable">Putri bungsu dari Bpk. Budi Santoso & Ibu Dewi Anggraini</p>
+            <p class="bem-profile-origin editable">Pajajaran · Kota Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bem-section is-alt">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Rangkaian Acara · Garden Party</p>
+          <h2 class="editable">Ikrar Janji &amp; Resepsi Taman</h2>
+          <p class="editable">Dress code: Nuansa hijau hutan, sage mist, krem linen, atau sentuhan emas lembut.</p>
+        </div>
+
+        <div class="bem-events-grid">
+          <article class="bem-card bem-event-card">
+            <span class="bem-event-badge editable">Ceremony</span>
+            <h3 class="editable">Ikrar Janji Suci</h3>
+            <p class="bem-event-date editable">Sabtu, 13 Januari 2029</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable bem-muted">Glasshouse Conservatory, Kebun Raya Bogor</p>
+          </article>
+          <article class="bem-card bem-event-card">
+            <span class="bem-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Garden Brunch Reception</h3>
+            <p class="bem-event-date editable">Sabtu, 13 Januari 2029</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable bem-muted">Eucalyptus Terrace · Kebun Raya Bogor</p>
+          </article>
+          <article class="bem-card bem-event-card">
+            <span class="bem-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Intimate Afternoon Toast</h3>
+            <p class="bem-event-date editable">Sabtu, 13 Januari 2029</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable bem-muted">Eucalyptus Terrace · Kebun Raya Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bem-section">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Lokasi Acara · Kota Bogor</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Conservatory Glasshouse · Kebun Raya Bogor</p>
+        </div>
+
+        <div class="bem-card bem-map-card">
+          <div class="bem-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Botanical Eucalyptus Mist"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.5976,106.7996&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bem-map-address editable">Jl. Ir. H. Juanda No. 13, Paledang, Kecamatan Bogor Tengah, Kota Bogor 16122</p>
+          <a
+            class="bem-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.5976,106.7996"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="bem-section is-alt">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Jejak Cinta · Taman Kaca</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari obrolan sore tentang desain lanskap hingga rencana masa depan di bawah atap yang sama.</p>
+        </div>
+
+        <div class="bem-timeline">
+          <article class="bem-card bem-story-item">
+            <div class="bem-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan di Pameran</h3>
+              <p class="editable">Saling menyapa untuk pertama kali pada pameran arsitektur hijau dan fotografi alam di Bogor.</p>
+            </div>
+          </article>
+          <article class="bem-card bem-story-item">
+            <div class="bem-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Hangat</h3>
+              <p class="editable">Momen sederhana penuh keharuan ketika dua keluarga bertemu dan merestui langkah kami.</p>
+            </div>
+          </article>
+          <article class="bem-card bem-story-item">
+            <div class="bem-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Janji Selamanya</h3>
+              <p class="editable">Merayakan babak baru kehidupan bersama seluruh keluarga besar dan sahabat tercinta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bem-section">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Eucalyptus & Kabut Pagi</h2>
+          <p class="editable">Keindahan botani cat air hijau lembut berpadu kehangatan bingkai emas tipis.</p>
+        </div>
+
+        <div class="bem-gallery-grid">
+          <div class="bem-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Botanical Eucalyptus Mist 1" /></div>
+          <div class="bem-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Botanical Eucalyptus Mist 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bem-section is-alt">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa dan kehadiran Anda adalah hadiah terbaik bagi kami. Apabila berkenan memberikan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="bem-gift-grid">
+          <article class="bem-gift-card">
+            <div class="bem-gift-seal" aria-hidden="true"><span>BP</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5271 8840 2913</code>
+            <p class="editable bem-muted">a.n. Bintang Prakoso Wijaya</p>
+            <button type="button" class="bem-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="bem-gift-card">
+            <div class="bem-gift-seal" aria-hidden="true"><span>KL</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1330 0912 6648 5</code>
+            <p class="editable bem-muted">a.n. Kania Larasati Putri</p>
+            <button type="button" class="bem-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bem-section">
+      <div class="bem-inner bem-reveal">
+        <div class="bem-heading">
+          <p class="bem-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bem-card bem-rsvp-wrap">
+          <div class="bem-rsvp-summary" id="bem-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bem-rsvp-form" class="bem-rsvp-form" novalidate>
+            <div class="bem-field">
+              <label for="bem-guest-input">Nama Lengkap</label>
+              <input id="bem-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bem-field-row">
+              <div class="bem-field">
+                <label for="bem-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bem-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bem-field">
+                <label for="bem-count-input">Jumlah Tamu</label>
+                <input id="bem-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bem-field">
+              <label for="bem-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bem-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Bintang & Kania..." required></textarea>
+            </div>
+            <button type="submit" class="bem-btn-primary bem-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bem-rsvp-list" class="bem-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bem-section bem-footer is-alt">
+      <div class="bem-inner bem-reveal">
+        <p class="bem-footer-title editable">Terima Kasih &amp; Salam Hangat</p>
+        <p class="bem-footer-text editable">Kehadiran serta untaian doa Bapak/Ibu/Saudara/i menjadikan perayaan cinta kami semakin bermakna.</p>
+        <a
+          class="bem-btn-primary"
+          href="https://wa.me/6281255552029?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Bintang%20%26%20Kania."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bem-footer-names editable">Bintang & Kania</strong>
+        <p class="bem-footer-families editable">Keluarga Bpk. Teguh Prakoso & Keluarga Bpk. Budi Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bem-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Botani Romantis">
+    <span class="bem-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bem-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bem-lightbox" class="bem-lightbox">
+    <button type="button" id="bem-lightbox-close" class="bem-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bem-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bem-toast" class="bem-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-24"></script>
+  <script src="editor.js?v=20261221-24"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

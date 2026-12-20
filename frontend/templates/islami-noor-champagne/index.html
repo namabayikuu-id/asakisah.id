@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5c4b3b" />
+  <meta name="description" content="Undangan pernikahan Islami Noor Champagne bernuansa perunggu hangat (#5c4b3b) dan cahaya sampanye (#f2dfc0) dengan kisi-kisi mashrabiya emas tipis yang mewah." />
+  <title>Islami Noor Champagne · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-24" />
+</head>
+<body class="inc-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="inc-particles" class="inc-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="inc-cover" class="inc-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="inc-hangings" aria-hidden="true">
+      <div class="inc-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,30 56,56 40,86 24,56" fill="rgba(45,35,26,0.78)" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,40 49,56 40,74 31,56" fill="rgba(242,223,192,0.26)" stroke="#f6e8cf" stroke-width="1"/>
+      <circle cx="40" cy="56" r="3.4" fill="#fff6e4"/>
+      <line x1="40" y1="86" x2="40" y2="162" stroke="#f2dfc0" stroke-width="1.1"/>
+      <rect x="35" y="162" width="10" height="10" transform="rotate(45 40 167)" fill="rgba(242,223,192,0.34)" stroke="#f2dfc0" stroke-width="1.1"/>
+    </svg></div>
+      <div class="inc-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,30 56,56 40,86 24,56" fill="rgba(45,35,26,0.78)" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,40 49,56 40,74 31,56" fill="rgba(242,223,192,0.26)" stroke="#f6e8cf" stroke-width="1"/>
+      <circle cx="40" cy="56" r="3.4" fill="#fff6e4"/>
+      <line x1="40" y1="86" x2="40" y2="162" stroke="#f2dfc0" stroke-width="1.1"/>
+      <rect x="35" y="162" width="10" height="10" transform="rotate(45 40 167)" fill="rgba(242,223,192,0.34)" stroke="#f2dfc0" stroke-width="1.1"/>
+    </svg></div>
+    </div>
+    <div class="inc-cover-card">
+      <div class="inc-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="17" y="17" width="30" height="30" stroke="#f2dfc0" stroke-width="1.3" fill="rgba(45,35,26,0.58)"/>
+      <rect x="17" y="17" width="30" height="30" transform="rotate(45 32 32)" stroke="#f6e8cf" stroke-width="1.3" fill="rgba(242,223,192,0.12)"/>
+      <circle cx="32" cy="32" r="9" stroke="#f2dfc0" stroke-width="1" stroke-dasharray="2 2"/>
+      <circle cx="32" cy="32" r="3.2" fill="#fff6e4"/>
+    </svg></div>
+      <p class="inc-cover-sub is-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="inc-cover-kicker">Walimatul Ursy · Kisi-Kisi Noor Champagne</p>
+      <h2 class="inc-cover-names">Haris & Nadia</h2>
+      <p class="inc-cover-date">Ahad, 19 November 2028 · Jakarta Pusat</p>
+      <div class="inc-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="inc-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="inc-section inc-hero">
+      <div class="inc-hangings" aria-hidden="true">
+        <div class="inc-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,30 56,56 40,86 24,56" fill="rgba(45,35,26,0.78)" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,40 49,56 40,74 31,56" fill="rgba(242,223,192,0.26)" stroke="#f6e8cf" stroke-width="1"/>
+      <circle cx="40" cy="56" r="3.4" fill="#fff6e4"/>
+      <line x1="40" y1="86" x2="40" y2="162" stroke="#f2dfc0" stroke-width="1.1"/>
+      <rect x="35" y="162" width="10" height="10" transform="rotate(45 40 167)" fill="rgba(242,223,192,0.34)" stroke="#f2dfc0" stroke-width="1.1"/>
+    </svg></div>
+        <div class="inc-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,30 56,56 40,86 24,56" fill="rgba(45,35,26,0.78)" stroke="#f2dfc0" stroke-width="1.4"/>
+      <polygon points="40,40 49,56 40,74 31,56" fill="rgba(242,223,192,0.26)" stroke="#f6e8cf" stroke-width="1"/>
+      <circle cx="40" cy="56" r="3.4" fill="#fff6e4"/>
+      <line x1="40" y1="86" x2="40" y2="162" stroke="#f2dfc0" stroke-width="1.1"/>
+      <rect x="35" y="162" width="10" height="10" transform="rotate(45 40 167)" fill="rgba(242,223,192,0.34)" stroke="#f2dfc0" stroke-width="1.1"/>
+    </svg></div>
+      </div>
+      <div class="inc-inner inc-hero-panel">
+        <div class="inc-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="26" x2="90" y2="26" stroke="#f2dfc0" stroke-width="1.1"/>
+      <line x1="150" y1="26" x2="224" y2="26" stroke="#f2dfc0" stroke-width="1.1"/>
+      <rect x="110" y="16" width="20" height="20" stroke="#f2dfc0" stroke-width="1.2" fill="rgba(242,223,192,0.12)"/>
+      <rect x="110" y="16" width="20" height="20" transform="rotate(45 120 26)" stroke="#f6e8cf" stroke-width="1.2" fill="none"/>
+      <circle cx="120" cy="26" r="2.6" fill="#fff6e4"/>
+      <circle cx="62" cy="26" r="2" fill="#f2dfc0"/>
+      <circle cx="178" cy="26" r="2" fill="#f2dfc0"/>
+    </svg></div>
+        <div class="inc-hero-crest is-arabic editable">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+        <p class="inc-hero-eyebrow editable">Undangan Pernikahan Islami · Cahaya Fajar Mashrabiya</p>
+        <h1 class="editable">Haris & Nadia</h1>
+        <p class="inc-hero-intro editable">Dengan mengharap limpahan berkah serta ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri akad nikah dan resepsi pernikahan putra-putri kami.</p>
+        <p class="inc-hero-greet" id="inc-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="inc-hero-date editable">Ahad, 19 November 2028 · Jakarta Pusat</div>
+
+        <div class="inc-countdown" data-countdown-date="2028-11-19T08:30:00+07:00" aria-label="Hitung mundur hari bahagia Haris & Nadia">
+          <div class="inc-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="inc-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="inc-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="inc-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="inc-section is-alt">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-card inc-quote-box">
+          <p class="inc-quote-motif is-arabic editable">رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا</p>
+          <p class="inc-quote-extra editable">QS. Al-Furqan · Ayat 74</p>
+          <p class="inc-quote-text editable">“Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan kami sebagai penyejuk hati kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.”</p>
+          <p class="inc-quote-source editable">Haris & Nadia · Jakarta 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="inc-section">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Haris & Nadia</h2>
+          <p class="editable">Bersama doa restu kedua orang tua, kami melangkah memasuki babak kehidupan baru penuh rasa syukur dan kehangatan.</p>
+        </div>
+
+        <div class="inc-couple-grid">
+          <article class="inc-card inc-profile">
+            <div class="inc-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Islami Noor Champagne" />
+            </div>
+            <p class="inc-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Haris Naufal Pratama, M.M.</h3>
+            <p class="editable">Putra pertama dari Bpk. H. Lukman Hakim & Ibu Hj. Maryam Susanti</p>
+            <p class="inc-profile-origin editable">Cempaka Putih · Jakarta Pusat</p>
+          </article>
+
+          <article class="inc-card inc-profile">
+            <div class="inc-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Islami Noor Champagne" />
+            </div>
+            <p class="inc-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadia Salsabila Azzam, S.Farm.</h3>
+            <p class="editable">Putri bungsu dari Bpk. H. Zainal Arifin & Ibu Hj. Khadijah Nur</p>
+            <p class="inc-profile-origin editable">Rawamangun · Jakarta Timur</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="inc-section is-alt">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Akad Nikah &amp; Resepsi</h2>
+          <p class="editable">Dress code: Busana bernuansa champagne, cokelat perunggu, mocca lembut, atau krem gading.</p>
+        </div>
+
+        <div class="inc-events-grid">
+          <article class="inc-card inc-event-card">
+            <span class="inc-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="inc-event-date editable">Ahad, 19 November 2028</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable inc-muted">Masjid Istiqlal · Ruang Utama</p>
+          </article>
+          <article class="inc-card inc-event-card">
+            <span class="inc-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Resepsi Siang</h3>
+            <p class="inc-event-date editable">Ahad, 19 November 2028</p>
+            <p class="editable">11.30 – 13.30 WIB</p>
+            <p class="editable inc-muted">Ballroom Noor Champagne · Jakarta Pusat</p>
+          </article>
+          <article class="inc-card inc-event-card">
+            <span class="inc-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Ramah Tamah Keluarga</h3>
+            <p class="inc-event-date editable">Ahad, 19 November 2028</p>
+            <p class="editable">14.00 – 16.00 WIB</p>
+            <p class="editable inc-muted">Ballroom Noor Champagne · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="inc-section">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Lokasi Acara · Jakarta Pusat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Masjid Istiqlal & Ballroom Noor Champagne</p>
+        </div>
+
+        <div class="inc-card inc-map-card">
+          <div class="inc-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Islami Noor Champagne"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1702,106.8314&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="inc-map-address editable">Jl. Taman Wijaya Kusuma, Pasar Baru, Kec. Sawah Besar, Kota Jakarta Pusat 10710</p>
+          <a
+            class="inc-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1702,106.8314"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="inc-section is-alt">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Jejak Langkah · Cahaya Fajar</p>
+          <h2 class="editable">Kisah Pertemuan Kami</h2>
+          <p class="editable">Bagai cahaya fajar yang menembus kisi-kisi emas, keyakinan tumbuh perlahan bersama doa yang tidak pernah putus.</p>
+        </div>
+
+        <div class="inc-timeline">
+          <article class="inc-card inc-story-item">
+            <div class="inc-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Dipertemukan oleh sahabat kuliah saat acara pengabdian masyarakat di Jakarta Pusat.</p>
+            </div>
+          </article>
+          <article class="inc-card inc-story-item">
+            <div class="inc-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Keluarga</h3>
+              <p class="editable">Dua keluarga bersatu menyepakati niat baik dalam hangatnya silaturahmi penuh syukur.</p>
+            </div>
+          </article>
+          <article class="inc-card inc-story-item">
+            <div class="inc-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Mengikat janji suci di hadapan Allah SWT untuk melangkah bersama sepanjang masa.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="inc-section">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Cahaya Champagne & Mashrabiya</h2>
+          <p class="editable">Momen istimewa dalam pendar emas fajar dan kehangatan palet perunggu klasik.</p>
+        </div>
+
+        <div class="inc-gallery-grid">
+          <div class="inc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Islami Noor Champagne 1" /></div>
+          <div class="inc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Islami Noor Champagne 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="inc-section is-alt">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu Anda sungguh berarti bagi kami. Jika berkenan mengirimkan tanda kasih secara digital, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="inc-gift-grid">
+          <article class="inc-gift-card">
+            <div class="inc-gift-seal" aria-hidden="true"><span>HN</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7150 8821 3049</code>
+            <p class="editable inc-muted">a.n. Haris Naufal Pratama</p>
+            <button type="button" class="inc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="inc-gift-card">
+            <div class="inc-gift-seal" aria-hidden="true"><span>NS</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1230 0764 5512 8</code>
+            <p class="editable inc-muted">a.n. Nadia Salsabila Azzam</p>
+            <button type="button" class="inc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="inc-section">
+      <div class="inc-inner inc-reveal">
+        <div class="inc-heading">
+          <p class="inc-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="inc-card inc-rsvp-wrap">
+          <div class="inc-rsvp-summary" id="inc-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="inc-rsvp-form" class="inc-rsvp-form" novalidate>
+            <div class="inc-field">
+              <label for="inc-guest-input">Nama Lengkap</label>
+              <input id="inc-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="inc-field-row">
+              <div class="inc-field">
+                <label for="inc-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="inc-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="inc-field">
+                <label for="inc-count-input">Jumlah Tamu</label>
+                <input id="inc-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="inc-field">
+              <label for="inc-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="inc-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Haris & Nadia..." required></textarea>
+            </div>
+            <button type="submit" class="inc-btn-primary inc-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="inc-rsvp-list" class="inc-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="inc-section inc-footer is-alt">
+      <div class="inc-inner inc-reveal">
+        <p class="inc-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="inc-footer-text editable">Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan jazakumullahu khairan katsiran.</p>
+        <a
+          class="inc-btn-primary"
+          href="https://wa.me/6281222222028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Haris%20%26%20Nadia."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="inc-footer-names editable">Haris & Nadia</strong>
+        <p class="inc-footer-families editable">Keluarga Bpk. H. Lukman Hakim & Keluarga Bpk. H. Zainal Arifin</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="inc-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud & Cahaya Fajar">
+    <span class="inc-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="inc-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="inc-lightbox" class="inc-lightbox">
+    <button type="button" id="inc-lightbox-close" class="inc-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="inc-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="inc-toast" class="inc-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-24"></script>
+  <script src="editor.js?v=20261221-24"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T20:02:21.538Z",
-    "last_batch_completed_at": "2026-12-20T20:05:41.848Z",
-    "next_eligible_at": "2026-12-21T02:02:21.538Z"
+    "last_batch_started_at": "2026-12-20T21:02:11.482Z",
+    "last_batch_completed_at": "2026-12-20T21:05:11.649Z",
+    "next_eligible_at": "2026-12-21T03:02:11.482Z"
   },
   "items": [
     {
@@ -1968,8 +1968,8 @@
       "font_pair": "Cormorant Garamond + Amiri + Manrope",
       "base_price": 170000,
       "motifs": "Bunga melati putih bersih, kubah kaca berkabut pagi, nuansa syari elegan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T21:05:11.605Z"
     },
     {
       "index": 141,
@@ -1982,8 +1982,8 @@
       "font_pair": "Playfair Display + Amiri + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Cahaya fajar champagne hangat, kisi-kisi mashrabiya emas tipis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T21:05:11.605Z"
     },
     {
       "index": 142,
@@ -1996,8 +1996,8 @@
       "font_pair": "Cormorant Garamond + Amiri + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Ukiran istana Alhambra bernuansa dusty rose lembut dan sampanye emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T21:05:11.605Z"
     },
     {
       "index": 143,
@@ -2010,8 +2010,8 @@
       "font_pair": "Cinzel + Amiri + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Marmer putih Mughal berukir bunga batu permata, taman refleksi air",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T21:05:11.605Z"
     },
     {
       "index": 144,
@@ -2024,8 +2024,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Daun eucalyptus cat air hijau lembut, kabut pagi taman kaca, bingkai emas tipis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T21:05:11.605Z"
     },
     {
       "index": 145,
@@ -2038,8 +2038,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Buket bunga tulip pastel mekar, kebun musim semi romantis, pita sutra",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T21:05:11.605Z"
     },
     {
       "index": 146,
