@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f4e5f" />
+  <meta name="description" content="Undangan pernikahan adat Peranakan Kebaya Encim bernuansa biru porselen Nyonya (#1f4e5f) dan merah muda bordir pastel (#e7a9a9) dengan motif keramik peony dan phoenix." />
+  <title>Peranakan Kebaya Encim · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-20" />
+</head>
+<body class="pke-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="pke-particles" class="pke-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/mandarin-guzheng.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="pke-cover" class="pke-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pke-hangings" aria-hidden="true">
+      <div class="pke-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e7a9a9" stroke-width="1.8"/>
+  <path d="M24 38 C24 28 56 28 56 38 L58 64 C58 76 22 76 22 64 Z" fill="rgba(31,78,95,0.85)" stroke="#e7a9a9" stroke-width="1.6"/>
+  <circle cx="40" cy="51" r="7" fill="rgba(231,169,169,0.3)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M30 74 H50" stroke="#f5cbcb" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="40" y1="74" x2="40" y2="122" stroke="#e7a9a9" stroke-width="1.5"/>
+  <circle cx="40" cy="130" r="8" fill="#1f4e5f" stroke="#e7a9a9" stroke-width="1.4"/>
+  <line x1="40" y1="138" x2="40" y2="168" stroke="#e7a9a9" stroke-width="1.4"/>
+  <path d="M31 168 H49 L45 192 L40 198 L35 192 Z" fill="#e7a9a9" fill-opacity="0.9"/>
+</svg></div>
+      <div class="pke-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e7a9a9" stroke-width="1.8"/>
+  <path d="M24 38 C24 28 56 28 56 38 L58 64 C58 76 22 76 22 64 Z" fill="rgba(31,78,95,0.85)" stroke="#e7a9a9" stroke-width="1.6"/>
+  <circle cx="40" cy="51" r="7" fill="rgba(231,169,169,0.3)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M30 74 H50" stroke="#f5cbcb" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="40" y1="74" x2="40" y2="122" stroke="#e7a9a9" stroke-width="1.5"/>
+  <circle cx="40" cy="130" r="8" fill="#1f4e5f" stroke="#e7a9a9" stroke-width="1.4"/>
+  <line x1="40" y1="138" x2="40" y2="168" stroke="#e7a9a9" stroke-width="1.4"/>
+  <path d="M31 168 H49 L45 192 L40 198 L35 192 Z" fill="#e7a9a9" fill-opacity="0.9"/>
+</svg></div>
+    </div>
+    <div class="pke-cover-card">
+      <div class="pke-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" stroke="#e7a9a9" stroke-width="1.4" fill="rgba(31,78,95,0.68)"/>
+  <path d="M32 14 C38 20 42 26 32 32 C22 26 26 20 32 14 Z" fill="rgba(231,169,169,0.35)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M50 32 C44 38 38 42 32 32 C38 22 44 26 50 32 Z" fill="rgba(231,169,169,0.35)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M32 50 C26 44 22 38 32 32 C42 38 38 44 32 50 Z" fill="rgba(231,169,169,0.35)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M14 32 C20 26 26 22 32 32 C26 42 20 38 14 32 Z" fill="rgba(231,169,169,0.35)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <circle cx="32" cy="32" r="4.5" fill="#fff5f3"/>
+</svg></div>
+      <p class="pke-cover-sub">Salam Harmoni · Keluarga Besar Peranakan</p>
+      <p class="pke-cover-kicker">Bordir Kebaya Encim & Keramik Nyonya</p>
+      <h2 class="pke-cover-names">Kelvin & Clarissa</h2>
+      <p class="pke-cover-date">Sabtu, 12 Februari 2028 · Kota Tua, Jakarta</p>
+      <div class="pke-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pke-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="pke-section pke-hero">
+      <div class="pke-hangings" aria-hidden="true">
+        <div class="pke-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e7a9a9" stroke-width="1.8"/>
+  <path d="M24 38 C24 28 56 28 56 38 L58 64 C58 76 22 76 22 64 Z" fill="rgba(31,78,95,0.85)" stroke="#e7a9a9" stroke-width="1.6"/>
+  <circle cx="40" cy="51" r="7" fill="rgba(231,169,169,0.3)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M30 74 H50" stroke="#f5cbcb" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="40" y1="74" x2="40" y2="122" stroke="#e7a9a9" stroke-width="1.5"/>
+  <circle cx="40" cy="130" r="8" fill="#1f4e5f" stroke="#e7a9a9" stroke-width="1.4"/>
+  <line x1="40" y1="138" x2="40" y2="168" stroke="#e7a9a9" stroke-width="1.4"/>
+  <path d="M31 168 H49 L45 192 L40 198 L35 192 Z" fill="#e7a9a9" fill-opacity="0.9"/>
+</svg></div>
+        <div class="pke-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e7a9a9" stroke-width="1.8"/>
+  <path d="M24 38 C24 28 56 28 56 38 L58 64 C58 76 22 76 22 64 Z" fill="rgba(31,78,95,0.85)" stroke="#e7a9a9" stroke-width="1.6"/>
+  <circle cx="40" cy="51" r="7" fill="rgba(231,169,169,0.3)" stroke="#f5cbcb" stroke-width="1.2"/>
+  <path d="M30 74 H50" stroke="#f5cbcb" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="40" y1="74" x2="40" y2="122" stroke="#e7a9a9" stroke-width="1.5"/>
+  <circle cx="40" cy="130" r="8" fill="#1f4e5f" stroke="#e7a9a9" stroke-width="1.4"/>
+  <line x1="40" y1="138" x2="40" y2="168" stroke="#e7a9a9" stroke-width="1.4"/>
+  <path d="M31 168 H49 L45 192 L40 198 L35 192 Z" fill="#e7a9a9" fill-opacity="0.9"/>
+</svg></div>
+      </div>
+      <div class="pke-inner pke-hero-panel">
+        <div class="pke-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M14 22 Q52 10 92 22" stroke="#e7a9a9" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M148 22 Q188 10 226 22" stroke="#e7a9a9" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="120" cy="22" r="11" fill="rgba(231,169,169,0.2)" stroke="#f5cbcb" stroke-width="1.3"/>
+  <circle cx="105" cy="22" r="4" fill="#e7a9a9"/>
+  <circle cx="135" cy="22" r="4" fill="#e7a9a9"/>
+  <circle cx="120" cy="22" r="4" fill="#fff5f3"/>
+</svg></div>
+        <div class="pke-hero-crest editable">Sulaman Kebaya Encim, Peony & Phoenix</div>
+        <p class="pke-hero-eyebrow editable">Undangan Pernikahan Heritage Peranakan</p>
+        <h1 class="editable">Kelvin & Clarissa</h1>
+        <p class="pke-hero-intro editable">Sebagaimana halusnya sulaman kebaya encim dan keanggunan keramik Nyonya, kami mengundang Bapak/Ibu/Saudara/i hadir merayakan ikatan pernikahan putra-putri kami.</p>
+        <p class="pke-hero-greet" id="pke-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="pke-hero-date editable">Sabtu, 12 Februari 2028 · Kota Tua, Jakarta</div>
+
+        <div class="pke-countdown" data-countdown-date="2028-02-12T11:00:00+07:00" aria-label="Hitung mundur hari bahagia Kelvin & Clarissa">
+          <div class="pke-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pke-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pke-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pke-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="pke-section is-alt">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-card pke-quote-box">
+          <p class="pke-quote-motif editable">Pepatah Nyonya Peranakan</p>
+          <p class="pke-quote-extra editable">Harmoni & Keanggunan Sejati</p>
+          <p class="pke-quote-text editable">“Bagaikan sulaman pastel kebaya encim dan porselen biru laut yang tak lekang oleh waktu, semoga kasih ini bertumbuh anggun dan damai sepanjang masa.”</p>
+          <p class="pke-quote-source editable">Kelvin & Clarissa · Jakarta 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="pke-section">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Calon Mempelai · Baba & Nyonya</p>
+          <h2 class="editable">Kelvin Tanuwijaya & Clarissa Oey</h2>
+          <p class="editable">Atas berkat Tuhan dan doa restu kedua keluarga besar, kami siap menyatukan dua kisah dalam tradisi Peranakan yang penuh hangat.</p>
+        </div>
+
+        <div class="pke-couple-grid">
+          <article class="pke-card pke-profile">
+            <div class="pke-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Peranakan Kebaya Encim" />
+            </div>
+            <p class="pke-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Kelvin Tanuwijaya, B.Sc.</h3>
+            <p class="editable">Putra pertama dari Bapak Hendra Tanuwijaya & Ibu Mei Ling Wijaya</p>
+            <p class="pke-profile-origin editable">Glodok · Jakarta Barat</p>
+          </article>
+
+          <article class="pke-card pke-profile">
+            <div class="pke-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Peranakan Kebaya Encim" />
+            </div>
+            <p class="pke-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Clarissa Oey, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bapak Gunawan Oey & Ibu Linda Hartono</p>
+            <p class="pke-profile-origin editable">Pecinan · Semarang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="pke-section is-alt">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Rangkaian Acara · Warisan Nyonya</p>
+          <h2 class="editable">Sangjit, Pemberkatan & Resepsi</h2>
+          <p class="editable">Dress code: Kebaya encim pastel, cheongsam batik, atau busana formal bernuansa biru porselen dan blush rose.</p>
+        </div>
+
+        <div class="pke-events-grid">
+          <article class="pke-card pke-event-card">
+            <span class="pke-event-badge editable">Prosesi Pagi</span>
+            <h3 class="editable">Sangjit & Tea Pai Keluarga</h3>
+            <p class="pke-event-date editable">Sabtu, 12 Februari 2028</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable pke-muted">Rumah Heritage Peranakan, Kota Tua</p>
+          </article>
+          <article class="pke-card pke-event-card">
+            <span class="pke-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Upacara Pemberkatan</h3>
+            <p class="pke-event-date editable">Sabtu, 12 Februari 2028</p>
+            <p class="editable">11.00 – 12.30 WIB</p>
+            <p class="editable pke-muted">Kapel Taman Keramik, Jakarta Barat</p>
+          </article>
+          <article class="pke-card pke-event-card">
+            <span class="pke-event-badge editable">Resepsi</span>
+            <h3 class="editable">Jamuan Resepsi Kebaya Encim</h3>
+            <p class="pke-event-date editable">Sabtu, 12 Februari 2028</p>
+            <p class="editable">18.00 – 21.30 WIB</p>
+            <p class="editable pke-muted">Pantjoran Heritage Ballroom, Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="pke-section">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Lokasi Acara · Kota Tua</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Kawasan Heritage Pinangsia, Jakarta Barat</p>
+        </div>
+
+        <div class="pke-card pke-map-card">
+          <div class="pke-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Peranakan Kebaya Encim"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1352,106.8133&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="pke-map-address editable">Jl. Pintu Besar Utara No. 27, Pinangsia, Kec. Taman Sari, Jakarta Barat 11110</p>
+          <a
+            class="pke-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1352,106.8133"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="pke-section is-alt">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Jejak Kasih · Keramik & Peony</p>
+          <h2 class="editable">Cerita Dua Keluarga</h2>
+          <p class="editable">Pertemuan singkat di ruang pamer keramik berujung pada janji abadi yang penuh keanggunan.</p>
+        </div>
+
+        <div class="pke-timeline">
+          <article class="pke-card pke-story-item">
+            <div class="pke-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pameran Keramik di Kota Tua</h3>
+              <p class="editable">Pertemuan pertama saat mengagumi koleksi porselen Nyonya dan batik Lasem di galeri klasik.</p>
+            </div>
+          </article>
+          <article class="pke-card pke-story-item">
+            <div class="pke-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Jamuan Perkenalan Keluarga</h3>
+              <p class="editable">Silaturahmi dua keluarga besar di Semarang ditemani hidangan kue lapis dan teh melati hangat.</p>
+            </div>
+          </article>
+          <article class="pke-card pke-story-item">
+            <div class="pke-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Pernikahan Kebaya Encim</h3>
+              <p class="editable">Merayakan ikatan suci dengan doa restu keluarga dan sahabat terdekat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="pke-section">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Porselen Biru & Bunga Peony</h2>
+          <p class="editable">Potret lembut harmoni warna teal porselen dan pastel mawar menjelang hari istimewa kami.</p>
+        </div>
+
+        <div class="pke-gallery-grid">
+          <div class="pke-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Peranakan Kebaya Encim 1" /></div>
+          <div class="pke-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Peranakan Kebaya Encim 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="pke-section is-alt">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu dan kehadiran Anda merupakan hadiah paling berharga. Jika berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="pke-gift-grid">
+          <article class="pke-gift-card">
+            <div class="pke-gift-seal" aria-hidden="true"><span>KT</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5271 8402 91</code>
+            <p class="editable pke-muted">a.n. Kelvin Tanuwijaya</p>
+            <button type="button" class="pke-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="pke-gift-card">
+            <div class="pke-gift-seal" aria-hidden="true"><span>CO</span></div>
+            <h3 class="editable">Bank CIMB Niaga</h3>
+            <code class="editable" data-copy-target>7048 1192 6500</code>
+            <p class="editable pke-muted">a.n. Clarissa Oey</p>
+            <button type="button" class="pke-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="pke-section">
+      <div class="pke-inner pke-reveal">
+        <div class="pke-heading">
+          <p class="pke-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="pke-card pke-rsvp-wrap">
+          <div class="pke-rsvp-summary" id="pke-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="pke-rsvp-form" class="pke-rsvp-form" novalidate>
+            <div class="pke-field">
+              <label for="pke-guest-input">Nama Lengkap</label>
+              <input id="pke-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="pke-field-row">
+              <div class="pke-field">
+                <label for="pke-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="pke-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="pke-field">
+                <label for="pke-count-input">Jumlah Tamu</label>
+                <input id="pke-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="pke-field">
+              <label for="pke-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="pke-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Kelvin & Clarissa..." required></textarea>
+            </div>
+            <button type="submit" class="pke-btn-primary pke-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="pke-rsvp-list" class="pke-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="pke-section pke-footer is-alt">
+      <div class="pke-inner pke-reveal">
+        <p class="pke-footer-title editable">Terima Kasih & Salam Kasih</p>
+        <p class="pke-footer-text editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi kebahagiaan besar bagi keluarga besar kami.</p>
+        <a
+          class="pke-btn-primary"
+          href="https://wa.me/6281288122028?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Kelvin%20%26%20Clarissa."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pke-footer-names editable">Kelvin & Clarissa</strong>
+        <p class="pke-footer-families editable">Keluarga Hendra Tanuwijaya & Keluarga Gunawan Oey</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="pke-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Guzheng Klasik Peranakan">
+    <span class="pke-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="pke-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pke-lightbox" class="pke-lightbox">
+    <button type="button" id="pke-lightbox-close" class="pke-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pke-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pke-toast" class="pke-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-20"></script>
+  <script src="editor.js?v=20261220-20"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

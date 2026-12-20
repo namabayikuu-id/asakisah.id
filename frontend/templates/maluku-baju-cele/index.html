@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6e141c" />
+  <meta name="description" content="Undangan pernikahan adat Maluku Baju Cele bernuansa merah marun kotak putih (#6e141c) dan emas cengkih pala (#f0cf7d) dengan sentuhan ombak Laut Banda." />
+  <title>Maluku Baju Cele · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-20" />
+</head>
+<body class="mbc-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="mbc-particles" class="mbc-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mbc-cover" class="mbc-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mbc-hangings" aria-hidden="true">
+      <div class="mbc-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f0cf7d" stroke-width="2"/>
+  <rect x="30" y="30" width="20" height="20" transform="rotate(45 40 40)" fill="#6e141c" stroke="#f0cf7d" stroke-width="1.6"/>
+  <circle cx="40" cy="40" r="4" fill="#fff8e8"/>
+  <line x1="40" y1="54" x2="40" y2="108" stroke="#f0cf7d" stroke-width="1.5"/>
+  <circle cx="40" cy="116" r="10" fill="rgba(240,207,125,0.22)" stroke="#f0cf7d" stroke-width="1.4"/>
+  <path d="M40 106 V126 M30 116 H50" stroke="#fce6a6" stroke-width="1.2"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f0cf7d" stroke-width="1.5"/>
+  <path d="M32 168 H48 L44 192 L40 198 L36 192 Z" fill="#f0cf7d" fill-opacity="0.92"/>
+</svg></div>
+      <div class="mbc-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f0cf7d" stroke-width="2"/>
+  <rect x="30" y="30" width="20" height="20" transform="rotate(45 40 40)" fill="#6e141c" stroke="#f0cf7d" stroke-width="1.6"/>
+  <circle cx="40" cy="40" r="4" fill="#fff8e8"/>
+  <line x1="40" y1="54" x2="40" y2="108" stroke="#f0cf7d" stroke-width="1.5"/>
+  <circle cx="40" cy="116" r="10" fill="rgba(240,207,125,0.22)" stroke="#f0cf7d" stroke-width="1.4"/>
+  <path d="M40 106 V126 M30 116 H50" stroke="#fce6a6" stroke-width="1.2"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f0cf7d" stroke-width="1.5"/>
+  <path d="M32 168 H48 L44 192 L40 198 L36 192 Z" fill="#f0cf7d" fill-opacity="0.92"/>
+</svg></div>
+    </div>
+    <div class="mbc-cover-card">
+      <div class="mbc-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" stroke="#f0cf7d" stroke-width="1.4" fill="rgba(110,20,28,0.58)"/>
+  <circle cx="32" cy="32" r="22" stroke="#fff8e8" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M32 15 L37 26 L48 27 L40 35 L42 46 L32 40 L22 46 L24 35 L16 27 L27 26 Z" fill="rgba(240,207,125,0.24)" stroke="#f0cf7d" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="31" r="4" fill="#fce6a6"/>
+  <path d="M18 50 Q25 46 32 50 T46 50" stroke="#f0cf7d" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+      <p class="mbc-cover-sub">Salam Sejahtera · Ale Rasa Beta Rasa</p>
+      <p class="mbc-cover-kicker">Baju Cele & Rempah Kepulauan Banda</p>
+      <h2 class="mbc-cover-names">Daniel & Sarah</h2>
+      <p class="mbc-cover-date">Sabtu, 15 Januari 2028 · Sirimau, Ambon</p>
+      <div class="mbc-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mbc-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mbc-section mbc-hero">
+      <div class="mbc-hangings" aria-hidden="true">
+        <div class="mbc-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f0cf7d" stroke-width="2"/>
+  <rect x="30" y="30" width="20" height="20" transform="rotate(45 40 40)" fill="#6e141c" stroke="#f0cf7d" stroke-width="1.6"/>
+  <circle cx="40" cy="40" r="4" fill="#fff8e8"/>
+  <line x1="40" y1="54" x2="40" y2="108" stroke="#f0cf7d" stroke-width="1.5"/>
+  <circle cx="40" cy="116" r="10" fill="rgba(240,207,125,0.22)" stroke="#f0cf7d" stroke-width="1.4"/>
+  <path d="M40 106 V126 M30 116 H50" stroke="#fce6a6" stroke-width="1.2"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f0cf7d" stroke-width="1.5"/>
+  <path d="M32 168 H48 L44 192 L40 198 L36 192 Z" fill="#f0cf7d" fill-opacity="0.92"/>
+</svg></div>
+        <div class="mbc-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f0cf7d" stroke-width="2"/>
+  <rect x="30" y="30" width="20" height="20" transform="rotate(45 40 40)" fill="#6e141c" stroke="#f0cf7d" stroke-width="1.6"/>
+  <circle cx="40" cy="40" r="4" fill="#fff8e8"/>
+  <line x1="40" y1="54" x2="40" y2="108" stroke="#f0cf7d" stroke-width="1.5"/>
+  <circle cx="40" cy="116" r="10" fill="rgba(240,207,125,0.22)" stroke="#f0cf7d" stroke-width="1.4"/>
+  <path d="M40 106 V126 M30 116 H50" stroke="#fce6a6" stroke-width="1.2"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f0cf7d" stroke-width="1.5"/>
+  <path d="M32 168 H48 L44 192 L40 198 L36 192 Z" fill="#f0cf7d" fill-opacity="0.92"/>
+</svg></div>
+      </div>
+      <div class="mbc-inner mbc-hero-panel">
+        <div class="mbc-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 28 Q35 16 60 28 T100 28" stroke="#f0cf7d" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M140 28 Q165 16 190 28 T230 28" stroke="#f0cf7d" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M120 8 L125 20 L137 24 L125 28 L120 40 L115 28 L103 24 L115 20 Z" fill="rgba(240,207,125,0.32)" stroke="#f0cf7d" stroke-width="1.3"/>
+  <circle cx="120" cy="24" r="3.2" fill="#fff8e8"/>
+</svg></div>
+        <div class="mbc-hero-crest editable">Bunga Cengkih, Pala Emas & Ombak Banda</div>
+        <p class="mbc-hero-eyebrow editable">Undangan Perkawinan Adat Maluku</p>
+        <h1 class="editable">Daniel & Sarah</h1>
+        <p class="mbc-hero-intro editable">Dengan penuh sukacita dan ucapan syukur kepada Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i hadir memberikan doa restu pada pernikahan putra-putri kami.</p>
+        <p class="mbc-hero-greet" id="mbc-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mbc-hero-date editable">Sabtu, 15 Januari 2028 · Sirimau, Ambon</div>
+
+        <div class="mbc-countdown" data-countdown-date="2028-01-15T10:00:00+09:00" aria-label="Hitung mundur hari bahagia Daniel & Sarah">
+          <div class="mbc-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mbc-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mbc-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mbc-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mbc-section is-alt">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-card mbc-quote-box">
+          <p class="mbc-quote-motif editable">1 Korintus 13:13</p>
+          <p class="mbc-quote-extra editable">Kasih Yang Abadi</p>
+          <p class="mbc-quote-text editable">“Demikianlah tinggal ketiga hal ini, yaitu iman, pengharapan dan kasih, dan yang paling besar di antaranya ialah kasih.”</p>
+          <p class="mbc-quote-source editable">Daniel & Sarah · Ambon 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="mbc-section">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Calon Mempelai · Pela Gandong</p>
+          <h2 class="editable">Daniel Pattinama & Sarah Latuconsina</h2>
+          <p class="editable">Dipadukan dalam kasih serta direstui kedua keluarga besar Maluku, kami bermaksud memulai lembaran rumah tangga yang penuh damai.</p>
+        </div>
+
+        <div class="mbc-couple-grid">
+          <article class="mbc-card mbc-profile">
+            <div class="mbc-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Maluku Baju Cele" />
+            </div>
+            <p class="mbc-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Daniel Pattinama, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Dominggus Pattinama & Ibu Martha Tuhuteru</p>
+            <p class="mbc-profile-origin editable">Passo · Kota Ambon</p>
+          </article>
+
+          <article class="mbc-card mbc-profile">
+            <div class="mbc-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Maluku Baju Cele" />
+            </div>
+            <p class="mbc-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Sarah Latuconsina, S.Pd.</h3>
+            <p class="editable">Putri kedua dari Bapak Pieter Latuconsina & Ibu Ruth Manuhutu</p>
+            <p class="mbc-profile-origin editable">Nusaniwe · Kota Ambon</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mbc-section is-alt">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Rangkaian Acara · Negeri Rempah</p>
+          <h2 class="editable">Maso Minta, Pemberkatan & Resepsi</h2>
+          <p class="editable">Dress code: Baju Cele merah putih, kain tenun Maluku, atau busana formal bernuansa merah marun dan emas.</p>
+        </div>
+
+        <div class="mbc-events-grid">
+          <article class="mbc-card mbc-event-card">
+            <span class="mbc-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Maso Minta & Arak Baju Cele</h3>
+            <p class="mbc-event-date editable">Sabtu, 15 Januari 2028</p>
+            <p class="editable">08.00 – 09.30 WIT</p>
+            <p class="editable mbc-muted">Baileo Negeri Passo, Ambon</p>
+          </article>
+          <article class="mbc-card mbc-event-card">
+            <span class="mbc-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Pemberkatan Nikah</h3>
+            <p class="mbc-event-date editable">Sabtu, 15 Januari 2028</p>
+            <p class="editable">10.00 – 11.30 WIT</p>
+            <p class="editable mbc-muted">Gereja Maranatha, Kota Ambon</p>
+          </article>
+          <article class="mbc-card mbc-event-card">
+            <span class="mbc-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Adat Baju Cele</h3>
+            <p class="mbc-event-date editable">Sabtu, 15 Januari 2028</p>
+            <p class="editable">17.30 – 21.00 WIT</p>
+            <p class="editable mbc-muted">Gedung Baileo Oikumene, Teluk Ambon</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mbc-section">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Lokasi Acara · Ambon</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Kawasan Uritetu & Teluk Ambon, Maluku</p>
+        </div>
+
+        <div class="mbc-card mbc-map-card">
+          <div class="mbc-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Maluku Baju Cele"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-3.6954,128.1814&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mbc-map-address editable">Jl. Pattimura No. 1, Uritetu, Kec. Sirimau, Kota Ambon, Maluku 97124</p>
+          <a
+            class="mbc-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-3.6954,128.1814"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="mbc-section is-alt">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Jejak Kasih · Laut Banda</p>
+          <h2 class="editable">Kisah Di Negeri Rempah</h2>
+          <p class="editable">Dari sapaan hangat di pesisir Ambon hingga merajut janji suci berbalut merah putih Baju Cele.</p>
+        </div>
+
+        <div class="mbc-timeline">
+          <article class="mbc-card mbc-story-item">
+            <div class="mbc-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Perjumpaan di Pantai Natsepa</h3>
+              <p class="editable">Berawal dari kegiatan komunitas pendidikan dan pelestarian budaya pesisir di Teluk Ambon.</p>
+            </div>
+          </article>
+          <article class="mbc-card mbc-story-item">
+            <div class="mbc-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Prosesi Maso Minta Keluarga</h3>
+              <p class="editable">Kedua keluarga besar duduk bersama dalam kehangatan Baileo membawa tanda kasih dan doa restu.</p>
+            </div>
+          </article>
+          <article class="mbc-card mbc-story-item">
+            <div class="mbc-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Perkawinan Adat Baju Cele</h3>
+              <p class="editable">Memohon berkat dan doa restu untuk melangkah membangun keluarga penuh kasih dan damai.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mbc-section">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Merah Marun & Cahaya Banda</h2>
+          <p class="editable">Keanggunan motif kotak Baju Cele dan hangat senja pesisir Maluku menuju hari bahagia kami.</p>
+        </div>
+
+        <div class="mbc-gallery-grid">
+          <div class="mbc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Maluku Baju Cele 1" /></div>
+          <div class="mbc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Maluku Baju Cele 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mbc-section is-alt">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah anugerah terindah bagi kami. Apabila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="mbc-gift-grid">
+          <article class="mbc-gift-card">
+            <div class="mbc-gift-seal" aria-hidden="true"><span>DP</span></div>
+            <h3 class="editable">Bank Maluku Malut</h3>
+            <code class="editable" data-copy-target>0102 8845 1902</code>
+            <p class="editable mbc-muted">a.n. Daniel Pattinama</p>
+            <button type="button" class="mbc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mbc-gift-card">
+            <div class="mbc-gift-seal" aria-hidden="true"><span>SL</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1860 0421 7753 1</code>
+            <p class="editable mbc-muted">a.n. Sarah Latuconsina</p>
+            <button type="button" class="mbc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mbc-section">
+      <div class="mbc-inner mbc-reveal">
+        <div class="mbc-heading">
+          <p class="mbc-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mbc-card mbc-rsvp-wrap">
+          <div class="mbc-rsvp-summary" id="mbc-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mbc-rsvp-form" class="mbc-rsvp-form" novalidate>
+            <div class="mbc-field">
+              <label for="mbc-guest-input">Nama Lengkap</label>
+              <input id="mbc-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mbc-field-row">
+              <div class="mbc-field">
+                <label for="mbc-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mbc-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mbc-field">
+                <label for="mbc-count-input">Jumlah Tamu</label>
+                <input id="mbc-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mbc-field">
+              <label for="mbc-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mbc-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Daniel & Sarah..." required></textarea>
+            </div>
+            <button type="submit" class="mbc-btn-primary mbc-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mbc-rsvp-list" class="mbc-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mbc-section mbc-footer is-alt">
+      <div class="mbc-inner mbc-reveal">
+        <p class="mbc-footer-title editable">Terima Kasih & Salam Damai</p>
+        <p class="mbc-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="mbc-btn-primary"
+          href="https://wa.me/6281343012028?text=Salam%20sejahtera%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Daniel%20%26%20Sarah."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mbc-footer-names editable">Daniel & Sarah</strong>
+        <p class="mbc-footer-families editable">Keluarga Besar Pattinama – Tuhuteru & Keluarga Besar Latuconsina – Manuhutu</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mbc-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Suling Bambu Maluku">
+    <span class="mbc-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mbc-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mbc-lightbox" class="mbc-lightbox">
+    <button type="button" id="mbc-lightbox-close" class="mbc-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mbc-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mbc-toast" class="mbc-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-20"></script>
+  <script src="editor.js?v=20261220-20"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

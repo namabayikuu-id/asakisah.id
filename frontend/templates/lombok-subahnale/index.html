@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d3247" />
+  <meta name="description" content="Undangan pernikahan adat Lombok Tenun Subahnale bernuansa biru indigo tua (#1d3247) dan benang emas bintang tenun (#e3ba63) khas pengrajin Sukarara." />
+  <title>Lombok Tenun Subahnale · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-20" />
+</head>
+<body class="lsb-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lsb-particles" class="lsb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lsb-cover" class="lsb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lsb-hangings" aria-hidden="true">
+      <div class="lsb-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e3ba63" stroke-width="2"/>
+  <path d="M40 30 L56 46 L40 62 L24 46 Z" fill="#1d3247" stroke="#e3ba63" stroke-width="1.6"/>
+  <path d="M40 37 L49 46 L40 55 L31 46 Z" fill="rgba(227,186,99,0.34)" stroke="#f5d890" stroke-width="1.2"/>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#e3ba63" stroke-width="1.6"/>
+  <circle cx="40" cy="122" r="9" fill="rgba(227,186,99,0.2)" stroke="#e3ba63" stroke-width="1.4"/>
+  <line x1="40" y1="131" x2="40" y2="170" stroke="#e3ba63" stroke-width="1.5"/>
+  <path d="M31 170 H49 L45 193 L40 198 L35 193 Z" fill="#e3ba63"/>
+</svg></div>
+      <div class="lsb-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e3ba63" stroke-width="2"/>
+  <path d="M40 30 L56 46 L40 62 L24 46 Z" fill="#1d3247" stroke="#e3ba63" stroke-width="1.6"/>
+  <path d="M40 37 L49 46 L40 55 L31 46 Z" fill="rgba(227,186,99,0.34)" stroke="#f5d890" stroke-width="1.2"/>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#e3ba63" stroke-width="1.6"/>
+  <circle cx="40" cy="122" r="9" fill="rgba(227,186,99,0.2)" stroke="#e3ba63" stroke-width="1.4"/>
+  <line x1="40" y1="131" x2="40" y2="170" stroke="#e3ba63" stroke-width="1.5"/>
+  <path d="M31 170 H49 L45 193 L40 198 L35 193 Z" fill="#e3ba63"/>
+</svg></div>
+    </div>
+    <div class="lsb-cover-card">
+      <div class="lsb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" stroke="#e3ba63" stroke-width="1.4" fill="rgba(29,50,71,0.68)"/>
+  <polygon points="32,12 37,27 52,32 37,37 32,52 27,37 12,32 27,27" fill="rgba(227,186,99,0.28)" stroke="#e3ba63" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="32,18 39,25 46,32 39,39 32,46 25,39 18,32 25,25" fill="none" stroke="#fdf6e6" stroke-opacity="0.65" stroke-width="1"/>
+  <circle cx="32" cy="32" r="3.5" fill="#fdf6e6"/>
+</svg></div>
+      <p class="lsb-cover-sub">Assalamu'alaikum Wr. Wb.</p>
+      <p class="lsb-cover-kicker">Tenun Subahnale & Adat Sasak Lombok</p>
+      <h2 class="lsb-cover-names">Arya & Nadira</h2>
+      <p class="lsb-cover-date">Sabtu, 15 April 2028 · Mataram, Lombok</p>
+      <div class="lsb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lsb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lsb-section lsb-hero">
+      <div class="lsb-hangings" aria-hidden="true">
+        <div class="lsb-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e3ba63" stroke-width="2"/>
+  <path d="M40 30 L56 46 L40 62 L24 46 Z" fill="#1d3247" stroke="#e3ba63" stroke-width="1.6"/>
+  <path d="M40 37 L49 46 L40 55 L31 46 Z" fill="rgba(227,186,99,0.34)" stroke="#f5d890" stroke-width="1.2"/>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#e3ba63" stroke-width="1.6"/>
+  <circle cx="40" cy="122" r="9" fill="rgba(227,186,99,0.2)" stroke="#e3ba63" stroke-width="1.4"/>
+  <line x1="40" y1="131" x2="40" y2="170" stroke="#e3ba63" stroke-width="1.5"/>
+  <path d="M31 170 H49 L45 193 L40 198 L35 193 Z" fill="#e3ba63"/>
+</svg></div>
+        <div class="lsb-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e3ba63" stroke-width="2"/>
+  <path d="M40 30 L56 46 L40 62 L24 46 Z" fill="#1d3247" stroke="#e3ba63" stroke-width="1.6"/>
+  <path d="M40 37 L49 46 L40 55 L31 46 Z" fill="rgba(227,186,99,0.34)" stroke="#f5d890" stroke-width="1.2"/>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#e3ba63" stroke-width="1.6"/>
+  <circle cx="40" cy="122" r="9" fill="rgba(227,186,99,0.2)" stroke="#e3ba63" stroke-width="1.4"/>
+  <line x1="40" y1="131" x2="40" y2="170" stroke="#e3ba63" stroke-width="1.5"/>
+  <path d="M31 170 H49 L45 193 L40 198 L35 193 Z" fill="#e3ba63"/>
+</svg></div>
+      </div>
+      <div class="lsb-inner lsb-hero-panel">
+        <div class="lsb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 22 H88 L98 14 L108 22 M132 22 L142 14 L152 22 H230" stroke="#e3ba63" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="120,8 128,18 138,22 128,26 120,36 112,26 102,22 112,18" fill="rgba(227,186,99,0.3)" stroke="#e3ba63" stroke-width="1.3"/>
+  <circle cx="120" cy="22" r="2.8" fill="#fdf6e6"/>
+</svg></div>
+        <div class="lsb-hero-crest editable">Bintang Tenun Subahnale Sukarara</div>
+        <p class="lsb-hero-eyebrow editable">Undangan Walimatul Ursy Adat Sasak</p>
+        <h1 class="editable">Arya & Nadira</h1>
+        <p class="lsb-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada pernikahan putra-putri kami.</p>
+        <p class="lsb-hero-greet" id="lsb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lsb-hero-date editable">Sabtu, 15 April 2028 · Mataram, Lombok</div>
+
+        <div class="lsb-countdown" data-countdown-date="2028-04-15T09:30:00+08:00" aria-label="Hitung mundur hari bahagia Arya & Nadira">
+          <div class="lsb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lsb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lsb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lsb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lsb-section is-alt">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-card lsb-quote-box">
+          <p class="lsb-quote-motif editable">QS. Ar-Rum: 21</p>
+          <p class="lsb-quote-extra editable">Doa Restu Bumi Gora</p>
+          <p class="lsb-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, serta dijadikan-Nya kasih dan sayang di antaramu.”</p>
+          <p class="lsb-quote-source editable">Arya & Nadira · Lombok 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lsb-section">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Calon Mempelai · Lalu & Baiq</p>
+          <h2 class="editable">Lalu Arya Prawira & Baiq Nadira Putri</h2>
+          <p class="editable">Atas doa restu kedua keluarga besar suku Sasak, kami bermaksud mengikat janji suci pernikahan menuju keluarga sakinah, mawaddah, warahmah.</p>
+        </div>
+
+        <div class="lsb-couple-grid">
+          <article class="lsb-card lsb-profile">
+            <div class="lsb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Lombok Tenun Subahnale" />
+            </div>
+            <p class="lsb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Lalu Arya Prawira, S.T.</h3>
+            <p class="editable">Putra pertama dari Lalu H. Hamdan Wijaya & Baiq Hj. Siti Aminah</p>
+            <p class="lsb-profile-origin editable">Praya · Lombok Tengah</p>
+          </article>
+
+          <article class="lsb-card lsb-profile">
+            <div class="lsb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Lombok Tenun Subahnale" />
+            </div>
+            <p class="lsb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Baiq Nadira Putri, S.Keb.</h3>
+            <p class="editable">Putri kedua dari Lalu M. Syamsuddin & Baiq Hj. Halimah</p>
+            <p class="lsb-profile-origin editable">Mataram · Pulau Lombok</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lsb-section is-alt">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Rangkaian Prosesi · Gumi Sasak</p>
+          <h2 class="editable">Sejati, Akad & Bejango</h2>
+          <p class="editable">Dress code: Kain tenun Subahnale, baju Lambung, atau busana muslim formal bernuansa biru indigo tua dan emas.</p>
+        </div>
+
+        <div class="lsb-events-grid">
+          <article class="lsb-card lsb-event-card">
+            <span class="lsb-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Sejati & Selabar Adat Sasak</h3>
+            <p class="lsb-event-date editable">Sabtu, 15 April 2028</p>
+            <p class="editable">08.00 – 09.30 WITA</p>
+            <p class="editable lsb-muted">Bale Agung Sukarara, Lombok Tengah</p>
+          </article>
+          <article class="lsb-card lsb-event-card">
+            <span class="lsb-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="lsb-event-date editable">Sabtu, 15 April 2028</p>
+            <p class="editable">09.30 – 11.00 WITA</p>
+            <p class="editable lsb-muted">Masjid Hubbul Wathan Islamic Center</p>
+          </article>
+          <article class="lsb-card lsb-event-card">
+            <span class="lsb-event-badge editable">Resepsi</span>
+            <h3 class="editable">Bejango & Resepsi Subahnale</h3>
+            <p class="lsb-event-date editable">Sabtu, 15 April 2028</p>
+            <p class="editable">13.00 – 16.30 WITA</p>
+            <p class="editable lsb-muted">Grand Ballroom Lombok Astoria, Mataram</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lsb-section">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Lokasi Acara · Mataram</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Kawasan Udayana & Islamic Center, Pulau Lombok</p>
+        </div>
+
+        <div class="lsb-card lsb-map-card">
+          <div class="lsb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Lombok Tenun Subahnale"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.5784,116.1011&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lsb-map-address editable">Jl. Udayana No. 37, Gomong, Kec. Selaparang, Kota Mataram, Nusa Tenggara Barat 83126</p>
+          <a
+            class="lsb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.5784,116.1011"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lsb-section is-alt">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Jejak Kasih · Rinjani & Sukarara</p>
+          <h2 class="editable">Perjalanan Hati Di Lombok</h2>
+          <p class="editable">Bagaikan benang emas yang ditenun tekun menjadi motif bintang Subahnale, kisah kami bertumbuh dengan sabar dan syukur.</p>
+        </div>
+
+        <div class="lsb-timeline">
+          <article class="lsb-card lsb-story-item">
+            <div class="lsb-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Silaturahmi di Desa Sukarara</h3>
+              <p class="editable">Pertemuan sederhana saat mendokumentasikan warisan kain tenun Subahnale bersama komunitas lokal.</p>
+            </div>
+          </article>
+          <article class="lsb-card lsb-story-item">
+            <div class="lsb-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Sejati & Selabar Keluarga</h3>
+              <p class="editable">Utusan keluarga hadir menyampaikan niat baik sesuai adat luhur Sasak dengan penuh kehormatan.</p>
+            </div>
+          </article>
+          <article class="lsb-card lsb-story-item">
+            <div class="lsb-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Walimatul Ursy Subahnale</h3>
+              <p class="editable">Menyatukan langkah dalam doa bersama keluarga besar dan para sahabat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lsb-section">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Indigo Tua & Benang Emas</h2>
+          <p class="editable">Keindahan tenun bintang Subahnale dan sejuk suasana senja Lombok menandai hari bahagia kami.</p>
+        </div>
+
+        <div class="lsb-gallery-grid">
+          <div class="lsb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Lombok Tenun Subahnale 1" /></div>
+          <div class="lsb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Lombok Tenun Subahnale 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lsb-section is-alt">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="lsb-gift-grid">
+          <article class="lsb-gift-card">
+            <div class="lsb-gift-seal" aria-hidden="true"><span>LA</span></div>
+            <h3 class="editable">Bank NTB Syariah</h3>
+            <code class="editable" data-copy-target>0012 7784 3105</code>
+            <p class="editable lsb-muted">a.n. Lalu Arya Prawira</p>
+            <button type="button" class="lsb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lsb-gift-card">
+            <div class="lsb-gift-seal" aria-hidden="true"><span>BN</span></div>
+            <h3 class="editable">Bank BSI</h3>
+            <code class="editable" data-copy-target>7148 9203 11</code>
+            <p class="editable lsb-muted">a.n. Baiq Nadira Putri</p>
+            <button type="button" class="lsb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lsb-section">
+      <div class="lsb-inner lsb-reveal">
+        <div class="lsb-heading">
+          <p class="lsb-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lsb-card lsb-rsvp-wrap">
+          <div class="lsb-rsvp-summary" id="lsb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lsb-rsvp-form" class="lsb-rsvp-form" novalidate>
+            <div class="lsb-field">
+              <label for="lsb-guest-input">Nama Lengkap</label>
+              <input id="lsb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lsb-field-row">
+              <div class="lsb-field">
+                <label for="lsb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lsb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lsb-field">
+                <label for="lsb-count-input">Jumlah Tamu</label>
+                <input id="lsb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lsb-field">
+              <label for="lsb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lsb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Arya & Nadira..." required></textarea>
+            </div>
+            <button type="submit" class="lsb-btn-primary lsb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lsb-rsvp-list" class="lsb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lsb-section lsb-footer is-alt">
+      <div class="lsb-inner lsb-reveal">
+        <p class="lsb-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="lsb-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="lsb-btn-primary"
+          href="https://wa.me/6281917152028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Arya%20%26%20Nadira."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lsb-footer-names editable">Arya & Nadira</strong>
+        <p class="lsb-footer-families editable">Keluarga Lalu H. Hamdan Wijaya & Keluarga Lalu M. Syamsuddin</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lsb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Gamelan Pesisir Sasak">
+    <span class="lsb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lsb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lsb-lightbox" class="lsb-lightbox">
+    <button type="button" id="lsb-lightbox-close" class="lsb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lsb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lsb-toast" class="lsb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-20"></script>
+  <script src="editor.js?v=20261220-20"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

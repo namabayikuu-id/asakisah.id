@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T16:00:51.145Z",
-    "last_batch_completed_at": "2026-12-20T16:04:16.470Z",
-    "next_eligible_at": "2026-12-20T22:00:51.145Z"
+    "last_batch_started_at": "2026-12-20T17:02:20.694Z",
+    "last_batch_completed_at": "2026-12-20T17:05:26.322Z",
+    "next_eligible_at": "2026-12-20T23:02:20.694Z"
   },
   "items": [
     {
@@ -1632,8 +1632,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Baju Cele kotak merah putih, bunga cengkih & pala emas, ombak Banda",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T17:05:26.244Z"
     },
     {
       "index": 117,
@@ -1646,8 +1646,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Bordir Kebaya Encim pastel, keramik Nyonya Peranakan, bunga peony & phoenix",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T17:05:26.244Z"
     },
     {
       "index": 118,
@@ -1660,8 +1660,8 @@
       "font_pair": "Cinzel + Ma Shan Zheng + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Baki seserahan Sangjit, Shuangxi emas, peony merah mekar, kipas lipat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T17:05:26.244Z"
     },
     {
       "index": 119,
@@ -1674,8 +1674,8 @@
       "font_pair": "Cormorant Garamond + Ma Shan Zheng + Manrope",
       "base_price": 180000,
       "motifs": "Teapot porselen merah emas upacara Tea Pai, simpul keberuntungan Cina",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T17:05:26.244Z"
     },
     {
       "index": 120,
@@ -1688,8 +1688,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Motif bintang tenun Subahnale Lombok, indigo tua dan benang emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T17:05:26.244Z"
     },
     {
       "index": 121,
@@ -1702,8 +1702,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Awan Mega Mendung biru tua emas, gerbang bata Keraton Kasepuhan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T17:05:26.244Z"
     },
     {
       "index": 122,
