@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b3556" />
+  <title>Cirebon Mega Mendung · Undangan Pernikahan Adat Cirebon</title>
+  <link rel="stylesheet" href="styles.css?v=20261219-04" />
+</head>
+<body class="cm-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="cm-particles" class="cm-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="cm-cover" class="cm-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="cm-hangings" aria-hidden="true">
+      <div class="cm-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8b560" stroke-width="2.2"/>
+      <path d="M22 44C22 34 32 28 40 28C48 28 58 34 58 44H22Z" fill="#284d7a" stroke="#d8b560" stroke-width="1.8"/>
+      <rect x="26" y="44" width="28" height="44" rx="10" fill="#1b3556" stroke="#d8b560" stroke-width="1.8"/>
+      <circle cx="40" cy="66" r="9" fill="#f3e0a4" opacity="0.62"/>
+      <path d="M24 102C30 96 36 102 40 98C44 102 50 96 56 102" stroke="#d8b560" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="40" cy="116" r="5" fill="#f3e0a4" opacity="0.88"/>
+      <circle cx="40" cy="132" r="3.6" fill="#d8b560" opacity="0.72"/>
+    </svg></div>
+      <div class="cm-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8b560" stroke-width="2.2"/>
+      <path d="M22 44C22 34 32 28 40 28C48 28 58 34 58 44H22Z" fill="#284d7a" stroke="#d8b560" stroke-width="1.8"/>
+      <rect x="26" y="44" width="28" height="44" rx="10" fill="#1b3556" stroke="#d8b560" stroke-width="1.8"/>
+      <circle cx="40" cy="66" r="9" fill="#f3e0a4" opacity="0.62"/>
+      <path d="M24 102C30 96 36 102 40 98C44 102 50 96 56 102" stroke="#d8b560" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="40" cy="116" r="5" fill="#f3e0a4" opacity="0.88"/>
+      <circle cx="40" cy="132" r="3.6" fill="#d8b560" opacity="0.72"/>
+    </svg></div>
+    </div>
+
+    <div class="cm-cover-card">
+      <div class="cm-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#d8b560" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M16 36C16 29 22 25 27 27C29 21 37 21 39 27C44 25 49 29 48 36C48 41 43 44 38 43H25C20 44 16 41 16 36Z" fill="rgba(216,181,96,0.18)" stroke="#f3e0a4" stroke-width="1.8"/>
+      <path d="M22 36C24 33 28 33 30 36M34 36C36 33 40 33 42 36" stroke="#d8b560" stroke-width="1.6" stroke-linecap="round"/>
+    </svg></div>
+      <p class="cm-cover-sub">Sugeng Rawuh · Assalamu’alaikum</p>
+      <p class="cm-cover-kicker">Walimatul Ursy Adat Keraton Cirebon</p>
+      <h2 class="cm-cover-names">Aditya & Nabila</h2>
+      <p class="cm-cover-date">Sabtu, 11 Desember 2027 · Cirebon</p>
+      <div class="cm-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="cm-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="cm-section cm-hero">
+      <div class="cm-hangings" aria-hidden="true">
+        <div class="cm-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8b560" stroke-width="2.2"/>
+      <path d="M22 44C22 34 32 28 40 28C48 28 58 34 58 44H22Z" fill="#284d7a" stroke="#d8b560" stroke-width="1.8"/>
+      <rect x="26" y="44" width="28" height="44" rx="10" fill="#1b3556" stroke="#d8b560" stroke-width="1.8"/>
+      <circle cx="40" cy="66" r="9" fill="#f3e0a4" opacity="0.62"/>
+      <path d="M24 102C30 96 36 102 40 98C44 102 50 96 56 102" stroke="#d8b560" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="40" cy="116" r="5" fill="#f3e0a4" opacity="0.88"/>
+      <circle cx="40" cy="132" r="3.6" fill="#d8b560" opacity="0.72"/>
+    </svg></div>
+        <div class="cm-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8b560" stroke-width="2.2"/>
+      <path d="M22 44C22 34 32 28 40 28C48 28 58 34 58 44H22Z" fill="#284d7a" stroke="#d8b560" stroke-width="1.8"/>
+      <rect x="26" y="44" width="28" height="44" rx="10" fill="#1b3556" stroke="#d8b560" stroke-width="1.8"/>
+      <circle cx="40" cy="66" r="9" fill="#f3e0a4" opacity="0.62"/>
+      <path d="M24 102C30 96 36 102 40 98C44 102 50 96 56 102" stroke="#d8b560" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="40" cy="116" r="5" fill="#f3e0a4" opacity="0.88"/>
+      <circle cx="40" cy="132" r="3.6" fill="#d8b560" opacity="0.72"/>
+    </svg></div>
+      </div>
+
+      <div class="cm-inner">
+        <div class="cm-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 32C44 32 52 18 72 22C84 10 108 12 120 22C132 12 156 10 168 22C188 18 196 32 222 32" stroke="#d8b560" stroke-width="2" stroke-linecap="round"/>
+      <path d="M56 38C82 28 100 38 120 30C140 38 158 28 184 38" stroke="#f3e0a4" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="120" cy="18" r="4.5" fill="#d8b560"/>
+    </svg></div>
+        <div class="cm-hero-crest editable">Mega Mendung · Keraton Kasepuhan</div>
+        <p class="cm-hero-eyebrow editable">Undangan Pernikahan Adat Cirebon</p>
+        <h1 class="editable">Aditya & Nabila</h1>
+        <p class="cm-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri rangkaian Akad Nikah dan Resepsi Agung putra-putri kami.</p>
+        <p class="cm-hero-greet" id="cm-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="cm-hero-date editable">Sabtu, 11 Desember 2027 · Cirebon</div>
+
+        <div class="cm-countdown" data-countdown-date="2027-12-11T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="cm-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="cm-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="cm-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="cm-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="cm-section is-alt">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-card cm-quote-box">
+          <p class="cm-quote-motif editable">Teduh Hati Laksana Awan Mega Mendung</p>
+          <p class="cm-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan hidup untukmu dari jenismu sendiri, agar kamu merasa tenteram dan tumbuh rasa kasih sayang di antara kamu.”</p>
+          <p class="cm-quote-source editable">QS. Ar-Rum: 21 · Filosofi Cirebon</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="cm-section">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Calon Mempelai</p>
+          <h2 class="editable">Dua Insan dalam Restu</h2>
+          <p class="editable">Dengan penuh rasa syukur serta restu kedua orang tua, kami memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="cm-couple-grid">
+          <article class="cm-card cm-profile">
+            <div class="cm-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Cirebon" />
+            </div>
+            <p class="cm-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raden Aditya Prakoso, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Drs. H. Suryana Prakoso & Ibu Hj. Ratna Wulan</p>
+            <p class="cm-profile-origin editable">Lemahwungkuk · Kota Cirebon</p>
+          </article>
+
+          <article class="cm-card cm-profile">
+            <div class="cm-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Cirebon" />
+            </div>
+            <p class="cm-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Raden Roro Nabila Kartika, S.E.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Hendra Wijaya & Ibu Hj. Lilis Komalasari</p>
+            <p class="cm-profile-origin editable">Kesambi · Kota Cirebon</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="cm-section is-alt">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Rangkaian Walimatul Ursy</p>
+          <h2 class="editable">Jadwal Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu menjadi kehormatan agung bagi keluarga besar kami.</p>
+        </div>
+
+        <div class="cm-events-grid">
+
+          <article class="cm-card cm-event-card">
+            <span class="cm-event-badge editable">Pengajian</span>
+            <h3 class="editable">Doa & Siraman Adat</h3>
+            <p class="cm-event-date editable">Jumat, 10 Desember 2027</p>
+            <p class="editable">14.30 – 17.00 WIB</p>
+            <p class="editable cm-muted">Kediaman Keluarga, Kesambi</p>
+          </article>
+
+          <article class="cm-card cm-event-card">
+            <span class="cm-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qobul Sakral</h3>
+            <p class="cm-event-date editable">Sabtu, 11 Desember 2027</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="editable cm-muted">Masjid Agung Sang Cipta Rasa</p>
+          </article>
+
+          <article class="cm-card cm-event-card">
+            <span class="cm-event-badge editable">Resepsi Agung</span>
+            <h3 class="editable">Pesta Pernikahan Cirebon</h3>
+            <p class="cm-event-date editable">Sabtu, 11 Desember 2027</p>
+            <p class="editable">11.00 – 14.30 WIB</p>
+            <p class="editable cm-muted">Pendopo Keraton Kasepuhan · Batik / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="cm-section">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Lokasi Acara · Kota Cirebon</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Pendopo Agung Keraton Kasepuhan · Jl. Kasepuhan No. 43, Cirebon</p>
+        </div>
+
+        <div class="cm-card cm-map-card">
+          <div class="cm-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Cirebon Mega Mendung"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.7254,108.5707&output=embed">
+            </iframe>
+          </div>
+          <p class="cm-map-address editable">Jl. Kasepuhan No. 43, Kesepuhan, Lemahwungkuk, Kota Cirebon, Jawa Barat 45114</p>
+          <a
+            class="cm-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&query=-6.7254,108.5707"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="cm-section is-alt">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Jejak Langkah Menuju Pelaminan</h2>
+          <p class="editable">Layaknya gradasi awan Mega Mendung yang tenang, setiap fase menguatkan kasih kami.</p>
+        </div>
+
+        <div class="cm-timeline">
+
+          <article class="cm-card cm-story-item">
+            <div class="cm-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Pesisir Cirebon</h3>
+              <p class="editable">Berawal dari kolaborasi pameran pelestarian batik tulis Trusmi dan arsitektur keraton di Kota Cirebon.</p>
+            </div>
+          </article>
+
+          <article class="cm-card cm-story-item">
+            <div class="cm-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Khittbah & Silaturahmi</h3>
+              <p class="editable">Dua keluarga bertemu dalam suasana hangat dan sakral, mengikat niat baik untuk melangkah bersama.</p>
+            </div>
+          </article>
+
+          <article class="cm-card cm-story-item">
+            <div class="cm-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Akad & Lembaran Baru</h3>
+              <p class="editable">Menyatukan langkah dalam pernikahan suci penuh berkah, meneladani kesejukan budi dan kesetiaan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="cm-section">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Galeri · Pesona Cirebon</p>
+          <h2 class="editable">Harmoni Biru & Emas</h2>
+          <p class="editable">Sentuhan klasik keraton pesisir yang anggun dan tak lekang oleh waktu.</p>
+        </div>
+
+        <div class="cm-gallery-grid">
+          <div class="cm-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Cirebon" /></div>
+          <div class="cm-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Detail Ornamen dan Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="cm-section is-alt">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Amplop Digital</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah hadiah terindah. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="cm-gift-grid">
+
+          <article class="cm-gift-card">
+            <div class="cm-gift-seal" aria-hidden="true">AP</div>
+            <h3 class="editable">Bank bjb</h3>
+            <code class="editable" data-copy-target>0123 4567 8901 2</code>
+            <p class="editable cm-muted">a.n. Raden Aditya Prakoso</p>
+            <button type="button" class="cm-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="cm-gift-card">
+            <div class="cm-gift-seal" aria-hidden="true">NK</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1340 0892 3114 5</code>
+            <p class="editable cm-muted">a.n. Nabila Kartika</p>
+            <button type="button" class="cm-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="cm-section">
+      <div class="cm-inner cm-reveal">
+        <div class="cm-heading">
+          <p class="cm-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="cm-card cm-rsvp-wrap">
+          <div class="cm-rsvp-summary" id="cm-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="cm-rsvp-form" class="cm-rsvp-form" novalidate>
+            <div class="cm-field">
+              <label for="cm-guest-input">Nama Lengkap</label>
+              <input id="cm-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="cm-field-row">
+              <div class="cm-field">
+                <label for="cm-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="cm-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="cm-field">
+                <label for="cm-count-input">Jumlah Tamu</label>
+                <input id="cm-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="cm-field">
+              <label for="cm-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="cm-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="cm-btn-primary cm-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="cm-rsvp-list" class="cm-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="cm-section cm-footer is-alt">
+      <div class="cm-inner cm-reveal">
+        <p class="cm-footer-title editable">Matur Kesuwun Sanget</p>
+        <p class="cm-footer-text editable">Merupakan kebahagiaan tak terhingga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu bagi kedua mempelai.</p>
+        <a
+          class="cm-btn-primary"
+          href="https://wa.me/6281224001122?text=Assalamualaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Aditya%20%26%20Nabila"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="cm-footer-names editable">Aditya & Nabila</strong>
+        <p class="cm-footer-families editable">Keluarga Besar Prakoso & Keluarga Besar Wijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="cm-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Gamelan Cirebonan">
+    <span class="cm-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="cm-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="cm-lightbox" class="cm-lightbox">
+    <button type="button" id="cm-lightbox-close" class="cm-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="cm-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="cm-toast" class="cm-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261219-04"></script>
+  <script src="editor.js?v=20261219-04"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
