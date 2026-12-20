@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T04:02:21.091Z",
-    "last_batch_completed_at": "2026-12-20T04:05:19.457Z",
-    "next_eligible_at": "2026-12-20T10:02:21.091Z"
+    "last_batch_started_at": "2026-12-20T05:02:48.559Z",
+    "last_batch_completed_at": "2026-12-20T05:05:45.372Z",
+    "next_eligible_at": "2026-12-20T11:02:48.559Z"
   },
   "items": [
     {
@@ -624,8 +624,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Batik Jlamprang Pekalongan simetris, aksen bunga pesisir",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T05:05:45.293Z"
     },
     {
       "index": 45,
@@ -638,8 +638,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 180000,
       "motifs": "Akulturasi Jawa-Tionghoa batik Tiga Negeri Lasem merah-biru-sogan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T05:05:45.293Z"
     },
     {
       "index": 46,
@@ -652,8 +652,8 @@
       "font_pair": "Cinzel + Manrope",
       "base_price": 180000,
       "motifs": "Busana Kustin Kutai beludru hitam & sulaman pasmen emas kerajaan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T05:05:45.293Z"
     },
     {
       "index": 47,
@@ -666,8 +666,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Kain Lunggi Songket Sambas, ornamen Kesultanan Sambas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T05:05:45.293Z"
     },
     {
       "index": 48,
@@ -680,8 +680,8 @@
       "font_pair": "Marcellus + Manrope",
       "base_price": 175000,
       "motifs": "Busana Babu Nggawi Tolaki Sulawesi Tenggara, motif tenun emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T05:05:45.293Z"
     },
     {
       "index": 49,
@@ -694,8 +694,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Sarung Tenun Donggala sutra, busana Nggembe Sulteng",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T05:05:45.293Z"
     },
     {
       "index": 50,

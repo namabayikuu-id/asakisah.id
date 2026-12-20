@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#243547" />
+  <meta name="description" content="Undangan pernikahan adat Pekalongan bernuansa indigo pesisir (#243547) dan emas antik (#e3be6b) dengan motif Batik Jlamprang simetris, aksen bunga pesisir, tipografi Playfair Display dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital." />
+  <title>Pekalongan Batik Jlamprang · Undangan Pernikahan Adat Pesisir</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-08" />
+</head>
+<body class="pj-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="pj-particles" class="pj-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="pj-cover" class="pj-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pj-hangings" aria-hidden="true">
+      <div class="pj-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e3be6b" stroke-width="2"/>
+      <circle cx="40" cy="54" r="24" fill="#243547" stroke="#e3be6b" stroke-width="1.6"/>
+      <circle cx="40" cy="54" r="17" fill="none" stroke="#f6dfa4" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <path d="M40 36L45 49L58 54L45 59L40 72L35 59L22 54L35 49Z" fill="rgba(227,190,107,0.34)" stroke="#f6dfa4" stroke-width="1.2"/>
+      <circle cx="40" cy="54" r="4" fill="#f6dfa4"/>
+      <line x1="40" y1="78" x2="40" y2="136" stroke="#e3be6b" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <circle cx="40" cy="140" r="4" fill="#e3be6b"/>
+    </svg></div>
+      <div class="pj-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e3be6b" stroke-width="2"/>
+      <circle cx="40" cy="54" r="24" fill="#243547" stroke="#e3be6b" stroke-width="1.6"/>
+      <circle cx="40" cy="54" r="17" fill="none" stroke="#f6dfa4" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <path d="M40 36L45 49L58 54L45 59L40 72L35 59L22 54L35 49Z" fill="rgba(227,190,107,0.34)" stroke="#f6dfa4" stroke-width="1.2"/>
+      <circle cx="40" cy="54" r="4" fill="#f6dfa4"/>
+      <line x1="40" y1="78" x2="40" y2="136" stroke="#e3be6b" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <circle cx="40" cy="140" r="4" fill="#e3be6b"/>
+    </svg></div>
+    </div>
+
+    <div class="pj-cover-card">
+      <div class="pj-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" fill="rgba(227,190,107,0.1)" stroke="#e3be6b" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="18" stroke="#f6dfa4" stroke-width="1" stroke-dasharray="2.5 2"/>
+      <path d="M32 14L37 27L50 32L37 37L32 50L27 37L14 32L27 27Z" fill="rgba(227,190,107,0.28)" stroke="#f6dfa4" stroke-width="1.3"/>
+      <path d="M21 21L32 28L43 21L36 32L43 43L32 36L21 43L28 32Z" stroke="#e3be6b" stroke-width="1.1" opacity="0.85"/>
+      <circle cx="32" cy="32" r="4" fill="#f6dfa4"/>
+    </svg></div>
+      <p class="pj-cover-sub">Assalamu'alaikum · Kota Batik</p>
+      <p class="pj-cover-kicker">Walimatul Ursy · Batik Jlamprang Pesisir</p>
+      <h2 class="pj-cover-names">Raka & Kirana</h2>
+      <p class="pj-cover-date">Sabtu, 09 Desember 2028 · Kota Pekalongan</p>
+      <div class="pj-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pj-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="pj-section pj-hero">
+      <div class="pj-hangings" aria-hidden="true">
+        <div class="pj-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e3be6b" stroke-width="2"/>
+      <circle cx="40" cy="54" r="24" fill="#243547" stroke="#e3be6b" stroke-width="1.6"/>
+      <circle cx="40" cy="54" r="17" fill="none" stroke="#f6dfa4" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <path d="M40 36L45 49L58 54L45 59L40 72L35 59L22 54L35 49Z" fill="rgba(227,190,107,0.34)" stroke="#f6dfa4" stroke-width="1.2"/>
+      <circle cx="40" cy="54" r="4" fill="#f6dfa4"/>
+      <line x1="40" y1="78" x2="40" y2="136" stroke="#e3be6b" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <circle cx="40" cy="140" r="4" fill="#e3be6b"/>
+    </svg></div>
+        <div class="pj-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#e3be6b" stroke-width="2"/>
+      <circle cx="40" cy="54" r="24" fill="#243547" stroke="#e3be6b" stroke-width="1.6"/>
+      <circle cx="40" cy="54" r="17" fill="none" stroke="#f6dfa4" stroke-width="1.1" stroke-dasharray="3 2"/>
+      <path d="M40 36L45 49L58 54L45 59L40 72L35 59L22 54L35 49Z" fill="rgba(227,190,107,0.34)" stroke="#f6dfa4" stroke-width="1.2"/>
+      <circle cx="40" cy="54" r="4" fill="#f6dfa4"/>
+      <line x1="40" y1="78" x2="40" y2="136" stroke="#e3be6b" stroke-width="1.5"/>
+      <line x1="33" y1="90" x2="33" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <line x1="47" y1="90" x2="47" y2="118" stroke="#e3be6b" stroke-width="1.1"/>
+      <circle cx="40" cy="140" r="4" fill="#e3be6b"/>
+    </svg></div>
+      </div>
+
+      <div class="pj-inner">
+        <div class="pj-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="14" y1="22" x2="86" y2="22" stroke="#e3be6b" stroke-width="1.3"/>
+      <line x1="154" y1="22" x2="226" y2="22" stroke="#e3be6b" stroke-width="1.3"/>
+      <circle cx="120" cy="22" r="16" fill="rgba(227,190,107,0.14)" stroke="#f6dfa4" stroke-width="1.4"/>
+      <path d="M120 10L123.5 18.5L132 22L123.5 25.5L120 34L116.5 25.5L108 22L116.5 18.5Z" fill="#e3be6b"/>
+      <circle cx="94" cy="22" r="2.5" fill="#f6dfa4"/>
+      <circle cx="146" cy="22" r="2.5" fill="#f6dfa4"/>
+    </svg></div>
+        <div class="pj-hero-crest editable">Batik Jlamprang · Bunga Pesisir · Indigo Emas</div>
+        <p class="pj-hero-eyebrow editable">Undangan Pernikahan Adat Pesisir Utara</p>
+        <h1 class="editable">Raka & Kirana</h1>
+        <p class="pj-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT serta mengharap doa restu Bapak/Ibu/Saudara/i, kami mengundang Anda menghadiri Akad Nikah dan Resepsi pernikahan putra-putri kami.</p>
+        <p class="pj-hero-greet" id="pj-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="pj-hero-date editable">Sabtu, 09 Desember 2028 · Kota Pekalongan</div>
+
+        <div class="pj-countdown" data-countdown-date="2028-12-09T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="pj-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pj-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pj-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pj-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="pj-section is-alt">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-card pj-quote-box">
+          <p class="pj-quote-motif editable">Jlamprang · Simetri Delapan Penjuru Harmoni</p>
+          <p class="pj-quote-text editable">“Sebagaimana delapan kelopak Batik Jlamprang yang bertaut dalam satu pusat, semoga rumah tangga kami senantiasa terjaga dalam keseimbangan, kesetiaan, dan kasih sayang.”</p>
+          <p class="pj-quote-source editable">Filosofi Batik Pesisir · Kearifan Luhur Pekalongan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="pj-section">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Kedua Mempelai · Jetayu & Wiradesa</p>
+          <h2 class="editable">Pertautan Dua Hati di Pesisir Utara</h2>
+          <p class="editable">Dengan penuh rasa syukur dan restu keluarga besar, kami memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="pj-couple-grid">
+          <article class="pj-card pj-profile">
+            <div class="pj-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Pekalongan Batik Jlamprang" />
+            </div>
+            <p class="pj-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raka Pratama Wijaya, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Bambang Wijaya & Ibu Hj. Sri Wulandari</p>
+            <p class="pj-profile-origin editable">Panjang Wetan · Kota Pekalongan, Jawa Tengah</p>
+          </article>
+
+          <article class="pj-card pj-profile">
+            <div class="pj-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Pekalongan Batik Jlamprang" />
+            </div>
+            <p class="pj-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Kirana Ayu Lestari, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Hendro Santoso & Ibu Hj. Dewi Ratnasari</p>
+            <p class="pj-profile-origin editable">Wiradesa · Kabupaten Pekalongan, Jawa Tengah</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="pj-section is-alt">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Tata Upacara · Pesisir Pekalongan</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu/Saudara/i menjadi keberkahan berharga bagi keluarga kami.</p>
+        </div>
+
+        <div class="pj-events-grid">
+
+          <article class="pj-card pj-event-card">
+            <span class="pj-event-badge editable">Adat Pesisir</span>
+            <h3 class="editable">Pengajian & Midodareni Batik</h3>
+            <p class="pj-event-date editable">Jumat, 08 Desember 2028</p>
+            <p class="editable">15.30 – 19.30 WIB</p>
+            <p class="editable pj-muted">Pendopo Rumah Batik Jetayu, Pekalongan Utara</p>
+          </article>
+
+          <article class="pj-card pj-event-card">
+            <span class="pj-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Penuh Khidmat</h3>
+            <p class="pj-event-date editable">Sabtu, 09 Desember 2028</p>
+            <p class="editable">08.00 – 10.00 WIB</p>
+            <p class="editable pj-muted">Masjid Agung Al-Jami’ Kauman, Kota Pekalongan</p>
+          </article>
+
+          <article class="pj-card pj-event-card">
+            <span class="pj-event-badge editable">Resepsi</span>
+            <h3 class="editable">Walimatul Ursy Jlamprang Emas</h3>
+            <p class="pj-event-date editable">Sabtu, 09 Desember 2028</p>
+            <p class="editable">11.30 – 15.00 WIB</p>
+            <p class="editable pj-muted">Khas Ballroom Hotel Pekalongan · Batik Pesisir / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="pj-section">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Lokasi Acara · Kota Pekalongan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Kawasan Jetayu & Hotel Khas Pekalongan</p>
+        </div>
+
+        <div class="pj-card pj-map-card">
+          <div class="pj-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Pekalongan Batik Jlamprang"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8832,109.6753&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="pj-map-address editable">Jl. Jetayu No. 1, Panjang Wetan, Kec. Pekalongan Utara, Kota Pekalongan, Jawa Tengah 51141</p>
+          <a
+            class="pj-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8832,109.6753"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="pj-section is-alt">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Jejak Kisah di Kota Batik</h2>
+          <p class="editable">Berawal dari kekaguman yang sama pada seni dan tradisi, hingga berlabuh dalam ikatan suci.</p>
+        </div>
+
+        <div class="pj-timeline">
+
+          <article class="pj-card pj-story-item">
+            <div class="pj-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Perjumpaan di Museum Batik Jetayu</h3>
+              <p class="editable">Pertemuan pertama dalam pameran arsip pola Batik Jlamprang dan desain ruang klasik pesisir.</p>
+            </div>
+          </article>
+
+          <article class="pj-card pj-story-item">
+            <div class="pj-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran & Singsetan Keluarga</h3>
+              <p class="editable">Kedua keluarga bertemu dalam suasana hangat bertukar kain batik tulis dan doa terbaik.</p>
+            </div>
+          </article>
+
+          <article class="pj-card pj-story-item">
+            <div class="pj-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Resepsi Jlamprang Emas</h3>
+              <p class="editable">Memulai lembaran baru rumah tangga dengan penuh syukur di bawah restu orang tua.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="pj-section">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Galeri · Indigo & Emas Pesisir</p>
+          <h2 class="editable">Keanggunan Motif Jlamprang</h2>
+          <p class="editable">Perpaduan biru indigo yang tenang dan kilau emas melambangkan keteduhan serta kemuliaan cinta.</p>
+        </div>
+
+        <div class="pj-gallery-grid">
+          <div class="pj-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Pekalongan Batik Jlamprang" /></div>
+          <div class="pj-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Pekalongan Batik Jlamprang" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="pj-section is-alt">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="pj-gift-grid">
+
+          <article class="pj-gift-card">
+            <div class="pj-gift-seal" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank Jateng</h3>
+            <code class="editable" data-copy-target>2018 0945 7712</code>
+            <p class="editable pj-muted">a.n. Raka Pratama Wijaya</p>
+            <button type="button" class="pj-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="pj-gift-card">
+            <div class="pj-gift-seal" aria-hidden="true">KA</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1390 0241 8856 0</code>
+            <p class="editable pj-muted">a.n. Kirana Ayu Lestari</p>
+            <button type="button" class="pj-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="pj-section">
+      <div class="pj-inner pj-reveal">
+        <div class="pj-heading">
+          <p class="pj-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="pj-card pj-rsvp-wrap">
+          <div class="pj-rsvp-summary" id="pj-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="pj-rsvp-form" class="pj-rsvp-form" novalidate>
+            <div class="pj-field">
+              <label for="pj-guest-input">Nama Lengkap</label>
+              <input id="pj-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="pj-field-row">
+              <div class="pj-field">
+                <label for="pj-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="pj-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="pj-field">
+                <label for="pj-count-input">Jumlah Tamu</label>
+                <input id="pj-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="pj-field">
+              <label for="pj-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="pj-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="pj-btn-primary pj-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="pj-rsvp-list" class="pj-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="pj-section pj-footer is-alt">
+      <div class="pj-inner pj-reveal">
+        <p class="pj-footer-title editable">Matur Nuwun & Barakallahu Fiikum</p>
+        <p class="pj-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih sebesar-besarnya. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="pj-btn-primary"
+          href="https://wa.me/6281228004401?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Raka%20%26%20Kirana"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pj-footer-names editable">Raka & Kirana</strong>
+        <p class="pj-footer-families editable">Keluarga Besar H. Bambang Wijaya & Keluarga Besar H. Hendro Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="pj-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Klasik Pesisir Pekalongan">
+    <span class="pj-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="pj-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pj-lightbox" class="pj-lightbox">
+    <button type="button" id="pj-lightbox-close" class="pj-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pj-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pj-toast" class="pj-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-08"></script>
+  <script src="editor.js?v=20261220-08"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
