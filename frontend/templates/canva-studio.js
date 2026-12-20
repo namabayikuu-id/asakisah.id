@@ -16,7 +16,7 @@
 
   const apiOrigin = location.protocol === 'file:'
     ? 'http://localhost:4000'
-    : `${location.protocol}//${location.hostname}:4000`;
+    : /^(localhost|127\.0\.0\.1)$/i.test(location.hostname) ? `${location.protocol}//${location.hostname}:4000` : location.origin;
   const apiUrl = `${apiOrigin}/api`;
   const designPath = clientId
     ? (isClientPortal ? `/client-portal/orders/${clientId}/design` : `/client-workspace/${clientId}/design`)

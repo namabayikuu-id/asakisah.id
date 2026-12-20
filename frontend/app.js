@@ -1,4 +1,4 @@
-const API_ORIGIN = `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`;
+const API_ORIGIN = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname) ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000` : location.origin;
 const API_URL = `${API_ORIGIN}/api`;
 
 const state = {
