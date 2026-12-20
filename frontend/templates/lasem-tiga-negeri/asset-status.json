@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T05:03:38.181Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Lasem Batik Tiga Negeri\" (Tradisional Indonesian heritage theme). Featuring authentic Akulturasi Jawa-Tionghoa batik Tiga Negeri Lasem merah-biru-sogan, rich color harmony of #6e1216 and warm #e8c26d gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": null
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Lasem Batik Tiga Negeri\" (Akulturasi Jawa-Tionghoa batik Tiga Negeri Lasem merah-biru-sogan), palette #6e1216 with #e8c26d gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Lasem Batik Tiga Negeri\" (Akulturasi Jawa-Tionghoa batik Tiga Negeri Lasem merah-biru-sogan), palette #6e1216 with #e8c26d gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Lasem Batik Tiga Negeri\" (Akulturasi Jawa-Tionghoa batik Tiga Negeri Lasem merah-biru-sogan), couple standing gracefully in an ornate heritage venue with palette #6e1216 and #e8c26d, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Lasem Batik Tiga Negeri\" featuring authentic Akulturasi Jawa-Tionghoa batik Tiga Negeri Lasem merah-biru-sogan, decor details in #6e1216 and #e8c26d tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}
