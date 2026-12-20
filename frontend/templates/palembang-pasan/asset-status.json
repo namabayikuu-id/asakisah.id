@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T11:04:29.826Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Palembang Aesan Paksangko\" (Tradisional Indonesian heritage theme). Featuring authentic Mahkota Aesan Paksangko, tenun songket merah-emas megah, rich color harmony of #610b19 and warm #f2cf70 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": null
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Palembang Aesan Paksangko\" (Mahkota Aesan Paksangko, tenun songket merah-emas megah), palette #610b19 with #f2cf70 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Palembang Aesan Paksangko\" (Mahkota Aesan Paksangko, tenun songket merah-emas megah), palette #610b19 with #f2cf70 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Palembang Aesan Paksangko\" (Mahkota Aesan Paksangko, tenun songket merah-emas megah), couple standing gracefully in an ornate heritage venue with palette #610b19 and #f2cf70, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Palembang Aesan Paksangko\" featuring authentic Mahkota Aesan Paksangko, tenun songket merah-emas megah, decor details in #610b19 and #f2cf70 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}

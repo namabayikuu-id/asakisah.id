@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T10:04:21.689Z",
-    "last_batch_completed_at": "2026-12-20T10:07:48.746Z",
-    "next_eligible_at": "2026-12-20T16:04:21.689Z"
+    "last_batch_started_at": "2026-12-20T11:03:32.309Z",
+    "last_batch_completed_at": "2026-12-20T11:06:58.142Z",
+    "next_eligible_at": "2026-12-20T17:03:32.309Z"
   },
   "items": [
     {
@@ -1128,8 +1128,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 185000,
       "motifs": "Mahkota Aesan Paksangko, tenun songket merah-emas megah",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T11:06:58.104Z"
     },
     {
       "index": 81,
@@ -1142,8 +1142,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 185000,
       "motifs": "Mozaik Islami maroon & emas, gerbang istana pembuka",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T11:06:58.104Z"
     },
     {
       "index": 82,
@@ -1156,8 +1156,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Biru laut Mediterania, ombak halus & motif ubin elegan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T11:06:58.104Z"
     },
     {
       "index": 83,
@@ -1170,8 +1170,8 @@
       "font_pair": "Cinzel + Ma Shan Zheng + Poppins",
       "base_price": 175000,
       "motifs": "Deretan lampion berpendar, kilau malam hangat Imlek",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T11:06:58.104Z"
     },
     {
       "index": 84,
@@ -1184,8 +1184,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Bunga hortensia biru langit, kelopak awan lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T11:06:58.104Z"
     },
     {
       "index": 85,
@@ -1198,8 +1198,8 @@
       "font_pair": "Playfair Display + Great Vibes + Manrope",
       "base_price": 185000,
       "motifs": "Kilau rose gold mewah, bingkai berlian tipis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T11:06:58.104Z"
     },
     {
       "index": 86,
