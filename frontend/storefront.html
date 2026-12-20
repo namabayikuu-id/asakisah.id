@@ -26,26 +26,28 @@
       background: var(--cream);
       color: var(--ink);
       line-height: 1.6;
+      overflow-x: clip;
     }
     a { color: inherit; }
     .hidden { display: none !important; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 1.75rem); }
 
     /* Sticky Glass Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(251, 249, 245, 0.88);
+      background: rgba(251, 249, 245, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(28, 25, 23, 0.08);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 1rem; min-height: 70px;
+      gap: 0.75rem; min-height: 68px;
     }
     .brand-link {
-      display: flex; align-items: center; gap: 0.7rem;
-      text-decoration: none; font-weight: 800; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 0.65rem;
+      text-decoration: none; font-weight: 800; letter-spacing: -0.02em; min-width: 0;
     }
+    #nav-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .brand-mark {
       width: 38px; height: 38px; border-radius: 12px;
       background: var(--brand); color: var(--accent);
@@ -56,7 +58,25 @@
     .nav-links { display: flex; gap: 1.4rem; align-items: center; font-size: 0.88rem; font-weight: 600; color: #44403c; }
     .nav-links a { text-decoration: none; transition: color 0.15s; }
     .nav-links a:hover { color: var(--brand); }
-    .nav-actions { display: flex; align-items: center; gap: 0.55rem; }
+    .nav-actions { display: flex; align-items: center; gap: 0.45rem; flex-shrink: 0; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid #d6d3d1; background: #fff; color: var(--ink);
+      cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .mobile-menu {
+      display: none; border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.98);
+      padding: 0.85rem clamp(1rem, 3vw, 1.75rem) 1.05rem;
+    }
+    .mobile-menu.is-open { display: block; }
+    .mobile-menu-links { display: grid; gap: 0.2rem; }
+    .mobile-menu-links a {
+      display: block; text-decoration: none; font-size: 0.92rem; font-weight: 600;
+      color: var(--ink); padding: 0.65rem 0.75rem; border-radius: 10px;
+    }
+    .mobile-menu-links a:hover { background: #f5f5f4; }
 
     /* Buttons */
     .btn {
@@ -196,17 +216,17 @@
     }
     .cat-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
     .search-input {
-      padding: 0.62rem 1rem; border: 1px solid #d6d3d1; border-radius: 999px;
-      background: #fff; min-width: 240px; font: inherit; font-size: 0.86rem;
+      padding: 0.68rem 1rem; border: 1px solid #d6d3d1; border-radius: 999px;
+      background: #fff; min-width: 240px; font: inherit; font-size: 0.86rem; min-height: 44px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.35rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.4rem); }
     .card {
       background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-      display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; min-width: 0;
     }
     .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(28, 25, 23, 0.1); }
     .preview {
-      min-height: 235px; padding: 1.35rem; display: flex; flex-direction: column;
+      aspect-ratio: 4 / 3; min-height: 220px; padding: 1.25rem; display: flex; flex-direction: column;
       justify-content: flex-end; align-items: flex-start; text-align: left; position: relative; overflow: hidden;
     }
     .preview-img {
@@ -224,13 +244,17 @@
       background: rgba(15, 23, 42, 0.68); color: var(--accent); padding: 4px 10px;
       border-radius: 999px; font: 500 10px 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase;
     }
-    .preview h3 { margin: 8px 0 0; font: 600 1.55rem 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
-    .card-body { padding: 1.15rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
-    .card-body p { margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; flex: 1; }
+    .preview h3 { margin: 8px 0 0; font: 600 clamp(1.32rem, 2vw, 1.55rem) 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
+    .card-body { padding: 1.1rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+    .card-body p {
+      margin: 0; color: var(--muted); font-size: 0.84rem; line-height: 1.55; flex: 1;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
-    .price-main { font-size: 1.15rem; font-weight: 800; color: var(--brand); }
+    .price-main { font-size: 1.12rem; font-weight: 800; color: var(--brand); }
     .price-sub { font-size: 0.74rem; color: var(--muted); }
-    .card-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0.55rem; }
+    .card-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .card-actions .btn { width: 100%; min-height: 40px; padding-inline: 0.7rem; }
 
     /* Steps, Testimonials, FAQ */
     .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
@@ -351,14 +375,43 @@
 
     .empty { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 3rem 1.5rem; text-align: center; color: var(--muted); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .nav-links { display: none; }
-      .hero-grid, .about-grid, .tier-grid, .steps-grid, .rev-grid { grid-template-columns: 1fr; }
-      .hero-deck { min-height: 290px; margin-top: 1rem; }
-      .deck-card { width: 165px; height: 230px; }
+      .nav-toggle { display: inline-flex; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .grid, .steps-grid, .rev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-deck { min-height: 295px; margin-top: 0.75rem; }
+      .deck-card { width: 168px; height: 235px; }
       .deck-card:nth-child(1) { transform: translate(-64px, 12px) rotate(-7deg); }
       .deck-card:nth-child(3) { transform: translate(64px, 14px) rotate(7deg); }
-      .features-grid, .pkg-options, .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .nav-inner { min-height: 62px; }
+      .tier-grid, .features-grid, .grid, .steps-grid, .rev-grid, .pkg-options, .form-row-2 { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { width: 100%; min-height: 46px; }
+      .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+      .hero-deck { min-height: 245px; }
+      .deck-card { width: 136px; height: 194px; border-radius: 16px; }
+      .deck-card:nth-child(1) { transform: translate(-48px, 12px) rotate(-7deg); }
+      .deck-card:nth-child(2) { transform: translate(0, -6px) scale(1.05); }
+      .deck-card:nth-child(3) { transform: translate(48px, 14px) rotate(7deg); }
+      .deck-card .deck-cap { padding: 0.65rem; font-size: 0.72rem; }
+      .catalog-toolbar { flex-direction: column; align-items: stretch; }
+      .cat-pills {
+        flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .cat-pills::-webkit-scrollbar { display: none; }
+      .cat-btn { flex: 0 0 auto; white-space: nowrap; }
+      .search-input { width: 100%; min-width: 0; font-size: 16px; }
+      .preview { min-height: 205px; }
+      .modal-card { padding: 1.15rem; border-radius: 16px; }
+      .form-grid input, .form-grid textarea, .form-grid select { font-size: 16px; }
+    }
+    @media (max-width: 460px) {
+      .pay-methods { grid-template-columns: 1fr; }
+      .nav-actions .btn { padding: 0.48rem 0.72rem; font-size: 0.74rem; }
     }
   </style>
 </head>
@@ -369,7 +422,7 @@
         <span id="nav-logo" class="brand-mark">S</span>
         <span id="nav-brand-name">Memuat Studio…</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#tentang">Tentang</a>
         <a href="#paket">Paket</a>
         <a href="#katalog">Katalog</a>
@@ -380,7 +433,20 @@
       <div class="nav-actions">
         <button type="button" id="btn-my-orders" class="btn btn-outline btn-sm hidden">Pesanan Saya</button>
         <button type="button" id="btn-auth-trigger" class="btn btn-primary btn-sm">Masuk / Daftar</button>
+        <button type="button" id="sf-nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sf-mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
+    </div>
+    <div id="sf-mobile-menu" class="mobile-menu">
+      <nav class="mobile-menu-links" aria-label="Navigasi mobile">
+        <a href="#tentang">Tentang</a>
+        <a href="#paket">Paket</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </div>
   </header>
 
@@ -1269,6 +1335,20 @@
           $('#sf-grid').innerHTML = `<div class="empty" style="grid-column:1/-1">${esc(err.message)}</div>`;
         }
       }
+
+      // Mobile Navigation Drawer
+      const sfNavToggle = $('#sf-nav-toggle');
+      const sfMobileMenu = $('#sf-mobile-menu');
+      sfNavToggle?.addEventListener('click', () => {
+        const isOpen = sfMobileMenu?.classList.toggle('is-open');
+        sfNavToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      });
+      sfMobileMenu?.addEventListener('click', (e) => {
+        if (e.target.closest('a')) {
+          sfMobileMenu.classList.remove('is-open');
+          sfNavToggle?.setAttribute('aria-expanded', 'false');
+        }
+      });
 
       boot();
     })();
