@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T21:05:06.575Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/islami-andalusia/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Islami Noor Champagne\" (Islami Indonesian heritage theme). Featuring authentic Cahaya fajar champagne hangat, kisi-kisi mashrabiya emas tipis, rich color harmony of #5c4b3b and warm #f2dfc0 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "islami-elegan/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Islami Noor Champagne\" (Cahaya fajar champagne hangat, kisi-kisi mashrabiya emas tipis), palette #5c4b3b with #f2dfc0 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "islami-elegan/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Islami Noor Champagne\" (Cahaya fajar champagne hangat, kisi-kisi mashrabiya emas tipis), palette #5c4b3b with #f2dfc0 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "islami-elegan/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Islami Noor Champagne\" (Cahaya fajar champagne hangat, kisi-kisi mashrabiya emas tipis), couple standing gracefully in an ornate heritage venue with palette #5c4b3b and #f2dfc0, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "islami-elegan/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Islami Noor Champagne\" featuring authentic Cahaya fajar champagne hangat, kisi-kisi mashrabiya emas tipis, decor details in #5c4b3b and #f2dfc0 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}

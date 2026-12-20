@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#693c45" />
+  <meta name="description" content="Undangan pernikahan Islami Alhambra Blush bernuansa dusty rose anggur (#693c45) dan sampanye emas (#edd0b4) dengan lengkung istana Alhambra nan romantis." />
+  <title>Islami Alhambra Blush · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-24" />
+</head>
+<body class="iab-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="iab-particles" class="iab-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="iab-cover" class="iab-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="iab-hangings" aria-hidden="true">
+      <div class="iab-hanging"><svg viewBox="0 0 80 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#edd0b4" stroke-width="1.5"/>
+      <path d="M40 30 C26 42 22 60 28 74 L24 84 L40 94 L56 84 L52 74 C58 60 54 42 40 30 Z" fill="rgba(105,60,69,0.75)" stroke="#edd0b4" stroke-width="1.4"/>
+      <path d="M32 68 V54 C32 47 36 44 40 42 C44 44 48 47 48 54 V68 Z" fill="rgba(237,208,180,0.34)" stroke="#f7e4d0" stroke-width="1"/>
+      <line x1="40" y1="94" x2="40" y2="150" stroke="#edd0b4" stroke-width="1.2"/>
+      <path d="M34 150 L40 176 L46 150 Z" fill="rgba(105,60,69,0.55)" stroke="#edd0b4" stroke-width="1.1"/>
+    </svg></div>
+      <div class="iab-hanging is-right"><svg viewBox="0 0 80 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#edd0b4" stroke-width="1.5"/>
+      <path d="M40 30 C26 42 22 60 28 74 L24 84 L40 94 L56 84 L52 74 C58 60 54 42 40 30 Z" fill="rgba(105,60,69,0.75)" stroke="#edd0b4" stroke-width="1.4"/>
+      <path d="M32 68 V54 C32 47 36 44 40 42 C44 44 48 47 48 54 V68 Z" fill="rgba(237,208,180,0.34)" stroke="#f7e4d0" stroke-width="1"/>
+      <line x1="40" y1="94" x2="40" y2="150" stroke="#edd0b4" stroke-width="1.2"/>
+      <path d="M34 150 L40 176 L46 150 Z" fill="rgba(105,60,69,0.55)" stroke="#edd0b4" stroke-width="1.1"/>
+    </svg></div>
+    </div>
+    <div class="iab-cover-card">
+      <div class="iab-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="21" stroke="#693c45" stroke-width="1.2"/>
+      <rect x="20" y="20" width="24" height="24" stroke="#8c5a46" stroke-width="1.1" fill="rgba(237,208,180,0.22)"/>
+      <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)" stroke="#693c45" stroke-width="1.1" fill="rgba(105,60,69,0.10)"/>
+      <path d="M27 38 V30 C27 26 29.5 24 32 23 C34.5 24 37 26 37 30 V38 Z" fill="rgba(237,208,180,0.45)" stroke="#693c45" stroke-width="1"/>
+    </svg></div>
+      <p class="iab-cover-sub is-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="iab-cover-kicker">Walimatul Ursy · Istana Alhambra Blush</p>
+      <h2 class="iab-cover-names">Zaidan & Alya</h2>
+      <p class="iab-cover-date">Sabtu, 2 Desember 2028 · Yogyakarta</p>
+      <div class="iab-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="iab-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="iab-section iab-hero">
+      <div class="iab-hangings" aria-hidden="true">
+        <div class="iab-hanging"><svg viewBox="0 0 80 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#edd0b4" stroke-width="1.5"/>
+      <path d="M40 30 C26 42 22 60 28 74 L24 84 L40 94 L56 84 L52 74 C58 60 54 42 40 30 Z" fill="rgba(105,60,69,0.75)" stroke="#edd0b4" stroke-width="1.4"/>
+      <path d="M32 68 V54 C32 47 36 44 40 42 C44 44 48 47 48 54 V68 Z" fill="rgba(237,208,180,0.34)" stroke="#f7e4d0" stroke-width="1"/>
+      <line x1="40" y1="94" x2="40" y2="150" stroke="#edd0b4" stroke-width="1.2"/>
+      <path d="M34 150 L40 176 L46 150 Z" fill="rgba(105,60,69,0.55)" stroke="#edd0b4" stroke-width="1.1"/>
+    </svg></div>
+        <div class="iab-hanging is-right"><svg viewBox="0 0 80 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#edd0b4" stroke-width="1.5"/>
+      <path d="M40 30 C26 42 22 60 28 74 L24 84 L40 94 L56 84 L52 74 C58 60 54 42 40 30 Z" fill="rgba(105,60,69,0.75)" stroke="#edd0b4" stroke-width="1.4"/>
+      <path d="M32 68 V54 C32 47 36 44 40 42 C44 44 48 47 48 54 V68 Z" fill="rgba(237,208,180,0.34)" stroke="#f7e4d0" stroke-width="1"/>
+      <line x1="40" y1="94" x2="40" y2="150" stroke="#edd0b4" stroke-width="1.2"/>
+      <path d="M34 150 L40 176 L46 150 Z" fill="rgba(105,60,69,0.55)" stroke="#edd0b4" stroke-width="1.1"/>
+    </svg></div>
+      </div>
+      <div class="iab-inner iab-hero-panel">
+        <div class="iab-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="30" x2="88" y2="30" stroke="#edd0b4" stroke-width="1.4"/>
+      <line x1="152" y1="30" x2="224" y2="30" stroke="#edd0b4" stroke-width="1.4"/>
+      <path d="M90 30 Q100 10 120 10 Q140 10 150 30" stroke="#693c45" stroke-width="1.3" fill="rgba(237,208,180,0.20)"/>
+      <path d="M104 30 Q110 18 120 18 Q130 18 136 30" stroke="#8c5a46" stroke-width="1" fill="none"/>
+      <circle cx="120" cy="24" r="2.6" fill="#693c45"/>
+    </svg></div>
+        <div class="iab-hero-crest is-arabic editable">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+        <p class="iab-hero-eyebrow editable">Undangan Pernikahan Islami · Ukiran Andalusia</p>
+        <h1 class="editable">Zaidan & Alya</h1>
+        <p class="iab-hero-intro editable">Dengan memohon berkah Allah SWT dan diiringi doa restu kedua orang tua, kami mengundang Anda menghadiri akad nikah serta walimatul ursy kami di Yogyakarta.</p>
+        <p class="iab-hero-greet" id="iab-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="iab-hero-date editable">Sabtu, 2 Desember 2028 · Yogyakarta</div>
+
+        <div class="iab-countdown" data-countdown-date="2028-12-02T08:00:00+07:00" aria-label="Hitung mundur hari bahagia Zaidan & Alya">
+          <div class="iab-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="iab-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="iab-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="iab-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="iab-section is-alt">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-card iab-quote-box">
+          <p class="iab-quote-motif is-arabic editable">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً</p>
+          <p class="iab-quote-extra editable">QS. Ar-Rum · Ayat 21</p>
+          <p class="iab-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, agar kamu merasa tenteram, serta dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+          <p class="iab-quote-source editable">Zaidan & Alya · Yogyakarta 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="iab-section">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Zaidan & Alya</h2>
+          <p class="editable">Dua hati dipertemukan dalam kelembutan kasih dan niat suci membangun rumah tangga yang diberkahi.</p>
+        </div>
+
+        <div class="iab-couple-grid">
+          <article class="iab-card iab-profile">
+            <div class="iab-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Islami Alhambra Blush" />
+            </div>
+            <p class="iab-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Zaidan Malik Ibrahim, S.H.</h3>
+            <p class="editable">Putra kedua dari Bpk. H. Suryo Wibowo & Ibu Hj. Nuraini Dewi</p>
+            <p class="iab-profile-origin editable">Kotabaru · Yogyakarta</p>
+          </article>
+
+          <article class="iab-card iab-profile">
+            <div class="iab-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Islami Alhambra Blush" />
+            </div>
+            <p class="iab-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Alya Maharani Kusuma, S.Ds.</h3>
+            <p class="editable">Putri pertama dari Bpk. H. Bambang Sutrisno & Ibu Hj. Ratna Wulan</p>
+            <p class="iab-profile-origin editable">Gejayan · Sleman</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="iab-section is-alt">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Akad Nikah &amp; Walimatul Ursy</h2>
+          <p class="editable">Dress code: Nuansa dusty rose, maroon lembut, krem sampanye, atau putih gading.</p>
+        </div>
+
+        <div class="iab-events-grid">
+          <article class="iab-card iab-event-card">
+            <span class="iab-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="iab-event-date editable">Sabtu, 2 Desember 2028</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="editable iab-muted">Masjid Syuhada, Kotabaru, Yogyakarta</p>
+          </article>
+          <article class="iab-card iab-event-card">
+            <span class="iab-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Walimatul Ursy Sesi 1</h3>
+            <p class="iab-event-date editable">Sabtu, 2 Desember 2028</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable iab-muted">Pendopo Alhambra Blush · Kotabaru</p>
+          </article>
+          <article class="iab-card iab-event-card">
+            <span class="iab-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Walimatul Ursy Sesi 2</h3>
+            <p class="iab-event-date editable">Sabtu, 2 Desember 2028</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable iab-muted">Pendopo Alhambra Blush · Kotabaru</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="iab-section">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Lokasi Acara · Yogyakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Masjid Syuhada & Pendopo Alhambra Blush</p>
+        </div>
+
+        <div class="iab-card iab-map-card">
+          <div class="iab-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Islami Alhambra Blush"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.7867,110.3712&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="iab-map-address editable">Jl. I Dewa Nyoman Oka No. 13, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta 55224</p>
+          <a
+            class="iab-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.7867,110.3712"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="iab-section is-alt">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Jejak Cinta · Taman Andalusia</p>
+          <h2 class="editable">Kisah Menuju Halal</h2>
+          <p class="editable">Terukir perlahan bagai pahatan halus di dinding istana merah muda, kisah kami tumbuh atas izin Sang Maha Cinta.</p>
+        </div>
+
+        <div class="iab-timeline">
+          <article class="iab-card iab-story-item">
+            <div class="iab-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kotabaru</h3>
+              <p class="editable">Saling mengenal dalam pameran seni islami dan literasi desain di Yogyakarta.</p>
+            </div>
+          </article>
+          <article class="iab-card iab-story-item">
+            <div class="iab-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Khitbah Penuh Hangat</h3>
+              <p class="editable">Kedua keluarga besar duduk bersama menyatukan doa restu dalam suasana akrab.</p>
+            </div>
+          </article>
+          <article class="iab-card iab-story-item">
+            <div class="iab-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Walimah</h3>
+              <p class="editable">Memulai perjalanan ibadah seumur hidup disaksikan keluarga tercinta dan sahabat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="iab-section">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Nuansa Alhambra & Blush Emas</h2>
+          <p class="editable">Harmoni dusty rose lembut, ukiran klasik Andalusia, dan sentuhan sampanye hangat.</p>
+        </div>
+
+        <div class="iab-gallery-grid">
+          <div class="iab-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Islami Alhambra Blush 1" /></div>
+          <div class="iab-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Islami Alhambra Blush 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="iab-section is-alt">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu serta kehadiran Bapak/Ibu/Saudara/i adalah anugerah terbesar. Tanda kasih digital dapat disampaikan melalui:</p>
+        </div>
+
+        <div class="iab-gift-grid">
+          <article class="iab-gift-card">
+            <div class="iab-gift-seal" aria-hidden="true"><span>ZM</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7178 3310 5622</code>
+            <p class="editable iab-muted">a.n. Zaidan Malik Ibrahim</p>
+            <button type="button" class="iab-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="iab-gift-card">
+            <div class="iab-gift-seal" aria-hidden="true"><span>AM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4560 9123 7781</code>
+            <p class="editable iab-muted">a.n. Alya Maharani Kusuma</p>
+            <button type="button" class="iab-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="iab-section">
+      <div class="iab-inner iab-reveal">
+        <div class="iab-heading">
+          <p class="iab-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="iab-card iab-rsvp-wrap">
+          <div class="iab-rsvp-summary" id="iab-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="iab-rsvp-form" class="iab-rsvp-form" novalidate>
+            <div class="iab-field">
+              <label for="iab-guest-input">Nama Lengkap</label>
+              <input id="iab-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="iab-field-row">
+              <div class="iab-field">
+                <label for="iab-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="iab-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="iab-field">
+                <label for="iab-count-input">Jumlah Tamu</label>
+                <input id="iab-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="iab-field">
+              <label for="iab-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="iab-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Zaidan & Alya..." required></textarea>
+            </div>
+            <button type="submit" class="iab-btn-primary iab-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="iab-rsvp-list" class="iab-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="iab-section iab-footer is-alt">
+      <div class="iab-inner iab-reveal">
+        <p class="iab-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="iab-footer-text editable">Terima kasih atas segala doa, perhatian, dan kehadiran Anda dalam menyemarakkan hari bahagia kami.</p>
+        <a
+          class="iab-btn-primary"
+          href="https://wa.me/6281233332028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20walimatul%20ursy%20Zaidan%20%26%20Alya."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="iab-footer-names editable">Zaidan & Alya</strong>
+        <p class="iab-footer-families editable">Keluarga Bpk. H. Suryo Wibowo & Keluarga Bpk. H. Bambang Sutrisno</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="iab-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud Andalusia Lembut">
+    <span class="iab-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="iab-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="iab-lightbox" class="iab-lightbox">
+    <button type="button" id="iab-lightbox-close" class="iab-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="iab-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="iab-toast" class="iab-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-24"></script>
+  <script src="editor.js?v=20261221-24"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
