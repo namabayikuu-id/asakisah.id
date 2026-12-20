@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T15:04:25.083Z",
+  "assets": {
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "bali-nusantara/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Bali Payas Agung\" (Gelungan Payas Agung, ukiran barong emas, kain prada Bali, bunga kamboja), palette #5e1414 with #f0c65d gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "bali-nusantara/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Bali Payas Agung\" (Gelungan Payas Agung, ukiran barong emas, kain prada Bali, bunga kamboja), palette #5e1414 with #f0c65d gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "bali-nusantara/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Bali Payas Agung\" (Gelungan Payas Agung, ukiran barong emas, kain prada Bali, bunga kamboja), couple standing gracefully in an ornate heritage venue with palette #5e1414 and #f0c65d, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "bali-nusantara/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Bali Payas Agung\" featuring authentic Gelungan Payas Agung, ukiran barong emas, kain prada Bali, bunga kamboja, decor details in #5e1414 and #f0c65d tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    },
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/bali-agung/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Bali Payas Agung\" (Tradisional Indonesian heritage theme). Featuring authentic Gelungan Payas Agung, ukiran barong emas, kain prada Bali, bunga kamboja, rich color harmony of #5e1414 and warm #f0c65d gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    }
+  }
+}
