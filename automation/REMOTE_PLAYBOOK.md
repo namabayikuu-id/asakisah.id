@@ -113,13 +113,16 @@ Setiap folder `frontend/templates/<slug>/` **wajib** memiliki:
 1. Update `automation/templates-100-queue.json`:
    - Set `"status": "done"` dan `"completed_at": "<ISO timestamp>"` pada setiap template yang berhasil selesai di batch ini.
    - Jalankan `node automation/batch-gate.mjs finish` agar `schedule_state` ikut tersinkron.
-2. Rebuild katalog statis agar preview Vercel / mode offline selalu sinkron:
+2. Optimasi aset gambar otomatis (Progressive JPEG + thumbnail katalog `thumb.jpg` + `loading="lazy"`) & rebuild katalog statis agar preview Vercel / server produksi / mode offline selalu cepat & sinkron:
    ```bash
+   node automation/optimize-assets.mjs --add-lazy
    node automation/build-static-catalog.mjs
    ```
+   *(Catatan: `mark-asset-status.mjs` juga otomatis mengompres file baru setiap kali `ready`/`fallback` dipanggil; `build-static-catalog.mjs` otomatis memakai `thumb.jpg` ~30 KB dan mendeduplikasi URL thumbnail untuk template `placeholder` agar kena browser cache.)*
 3. Verifikasi semua file yang baru dibuat:
    - Jalankan `node --check frontend/templates/<slug>/app.js` dan `node --check frontend/templates/<slug>/editor.js` untuk setiap template baru.
    - Pastikan semua 5 file gambar di `frontend/templates/<slug>/assets/` ada dan ukurannya > 5 KB.
+   - Pastikan semua `<img>` konten (`groom.jpg`, `bride.jpg`, `gallery-1.jpg`, `gallery-2.jpg`) memakai `loading="lazy" decoding="async"`.
    - Pastikan tidak ada string `✦` dan tidak ada kata `Canva` (case-insensitive di konten teks terlihat) di file `index.html` baru.
    - Pastikan seluruh `::before`/`::after` memakai `pointer-events: none;` dan `#open-invitation` memakai `position: relative; z-index: 10; cursor: pointer;`.
 

@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -16,6 +17,25 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const TEMPLATES_DIR = path.join(ROOT, 'frontend', 'templates');
 const QUEUE_PATH = path.join(__dirname, 'templates-100-queue.json');
+const OPTIMIZE_SCRIPT = path.join(__dirname, 'optimize-assets.mjs');
+
+function autoOptimizeAsset(slug, slotFile, targetPath, { removeThumb = false, refreshThumb = false } = {}) {
+  try {
+    if (removeThumb) {
+      const thumbPath = path.join(TEMPLATES_DIR, slug, 'assets', 'thumb.jpg');
+      if (fs.existsSync(thumbPath)) fs.unlinkSync(thumbPath);
+    }
+    if (fs.existsSync(OPTIMIZE_SCRIPT)) {
+      if (refreshThumb) {
+        execFileSync(process.execPath, [OPTIMIZE_SCRIPT, '--slug', slug], { cwd: ROOT, stdio: 'ignore' });
+      } else if (targetPath && fs.existsSync(targetPath)) {
+        execFileSync(process.execPath, [OPTIMIZE_SCRIPT, '--file', targetPath], { cwd: ROOT, stdio: 'ignore' });
+      }
+    }
+  } catch {
+    // Non-blocking: never fail a batch if image optimizer is unavailable
+  }
+}
 
 const SLOTS = {
   'hero-bg.jpg': { label: 'Cover / Hero Utama', target_width: 1080, target_height: 1920, aspect_ratio: '9:16' },
@@ -112,7 +132,8 @@ if (cmd === 'fallback') {
     console.error(`Fallback source not found: ${srcPath}`);
     process.exit(1);
   }
-  fs.copyFileSync(srcPath, path.join(assetsDir, slotFile));
+  const destPath = path.join(assetsDir, slotFile);
+  fs.copyFileSync(srcPath, destPath);
   doc.assets[slotFile] = {
     status: 'placeholder',
     source_fallback: fallbackRel.replace(/\\/g, '/'),
@@ -123,6 +144,7 @@ if (cmd === 'fallback') {
     reason
   };
   saveStatus(templateDir, doc);
+  autoOptimizeAsset(slug, slotFile, destPath, { removeThumb: slotFile === 'hero-bg.jpg' });
   console.log(`MARKED_PLACEHOLDER ${slug}/${slotFile} <- ${fallbackRel} (${reason})`);
   process.exit(0);
 }
@@ -139,6 +161,8 @@ if (cmd === 'ready') {
     reason: null
   };
   saveStatus(templateDir, doc);
+  const destPath = path.join(assetsDir, slotFile);
+  autoOptimizeAsset(slug, slotFile, destPath, { refreshThumb: slotFile === 'hero-bg.jpg' && status === 'custom_ready' });
   console.log(`MARKED_${status.toUpperCase()} ${slug}/${slotFile}`);
   process.exit(0);
 }

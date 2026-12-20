@@ -94,8 +94,51 @@ function extractCssColors(templateDir) {
 }
 
 function getTemplateThumbnailUrl(templateDir, slug) {
-  const encodeRelPath = (rel) =>
-    `templates/${encodeURIComponent(slug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+  const encodeRelPath = (targetSlug, rel) =>
+    `templates/${encodeURIComponent(targetSlug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+
+  const resolveBestThumbInDir = (dirPath, targetSlug) => {
+    const thumbPath = path.join(dirPath, 'assets/thumb.jpg');
+    const heroPath = path.join(dirPath, 'assets/hero-bg.jpg');
+    if (fs.existsSync(thumbPath)) {
+      try {
+        const thumbMtime = fs.statSync(thumbPath).mtimeMs;
+        const heroMtime = fs.existsSync(heroPath) ? fs.statSync(heroPath).mtimeMs : 0;
+        if (thumbMtime + 1000 >= heroMtime) {
+          return encodeRelPath(targetSlug, 'assets/thumb.jpg');
+        }
+      } catch {
+        return encodeRelPath(targetSlug, 'assets/thumb.jpg');
+      }
+    }
+    if (fs.existsSync(heroPath)) {
+      return encodeRelPath(targetSlug, 'assets/hero-bg.jpg');
+    }
+    return null;
+  };
+
+  // Deduplicate placeholder thumbnails so catalog & storefront reuse a single cached fallback image
+  const statusPath = path.join(templateDir, 'asset-status.json');
+  if (fs.existsSync(statusPath)) {
+    try {
+      const statusDoc = JSON.parse(fs.readFileSync(statusPath, 'utf8'));
+      const heroMeta = statusDoc?.assets?.['hero-bg.jpg'];
+      if (heroMeta?.status === 'placeholder' && heroMeta?.source_fallback) {
+        const m = String(heroMeta.source_fallback).match(/frontend\/templates\/([^/]+)\/assets\/hero-bg\.jpg$/i);
+        if (m && m[1] !== slug) {
+          const fallbackSlug = m[1];
+          const fallbackDir = path.join(TEMPLATES_DIR, fallbackSlug);
+          const sharedUrl = resolveBestThumbInDir(fallbackDir, fallbackSlug);
+          if (sharedUrl) return sharedUrl;
+        }
+      }
+    } catch {
+      // ignore malformed asset-status.json
+    }
+  }
+
+  const directThumb = resolveBestThumbInDir(templateDir, slug);
+  if (directThumb) return directThumb;
 
   const preferred = [
     'assets/hero-bg.jpg',
@@ -116,7 +159,7 @@ function getTemplateThumbnailUrl(templateDir, slug) {
   for (const rel of preferred) {
     const candidatePath = path.join(templateDir, rel);
     if (fs.existsSync(candidatePath)) {
-      return encodeRelPath(rel);
+      return encodeRelPath(slug, rel);
     }
   }
 
@@ -162,7 +205,7 @@ function getTemplateThumbnailUrl(templateDir, slug) {
 
   if (!candidates.length) return null;
   candidates.sort((a, b) => b.score - a.score || b.size - a.size);
-  return encodeRelPath(candidates[0].rel);
+  return encodeRelPath(slug, candidates[0].rel);
 }
 
 function readTemplateEntry(slug) {
