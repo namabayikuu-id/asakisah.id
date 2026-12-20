@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#610b19" />
+  <meta name="description" content="Undangan pernikahan adat Palembang bernuansa merah marun songket Lepus (#610b19) dan emas mahkota Aesan Paksangko (#f2cf70) dengan bingkai ukiran Limas, galeri, peta lokasi, dan RSVP." />
+  <title>Palembang Aesan Paksangko · Undangan Pernikahan Adat Palembang</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-14" />
+</head>
+<body class="pp-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="pp-particles" class="pp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="pp-cover" class="pp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pp-hangings" aria-hidden="true">
+      <div class="pp-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f2cf70" stroke-width="1.3"/>
+  <path d="M22 60 Q40 24 58 60 Q40 72 22 60Z" fill="#7c1425" stroke="#f2cf70" stroke-width="1.4"/>
+  <path d="M30 56 Q40 36 50 56 Q40 62 30 56Z" fill="#33050d" stroke="#fff4d4" stroke-width="1"/>
+  <circle cx="40" cy="52" r="3" fill="#f2cf70"/>
+  <polygon points="40,70 50,86 40,102 30,86" fill="#610b19" stroke="#f2cf70" stroke-width="1.3"/>
+  <rect x="34" y="102" width="12" height="8" rx="2" fill="#f2cf70"/>
+  <line x1="36" y1="110" x2="32" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+  <line x1="40" y1="110" x2="40" y2="164" stroke="#fff4d4" stroke-width="1.3"/>
+  <line x1="44" y1="110" x2="48" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+</svg></div>
+      <div class="pp-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f2cf70" stroke-width="1.3"/>
+  <path d="M22 60 Q40 24 58 60 Q40 72 22 60Z" fill="#7c1425" stroke="#f2cf70" stroke-width="1.4"/>
+  <path d="M30 56 Q40 36 50 56 Q40 62 30 56Z" fill="#33050d" stroke="#fff4d4" stroke-width="1"/>
+  <circle cx="40" cy="52" r="3" fill="#f2cf70"/>
+  <polygon points="40,70 50,86 40,102 30,86" fill="#610b19" stroke="#f2cf70" stroke-width="1.3"/>
+  <rect x="34" y="102" width="12" height="8" rx="2" fill="#f2cf70"/>
+  <line x1="36" y1="110" x2="32" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+  <line x1="40" y1="110" x2="40" y2="164" stroke="#fff4d4" stroke-width="1.3"/>
+  <line x1="44" y1="110" x2="48" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+</svg></div>
+    </div>
+    <div class="pp-cover-card">
+      <div class="pp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="24" stroke="#f2cf70" stroke-width="1.3" fill="rgba(242,207,112,0.1)"/>
+  <path d="M16 40 L20 26 L27 33 L32 16 L37 33 L44 26 L48 40 Z" fill="rgba(242,207,112,0.28)" stroke="#fff4d4" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="18" y="40" width="28" height="5" rx="2" fill="#f2cf70"/>
+  <circle cx="32" cy="14" r="2.6" fill="#fff4d4"/>
+</svg></div>
+      <p class="pp-cover-sub">Assalamu'alaikum · Walimatul Ursy</p>
+      <p class="pp-cover-kicker">Aesan Paksangko · Songket Lepus Sriwijaya</p>
+      <h2 class="pp-cover-names">Fariz &amp; Nadia</h2>
+      <p class="pp-cover-date">Sabtu, 15 Desember 2029 · Benteng Kuto Besak Ballroom, Palembang</p>
+      <div class="pp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="pp-section pp-hero">
+      <div class="pp-hangings" aria-hidden="true">
+        <div class="pp-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f2cf70" stroke-width="1.3"/>
+  <path d="M22 60 Q40 24 58 60 Q40 72 22 60Z" fill="#7c1425" stroke="#f2cf70" stroke-width="1.4"/>
+  <path d="M30 56 Q40 36 50 56 Q40 62 30 56Z" fill="#33050d" stroke="#fff4d4" stroke-width="1"/>
+  <circle cx="40" cy="52" r="3" fill="#f2cf70"/>
+  <polygon points="40,70 50,86 40,102 30,86" fill="#610b19" stroke="#f2cf70" stroke-width="1.3"/>
+  <rect x="34" y="102" width="12" height="8" rx="2" fill="#f2cf70"/>
+  <line x1="36" y1="110" x2="32" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+  <line x1="40" y1="110" x2="40" y2="164" stroke="#fff4d4" stroke-width="1.3"/>
+  <line x1="44" y1="110" x2="48" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+</svg></div>
+        <div class="pp-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f2cf70" stroke-width="1.3"/>
+  <path d="M22 60 Q40 24 58 60 Q40 72 22 60Z" fill="#7c1425" stroke="#f2cf70" stroke-width="1.4"/>
+  <path d="M30 56 Q40 36 50 56 Q40 62 30 56Z" fill="#33050d" stroke="#fff4d4" stroke-width="1"/>
+  <circle cx="40" cy="52" r="3" fill="#f2cf70"/>
+  <polygon points="40,70 50,86 40,102 30,86" fill="#610b19" stroke="#f2cf70" stroke-width="1.3"/>
+  <rect x="34" y="102" width="12" height="8" rx="2" fill="#f2cf70"/>
+  <line x1="36" y1="110" x2="32" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+  <line x1="40" y1="110" x2="40" y2="164" stroke="#fff4d4" stroke-width="1.3"/>
+  <line x1="44" y1="110" x2="48" y2="156" stroke="#f2cf70" stroke-width="1.2"/>
+</svg></div>
+      </div>
+      <div class="pp-inner pp-hero-panel">
+        <div class="pp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="20" x2="80" y2="20" stroke="#f2cf70" stroke-width="1.2"/>
+  <line x1="160" y1="20" x2="230" y2="20" stroke="#f2cf70" stroke-width="1.2"/>
+  <path d="M88 26 Q104 8 120 20 Q136 8 152 26" stroke="#f2cf70" stroke-width="1.4" fill="none"/>
+  <polygon points="120,8 128,20 120,32 112,20" fill="#7c1425" stroke="#fff4d4" stroke-width="1.2"/>
+  <circle cx="120" cy="20" r="2.6" fill="#f2cf70"/>
+</svg></div>
+        <div class="pp-hero-crest editable">Aesan Paksangko · Tenun Songket Lepus · Limas</div>
+        <p class="pp-hero-eyebrow editable">Undangan Pernikahan Adat Palembang</p>
+        <h1 class="editable">Fariz &amp; Nadia</h1>
+        <p class="pp-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i beserta kerabat untuk hadir dan memberikan doa restu pada pernikahan putra-putri kami.</p>
+        <p class="pp-hero-greet" id="pp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="pp-hero-date editable">Sabtu, 15 Desember 2029 · Benteng Kuto Besak Ballroom, Palembang</div>
+
+        <div class="pp-countdown" data-countdown-date="2029-12-15T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="pp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="pp-section is-alt">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-card pp-quote-box">
+          <p class="pp-quote-motif editable">Bismillahirrahmanirrahim</p>
+          <p class="pp-quote-extra editable">QS. Ar-Rum : 21</p>
+          <p class="pp-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+          <p class="pp-quote-source editable">Al-Qur’an · Surah Ar-Rum Ayat 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="pp-section">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Calon Pengantin</p>
+          <h2 class="editable">Dua Hati Bersatu dalam Adat & Doa</h2>
+          <p class="editable">Dengan penuh rasa syukur atas karunia Allah SWT, kedua keluarga besar memohon doa restu untuk menyatukan langkah putra-putri kami.</p>
+        </div>
+
+        <div class="pp-couple-grid">
+          <article class="pp-card pp-profile">
+            <div class="pp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Palembang Aesan Paksangko" />
+            </div>
+            <p class="pp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raden Ahmad Fariz, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Drs. Raden Hendra Wijaya &amp; Ibu Hj. Siti Fatimah</p>
+            <p class="pp-profile-origin editable">Ilir Barat · Palembang</p>
+          </article>
+
+          <article class="pp-card pp-profile">
+            <div class="pp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Palembang Aesan Paksangko" />
+            </div>
+            <p class="pp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nyi Ayu Nadia Kirana, S.Farm.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Kemas Muhammad Iqbal &amp; Ibu Hj. Nyimas Ratu Aminah</p>
+            <p class="pp-profile-origin editable">Seberang Ulu · Palembang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="pp-section is-alt">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Rangkaian Adat Palembang</p>
+          <h2 class="editable">Akad Nikah &amp; Resepsi Songket</h2>
+          <p class="editable">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir. Busana: Songket, Kebaya, Batik, atau Formal.</p>
+        </div>
+
+        <div class="pp-events-grid">
+          <article class="pp-card pp-event-card">
+            <span class="pp-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qobul &amp; Doa Bersama</h3>
+            <p class="pp-event-date editable">Sabtu, 15 Desember 2029</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable pp-muted">Masjid Agung Sultan Mahmud Badaruddin I</p>
+          </article>
+          <article class="pp-card pp-event-card">
+            <span class="pp-event-badge editable">Adat Paksangko</span>
+            <h3 class="editable">Ngiring Penganten &amp; Tarian Gending</h3>
+            <p class="pp-event-date editable">Sabtu, 15 Desember 2029</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable pp-muted">Benteng Kuto Besak Ballroom</p>
+          </article>
+          <article class="pp-card pp-event-card">
+            <span class="pp-event-badge editable">Resepsi Agung</span>
+            <h3 class="editable">Walimatul Ursy &amp; Jamuan</h3>
+            <p class="pp-event-date editable">Sabtu, 15 Desember 2029</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable pp-muted">Benteng Kuto Besak Ballroom, Palembang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="pp-section">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Lokasi Acara · Palembang</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Benteng Kuto Besak Ballroom, Tepian Sungai Musi</p>
+        </div>
+
+        <div class="pp-card pp-map-card">
+          <div class="pp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Palembang Aesan Paksangko"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-2.9909,104.7565&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="pp-map-address editable">Jl. Sultan Mahmud Badaruddin II, 19 Ilir, Kec. Bukit Kecil, Palembang 30113</p>
+          <a
+            class="pp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-2.9909,104.7565"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="pp-section is-alt">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Jalinan Benang Emas</h2>
+          <p class="editable">Setiap pertemuan yang Allah takdirkan mengalir indah seperti Sungai Musi di bawah senja Sriwijaya.</p>
+        </div>
+
+        <div class="pp-timeline">
+          <article class="pp-card pp-story-item">
+            <div class="pp-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama di Palembang</h3>
+              <p class="editable">Berkenalan melalui acara alumni di tepi Sungai Musi, percakapan sederhana tumbuh menjadi saling menghargai.</p>
+            </div>
+          </article>
+          <article class="pp-card pp-story-item">
+            <div class="pp-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Madik &amp; Lamaran Keluarga</h3>
+              <p class="editable">Tradisi mengantar tenun songket mempertemukan kedua keluarga besar dalam suasana penuh keakraban.</p>
+            </div>
+          </article>
+          <article class="pp-card pp-story-item">
+            <div class="pp-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Pesta Adat Aesan Paksangko</h3>
+              <p class="editable">Memasuki mahligai rumah tangga dalam keanggunan songket merah-emas warisan leluhur Palembang.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="pp-section">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Potret Fariz &amp; Nadia</h2>
+          <p class="editable">Kilau tradisi songket dan kehangatan doa menjelang hari bahagia kami.</p>
+        </div>
+
+        <div class="pp-gallery-grid">
+          <div class="pp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Palembang Aesan Paksangko" /></div>
+          <div class="pp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Palembang Aesan Paksangko" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="pp-section is-alt">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Amplop Digital</p>
+          <h2 class="editable">Tanda Kasih &amp; Doa</h2>
+          <p class="editable">Doa restu Anda merupakan karunia terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="pp-gift-grid">
+          <article class="pp-gift-card">
+            <div class="pp-gift-seal" aria-hidden="true"><span>AF</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1120 0194 7823 5</code>
+            <p class="editable pp-muted">a.n. Raden Ahmad Fariz</p>
+            <button type="button" class="pp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="pp-gift-card">
+            <div class="pp-gift-seal" aria-hidden="true"><span>NK</span></div>
+            <h3 class="editable">Bank Sumsel Babel</h3>
+            <code class="editable" data-copy-target>1400 9082 5514 2</code>
+            <p class="editable pp-muted">a.n. Nyi Ayu Nadia Kirana</p>
+            <button type="button" class="pp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="pp-section">
+      <div class="pp-inner pp-reveal">
+        <div class="pp-heading">
+          <p class="pp-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="pp-card pp-rsvp-wrap">
+          <div class="pp-rsvp-summary" id="pp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="pp-rsvp-form" class="pp-rsvp-form" novalidate>
+            <div class="pp-field">
+              <label for="pp-guest-input">Nama Lengkap</label>
+              <input id="pp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="pp-field-row">
+              <div class="pp-field">
+                <label for="pp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="pp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="pp-field">
+                <label for="pp-count-input">Jumlah Tamu</label>
+                <input id="pp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="pp-field">
+              <label for="pp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="pp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="pp-btn-primary pp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="pp-rsvp-list" class="pp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="pp-section pp-footer is-alt">
+      <div class="pp-inner pp-reveal">
+        <p class="pp-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="pp-footer-text editable">Terima kasih atas kehadiran, ucapan tulus, dan doa restu seluruh keluarga besar serta sahabat tercinta.</p>
+        <a
+          class="pp-btn-primary"
+          href="https://wa.me/6281271002211?text=Assalamualaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Fariz%20%26%20Nadia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pp-footer-names editable">Fariz &amp; Nadia</strong>
+        <p class="pp-footer-families editable">Keluarga Besar Drs. Raden Hendra Wijaya &amp; Keluarga Besar H. Kemas Muhammad Iqbal</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="pp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Seruling Sriwijaya">
+    <span class="pp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="pp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pp-lightbox" class="pp-lightbox">
+    <button type="button" id="pp-lightbox-close" class="pp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pp-toast" class="pp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-14"></script>
+  <script src="editor.js?v=20261220-14"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
