@@ -9,6 +9,30 @@ Gunakan panduan ini saat menjalankan pembuatan batch template dari **Antigravity
 
 ## Langkah Eksekusi 1 Batch (6 Template)
 
+### 0. Preflight Anti-Looping & Checkpoint (WAJIB Sebelum Mulai)
+Jalankan urutan ini **sebelum** membuat file apa pun agar automation tidak pernah looping di batch yang sama dan pengguna selalu memiliki titik rollback aman:
+1. **Sinkronkan `main` terbaru dari GitHub:**
+   ```bash
+   git fetch origin --prune --tags && git checkout main && git pull --ff-only origin main
+   ```
+2. **Jalankan Preflight Anti-Looping:**
+   ```bash
+   node automation/batch-gate.mjs preflight
+   ```
+   - Jika output `ALL_DONE`: laporkan selesai tanpa perubahan baru.
+   - Jika output **`OPEN_PR_DETECTED`**: **DILARANG keras** membuat branch baru atau meng-generate ulang batch yang sama! Periksa PR yang sudah terbuka tersebut: jika verifikasinya lengkap dan `MERGEABLE`, langsung **merge PR terbaik** ke `main` (ikuti Langkah 6) dan tutup PR duplikat lainnya beserta branch-nya.
+   - Jika output `PREFLIGHT_OK`: lanjut ke langkah berikutnya.
+3. **Pastikan Checkpoint Pre-Batch Sudah Ditandai di GitHub:**
+   - Jika `checkpoint_pushed=false` pada output preflight, buat dan push Git tag checkpoint **sebelum** memulai batch ini:
+     ```bash
+     node automation/checkpoint.mjs create --push
+     ```
+   - Checkpoint ini menandai commit `main` tepat sebelum Batch `<N>` masuk (`checkpoint/pre-batch-<N>`) dan mencatat detailnya di `automation/batch-checkpoints.json`, sehingga pemilik repo bisa membatalkan/menghapus batch ini kapan saja jika hasilnya tidak sesuai.
+4. **Tandai Batch Dimulai:**
+   ```bash
+   node automation/batch-gate.mjs start
+   ```
+
 ### 1. Cek Antrean Template
 - Baca `automation/templates-100-queue.json` dan `automation/asset-packs.json`.
 - Ambil **6 item pertama** dengan `"status": "pending"` (sesuai `batch_size`, default `6`).
@@ -85,18 +109,78 @@ Setiap folder `frontend/templates/<slug>/` **wajib** memiliki:
 - **DILARANG** memakai simbol bintang empat sudut `✦` di mana pun pada HTML, CSS, atau JS.
 - **DILARANG** menaruh `<img>` dengan URL eksternal rusak; semua foto utama memakai file lokal `assets/*.jpg`.
 
-### 5. Update Antrean & Verifikasi Otomatis
+### 5. Update Antrean, Katalog Statis & Verifikasi Otomatis
 1. Update `automation/templates-100-queue.json`:
    - Set `"status": "done"` dan `"completed_at": "<ISO timestamp>"` pada setiap template yang berhasil selesai di batch ini.
    - Jalankan `node automation/batch-gate.mjs finish` agar `schedule_state` ikut tersinkron.
-2. Verifikasi semua file yang baru dibuat:
+2. Rebuild katalog statis agar preview Vercel / mode offline selalu sinkron:
+   ```bash
+   node automation/build-static-catalog.mjs
+   ```
+3. Verifikasi semua file yang baru dibuat:
    - Jalankan `node --check frontend/templates/<slug>/app.js` dan `node --check frontend/templates/<slug>/editor.js` untuk setiap template baru.
    - Pastikan semua 5 file gambar di `frontend/templates/<slug>/assets/` ada dan ukurannya > 5 KB.
    - Pastikan tidak ada string `✦` dan tidak ada kata `Canva` (case-insensitive di konten teks terlihat) di file `index.html` baru.
+   - Pastikan seluruh `::before`/`::after` memakai `pointer-events: none;` dan `#open-invitation` memakai `position: relative; z-index: 10; cursor: pointer;`.
 
-### 6. Commit & Push ke GitHub
-- Cek `git status`. Pastikan **tidak** ada file sensitif atau file sementara ikut ter-stage.
-- Commit dengan pesan jelas, misalnya:
-  `feat(templates): add batch <N> (<slug1>, <slug2>, ...)`
-- Push ke remote GitHub (ke `main` jika diizinkan, atau ke branch baru + buka PR jika environment cloud memakai branch terpisah).
-- Tutup dengan laporan singkat dalam Bahasa Indonesia: daftar template yang berhasil dibuat, progres terbaru (`X/200`), dan status push/branch GitHub agar pengguna tinggal `git pull` di laptop.
+### 6. Commit, Push, WAJIB Auto-Merge ke `main`, & Tandai Checkpoint Berikutnya
+> **Kebijakan Pemilik Repo (Disetujui Eksplisit):**
+> Setiap batch yang sudah **lulus 100% verifikasi di Langkah 5** **WAJIB langsung di-merge ke `main`** agar automation pada jadwal berikutnya langsung membaca progres terbaru dan **tidak pernah looping di batch yang sama**.
+
+1. **Pastikan Checkpoint Pre-Batch Sudah Ter-Push di GitHub** (jika belum dari Langkah 0):
+   ```bash
+   node automation/checkpoint.mjs create --push
+   ```
+   Pastikan `automation/batch-checkpoints.json` ikut ter-stage jika berubah.
+2. **Commit pada branch baru** (karena environment cloud umumnya menolak push langsung ke `main` dengan `HTTP 403`):
+   - Cek `git status`. Pastikan **tidak** ada file sensitif atau file sementara ikut ter-stage.
+   - Buat branch: `git checkout -b feat/templates-batch-<N>`
+   - Commit dengan pesan jelas:
+     `feat(templates): add batch <N> (<slug1>, <slug2>, ...)`
+   - Push branch: `git push -u origin feat/templates-batch-<N>`
+3. **Buka Pull Request lalu WAJIB Langsung Auto-Merge ke `main`:**
+   ```bash
+   gh pr create -R namabayikuu-id/asakisah.id --base main --head feat/templates-batch-<N> \
+     --title "feat(templates): add batch <N> (<slug1>, <slug2>, ...)" \
+     --body "Ringkasan Batch <N> (<X>/200), status aset AI, dan checkpoint rollback: checkpoint/pre-batch-<N>."
+
+   gh pr merge <PR_NUMBER> -R namabayikuu-id/asakisah.id --merge --delete-branch
+   ```
+   - **WAJIB gunakan `--merge`** (merge commit, bukan `--squash` / `--rebase`) supaya seluruh 1 batch bisa dihapus/dibatalkan secara utuh cukup dengan 1 perintah `git revert -m 1 <merge_commit>`.
+   - Jika `gh pr merge` gagal karena pembatasan GraphQL (`HTTP 403`), gunakan fallback REST API:
+     ```bash
+     gh api -X PUT repos/namabayikuu-id/asakisah.id/pulls/<PR_NUMBER>/merge -f merge_method=merge
+     ```
+4. **Sinkronkan `main` & Tandai Checkpoint untuk Batch Berikutnya (`pre-batch-<N+1>`):**
+   ```bash
+   git fetch origin --prune --tags && git checkout main && git pull --ff-only origin main
+   node automation/checkpoint.mjs create --push --no-file
+   ```
+   Perintah `--no-file` membuat dan mendorong Git tag `checkpoint/pre-batch-<N+1>` tepat pada commit `main` hasil merge Batch `<N>` (tanpa meninggalkan file kotor di working tree), sehingga checkpoint aman sudah siap sebelum Batch `<N+1>` dimulai.
+5. **Laporan Akhir (Bahasa Indonesia):**
+   Sertakan: daftar 6 template yang dibuat, progres terbaru (`X/200`), URL PR yang sudah **MERGED**, hash `merge_commit`, tag checkpoint sebelum batch (`checkpoint/pre-batch-<N>`) & tag checkpoint untuk batch berikutnya (`checkpoint/pre-batch-<N+1>`), serta perintah 1 baris untuk rollback jika pengguna ingin membatalkan batch tersebut.
+
+---
+
+## Panduan Rollback / Penghapusan Batch (Jika Merge atau Template Salah)
+Setiap batch selalu ditandai dengan Git tag `checkpoint/pre-batch-<N>` pada commit `main` tepat sebelum batch tersebut di-merge, serta dicatat di `automation/batch-checkpoints.json`.
+
+- **Lihat daftar checkpoint & info rollback:**
+  ```bash
+  node automation/checkpoint.mjs list
+  node automation/checkpoint.mjs rollback-info pre-batch-<N>
+  ```
+- **Opsi 1 — Rollback aman (disarankan, tanpa force-push):**
+  Batalkan 1 merge commit batch tertentu di `main`:
+  ```bash
+  git checkout main && git pull origin main
+  git revert -m 1 <MERGE_COMMIT_SHA>
+  git push origin main
+  ```
+- **Opsi 2 — Kembali penuh ke titik checkpoint tertentu (hard reset ke tag):**
+  ```bash
+  git fetch origin --tags
+  git checkout main
+  git reset --hard checkpoint/pre-batch-<N>
+  ```
+  *(Jika ingin mendorong reset penuh ke GitHub, lakukan manual dengan `git push --force-with-lease origin main` setelah memastikan tidak ada commit lain setelahnya yang ingin dipertahankan.)*
