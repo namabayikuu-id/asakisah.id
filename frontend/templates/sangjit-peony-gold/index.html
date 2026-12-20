@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8c0d14" />
+  <meta name="description" content="Undangan Sangjit Peony Gold bernuansa merah crimson mewah (#8c0d14) dan emas baki seserahan (#f4d06f) dengan aksen kaligrafi Shuangxi, peony merah, dan kipas lipat." />
+  <title>Sangjit Peony Gold · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-20" />
+</head>
+<body class="spg-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="spg-particles" class="spg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/mandarin-guzheng.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="spg-cover" class="spg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="spg-hangings" aria-hidden="true">
+      <div class="spg-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#f4d06f" stroke-width="2"/>
+  <rect x="26" y="28" width="28" height="28" rx="6" transform="rotate(45 40 42)" fill="#8c0d14" stroke="#f4d06f" stroke-width="1.6"/>
+  <text x="40" y="48" text-anchor="middle" fill="#fce59d" font-size="14" font-family="serif">囍</text>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M22 126 Q40 102 58 126 Z" fill="rgba(244,208,111,0.22)" stroke="#f4d06f" stroke-width="1.5"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M31 168 H49 L45 194 L40 198 L35 194 Z" fill="#f4d06f"/>
+</svg></div>
+      <div class="spg-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#f4d06f" stroke-width="2"/>
+  <rect x="26" y="28" width="28" height="28" rx="6" transform="rotate(45 40 42)" fill="#8c0d14" stroke="#f4d06f" stroke-width="1.6"/>
+  <text x="40" y="48" text-anchor="middle" fill="#fce59d" font-size="14" font-family="serif">囍</text>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M22 126 Q40 102 58 126 Z" fill="rgba(244,208,111,0.22)" stroke="#f4d06f" stroke-width="1.5"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M31 168 H49 L45 194 L40 198 L35 194 Z" fill="#f4d06f"/>
+</svg></div>
+    </div>
+    <div class="spg-cover-card">
+      <div class="spg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" fill="rgba(140,13,20,0.72)" stroke="#f4d06f" stroke-width="1.6"/>
+  <polygon points="24,11 40,11 53,24 53,40 40,53 24,53 11,40 11,24" fill="none" stroke="#fce59d" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="32" y="41" text-anchor="middle" fill="#fff7e2" font-size="26" font-family="serif">囍</text>
+</svg></div>
+      <p class="spg-cover-sub">百年好合 · Salam Sukacita</p>
+      <p class="spg-cover-kicker">Baki Seserahan Sangjit & Peony Emas</p>
+      <h2 class="spg-cover-names">Adrian & Michelle</h2>
+      <p class="spg-cover-date">Minggu, 27 Februari 2028 · Kelapa Gading, Jakarta</p>
+      <div class="spg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="spg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="spg-section spg-hero">
+      <div class="spg-hangings" aria-hidden="true">
+        <div class="spg-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#f4d06f" stroke-width="2"/>
+  <rect x="26" y="28" width="28" height="28" rx="6" transform="rotate(45 40 42)" fill="#8c0d14" stroke="#f4d06f" stroke-width="1.6"/>
+  <text x="40" y="48" text-anchor="middle" fill="#fce59d" font-size="14" font-family="serif">囍</text>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M22 126 Q40 102 58 126 Z" fill="rgba(244,208,111,0.22)" stroke="#f4d06f" stroke-width="1.5"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M31 168 H49 L45 194 L40 198 L35 194 Z" fill="#f4d06f"/>
+</svg></div>
+        <div class="spg-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#f4d06f" stroke-width="2"/>
+  <rect x="26" y="28" width="28" height="28" rx="6" transform="rotate(45 40 42)" fill="#8c0d14" stroke="#f4d06f" stroke-width="1.6"/>
+  <text x="40" y="48" text-anchor="middle" fill="#fce59d" font-size="14" font-family="serif">囍</text>
+  <line x1="40" y1="62" x2="40" y2="112" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M22 126 Q40 102 58 126 Z" fill="rgba(244,208,111,0.22)" stroke="#f4d06f" stroke-width="1.5"/>
+  <line x1="40" y1="126" x2="40" y2="168" stroke="#f4d06f" stroke-width="1.6"/>
+  <path d="M31 168 H49 L45 194 L40 198 L35 194 Z" fill="#f4d06f"/>
+</svg></div>
+      </div>
+      <div class="spg-inner spg-hero-panel">
+        <div class="spg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 24 H84 M156 24 H228" stroke="#f4d06f" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M96 34 Q120 4 144 34 Z" fill="rgba(244,208,111,0.24)" stroke="#f4d06f" stroke-width="1.4" stroke-linejoin="round"/>
+  <line x1="120" y1="14" x2="120" y2="34" stroke="#fce59d" stroke-width="1"/>
+  <line x1="108" y1="18" x2="120" y2="34" stroke="#fce59d" stroke-width="1"/>
+  <line x1="132" y1="18" x2="120" y2="34" stroke="#fce59d" stroke-width="1"/>
+</svg></div>
+        <div class="spg-hero-crest is-calligraphy editable">花好月圆 · 双喜临门</div>
+        <p class="spg-hero-eyebrow editable">Undangan Prosesi Sangjit & Seserahan</p>
+        <h1 class="editable">Adrian & Michelle</h1>
+        <p class="spg-hero-intro editable">Dengan penuh rasa syukur dan kebahagiaan, kedua keluarga besar mengundang Bapak/Ibu/Saudara/i untuk menjadi saksi prosesi Sangjit dan doa restu putra-putri kami.</p>
+        <p class="spg-hero-greet" id="spg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="spg-hero-date editable">Minggu, 27 Februari 2028 · Kelapa Gading, Jakarta</div>
+
+        <div class="spg-countdown" data-countdown-date="2028-02-27T09:00:00+07:00" aria-label="Hitung mundur hari bahagia Adrian & Michelle">
+          <div class="spg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="spg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="spg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="spg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="spg-section is-alt">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-card spg-quote-box">
+          <p class="spg-quote-motif editable">花好月圆 · Peony & Emas</p>
+          <p class="spg-quote-extra editable">Dua Kebahagiaan Dalam Satu Ikatan</p>
+          <p class="spg-quote-text editable">“Bunga peony merah mekar melambangkan kemakmuran dan kasih sayang yang tulus. Semoga ikatan dua keluarga besar ini senantiasa dipenuhi damai, rezeki, dan kebahagiaan abadi.”</p>
+          <p class="spg-quote-source editable">Adrian & Michelle · Jakarta 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="spg-section">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">新郎 & 新娘 · Sang Mempelai</p>
+          <h2 class="editable">Adrian Lie & Michelle Gunawan</h2>
+          <p class="editable">Di bawah restu kedua orang tua dan keluarga besar, kami bersiap menyambut langkah sakral menuju hari pernikahan.</p>
+        </div>
+
+        <div class="spg-couple-grid">
+          <article class="spg-card spg-profile">
+            <div class="spg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Sangjit Peony Gold" />
+            </div>
+            <p class="spg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Adrian Lie, S.E.</h3>
+            <p class="editable">Putra kedua dari Bapak Suryanto Lie & Ibu Yenny Susanto</p>
+            <p class="spg-profile-origin editable">Pantai Indah Kapuk · Jakarta Utara</p>
+          </article>
+
+          <article class="spg-card spg-profile">
+            <div class="spg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Sangjit Peony Gold" />
+            </div>
+            <p class="spg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Michelle Gunawan, M.M.</h3>
+            <p class="editable">Putri pertama dari Bapak Eddy Gunawan & Ibu Sisca Halim</p>
+            <p class="spg-profile-origin editable">Kelapa Gading · Jakarta Utara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="spg-section is-alt">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">婚礼流程 · Rangkaian Prosesi</p>
+          <h2 class="editable">Sangjit, Tea Pai & Jamuan Malam</h2>
+          <p class="editable">Dress code: Busana tradisional crimson, gold, cheongsam, atau busana formal elegan bernuansa merah dan emas.</p>
+        </div>
+
+        <div class="spg-events-grid">
+          <article class="spg-card spg-event-card">
+            <span class="spg-event-badge editable">Seserahan</span>
+            <h3 class="editable">Prosesi Baki Sangjit</h3>
+            <p class="spg-event-date editable">Minggu, 27 Februari 2028</p>
+            <p class="editable">09.00 – 11.30 WIB</p>
+            <p class="editable spg-muted">Peony Pavilion, Kelapa Gading</p>
+          </article>
+          <article class="spg-card spg-event-card">
+            <span class="spg-event-badge editable">Tradisi</span>
+            <h3 class="editable">Ikrar & Tea Pai Keluarga</h3>
+            <p class="spg-event-date editable">Minggu, 27 Februari 2028</p>
+            <p class="editable">12.00 – 13.30 WIB</p>
+            <p class="editable spg-muted">Imperial Gold Chamber, Jakarta Utara</p>
+          </article>
+          <article class="spg-card spg-event-card">
+            <span class="spg-event-badge editable">Jamuan</span>
+            <h3 class="editable">Jamuan Makan Malam Sangjit</h3>
+            <p class="spg-event-date editable">Minggu, 27 Februari 2028</p>
+            <p class="editable">18.00 – 21.00 WIB</p>
+            <p class="editable spg-muted">Grand Crimson Ballroom, PIK</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="spg-section">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">宴会地点 · Lokasi Acara</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Kawasan Kelapa Gading Barat, Jakarta Utara</p>
+        </div>
+
+        <div class="spg-card spg-map-card">
+          <div class="spg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sangjit Peony Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1583,106.9006&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="spg-map-address editable">Jl. Boulevard Barat Raya, Kelapa Gading Barat, Jakarta Utara 14240</p>
+          <a
+            class="spg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1583,106.9006"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="spg-section is-alt">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">缘分 · Jejak Kasih</p>
+          <h2 class="editable">Kisah Menuju Sangjit</h2>
+          <p class="editable">Setiap pertemuan yang hangat membawa kami semakin dekat menuju ikatan suci dua keluarga.</p>
+        </div>
+
+        <div class="spg-timeline">
+          <article class="spg-card spg-story-item">
+            <div class="spg-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Awal Pertemuan Di Jakarta</h3>
+              <p class="editable">Pertemuan penuh tawa saat acara reuni sahabat universitas yang tak pernah terduga.</p>
+            </div>
+          </article>
+          <article class="spg-card spg-story-item">
+            <div class="spg-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Lamaran Di Taman Peony</h3>
+              <p class="editable">Janji tulus diucapkan di tengah suasana hangat bersama doa dari orang-orang terdekat.</p>
+            </div>
+          </article>
+          <article class="spg-card spg-story-item">
+            <div class="spg-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Prosesi Baki Sangjit</h3>
+              <p class="editable">Penyatuan tradisi luhur kedua keluarga dalam baki seserahan merah emas penuh berkah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="spg-section">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Crimson & Peony Emas</h2>
+          <p class="editable">Keanggunan warna merah darah naga dan kilau emas menandai lembaran baru perjalanan kami.</p>
+        </div>
+
+        <div class="spg-gallery-grid">
+          <div class="spg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Sangjit Peony Gold 1" /></div>
+          <div class="spg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Sangjit Peony Gold 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="spg-section is-alt">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah kado terindah. Bila berkenan mengirimkan angpao digital atau tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="spg-gift-grid">
+          <article class="spg-gift-card">
+            <div class="spg-gift-seal" aria-hidden="true"><span>AL</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6810 4429 17</code>
+            <p class="editable spg-muted">a.n. Adrian Lie</p>
+            <button type="button" class="spg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="spg-gift-card">
+            <div class="spg-gift-seal" aria-hidden="true"><span>MG</span></div>
+            <h3 class="editable">Bank Permata</h3>
+            <code class="editable" data-copy-target>4120 9938 1502</code>
+            <p class="editable spg-muted">a.n. Michelle Gunawan</p>
+            <button type="button" class="spg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="spg-section">
+      <div class="spg-inner spg-reveal">
+        <div class="spg-heading">
+          <p class="spg-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="spg-card spg-rsvp-wrap">
+          <div class="spg-rsvp-summary" id="spg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="spg-rsvp-form" class="spg-rsvp-form" novalidate>
+            <div class="spg-field">
+              <label for="spg-guest-input">Nama Lengkap</label>
+              <input id="spg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="spg-field-row">
+              <div class="spg-field">
+                <label for="spg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="spg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="spg-field">
+                <label for="spg-count-input">Jumlah Tamu</label>
+                <input id="spg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="spg-field">
+              <label for="spg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="spg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Adrian & Michelle..." required></textarea>
+            </div>
+            <button type="submit" class="spg-btn-primary spg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="spg-rsvp-list" class="spg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="spg-section spg-footer is-alt">
+      <div class="spg-inner spg-reveal">
+        <p class="spg-footer-title editable">万分感谢 · Terima Kasih</p>
+        <p class="spg-footer-text editable">Merupakan kehormatan dan kebahagiaan besar bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="spg-btn-primary"
+          href="https://wa.me/6281299272028?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20acara%20Sangjit%20Adrian%20%26%20Michelle."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="spg-footer-names editable">Adrian & Michelle</strong>
+        <p class="spg-footer-families editable">Keluarga Suryanto Lie & Keluarga Eddy Gunawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="spg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Guzheng Sangjit Emas">
+    <span class="spg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="spg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="spg-lightbox" class="spg-lightbox">
+    <button type="button" id="spg-lightbox-close" class="spg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="spg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="spg-toast" class="spg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-20"></script>
+  <script src="editor.js?v=20261220-20"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
