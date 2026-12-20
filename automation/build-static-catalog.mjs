@@ -253,11 +253,11 @@ function readTemplateEntry(slug) {
   const description = String(manifest.description || htmlMeta.description).trim().slice(0, 500);
   const primary_color = normalizeHexColor(
     manifest.primary_color || manifest.primaryColor || htmlMeta.themeColor || cssColors.primary,
-    '#1f2937'
+    '#1c1510'
   );
   const accent_color = normalizeHexColor(
     manifest.accent_color || manifest.accentColor || cssColors.accent,
-    '#e6ff66'
+    '#d4a24c'
   );
   const font_pair = String(manifest.font_pair || manifest.fontPair || 'Cormorant Garamond + Plus Jakarta Sans')
     .trim()
