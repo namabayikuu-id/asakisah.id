@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T09:04:04.295Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/minang-bundo/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Bugis Bone Royal Gold\" (Tradisional Indonesian heritage theme). Featuring authentic Ornamen Kerajaan Bone, tenun sutera emas & aksen mahkota, rich color harmony of #471d0f and warm #f0c95e gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Bugis Bone Royal Gold\" (Ornamen Kerajaan Bone, tenun sutera emas & aksen mahkota), palette #471d0f with #f0c95e gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Bugis Bone Royal Gold\" (Ornamen Kerajaan Bone, tenun sutera emas & aksen mahkota), palette #471d0f with #f0c95e gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Bugis Bone Royal Gold\" (Ornamen Kerajaan Bone, tenun sutera emas & aksen mahkota), couple standing gracefully in an ornate heritage venue with palette #471d0f and #f0c95e, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "sumatra-melayu/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Bugis Bone Royal Gold\" featuring authentic Ornamen Kerajaan Bone, tenun sutera emas & aksen mahkota, decor details in #471d0f and #f0c95e tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}

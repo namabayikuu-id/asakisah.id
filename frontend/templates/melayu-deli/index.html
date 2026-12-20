@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5c430d" />
+  <meta name="description" content="Undangan pernikahan adat Melayu Deli bernuansa perunggu keemasan (#5c430d) dan kuning diraja Istana Maimun (#fae08c) dengan ornamen pucuk rebung, gantungan songket berayun, peta lokasi, RSVP, dan amplop digital." />
+  <title>Melayu Deli Istana Maimun · Undangan Pernikahan Adat Melayu Deli</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-12" />
+</head>
+<body class="md-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="md-particles" class="md-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="md-cover" class="md-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="md-hangings" aria-hidden="true">
+      <div class="md-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#fae08c" stroke-width="1.6"/>
+      <path d="M40 26L26 52H54L40 26Z" fill="#755616" stroke="#fae08c" stroke-width="1.4"/>
+      <path d="M24 52C24 68 32 78 40 90C48 78 56 68 56 52H24Z" fill="#423009" stroke="#fae08c" stroke-width="1.4"/>
+      <polygon points="40,56 32,70 40,82 48,70" fill="#fae08c" opacity="0.6"/>
+      <circle cx="40" cy="44" r="3" fill="#fff5d1"/>
+      <line x1="40" y1="90" x2="40" y2="148" stroke="#fae08c" stroke-width="1.3"/>
+      <line x1="33" y1="92" x2="30" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <line x1="47" y1="92" x2="50" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="153" r="4.2" fill="#fae08c"/>
+    </svg></div>
+      <div class="md-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#fae08c" stroke-width="1.6"/>
+      <path d="M40 26L26 52H54L40 26Z" fill="#755616" stroke="#fae08c" stroke-width="1.4"/>
+      <path d="M24 52C24 68 32 78 40 90C48 78 56 68 56 52H24Z" fill="#423009" stroke="#fae08c" stroke-width="1.4"/>
+      <polygon points="40,56 32,70 40,82 48,70" fill="#fae08c" opacity="0.6"/>
+      <circle cx="40" cy="44" r="3" fill="#fff5d1"/>
+      <line x1="40" y1="90" x2="40" y2="148" stroke="#fae08c" stroke-width="1.3"/>
+      <line x1="33" y1="92" x2="30" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <line x1="47" y1="92" x2="50" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="153" r="4.2" fill="#fae08c"/>
+    </svg></div>
+    </div>
+    <div class="md-cover-card">
+      <div class="md-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="26" stroke="#fae08c" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <path d="M16 44V30C16 22 25 18 32 12C39 18 48 22 48 30V44H16Z" fill="rgba(250,224,140,0.16)" stroke="#fff5d1" stroke-width="1.3"/>
+      <path d="M24 44V32C24 27 28 24 32 21C36 24 40 27 40 32V44" stroke="#fae08c" stroke-width="1.2"/>
+      <circle cx="32" cy="32" r="3" fill="#fae08c"/>
+      <line x1="14" y1="48" x2="50" y2="48" stroke="#fae08c" stroke-width="1.2"/>
+    </svg></div>
+      <p class="md-cover-sub">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="md-cover-kicker">Walimatul Ursy · Istana Maimun Medan</p>
+      <h2 class="md-cover-names">Farhan &amp; Nadia</h2>
+      <p class="md-cover-date">Sabtu, 22 September 2029 · Medan, Sumatra Utara</p>
+      <div class="md-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="md-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="md-section md-hero">
+      <div class="md-hangings" aria-hidden="true">
+        <div class="md-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#fae08c" stroke-width="1.6"/>
+      <path d="M40 26L26 52H54L40 26Z" fill="#755616" stroke="#fae08c" stroke-width="1.4"/>
+      <path d="M24 52C24 68 32 78 40 90C48 78 56 68 56 52H24Z" fill="#423009" stroke="#fae08c" stroke-width="1.4"/>
+      <polygon points="40,56 32,70 40,82 48,70" fill="#fae08c" opacity="0.6"/>
+      <circle cx="40" cy="44" r="3" fill="#fff5d1"/>
+      <line x1="40" y1="90" x2="40" y2="148" stroke="#fae08c" stroke-width="1.3"/>
+      <line x1="33" y1="92" x2="30" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <line x1="47" y1="92" x2="50" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="153" r="4.2" fill="#fae08c"/>
+    </svg></div>
+        <div class="md-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#fae08c" stroke-width="1.6"/>
+      <path d="M40 26L26 52H54L40 26Z" fill="#755616" stroke="#fae08c" stroke-width="1.4"/>
+      <path d="M24 52C24 68 32 78 40 90C48 78 56 68 56 52H24Z" fill="#423009" stroke="#fae08c" stroke-width="1.4"/>
+      <polygon points="40,56 32,70 40,82 48,70" fill="#fae08c" opacity="0.6"/>
+      <circle cx="40" cy="44" r="3" fill="#fff5d1"/>
+      <line x1="40" y1="90" x2="40" y2="148" stroke="#fae08c" stroke-width="1.3"/>
+      <line x1="33" y1="92" x2="30" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <line x1="47" y1="92" x2="50" y2="132" stroke="#fae08c" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="153" r="4.2" fill="#fae08c"/>
+    </svg></div>
+      </div>
+      <div class="md-inner md-hero-panel">
+        <div class="md-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="14" y1="21" x2="82" y2="21" stroke="#fae08c" stroke-width="1.2"/>
+      <line x1="158" y1="21" x2="226" y2="21" stroke="#fae08c" stroke-width="1.2"/>
+      <polygon points="120,6 136,21 120,36 104,21" fill="rgba(250,224,140,0.18)" stroke="#fff5d1" stroke-width="1.2"/>
+      <polygon points="120,12 128,21 120,30 112,21" fill="#fae08c" opacity="0.72"/>
+      <circle cx="92" cy="21" r="2.2" fill="#fae08c"/>
+      <circle cx="148" cy="21" r="2.2" fill="#fae08c"/>
+    </svg></div>
+        <div class="md-hero-crest editable">Kuning Diraja · Pucuk Rebung · Melayu Deli</div>
+        <p class="md-hero-eyebrow editable">Undangan Pernikahan Adat Melayu Deli</p>
+        <h1 class="editable">Farhan &amp; Nadia</h1>
+        <p class="md-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri dan memberikan doa restu pada majelis pernikahan putra-putri kami.</p>
+        <p class="md-hero-greet" id="md-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="md-hero-date editable">Sabtu, 22 September 2029 · Medan, Sumatra Utara</div>
+
+        <div class="md-countdown" data-countdown-date="2029-09-22T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="md-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="md-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="md-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="md-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="md-section is-alt">
+      <div class="md-inner md-reveal">
+        <div class="md-card md-quote-box">
+          <p class="md-quote-motif editable">QS. Ar-Rum : 21 · Adat Melayu Deli</p>
+          <p class="md-quote-arabic editable">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <p class="md-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan hidup untukmu agar kamu merasa tenteram kepadanya, serta menjadikan di antaramu rasa kasih dan sayang.”</p>
+          <p class="md-quote-source editable">Surah Ar-Rum Ayat 21 · Tanah Deli Sumatra Utara</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="md-section">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Mempelai · Adat Melayu Deli</p>
+          <h2 class="editable">Dua Keluarga Satu Resam Mulia</h2>
+          <p class="editable">Dengan penuh takzim dan restu orang tua serta tetua adat Kesultanan Deli, kami mengabarkan hari bahagia kami.</p>
+        </div>
+
+        <div class="md-couple-grid">
+          <article class="md-card md-profile">
+            <div class="md-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Melayu Deli Istana Maimun" />
+            </div>
+            <p class="md-profile-role editable">Pengantin Pria</p>
+            <h3 class="editable">Tengku Farhan Alamsyah, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Tengku H. Iskandar Deli &amp; Ibu Hj. Cut Rahmah</p>
+            <p class="md-profile-origin editable">Medan Maimun · Sumatra Utara</p>
+          </article>
+
+          <article class="md-card md-profile">
+            <div class="md-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Melayu Deli Istana Maimun" />
+            </div>
+            <p class="md-profile-role editable">Pengantin Wanita</p>
+            <h3 class="editable">Tengku Nadia Syahputri, S.Ked.</h3>
+            <p class="editable">Putri kedua dari Bapak Tengku H. Chairul Anwar &amp; Ibu Hj. Siti Fatimah</p>
+            <p class="md-profile-origin editable">Kesawan · Kota Medan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="md-section is-alt">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Rangkaian Majelis · Medan Maimun</p>
+          <h2 class="editable">Tepuk Tepung Tawar &amp; Resepsi</h2>
+          <p class="editable">Kehadiran Bapak/Ibu/Saudara/i adalah kehormatan terbesar bagi kami. Busana bernuansa kuning diraja, cokelat perunggu, atau gading sangat dianjurkan.</p>
+        </div>
+
+        <div class="md-events-grid">
+          <article class="md-card md-event-card">
+            <span class="md-event-badge editable">Tepuk Tepung Tawar</span>
+            <h3 class="editable">Doa Restu Keluarga Besar</h3>
+            <p class="md-event-date editable">Sabtu, 22 September 2029</p>
+            <p class="editable">07.30 – 08.30 WIB</p>
+            <p class="editable md-muted">Balai Adat Melayu Deli, Jl. Brigjend Katamso</p>
+          </article>
+          <article class="md-card md-event-card">
+            <span class="md-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qabul Suci</h3>
+            <p class="md-event-date editable">Sabtu, 22 September 2029</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable md-muted">Masjid Raya Al-Mashun, Medan</p>
+          </article>
+          <article class="md-card md-event-card">
+            <span class="md-event-badge editable">Majelis Resepsi</span>
+            <h3 class="editable">Persandingan Kuning Diraja</h3>
+            <p class="md-event-date editable">Sabtu, 22 September 2029</p>
+            <p class="editable">12.00 – 15.30 WIB</p>
+            <p class="editable md-muted">Grand Ballroom Adi Mulia, Medan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="md-section">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Lokasi Majelis · Medan, Sumatra Utara</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Kawasan Istana Maimun &amp; Masjid Raya Al-Mashun Medan</p>
+        </div>
+
+        <div class="md-card md-map-card">
+          <div class="md-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Melayu Deli Istana Maimun"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=3.5752,98.6838&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="md-map-address editable">Jl. Brigjend Katamso No. 66, Sukaraja, Kec. Medan Maimun, Kota Medan, Sumatra Utara 20151</p>
+          <a
+            class="md-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=3.5752,98.6838"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="md-section is-alt">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Pantun & Kisah Kasih</p>
+          <h2 class="editable">Jejak Langkah di Bumi Tanah Deli</h2>
+          <p class="editable">Berawal dari sapaan hangat di kota Medan hingga janji suci yang diberkati dua keluarga.</p>
+        </div>
+
+        <div class="md-timeline">
+          <article class="md-card md-story-item">
+            <div class="md-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kawasan Kesawan</h3>
+              <p class="editable">Dalam sebuah agenda budaya Melayu Deli, percakapan sederhana kami tumbuh menjadi persahabatan yang hangat.</p>
+            </div>
+          </article>
+          <article class="md-card md-story-item">
+            <div class="md-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Merisik & Meminang</h3>
+              <p class="editable">Keluarga besar bersua membawa tepak sirih sebagai tanda penghormatan dan kesepakatan ikatan adat.</p>
+            </div>
+          </article>
+          <article class="md-card md-story-item">
+            <div class="md-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Bersanding di Kuning Diraja</h3>
+              <p class="editable">Melangkah bersama membina rumah tangga sakinah, mawaddah, warahmah dalam balutan adat Melayu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="md-section">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Galeri · Pesona Songket Deli</p>
+          <h2 class="editable">Potret Bahagia Farhan &amp; Nadia</h2>
+          <p class="editable">Keanggunan warna kuning keemasan Istana Maimun dan tenun songket Deli mengabadikan cinta kami.</p>
+        </div>
+
+        <div class="md-gallery-grid">
+          <div class="md-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Melayu Deli Istana Maimun" /></div>
+          <div class="md-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Melayu Deli Istana Maimun" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="md-section is-alt">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah karunia terindah. Tanda kasih digital dapat disampaikan melalui:</p>
+        </div>
+
+        <div class="md-gift-grid">
+          <article class="md-gift-card">
+            <div class="md-gift-seal" aria-hidden="true">FA</div>
+            <h3 class="editable">Bank Sumut / Mandiri</h3>
+            <code class="editable" data-copy-target>1020 0198 4412 5</code>
+            <p class="editable md-muted">a.n. Tengku Farhan Alamsyah</p>
+            <button type="button" class="md-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="md-gift-card">
+            <div class="md-gift-seal" aria-hidden="true">NS</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7890 4412 8801</code>
+            <p class="editable md-muted">a.n. Tengku Nadia Syahputri</p>
+            <button type="button" class="md-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="md-section">
+      <div class="md-inner md-reveal">
+        <div class="md-heading">
+          <p class="md-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="md-card md-rsvp-wrap">
+          <div class="md-rsvp-summary" id="md-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="md-rsvp-form" class="md-rsvp-form" novalidate>
+            <div class="md-field">
+              <label for="md-guest-input">Nama Lengkap</label>
+              <input id="md-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="md-field-row">
+              <div class="md-field">
+                <label for="md-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="md-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="md-field">
+                <label for="md-count-input">Jumlah Tamu</label>
+                <input id="md-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="md-field">
+              <label for="md-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="md-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="md-btn-primary md-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="md-rsvp-list" class="md-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="md-section md-footer is-alt">
+      <div class="md-inner md-reveal">
+        <p class="md-footer-title editable">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="md-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="md-btn-primary"
+          href="https://wa.me/6281260019922?text=Assalamualaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Farhan%20%26%20Nadia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="md-footer-names editable">Farhan &amp; Nadia</strong>
+        <p class="md-footer-families editable">Keluarga Besar Tengku H. Iskandar Deli &amp; Keluarga Besar Tengku H. Chairul Anwar</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="md-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Seruling Melayu Deli">
+    <span class="md-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="md-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="md-lightbox" class="md-lightbox">
+    <button type="button" id="md-lightbox-close" class="md-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="md-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="md-toast" class="md-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-12"></script>
+  <script src="editor.js?v=20261220-12"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

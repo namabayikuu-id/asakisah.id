@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4efe6" />
+  <meta name="description" content="Undangan pernikahan editorial bergaya koran klasik The Wedding Times bernuansa kertas krem hangat (#f4efe6) dan tinta arang (#1f1d1a) dengan garis pembatas ganda, kolom cerita cinta, peta lokasi, RSVP, dan amplop digital." />
+  <title>The Wedding Times · Edisi Spesial Pernikahan Bergaya Koran Klasik</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-12" />
+</head>
+<body class="mn-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="mn-particles" class="mn-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mn-cover" class="mn-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mn-hangings" aria-hidden="true">
+      <div class="mn-hanging"><svg viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="96" stroke="#1f1d1a" stroke-width="1"/>
+      <line x1="36" y1="0" x2="36" y2="70" stroke="#1f1d1a" stroke-width="0.6" opacity="0.5"/>
+      <rect x="28" y="96" width="24" height="32" fill="#f4efe6" stroke="#1f1d1a" stroke-width="1.1"/>
+      <line x1="33" y1="104" x2="47" y2="104" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="110" x2="47" y2="110" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="116" x2="43" y2="116" stroke="#1f1d1a" stroke-width="0.9"/>
+      <circle cx="40" cy="134" r="2.2" fill="#1f1d1a"/>
+    </svg></div>
+      <div class="mn-hanging is-right"><svg viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="96" stroke="#1f1d1a" stroke-width="1"/>
+      <line x1="36" y1="0" x2="36" y2="70" stroke="#1f1d1a" stroke-width="0.6" opacity="0.5"/>
+      <rect x="28" y="96" width="24" height="32" fill="#f4efe6" stroke="#1f1d1a" stroke-width="1.1"/>
+      <line x1="33" y1="104" x2="47" y2="104" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="110" x2="47" y2="110" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="116" x2="43" y2="116" stroke="#1f1d1a" stroke-width="0.9"/>
+      <circle cx="40" cy="134" r="2.2" fill="#1f1d1a"/>
+    </svg></div>
+    </div>
+    <div class="mn-cover-card">
+      <div class="mn-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="26" stroke="#1f1d1a" stroke-width="1.4"/>
+      <circle cx="32" cy="32" r="21" stroke="#1f1d1a" stroke-width="0.8" stroke-dasharray="2 2"/>
+      <line x1="18" y1="26" x2="46" y2="26" stroke="#1f1d1a" stroke-width="1"/>
+      <line x1="18" y1="38" x2="46" y2="38" stroke="#1f1d1a" stroke-width="1"/>
+      <rect x="28" y="29" width="8" height="6" fill="#1f1d1a"/>
+    </svg></div>
+      <p class="mn-cover-sub">EDISI SPESIAL · BANDUNG, INDONESIA</p>
+      <p class="mn-cover-kicker">The Wedding Times · Vol. I No. 28</p>
+      <h2 class="mn-cover-names">Bima &amp; Dara</h2>
+      <p class="mn-cover-date">Minggu, 28 Oktober 2029 · Dago, Bandung</p>
+      <div class="mn-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mn-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mn-section mn-hero">
+      <div class="mn-hangings" aria-hidden="true">
+        <div class="mn-hanging"><svg viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="96" stroke="#1f1d1a" stroke-width="1"/>
+      <line x1="36" y1="0" x2="36" y2="70" stroke="#1f1d1a" stroke-width="0.6" opacity="0.5"/>
+      <rect x="28" y="96" width="24" height="32" fill="#f4efe6" stroke="#1f1d1a" stroke-width="1.1"/>
+      <line x1="33" y1="104" x2="47" y2="104" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="110" x2="47" y2="110" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="116" x2="43" y2="116" stroke="#1f1d1a" stroke-width="0.9"/>
+      <circle cx="40" cy="134" r="2.2" fill="#1f1d1a"/>
+    </svg></div>
+        <div class="mn-hanging is-right"><svg viewBox="0 0 80 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="96" stroke="#1f1d1a" stroke-width="1"/>
+      <line x1="36" y1="0" x2="36" y2="70" stroke="#1f1d1a" stroke-width="0.6" opacity="0.5"/>
+      <rect x="28" y="96" width="24" height="32" fill="#f4efe6" stroke="#1f1d1a" stroke-width="1.1"/>
+      <line x1="33" y1="104" x2="47" y2="104" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="110" x2="47" y2="110" stroke="#1f1d1a" stroke-width="0.9"/>
+      <line x1="33" y1="116" x2="43" y2="116" stroke="#1f1d1a" stroke-width="0.9"/>
+      <circle cx="40" cy="134" r="2.2" fill="#1f1d1a"/>
+    </svg></div>
+      </div>
+      <div class="mn-inner mn-hero-panel">
+        <div class="mn-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="6" y1="13" x2="234" y2="13" stroke="#1f1d1a" stroke-width="1.2"/>
+      <line x1="6" y1="19" x2="234" y2="19" stroke="#1f1d1a" stroke-width="0.7"/>
+      <rect x="114" y="10" width="12" height="12" transform="rotate(45 120 16)" fill="#f4efe6" stroke="#1f1d1a" stroke-width="1.2"/>
+      <circle cx="120" cy="16" r="2.2" fill="#1f1d1a"/>
+    </svg></div>
+        <div class="mn-hero-crest editable">VOL. I · NO. 28 · HARGA: DOA RESTU ANDA</div>
+        <p class="mn-hero-eyebrow editable">The Wedding Times · Special Edition</p>
+        <h1 class="editable">Bima &amp; Dara</h1>
+        <p class="mn-hero-intro editable">Kabar bahagia hari ini: dua sahabat lama resmi mengumumkan babak baru kehidupan mereka. Dengan penuh kehangatan, kami mengundang Anda hadir sebagai saksi sejarah kecil kami.</p>
+        <p class="mn-hero-greet" id="mn-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mn-hero-date editable">Minggu, 28 Oktober 2029 · Dago, Bandung</div>
+
+        <div class="mn-countdown" data-countdown-date="2029-10-28T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mn-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mn-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mn-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mn-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mn-section is-alt">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-card mn-quote-box">
+          <p class="mn-quote-motif editable">Kutipan Halaman Depan</p>
+          <p class="mn-quote-text editable">“Dari ribuan halaman cerita yang pernah ditulis dunia, bagian terbaik selalu datang saat dua insan sepakat menulis bab berikutnya bersama.”</p>
+          <p class="mn-quote-source editable">Kolom Editorial · Bima & Dara, 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mn-section">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Profil Utama · Front Page</p>
+          <h2 class="editable">Dua Tokoh Utama Edisi Ini</h2>
+          <p class="editable">Dengan restu penuh dari kedua keluarga besar, berikut adalah profil ringkas pasangan yang akan mengucap janji suci.</p>
+        </div>
+
+        <div class="mn-couple-grid">
+          <article class="mn-card mn-profile">
+            <div class="mn-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria The Wedding Times" />
+            </div>
+            <p class="mn-profile-role editable">Mempelai Pria · Kolom I</p>
+            <h3 class="editable">Bima Prakoso, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bapak Bambang Prakoso &amp; Ibu Retno Wulandari</p>
+            <p class="mn-profile-origin editable">Ciumbuleuit · Kota Bandung</p>
+          </article>
+
+          <article class="mn-card mn-profile">
+            <div class="mn-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita The Wedding Times" />
+            </div>
+            <p class="mn-profile-role editable">Mempelai Wanita · Kolom II</p>
+            <h3 class="editable">Dara Puspita, S.I.Kom.</h3>
+            <p class="editable">Putri kedua dari Bapak Surya Darmawan &amp; Ibu Maya Kartika</p>
+            <p class="mn-profile-origin editable">Dago Atas · Kota Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mn-section is-alt">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Jadwal Terbit · Agenda Hari-H</p>
+          <h2 class="editable">Rundown Pernikahan</h2>
+          <p class="editable">Harap tiba tepat waktu agar tidak melewatkan momen utama. Rekomendasi busana: Monokrom, Beige, Krem, atau Hitam Klasik.</p>
+        </div>
+
+        <div class="mn-events-grid">
+          <article class="mn-card mn-event-card">
+            <span class="mn-event-badge editable">Edisi Pagi</span>
+            <h3 class="editable">Akad Nikah & Ijab Qabul</h3>
+            <p class="mn-event-date editable">Minggu, 28 Oktober 2029</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable mn-muted">Pavilion Taman, The Papandayan Bandung</p>
+          </article>
+          <article class="mn-card mn-event-card">
+            <span class="mn-event-badge editable">Sesi Tengah</span>
+            <h3 class="editable">Coffee Brunch & Photo Press</h3>
+            <p class="mn-event-date editable">Minggu, 28 Oktober 2029</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="editable mn-muted">Courtyard Terrace, Bandung</p>
+          </article>
+          <article class="mn-card mn-event-card">
+            <span class="mn-event-badge editable">Edisi Malam</span>
+            <h3 class="editable">Resepsi & Makan Malam</h3>
+            <p class="mn-event-date editable">Minggu, 28 Oktober 2029</p>
+            <p class="editable">18.30 – 21.00 WIB</p>
+            <p class="editable mn-muted">Suagi Ballroom, The Papandayan Hotel</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mn-section">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Peta Rubrik Lokasi · Bandung</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">The Papandayan Hotel, Lengkong, Bandung</p>
+        </div>
+
+        <div class="mn-card mn-map-card">
+          <div class="mn-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi The Wedding Times"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.9219,107.6249&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mn-map-address editable">Jl. Gatot Subroto No. 83, Malabar, Kec. Lengkong, Kota Bandung, Jawa Barat 40262</p>
+          <a
+            class="mn-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.9219,107.6249"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mn-section is-alt">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Arsip Kolom Cinta</p>
+          <h2 class="editable">Kronologi Berita Bahagia</h2>
+          <p class="editable">Catatan ringkas bagaimana sebuah pertemuan kebetulan menjadi berita utama sepanjang masa.</p>
+        </div>
+
+        <div class="mn-timeline">
+          <article class="mn-card mn-story-item">
+            <div class="mn-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Edisi Pertama: Kedai Kopi Braga</h3>
+              <p class="editable">Berbagi meja saat hujan deras di Bandung menjadi awal dari ratusan diskusi panjang tentang buku, film, dan mimpi.</p>
+            </div>
+          </article>
+          <article class="mn-card mn-story-item">
+            <div class="mn-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Berita Hangat: Lamaran Keluarga</h3>
+              <p class="editable">Dua keluarga akhirnya duduk bersama di meja makan panjang, merestui langkah serius menuju pelaminan.</p>
+            </div>
+          </article>
+          <article class="mn-card mn-story-item">
+            <div class="mn-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Headline Utama: Hari Pernikahan</h3>
+              <p class="editable">Resmi membuka lembar baru kehidupan berdua dengan syukur, tawa, dan kehangatan sahabat terdekat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mn-section">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Foto Jurnalistik · Prewedding</p>
+          <h2 class="editable">Arsip Potret Bima &amp; Dara</h2>
+          <p class="editable">Dua bingkai favorit yang menangkap tawa jujur dan ketenangan sebelum hari bahagia.</p>
+        </div>
+
+        <div class="mn-gallery-grid">
+          <div class="mn-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding The Wedding Times" /></div>
+          <div class="mn-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan The Wedding Times" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mn-section is-alt">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Kolom Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital &amp; Dukungan</h2>
+          <p class="editable">Doa restu dan kehadiran Anda adalah berita terbaik bagi kami. Tanda kasih digital tersedia di bawah ini:</p>
+        </div>
+
+        <div class="mn-gift-grid">
+          <article class="mn-gift-card">
+            <div class="mn-gift-seal" aria-hidden="true">BP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4370 2219 8845</code>
+            <p class="editable mn-muted">a.n. Bima Prakoso</p>
+            <button type="button" class="mn-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mn-gift-card">
+            <div class="mn-gift-seal" aria-hidden="true">DP</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1300 0551 9920 1</code>
+            <p class="editable mn-muted">a.n. Dara Puspita</p>
+            <button type="button" class="mn-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mn-section">
+      <div class="mn-inner mn-reveal">
+        <div class="mn-heading">
+          <p class="mn-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mn-card mn-rsvp-wrap">
+          <div class="mn-rsvp-summary" id="mn-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mn-rsvp-form" class="mn-rsvp-form" novalidate>
+            <div class="mn-field">
+              <label for="mn-guest-input">Nama Lengkap</label>
+              <input id="mn-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mn-field-row">
+              <div class="mn-field">
+                <label for="mn-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mn-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mn-field">
+                <label for="mn-count-input">Jumlah Tamu</label>
+                <input id="mn-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mn-field">
+              <label for="mn-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mn-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mn-btn-primary mn-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mn-rsvp-list" class="mn-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mn-section mn-footer is-alt">
+      <div class="mn-inner mn-reveal">
+        <p class="mn-footer-title editable">Terima Kasih Telah Membaca Edisi Ini</p>
+        <p class="mn-footer-text editable">Kami menantikan kehadiran Bapak/Ibu/Saudara/i untuk turut mengisi lembaran kenangan terindah dalam hidup kami.</p>
+        <a
+          class="mn-btn-primary"
+          href="https://wa.me/6281220294455?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Bima%20%26%20Dara"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mn-footer-names editable">Bima &amp; Dara</strong>
+        <p class="mn-footer-families editable">Keluarga Besar Bambang Prakoso &amp; Keluarga Besar Surya Darmawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mn-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Classic Waltz Piano">
+    <span class="mn-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mn-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mn-lightbox" class="mn-lightbox">
+    <button type="button" id="mn-lightbox-close" class="mn-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mn-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mn-toast" class="mn-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-12"></script>
+  <script src="editor.js?v=20261220-12"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
