@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f3ece1" />
+  <meta name="description" content="Undangan pernikahan rustic minimalis bernuansa kertas kraft krem hangat (#f3ece1) dan kayu pinus (#573e28) dengan ilustrasi ranting pinus, lampu string hangat, foto polaroid, peta lokasi, dan RSVP." />
+  <title>Rustic Pine Cabin · Undangan Pernikahan Hangat & Alami</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-13" />
+</head>
+<body class="rp-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="rp-particles" class="rp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="rp-cover" class="rp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="rp-hangings" aria-hidden="true">
+      <div class="rp-hanging"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="56" stroke="#573e28" stroke-width="1.3"/>
+  <path d="M40 24L25 14M40 24L55 15M40 34L27 28M40 34L53 29" stroke="#3c5240" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="34" y="56" width="12" height="10" rx="2" fill="#573e28"/>
+  <ellipse cx="40" cy="84" rx="13" ry="18" fill="rgba(255,232,163,0.45)" stroke="#9b7338" stroke-width="1.2"/>
+  <path d="M36 79Q40 90 44 79" stroke="#e5a93c" stroke-width="1.4" fill="none"/>
+  <circle cx="40" cy="84" r="22" fill="rgba(255,220,130,0.14)"/>
+</svg></div>
+      <div class="rp-hanging is-right"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="56" stroke="#573e28" stroke-width="1.3"/>
+  <path d="M40 24L25 14M40 24L55 15M40 34L27 28M40 34L53 29" stroke="#3c5240" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="34" y="56" width="12" height="10" rx="2" fill="#573e28"/>
+  <ellipse cx="40" cy="84" rx="13" ry="18" fill="rgba(255,232,163,0.45)" stroke="#9b7338" stroke-width="1.2"/>
+  <path d="M36 79Q40 90 44 79" stroke="#e5a93c" stroke-width="1.4" fill="none"/>
+  <circle cx="40" cy="84" r="22" fill="rgba(255,220,130,0.14)"/>
+</svg></div>
+    </div>
+    <div class="rp-cover-card">
+      <div class="rp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="23" stroke="#573e28" stroke-width="1.2" stroke-dasharray="3 3" fill="rgba(60,82,64,0.06)"/>
+  <path d="M32 16L22 36H42L32 16Z" stroke="#3c5240" stroke-width="1.4" fill="rgba(60,82,64,0.18)"/>
+  <path d="M32 24L24 41H40L32 24Z" stroke="#3c5240" stroke-width="1.3" fill="rgba(60,82,64,0.16)"/>
+  <line x1="32" y1="41" x2="32" y2="49" stroke="#573e28" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <p class="rp-cover-sub">Walimatul Ursy · Woodland Celebration</p>
+      <p class="rp-cover-kicker">Rustic Pine Cabin · Warm Kraft &amp; String Lights</p>
+      <h2 class="rp-cover-names">Bima &amp; Nadia</h2>
+      <p class="rp-cover-date">Sabtu, 1 Desember 2029 · Pine Hill Cibodas, Lembang</p>
+      <div class="rp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="rp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="rp-section rp-hero">
+      <div class="rp-hangings" aria-hidden="true">
+        <div class="rp-hanging"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="56" stroke="#573e28" stroke-width="1.3"/>
+  <path d="M40 24L25 14M40 24L55 15M40 34L27 28M40 34L53 29" stroke="#3c5240" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="34" y="56" width="12" height="10" rx="2" fill="#573e28"/>
+  <ellipse cx="40" cy="84" rx="13" ry="18" fill="rgba(255,232,163,0.45)" stroke="#9b7338" stroke-width="1.2"/>
+  <path d="M36 79Q40 90 44 79" stroke="#e5a93c" stroke-width="1.4" fill="none"/>
+  <circle cx="40" cy="84" r="22" fill="rgba(255,220,130,0.14)"/>
+</svg></div>
+        <div class="rp-hanging is-right"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="56" stroke="#573e28" stroke-width="1.3"/>
+  <path d="M40 24L25 14M40 24L55 15M40 34L27 28M40 34L53 29" stroke="#3c5240" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="34" y="56" width="12" height="10" rx="2" fill="#573e28"/>
+  <ellipse cx="40" cy="84" rx="13" ry="18" fill="rgba(255,232,163,0.45)" stroke="#9b7338" stroke-width="1.2"/>
+  <path d="M36 79Q40 90 44 79" stroke="#e5a93c" stroke-width="1.4" fill="none"/>
+  <circle cx="40" cy="84" r="22" fill="rgba(255,220,130,0.14)"/>
+</svg></div>
+      </div>
+      <div class="rp-inner rp-hero-panel">
+        <div class="rp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="12" y1="20" x2="90" y2="20" stroke="#573e28" stroke-width="1.1"/>
+  <line x1="150" y1="20" x2="228" y2="20" stroke="#573e28" stroke-width="1.1"/>
+  <path d="M98 20L106 12M98 20L106 28M142 20L134 12M142 20L134 28" stroke="#3c5240" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="120" cy="20" r="4.5" fill="rgba(229,180,92,0.55)" stroke="#573e28" stroke-width="1.1"/>
+</svg></div>
+        <div class="rp-hero-crest editable">Kertas Kraft · Ranting Pinus · Lampu String</div>
+        <p class="rp-hero-eyebrow editable">Undangan Pernikahan Hangat</p>
+        <h1 class="editable">Bima &amp; Nadia</h1>
+        <p class="rp-hero-intro editable">Di antara sejuknya hutan pinus dan cahaya lampu string yang hangat, kami mengundang Bapak/Ibu/Saudara/i untuk berbagi doa dan senyum pada hari pernikahan kami.</p>
+        <p class="rp-hero-greet" id="rp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="rp-hero-date editable">Sabtu, 1 Desember 2029 · Pine Hill Cibodas, Lembang</div>
+
+        <div class="rp-countdown" data-countdown-date="2029-12-01T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="rp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="rp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="rp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="rp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="rp-section is-alt">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-card rp-quote-box">
+          <p class="rp-quote-motif editable">Tumbuh Bersama Alam &amp; Doa</p>
+          <p class="rp-quote-text editable">“Seperti pohon pinus yang tetap teduh di setiap musim, semoga rumah tangga kami senantiasa kokoh berakar pada kesetiaan, kesabaran, dan rasa syukur.”</p>
+          <p class="rp-quote-source editable">Bima &amp; Nadia · Lembang 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="rp-section">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Kisah Dua Jiwa</p>
+          <h2 class="editable">Bima &amp; Nadia</h2>
+          <p class="editable">Dengan memohon ridho Allah SWT dan doa restu kedua orang tua, kami melangkah menuju kehidupan bersama.</p>
+        </div>
+
+        <div class="rp-couple-grid">
+          <article class="rp-card rp-profile">
+            <div class="rp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Rustic Pine Cabin" />
+            </div>
+            <p class="rp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bima Ardiansyah, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bapak Drs. Arifin Ardiansyah &amp; Ibu Ratna Dewi</p>
+            <p class="rp-profile-origin editable">Dago · Bandung</p>
+          </article>
+
+          <article class="rp-card rp-profile">
+            <div class="rp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Rustic Pine Cabin" />
+            </div>
+            <p class="rp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadia Larasati, S.Pd.</h3>
+            <p class="editable">Putri bungsu dari Bapak Ir. Wahyu Santoso &amp; Ibu Dewi Lestari</p>
+            <p class="rp-profile-origin editable">Lembang · Bandung Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="rp-section is-alt">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Rangkaian Hari Bahagia</p>
+          <h2 class="editable">Akad &amp; Syukuran Hutan Pinus</h2>
+          <p class="editable">Disarankan memakai busana bernuansa Earth Tone, Cream, Sage, atau Warm Brown serta alas kaki nyaman untuk area taman.</p>
+        </div>
+
+        <div class="rp-events-grid">
+          <article class="rp-card rp-event-card">
+            <span class="rp-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul di Kapel Kayu</h3>
+            <p class="rp-event-date editable">Sabtu, 1 Desember 2029</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable rp-muted">Wooden Deck, Pine Hill Cibodas</p>
+          </article>
+          <article class="rp-card rp-event-card">
+            <span class="rp-event-badge editable">Morning Coffee</span>
+            <h3 class="editable">Kopi &amp; Ramah Tamah</h3>
+            <p class="rp-event-date editable">Sabtu, 1 Desember 2029</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="editable rp-muted">Cabin Veranda, Lembang</p>
+          </article>
+          <article class="rp-card rp-event-card">
+            <span class="rp-event-badge editable">Garden Reception</span>
+            <h3 class="editable">Jamuan Makan Siang</h3>
+            <p class="rp-event-date editable">Sabtu, 1 Desember 2029</p>
+            <p class="editable">12.00 – 15.00 WIB</p>
+            <p class="editable rp-muted">Pine Meadow Lawn, Cibodas</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="rp-section">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Lokasi Acara · Lembang Bandung</p>
+          <h2 class="editable">Peta Menuju Hutan Pinus</h2>
+          <p class="editable">Pine Hill Cibodas, Maribaya Lembang</p>
+        </div>
+
+        <div class="rp-card rp-map-card">
+          <div class="rp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Rustic Pine Cabin"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8174,107.6746&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="rp-map-address editable">Jl. Maribaya Timur No. 105, Cibodas, Kec. Lembang, Bandung Barat 40391</p>
+          <a
+            class="rp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8174,107.6746"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="rp-section is-alt">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Jejak Langkah</p>
+          <h2 class="editable">Cerita dari Kota Sejuk</h2>
+          <p class="editable">Hal-hal sederhana yang membawa kami pada keyakinan untuk pulang ke satu rumah.</p>
+        </div>
+
+        <div class="rp-timeline">
+          <article class="rp-card rp-story-item">
+            <div class="rp-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Secangkir Kopi Pagi</h3>
+              <p class="editable">Bertemu di sebuah kedai kayu kecil di Dago Pakar sambil berteduh dari gerimis pertama bulan November.</p>
+            </div>
+          </article>
+          <article class="rp-card rp-story-item">
+            <div class="rp-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Pulang ke Lembang</h3>
+              <p class="editable">Menyusun rencana masa depan sembari berjalan di bawah rindang pohon pinus dan menyapa keluarga.</p>
+            </div>
+          </article>
+          <article class="rp-card rp-story-item">
+            <div class="rp-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Janji di Bawah Lampu String</h3>
+              <p class="editable">Merayakan akad dan syukuran sederhana bersama orang-orang tersayang di udara pagi pegunungan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="rp-section">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Lembar Foto Polaroid</p>
+          <h2 class="editable">Kenangan Bima &amp; Nadia</h2>
+          <p class="editable">Potret hangat penuh tawa di sela persiapan hari istimewa kami.</p>
+        </div>
+
+        <div class="rp-gallery-grid">
+          <div class="rp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Rustic Pine Cabin" /></div>
+          <div class="rp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Rustic Pine Cabin" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="rp-section is-alt">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Tanda Kasih · Kado Pernikahan</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu dan kehadiran Anda adalah kebahagiaan utama kami. Jika berkenan mengirimkan tanda kasih:</p>
+        </div>
+
+        <div class="rp-gift-grid">
+          <article class="rp-gift-card">
+            <div class="rp-gift-seal" aria-hidden="true"><span>BA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4490 2318 7760</code>
+            <p class="editable rp-muted">a.n. Bima Ardiansyah</p>
+            <button type="button" class="rp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="rp-gift-card">
+            <div class="rp-gift-seal" aria-hidden="true"><span>NL</span></div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0892 4417 553</code>
+            <p class="editable rp-muted">a.n. Nadia Larasati</p>
+            <button type="button" class="rp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="rp-section">
+      <div class="rp-inner rp-reveal">
+        <div class="rp-heading">
+          <p class="rp-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="rp-card rp-rsvp-wrap">
+          <div class="rp-rsvp-summary" id="rp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="rp-rsvp-form" class="rp-rsvp-form" novalidate>
+            <div class="rp-field">
+              <label for="rp-guest-input">Nama Lengkap</label>
+              <input id="rp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="rp-field-row">
+              <div class="rp-field">
+                <label for="rp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="rp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="rp-field">
+                <label for="rp-count-input">Jumlah Tamu</label>
+                <input id="rp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="rp-field">
+              <label for="rp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="rp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="rp-btn-primary rp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="rp-rsvp-list" class="rp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="rp-section rp-footer is-alt">
+      <div class="rp-inner rp-reveal">
+        <p class="rp-footer-title editable">Sampai Jumpa di Bawah Pinus</p>
+        <p class="rp-footer-text editable">Kehangatan doa dan senyum Bapak/Ibu/Saudara/i akan melengkapi hari paling berharga dalam hidup kami.</p>
+        <a
+          class="rp-btn-primary"
+          href="https://wa.me/6281577889911?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Bima%20%26%20Nadia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="rp-footer-names editable">Bima &amp; Nadia</strong>
+        <p class="rp-footer-families editable">Keluarga Besar Drs. Arifin Ardiansyah &amp; Keluarga Besar Ir. Wahyu Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="rp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Acoustic Pine Evening">
+    <span class="rp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="rp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="rp-lightbox" class="rp-lightbox">
+    <button type="button" id="rp-lightbox-close" class="rp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="rp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="rp-toast" class="rp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-13"></script>
+  <script src="editor.js?v=20261220-13"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

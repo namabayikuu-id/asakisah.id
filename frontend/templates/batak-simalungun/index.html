@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#541315" />
+  <meta name="description" content="Undangan pernikahan adat Batak Simalungun bernuansa tenun Hiou merah marun gelap (#541315) dan emas tenun (#e8bd5c) dengan ornamen Gotong & Bulang, ukiran Pinar, galeri, peta lokasi, dan RSVP." />
+  <title>Batak Simalungun Hiou · Undangan Pernikahan Adat Simalungun</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-13" />
+</head>
+<body class="bs-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="bs-particles" class="bs-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bs-cover" class="bs-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bs-hangings" aria-hidden="true">
+      <div class="bs-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#e8bd5c" stroke-width="1.3"/>
+  <polygon points="40,28 58,48 40,68 22,48" fill="#701c1f" stroke="#e8bd5c" stroke-width="1.4"/>
+  <polygon points="40,36 50,48 40,60 30,48" fill="#220708" stroke="#fff2cf" stroke-width="1"/>
+  <circle cx="40" cy="48" r="3" fill="#e8bd5c"/>
+  <polygon points="40,68 53,84 40,100 27,84" fill="#9a1e22" stroke="#e8bd5c" stroke-width="1.2"/>
+  <rect x="33" y="102" width="14" height="10" fill="#e8bd5c"/>
+  <line x1="35" y1="112" x2="31" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+  <line x1="40" y1="112" x2="40" y2="164" stroke="#fff2cf" stroke-width="1.3"/>
+  <line x1="45" y1="112" x2="49" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+</svg></div>
+      <div class="bs-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#e8bd5c" stroke-width="1.3"/>
+  <polygon points="40,28 58,48 40,68 22,48" fill="#701c1f" stroke="#e8bd5c" stroke-width="1.4"/>
+  <polygon points="40,36 50,48 40,60 30,48" fill="#220708" stroke="#fff2cf" stroke-width="1"/>
+  <circle cx="40" cy="48" r="3" fill="#e8bd5c"/>
+  <polygon points="40,68 53,84 40,100 27,84" fill="#9a1e22" stroke="#e8bd5c" stroke-width="1.2"/>
+  <rect x="33" y="102" width="14" height="10" fill="#e8bd5c"/>
+  <line x1="35" y1="112" x2="31" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+  <line x1="40" y1="112" x2="40" y2="164" stroke="#fff2cf" stroke-width="1.3"/>
+  <line x1="45" y1="112" x2="49" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+</svg></div>
+    </div>
+    <div class="bs-cover-card">
+      <div class="bs-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="32,8 56,32 32,56 8,32" fill="rgba(232,189,92,0.12)" stroke="#e8bd5c" stroke-width="1.3"/>
+  <path d="M18 38L23 22L32 31L41 22L46 38H18Z" fill="rgba(232,189,92,0.3)" stroke="#fff2cf" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="20" y="38" width="24" height="5" fill="#e8bd5c"/>
+  <circle cx="32" cy="18" r="2.6" fill="#fff2cf"/>
+</svg></div>
+      <p class="bs-cover-sub">Horas! Pesta Adat &amp; Pemberkatan Kudus</p>
+      <p class="bs-cover-kicker">Tenun Hiou Simalungun · Gotong &amp; Bulang</p>
+      <h2 class="bs-cover-names">Darius &amp; Esterina</h2>
+      <p class="bs-cover-date">Sabtu, 8 Desember 2029 · Simalungun City Ballroom, Pematangsiantar</p>
+      <div class="bs-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bs-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bs-section bs-hero">
+      <div class="bs-hangings" aria-hidden="true">
+        <div class="bs-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#e8bd5c" stroke-width="1.3"/>
+  <polygon points="40,28 58,48 40,68 22,48" fill="#701c1f" stroke="#e8bd5c" stroke-width="1.4"/>
+  <polygon points="40,36 50,48 40,60 30,48" fill="#220708" stroke="#fff2cf" stroke-width="1"/>
+  <circle cx="40" cy="48" r="3" fill="#e8bd5c"/>
+  <polygon points="40,68 53,84 40,100 27,84" fill="#9a1e22" stroke="#e8bd5c" stroke-width="1.2"/>
+  <rect x="33" y="102" width="14" height="10" fill="#e8bd5c"/>
+  <line x1="35" y1="112" x2="31" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+  <line x1="40" y1="112" x2="40" y2="164" stroke="#fff2cf" stroke-width="1.3"/>
+  <line x1="45" y1="112" x2="49" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+</svg></div>
+        <div class="bs-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="28" stroke="#e8bd5c" stroke-width="1.3"/>
+  <polygon points="40,28 58,48 40,68 22,48" fill="#701c1f" stroke="#e8bd5c" stroke-width="1.4"/>
+  <polygon points="40,36 50,48 40,60 30,48" fill="#220708" stroke="#fff2cf" stroke-width="1"/>
+  <circle cx="40" cy="48" r="3" fill="#e8bd5c"/>
+  <polygon points="40,68 53,84 40,100 27,84" fill="#9a1e22" stroke="#e8bd5c" stroke-width="1.2"/>
+  <rect x="33" y="102" width="14" height="10" fill="#e8bd5c"/>
+  <line x1="35" y1="112" x2="31" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+  <line x1="40" y1="112" x2="40" y2="164" stroke="#fff2cf" stroke-width="1.3"/>
+  <line x1="45" y1="112" x2="49" y2="158" stroke="#e8bd5c" stroke-width="1.2"/>
+</svg></div>
+      </div>
+      <div class="bs-inner bs-hero-panel">
+        <div class="bs-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="10" y1="20" x2="82" y2="20" stroke="#e8bd5c" stroke-width="1.2"/>
+  <line x1="158" y1="20" x2="230" y2="20" stroke="#e8bd5c" stroke-width="1.2"/>
+  <polygon points="94,20 103,12 112,20 103,28" fill="rgba(232,189,92,0.22)" stroke="#e8bd5c" stroke-width="1.2"/>
+  <polygon points="120,9 131,20 120,31 109,20" fill="#701c1f" stroke="#fff2cf" stroke-width="1.3"/>
+  <polygon points="128,20 137,12 146,20 137,28" fill="rgba(232,189,92,0.22)" stroke="#e8bd5c" stroke-width="1.2"/>
+  <circle cx="120" cy="20" r="2.8" fill="#e8bd5c"/>
+</svg></div>
+        <div class="bs-hero-crest editable">Kain Hiou · Gotong &amp; Bulang · Ornamen Pinar</div>
+        <p class="bs-hero-eyebrow editable">Undangan Pernikahan Adat Batak Simalungun</p>
+        <h1 class="editable">Darius &amp; Esterina</h1>
+        <p class="bs-hero-intro editable">Horas! Dengan mengucap syukur kepada Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i beserta Tondong, Sanina, dan Boru untuk hadir memberikan doa dan berkat pada pernikahan kami.</p>
+        <p class="bs-hero-greet" id="bs-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bs-hero-date editable">Sabtu, 8 Desember 2029 · Simalungun City Ballroom, Pematangsiantar</div>
+
+        <div class="bs-countdown" data-countdown-date="2029-12-08T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bs-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bs-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bs-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bs-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bs-section is-alt">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-card bs-quote-box">
+          <p class="bs-quote-motif editable">Habonaron Do Bona</p>
+          <p class="bs-quote-extra editable">Sapangambei Manoktok Hitei</p>
+          <p class="bs-quote-text editable">“Kebenaran adalah pangkal segala sesuatu. Dalam satu niat dan langkah bersama, semoga rumah tangga ini menjadi berkat bagi keluarga dan sesama.”</p>
+          <p class="bs-quote-source editable">Falsafah Luhur Batak Simalungun</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="bs-section">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Pasangan Pengantin</p>
+          <h2 class="editable">Tuhan Mempersatukan Kami</h2>
+          <p class="editable">Atas kasih karunia Tuhan dan doa restu kedua orang tua, kami mengundang Anda menghadiri ikrar suci serta pesta adat kami.</p>
+        </div>
+
+        <div class="bs-couple-grid">
+          <article class="bs-card bs-profile">
+            <div class="bs-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Batak Simalungun Hiou" />
+            </div>
+            <p class="bs-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Darius Saragih, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak St. Halomoan Saragih &amp; Ibu Risma br. Purba</p>
+            <p class="bs-profile-origin editable">Pematangsiantar · Sumatera Utara</p>
+          </article>
+
+          <article class="bs-card bs-profile">
+            <div class="bs-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Batak Simalungun Hiou" />
+            </div>
+            <p class="bs-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Esterina Damanik, S.Keb.</h3>
+            <p class="editable">Putri kedua dari Bapak Drs. Manahan Damanik &amp; Ibu Tiurma br. Sinaga</p>
+            <p class="bs-profile-origin editable">Parapat · Simalungun</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bs-section is-alt">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Rangkaian Pesta Adat Simalungun</p>
+          <h2 class="editable">Pemberkatan &amp; Pesta Hiou</h2>
+          <p class="editable">Mohon doa restu agar seluruh prosesi adat berjalan lancar. Busana: Kain Hiou/Ulos, Kebaya, atau Formal Batik.</p>
+        </div>
+
+        <div class="bs-events-grid">
+          <article class="bs-card bs-event-card">
+            <span class="bs-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Kudus</h3>
+            <p class="bs-event-date editable">Sabtu, 8 Desember 2029</p>
+            <p class="editable">09.00 – 11.00 WIB</p>
+            <p class="editable bs-muted">GKPS Resort Pematangsiantar</p>
+          </article>
+          <article class="bs-card bs-event-card">
+            <span class="bs-event-badge editable">Pesta Adat</span>
+            <h3 class="editable">Hiou &amp; Dayok Binatur</h3>
+            <p class="bs-event-date editable">Sabtu, 8 Desember 2029</p>
+            <p class="editable">11.30 – 14.30 WIB</p>
+            <p class="editable bs-muted">Simalungun City Ballroom</p>
+          </article>
+          <article class="bs-card bs-event-card">
+            <span class="bs-event-badge editable">Resepsi Malam</span>
+            <h3 class="editable">Malam Syukur &amp; Ramah Tamah</h3>
+            <p class="bs-event-date editable">Sabtu, 8 Desember 2029</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable bs-muted">Simalungun City Ballroom, Lt. 2</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bs-section">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Lokasi Acara · Pematangsiantar</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Simalungun City Ballroom, Pematangsiantar</p>
+        </div>
+
+        <div class="bs-card bs-map-card">
+          <div class="bs-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Batak Simalungun Hiou"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=2.9595,99.0687&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bs-map-address editable">Jl. Sutomo No. 48, Proklamasi, Kec. Siantar Barat, Pematangsiantar 21115</p>
+          <a
+            class="bs-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=2.9595,99.0687"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="bs-section is-alt">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Perjalanan Kasih</p>
+          <h2 class="editable">Benang Tenun Pertemuan</h2>
+          <p class="editable">Doa yang dijawab tepat waktu mempertemukan dua keluarga dalam ikatan yang hangat.</p>
+        </div>
+
+        <div class="bs-timeline">
+          <article class="bs-card bs-story-item">
+            <div class="bs-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Perkenalan di Medan</h3>
+              <p class="editable">Bertemu pada perayaan keluarga besar Simalungun, sapaan hangat berujung pada komunikasi yang penuh pengertian.</p>
+            </div>
+          </article>
+          <article class="bs-card bs-story-item">
+            <div class="bs-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Marhusip &amp; Restu Tondong</h3>
+              <p class="editable">Kedua keluarga bertemu dalam suasana adat yang akrab untuk menyatukan langkah menuju hari pemberkatan.</p>
+            </div>
+          </article>
+          <article class="bs-card bs-story-item">
+            <div class="bs-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Pesta Adat Hiou Emas</h3>
+              <p class="editable">Mengikat janji setia dengan balutan Gotong, Bulang, serta kain Hiou warisan leluhur.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bs-section">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Galeri Adat &amp; Momen</p>
+          <h2 class="editable">Potret Darius &amp; Esterina</h2>
+          <p class="editable">Keindahan tradisi dan kebahagiaan sebelum memasuki babak kehidupan baru.</p>
+        </div>
+
+        <div class="bs-gallery-grid">
+          <div class="bs-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Batak Simalungun Hiou" /></div>
+          <div class="bs-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Adat Batak Simalungun Hiou" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bs-section is-alt">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Tumpak &amp; Tanda Kasih Digital</p>
+          <h2 class="editable">Kirim Tumpak &amp; Doa</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah berkat yang tak ternilai. Bagi keluarga yang ingin menyampaikan tanda kasih digital:</p>
+        </div>
+
+        <div class="bs-gift-grid">
+          <article class="bs-gift-card">
+            <div class="bs-gift-seal" aria-hidden="true"><span>DS</span></div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0341 0108 9920 531</code>
+            <p class="editable bs-muted">a.n. Darius Saragih</p>
+            <button type="button" class="bs-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="bs-gift-card">
+            <div class="bs-gift-seal" aria-hidden="true"><span>ED</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1070 0142 8890 4</code>
+            <p class="editable bs-muted">a.n. Esterina Damanik</p>
+            <button type="button" class="bs-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bs-section">
+      <div class="bs-inner bs-reveal">
+        <div class="bs-heading">
+          <p class="bs-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bs-card bs-rsvp-wrap">
+          <div class="bs-rsvp-summary" id="bs-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bs-rsvp-form" class="bs-rsvp-form" novalidate>
+            <div class="bs-field">
+              <label for="bs-guest-input">Nama Lengkap</label>
+              <input id="bs-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bs-field-row">
+              <div class="bs-field">
+                <label for="bs-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bs-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bs-field">
+                <label for="bs-count-input">Jumlah Tamu</label>
+                <input id="bs-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bs-field">
+              <label for="bs-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bs-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="bs-btn-primary bs-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bs-rsvp-list" class="bs-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bs-section bs-footer is-alt">
+      <div class="bs-inner bs-reveal">
+        <p class="bs-footer-title editable">Diatei Tupa · Horas</p>
+        <p class="bs-footer-text editable">Terima kasih atas doa restu, kehadiran, dan dukungan seluruh keluarga besar Tondong, Sanina, dan Boru.</p>
+        <a
+          class="bs-btn-primary"
+          href="https://wa.me/6281266554433?text=Horas!%20Saya%20konfirmasi%20kehadiran%20di%20pesta%20pernikahan%20Darius%20%26%20Esterina"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bs-footer-names editable">Darius &amp; Esterina</strong>
+        <p class="bs-footer-families editable">Keluarga Besar St. Halomoan Saragih &amp; Keluarga Besar Drs. Manahan Damanik</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bs-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Seruling Tano Simalungun">
+    <span class="bs-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bs-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bs-lightbox" class="bs-lightbox">
+    <button type="button" id="bs-lightbox-close" class="bs-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bs-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bs-toast" class="bs-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-13"></script>
+  <script src="editor.js?v=20261220-13"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

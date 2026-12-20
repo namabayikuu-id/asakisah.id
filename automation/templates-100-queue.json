@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T09:03:14.252Z",
-    "last_batch_completed_at": "2026-12-20T09:06:22.384Z",
-    "next_eligible_at": "2026-12-20T15:03:14.252Z"
+    "last_batch_started_at": "2026-12-20T10:04:21.689Z",
+    "last_batch_completed_at": "2026-12-20T10:07:48.746Z",
+    "next_eligible_at": "2026-12-20T16:04:21.689Z"
   },
   "items": [
     {
@@ -1044,8 +1044,8 @@
       "font_pair": "Cinzel + Playfair Display + Manrope",
       "base_price": 190000,
       "motifs": "Kotak hantaran Sangjit, simpul Tiongkok, angpao emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T10:07:48.666Z"
     },
     {
       "index": 75,
@@ -1058,8 +1058,8 @@
       "font_pair": "Cormorant Garamond + Great Vibes + Manrope",
       "base_price": 185000,
       "motifs": "Sutra sampanye lembut, efek kilau cahaya hangat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T10:07:48.666Z"
     },
     {
       "index": 76,
@@ -1072,8 +1072,8 @@
       "font_pair": "Lora + Dancing Script + Work Sans",
       "base_price": 165000,
       "motifs": "Tekstur kertas kraft hangat, ranting pinus & lampu string",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T10:07:48.666Z"
     },
     {
       "index": 77,
@@ -1086,8 +1086,8 @@
       "font_pair": "Cinzel + Manrope",
       "base_price": 175000,
       "motifs": "Kain Hiou Simalungun, mahkota Gotong & Bulang, ornamen Pinar",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T10:07:48.666Z"
     },
     {
       "index": 78,
@@ -1100,8 +1100,8 @@
       "font_pair": "Playfair Display + Work Sans",
       "base_price": 170000,
       "motifs": "Pampas kering & bunga terracotta bergoyang lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T10:07:48.666Z"
     },
     {
       "index": 79,
@@ -1114,8 +1114,8 @@
       "font_pair": "Playfair Display + Montserrat",
       "base_price": 185000,
       "motifs": "Marmer putih Carrara dengan urat emas halus",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T10:07:48.666Z"
     },
     {
       "index": 80,
