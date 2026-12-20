@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a153b" />
+  <title>Gorontalo Biliu Royal · Undangan Pernikahan Adat Gorontalo</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-06" />
+</head>
+<body class="gb-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="gb-particles" class="gb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="gb-cover" class="gb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="gb-hangings" aria-hidden="true">
+      <div class="gb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#f0c965" stroke-width="2.2"/>
+      <polygon points="40,26 54,46 40,66 26,46" fill="#4a153b" stroke="#f0c965" stroke-width="1.8"/>
+      <polygon points="40,36 47,46 40,56 33,46" fill="#fbe6ad"/>
+      <path d="M26 74Q40 64 54 74L48 86H32L26 74Z" fill="rgba(240,201,101,0.22)" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="40" y1="86" x2="40" y2="130" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="33" y1="98" x2="33" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+      <line x1="47" y1="98" x2="47" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+    </svg></div>
+      <div class="gb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#f0c965" stroke-width="2.2"/>
+      <polygon points="40,26 54,46 40,66 26,46" fill="#4a153b" stroke="#f0c965" stroke-width="1.8"/>
+      <polygon points="40,36 47,46 40,56 33,46" fill="#fbe6ad"/>
+      <path d="M26 74Q40 64 54 74L48 86H32L26 74Z" fill="rgba(240,201,101,0.22)" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="40" y1="86" x2="40" y2="130" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="33" y1="98" x2="33" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+      <line x1="47" y1="98" x2="47" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="gb-cover-card">
+      <div class="gb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#f0c965" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M16 40L21 24L27 32L32 18L37 32L43 24L48 40H16Z" fill="rgba(240,201,101,0.22)" stroke="#fbe6ad" stroke-width="1.7"/>
+      <line x1="16" y1="45" x2="48" y2="45" stroke="#f0c965" stroke-width="2"/>
+    </svg></div>
+      <p class="gb-cover-sub">Assalamu'alaikum · Dulohupa Lo Hulontalo</p>
+      <p class="gb-cover-kicker">Walimatul Ursy · Adat Biliu & Makuta</p>
+      <h2 class="gb-cover-names">Rizki & Rahma</h2>
+      <p class="gb-cover-date">Sabtu, 19 Agustus 2028 · Kota Gorontalo</p>
+      <div class="gb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="gb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="gb-section gb-hero">
+      <div class="gb-hangings" aria-hidden="true">
+        <div class="gb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#f0c965" stroke-width="2.2"/>
+      <polygon points="40,26 54,46 40,66 26,46" fill="#4a153b" stroke="#f0c965" stroke-width="1.8"/>
+      <polygon points="40,36 47,46 40,56 33,46" fill="#fbe6ad"/>
+      <path d="M26 74Q40 64 54 74L48 86H32L26 74Z" fill="rgba(240,201,101,0.22)" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="40" y1="86" x2="40" y2="130" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="33" y1="98" x2="33" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+      <line x1="47" y1="98" x2="47" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+    </svg></div>
+        <div class="gb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="26" stroke="#f0c965" stroke-width="2.2"/>
+      <polygon points="40,26 54,46 40,66 26,46" fill="#4a153b" stroke="#f0c965" stroke-width="1.8"/>
+      <polygon points="40,36 47,46 40,56 33,46" fill="#fbe6ad"/>
+      <path d="M26 74Q40 64 54 74L48 86H32L26 74Z" fill="rgba(240,201,101,0.22)" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="40" y1="86" x2="40" y2="130" stroke="#f0c965" stroke-width="1.5"/>
+      <line x1="33" y1="98" x2="33" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+      <line x1="47" y1="98" x2="47" y2="118" stroke="#f0c965" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="gb-inner">
+        <div class="gb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="86" y2="22" stroke="#f0c965" stroke-width="1.3"/>
+      <line x1="154" y1="22" x2="224" y2="22" stroke="#f0c965" stroke-width="1.3"/>
+      <path d="M96 30L106 16L114 24L120 12L126 24L134 16L144 30H96Z" fill="rgba(240,201,101,0.2)" stroke="#fbe6ad" stroke-width="1.6"/>
+    </svg></div>
+        <div class="gb-hero-crest editable">Biliu & Makuta · Sulaman Karawo · Serambi Madinah</div>
+        <p class="gb-hero-eyebrow editable">Undangan Pernikahan Adat Gorontalo</p>
+        <h1 class="editable">Rizki & Rahma</h1>
+        <p class="gb-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT serta menjunjung tinggi filosofi adat Gorontalo, kami mengundang Bapak/Ibu/Saudara/i menghadiri Akad Nikah dan Resepsi Pernikahan kami.</p>
+        <p class="gb-hero-greet" id="gb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="gb-hero-date editable">Sabtu, 19 Agustus 2028 · Kota Gorontalo</div>
+
+        <div class="gb-countdown" data-countdown-date="2028-08-19T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="gb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="gb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="gb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="gb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="gb-section is-alt">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-card gb-quote-box">
+          <p class="gb-quote-motif editable">Adati Hula-hula'a to Syara', Syara' Hula-hula'a to Kitabullah</p>
+          <p class="gb-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”</p>
+          <p class="gb-quote-source editable">QS. Ar-Rum: 21 · Falsafah Luhur Gorontalo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="gb-section">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Kedua Mempelai · Biliu & Makuta</p>
+          <h2 class="editable">Dua Hati dalam Kemuliaan Adat</h2>
+          <p class="editable">Dengan penuh rasa syukur dan doa restu keluarga besar, kami memperkenalkan kedua mempelai terkasih.</p>
+        </div>
+
+        <div class="gb-couple-grid">
+          <article class="gb-card gb-profile">
+            <div class="gb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Gorontalo" />
+            </div>
+            <p class="gb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Mohamad Rizki Gobel, S.E.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Yusran Gobel & Ibu Hj. Fatma Monoarfa</p>
+            <p class="gb-profile-origin editable">Kota Gorontalo · Provinsi Gorontalo</p>
+          </article>
+
+          <article class="gb-card gb-profile">
+            <div class="gb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Gorontalo" />
+            </div>
+            <p class="gb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Siti Rahma Hulopi, S.Gz.</h3>
+            <p class="editable">Putri bungsu dari Bapak H. Abdul Karim Hulopi & Ibu Hj. Aminah Pakaya</p>
+            <p class="gb-profile-origin editable">Limboto · Kabupaten Gorontalo</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="gb-section is-alt">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Tata Upacara · Adat Gorontalo</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi kemuliaan bagi keluarga besar kami.</p>
+        </div>
+
+        <div class="gb-events-grid">
+
+          <article class="gb-card gb-event-card">
+            <span class="gb-event-badge editable">Adat Gorontalo</span>
+            <h3 class="editable">Tolobalango & Mopotilandahu</h3>
+            <p class="gb-event-date editable">Jumat, 18 Agustus 2028</p>
+            <p class="editable">15.30 – 18.00 WITA</p>
+            <p class="editable gb-muted">Rumah Adat Bantayo Poboide, Limboto</p>
+          </article>
+
+          <article class="gb-card gb-event-card">
+            <span class="gb-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Suci</h3>
+            <p class="gb-event-date editable">Sabtu, 19 Agustus 2028</p>
+            <p class="editable">09.00 – 11.00 WITA</p>
+            <p class="editable gb-muted">Masjid Agung Baiturrahim Gorontalo</p>
+          </article>
+
+          <article class="gb-card gb-event-card">
+            <span class="gb-event-badge editable">Resepsi</span>
+            <h3 class="editable">Persandingan Biliu Royal</h3>
+            <p class="gb-event-date editable">Sabtu, 19 Agustus 2028</p>
+            <p class="editable">19.00 – 22.00 WITA</p>
+            <p class="editable gb-muted">Grand Q Hotel Ballroom · Busana Karawo / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="gb-section">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Lokasi Acara · Kota Gorontalo</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Masjid Agung Baiturrahim & Grand Q Hotel</p>
+        </div>
+
+        <div class="gb-card gb-map-card">
+          <div class="gb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Gorontalo Biliu Royal"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=0.5435,123.0568&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="gb-map-address editable">Jl. Nani Wartabone, Limba U II, Kec. Kota Selatan, Kota Gorontalo 96115</p>
+          <a
+            class="gb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=0.5435,123.0568"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="gb-section is-alt">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Dari Danau Limboto ke Pelaminan</h2>
+          <p class="editable">Dipersatukan oleh doa, restu orang tua, dan keindahan tradisi Serambi Madinah.</p>
+        </div>
+
+        <div class="gb-timeline">
+
+          <article class="gb-card gb-story-item">
+            <div class="gb-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kota Gorontalo</h3>
+              <p class="editable">Berkenalan dalam festival seni sulaman Karawo yang mempertemukan semangat berkarya bersama.</p>
+            </div>
+          </article>
+
+          <article class="gb-card gb-story-item">
+            <div class="gb-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Prosesi Tolobalango Keluarga</h3>
+              <p class="editable">Pertemuan hangat pemangku adat kedua keluarga menyepakati hari bahagia penuh berkah.</p>
+            </div>
+          </article>
+
+          <article class="gb-card gb-story-item">
+            <div class="gb-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Resepsi Agung Biliu & Makuta</h3>
+              <p class="editable">Mengenakan busana adat kebesaran ungu-emas mengikat janji suci sehidup semati.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="gb-section">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Galeri · Sulaman Karawo Emas</p>
+          <h2 class="editable">Kemegahan Biliu Gorontalo</h2>
+          <p class="editable">Ungu royal dan kilau emas Makuta melambangkan kemuliaan, keagungan, serta kesetiaan cinta.</p>
+        </div>
+
+        <div class="gb-gallery-grid">
+          <div class="gb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Gorontalo Biliu Royal" /></div>
+          <div class="gb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Gorontalo Biliu Royal" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="gb-section is-alt">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="gb-gift-grid">
+
+          <article class="gb-gift-card">
+            <div class="gb-gift-seal" aria-hidden="true">RG</div>
+            <h3 class="editable">Bank SulutGo</h3>
+            <code class="editable" data-copy-target>0020 2198 4412 6</code>
+            <p class="editable gb-muted">a.n. Mohamad Rizki Gobel</p>
+            <button type="button" class="gb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="gb-gift-card">
+            <div class="gb-gift-seal" aria-hidden="true">RH</div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0844 2190 5531</code>
+            <p class="editable gb-muted">a.n. Siti Rahma Hulopi</p>
+            <button type="button" class="gb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="gb-section">
+      <div class="gb-inner gb-reveal">
+        <div class="gb-heading">
+          <p class="gb-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="gb-card gb-rsvp-wrap">
+          <div class="gb-rsvp-summary" id="gb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="gb-rsvp-form" class="gb-rsvp-form" novalidate>
+            <div class="gb-field">
+              <label for="gb-guest-input">Nama Lengkap</label>
+              <input id="gb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="gb-field-row">
+              <div class="gb-field">
+                <label for="gb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="gb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="gb-field">
+                <label for="gb-count-input">Jumlah Tamu</label>
+                <input id="gb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="gb-field">
+              <label for="gb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="gb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="gb-btn-primary gb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="gb-rsvp-list" class="gb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="gb-section gb-footer is-alt">
+      <div class="gb-inner gb-reveal">
+        <p class="gb-footer-title editable">Odu'olo & Terima Kasih</p>
+        <p class="gb-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih sebesar-besarnya. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="gb-btn-primary"
+          href="https://wa.me/6281244001908?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Rizki%20%26%20Rahma"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="gb-footer-names editable">Rizki & Rahma</strong>
+        <p class="gb-footer-families editable">Keluarga Besar H. Yusran Gobel & Keluarga Besar H. Abdul Karim Hulopi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="gb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Romantis Hulontalo">
+    <span class="gb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="gb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="gb-lightbox" class="gb-lightbox">
+    <button type="button" id="gb-lightbox-close" class="gb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="gb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="gb-toast" class="gb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-06"></script>
+  <script src="editor.js?v=20261220-06"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

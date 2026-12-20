@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T03:05:56.142Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Banten Kesultanan Emas\" (Tradisional Indonesian heritage theme). Featuring authentic Menara Masjid Agung Banten, batik Baduy & Kesultanan Surosowan, rich color harmony of #1e3326 and warm #e3be62 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": null
+    },
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Banten Kesultanan Emas\" (Menara Masjid Agung Banten, batik Baduy & Kesultanan Surosowan), palette #1e3326 with #e3be62 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Banten Kesultanan Emas\" (Menara Masjid Agung Banten, batik Baduy & Kesultanan Surosowan), palette #1e3326 with #e3be62 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Banten Kesultanan Emas\" (Menara Masjid Agung Banten, batik Baduy & Kesultanan Surosowan), couple standing gracefully in an ornate heritage venue with palette #1e3326 and #e3be62, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "jawa-keraton/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Banten Kesultanan Emas\" featuring authentic Menara Masjid Agung Banten, batik Baduy & Kesultanan Surosowan, decor details in #1e3326 and #e3be62 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    }
+  }
+}

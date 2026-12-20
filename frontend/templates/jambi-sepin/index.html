@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#590f18" />
+  <title>Jambi Songket Melayu · Undangan Pernikahan Adat Jambi</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-06" />
+</head>
+<body class="js-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="js-particles" class="js-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="js-cover" class="js-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="js-hangings" aria-hidden="true">
+      <div class="js-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="32" stroke="#ecc462" stroke-width="2.2"/>
+      <path d="M40 30L56 50L40 70L24 50Z" fill="#590f18" stroke="#ecc462" stroke-width="1.8"/>
+      <path d="M24 50C32 42 48 42 56 50" stroke="#fae5a8" stroke-width="1.3"/>
+      <circle cx="40" cy="50" r="5" fill="#ecc462"/>
+      <line x1="40" y1="70" x2="40" y2="128" stroke="#ecc462" stroke-width="1.6"/>
+      <line x1="33" y1="88" x2="33" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+      <line x1="47" y1="88" x2="47" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+    </svg></div>
+      <div class="js-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="32" stroke="#ecc462" stroke-width="2.2"/>
+      <path d="M40 30L56 50L40 70L24 50Z" fill="#590f18" stroke="#ecc462" stroke-width="1.8"/>
+      <path d="M24 50C32 42 48 42 56 50" stroke="#fae5a8" stroke-width="1.3"/>
+      <circle cx="40" cy="50" r="5" fill="#ecc462"/>
+      <line x1="40" y1="70" x2="40" y2="128" stroke="#ecc462" stroke-width="1.6"/>
+      <line x1="33" y1="88" x2="33" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+      <line x1="47" y1="88" x2="47" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="js-cover-card">
+      <div class="js-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#ecc462" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M18 38C18 26 24 22 29 24C26 28 28 32 32 34C36 32 38 28 35 24C40 22 46 26 46 38C42 43 22 43 18 38Z" fill="rgba(236,196,98,0.2)" stroke="#fae5a8" stroke-width="1.6"/>
+      <circle cx="32" cy="18" r="3" fill="#ecc462"/>
+    </svg></div>
+      <p class="js-cover-sub">Assalamu'alaikum · Sepucuk Jambi Sembilan Lurah</p>
+      <p class="js-cover-kicker">Baralek Adat · Melayu Jambi</p>
+      <h2 class="js-cover-names">Ridho & Nadia</h2>
+      <p class="js-cover-date">Sabtu, 13 Mei 2028 · Kota Jambi</p>
+      <div class="js-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="js-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="js-section js-hero">
+      <div class="js-hangings" aria-hidden="true">
+        <div class="js-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="32" stroke="#ecc462" stroke-width="2.2"/>
+      <path d="M40 30L56 50L40 70L24 50Z" fill="#590f18" stroke="#ecc462" stroke-width="1.8"/>
+      <path d="M24 50C32 42 48 42 56 50" stroke="#fae5a8" stroke-width="1.3"/>
+      <circle cx="40" cy="50" r="5" fill="#ecc462"/>
+      <line x1="40" y1="70" x2="40" y2="128" stroke="#ecc462" stroke-width="1.6"/>
+      <line x1="33" y1="88" x2="33" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+      <line x1="47" y1="88" x2="47" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+    </svg></div>
+        <div class="js-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="32" stroke="#ecc462" stroke-width="2.2"/>
+      <path d="M40 30L56 50L40 70L24 50Z" fill="#590f18" stroke="#ecc462" stroke-width="1.8"/>
+      <path d="M24 50C32 42 48 42 56 50" stroke="#fae5a8" stroke-width="1.3"/>
+      <circle cx="40" cy="50" r="5" fill="#ecc462"/>
+      <line x1="40" y1="70" x2="40" y2="128" stroke="#ecc462" stroke-width="1.6"/>
+      <line x1="33" y1="88" x2="33" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+      <line x1="47" y1="88" x2="47" y2="114" stroke="#ecc462" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="js-inner">
+        <div class="js-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="84" y2="22" stroke="#ecc462" stroke-width="1.3"/>
+      <line x1="156" y1="22" x2="224" y2="22" stroke="#ecc462" stroke-width="1.3"/>
+      <path d="M98 22C106 10 114 14 120 20C126 14 134 10 142 22C136 30 126 32 120 26C114 32 104 30 98 22Z" fill="rgba(236,196,98,0.22)" stroke="#fae5a8" stroke-width="1.6"/>
+      <circle cx="120" cy="22" r="3" fill="#ecc462"/>
+    </svg></div>
+        <div class="js-hero-crest editable">Angso Duo · Songket Jambi · Candi Muaro Jambi</div>
+        <p class="js-hero-eyebrow editable">Undangan Pernikahan Adat Melayu Jambi</p>
+        <h1 class="editable">Ridho & Nadia</h1>
+        <p class="js-hero-intro editable">Dengan memohon rahmat Allah SWT serta menjunjung tinggi petuah adat Sepucuk Jambi Sembilan Lurah, kami mengundang Bapak/Ibu/Saudara/i menghadiri hari bahagia kami.</p>
+        <p class="js-hero-greet" id="js-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="js-hero-date editable">Sabtu, 13 Mei 2028 · Kota Jambi</div>
+
+        <div class="js-countdown" data-countdown-date="2028-05-13T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="js-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="js-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="js-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="js-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="js-section is-alt">
+      <div class="js-inner js-reveal">
+        <div class="js-card js-quote-box">
+          <p class="js-quote-motif editable">Adat Bersendi Syara', Syara' Bersendi Kitabullah</p>
+          <p class="js-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”</p>
+          <p class="js-quote-source editable">QS. Ar-Rum: 21 · Seloko Adat Jambi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="js-section">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Kedua Mempelai · Lacak & Suntiang</p>
+          <h2 class="editable">Sepasang Insan Berbahagia</h2>
+          <p class="editable">Berlandaskan doa dan restu orang tua serta ninik mamak, kami bersiap menapaki kehidupan baru bersama.</p>
+        </div>
+
+        <div class="js-couple-grid">
+          <article class="js-card js-profile">
+            <div class="js-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Melayu Jambi" />
+            </div>
+            <p class="js-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">M. Ridho Pratama, S.Kom.</h3>
+            <p class="editable">Putra kedua dari Bapak Datuk H. Syahrul Efendi & Ibu Hj. Rosita</p>
+            <p class="js-profile-origin editable">Telanaipura · Kota Jambi</p>
+          </article>
+
+          <article class="js-card js-profile">
+            <div class="js-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Melayu Jambi" />
+            </div>
+            <p class="js-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Putri Nadia Maharani, S.Farm.</h3>
+            <p class="editable">Putri pertama dari Bapak H. Darmawan & Ibu Hj. Laila Sari</p>
+            <p class="js-profile-origin editable">Muaro Jambi · Provinsi Jambi</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="js-section is-alt">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Tata Upacara · Melayu Jambi</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Dengan segala kerendahan hati kami mengundang kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
+        </div>
+
+        <div class="js-events-grid">
+
+          <article class="js-card js-event-card">
+            <span class="js-event-badge editable">Adat Jambi</span>
+            <h3 class="editable">Berinai & Antar Tanda</h3>
+            <p class="js-event-date editable">Jumat, 12 Mei 2028</p>
+            <p class="editable">19.30 – 21.30 WIB</p>
+            <p class="editable js-muted">Kediaman Mempelai Wanita, Muaro Jambi</p>
+          </article>
+
+          <article class="js-card js-event-card">
+            <span class="js-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Suci</h3>
+            <p class="js-event-date editable">Sabtu, 13 Mei 2028</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable js-muted">Masjid Agung Al-Falah, Kota Jambi</p>
+          </article>
+
+          <article class="js-card js-event-card">
+            <span class="js-event-badge editable">Resepsi</span>
+            <h3 class="editable">Persandingan Songket Melayu</h3>
+            <p class="js-event-date editable">Sabtu, 13 Mei 2028</p>
+            <p class="editable">11.00 – 15.00 WIB</p>
+            <p class="editable js-muted">Ratu Convention Center · Batik Jambi / Songket</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="js-section">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Lokasi Acara · Kota Jambi</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Masjid Agung Al-Falah & Ratu Convention Center</p>
+        </div>
+
+        <div class="js-card js-map-card">
+          <div class="js-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Jambi Songket Melayu"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-1.6101,103.6131&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="js-map-address editable">Jl. Sultan Thaha No. 60, Legok, Kec. Telanaipura, Kota Jambi 36121</p>
+          <a
+            class="js-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-1.6101,103.6131"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="js-section is-alt">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Jejak Langkah di Tepian Batanghari</h2>
+          <p class="editable">Tumbuh dalam kesetiaan, saling menghargai, dan kehangatan keluarga besar Melayu Jambi.</p>
+        </div>
+
+        <div class="js-timeline">
+
+          <article class="js-card js-story-item">
+            <div class="js-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Kota Jambi</h3>
+              <p class="editable">Dipertemukan pada acara budaya Angso Duo di tepian Sungai Batanghari.</p>
+            </div>
+          </article>
+
+          <article class="js-card js-story-item">
+            <div class="js-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Antar Tanda Keluarga</h3>
+              <p class="editable">Kedua keluarga saling berkunjung menyampaikan seloko pinangan dengan penuh suka cita.</p>
+            </div>
+          </article>
+
+          <article class="js-card js-story-item">
+            <div class="js-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Bersanding di Pelaminan Emas</h3>
+              <p class="editable">Menyatukan langkah dalam doa dan keberkahan untuk selamanya.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="js-section">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Galeri · Warisan Muaro Jambi</p>
+          <h2 class="editable">Kemilau Tenun Songket</h2>
+          <p class="editable">Keanggunan merah marun berpadu benang emas Songket Jambi yang tak lekang oleh waktu.</p>
+        </div>
+
+        <div class="js-gallery-grid">
+          <div class="js-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Jambi Songket Melayu" /></div>
+          <div class="js-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Jambi Songket Melayu" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="js-section is-alt">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="js-gift-grid">
+
+          <article class="js-gift-card">
+            <div class="js-gift-seal" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank Jambi</h3>
+            <code class="editable" data-copy-target>3002 0194 7721 3</code>
+            <p class="editable js-muted">a.n. M. Ridho Pratama</p>
+            <button type="button" class="js-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="js-gift-card">
+            <div class="js-gift-seal" aria-hidden="true">NM</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1100 0148 9205 6</code>
+            <p class="editable js-muted">a.n. Putri Nadia Maharani</p>
+            <button type="button" class="js-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="js-section">
+      <div class="js-inner js-reveal">
+        <div class="js-heading">
+          <p class="js-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="js-card js-rsvp-wrap">
+          <div class="js-rsvp-summary" id="js-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="js-rsvp-form" class="js-rsvp-form" novalidate>
+            <div class="js-field">
+              <label for="js-guest-input">Nama Lengkap</label>
+              <input id="js-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="js-field-row">
+              <div class="js-field">
+                <label for="js-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="js-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="js-field">
+                <label for="js-count-input">Jumlah Tamu</label>
+                <input id="js-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="js-field">
+              <label for="js-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="js-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="js-btn-primary js-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="js-rsvp-list" class="js-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="js-section js-footer is-alt">
+      <div class="js-inner js-reveal">
+        <p class="js-footer-title editable">Terima Kasih & Salam Adat</p>
+        <p class="js-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i kami menghaturkan terima kasih yang mendalam. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="js-btn-primary"
+          href="https://wa.me/6281274005513?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Ridho%20%26%20Nadia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="js-footer-names editable">Ridho & Nadia</strong>
+        <p class="js-footer-families editable">Keluarga Besar Datuk H. Syahrul Efendi & Keluarga Besar H. Darmawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="js-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Seruling Melayu Jambi">
+    <span class="js-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="js-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="js-lightbox" class="js-lightbox">
+    <button type="button" id="js-lightbox-close" class="js-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="js-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="js-toast" class="js-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-06"></script>
+  <script src="editor.js?v=20261220-06"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
