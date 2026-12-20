@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-20T11:06:58.219Z",
-  "total": 99,
+  "generated_at": "2026-12-20T12:07:41.084Z",
+  "total": 105,
   "categories": [
     {
       "category": "Tradisional",
-      "count": 67
+      "count": 68
     },
     {
       "category": "Luxury",
-      "count": 15
+      "count": 16
     },
     {
       "category": "Floral",
-      "count": 9
+      "count": 10
     },
     {
       "category": "Modern",
-      "count": 5
+      "count": 7
     },
     {
       "category": "Islami",
-      "count": 3
+      "count": 4
     }
   ],
   "templates": [
@@ -38,7 +38,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/aceh-pintu/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.169Z"
+      "updated_at": "2026-12-20T12:03:49.483Z"
     },
     {
       "template_key": "ADAT-JAWA",
@@ -54,7 +54,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/adat-jawa/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.213Z"
+      "updated_at": "2026-12-20T12:03:49.527Z"
     },
     {
       "template_key": "ADAT-SUNDA",
@@ -70,7 +70,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/adat-sunda/Wedding%20-%20Adat%20Sunda_files/47243-gallery-OkHCbQWYWa.png",
-      "updated_at": "2026-12-20T11:03:18.277Z"
+      "updated_at": "2026-12-20T12:03:49.595Z"
     },
     {
       "template_key": "BABEL-CUAL",
@@ -86,7 +86,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/babel-cual/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.313Z"
+      "updated_at": "2026-12-20T12:03:49.635Z"
     },
     {
       "template_key": "BALI-AGUNG",
@@ -102,7 +102,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bali-agung/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.353Z"
+      "updated_at": "2026-12-20T12:03:49.671Z"
     },
     {
       "template_key": "BALI-SINGARAJA",
@@ -118,7 +118,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bali-singaraja/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.385Z"
+      "updated_at": "2026-12-20T12:03:49.707Z"
     },
     {
       "template_key": "BANJAR-INTAN",
@@ -134,7 +134,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banjar-intan/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.425Z"
+      "updated_at": "2026-12-20T12:03:49.751Z"
     },
     {
       "template_key": "BANTEN-SULTAN",
@@ -150,7 +150,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banten-sultan/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.457Z"
+      "updated_at": "2026-12-20T12:03:49.787Z"
     },
     {
       "template_key": "BANYUWANGI-OSING",
@@ -166,7 +166,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banyuwangi-osing/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.493Z"
+      "updated_at": "2026-12-20T12:03:49.827Z"
     },
     {
       "template_key": "BATAK-KARO",
@@ -182,7 +182,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-karo/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.529Z"
+      "updated_at": "2026-12-20T12:03:49.867Z"
     },
     {
       "template_key": "BATAK-MERAH",
@@ -198,7 +198,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-merah/Wedding%20-%20Batak%20Merah_files/796273-gallery-x9EGPi23Ph.png",
-      "updated_at": "2026-12-20T11:03:18.589Z"
+      "updated_at": "2026-12-20T12:03:49.935Z"
     },
     {
       "template_key": "BATAK-SIMALUNGUN",
@@ -214,7 +214,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-simalungun/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.629Z"
+      "updated_at": "2026-12-20T12:03:49.975Z"
     },
     {
       "template_key": "BATAK-ULOS",
@@ -230,7 +230,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-ulos/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.661Z"
+      "updated_at": "2026-12-20T12:03:50.011Z"
     },
     {
       "template_key": "BENGKULU-BESUREK",
@@ -246,7 +246,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bengkulu-besurek/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.697Z"
+      "updated_at": "2026-12-20T12:03:50.047Z"
     },
     {
       "template_key": "BETAWI-MINANG",
@@ -262,7 +262,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/betawi-minang/Wedding%20-%20Betawi%20Minang_files/302906-gallery-PLsvWXqLyK.png",
-      "updated_at": "2026-12-20T11:03:18.745Z"
+      "updated_at": "2026-12-20T12:03:50.103Z"
     },
     {
       "template_key": "BETAWI-ONDEL",
@@ -278,7 +278,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/betawi-ondel/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.777Z"
+      "updated_at": "2026-12-20T12:03:50.135Z"
     },
     {
       "template_key": "BUGIS-GOLD",
@@ -294,7 +294,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bugis-gold/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.817Z"
+      "updated_at": "2026-12-20T12:03:50.179Z"
     },
     {
       "template_key": "BUGIS-MAKASSAR",
@@ -310,7 +310,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bugis-makassar/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.849Z"
+      "updated_at": "2026-12-20T12:03:50.223Z"
     },
     {
       "template_key": "CHINESE-JAVA",
@@ -326,7 +326,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/chinese-java/Wedding%20-%20Chinese%20Java_files/bg.webp",
-      "updated_at": "2026-12-20T11:03:18.901Z"
+      "updated_at": "2026-12-20T12:03:50.279Z"
     },
     {
       "template_key": "CIREBON-MEGA",
@@ -342,7 +342,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/cirebon-mega/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.933Z"
+      "updated_at": "2026-12-20T12:03:50.315Z"
     },
     {
       "template_key": "CRIMSON-IMLEK",
@@ -358,7 +358,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/crimson-imlek/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:18.957Z"
+      "updated_at": "2026-12-20T12:03:50.343Z"
+    },
+    {
+      "template_key": "DAYAK-IBAN",
+      "slug": "dayak-iban",
+      "name": "Dayak Iban Tenun Pua",
+      "category": "Tradisional",
+      "description": "Undangan pernikahan adat Dayak Iban bernuansa merah marun Tenun Pua Kumbu (#471612) dan emas manik enggang (#e5b653) dengan bingkai geometris Kalimantan, galeri, peta lokasi, dan RSVP.",
+      "primary_color": "#471612",
+      "accent_color": "#e5b653",
+      "font_pair": "Cinzel + Plus Jakarta Sans",
+      "base_price": 175000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/dayak-iban/assets/hero-bg.jpg",
+      "updated_at": "2026-12-20T12:07:11.071Z"
     },
     {
       "template_key": "DAYAK-KALBAR",
@@ -374,7 +390,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/dayak-kalbar/Wedding%20-%20Dayak%20Kalbar_files/375470-gallery-ApPgVWZnpj.png",
-      "updated_at": "2026-12-20T11:03:18.989Z"
+      "updated_at": "2026-12-20T12:03:50.379Z"
     },
     {
       "template_key": "DAYAK-KENYAH",
@@ -390,7 +406,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/dayak-kenyah/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.021Z"
+      "updated_at": "2026-12-20T12:03:50.411Z"
     },
     {
       "template_key": "FLORAL-HYDRANGEA",
@@ -406,7 +422,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-hydrangea/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:06:52.837Z"
+      "updated_at": "2026-12-20T12:03:50.427Z"
     },
     {
       "template_key": "FLORAL-LAVENDER",
@@ -422,7 +438,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-lavender/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.033Z"
+      "updated_at": "2026-12-20T12:03:50.439Z"
     },
     {
       "template_key": "FLORAL-ORCHID",
@@ -438,7 +454,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-orchid/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.045Z"
+      "updated_at": "2026-12-20T12:03:50.451Z"
     },
     {
       "template_key": "FLORAL-PEONY",
@@ -454,7 +470,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-peony/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.081Z"
+      "updated_at": "2026-12-20T12:03:50.491Z"
     },
     {
       "template_key": "FLORAL-ROSE-VELVET",
@@ -470,7 +486,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-rose-velvet/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.089Z"
+      "updated_at": "2026-12-20T12:03:50.499Z"
     },
     {
       "template_key": "FLORAL-SAGE",
@@ -486,7 +502,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-sage/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.105Z"
+      "updated_at": "2026-12-20T12:03:50.515Z"
     },
     {
       "template_key": "FLORAL-TERRACOTTA",
@@ -502,7 +518,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-terracotta/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.117Z"
+      "updated_at": "2026-12-20T12:03:50.531Z"
     },
     {
       "template_key": "FLORES-MANGGARAI",
@@ -518,7 +534,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/flores-manggarai/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.153Z"
+      "updated_at": "2026-12-20T12:03:50.567Z"
     },
     {
       "template_key": "GORONTALO-BILIU",
@@ -534,7 +550,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/gorontalo-biliu/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.185Z"
+      "updated_at": "2026-12-20T12:03:50.603Z"
     },
     {
       "template_key": "IMPERIAL-DRAGON",
@@ -550,7 +566,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/imperial-dragon/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.221Z"
+      "updated_at": "2026-12-20T12:03:50.647Z"
     },
     {
       "template_key": "ISLAMI-ALHAMBRA",
@@ -566,7 +582,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-alhambra/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:06:52.829Z"
+      "updated_at": "2026-12-20T12:03:50.687Z"
     },
     {
       "template_key": "ISLAMI-ANDALUSIA",
@@ -582,7 +598,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-andalusia/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.261Z"
+      "updated_at": "2026-12-20T12:03:50.727Z"
     },
     {
       "template_key": "ISLAMI-JASMINE",
@@ -598,7 +614,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-jasmine/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.293Z"
+      "updated_at": "2026-12-20T12:03:50.763Z"
     },
     {
       "template_key": "ISLAMI-MAROKO",
@@ -614,7 +630,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-maroko/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.325Z"
+      "updated_at": "2026-12-20T12:03:50.799Z"
     },
     {
       "template_key": "ISLAMI-MEDINA",
@@ -630,7 +646,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-medina/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.361Z"
+      "updated_at": "2026-12-20T12:03:50.839Z"
     },
     {
       "template_key": "ISLAMI-MIDNIGHT",
@@ -646,7 +662,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-midnight/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.393Z"
+      "updated_at": "2026-12-20T12:03:50.875Z"
+    },
+    {
+      "template_key": "ISLAMI-PEARL",
+      "slug": "islami-pearl",
+      "name": "Pearl Nikah Cream",
+      "category": "Islami",
+      "description": "Undangan pernikahan Islami minimalis bernuansa krem mutiara lembut (#f7f2ea) dan emas perunggu sampanye (#9a7b4f) dengan bingkai untaian mutiara, kaligrafi Arab, galeri, peta lokasi, dan RSVP.",
+      "primary_color": "#f7f2ea",
+      "accent_color": "#9a7b4f",
+      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
+      "base_price": 165000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/islami-pearl/assets/hero-bg.jpg",
+      "updated_at": "2026-12-20T12:07:11.093Z"
     },
     {
       "template_key": "ISLAMI-SAGE",
@@ -662,7 +694,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-sage/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.433Z"
+      "updated_at": "2026-12-20T12:03:50.919Z"
     },
     {
       "template_key": "ISLAMI-SAHARA",
@@ -678,7 +710,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-sahara/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.469Z"
+      "updated_at": "2026-12-20T12:03:50.959Z"
     },
     {
       "template_key": "ISLAMI-TURKI",
@@ -694,7 +726,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-turki/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.505Z"
+      "updated_at": "2026-12-20T12:03:50.999Z"
     },
     {
       "template_key": "JADE-DYNASTY",
@@ -710,7 +742,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jade-dynasty/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.545Z"
+      "updated_at": "2026-12-20T12:03:51.043Z"
     },
     {
       "template_key": "JAMBI-SEPIN",
@@ -726,7 +758,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jambi-sepin/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.577Z"
+      "updated_at": "2026-12-20T12:03:51.079Z"
     },
     {
       "template_key": "JAVA-PAES-PUTIH",
@@ -742,7 +774,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/java-paes-putih/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.609Z"
+      "updated_at": "2026-12-20T12:03:51.115Z"
     },
     {
       "template_key": "JAVA-YUMNA",
@@ -758,7 +790,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/java-yumna/assets/862551-gallery-UmJvH9hnIi.png",
-      "updated_at": "2026-12-20T11:03:19.681Z"
+      "updated_at": "2026-12-20T12:03:51.195Z"
     },
     {
       "template_key": "JAWA-X-BETAWI",
@@ -774,7 +806,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jawa-x-betawi/Wedding%20-%20Jawa%20x%20Betawi_files/111066-gallery-QymgHl6WKZ.jpg",
-      "updated_at": "2026-12-20T11:03:19.697Z"
+      "updated_at": "2026-12-20T12:03:51.215Z"
     },
     {
       "template_key": "JOGJA-KRATON",
@@ -790,7 +822,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jogja-kraton/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.733Z"
+      "updated_at": "2026-12-20T12:03:51.251Z"
     },
     {
       "template_key": "KENDARI-TOLAKI",
@@ -806,7 +838,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/kendari-tolaki/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.773Z"
+      "updated_at": "2026-12-20T12:03:51.295Z"
     },
     {
       "template_key": "KERATON-SOLO",
@@ -822,7 +854,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/keraton-solo/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.805Z"
+      "updated_at": "2026-12-20T12:03:51.331Z"
     },
     {
       "template_key": "KUDUS-GEBYOK",
@@ -838,7 +870,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/kudus-gebyok/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.841Z"
+      "updated_at": "2026-12-20T12:03:51.367Z"
     },
     {
       "template_key": "KUTAI-KARTANEGARA",
@@ -854,7 +886,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/kutai-kartanegara/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.877Z"
+      "updated_at": "2026-12-20T12:03:51.407Z"
     },
     {
       "template_key": "LAMPUNG-SIGER",
@@ -870,7 +902,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lampung-siger/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.921Z"
+      "updated_at": "2026-12-20T12:03:51.447Z"
     },
     {
       "template_key": "LANTERN-FESTIVAL",
@@ -886,7 +918,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lantern-festival/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:06:52.833Z"
+      "updated_at": "2026-12-20T12:03:51.487Z"
     },
     {
       "template_key": "LASEM-TIGA-NEGERI",
@@ -902,7 +934,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lasem-tiga-negeri/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.953Z"
+      "updated_at": "2026-12-20T12:03:51.519Z"
     },
     {
       "template_key": "LUXURY-ARTDECO",
@@ -918,7 +950,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-artdeco/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.961Z"
+      "updated_at": "2026-12-20T12:03:51.527Z"
     },
     {
       "template_key": "LUXURY-CHAMPAGNE",
@@ -934,7 +966,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-champagne/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.977Z"
+      "updated_at": "2026-12-20T12:03:51.543Z"
     },
     {
       "template_key": "LUXURY-EMERALD",
@@ -950,7 +982,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-emerald/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:19.989Z"
+      "updated_at": "2026-12-20T12:03:51.555Z"
     },
     {
       "template_key": "LUXURY-MARBLE",
@@ -966,7 +998,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-marble/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.001Z"
+      "updated_at": "2026-12-20T12:03:51.571Z"
     },
     {
       "template_key": "LUXURY-NOIR-GOLD",
@@ -982,7 +1014,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-noir-gold/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.009Z"
+      "updated_at": "2026-12-20T12:03:51.579Z"
     },
     {
       "template_key": "LUXURY-ROSEGOLD",
@@ -998,7 +1030,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-rosegold/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:06:52.837Z"
+      "updated_at": "2026-12-20T12:03:51.591Z"
     },
     {
       "template_key": "LUXURY-ROYAL-NAVY",
@@ -1014,7 +1046,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-royal-navy/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.021Z"
+      "updated_at": "2026-12-20T12:03:51.603Z"
+    },
+    {
+      "template_key": "LUXURY-VERSAILLES",
+      "slug": "luxury-versailles",
+      "name": "Versailles Baroque",
+      "category": "Luxury",
+      "description": "Undangan pernikahan mewah bergaya istana Versailles bernuansa espresso obsidian (#211a14) dan emas Barok (#e8c56b) dengan bingkai ukir kerajaan, galeri, peta lokasi, dan RSVP.",
+      "primary_color": "#211a14",
+      "accent_color": "#e8c56b",
+      "font_pair": "Cinzel + Cormorant Garamond + Manrope",
+      "base_price": 195000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/luxury-versailles/assets/hero-bg.jpg",
+      "updated_at": "2026-12-20T12:07:11.085Z"
     },
     {
       "template_key": "MADURA-BATIK",
@@ -1030,7 +1078,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/madura-batik/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.053Z"
+      "updated_at": "2026-12-20T12:03:51.631Z"
     },
     {
       "template_key": "AMBON-MALUKU",
@@ -1046,7 +1094,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/maluku-nona/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.085Z"
+      "updated_at": "2026-12-20T12:03:51.659Z"
     },
     {
       "template_key": "MANDAILING-BULANG",
@@ -1062,7 +1110,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/mandailing-bulang/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.117Z"
+      "updated_at": "2026-12-20T12:03:51.691Z"
     },
     {
       "template_key": "MAROON-ACEH",
@@ -1078,7 +1126,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/maroon-aceh/Wedding%20-%20Maroon%20Aceh_files/bg-cover.webp",
-      "updated_at": "2026-12-20T11:03:20.145Z"
+      "updated_at": "2026-12-20T12:03:51.719Z"
     },
     {
       "template_key": "MELAYU-DELI",
@@ -1094,7 +1142,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/melayu-deli/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.181Z"
+      "updated_at": "2026-12-20T12:03:51.755Z"
     },
     {
       "template_key": "MELAYU-PADANG",
@@ -1110,7 +1158,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/melayu-padang/Wedding%20-%20Melayu%20Padang_files/798479-gallery-pe7MEMy8DF.webp",
-      "updated_at": "2026-12-20T11:03:20.229Z"
+      "updated_at": "2026-12-20T12:03:51.807Z"
     },
     {
       "template_key": "MELAYU-RIAU",
@@ -1126,7 +1174,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/melayu-riau/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.257Z"
+      "updated_at": "2026-12-20T12:03:51.839Z"
     },
     {
       "template_key": "MANADO-MINAHASA",
@@ -1142,7 +1190,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minahasa-waruga/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.289Z"
+      "updated_at": "2026-12-20T12:03:51.867Z"
     },
     {
       "template_key": "MINANG-BUNDO",
@@ -1158,7 +1206,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minang-bundo/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.333Z"
+      "updated_at": "2026-12-20T12:03:51.899Z"
     },
     {
       "template_key": "MINANG-SILVER",
@@ -1174,7 +1222,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minang-silver/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.369Z"
+      "updated_at": "2026-12-20T12:03:51.935Z"
     },
     {
       "template_key": "MING-PORCELAIN",
@@ -1190,7 +1238,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/ming-porcelain/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.405Z"
+      "updated_at": "2026-12-20T12:03:51.975Z"
+    },
+    {
+      "template_key": "MODERN-BOHO",
+      "slug": "modern-boho",
+      "name": "Boho Arch Terracotta",
+      "category": "Modern",
+      "description": "Undangan pernikahan minimalis Bohemian bernuansa krem hangat (#fbf3ec) dan terracotta senja (#b56042) dengan siluet lengkung arch, matahari lembut, galeri, peta lokasi, dan RSVP.",
+      "primary_color": "#fbf3ec",
+      "accent_color": "#b56042",
+      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
+      "base_price": 170000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/modern-boho/assets/hero-bg.jpg",
+      "updated_at": "2026-12-20T12:07:11.080Z"
     },
     {
       "template_key": "MODERN-COASTAL",
@@ -1206,7 +1270,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-coastal/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:06:52.833Z"
+      "updated_at": "2026-12-20T12:03:51.991Z"
     },
     {
       "template_key": "MODERN-KOREAN",
@@ -1222,7 +1286,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-korean/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.417Z"
+      "updated_at": "2026-12-20T12:03:52.011Z"
     },
     {
       "template_key": "MODERN-NEWSPAPER",
@@ -1238,7 +1302,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-newspaper/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.429Z"
+      "updated_at": "2026-12-20T12:03:52.027Z"
+    },
+    {
+      "template_key": "MODERN-PASSPORT",
+      "slug": "modern-passport",
+      "name": "Boarding Pass Destination",
+      "category": "Modern",
+      "description": "Undangan pernikahan modern destination wedding bertema paspor & tiket pesawat bernuansa biru navy penerbangan (#18324c) dan emas kuningan (#f2c864) dengan stempel kode bandara, galeri, peta lokasi, dan RSVP.",
+      "primary_color": "#18324c",
+      "accent_color": "#f2c864",
+      "font_pair": "Montserrat + DM Mono + Plus Jakarta Sans",
+      "base_price": 175000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/modern-passport/assets/hero-bg.jpg",
+      "updated_at": "2026-12-20T12:07:11.091Z"
     },
     {
       "template_key": "MODERN-RUSTIC",
@@ -1254,7 +1334,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-rustic/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.437Z"
+      "updated_at": "2026-12-20T12:03:52.039Z"
     },
     {
       "template_key": "MODERN-VOGUE",
@@ -1270,7 +1350,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-vogue/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.449Z"
+      "updated_at": "2026-12-20T12:03:52.055Z"
     },
     {
       "template_key": "NIAS-HOMBO",
@@ -1286,7 +1366,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/nias-hombo/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.481Z"
+      "updated_at": "2026-12-20T12:03:52.087Z"
     },
     {
       "template_key": "PALEMBANG-AEK",
@@ -1302,7 +1382,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palembang-aek/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.517Z"
+      "updated_at": "2026-12-20T12:03:52.131Z"
     },
     {
       "template_key": "PALEMBANG-PASAN",
@@ -1318,7 +1398,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palembang-pasan/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:06:52.825Z"
+      "updated_at": "2026-12-20T12:03:52.171Z"
     },
     {
       "template_key": "PALU-KAILI",
@@ -1334,7 +1414,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palu-kaili/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.557Z"
+      "updated_at": "2026-12-20T12:03:52.211Z"
     },
     {
       "template_key": "PAPUA-CENDERAWASIH",
@@ -1350,7 +1430,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/papua-cenderawasih/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.585Z"
+      "updated_at": "2026-12-20T12:03:52.247Z"
     },
     {
       "template_key": "PEKALONGAN-JLAMPRANG",
@@ -1366,7 +1446,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/pekalongan-jlamprang/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.617Z"
+      "updated_at": "2026-12-20T12:03:52.283Z"
     },
     {
       "template_key": "PEONY-BLOSSOM",
@@ -1382,7 +1462,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/peony-blossom/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.637Z"
+      "updated_at": "2026-12-20T12:03:52.307Z"
     },
     {
       "template_key": "PHOENIX-SILK",
@@ -1398,7 +1478,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/phoenix-silk/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.669Z"
+      "updated_at": "2026-12-20T12:03:52.343Z"
+    },
+    {
+      "template_key": "SAKURA-KYOTO",
+      "slug": "sakura-kyoto",
+      "name": "Sakura Kyoto Blush",
+      "category": "Floral",
+      "description": "Undangan pernikahan floral Kyoto bernuansa merah plum lembut (#6e2a3b) dan merah muda kelopak sakura (#f6c8d3) dengan gerbang Torii, kipas lipat Jepang, galeri, peta lokasi, dan RSVP.",
+      "primary_color": "#6e2a3b",
+      "accent_color": "#f6c8d3",
+      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
+      "base_price": 175000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/sakura-kyoto/assets/hero-bg.jpg",
+      "updated_at": "2026-12-20T12:07:11.089Z"
     },
     {
       "template_key": "SAMBAS-LUNGGUK",
@@ -1414,7 +1510,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sambas-lungguk/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.705Z"
+      "updated_at": "2026-12-20T12:03:52.387Z"
     },
     {
       "template_key": "SANGJIT-ROYAL",
@@ -1430,7 +1526,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sangjit-royal/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.729Z"
+      "updated_at": "2026-12-20T12:03:52.419Z"
     },
     {
       "template_key": "SASAK-LOMBOK",
@@ -1446,7 +1542,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sasak-lombok/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.765Z"
+      "updated_at": "2026-12-20T12:03:52.459Z"
     },
     {
       "template_key": "SONGKET",
@@ -1462,7 +1558,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/songket/Wedding%20-%20Songket_files/29720-gallery-bv69LRyQAV.jpg",
-      "updated_at": "2026-12-20T11:03:20.789Z"
+      "updated_at": "2026-12-20T12:03:52.487Z"
     },
     {
       "template_key": "SUMBA-IKAT",
@@ -1478,7 +1574,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sumba-ikat/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.817Z"
+      "updated_at": "2026-12-20T12:03:52.523Z"
     },
     {
       "template_key": "SUNDA-MINANG",
@@ -1494,7 +1590,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-minang/Wedding%20-%20Sunda%20Minang_files/wanita-1698729316.png",
-      "updated_at": "2026-12-20T11:03:20.837Z"
+      "updated_at": "2026-12-20T12:03:52.547Z"
     },
     {
       "template_key": "SUNDA-PRIANGAN",
@@ -1510,7 +1606,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.873Z"
+      "updated_at": "2026-12-20T12:03:52.587Z"
     },
     {
       "template_key": "SUNDA-PUTIH",
@@ -1526,7 +1622,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-putih/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.901Z"
+      "updated_at": "2026-12-20T12:03:52.619Z"
     },
     {
       "template_key": "SUNDA-X-ACEH",
@@ -1542,7 +1638,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-x-aceh/Wedding%20-%20Sunda%20x%20Aceh_files/402712-gallery-OT6IAimU0s.webp",
-      "updated_at": "2026-12-20T11:03:20.925Z"
+      "updated_at": "2026-12-20T12:03:52.647Z"
     },
     {
       "template_key": "TERNATE-KEDATON",
@@ -1558,7 +1654,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/ternate-kedaton/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.961Z"
+      "updated_at": "2026-12-20T12:03:52.687Z"
     },
     {
       "template_key": "TIMOR-TAIS",
@@ -1574,7 +1670,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/timor-tais/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:20.993Z"
+      "updated_at": "2026-12-20T12:03:52.723Z"
     },
     {
       "template_key": "TORAJA-TONGKONAN",
@@ -1590,7 +1686,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/toraja-tongkonan/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:21.025Z"
+      "updated_at": "2026-12-20T12:03:52.763Z"
     },
     {
       "template_key": "UBUD-TROPICAL",
@@ -1606,7 +1702,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/ubud-tropical/assets/hero-bg.jpg",
-      "updated_at": "2026-12-20T11:03:21.057Z"
+      "updated_at": "2026-12-20T12:03:52.799Z"
     }
   ]
 }

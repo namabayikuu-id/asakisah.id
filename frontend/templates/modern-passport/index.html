@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18324c" />
+  <meta name="description" content="Undangan pernikahan modern destination wedding bertema paspor & tiket pesawat bernuansa biru navy penerbangan (#18324c) dan emas kuningan (#f2c864) dengan stempel kode bandara, galeri, peta lokasi, dan RSVP." />
+  <title>Boarding Pass Destination · Undangan Pernikahan Modern Travel</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-15" />
+</head>
+<body class="mp-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="mp-particles" class="mp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mp-cover" class="mp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mp-hangings" aria-hidden="true">
+      <div class="mp-hanging"><svg viewBox="0 0 80 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="42" stroke="#f2c864" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="20" y="42" width="40" height="58" rx="6" fill="rgba(242,200,100,0.12)" stroke="#f2c864" stroke-width="1.4"/>
+  <line x1="20" y1="74" x2="60" y2="74" stroke="#f2c864" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="58" r="8" stroke="#fbe096" stroke-width="1.1"/>
+  <path d="M36 58 L44 58 M40 54 L40 62" stroke="#f2c864" stroke-width="1.2"/>
+  <line x1="28" y1="84" x2="52" y2="84" stroke="#fbe096" stroke-width="1"/>
+  <line x1="32" y1="90" x2="48" y2="90" stroke="#f2c864" stroke-width="1"/>
+</svg></div>
+      <div class="mp-hanging is-right"><svg viewBox="0 0 80 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="42" stroke="#f2c864" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="20" y="42" width="40" height="58" rx="6" fill="rgba(242,200,100,0.12)" stroke="#f2c864" stroke-width="1.4"/>
+  <line x1="20" y1="74" x2="60" y2="74" stroke="#f2c864" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="58" r="8" stroke="#fbe096" stroke-width="1.1"/>
+  <path d="M36 58 L44 58 M40 54 L40 62" stroke="#f2c864" stroke-width="1.2"/>
+  <line x1="28" y1="84" x2="52" y2="84" stroke="#fbe096" stroke-width="1"/>
+  <line x1="32" y1="90" x2="48" y2="90" stroke="#f2c864" stroke-width="1"/>
+</svg></div>
+    </div>
+    <div class="mp-cover-card">
+      <div class="mp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="24" stroke="#f2c864" stroke-width="1.4" stroke-dasharray="4 2" fill="rgba(242,200,100,0.08)"/>
+  <circle cx="32" cy="32" r="18" stroke="#fbe096" stroke-width="0.9"/>
+  <path d="M18 35 L45 27 L39 34 L43 40 L37 36 L28 42 L29 36 Z" fill="#f2c864"/>
+</svg></div>
+      <p class="mp-cover-sub">FIRST CLASS · BOARDING PASS</p>
+      <p class="mp-cover-kicker">FLIGHT ORV-2030 · CGK → LBJ</p>
+      <h2 class="mp-cover-names">Dimas &amp; Clara</h2>
+      <p class="mp-cover-date">Minggu, 10 Februari 2030 · Ocean Sky Deck, Labuan Bajo</p>
+      <div class="mp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mp-section mp-hero">
+      <div class="mp-hangings" aria-hidden="true">
+        <div class="mp-hanging"><svg viewBox="0 0 80 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="42" stroke="#f2c864" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="20" y="42" width="40" height="58" rx="6" fill="rgba(242,200,100,0.12)" stroke="#f2c864" stroke-width="1.4"/>
+  <line x1="20" y1="74" x2="60" y2="74" stroke="#f2c864" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="58" r="8" stroke="#fbe096" stroke-width="1.1"/>
+  <path d="M36 58 L44 58 M40 54 L40 62" stroke="#f2c864" stroke-width="1.2"/>
+  <line x1="28" y1="84" x2="52" y2="84" stroke="#fbe096" stroke-width="1"/>
+  <line x1="32" y1="90" x2="48" y2="90" stroke="#f2c864" stroke-width="1"/>
+</svg></div>
+        <div class="mp-hanging is-right"><svg viewBox="0 0 80 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="42" stroke="#f2c864" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="20" y="42" width="40" height="58" rx="6" fill="rgba(242,200,100,0.12)" stroke="#f2c864" stroke-width="1.4"/>
+  <line x1="20" y1="74" x2="60" y2="74" stroke="#f2c864" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="40" cy="58" r="8" stroke="#fbe096" stroke-width="1.1"/>
+  <path d="M36 58 L44 58 M40 54 L40 62" stroke="#f2c864" stroke-width="1.2"/>
+  <line x1="28" y1="84" x2="52" y2="84" stroke="#fbe096" stroke-width="1"/>
+  <line x1="32" y1="90" x2="48" y2="90" stroke="#f2c864" stroke-width="1"/>
+</svg></div>
+      </div>
+      <div class="mp-inner mp-hero-panel">
+        <div class="mp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="24" cy="24" r="3.5" fill="#f2c864"/>
+  <circle cx="216" cy="24" r="3.5" fill="#f2c864"/>
+  <path d="M28 24 Q120 4 212 24" stroke="#f2c864" stroke-width="1.3" stroke-dasharray="4 4" fill="none"/>
+  <path d="M113 13 L127 13 L120 8 Z" fill="#fff4d4" transform="rotate(90 120 13)"/>
+</svg></div>
+        <div class="mp-hero-crest editable">PASSPORT STAMP · GATE 10 · SEAT FOREVER</div>
+        <p class="mp-hero-eyebrow editable">Destination Wedding Pass</p>
+        <h1 class="editable">Dimas &amp; Clara</h1>
+        <p class="mp-hero-intro editable">Kemas senyum terbaik Anda! Kami mengundang Anda terbang menuju babak perjalanan paling istimewa dalam hidup kami di pesisir Labuan Bajo.</p>
+        <p class="mp-hero-greet" id="mp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mp-hero-date editable">Minggu, 10 Februari 2030 · Ocean Sky Deck, Labuan Bajo</div>
+
+        <div class="mp-countdown" data-countdown-date="2030-02-10T16:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mp-section is-alt">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-card mp-quote-box">
+          <p class="mp-quote-motif editable">DEPARTURE: TWO HEARTS</p>
+          <p class="mp-quote-extra editable">ARRIVAL: FOREVER TOGETHER</p>
+          <p class="mp-quote-text editable">“Dari ribuan destinasi indah di dunia, tempat pulang terbaik yang selalu ingin kutuju tetaplah berada di sampingmu.”</p>
+          <p class="mp-quote-source editable">CAPTAIN &amp; CO-PILOT · 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mp-section">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">PASSENGERS OF LOVE</p>
+          <h2 class="editable">Dimas &amp; Clara</h2>
+          <p class="editable">Dua penjelajah yang siap mengarungi samudra kehidupan bersama dengan penuh rasa syukur.</p>
+        </div>
+
+        <div class="mp-couple-grid">
+          <article class="mp-card mp-profile">
+            <div class="mp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Boarding Pass Destination" />
+            </div>
+            <p class="mp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Dimas Anggara, S.E.</h3>
+            <p class="editable">Putra dari Bapak Bambang Anggara &amp; Ibu Sri Utami</p>
+            <p class="mp-profile-origin editable">Jakarta Selatan · CGK</p>
+          </article>
+
+          <article class="mp-card mp-profile">
+            <div class="mp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Boarding Pass Destination" />
+            </div>
+            <p class="mp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Clara Renata, S.I.Kom.</h3>
+            <p class="editable">Putri dari Bapak Hendro Renata &amp; Ibu Lina Wati</p>
+            <p class="mp-profile-origin editable">Makassar · UPG</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mp-section is-alt">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">FLIGHT ITINERARY</p>
+          <h2 class="editable">Jadwal Keberangkatan &amp; Acara</h2>
+          <p class="editable">Harap tiba 30 menit sebelum upacara dimulai. Dress code: Resort Chic Navy, Putih, atau Emas.</p>
+        </div>
+
+        <div class="mp-events-grid">
+          <article class="mp-card mp-event-card">
+            <span class="mp-event-badge editable">CHECK-IN</span>
+            <h3 class="editable">Penyambutan &amp; Boarding</h3>
+            <p class="mp-event-date editable">Minggu, 10 Februari 2030</p>
+            <p class="editable">15.30 – 16.00 WITA</p>
+            <p class="editable mp-muted">Pier Lobby, Ocean Sky Deck</p>
+          </article>
+          <article class="mp-card mp-event-card">
+            <span class="mp-event-badge editable">TAKE-OFF</span>
+            <h3 class="editable">Sunset Ceremony &amp; Vows</h3>
+            <p class="mp-event-date editable">Minggu, 10 Februari 2030</p>
+            <p class="editable">16.00 – 17.30 WITA</p>
+            <p class="editable mp-muted">Cliff Horizon Terrace</p>
+          </article>
+          <article class="mp-card mp-event-card">
+            <span class="mp-event-badge editable">ARRIVAL</span>
+            <h3 class="editable">First-Class Gala Dinner</h3>
+            <p class="mp-event-date editable">Minggu, 10 Februari 2030</p>
+            <p class="editable">18.30 – 21.30 WITA</p>
+            <p class="editable mp-muted">Ocean Sky Deck, Labuan Bajo</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mp-section">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">COORDINATES · NTT</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Ocean Sky Deck, Labuan Bajo</p>
+        </div>
+
+        <div class="mp-card mp-map-card">
+          <div class="mp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Boarding Pass Destination"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.4964,119.8877&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mp-map-address editable">Jl. Pantai Pede, Goron Talo, Kec. Komodo, Labuan Bajo, Manggarai Barat, NTT</p>
+          <a
+            class="mp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.4964,119.8877"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mp-section is-alt">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Logbook Perjalanan Cinta</h2>
+          <p class="editable">Setiap rute dan transit mengantarkan kami pada satu tujuan yang sama.</p>
+        </div>
+
+        <div class="mp-timeline">
+          <article class="mp-card mp-story-item">
+            <div class="mp-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">GATE 04 · Transit Tak Terduga</h3>
+              <p class="editable">Penerbangan yang tertunda selama dua jam menjadi awal dari perbincangan panjang yang mengubah segalanya.</p>
+            </div>
+          </article>
+          <article class="mp-card mp-story-item">
+            <div class="mp-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">LBJ · Senja Pertama Bersama</h3>
+              <p class="editable">Di atas bukit menghadap teluk Labuan Bajo, sebuah cincin menjadi tiket menuju babak baru.</p>
+            </div>
+          </article>
+          <article class="mp-card mp-story-item">
+            <div class="mp-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">FLIGHT ORV-2030 · Selamanya</h3>
+              <p class="editable">Melangkah bersama melewati setiap musim dan destinasi baru ditemani doa keluarga tercinta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mp-section">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Dimas &amp; Clara</h2>
+          <p class="editable">Kartu pos kenangan dari perjalanan menuju hari pernikahan kami.</p>
+        </div>
+
+        <div class="mp-gallery-grid">
+          <div class="mp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Boarding Pass Destination" /></div>
+          <div class="mp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Boarding Pass Destination" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mp-section is-alt">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="mp-gift-grid">
+          <article class="mp-gift-card">
+            <div class="mp-gift-seal" aria-hidden="true"><span>DA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5271 9003 4188</code>
+            <p class="editable mp-muted">a.n. Dimas Anggara</p>
+            <button type="button" class="mp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mp-gift-card">
+            <div class="mp-gift-seal" aria-hidden="true"><span>CR</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1520 0661 8832 4</code>
+            <p class="editable mp-muted">a.n. Clara Renata</p>
+            <button type="button" class="mp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mp-section">
+      <div class="mp-inner mp-reveal">
+        <div class="mp-heading">
+          <p class="mp-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mp-card mp-rsvp-wrap">
+          <div class="mp-rsvp-summary" id="mp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mp-rsvp-form" class="mp-rsvp-form" novalidate>
+            <div class="mp-field">
+              <label for="mp-guest-input">Nama Lengkap</label>
+              <input id="mp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mp-field-row">
+              <div class="mp-field">
+                <label for="mp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mp-field">
+                <label for="mp-count-input">Jumlah Tamu</label>
+                <input id="mp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mp-field">
+              <label for="mp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mp-btn-primary mp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mp-rsvp-list" class="mp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mp-section mp-footer is-alt">
+      <div class="mp-inner mp-reveal">
+        <p class="mp-footer-title editable">Have a Wonderful Journey With Us</p>
+        <p class="mp-footer-text editable">Kehadiran Anda adalah stamp terindah di halaman paspor pernikahan kami di Labuan Bajo.</p>
+        <a
+          class="mp-btn-primary"
+          href="https://wa.me/6281788991122?text=Halo%2C%20saya%20konfirmasi%20boarding%20di%20pernikahan%20Dimas%20%26%20Clara"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mp-footer-names editable">Dimas &amp; Clara</strong>
+        <p class="mp-footer-families editable">Keluarga Besar Bambang Anggara &amp; Keluarga Besar Hendro Renata</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Perjalanan Labuan Bajo">
+    <span class="mp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mp-lightbox" class="mp-lightbox">
+    <button type="button" id="mp-lightbox-close" class="mp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mp-toast" class="mp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-15"></script>
+  <script src="editor.js?v=20261220-15"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
