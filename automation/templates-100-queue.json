@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T13:02:12.212Z",
-    "last_batch_completed_at": "2026-12-20T13:05:25.775Z",
-    "next_eligible_at": "2026-12-20T19:02:12.212Z"
+    "last_batch_started_at": "2026-12-20T14:02:03.840Z",
+    "last_batch_completed_at": "2026-12-20T14:05:23.486Z",
+    "next_eligible_at": "2026-12-20T20:02:03.840Z"
   },
   "items": [
     {
@@ -1380,8 +1380,8 @@
       "font_pair": "Plus Jakarta Sans + Amiri",
       "base_price": 155000,
       "motifs": "Undangan Walimatul Khitan dengan bintang, lentera, dan ornamen ceria",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T14:05:23.447Z"
     },
     {
       "index": 99,
@@ -1394,8 +1394,8 @@
       "font_pair": "Poppins + Dancing Script",
       "base_price": 155000,
       "motifs": "Undangan Tasyakuran Aqiqah dengan awan melayang & bintang pastel",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T14:05:23.447Z"
     },
     {
       "index": 100,
@@ -1408,8 +1408,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 155000,
       "motifs": "Undangan ulang tahun & gala dinner dengan kilau emas melayang",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T14:05:23.447Z"
     },
     {
       "index": 101,
@@ -1422,8 +1422,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Dodotan Basahan Solo, paes hijau emas, sumping melati, gunungan wayang",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T14:05:23.447Z"
     },
     {
       "index": 102,
@@ -1436,8 +1436,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Paes Ageng Pradan Emas, motif batik parang barong, pendopo keraton",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T14:05:23.447Z"
     },
     {
       "index": 103,
@@ -1450,8 +1450,8 @@
       "font_pair": "Playfair Display + Manrope",
       "base_price": 180000,
       "motifs": "Mahkota Siger Sunda emas, ronce melati, motif mega mendung lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T14:05:23.447Z"
     },
     {
       "index": 104,
