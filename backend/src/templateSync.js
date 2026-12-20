@@ -209,8 +209,8 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   const templateDir = path.join(templatesDir, slug);
   if (!fs.existsSync(templateDir)) return null;
 
-  const encodeRelPath = (rel, fullPath) => {
-    const encoded = `templates/${encodeURIComponent(slug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+  const encodeRelPath = (targetSlug, rel, fullPath) => {
+    const encoded = `templates/${encodeURIComponent(targetSlug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
     try {
       const mtime = Math.floor(fs.statSync(fullPath).mtimeMs);
       return `${encoded}?v=${mtime}`;
@@ -218,6 +218,42 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
       return encoded;
     }
   };
+
+  const resolveBestThumbInDir = (dirPath, targetSlug) => {
+    const thumbPath = path.join(dirPath, 'assets/thumb.jpg');
+    const heroPath = path.join(dirPath, 'assets/hero-bg.jpg');
+    if (fs.existsSync(thumbPath)) {
+      try {
+        const thumbMtime = fs.statSync(thumbPath).mtimeMs;
+        const heroMtime = fs.existsSync(heroPath) ? fs.statSync(heroPath).mtimeMs : 0;
+        if (thumbMtime + 1000 >= heroMtime) {
+          return encodeRelPath(targetSlug, 'assets/thumb.jpg', thumbPath);
+        }
+      } catch {
+        return encodeRelPath(targetSlug, 'assets/thumb.jpg', thumbPath);
+      }
+    }
+    if (fs.existsSync(heroPath)) {
+      return encodeRelPath(targetSlug, 'assets/hero-bg.jpg', heroPath);
+    }
+    return null;
+  };
+
+  // Deduplicate placeholder thumbnails so browser caches 1 shared thumbnail across placeholder cards
+  const statusDoc = readTemplateAssetStatus(templateDir);
+  const heroMeta = statusDoc?.assets?.['hero-bg.jpg'];
+  if (heroMeta?.status === 'placeholder' && heroMeta?.source_fallback) {
+    const m = String(heroMeta.source_fallback).match(/frontend\/templates\/([^/]+)\/assets\/hero-bg\.jpg$/i);
+    if (m && m[1] !== slug) {
+      const fallbackSlug = m[1];
+      const fallbackDir = path.resolve(templatesDir, fallbackSlug);
+      const sharedUrl = resolveBestThumbInDir(fallbackDir, fallbackSlug);
+      if (sharedUrl) return sharedUrl;
+    }
+  }
+
+  const directThumb = resolveBestThumbInDir(templateDir, slug);
+  if (directThumb) return directThumb;
 
   const preferred = [
     'assets/hero-bg.jpg',
@@ -238,7 +274,7 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   for (const rel of preferred) {
     const candidatePath = path.join(templateDir, rel);
     if (fs.existsSync(candidatePath)) {
-      return encodeRelPath(rel, candidatePath);
+      return encodeRelPath(slug, rel, candidatePath);
     }
   }
 
@@ -282,7 +318,7 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
 
   if (!candidates.length) return null;
   candidates.sort((a, b) => (b.score - a.score) || (b.size - a.size));
-  return encodeRelPath(candidates[0].rel, path.join(templateDir, candidates[0].rel));
+  return encodeRelPath(slug, candidates[0].rel, path.join(templateDir, candidates[0].rel));
 }
 
 export async function syncTemplatesFromDisk(templatesDir, { force = false, minIntervalMs = 3000 } = {}) {
@@ -831,6 +867,16 @@ export async function saveTemplateAssetUpload(templatesDir, slug, slotFile, imag
   fs.mkdirSync(assetsDir, { recursive: true });
   const targetPath = path.join(assetsDir, slot.file);
   fs.writeFileSync(targetPath, buffer);
+  if (slot.file === 'hero-bg.jpg') {
+    const staleThumb = path.join(assetsDir, 'thumb.jpg');
+    if (fs.existsSync(staleThumb)) {
+      try {
+        fs.unlinkSync(staleThumb);
+      } catch {
+        // ignore unlink error
+      }
+    }
+  }
 
   const manifest = readTemplateManifest(templateDir, slug);
   const queueItem = loadQueueMetaBySlug(automationDir).get(slug) || null;

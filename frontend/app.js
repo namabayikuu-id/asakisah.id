@@ -114,7 +114,7 @@ function templatePreviewHtml(t, titleText, subtitleHtml, extraStyle = '') {
   const hasThumb = Boolean(t.thumbnail_url);
   return `
     <div class="template-preview ${hasThumb ? 'has-thumb' : ''}" style="${extraStyle}--template-primary:${escapeHtml(t.primary_color)};--template-accent:${escapeHtml(t.accent_color)};">
-      ${hasThumb ? `<img class="template-thumb-img" src="${escapeHtml(t.thumbnail_url)}" alt="${escapeHtml(titleText)}" loading="lazy" /><span class="template-thumb-scrim" aria-hidden="true"></span>` : ''}
+      ${hasThumb ? `<img class="template-thumb-img" src="${escapeHtml(t.thumbnail_url)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" /><span class="template-thumb-scrim" aria-hidden="true"></span>` : ''}
       <p>${escapeHtml(t.category)}</p>
       <h3>${escapeHtml(titleText)}</h3>
       <small>${subtitleHtml}</small>

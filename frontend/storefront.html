@@ -873,7 +873,7 @@
           return `
             <article class="card">
               <div class="preview ${t.thumbnail_url ? 'has-thumb' : ''}" style="background:${esc(t.primary_color)};color:${esc(t.accent_color)}">
-                ${t.thumbnail_url ? `<img class="preview-img" src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" /><span class="preview-scrim" aria-hidden="true"></span>` : ''}
+                ${t.thumbnail_url ? `<img class="preview-img" src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" /><span class="preview-scrim" aria-hidden="true"></span>` : ''}
                 <small class="cat-pill">${esc(t.category)}</small>
                 <h3>${esc(t.name)}</h3>
               </div>
