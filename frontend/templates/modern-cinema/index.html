@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141414" />
+  <meta name="description" content="Undangan pernikahan modern bernuansa bioskop analog 35mm hitam pekat (#141414) dan emas proyektor (#e8c566) dengan bingkai pita film, galeri, peta lokasi, dan RSVP." />
+  <title>Cinema Film Reel · Undangan Pernikahan Sinematik 35mm</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-16" />
+</head>
+<body class="mc-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="mc-particles" class="mc-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mc-cover" class="mc-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mc-hangings" aria-hidden="true">
+      <div class="mc-hanging"><svg viewBox="0 0 72 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="0" width="32" height="128" stroke="#e8c566" stroke-width="1.2" fill="rgba(20,20,20,0.85)"/>
+  <rect x="24" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <circle cx="36" cy="146" r="3" fill="#e8c566"/>
+</svg></div>
+      <div class="mc-hanging is-right"><svg viewBox="0 0 72 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="0" width="32" height="128" stroke="#e8c566" stroke-width="1.2" fill="rgba(20,20,20,0.85)"/>
+  <rect x="24" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <circle cx="36" cy="146" r="3" fill="#e8c566"/>
+</svg></div>
+    </div>
+    <div class="mc-cover-card">
+      <div class="mc-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="24" stroke="#e8c566" stroke-width="1.6" fill="rgba(232,197,102,0.08)"/>
+  <circle cx="32" cy="32" r="6" stroke="#fff4cf" stroke-width="1.2"/>
+  <circle cx="32" cy="17" r="4.2" fill="#e8c566" fill-opacity="0.72"/>
+  <circle cx="32" cy="47" r="4.2" fill="#e8c566" fill-opacity="0.72"/>
+  <circle cx="17" cy="32" r="4.2" fill="#e8c566" fill-opacity="0.72"/>
+  <circle cx="47" cy="32" r="4.2" fill="#e8c566" fill-opacity="0.72"/>
+</svg></div>
+      <p class="mc-cover-sub">Now Showing · A Feature Love Story</p>
+      <p class="mc-cover-kicker">35MM Analog · 24FPS · Premiere Screening</p>
+      <h2 class="mc-cover-names">Bima &amp; Kirana</h2>
+      <p class="mc-cover-date">Jumat, 26 April 2030 · Atrium Kemang Cinema Hall, Jakarta</p>
+      <div class="mc-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mc-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mc-section mc-hero">
+      <div class="mc-hangings" aria-hidden="true">
+        <div class="mc-hanging"><svg viewBox="0 0 72 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="0" width="32" height="128" stroke="#e8c566" stroke-width="1.2" fill="rgba(20,20,20,0.85)"/>
+  <rect x="24" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <circle cx="36" cy="146" r="3" fill="#e8c566"/>
+</svg></div>
+        <div class="mc-hanging is-right"><svg viewBox="0 0 72 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="0" width="32" height="128" stroke="#e8c566" stroke-width="1.2" fill="rgba(20,20,20,0.85)"/>
+  <rect x="24" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="10" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="34" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="58" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="82" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="24" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <rect x="43" y="106" width="5" height="7" fill="#e8c566" fill-opacity="0.8"/>
+  <circle cx="36" cy="146" r="3" fill="#e8c566"/>
+</svg></div>
+      </div>
+      <div class="mc-inner mc-hero-panel">
+        <div class="mc-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="16" y1="20" x2="78" y2="20" stroke="#e8c566" stroke-width="1" stroke-opacity="0.7"/>
+  <line x1="162" y1="20" x2="224" y2="20" stroke="#e8c566" stroke-width="1" stroke-opacity="0.7"/>
+  <rect x="86" y="10" width="68" height="20" rx="2" stroke="#e8c566" stroke-width="1.2" fill="rgba(232,197,102,0.08)"/>
+  <rect x="92" y="14" width="6" height="12" fill="#e8c566" fill-opacity="0.7"/>
+  <rect x="142" y="14" width="6" height="12" fill="#e8c566" fill-opacity="0.7"/>
+  <circle cx="120" cy="20" r="3.2" fill="#fff4cf"/>
+</svg></div>
+        <div class="mc-hero-crest editable">REEL 01 · FRAME 024 · PREMIERE EDITION</div>
+        <p class="mc-hero-eyebrow editable">A Motion Picture Event Starring</p>
+        <h1 class="editable">Bima &amp; Kirana</h1>
+        <p class="mc-hero-intro editable">Setiap babak perjalanan kami terekam hangat dalam pita kenangan 35mm. Kami mengundang Anda hadir dalam penayangan perdana hari bahagia kami.</p>
+        <p class="mc-hero-greet" id="mc-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mc-hero-date editable">Jumat, 26 April 2030 · Atrium Kemang Cinema Hall, Jakarta</div>
+
+        <div class="mc-countdown" data-countdown-date="2030-04-26T16:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mc-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mc-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mc-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mc-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mc-section is-alt">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-card mc-quote-box">
+          <p class="mc-quote-motif editable">Scene 01 · The Forever Take</p>
+          <p class="mc-quote-extra editable">Directed With Love &amp; Devotion</p>
+          <p class="mc-quote-text editable">“Beberapa kisah begitu berharga untuk diulang selamanya—bukan di layar lebar, melainkan dalam kehidupan nyata bersama orang terkasih.”</p>
+          <p class="mc-quote-source editable">Bima &amp; Kirana · Premiere 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mc-section">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">The Happy Couple</p>
+          <h2 class="editable">Bima &amp; Kirana</h2>
+          <p class="editable">Pemeran utama dalam kisah cinta terbaik yang pernah kami jalani, dengan restu kedua keluarga besar.</p>
+        </div>
+
+        <div class="mc-couple-grid">
+          <article class="mc-card mc-profile">
+            <div class="mc-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Cinema Film Reel" />
+            </div>
+            <p class="mc-profile-role editable">Starring · Mempelai Pria</p>
+            <h3 class="editable">Bima Nugraha, S.Sn.</h3>
+            <p class="editable">Putra dari Bapak Wahyu Nugraha &amp; Ibu Ratih Purnama</p>
+            <p class="mc-profile-origin editable">Kemanggisan · Jakarta Barat</p>
+          </article>
+
+          <article class="mc-card mc-profile">
+            <div class="mc-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Cinema Film Reel" />
+            </div>
+            <p class="mc-profile-role editable">Starring · Mempelai Wanita</p>
+            <h3 class="editable">Kirana Dewi, S.I.Kom.</h3>
+            <p class="editable">Putri dari Bapak Teguh Santoso &amp; Ibu Dewi Lestari</p>
+            <p class="mc-profile-origin editable">Ciumbuleuit · Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mc-section is-alt">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">Showtimes</p>
+          <h2 class="editable">Screening Schedule &amp; Dinner</h2>
+          <p class="editable">Dress code: Classic Cinema Noir dalam palet hitam, sampanye, emas hangat, atau krem klasik.</p>
+        </div>
+
+        <div class="mc-events-grid">
+          <article class="mc-card mc-event-card">
+            <span class="mc-event-badge editable">ACT I</span>
+            <h3 class="editable">Akad &amp; Screening Vows</h3>
+            <p class="mc-event-date editable">Jumat, 26 April 2030</p>
+            <p class="editable">16.30 – 17.45 WIB</p>
+            <p class="editable mc-muted">Main Screening Room, Kemang</p>
+          </article>
+          <article class="mc-card mc-event-card">
+            <span class="mc-event-badge editable">INTERMISSION</span>
+            <h3 class="editable">Photo Reel &amp; Lounge</h3>
+            <p class="mc-event-date editable">Jumat, 26 April 2030</p>
+            <p class="editable">18.00 – 18.50 WIB</p>
+            <p class="editable mc-muted">Lobby Marquee Terrace</p>
+          </article>
+          <article class="mc-card mc-event-card">
+            <span class="mc-event-badge editable">ACT II</span>
+            <h3 class="editable">Premiere Gala Dinner</h3>
+            <p class="mc-event-date editable">Jumat, 26 April 2030</p>
+            <p class="editable">19.00 – 22.00 WIB</p>
+            <p class="editable mc-muted">Atrium Kemang Cinema Hall</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mc-section">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">Theater Location · Jakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Atrium Kemang Cinema Hall</p>
+        </div>
+
+        <div class="mc-card mc-map-card">
+          <div class="mc-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Cinema Film Reel"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2615,106.8133&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mc-map-address editable">Jl. Kemang Raya No. 45, Bangka, Mampang Prapatan, Jakarta Selatan 12730</p>
+          <a
+            class="mc-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2615,106.8133"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mc-section is-alt">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Selected Filmography</h2>
+          <p class="editable">Cuplikan adegan pilihan dari kisah panjang yang membawa kami ke layar pernikahan.</p>
+        </div>
+
+        <div class="mc-timeline">
+          <article class="mc-card mc-story-item">
+            <div class="mc-story-year editable">ACT 01</div>
+            <div>
+              <h3 class="editable">2024 · First Frame</h3>
+              <p class="editable">Pertemuan tak terduga di pemutaran film independen membuka obrolan panjang hingga larut malam.</p>
+            </div>
+          </article>
+          <article class="mc-card mc-story-item">
+            <div class="mc-story-year editable">ACT 02</div>
+            <div>
+              <h3 class="editable">2028 · Golden Hour</h3>
+              <p class="editable">Di bawah sorot lampu senja kota, kami bersepakat untuk terus menjadi rekan terbaik sepanjang hidup.</p>
+            </div>
+          </article>
+          <article class="mc-card mc-story-item">
+            <div class="mc-story-year editable">ACT 03</div>
+            <div>
+              <h3 class="editable">2030 · Opening Night</h3>
+              <p class="editable">Penayangan perdana babak paling indah bersama seluruh keluarga dan sahabat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mc-section">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Bima &amp; Kirana</h2>
+          <p class="editable">Potongan frame sinematik Bima &amp; Kirana menuju malam premiere.</p>
+        </div>
+
+        <div class="mc-gallery-grid">
+          <div class="mc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Cinema Film Reel" /></div>
+          <div class="mc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Cinema Film Reel" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mc-section is-alt">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="mc-gift-grid">
+          <article class="mc-gift-card">
+            <div class="mc-gift-seal" aria-hidden="true"><span>BN</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4590 2231 8876</code>
+            <p class="editable mc-muted">a.n. Bima Nugraha</p>
+            <button type="button" class="mc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mc-gift-card">
+            <div class="mc-gift-seal" aria-hidden="true"><span>KD</span></div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0887 5541 290</code>
+            <p class="editable mc-muted">a.n. Kirana Dewi</p>
+            <button type="button" class="mc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mc-section">
+      <div class="mc-inner mc-reveal">
+        <div class="mc-heading">
+          <p class="mc-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mc-card mc-rsvp-wrap">
+          <div class="mc-rsvp-summary" id="mc-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mc-rsvp-form" class="mc-rsvp-form" novalidate>
+            <div class="mc-field">
+              <label for="mc-guest-input">Nama Lengkap</label>
+              <input id="mc-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mc-field-row">
+              <div class="mc-field">
+                <label for="mc-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mc-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mc-field">
+                <label for="mc-count-input">Jumlah Tamu</label>
+                <input id="mc-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mc-field">
+              <label for="mc-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mc-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mc-btn-primary mc-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mc-rsvp-list" class="mc-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mc-section mc-footer is-alt">
+      <div class="mc-inner mc-reveal">
+        <p class="mc-footer-title editable">End Credits · With Gratitude</p>
+        <p class="mc-footer-text editable">Terima kasih telah menjadi bagian penting dalam perjalanan cerita kami. Sampai bertemu di malam pemutaran perdana.</p>
+        <a
+          class="mc-btn-primary"
+          href="https://wa.me/6281288990044?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Bima%20%26%20Kirana"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mc-footer-names editable">Bima &amp; Kirana</strong>
+        <p class="mc-footer-families editable">Keluarga Besar Wahyu Nugraha &amp; Keluarga Besar Teguh Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mc-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Soundtrack Romantis">
+    <span class="mc-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mc-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mc-lightbox" class="mc-lightbox">
+    <button type="button" id="mc-lightbox-close" class="mc-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mc-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mc-toast" class="mc-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-16"></script>
+  <script src="editor.js?v=20261220-16"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1c2c24" />
+  <meta name="description" content="Undangan pernikahan minimalis bernuansa hutan pinus berkabut (#1c2c24) dan kabut sage gading (#d7e2d5) dengan siluet dedaunan tenang, galeri, peta lokasi, dan RSVP." />
+  <title>Nordic Forest Mist · Undangan Pernikahan Minimalis Hutan Pinus</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-16" />
+</head>
+<body class="mf-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="mf-particles" class="mf-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mf-cover" class="mf-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mf-hangings" aria-hidden="true">
+      <div class="mf-hanging"><svg viewBox="0 0 84 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M42 0 C40 34 44 76 42 140" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 26 L24 44 M42 26 L60 44" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 52 L20 74 M42 52 L64 74" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.58"/>
+  <path d="M42 80 L24 102 M42 80 L60 102" stroke="#d7e2d5" stroke-width="1.1" stroke-opacity="0.52"/>
+  <path d="M42 108 L30 126 M42 108 L54 126" stroke="#d7e2d5" stroke-width="1" stroke-opacity="0.48"/>
+  <circle cx="42" cy="144" r="2.6" fill="#f5f8f4" fill-opacity="0.72"/>
+</svg></div>
+      <div class="mf-hanging is-right"><svg viewBox="0 0 84 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M42 0 C40 34 44 76 42 140" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 26 L24 44 M42 26 L60 44" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 52 L20 74 M42 52 L64 74" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.58"/>
+  <path d="M42 80 L24 102 M42 80 L60 102" stroke="#d7e2d5" stroke-width="1.1" stroke-opacity="0.52"/>
+  <path d="M42 108 L30 126 M42 108 L54 126" stroke="#d7e2d5" stroke-width="1" stroke-opacity="0.48"/>
+  <circle cx="42" cy="144" r="2.6" fill="#f5f8f4" fill-opacity="0.72"/>
+</svg></div>
+    </div>
+    <div class="mf-cover-card">
+      <div class="mf-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="24" stroke="#d7e2d5" stroke-width="1.2" fill="rgba(215,226,213,0.06)"/>
+  <polygon points="32,16 20,34 44,34" fill="rgba(215,226,213,0.28)" stroke="#f5f8f4" stroke-width="1.1"/>
+  <polygon points="32,26 17,44 47,44" fill="rgba(215,226,213,0.18)" stroke="#d7e2d5" stroke-width="1.1"/>
+  <line x1="32" y1="44" x2="32" y2="50" stroke="#f5f8f4" stroke-width="1.6"/>
+</svg></div>
+      <p class="mf-cover-sub">Quiet Vows Among The Pines</p>
+      <p class="mf-cover-kicker">Nordic Minimalist · Forest Mist Edition</p>
+      <h2 class="mf-cover-names">Surya &amp; Freya</h2>
+      <p class="mf-cover-date">Minggu, 19 Mei 2030 · Pinewood Sanctuary Lodge, Lembang</p>
+      <div class="mf-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mf-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mf-section mf-hero">
+      <div class="mf-hangings" aria-hidden="true">
+        <div class="mf-hanging"><svg viewBox="0 0 84 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M42 0 C40 34 44 76 42 140" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 26 L24 44 M42 26 L60 44" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 52 L20 74 M42 52 L64 74" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.58"/>
+  <path d="M42 80 L24 102 M42 80 L60 102" stroke="#d7e2d5" stroke-width="1.1" stroke-opacity="0.52"/>
+  <path d="M42 108 L30 126 M42 108 L54 126" stroke="#d7e2d5" stroke-width="1" stroke-opacity="0.48"/>
+  <circle cx="42" cy="144" r="2.6" fill="#f5f8f4" fill-opacity="0.72"/>
+</svg></div>
+        <div class="mf-hanging is-right"><svg viewBox="0 0 84 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M42 0 C40 34 44 76 42 140" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 26 L24 44 M42 26 L60 44" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.65"/>
+  <path d="M42 52 L20 74 M42 52 L64 74" stroke="#d7e2d5" stroke-width="1.2" stroke-opacity="0.58"/>
+  <path d="M42 80 L24 102 M42 80 L60 102" stroke="#d7e2d5" stroke-width="1.1" stroke-opacity="0.52"/>
+  <path d="M42 108 L30 126 M42 108 L54 126" stroke="#d7e2d5" stroke-width="1" stroke-opacity="0.48"/>
+  <circle cx="42" cy="144" r="2.6" fill="#f5f8f4" fill-opacity="0.72"/>
+</svg></div>
+      </div>
+      <div class="mf-inner mf-hero-panel">
+        <div class="mf-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="20" y1="22" x2="88" y2="22" stroke="#d7e2d5" stroke-width="1" stroke-opacity="0.55"/>
+  <line x1="152" y1="22" x2="220" y2="22" stroke="#d7e2d5" stroke-width="1" stroke-opacity="0.55"/>
+  <polygon points="120,8 110,24 130,24" stroke="#d7e2d5" stroke-width="1.1" fill="rgba(215,226,213,0.18)"/>
+  <line x1="120" y1="24" x2="120" y2="31" stroke="#f5f8f4" stroke-width="1.2"/>
+</svg></div>
+        <div class="mf-hero-crest editable">Kabut Hutan Pinus · Kesederhanaan Nordik</div>
+        <p class="mf-hero-eyebrow editable">Together With Our Families We Invite You</p>
+        <h1 class="editable">Surya &amp; Freya</h1>
+        <p class="mf-hero-intro editable">Di ketenangan hutan pinus yang diselimuti kabut pagi, kami mengundang Bapak/Ibu/Saudara/i merayakan janji pernikahan sederhana nan bermakna.</p>
+        <p class="mf-hero-greet" id="mf-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mf-hero-date editable">Minggu, 19 Mei 2030 · Pinewood Sanctuary Lodge, Lembang</div>
+
+        <div class="mf-countdown" data-countdown-date="2030-05-19T09:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mf-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mf-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mf-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mf-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mf-section is-alt">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-card mf-quote-box">
+          <p class="mf-quote-motif editable">Stillness &amp; Evergreen</p>
+          <p class="mf-quote-extra editable">Berakar Kuat · Tumbuh Tenang</p>
+          <p class="mf-quote-text editable">“Seperti pinus yang tetap hijau melewati setiap musim, semoga cinta kami selalu tenang, kokoh, dan menjadi tempat pulang terbaik.”</p>
+          <p class="mf-quote-source editable">Surya &amp; Freya · Lembang 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mf-section">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">The Happy Couple</p>
+          <h2 class="editable">Surya &amp; Freya</h2>
+          <p class="editable">Dengan penuh rasa syukur, kami merayakan kebersamaan dua keluarga di tengah sejuknya alam.</p>
+        </div>
+
+        <div class="mf-couple-grid">
+          <article class="mf-card mf-profile">
+            <div class="mf-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Nordic Forest Mist" />
+            </div>
+            <p class="mf-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Surya Atmaja, S.T.</h3>
+            <p class="editable">Putra dari Bapak Wijaya Atmaja &amp; Ibu Sari Handayani</p>
+            <p class="mf-profile-origin editable">Ijen · Malang</p>
+          </article>
+
+          <article class="mf-card mf-profile">
+            <div class="mf-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Nordic Forest Mist" />
+            </div>
+            <p class="mf-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Freya Wijaya, S.Pd.</h3>
+            <p class="editable">Putri dari Bapak Gunadi Wijaya &amp; Ibu Rini Anggraini</p>
+            <p class="mf-profile-origin editable">Oro-Oro Ombo · Batu</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mf-section is-alt">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">Schedule</p>
+          <h2 class="editable">Intimate Vows &amp; Forest Luncheon</h2>
+          <p class="editable">Dress code: Earthy Minimalist dalam palet forest green, sage, oat cream, atau stone grey.</p>
+        </div>
+
+        <div class="mf-events-grid">
+          <article class="mf-card mf-event-card">
+            <span class="mf-event-badge editable">Morning</span>
+            <h3 class="editable">Intimate Vows</h3>
+            <p class="mf-event-date editable">Minggu, 19 Mei 2030</p>
+            <p class="editable">09.30 – 11.00 WIB</p>
+            <p class="editable mf-muted">Pine Clearing Deck, Lembang</p>
+          </article>
+          <article class="mf-card mf-event-card">
+            <span class="mf-event-badge editable">Interlude</span>
+            <h3 class="editable">Warm Coffee &amp; Acoustics</h3>
+            <p class="mf-event-date editable">Minggu, 19 Mei 2030</p>
+            <p class="editable">11.15 – 12.00 WIB</p>
+            <p class="editable mf-muted">Cedar Veranda Lounge</p>
+          </article>
+          <article class="mf-card mf-event-card">
+            <span class="mf-event-badge editable">Luncheon</span>
+            <h3 class="editable">Forest Table Luncheon</h3>
+            <p class="mf-event-date editable">Minggu, 19 Mei 2030</p>
+            <p class="editable">12.00 – 14.30 WIB</p>
+            <p class="editable mf-muted">Pinewood Sanctuary Lodge</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mf-section">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">Location · Lembang Bandung</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Pinewood Sanctuary Lodge, Cikole</p>
+        </div>
+
+        <div class="mf-card mf-map-card">
+          <div class="mf-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Nordic Forest Mist"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8117,107.6186&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mf-map-address editable">Jl. Cikole Forest Trail No. 18, Lembang, Kab. Bandung Barat 40391</p>
+          <a
+            class="mf-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8117,107.6186"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mf-section is-alt">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Our Trail Together</h2>
+          <p class="editable">Langkah demi langkah di jalan setapak yang akhirnya mempertemukan dua tujuan.</p>
+        </div>
+
+        <div class="mf-timeline">
+          <article class="mf-card mf-story-item">
+            <div class="mf-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pendakian Pagi Pertama</h3>
+              <p class="editable">Kabut sejuk pegunungan mengajari kami bahwa perjalanan paling indah selalu tentang teman seperjalanan.</p>
+            </div>
+          </article>
+          <article class="mf-card mf-story-item">
+            <div class="mf-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Janji di Rumah Kayu</h3>
+              <p class="editable">Dalam heningnya hujan sore, kami memilih satu sama lain untuk selama-lamanya.</p>
+            </div>
+          </article>
+          <article class="mf-card mf-story-item">
+            <div class="mf-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Ikrar di Antara Pinus</h3>
+              <p class="editable">Menyatukan doa kedua keluarga dalam suasana intim dan penuh kedamaian.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mf-section">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Surya &amp; Freya</h2>
+          <p class="editable">Potret hening dan hangat Surya &amp; Freya di nuansa alam terbuka.</p>
+        </div>
+
+        <div class="mf-gallery-grid">
+          <div class="mf-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Nordic Forest Mist" /></div>
+          <div class="mf-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Nordic Forest Mist" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mf-section is-alt">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="mf-gift-grid">
+          <article class="mf-gift-card">
+            <div class="mf-gift-seal" aria-hidden="true"><span>SA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>3120 8845 1092</code>
+            <p class="editable mf-muted">a.n. Surya Atmaja</p>
+            <button type="button" class="mf-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mf-gift-card">
+            <div class="mf-gift-seal" aria-hidden="true"><span>FW</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1440 0981 2245 0</code>
+            <p class="editable mf-muted">a.n. Freya Wijaya</p>
+            <button type="button" class="mf-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mf-section">
+      <div class="mf-inner mf-reveal">
+        <div class="mf-heading">
+          <p class="mf-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mf-card mf-rsvp-wrap">
+          <div class="mf-rsvp-summary" id="mf-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mf-rsvp-form" class="mf-rsvp-form" novalidate>
+            <div class="mf-field">
+              <label for="mf-guest-input">Nama Lengkap</label>
+              <input id="mf-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mf-field-row">
+              <div class="mf-field">
+                <label for="mf-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mf-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mf-field">
+                <label for="mf-count-input">Jumlah Tamu</label>
+                <input id="mf-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mf-field">
+              <label for="mf-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mf-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mf-btn-primary mf-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mf-rsvp-list" class="mf-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mf-section mf-footer is-alt">
+      <div class="mf-inner mf-reveal">
+        <p class="mf-footer-title editable">Thank You For Coming Home With Us</p>
+        <p class="mf-footer-text editable">Kehadiran dan doa tulus Anda melengkapi kehangatan hari paling berarti dalam hidup kami.</p>
+        <a
+          class="mf-btn-primary"
+          href="https://wa.me/6281355667788?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Surya%20%26%20Freya"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mf-footer-names editable">Surya &amp; Freya</strong>
+        <p class="mf-footer-families editable">Keluarga Besar Wijaya Atmaja &amp; Keluarga Besar Gunadi Wijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mf-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Hutan Pinus Tenang">
+    <span class="mf-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mf-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mf-lightbox" class="mf-lightbox">
+    <button type="button" id="mf-lightbox-close" class="mf-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mf-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mf-toast" class="mf-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-16"></script>
+  <script src="editor.js?v=20261220-16"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T13:02:56.060Z",
+  "assets": {
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Wisteria Hanging Dream\" (Untaian wisteria menggantung & bergoyang lembut), palette #f6f2fb with #6e4d94 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Wisteria Hanging Dream\" (Untaian wisteria menggantung & bergoyang lembut), palette #f6f2fb with #6e4d94 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Wisteria Hanging Dream\" (Untaian wisteria menggantung & bergoyang lembut), couple standing gracefully in an ornate heritage venue with palette #f6f2fb and #6e4d94, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Wisteria Hanging Dream\" featuring authentic Untaian wisteria menggantung & bergoyang lembut, decor details in #f6f2fb and #6e4d94 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    },
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Wisteria Hanging Dream\" (Floral Indonesian heritage theme). Featuring authentic Untaian wisteria menggantung & bergoyang lembut, rich color harmony of #f6f2fb and warm #6e4d94 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": null
+    }
+  }
+}

@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T12:04:08.200Z",
-    "last_batch_completed_at": "2026-12-20T12:07:41.008Z",
-    "next_eligible_at": "2026-12-20T18:04:08.200Z"
+    "last_batch_started_at": "2026-12-20T13:02:12.212Z",
+    "last_batch_completed_at": "2026-12-20T13:05:25.775Z",
+    "next_eligible_at": "2026-12-20T19:02:12.212Z"
   },
   "items": [
     {
@@ -1296,8 +1296,8 @@
       "font_pair": "Cormorant Garamond + Great Vibes + Manrope",
       "base_price": 175000,
       "motifs": "Untaian wisteria menggantung & bergoyang lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T13:05:25.699Z"
     },
     {
       "index": 93,
@@ -1310,8 +1310,8 @@
       "font_pair": "Cormorant Garamond + Cinzel + Manrope",
       "base_price": 185000,
       "motifs": "Amplop kertas katun gading dengan segel lilin merah",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T13:05:25.699Z"
     },
     {
       "index": 94,
@@ -1324,8 +1324,8 @@
       "font_pair": "Plus Jakarta Sans + Montserrat",
       "base_price": 175000,
       "motifs": "Efek glassmorphism modern dengan aurora gradasi lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T13:05:25.699Z"
     },
     {
       "index": 95,
@@ -1338,8 +1338,8 @@
       "font_pair": "Cinzel + DM Mono + Manrope",
       "base_price": 175000,
       "motifs": "Bingkai pita film analog 35mm, nuansa sinematik romantis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T13:05:25.699Z"
     },
     {
       "index": 96,
@@ -1352,8 +1352,8 @@
       "font_pair": "Cormorant Garamond + Manrope",
       "base_price": 175000,
       "motifs": "Bunga magnolia senja di latar gelap hangat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T13:05:25.699Z"
     },
     {
       "index": 97,
@@ -1366,8 +1366,8 @@
       "font_pair": "Playfair Display + Manrope",
       "base_price": 170000,
       "motifs": "Hutan pinus berkabut, siluet dedaunan bergerak tenang",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T13:05:25.699Z"
     },
     {
       "index": 98,
