@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f3eb" />
+  <meta name="description" content="Undangan akad nikah adat Jawa putih gading suci (#f7f3eb) berpadu aksen sogan emas halus (#9c7a38) dengan ronce melati berayun, motif batik halus, peta lokasi, RSVP, dan amplop digital." />
+  <title>Jawa Paes Putih Suci · Undangan Akad Nikah &amp; Panggih Adat Jawa</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-10" />
+</head>
+<body class="jp-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="jp-particles" class="jp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="jp-cover" class="jp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="jp-hangings" aria-hidden="true">
+      <div class="jp-hanging"><svg viewBox="0 0 72 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="36" y1="0" x2="36" y2="152" stroke="#9c7a38" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="36" cy="20" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="36" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="52" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="68" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="84" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="100" r="5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="116" r="5.5" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <ellipse cx="36" cy="134" rx="4.5" ry="7" fill="#fdfaf2" stroke="#9c7a38" stroke-width="1"/>
+      <circle cx="36" cy="150" r="3" fill="#9c7a38"/>
+    </svg></div>
+      <div class="jp-hanging is-right"><svg viewBox="0 0 72 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="36" y1="0" x2="36" y2="152" stroke="#9c7a38" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="36" cy="20" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="36" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="52" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="68" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="84" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="100" r="5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="116" r="5.5" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <ellipse cx="36" cy="134" rx="4.5" ry="7" fill="#fdfaf2" stroke="#9c7a38" stroke-width="1"/>
+      <circle cx="36" cy="150" r="3" fill="#9c7a38"/>
+    </svg></div>
+    </div>
+    <div class="jp-cover-card">
+      <div class="jp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 8L50 36C44 46 38 52 32 54C26 52 20 46 14 36L32 8Z" fill="rgba(156,122,56,0.12)" stroke="#9c7a38" stroke-width="1.4"/>
+      <path d="M32 16L43 36C39 43 35 46 32 48C29 46 25 43 21 36L32 16Z" stroke="#7e6026" stroke-width="1"/>
+      <circle cx="32" cy="30" r="4" fill="#ffffff" stroke="#9c7a38" stroke-width="1.1"/>
+      <circle cx="32" cy="38" r="2.2" fill="#9c7a38"/>
+    </svg></div>
+      <p class="jp-cover-sub">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="jp-cover-kicker">Pawiwahan Agung · Jawa Paes Putih Suci</p>
+      <h2 class="jp-cover-names">Raka &amp; Sekar</h2>
+      <p class="jp-cover-date">Sabtu, 06 Oktober 2029 · Yogyakarta</p>
+      <div class="jp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="jp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="jp-section jp-hero">
+      <div class="jp-hangings" aria-hidden="true">
+        <div class="jp-hanging"><svg viewBox="0 0 72 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="36" y1="0" x2="36" y2="152" stroke="#9c7a38" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="36" cy="20" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="36" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="52" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="68" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="84" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="100" r="5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="116" r="5.5" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <ellipse cx="36" cy="134" rx="4.5" ry="7" fill="#fdfaf2" stroke="#9c7a38" stroke-width="1"/>
+      <circle cx="36" cy="150" r="3" fill="#9c7a38"/>
+    </svg></div>
+        <div class="jp-hanging is-right"><svg viewBox="0 0 72 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="36" y1="0" x2="36" y2="152" stroke="#9c7a38" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <circle cx="36" cy="20" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="36" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="52" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="68" r="5.5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="84" r="6" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="100" r="5" fill="#faf6ec" stroke="#c9b489" stroke-width="1"/>
+      <circle cx="36" cy="116" r="5.5" fill="#ffffff" stroke="#c9b489" stroke-width="1"/>
+      <ellipse cx="36" cy="134" rx="4.5" ry="7" fill="#fdfaf2" stroke="#9c7a38" stroke-width="1"/>
+      <circle cx="36" cy="150" r="3" fill="#9c7a38"/>
+    </svg></div>
+      </div>
+      <div class="jp-inner jp-hero-panel">
+        <div class="jp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="20" x2="90" y2="20" stroke="#9c7a38" stroke-width="1.1"/>
+      <line x1="150" y1="20" x2="222" y2="20" stroke="#9c7a38" stroke-width="1.1"/>
+      <path d="M120 7L131 20L120 33L109 20Z" fill="rgba(156,122,56,0.14)" stroke="#9c7a38" stroke-width="1.2"/>
+      <circle cx="101" cy="20" r="3" fill="#ffffff" stroke="#9c7a38" stroke-width="1"/>
+      <circle cx="139" cy="20" r="3" fill="#ffffff" stroke="#9c7a38" stroke-width="1"/>
+      <circle cx="120" cy="20" r="2.6" fill="#9c7a38"/>
+    </svg></div>
+        <div class="jp-hero-crest editable">Ronce Melati Putih · Sogan Halus · Akad Suci Jawa</div>
+        <p class="jp-hero-eyebrow editable">Undangan Akad Nikah &amp; Panggih</p>
+        <h1 class="editable">Raka &amp; Sekar</h1>
+        <p class="jp-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan upacara akad nikah serta panggih adat Jawa bagi putra-putri kami.</p>
+        <p class="jp-hero-greet" id="jp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="jp-hero-date editable">Sabtu, 06 Oktober 2029 · Yogyakarta</div>
+
+        <div class="jp-countdown" data-countdown-date="2029-10-06T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="jp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="jp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="jp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="jp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="jp-section is-alt">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-card jp-quote-box">
+          <p class="jp-quote-motif editable">Serat &amp; Doa Restu · Memayu Hayuning Keluarga</p>
+          
+          <p class="jp-quote-text editable">“Sakinah, mawaddah, warahmah — kiranya rumah tangga kami selalu rukun seperti melati putih yang menebarkan harum keteduhan bagi sesama.”</p>
+          <p class="jp-quote-source editable">Doa Mulia · Paes Putih Yogyakarta</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="jp-section">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Calon Pengantin · Atur Pambagya</p>
+          <h2 class="editable">Raka &amp; Sekar</h2>
+          <p class="editable">Atas doa restu kedua orang tua dan pinisepuh, kami menghaturkan kabar bahagia ini.</p>
+        </div>
+
+        <div class="jp-couple-grid">
+          <article class="jp-card jp-profile">
+            <div class="jp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Jawa Paes Putih Suci" />
+            </div>
+            <p class="jp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raden Mas Raka Prabawa, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak K.R.T. Hadi Prabawa &amp; Ibu R.Ay. Sri Wahyuni</p>
+            <p class="jp-profile-origin editable">Kotabaru · Yogyakarta</p>
+          </article>
+
+          <article class="jp-card jp-profile">
+            <div class="jp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Jawa Paes Putih Suci" />
+            </div>
+            <p class="jp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Rara Sekar Ayuningtyas, S.Pd.</h3>
+            <p class="editable">Putri kedua dari Bapak Ir. Bambang Setiawan &amp; Ibu Endang Sulastri</p>
+            <p class="jp-profile-origin editable">Pakualaman · Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="jp-section is-alt">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Rangkaian Acara · Pendopo Ndalem</p>
+          <h2 class="editable">Akad Nikah &amp; Upacara Panggih</h2>
+          <p class="editable">Busana nuansa putih gading, sogan lembut, atau batik klasik Jawa akan menambah kekhidmatan suasana.</p>
+        </div>
+
+        <div class="jp-events-grid">
+          <article class="jp-card jp-event-card">
+            <span class="jp-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qabul Paes Putih</h3>
+            <p class="jp-event-date editable">Sabtu, 06 Oktober 2029</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="editable jp-muted">Masjid Agung Gedhe Kauman, Yogyakarta</p>
+          </article>
+          <article class="jp-card jp-event-card">
+            <span class="jp-event-badge editable">Panggih</span>
+            <h3 class="editable">Upacara Adat Temu Manten</h3>
+            <p class="jp-event-date editable">Sabtu, 06 Oktober 2029</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="editable jp-muted">Pendopo Dalem Ngabean, Yogyakarta</p>
+          </article>
+          <article class="jp-card jp-event-card">
+            <span class="jp-event-badge editable">Resepsi</span>
+            <h3 class="editable">Daharan Ageng &amp; Silaturahmi</h3>
+            <p class="jp-event-date editable">Sabtu, 06 Oktober 2029</p>
+            <p class="editable">12.00 – 15.00 WIB</p>
+            <p class="editable jp-muted">Ndalem Ngabean Heritage Hall, Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="jp-section">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Lokasi Acara · Yogyakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Ndalem Ngabean Heritage Pendopo</p>
+        </div>
+
+        <div class="jp-card jp-map-card">
+          <div class="jp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Jawa Paes Putih Suci"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.8098,110.3596&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="jp-map-address editable">Jl. Ngadisuryan No. 6, Patehan, Kec. Kraton, Kota Yogyakarta, DIY 55133</p>
+          <a
+            class="jp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.8098,110.3596"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="jp-section is-alt">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Kisah Kami</p>
+          <h2 class="editable">Tumbuh dalam Kesederhanaan</h2>
+          <p class="editable">Dari perjumpaan teduh di Yogyakarta hingga niat suci membangun rumah tangga penuh keberkahan.</p>
+        </div>
+
+        <div class="jp-timeline">
+          <article class="jp-card jp-story-item">
+            <div class="jp-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Perjumpaan di Kotabaru</h3>
+              <p class="editable">Satu sore gerimis di perpustakaan tua membuka obrolan panjang tentang budaya, sastra, dan cita-cita.</p>
+            </div>
+          </article>
+          <article class="jp-card jp-story-item">
+            <div class="jp-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Lamaran &amp; Peningset</h3>
+              <p class="editable">Diiringi kehangatan keluarga besar dan wangi melati segar, kedua belah pihak sepakat menyatukan niat.</p>
+            </div>
+          </article>
+          <article class="jp-card jp-story-item">
+            <div class="jp-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Akad Nikah Paes Putih</h3>
+              <p class="editable">Mengucapkan janji suci dalam balutan putih gading yang melambangkan ketulusan hati.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="jp-section">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Galeri · Potret Klasik</p>
+          <h2 class="editable">Keanggunan Raka &amp; Sekar</h2>
+          <p class="editable">Nuansa gading hangat dan wibawa adat Jawa mengabadikan hari istimewa kami.</p>
+        </div>
+
+        <div class="jp-gallery-grid">
+          <div class="jp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Jawa Paes Putih Suci" /></div>
+          <div class="jp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Jawa Paes Putih Suci" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="jp-section is-alt">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="jp-gift-grid">
+          <article class="jp-gift-card">
+            <div class="jp-gift-seal" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1370 0154 2289 6</code>
+            <p class="editable jp-muted">a.n. Raka Prabawa</p>
+            <button type="button" class="jp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="jp-gift-card">
+            <div class="jp-gift-seal" aria-hidden="true">SA</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0374 8891 2045</code>
+            <p class="editable jp-muted">a.n. Sekar Ayuningtyas</p>
+            <button type="button" class="jp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="jp-section">
+      <div class="jp-inner jp-reveal">
+        <div class="jp-heading">
+          <p class="jp-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="jp-card jp-rsvp-wrap">
+          <div class="jp-rsvp-summary" id="jp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="jp-rsvp-form" class="jp-rsvp-form" novalidate>
+            <div class="jp-field">
+              <label for="jp-guest-input">Nama Lengkap</label>
+              <input id="jp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="jp-field-row">
+              <div class="jp-field">
+                <label for="jp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="jp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="jp-field">
+                <label for="jp-count-input">Jumlah Tamu</label>
+                <input id="jp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="jp-field">
+              <label for="jp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="jp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="jp-btn-primary jp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="jp-rsvp-list" class="jp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="jp-section jp-footer is-alt">
+      <div class="jp-inner jp-reveal">
+        <p class="jp-footer-title editable">Matur Nuwun Sanget</p>
+        <p class="jp-footer-text editable">Merupakan suatu kehormatan apabila Bapak/Ibu/Saudara/i berkenan hadir dan melantunkan doa restu bagi kedua mempelai.</p>
+        <a
+          class="jp-btn-primary"
+          href="https://wa.me/6281227006611?text=Assalamualaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20Pernikahan%20Raka%20%26%20Sekar"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="jp-footer-names editable">Raka &amp; Sekar</strong>
+        <p class="jp-footer-families editable">Keluarga Besar Hadi Prabawa &amp; Keluarga Besar Bambang Setiawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="jp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Gending Ladrang Paes Putih">
+    <span class="jp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="jp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="jp-lightbox" class="jp-lightbox">
+    <button type="button" id="jp-lightbox-close" class="jp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="jp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="jp-toast" class="jp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-10"></script>
+  <script src="editor.js?v=20261220-10"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
