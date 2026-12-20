@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e2430" />
+  <meta name="description" content="Undangan baralek adat Minangkabau Koto Gadang bernuansa biru malam (#1e2430) dan sulaman perak songket (#d8dee9) dengan ornamen Tikuluak Talakuang, gonjong perak berayun, peta lokasi, RSVP, dan amplop digital." />
+  <title>Minang Koto Gadang Perak · Undangan Baralek Adat Minangkabau</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-11" />
+</head>
+<body class="ms-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="ms-particles" class="ms-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ms-cover" class="ms-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ms-hangings" aria-hidden="true">
+      <div class="ms-hanging"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8dee9" stroke-width="1.6"/>
+      <path d="M40 28C32 42 20 48 16 54C26 56 34 52 40 44C46 52 54 56 64 54C60 48 48 42 40 28Z" fill="#2c3547" stroke="#d8dee9" stroke-width="1.4"/>
+      <polygon points="40,46 28,74 40,98 52,74" fill="#1e2430" stroke="#e5ebf4" stroke-width="1.4"/>
+      <polygon points="40,56 34,74 40,86 46,74" fill="#d8dee9" opacity="0.65"/>
+      <line x1="40" y1="98" x2="40" y2="146" stroke="#d8dee9" stroke-width="1.2"/>
+      <line x1="34" y1="100" x2="31" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <line x1="46" y1="100" x2="49" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="150" r="4" fill="#e5ebf4"/>
+    </svg></div>
+      <div class="ms-hanging is-right"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8dee9" stroke-width="1.6"/>
+      <path d="M40 28C32 42 20 48 16 54C26 56 34 52 40 44C46 52 54 56 64 54C60 48 48 42 40 28Z" fill="#2c3547" stroke="#d8dee9" stroke-width="1.4"/>
+      <polygon points="40,46 28,74 40,98 52,74" fill="#1e2430" stroke="#e5ebf4" stroke-width="1.4"/>
+      <polygon points="40,56 34,74 40,86 46,74" fill="#d8dee9" opacity="0.65"/>
+      <line x1="40" y1="98" x2="40" y2="146" stroke="#d8dee9" stroke-width="1.2"/>
+      <line x1="34" y1="100" x2="31" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <line x1="46" y1="100" x2="49" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="150" r="4" fill="#e5ebf4"/>
+    </svg></div>
+    </div>
+    <div class="ms-cover-card">
+      <div class="ms-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="25" stroke="#d8dee9" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <path d="M14 40C20 26 26 24 32 16C38 24 44 26 50 40C42 36 37 36 32 42C27 36 22 36 14 40Z" fill="rgba(216,222,233,0.18)" stroke="#f2f5fa" stroke-width="1.3"/>
+      <circle cx="32" cy="31" r="3.5" fill="#e5ebf4"/>
+      <path d="M22 46H42" stroke="#d8dee9" stroke-width="1.2"/>
+    </svg></div>
+      <p class="ms-cover-sub">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="ms-cover-kicker">Baralek Adat · Koto Gadang Perak</p>
+      <h2 class="ms-cover-names">Raziq &amp; Annisa</h2>
+      <p class="ms-cover-date">Sabtu, 18 Agustus 2029 · Bukittinggi, Sumbar</p>
+      <div class="ms-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ms-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ms-section ms-hero">
+      <div class="ms-hangings" aria-hidden="true">
+        <div class="ms-hanging"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8dee9" stroke-width="1.6"/>
+      <path d="M40 28C32 42 20 48 16 54C26 56 34 52 40 44C46 52 54 56 64 54C60 48 48 42 40 28Z" fill="#2c3547" stroke="#d8dee9" stroke-width="1.4"/>
+      <polygon points="40,46 28,74 40,98 52,74" fill="#1e2430" stroke="#e5ebf4" stroke-width="1.4"/>
+      <polygon points="40,56 34,74 40,86 46,74" fill="#d8dee9" opacity="0.65"/>
+      <line x1="40" y1="98" x2="40" y2="146" stroke="#d8dee9" stroke-width="1.2"/>
+      <line x1="34" y1="100" x2="31" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <line x1="46" y1="100" x2="49" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="150" r="4" fill="#e5ebf4"/>
+    </svg></div>
+        <div class="ms-hanging is-right"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#d8dee9" stroke-width="1.6"/>
+      <path d="M40 28C32 42 20 48 16 54C26 56 34 52 40 44C46 52 54 56 64 54C60 48 48 42 40 28Z" fill="#2c3547" stroke="#d8dee9" stroke-width="1.4"/>
+      <polygon points="40,46 28,74 40,98 52,74" fill="#1e2430" stroke="#e5ebf4" stroke-width="1.4"/>
+      <polygon points="40,56 34,74 40,86 46,74" fill="#d8dee9" opacity="0.65"/>
+      <line x1="40" y1="98" x2="40" y2="146" stroke="#d8dee9" stroke-width="1.2"/>
+      <line x1="34" y1="100" x2="31" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <line x1="46" y1="100" x2="49" y2="132" stroke="#d8dee9" stroke-width="0.9" opacity="0.75"/>
+      <circle cx="40" cy="150" r="4" fill="#e5ebf4"/>
+    </svg></div>
+      </div>
+      <div class="ms-inner ms-hero-panel">
+        <div class="ms-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="21" x2="84" y2="21" stroke="#d8dee9" stroke-width="1.2"/>
+      <line x1="156" y1="21" x2="224" y2="21" stroke="#d8dee9" stroke-width="1.2"/>
+      <path d="M92 27C102 18 112 15 120 7C128 15 138 18 148 27C136 24 128 26 120 33C112 26 104 24 92 27Z" fill="rgba(216,222,233,0.18)" stroke="#f2f5fa" stroke-width="1.2"/>
+      <circle cx="120" cy="21" r="3" fill="#e5ebf4"/>
+    </svg></div>
+        <div class="ms-hero-crest editable">Tikuluak Talakuang · Bordir Perak · Biru Malam</div>
+        <p class="ms-hero-eyebrow editable">Undangan Baralek Adat Minangkabau</p>
+        <h1 class="editable">Raziq &amp; Annisa</h1>
+        <p class="ms-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri dan memberikan doa restu pada pernikahan putra-putri kami.</p>
+        <p class="ms-hero-greet" id="ms-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ms-hero-date editable">Sabtu, 18 Agustus 2029 · Bukittinggi, Sumbar</div>
+
+        <div class="ms-countdown" data-countdown-date="2029-08-18T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ms-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ms-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ms-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ms-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ms-section is-alt">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-card ms-quote-box">
+          <p class="ms-quote-motif editable">QS. Ar-Rum : 21 · Adat Basandi Syarak</p>
+          <p class="ms-quote-arabic editable">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <p class="ms-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan hidup untukmu agar kamu merasa tenteram kepadanya, serta menjadikan di antaramu rasa kasih dan sayang.”</p>
+          <p class="ms-quote-source editable">Surah Ar-Rum Ayat 21 · Ranah Minang Koto Gadang</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ms-section">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Kaduo Mempelai · Anak Daro &amp; Marapulai</p>
+          <h2 class="editable">Dua Keluarga Satu Adat Mulia</h2>
+          <p class="editable">Dengan penuh kerendahan hati dan restu ninik mamak serta kedua keluarga besar, kami mengumumkan hari bahagia kami.</p>
+        </div>
+
+        <div class="ms-couple-grid">
+          <article class="ms-card ms-profile">
+            <div class="ms-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Minang Koto Gadang Perak" />
+            </div>
+            <p class="ms-profile-role editable">Marapulai · Mempelai Pria</p>
+            <h3 class="editable">Raziq Pratama Putra, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Darmawan Chaniago &amp; Ibu Hj. Ernawati Sikumbang</p>
+            <p class="ms-profile-origin editable">Koto Gadang · Agam, Sumatra Barat</p>
+          </article>
+
+          <article class="ms-card ms-profile">
+            <div class="ms-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Minang Koto Gadang Perak" />
+            </div>
+            <p class="ms-profile-role editable">Anak Daro · Mempelai Wanita</p>
+            <h3 class="editable">Annisa Putri Mahardika, S.Ked.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Hendra Piliang &amp; Ibu Hj. Rosmita Koto</p>
+            <p class="ms-profile-origin editable">Padang Panjang · Sumatra Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ms-section is-alt">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Rangkaian Baralek · Koto Gadang</p>
+          <h2 class="editable">Akad Nikah &amp; Resepsi Adat</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi kebahagiaan besar bagi keluarga kami. Busana bernuansa navy, perak, atau gading sangat dianjurkan.</p>
+        </div>
+
+        <div class="ms-events-grid">
+          <article class="ms-card ms-event-card">
+            <span class="ms-event-badge editable">Manjapuik Marapulai</span>
+            <h3 class="editable">Prosesi Adat Keluarga</h3>
+            <p class="ms-event-date editable">Sabtu, 18 Agustus 2029</p>
+            <p class="editable">07.30 – 08.30 WIB</p>
+            <p class="editable ms-muted">Rumah Gadang Koto Gadang, Agam</p>
+          </article>
+          <article class="ms-card ms-event-card">
+            <span class="ms-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qabul Suci</h3>
+            <p class="ms-event-date editable">Sabtu, 18 Agustus 2029</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable ms-muted">Masjid Jamik Koto Gadang, Bukittinggi</p>
+          </article>
+          <article class="ms-card ms-event-card">
+            <span class="ms-event-badge editable">Baralek Gadang</span>
+            <h3 class="editable">Resepsi Malam Songket Perak</h3>
+            <p class="ms-event-date editable">Sabtu, 18 Agustus 2029</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable ms-muted">Grand Ballroom Santika, Bukittinggi</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ms-section">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Lokasi Acara · Bukittinggi, Sumbar</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Balai Adat Koto Gadang &amp; Hotel Santika Bukittinggi</p>
+        </div>
+
+        <div class="ms-card ms-map-card">
+          <div class="ms-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Minang Koto Gadang Perak"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-0.3056,100.3692&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ms-map-address editable">Jl. Tuanku Nan Renceh No. 12, Guguk Panjang, Kota Bukittinggi, Sumatra Barat 26113</p>
+          <a
+            class="ms-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-0.3056,100.3692"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ms-section is-alt">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Jejak Langkah dari Ranah Minang</h2>
+          <p class="editable">Berawal dari pertemuan sederhana di sejuknya lembah Ngarai Sianok hingga ikrar suci bersama.</p>
+        </div>
+
+        <div class="ms-timeline">
+          <article class="ms-card ms-story-item">
+            <div class="ms-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan di Koto Gadang</h3>
+              <p class="editable">Di sela acara pameran sulaman perak dan songket tradisional, perkenalan hangat pertama kami terjalin.</p>
+            </div>
+          </article>
+          <article class="ms-card ms-story-item">
+            <div class="ms-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Maminang &amp; Batimbang Tando</h3>
+              <p class="editable">Rombongan keluarga besar bersua dengan penuh kehormatan untuk menyepakati ikatan adat dan janji suci.</p>
+            </div>
+          </article>
+          <article class="ms-card ms-story-item">
+            <div class="ms-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Baralek Gadang Biru Perak</h3>
+              <p class="editable">Melangkah bersama membina keluarga sakinah, mawaddah, warahmah berlandaskan adat basandi syarak.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ms-section">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Galeri · Pesona Songket Perak</p>
+          <h2 class="editable">Potret Bahagia Raziq &amp; Annisa</h2>
+          <p class="editable">Keanggunan sulaman benang perak dan nuansa biru malam mengabadikan kisah cinta kami.</p>
+        </div>
+
+        <div class="ms-gallery-grid">
+          <div class="ms-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Minang Koto Gadang Perak" /></div>
+          <div class="ms-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Minang Koto Gadang Perak" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ms-section is-alt">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Tando Kasiah · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i merupakan anugerah terindah. Tanda kasih digital dapat disampaikan melalui:</p>
+        </div>
+
+        <div class="ms-gift-grid">
+          <article class="ms-gift-card">
+            <div class="ms-gift-seal" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank Nagari / Mandiri</h3>
+            <code class="editable" data-copy-target>1110 0194 7721 6</code>
+            <p class="editable ms-muted">a.n. Raziq Pratama Putra</p>
+            <button type="button" class="ms-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ms-gift-card">
+            <div class="ms-gift-seal" aria-hidden="true">AP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>8200 3319 5402</code>
+            <p class="editable ms-muted">a.n. Annisa Putri Mahardika</p>
+            <button type="button" class="ms-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ms-section">
+      <div class="ms-inner ms-reveal">
+        <div class="ms-heading">
+          <p class="ms-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ms-card ms-rsvp-wrap">
+          <div class="ms-rsvp-summary" id="ms-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ms-rsvp-form" class="ms-rsvp-form" novalidate>
+            <div class="ms-field">
+              <label for="ms-guest-input">Nama Lengkap</label>
+              <input id="ms-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ms-field-row">
+              <div class="ms-field">
+                <label for="ms-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ms-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ms-field">
+                <label for="ms-count-input">Jumlah Tamu</label>
+                <input id="ms-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ms-field">
+              <label for="ms-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ms-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="ms-btn-primary ms-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ms-rsvp-list" class="ms-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ms-section ms-footer is-alt">
+      <div class="ms-inner ms-reveal">
+        <p class="ms-footer-title editable">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="ms-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="ms-btn-primary"
+          href="https://wa.me/6281267008811?text=Assalamualaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20Baralek%20Raziq%20%26%20Annisa"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ms-footer-names editable">Raziq &amp; Annisa</strong>
+        <p class="ms-footer-families editable">Keluarga Besar H. Darmawan Chaniago &amp; Keluarga Besar H. Hendra Piliang</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ms-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Saluang &amp; Seruling Minangkabau">
+    <span class="ms-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ms-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ms-lightbox" class="ms-lightbox">
+    <button type="button" id="ms-lightbox-close" class="ms-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ms-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ms-toast" class="ms-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-11"></script>
+  <script src="editor.js?v=20261220-11"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
