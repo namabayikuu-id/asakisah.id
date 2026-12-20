@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T00:01:46.573Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/sunda-priangan/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Obsidian Noir Gold\" (Luxury Indonesian heritage theme). Featuring authentic Hitam obsidian & foil emas berkilau, partikel debu emas mewah, rich color harmony of #0f0f12 and warm #e6c36a gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "groom.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/assets/template-packs/jawa-keraton/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Obsidian Noir Gold\" (Hitam obsidian & foil emas berkilau, partikel debu emas mewah), palette #0f0f12 with #e6c36a gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "bride.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/assets/template-packs/jawa-keraton/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Obsidian Noir Gold\" (Hitam obsidian & foil emas berkilau, partikel debu emas mewah), palette #0f0f12 with #e6c36a gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "gallery-1.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/assets/template-packs/jawa-keraton/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Obsidian Noir Gold\" (Hitam obsidian & foil emas berkilau, partikel debu emas mewah), couple standing gracefully in an ornate heritage venue with palette #0f0f12 and #e6c36a, cinematic warm lighting, NO text, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    },
+    "gallery-2.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/assets/template-packs/jawa-keraton/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Obsidian Noir Gold\" featuring authentic Hitam obsidian & foil emas berkilau, partikel debu emas mewah, decor details in #0f0f12 and #e6c36a tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    }
+  }
+}
