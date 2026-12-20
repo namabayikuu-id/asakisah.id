@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2b3a36" />
+  <meta name="description" content="Undangan pernikahan Islami Syari Minimalis bernuansa hijau sage gelap (#2b3a36) dan krem emas (#d6c39c) tanpa foto mempelai, menampilkan ilustrasi floral, arsitektur Islami, dan tipografi bersih." />
+  <title>Islami Syari Minimalis · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-22" />
+</head>
+<body class="ism-locked" data-theme-mode="dark" data-no-photo="true">
+  <!-- Floating Ambient Particles -->
+  <div id="ism-particles" class="ism-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ism-cover" class="ism-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ism-hangings" aria-hidden="true">
+      <div class="ism-hanging"><svg viewBox="0 0 80 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="40" stroke="#d6c39c" stroke-width="1.3"/>
+  <path d="M40 42 C32 54 32 72 40 84 C48 72 48 54 40 42 Z" fill="rgba(214,195,156,0.22)" stroke="#d6c39c" stroke-width="1.2"/>
+  <path d="M40 62 C26 62 20 74 24 88 C32 82 38 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <path d="M40 62 C54 62 60 74 56 88 C48 82 42 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <line x1="40" y1="84" x2="40" y2="148" stroke="#d6c39c" stroke-width="1.1"/>
+  <circle cx="40" cy="152" r="3.5" fill="#d6c39c"/>
+</svg></div>
+      <div class="ism-hanging is-right"><svg viewBox="0 0 80 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="40" stroke="#d6c39c" stroke-width="1.3"/>
+  <path d="M40 42 C32 54 32 72 40 84 C48 72 48 54 40 42 Z" fill="rgba(214,195,156,0.22)" stroke="#d6c39c" stroke-width="1.2"/>
+  <path d="M40 62 C26 62 20 74 24 88 C32 82 38 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <path d="M40 62 C54 62 60 74 56 88 C48 82 42 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <line x1="40" y1="84" x2="40" y2="148" stroke="#d6c39c" stroke-width="1.1"/>
+  <circle cx="40" cy="152" r="3.5" fill="#d6c39c"/>
+</svg></div>
+    </div>
+    <div class="ism-cover-card">
+      <div class="ism-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" fill="rgba(25,35,32,0.86)" stroke="#d6c39c" stroke-width="1.3"/>
+  <path d="M22 44 C22 28 32 16 32 16 C32 16 42 28 42 44" fill="none" stroke="#d6c39c" stroke-width="1.4"/>
+  <path d="M16 38 C24 38 28 32 32 24 C36 32 40 38 48 38" fill="none" stroke="#ede0c2" stroke-width="1.1" opacity="0.8"/>
+  <line x1="16" y1="45" x2="48" y2="45" stroke="#d6c39c" stroke-width="1.3"/>
+</svg></div>
+      <p class="ism-cover-sub is-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="ism-cover-kicker">Walimatul Ursy · Edisi Syari Tanpa Foto</p>
+      <h2 class="ism-cover-names">Ammar & Khansa</h2>
+      <p class="ism-cover-date">Ahad, 22 Oktober 2028 · Surakarta</p>
+      <div class="ism-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ism-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ism-section ism-hero">
+      <div class="ism-hangings" aria-hidden="true">
+        <div class="ism-hanging"><svg viewBox="0 0 80 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="40" stroke="#d6c39c" stroke-width="1.3"/>
+  <path d="M40 42 C32 54 32 72 40 84 C48 72 48 54 40 42 Z" fill="rgba(214,195,156,0.22)" stroke="#d6c39c" stroke-width="1.2"/>
+  <path d="M40 62 C26 62 20 74 24 88 C32 82 38 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <path d="M40 62 C54 62 60 74 56 88 C48 82 42 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <line x1="40" y1="84" x2="40" y2="148" stroke="#d6c39c" stroke-width="1.1"/>
+  <circle cx="40" cy="152" r="3.5" fill="#d6c39c"/>
+</svg></div>
+        <div class="ism-hanging is-right"><svg viewBox="0 0 80 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="40" stroke="#d6c39c" stroke-width="1.3"/>
+  <path d="M40 42 C32 54 32 72 40 84 C48 72 48 54 40 42 Z" fill="rgba(214,195,156,0.22)" stroke="#d6c39c" stroke-width="1.2"/>
+  <path d="M40 62 C26 62 20 74 24 88 C32 82 38 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <path d="M40 62 C54 62 60 74 56 88 C48 82 42 74 40 62 Z" fill="rgba(195,212,199,0.25)" stroke="#d6c39c" stroke-width="1"/>
+  <line x1="40" y1="84" x2="40" y2="148" stroke="#d6c39c" stroke-width="1.1"/>
+  <circle cx="40" cy="152" r="3.5" fill="#d6c39c"/>
+</svg></div>
+      </div>
+      <div class="ism-inner ism-hero-panel">
+        <div class="ism-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M24 30 Q68 18 104 28" stroke="#d6c39c" stroke-width="1.2" fill="none"/>
+  <path d="M216 30 Q172 18 136 28" stroke="#d6c39c" stroke-width="1.2" fill="none"/>
+  <path d="M110 34 C110 22 120 12 120 12 C120 12 130 22 130 34 Z" fill="rgba(214,195,156,0.2)" stroke="#d6c39c" stroke-width="1.3"/>
+  <circle cx="120" cy="24" r="2.5" fill="#fbf8f1"/>
+</svg></div>
+        <div class="ism-hero-crest is-arabic editable">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+        <p class="ism-hero-eyebrow editable">Undangan Pernikahan Syari Minimalis · Floral & Arsitektur</p>
+        <h1 class="editable">Ammar & Khansa</h1>
+        <p class="ism-hero-intro editable">Tanpa mengurangi rasa hormat, undangan ini dirancang dalam konsep syari minimalis tanpa foto mempelai. Kehadiran serta doa restu Anda adalah kehormatan terbesar bagi kami.</p>
+        <p class="ism-hero-greet" id="ism-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ism-hero-date editable">Ahad, 22 Oktober 2028 · Surakarta</div>
+
+        <div class="ism-countdown" data-countdown-date="2028-10-22T08:00:00+07:00" aria-label="Hitung mundur hari bahagia Ammar & Khansa">
+          <div class="ism-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ism-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ism-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ism-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ism-section is-alt">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-card ism-quote-box">
+          <p class="ism-quote-motif is-arabic editable">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا</p>
+          <p class="ism-quote-extra editable">QS. Ar-Rum · Ayat 21</p>
+          <p class="ism-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram di sisinya.”</p>
+          <p class="ism-quote-source editable">Ammar & Khansa · Solo 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="ism-section">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Ammar Ridhoillah & Khansa Mariam</h2>
+          <p class="editable">Atas izin Allah SWT dan doa restu kedua orang tua, kami mengundang Bapak/Ibu/Saudara/i untuk turut mendoakan keberkahan rumah tangga kami.</p>
+        </div>
+
+        <div class="ism-couple-grid">
+          <article class="ism-card ism-profile">
+            <div class="ism-portrait-frame ism-emblem-frame">
+              <svg viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Monogram Ammar Ridhoillah, S.H.">
+  <rect width="240" height="320" fill="#1e2a26"/>
+  <path d="M22 300 V120 C22 64 70 28 120 18 C170 28 218 64 218 120 V300 Z" fill="rgba(43,58,54,0.88)" stroke="#d6c39c" stroke-width="1.8"/>
+  <path d="M36 286 V126 C36 78 78 44 120 34 C162 44 204 78 204 126 V286 Z" fill="none" stroke="rgba(214,195,156,0.42)" stroke-width="1.1"/>
+  <circle cx="120" cy="146" r="46" fill="rgba(25,35,32,0.86)" stroke="#d6c39c" stroke-width="1.6"/>
+  <circle cx="120" cy="146" r="38" fill="none" stroke="rgba(237,224,194,0.35)" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="120" y="156" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-weight="600" fill="#ede0c2" letter-spacing="3">AR</text>
+  <path d="M76 232 C94 210 112 208 120 226 C128 208 146 210 164 232" stroke="#d6c39c" stroke-width="1.4" fill="none"/>
+  <path d="M62 246 C86 240 104 236 120 226 C136 236 154 240 178 246" stroke="#c8d6ca" stroke-width="1.2" fill="none"/>
+  <ellipse cx="90" cy="236" rx="8" ry="3.5" transform="rotate(-24 90 236)" fill="rgba(214,195,156,0.34)"/>
+  <ellipse cx="150" cy="236" rx="8" ry="3.5" transform="rotate(24 150 236)" fill="rgba(214,195,156,0.34)"/>
+  <circle cx="120" cy="86" r="4" fill="#d6c39c"/>
+  <line x1="120" y1="42" x2="120" y2="78" stroke="rgba(214,195,156,0.45)" stroke-width="1"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#d6c39c" letter-spacing="2.2">TANPA FOTO · SYARI</text>
+</svg>
+            </div>
+            <p class="ism-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Ammar Ridhoillah, S.H.</h3>
+            <p class="editable">Putra pertama dari Bpk. H. Abdullah Salim & Ibu Hj. Rahmah</p>
+            <p class="ism-profile-origin editable">Laweyan · Surakarta</p>
+          </article>
+
+          <article class="ism-card ism-profile">
+            <div class="ism-portrait-frame ism-emblem-frame">
+              <svg viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Monogram Khansa Mariam, S.Pd.I.">
+  <rect width="240" height="320" fill="#1e2a26"/>
+  <path d="M22 300 V120 C22 64 70 28 120 18 C170 28 218 64 218 120 V300 Z" fill="rgba(43,58,54,0.88)" stroke="#d6c39c" stroke-width="1.8"/>
+  <path d="M36 286 V126 C36 78 78 44 120 34 C162 44 204 78 204 126 V286 Z" fill="none" stroke="rgba(214,195,156,0.42)" stroke-width="1.1"/>
+  <circle cx="120" cy="146" r="46" fill="rgba(25,35,32,0.86)" stroke="#d6c39c" stroke-width="1.6"/>
+  <circle cx="120" cy="146" r="38" fill="none" stroke="rgba(237,224,194,0.35)" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="120" y="156" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="34" font-weight="600" fill="#ede0c2" letter-spacing="3">KM</text>
+  <path d="M76 232 C94 210 112 208 120 226 C128 208 146 210 164 232" stroke="#d6c39c" stroke-width="1.4" fill="none"/>
+  <path d="M62 246 C86 240 104 236 120 226 C136 236 154 240 178 246" stroke="#e2d2b0" stroke-width="1.2" fill="none"/>
+  <ellipse cx="90" cy="236" rx="8" ry="3.5" transform="rotate(-24 90 236)" fill="rgba(214,195,156,0.34)"/>
+  <ellipse cx="150" cy="236" rx="8" ry="3.5" transform="rotate(24 150 236)" fill="rgba(214,195,156,0.34)"/>
+  <circle cx="120" cy="86" r="4" fill="#d6c39c"/>
+  <line x1="120" y1="42" x2="120" y2="78" stroke="rgba(214,195,156,0.45)" stroke-width="1"/>
+  <text x="120" y="272" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#d6c39c" letter-spacing="2.2">TANPA FOTO · SYARI</text>
+</svg>
+            </div>
+            <p class="ism-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Khansa Mariam, S.Pd.I.</h3>
+            <p class="editable">Putri kedua dari Bpk. H. Hasan Basri & Ibu Hj. Aisyah</p>
+            <p class="ism-profile-origin editable">Banjarsari · Surakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ism-section is-alt">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Akad Nikah &amp; Walimatul Ursy</h2>
+          <p class="editable">Dress code: Busana muslim/muslimah syari dan rapi (area duduk ikhwan & akhwat terpisah).</p>
+        </div>
+
+        <div class="ism-events-grid">
+          <article class="ism-card ism-event-card">
+            <span class="ism-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="ism-event-date editable">Ahad, 22 Oktober 2028</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="editable ism-muted">Masjid Raya Sheikh Zayed Solo</p>
+          </article>
+          <article class="ism-card ism-event-card">
+            <span class="ism-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Walimatul Ursy Sesi 1</h3>
+            <p class="ism-event-date editable">Ahad, 22 Oktober 2028</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="editable ism-muted">Gedung Graha Sabha, Surakarta</p>
+          </article>
+          <article class="ism-card ism-event-card">
+            <span class="ism-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Walimatul Ursy Sesi 2</h3>
+            <p class="ism-event-date editable">Ahad, 22 Oktober 2028</p>
+            <p class="editable">13.00 – 14.30 WIB</p>
+            <p class="editable ism-muted">Gedung Graha Sabha, Surakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ism-section">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Lokasi Acara · Kota Surakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Masjid Raya Sheikh Zayed Solo</p>
+        </div>
+
+        <div class="ism-card ism-map-card">
+          <div class="ism-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Islami Syari Minimalis"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.5562,110.8286&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ism-map-address editable">Jl. Ahmad Yani No. 121, Gilingan, Kec. Banjarsari, Kota Surakarta, Jawa Tengah 57134</p>
+          <a
+            class="ism-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.5562,110.8286"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="ism-section is-alt">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Jejak Taaruf · Penuh Doa</p>
+          <h2 class="editable">Langkah Menuju Halal</h2>
+          <p class="editable">Segala pertemuan telah diatur Allah SWT dalam waktu dan ketenangan yang terbaik.</p>
+        </div>
+
+        <div class="ism-timeline">
+          <article class="ism-card ism-story-item">
+            <div class="ism-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Niat Baik & Taaruf</h3>
+              <p class="editable">Proses pengenalan yang terjaga melalui perantara ustadz dan kedua orang tua.</p>
+            </div>
+          </article>
+          <article class="ism-card ism-story-item">
+            <div class="ism-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Khitbah Penuh Keberkahan</h3>
+              <p class="editable">Doa bersama keluarga besar menyepakati tanggal menuju pernikahan.</p>
+            </div>
+          </article>
+          <article class="ism-card ism-story-item">
+            <div class="ism-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Walimatul Ursy</h3>
+              <p class="editable">Semoga Allah SWT senantiasa melimpahkan keberkahan atas rumah tangga kami.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ism-section">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Karya Ilustrasi Syari</p>
+          <h2 class="editable">Ilustrasi Arsitektur & Floral Syari</h2>
+          <p class="editable">Menjaga kesahajaan tanpa foto mempelai, digantikan karya ilustrasi floral & kubah Islami.</p>
+        </div>
+
+        <div class="ism-gallery-grid">
+          <figure class="ism-gallery-item ism-illustration-card">
+            <svg viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Arsitektur Kubah Islami">
+  <rect width="480" height="360" fill="#1b2623"/>
+  <rect x="18" y="18" width="444" height="324" rx="14" fill="none" stroke="rgba(214,195,156,0.36)" stroke-width="1.4"/>
+  <path d="M90 310 V176 C90 108 168 62 240 46 C312 62 390 108 390 176 V310 Z" fill="rgba(43,58,54,0.72)" stroke="#d6c39c" stroke-width="1.8"/>
+  <path d="M138 310 V192 C138 140 190 104 240 90 C290 104 342 140 342 192 V310 Z" fill="rgba(25,35,32,0.88)" stroke="rgba(237,224,194,0.55)" stroke-width="1.4"/>
+  <path d="M186 310 V218 C186 184 214 158 240 148 C266 158 294 184 294 218 V310 Z" fill="rgba(214,195,156,0.14)" stroke="#d6c39c" stroke-width="1.3"/>
+  <circle cx="240" cy="212" r="14" fill="rgba(237,224,194,0.28)" stroke="#ede0c2" stroke-width="1.1"/>
+  <line x1="240" y1="90" x2="240" y2="198" stroke="rgba(214,195,156,0.45)" stroke-width="1.1"/>
+  <path d="M44 268 C78 248 106 254 128 286" stroke="#c8d6ca" stroke-width="1.5" fill="none"/>
+  <path d="M436 268 C402 248 374 254 352 286" stroke="#c8d6ca" stroke-width="1.5" fill="none"/>
+  <text x="240" y="330" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" fill="#ede0c2" letter-spacing="2">KETENANGAN ARSITEKTUR ISLAMI</text>
+</svg>
+          </figure>
+          <figure class="ism-gallery-item ism-illustration-card">
+            <svg viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Floral Zaitun dan Melati Syari">
+  <rect width="480" height="360" fill="#1b2623"/>
+  <rect x="18" y="18" width="444" height="324" rx="14" fill="none" stroke="rgba(214,195,156,0.36)" stroke-width="1.4"/>
+  <circle cx="240" cy="172" r="98" fill="rgba(43,58,54,0.68)" stroke="#d6c39c" stroke-width="1.6"/>
+  <circle cx="240" cy="172" r="82" fill="none" stroke="rgba(237,224,194,0.42)" stroke-width="1.1" stroke-dasharray="4 5"/>
+  <path d="M168 214 C146 164 166 102 222 86" stroke="#c8d6ca" stroke-width="2" fill="none"/>
+  <path d="M312 214 C334 164 314 102 258 86" stroke="#c8d6ca" stroke-width="2" fill="none"/>
+  <ellipse cx="158" cy="162" rx="12" ry="5" transform="rotate(-38 158 162)" fill="rgba(200,214,202,0.4)"/>
+  <ellipse cx="176" cy="122" rx="12" ry="5" transform="rotate(-62 176 122)" fill="rgba(214,195,156,0.45)"/>
+  <ellipse cx="322" cy="162" rx="12" ry="5" transform="rotate(38 322 162)" fill="rgba(200,214,202,0.4)"/>
+  <ellipse cx="304" cy="122" rx="12" ry="5" transform="rotate(62 304 122)" fill="rgba(214,195,156,0.45)"/>
+  <text x="240" y="168" text-anchor="middle" font-family="Amiri, Georgia, serif" font-size="30" fill="#ede0c2">بَارَكَ اللهُ لَكُمَا</text>
+  <text x="240" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#d6c39c" letter-spacing="2.4">SAKINAH · MAWADDAH · WARAHMAH</text>
+  <text x="240" y="330" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="16" fill="#ede0c2" letter-spacing="2">DOA &amp; KEBERKAHAN</text>
+</svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ism-section is-alt">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda adalah karunia terbesar. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="ism-gift-grid">
+          <article class="ism-gift-card">
+            <div class="ism-gift-seal" aria-hidden="true"><span>AR</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7221 9043 1185</code>
+            <p class="editable ism-muted">a.n. Ammar Ridhoillah</p>
+            <button type="button" class="ism-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ism-gift-card">
+            <div class="ism-gift-seal" aria-hidden="true"><span>KM</span></div>
+            <h3 class="editable">Bank Muamalat</h3>
+            <code class="editable" data-copy-target>5120 7734 9002</code>
+            <p class="editable ism-muted">a.n. Khansa Mariam</p>
+            <button type="button" class="ism-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ism-section">
+      <div class="ism-inner ism-reveal">
+        <div class="ism-heading">
+          <p class="ism-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ism-card ism-rsvp-wrap">
+          <div class="ism-rsvp-summary" id="ism-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ism-rsvp-form" class="ism-rsvp-form" novalidate>
+            <div class="ism-field">
+              <label for="ism-guest-input">Nama Lengkap</label>
+              <input id="ism-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ism-field-row">
+              <div class="ism-field">
+                <label for="ism-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ism-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ism-field">
+                <label for="ism-count-input">Jumlah Tamu</label>
+                <input id="ism-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ism-field">
+              <label for="ism-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ism-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Ammar & Khansa..." required></textarea>
+            </div>
+            <button type="submit" class="ism-btn-primary ism-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ism-rsvp-list" class="ism-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ism-section ism-footer is-alt">
+      <div class="ism-inner ism-reveal">
+        <p class="ism-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="ism-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="ism-btn-primary"
+          href="https://wa.me/6281216072028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20walimatul%20ursy%20Ammar%20%26%20Khansa."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ism-footer-names editable">Ammar & Khansa</strong>
+        <p class="ism-footer-families editable">Keluarga Bpk. H. Abdullah Salim & Keluarga Bpk. H. Hasan Basri</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ism-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud &amp; Gambus Islami">
+    <span class="ism-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ism-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Ilustrasi</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ism-lightbox" class="ism-lightbox">
+    <button type="button" id="ism-lightbox-close" class="ism-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ism-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ism-toast" class="ism-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-22"></script>
+  <script src="editor.js?v=20261221-22"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

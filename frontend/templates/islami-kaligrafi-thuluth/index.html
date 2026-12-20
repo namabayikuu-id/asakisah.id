@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a2433" />
+  <meta name="description" content="Undangan pernikahan Islami Kaligrafi Thuluth bernuansa navy mihrab gelap (#1a2433) dan emas manuskrip (#e5c165) dengan bingkai ornamen klasik nan mewah." />
+  <title>Islami Kaligrafi Thuluth · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-22" />
+</head>
+<body class="ikt-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="ikt-particles" class="ikt-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ikt-cover" class="ikt-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ikt-hangings" aria-hidden="true">
+      <div class="ikt-hanging"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5c165" stroke-width="2"/>
+  <path d="M26 52 L40 30 L54 52 Z" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="24" y="52" width="32" height="50" rx="4" fill="#0e1520" stroke="#e5c165" stroke-width="1.6"/>
+  <path d="M32 94 V64 C32 58 40 54 40 54 C40 54 48 58 48 64 V94 Z" fill="rgba(247,223,150,0.40)" stroke="#f7df96" stroke-width="1.1"/>
+  <polygon points="40,120 26,102 54,102" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <line x1="40" y1="120" x2="40" y2="180" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="35" y="180" width="10" height="10" transform="rotate(45 40 185)" fill="#e5c165"/>
+</svg></div>
+      <div class="ikt-hanging is-right"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5c165" stroke-width="2"/>
+  <path d="M26 52 L40 30 L54 52 Z" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="24" y="52" width="32" height="50" rx="4" fill="#0e1520" stroke="#e5c165" stroke-width="1.6"/>
+  <path d="M32 94 V64 C32 58 40 54 40 54 C40 54 48 58 48 64 V94 Z" fill="rgba(247,223,150,0.40)" stroke="#f7df96" stroke-width="1.1"/>
+  <polygon points="40,120 26,102 54,102" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <line x1="40" y1="120" x2="40" y2="180" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="35" y="180" width="10" height="10" transform="rotate(45 40 185)" fill="#e5c165"/>
+</svg></div>
+    </div>
+    <div class="ikt-cover-card">
+      <div class="ikt-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" fill="rgba(14,21,32,0.88)" stroke="#e5c165" stroke-width="1.5"/>
+  <path d="M22 44 V30 C22 22 28 18 32 15 C36 18 42 22 42 30 V44 Z" fill="rgba(229,193,101,0.22)" stroke="#f7df96" stroke-width="1.3"/>
+  <circle cx="32" cy="30" r="3" fill="#fdf6e2"/>
+</svg></div>
+      <p class="ikt-cover-sub is-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="ikt-cover-kicker">Walimatul Ursy · Manuskrip Mihrab Navy</p>
+      <h2 class="ikt-cover-names">Bilal & Fatimah</h2>
+      <p class="ikt-cover-date">Sabtu, 11 November 2028 · Medan</p>
+      <div class="ikt-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ikt-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ikt-section ikt-hero">
+      <div class="ikt-hangings" aria-hidden="true">
+        <div class="ikt-hanging"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5c165" stroke-width="2"/>
+  <path d="M26 52 L40 30 L54 52 Z" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="24" y="52" width="32" height="50" rx="4" fill="#0e1520" stroke="#e5c165" stroke-width="1.6"/>
+  <path d="M32 94 V64 C32 58 40 54 40 54 C40 54 48 58 48 64 V94 Z" fill="rgba(247,223,150,0.40)" stroke="#f7df96" stroke-width="1.1"/>
+  <polygon points="40,120 26,102 54,102" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <line x1="40" y1="120" x2="40" y2="180" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="35" y="180" width="10" height="10" transform="rotate(45 40 185)" fill="#e5c165"/>
+</svg></div>
+        <div class="ikt-hanging is-right"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5c165" stroke-width="2"/>
+  <path d="M26 52 L40 30 L54 52 Z" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="24" y="52" width="32" height="50" rx="4" fill="#0e1520" stroke="#e5c165" stroke-width="1.6"/>
+  <path d="M32 94 V64 C32 58 40 54 40 54 C40 54 48 58 48 64 V94 Z" fill="rgba(247,223,150,0.40)" stroke="#f7df96" stroke-width="1.1"/>
+  <polygon points="40,120 26,102 54,102" fill="#1a2433" stroke="#e5c165" stroke-width="1.5"/>
+  <line x1="40" y1="120" x2="40" y2="180" stroke="#e5c165" stroke-width="1.5"/>
+  <rect x="35" y="180" width="10" height="10" transform="rotate(45 40 185)" fill="#e5c165"/>
+</svg></div>
+      </div>
+      <div class="ikt-inner ikt-hero-panel">
+        <div class="ikt-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M18 28 H94" stroke="#e5c165" stroke-width="1.3"/>
+  <path d="M146 28 H222" stroke="#e5c165" stroke-width="1.3"/>
+  <path d="M100 38 V22 C100 13 110 8 120 5 C130 8 140 13 140 22 V38" fill="rgba(229,193,101,0.16)" stroke="#e5c165" stroke-width="1.5"/>
+  <path d="M110 38 V26 C110 20 115 17 120 15 C125 17 130 20 130 26 V38" stroke="#f7df96" stroke-width="1.2"/>
+  <rect x="16" y="25" width="6" height="6" transform="rotate(45 19 28)" fill="#e5c165"/>
+  <rect x="218" y="25" width="6" height="6" transform="rotate(45 221 28)" fill="#e5c165"/>
+</svg></div>
+        <div class="ikt-hero-crest is-arabic editable">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+        <p class="ikt-hero-eyebrow editable">Undangan Pernikahan Islami · Kaligrafi Thuluth & Emas</p>
+        <h1 class="editable">Bilal & Fatimah</h1>
+        <p class="ikt-hero-intro editable">Atas izin dan karunia Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan serta mendoakan akad nikah dan walimatul ursy putra-putri kami.</p>
+        <p class="ikt-hero-greet" id="ikt-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ikt-hero-date editable">Sabtu, 11 November 2028 · Medan</div>
+
+        <div class="ikt-countdown" data-countdown-date="2028-11-11T08:30:00+07:00" aria-label="Hitung mundur hari bahagia Bilal & Fatimah">
+          <div class="ikt-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ikt-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ikt-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ikt-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ikt-section is-alt">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-card ikt-quote-box">
+          <p class="ikt-quote-motif is-arabic editable">وَأَنْكِحُوا الْأَيَامَىٰ مِنْكُمْ وَالصَّالِحِينَ مِنْ عِبَادِكُمْ وَإِمَائِكُمْ</p>
+          <p class="ikt-quote-extra editable">QS. An-Nur · Ayat 32</p>
+          <p class="ikt-quote-text editable">“Dan nikahkanlah orang-orang yang masih membujang di antara kamu, dan juga orang-orang yang layak dari hamba-hamba sahayamu. Jika mereka miskin, Allah akan memberi kemampuan dengan karunia-Nya.”</p>
+          <p class="ikt-quote-source editable">Bilal & Fatimah · Medan 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="ikt-section">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Bilal Al-Qarni & Fatimah Az-Zahra</h2>
+          <p class="editable">Atas izin Allah SWT dan doa restu kedua orang tua, kami mengundang Bapak/Ibu/Saudara/i untuk turut mendoakan keberkahan rumah tangga kami.</p>
+        </div>
+
+        <div class="ikt-couple-grid">
+          <article class="ikt-card ikt-profile">
+            <div class="ikt-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Islami Kaligrafi Thuluth" />
+            </div>
+            <p class="ikt-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bilal Al-Qarni, M.Pd.</h3>
+            <p class="editable">Putra pertama dari Bpk. H. Sulthan Malik & Ibu Hj. Wardah</p>
+            <p class="ikt-profile-origin editable">Medan Baru · Kota Medan</p>
+          </article>
+
+          <article class="ikt-card ikt-profile">
+            <div class="ikt-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Islami Kaligrafi Thuluth" />
+            </div>
+            <p class="ikt-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Fatimah Az-Zahra, S.Si.</h3>
+            <p class="editable">Putri kedua dari Bpk. H. Mustafa Kamal & Ibu Hj. Ruqayyah</p>
+            <p class="ikt-profile-origin editable">Medan Polonia · Kota Medan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ikt-section is-alt">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Akad Nikah &amp; Walimatul Ursy</h2>
+          <p class="editable">Dress code: Busana muslim/muslimah rapi bernuansa biru navy gelap, hitam elegan, atau aksen emas.</p>
+        </div>
+
+        <div class="ikt-events-grid">
+          <article class="ikt-card ikt-event-card">
+            <span class="ikt-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="ikt-event-date editable">Sabtu, 11 November 2028</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable ikt-muted">Masjid Raya Al-Mashun, Medan</p>
+          </article>
+          <article class="ikt-card ikt-event-card">
+            <span class="ikt-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Walimatul Ursy Sesi 1</h3>
+            <p class="ikt-event-date editable">Sabtu, 11 November 2028</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable ikt-muted">Selecta Royal Hall, Medan</p>
+          </article>
+          <article class="ikt-card ikt-event-card">
+            <span class="ikt-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Walimatul Ursy Sesi 2</h3>
+            <p class="ikt-event-date editable">Sabtu, 11 November 2028</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable ikt-muted">Selecta Royal Hall, Medan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ikt-section">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Lokasi Acara · Kota Medan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Masjid Raya Al-Mashun & Selecta Royal Hall</p>
+        </div>
+
+        <div class="ikt-card ikt-map-card">
+          <div class="ikt-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Islami Kaligrafi Thuluth"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=3.5752,98.6874&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ikt-map-address editable">Jl. Mahkamah No. 74C, Mesjid, Kec. Medan Kota, Kota Medan, Sumatera Utara 20212</p>
+          <a
+            class="ikt-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=3.5752,98.6874"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="ikt-section is-alt">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Jejak Taaruf · Penuh Doa</p>
+          <h2 class="editable">Langkah Menuju Halal</h2>
+          <p class="editable">Segala pertemuan telah diatur Allah SWT dalam waktu dan ketenangan yang terbaik.</p>
+        </div>
+
+        <div class="ikt-timeline">
+          <article class="ikt-card ikt-story-item">
+            <div class="ikt-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan di Majelis Ilmu</h3>
+              <p class="editable">Berawal dari kegiatan sosial dan kajian kaligrafi bersama komunitas di Medan.</p>
+            </div>
+          </article>
+          <article class="ikt-card ikt-story-item">
+            <div class="ikt-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Khitbah & Restu Orang Tua</h3>
+              <p class="editable">Pertemuan dua keluarga besar mempererat ukhuwah menuju ikatan pernikahan.</p>
+            </div>
+          </article>
+          <article class="ikt-card ikt-story-item">
+            <div class="ikt-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Walimatul Ursy</h3>
+              <p class="editable">Menempuh perjalanan baru dengan doa serta ridho Allah Subhanahu Wa Ta'ala.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ikt-section">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Manuskrip Navy & Cahaya Emas</h2>
+          <p class="editable">Bingkai kenangan sakral menuju hari pernikahan kami di Kota Medan.</p>
+        </div>
+
+        <div class="ikt-gallery-grid">
+          <div class="ikt-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Islami Kaligrafi Thuluth 1" /></div>
+          <div class="ikt-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Islami Kaligrafi Thuluth 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ikt-section is-alt">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda adalah karunia terbesar. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="ikt-gift-grid">
+          <article class="ikt-gift-card">
+            <div class="ikt-gift-seal" aria-hidden="true"><span>BQ</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7310 5842 9901</code>
+            <p class="editable ikt-muted">a.n. Bilal Al-Qarni</p>
+            <button type="button" class="ikt-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ikt-gift-card">
+            <div class="ikt-gift-seal" aria-hidden="true"><span>FZ</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1050 0921 3348 2</code>
+            <p class="editable ikt-muted">a.n. Fatimah Az-Zahra</p>
+            <button type="button" class="ikt-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ikt-section">
+      <div class="ikt-inner ikt-reveal">
+        <div class="ikt-heading">
+          <p class="ikt-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ikt-card ikt-rsvp-wrap">
+          <div class="ikt-rsvp-summary" id="ikt-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ikt-rsvp-form" class="ikt-rsvp-form" novalidate>
+            <div class="ikt-field">
+              <label for="ikt-guest-input">Nama Lengkap</label>
+              <input id="ikt-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ikt-field-row">
+              <div class="ikt-field">
+                <label for="ikt-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ikt-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ikt-field">
+                <label for="ikt-count-input">Jumlah Tamu</label>
+                <input id="ikt-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ikt-field">
+              <label for="ikt-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ikt-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Bilal & Fatimah..." required></textarea>
+            </div>
+            <button type="submit" class="ikt-btn-primary ikt-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ikt-rsvp-list" class="ikt-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ikt-section ikt-footer is-alt">
+      <div class="ikt-inner ikt-reveal">
+        <p class="ikt-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="ikt-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="ikt-btn-primary"
+          href="https://wa.me/6281216072028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20walimatul%20ursy%20Bilal%20%26%20Fatimah."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ikt-footer-names editable">Bilal & Fatimah</strong>
+        <p class="ikt-footer-families editable">Keluarga Bpk. H. Sulthan Malik & Keluarga Bpk. H. Mustafa Kamal</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ikt-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud &amp; Gambus Islami">
+    <span class="ikt-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ikt-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ikt-lightbox" class="ikt-lightbox">
+    <button type="button" id="ikt-lightbox-close" class="ikt-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ikt-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ikt-toast" class="ikt-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-22"></script>
+  <script src="editor.js?v=20261221-22"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
