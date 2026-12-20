@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "policy": {
+    "auto_merge_enabled": true,
+    "merge_method": "merge",
+    "require_pre_batch_checkpoint": true,
+    "block_duplicate_open_pr": true
+  },
+  "updated_at": "2026-12-20T01:44:00.000Z",
+  "checkpoints": [
+    {
+      "checkpoint_id": "pre-batch-4",
+      "batch_number": 4,
+      "tag": "checkpoint/pre-batch-4",
+      "base_commit": "5797f56d91bed947ba0e339fe67eccb636074659",
+      "base_commit_short": "5797f56",
+      "queue_done_before": 19,
+      "queue_total": 200,
+      "planned_slugs": [
+        "cirebon-mega",
+        "melayu-riau",
+        "luxury-noir-gold",
+        "betawi-ondel",
+        "sumba-ikat",
+        "papua-cenderawasih"
+      ],
+      "note": "Checkpoint historis sebelum Batch 4 (19/200) — PR #5 merged ke main",
+      "status": "merged",
+      "tag_pushed": true,
+      "pr_number": 5,
+      "pr_url": "https://github.com/namabayikuu-id/asakisah.id/pull/5",
+      "merge_commit": "1ee807c2aaa5ffd64c3a8d9351a2b3a096026df5",
+      "created_at": "2026-12-19T20:01:43.852Z",
+      "merged_at": "2026-12-20T01:36:44.000Z",
+      "rollback_commands": {
+        "safe_revert_after_merge": "git checkout main && git pull && git revert -m 1 1ee807c2aaa5ffd64c3a8d9351a2b3a096026df5 && git push origin main",
+        "hard_reset_to_checkpoint": "git fetch origin --tags && git checkout main && git reset --hard checkpoint/pre-batch-4"
+      }
+    },
+    {
+      "checkpoint_id": "pre-batch-5",
+      "batch_number": 5,
+      "tag": "checkpoint/pre-batch-5",
+      "base_commit": "1ee807c2aaa5ffd64c3a8d9351a2b3a096026df5",
+      "base_commit_short": "1ee807c",
+      "queue_done_before": 25,
+      "queue_total": 200,
+      "planned_slugs": [
+        "minahasa-waruga",
+        "maluku-nona",
+        "dayak-kenyah",
+        "batak-karo",
+        "mandailing-bulang",
+        "nias-hombo"
+      ],
+      "note": "Checkpoint sebelum Batch 5 (25/200, planned: minahasa-waruga, maluku-nona, dayak-kenyah, batak-karo, mandailing-bulang, nias-hombo)",
+      "status": "ready",
+      "tag_pushed": true,
+      "pr_number": null,
+      "pr_url": null,
+      "merge_commit": null,
+      "created_at": "2026-12-20T01:44:00.000Z",
+      "merged_at": null,
+      "rollback_commands": {
+        "safe_revert_after_merge": "git checkout main && git pull && git revert -m 1 <MERGE_COMMIT_SHA> && git push origin main",
+        "hard_reset_to_checkpoint": "git fetch origin --tags && git checkout main && git reset --hard checkpoint/pre-batch-5"
+      }
+    }
+  ]
+}
