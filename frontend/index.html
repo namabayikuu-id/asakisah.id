@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111827" />
   <title>Orvia Invitation · Platform Undangan Digital</title>
-  <link rel="stylesheet" href="styles.css?v=20261219-01" />
+  <link rel="stylesheet" href="styles.css?v=20261221-01" />
 </head>
 <body>
   <main id="login-view" class="login-layout">
@@ -48,22 +48,32 @@
 
   <main id="dashboard-view" class="dashboard hidden">
     <aside class="sidebar">
-      <div class="logo"><span class="mark">O</span> <span id="dashboard-label">Orvia Invitation</span></div>
-      <nav id="master-nav" class="hidden">
-        <a class="active" href="#master-overview" data-view="master-overview">Overview</a>
-        <a href="#users" data-view="users" data-permission="users.view">User management</a>
-        <a href="#roles" data-view="roles" data-permission="roles.view">Roles &amp; permissions</a>
-        <a href="#sellers" data-view="sellers" data-permission="sellers.view">Seller management</a>
-        <a href="#master-leads" data-view="master-leads" data-permission="sellers.view">Leads &amp; Landing Page</a>
-        <a href="#templates" data-view="templates" data-permission="templates.view">Template management</a>
-        <a href="#master-assets" data-view="master-assets" data-permission="templates.view">Audit Foto AI <span id="nav-asset-badge" class="nav-pill-badge hidden">0</span></a>
-      </nav>
-      <nav id="seller-nav" class="hidden">
-        <a class="active" href="#seller-overview" data-view="seller-overview">Ringkasan</a>
-        <a href="#clients" data-view="clients">Manajemen klien</a>
-      </nav>
-      <button id="open-change-password" class="switch-dashboard" type="button" style="margin-top:auto">Ganti Password</button>
-      <button id="logout-button" class="logout" style="margin-top:.55rem">Keluar</button>
+      <div class="sidebar-head">
+        <div class="logo"><span class="mark">O</span> <span id="dashboard-label">Orvia Invitation</span></div>
+        <button type="button" id="sidebar-mobile-toggle" class="sidebar-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+      <div id="sidebar-drawer" class="sidebar-drawer">
+        <nav id="master-nav" class="hidden">
+          <a class="active" href="#master-overview" data-view="master-overview">Overview</a>
+          <a href="#users" data-view="users" data-permission="users.view">User management</a>
+          <a href="#roles" data-view="roles" data-permission="roles.view">Roles &amp; permissions</a>
+          <a href="#sellers" data-view="sellers" data-permission="sellers.view">Seller management</a>
+          <a href="#master-leads" data-view="master-leads" data-permission="sellers.view">Leads &amp; Landing Page</a>
+          <a href="#templates" data-view="templates" data-permission="templates.view">Template management</a>
+          <a href="#master-assets" data-view="master-assets" data-permission="templates.view">Audit Foto AI <span id="nav-asset-badge" class="nav-pill-badge hidden">0</span></a>
+        </nav>
+        <nav id="seller-nav" class="hidden">
+          <a class="active" href="#seller-overview" data-view="seller-overview">Ringkasan</a>
+          <a href="#clients" data-view="clients">Manajemen klien</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="open-change-password" class="switch-dashboard" type="button">Ganti Password</button>
+          <button id="logout-button" class="logout" type="button">Keluar</button>
+        </div>
+      </div>
     </aside>
 
     <section class="content">
@@ -260,6 +270,26 @@
       </form>
     </div>
   </div>
-  <script src="app.js?v=20261219-01"></script>
+  <script src="app.js?v=20261221-01"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById('sidebar-mobile-toggle');
+      const drawer = document.getElementById('sidebar-drawer');
+      if (!btn || !drawer) return;
+      const closeDrawer = () => {
+        drawer.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      };
+      btn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+      drawer.addEventListener('click', (e) => {
+        if (e.target.closest('a[data-view]') || e.target.closest('.sidebar-footer button')) {
+          closeDrawer();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
