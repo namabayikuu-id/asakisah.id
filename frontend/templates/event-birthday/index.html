@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e1833" />
+  <meta name="description" content="Undangan ulang tahun &amp; gala dinner mewah bernuansa midnight indigo (#1e1833) dan kilau emas (#f5c663) dengan ornamen art-deco berkilau, galeri, peta, amplop digital, dan RSVP." />
+  <title>Sweet Celebration Gala · Undangan Ulang Tahun & Gala Dinner</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-17" />
+</head>
+<body class="eb-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="eb-particles" class="eb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="eb-cover" class="eb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="eb-hangings" aria-hidden="true">
+      <div class="eb-hanging"><svg viewBox="0 0 90 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="0" x2="22" y2="76" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.72"/>
+  <line x1="45" y1="0" x2="45" y2="118" stroke="#f5c663" stroke-width="1.3" stroke-opacity="0.82"/>
+  <line x1="68" y1="0" x2="68" y2="62" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.7"/>
+  <path d="M16 82 L22 72 L28 82 L22 92 Z" fill="#ffe29a" fill-opacity="0.9"/>
+  <circle cx="45" cy="126" r="8" fill="rgba(245,198,99,0.22)" stroke="#f5c663" stroke-width="1.4"/>
+  <circle cx="45" cy="126" r="3.5" fill="#fff1c4"/>
+  <path d="M62 68 L68 58 L74 68 L68 78 Z" fill="#f5c663" fill-opacity="0.85"/>
+  <circle cx="45" cy="154" r="2.5" fill="#f5c663" fill-opacity="0.65"/>
+  <circle cx="22" cy="108" r="2" fill="#ffe9ad" fill-opacity="0.6"/>
+</svg></div>
+      <div class="eb-hanging is-right"><svg viewBox="0 0 90 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="0" x2="22" y2="76" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.72"/>
+  <line x1="45" y1="0" x2="45" y2="118" stroke="#f5c663" stroke-width="1.3" stroke-opacity="0.82"/>
+  <line x1="68" y1="0" x2="68" y2="62" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.7"/>
+  <path d="M16 82 L22 72 L28 82 L22 92 Z" fill="#ffe29a" fill-opacity="0.9"/>
+  <circle cx="45" cy="126" r="8" fill="rgba(245,198,99,0.22)" stroke="#f5c663" stroke-width="1.4"/>
+  <circle cx="45" cy="126" r="3.5" fill="#fff1c4"/>
+  <path d="M62 68 L68 58 L74 68 L68 78 Z" fill="#f5c663" fill-opacity="0.85"/>
+  <circle cx="45" cy="154" r="2.5" fill="#f5c663" fill-opacity="0.65"/>
+  <circle cx="22" cy="108" r="2" fill="#ffe9ad" fill-opacity="0.6"/>
+</svg></div>
+    </div>
+    <div class="eb-cover-card">
+      <div class="eb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="32,6 56,20 56,44 32,58 8,44 8,20" fill="rgba(245,198,99,0.12)" stroke="#f5c663" stroke-width="1.4"/>
+  <polygon points="32,14 48,23 48,41 32,50 16,41 16,23" stroke="#ffe49e" stroke-width="0.9" stroke-opacity="0.7"/>
+  <path d="M32 20 L35 29 L44 32 L35 35 L32 44 L29 35 L20 32 L29 29 Z" fill="#f5c663" fill-opacity="0.92"/>
+</svg></div>
+      <p class="eb-cover-sub">A Golden Evening To Remember</p>
+      <p class="eb-cover-kicker">Birthday Celebration · Black Tie Gala Dinner</p>
+      <h2 class="eb-cover-names">Aurelia Kirana</h2>
+      <p class="eb-cover-date">Sabtu, 23 Oktober 2027 · The Velvet Ballroom, SCBD Jakarta</p>
+      <div class="eb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="eb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="eb-section eb-hero">
+      <div class="eb-hangings" aria-hidden="true">
+        <div class="eb-hanging"><svg viewBox="0 0 90 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="0" x2="22" y2="76" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.72"/>
+  <line x1="45" y1="0" x2="45" y2="118" stroke="#f5c663" stroke-width="1.3" stroke-opacity="0.82"/>
+  <line x1="68" y1="0" x2="68" y2="62" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.7"/>
+  <path d="M16 82 L22 72 L28 82 L22 92 Z" fill="#ffe29a" fill-opacity="0.9"/>
+  <circle cx="45" cy="126" r="8" fill="rgba(245,198,99,0.22)" stroke="#f5c663" stroke-width="1.4"/>
+  <circle cx="45" cy="126" r="3.5" fill="#fff1c4"/>
+  <path d="M62 68 L68 58 L74 68 L68 78 Z" fill="#f5c663" fill-opacity="0.85"/>
+  <circle cx="45" cy="154" r="2.5" fill="#f5c663" fill-opacity="0.65"/>
+  <circle cx="22" cy="108" r="2" fill="#ffe9ad" fill-opacity="0.6"/>
+</svg></div>
+        <div class="eb-hanging is-right"><svg viewBox="0 0 90 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="22" y1="0" x2="22" y2="76" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.72"/>
+  <line x1="45" y1="0" x2="45" y2="118" stroke="#f5c663" stroke-width="1.3" stroke-opacity="0.82"/>
+  <line x1="68" y1="0" x2="68" y2="62" stroke="#f5c663" stroke-width="1.1" stroke-opacity="0.7"/>
+  <path d="M16 82 L22 72 L28 82 L22 92 Z" fill="#ffe29a" fill-opacity="0.9"/>
+  <circle cx="45" cy="126" r="8" fill="rgba(245,198,99,0.22)" stroke="#f5c663" stroke-width="1.4"/>
+  <circle cx="45" cy="126" r="3.5" fill="#fff1c4"/>
+  <path d="M62 68 L68 58 L74 68 L68 78 Z" fill="#f5c663" fill-opacity="0.85"/>
+  <circle cx="45" cy="154" r="2.5" fill="#f5c663" fill-opacity="0.65"/>
+  <circle cx="22" cy="108" r="2" fill="#ffe9ad" fill-opacity="0.6"/>
+</svg></div>
+      </div>
+      <div class="eb-inner eb-hero-panel">
+        <div class="eb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M18 21 H96" stroke="#f5c663" stroke-width="1.2" stroke-opacity="0.75"/>
+  <path d="M144 21 H222" stroke="#f5c663" stroke-width="1.2" stroke-opacity="0.75"/>
+  <path d="M120 11 L130 21 L120 31 L110 21 Z" fill="rgba(245,198,99,0.25)" stroke="#f5c663" stroke-width="1.4"/>
+  <circle cx="120" cy="21" r="3" fill="#fff0c1"/>
+  <circle cx="96" cy="21" r="2.2" fill="#f5c663"/>
+  <circle cx="144" cy="21" r="2.2" fill="#f5c663"/>
+</svg></div>
+        <div class="eb-hero-crest editable">Sweet 25th Celebration · Gala Dinner & Toast</div>
+        <p class="eb-hero-eyebrow editable">You Are Cordially Invited To Celebrate</p>
+        <h1 class="editable">Aurelia’s Golden Gala</h1>
+        <p class="eb-hero-intro editable">Mari berkumpul dalam malam penuh kilau emas, musik akustik hangat, santap malam istimewa, serta tawa sahabat terbaik merayakan babak baru yang gemilang.</p>
+        <p class="eb-hero-greet" id="eb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="eb-hero-date editable">Sabtu, 23 Oktober 2027 · The Velvet Ballroom, SCBD Jakarta</div>
+
+        <div class="eb-countdown" data-countdown-date="2027-10-23T19:00:00+07:00" aria-label="Hitung mundur Sweet Celebration Gala">
+          <div class="eb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="eb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="eb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="eb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="eb-section is-alt">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-card eb-quote-box">
+          <p class="eb-quote-motif editable">Cheers To A Golden Chapter</p>
+          <p class="eb-quote-extra editable">Celebrate Every Sparkling Moment</p>
+          <p class="eb-quote-text editable">“Waktu terbaik dalam hidup adalah saat kita bersulang dikelilingi orang-orang yang membawa cahaya, tawa tulus, dan kenangan yang tak pernah pudar.”</p>
+          <p class="eb-quote-source editable">Aurelia Kirana · Jakarta 2027</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="eb-section">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Hosted With Joy</p>
+          <h2 class="editable">Sang Bintang & Tuan Rumah</h2>
+          <p class="editable">Sebuah perayaan intim bersama keluarga terdekat dan para sahabat yang selalu menemani langkah.</p>
+        </div>
+
+        <div class="eb-couple-grid">
+          <article class="eb-card eb-profile">
+            <div class="eb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Aurelia Sweet Celebration Gala" />
+            </div>
+            <p class="eb-profile-role editable">The Celebrant</p>
+            <h3 class="editable">Aurelia Kirana, S.Ds.</h3>
+            <p class="editable">Creative Director & Pecinta Seni Klasik Modern</p>
+            <p class="eb-profile-origin editable">Kemang · Jakarta Selatan</p>
+          </article>
+
+          <article class="eb-card eb-profile">
+            <div class="eb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Rendra Sweet Celebration Gala" />
+            </div>
+            <p class="eb-profile-role editable">Co-Host Gala</p>
+            <h3 class="editable">Rendra Wijaya, M.B.A.</h3>
+            <p class="editable">Sahabat sekaligus Ketua Penyelenggara Malam Gala</p>
+            <p class="eb-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="eb-section is-alt">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Evening Rundown</p>
+          <h2 class="editable">Malam Gala & Perayaan</h2>
+          <p class="editable">Dress code: Black Tie / Cocktail Attire bernuansa midnight indigo, hitam elegan, atau champagne gold.</p>
+        </div>
+
+        <div class="eb-events-grid">
+          <article class="eb-card eb-event-card">
+            <span class="eb-event-badge editable">Reception</span>
+            <h3 class="editable">Welcome Drink & Red Carpet</h3>
+            <p class="eb-event-date editable">Sabtu, 23 Oktober 2027</p>
+            <p class="editable">18.30 – 19.30 WIB</p>
+            <p class="editable eb-muted">Foyer Galeri Lantai 5, The Velvet Ballroom</p>
+          </article>
+          <article class="eb-card eb-event-card">
+            <span class="eb-event-badge editable">Gala Dinner</span>
+            <h3 class="editable">Fine Dining & Cake Toast</h3>
+            <p class="eb-event-date editable">Sabtu, 23 Oktober 2027</p>
+            <p class="editable">19.30 – 21.15 WIB</p>
+            <p class="editable eb-muted">Grand Ballroom SCBD, Jakarta</p>
+          </article>
+          <article class="eb-card eb-event-card">
+            <span class="eb-event-badge editable">Soirée</span>
+            <h3 class="editable">Live Jazz & After Party</h3>
+            <p class="eb-event-date editable">Sabtu, 23 Oktober 2027</p>
+            <p class="editable">21.15 – 23.00 WIB</p>
+            <p class="editable eb-muted">Skyline Terrace SCBD, Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="eb-section">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Venue & Directions · Jakarta</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">The Velvet Ballroom, District 8 SCBD Jakarta</p>
+        </div>
+
+        <div class="eb-card eb-map-card">
+          <div class="eb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sweet Celebration Gala"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2286,106.8091&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="eb-map-address editable">Jl. Jend. Sudirman Kav. 52-53, SCBD, Senayan, Jakarta Selatan 12190</p>
+          <a
+            class="eb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2286,106.8091"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="eb-section is-alt">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Highlights & Memories</p>
+          <h2 class="editable">Babak Berkilau Perjalanan</h2>
+          <p class="editable">Tiga tonggak cerita yang menjadikan perayaan ulang tahun ke-25 ini terasa semakin berarti.</p>
+        </div>
+
+        <div class="eb-timeline">
+          <article class="eb-card eb-story-item">
+            <div class="eb-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Lulus & Mimpi Pertama</h3>
+              <p class="editable">Menamatkan pendidikan desain dengan penuh semangat dan memulai karya mandiri di Jakarta.</p>
+            </div>
+          </article>
+          <article class="eb-card eb-story-item">
+            <div class="eb-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Studio Kreatif Terwujud</h3>
+              <p class="editable">Membangun tim penuh dedikasi dan merayakan kolaborasi bersama sahabat lintas kota.</p>
+            </div>
+          </article>
+          <article class="eb-card eb-story-item">
+            <div class="eb-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Golden Quarter Century</h3>
+              <p class="editable">Saatnya berterima kasih dan merayakan kebersamaan dalam satu malam yang elegan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="eb-section">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Editorial Moments</p>
+          <h2 class="editable">Kilas Balik Kenangan</h2>
+          <p class="editable">Potret hangat penuh tawa menjelang malam puncak perayaan Sweet Celebration Gala.</p>
+        </div>
+
+        <div class="eb-gallery-grid">
+          <div class="eb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Momen Gala Sweet Celebration" /></div>
+          <div class="eb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Potret Malam Perayaan Sweet Celebration Gala" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="eb-section is-alt">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Digital Gift</p>
+          <h2 class="editable">Kado & Tanda Kasih</h2>
+          <p class="editable">Kehadiran Anda sudah menjadi hadiah paling istimewa. Apabila berkenan berbagi tanda kasih secara digital:</p>
+        </div>
+
+        <div class="eb-gift-grid">
+          <article class="eb-gift-card">
+            <div class="eb-gift-seal" aria-hidden="true"><span>AK</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5271 0094 8832</code>
+            <p class="editable eb-muted">a.n. Aurelia Kirana</p>
+            <button type="button" class="eb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="eb-gift-card">
+            <div class="eb-gift-seal" aria-hidden="true"><span>RW</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0981 5520 1</code>
+            <p class="editable eb-muted">a.n. Rendra Wijaya</p>
+            <button type="button" class="eb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="eb-section">
+      <div class="eb-inner eb-reveal">
+        <div class="eb-heading">
+          <p class="eb-eyebrow editable">Guestlist & Wishes</p>
+          <h2 class="editable">Ucapan & Konfirmasi RSVP</h2>
+          <p class="editable">Mohon konfirmasi kehadiran Anda agar kami dapat menyiapkan meja dan sajian terbaik.</p>
+        </div>
+
+        <div class="eb-card eb-rsvp-wrap">
+          <div class="eb-rsvp-summary" id="eb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="eb-rsvp-form" class="eb-rsvp-form" novalidate>
+            <div class="eb-field">
+              <label for="eb-guest-input">Nama Lengkap</label>
+              <input id="eb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="eb-field-row">
+              <div class="eb-field">
+                <label for="eb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="eb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="eb-field">
+                <label for="eb-count-input">Jumlah Tamu</label>
+                <input id="eb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="eb-field">
+              <label for="eb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="eb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis ucapan ulang tahun terbaik untuk Aurelia..." required></textarea>
+            </div>
+            <button type="submit" class="eb-btn-primary eb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="eb-rsvp-list" class="eb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="eb-section eb-footer is-alt">
+      <div class="eb-inner eb-reveal">
+        <p class="eb-footer-title editable">See You On The Dance Floor</p>
+        <p class="eb-footer-text editable">Merupakan kebahagiaan luar biasa dapat berbagi malam istimewa ini bersama Anda. Mari abadikan kenangan emas tak terlupakan.</p>
+        <a
+          class="eb-btn-primary"
+          href="https://wa.me/6281223344563?text=Halo%2C%20saya%20RSVP%20hadir%20di%20Sweet%20Celebration%20Gala%20Aurelia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="eb-footer-names editable">Aurelia’s Golden Gala</strong>
+        <p class="eb-footer-families editable">Hosted by Aurelia Kirana & Friends · Jakarta 2027</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="eb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Midnight Gala Piano Soirée">
+    <span class="eb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="eb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Host</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kado</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="eb-lightbox" class="eb-lightbox">
+    <button type="button" id="eb-lightbox-close" class="eb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="eb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="eb-toast" class="eb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-17"></script>
+  <script src="editor.js?v=20261220-17"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

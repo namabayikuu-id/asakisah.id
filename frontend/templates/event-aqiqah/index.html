@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f2f7fb" />
+  <meta name="description" content="Undangan Tasyakuran Aqiqah lembut bernuansa putih awan (#f2f7fb) dan biru langit pastel (#4b7ea8) dengan awan melayang, bintang kecil, galeri, peta lokasi, dan RSVP." />
+  <title>Aqiqah Baby Cloud Pastel · Undangan Tasyakuran Aqiqah</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-17" />
+</head>
+<body class="ea-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="ea-particles" class="ea-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ea-cover" class="ea-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ea-hangings" aria-hidden="true">
+      <div class="ea-hanging"><svg viewBox="0 0 96 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="0" x2="28" y2="54" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+  <line x1="68" y1="0" x2="68" y2="82" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+  <path d="M12 64 Q12 52 24 52 Q29 41 42 44 Q52 46 53 56 Q62 56 62 66 Q62 74 52 74 H20 Q12 74 12 64 Z" fill="#ffffff" stroke="#8db7d8" stroke-width="1.4"/>
+  <polygon points="68,84 70.5,91 78,91 72,95.5 74,102.5 68,98 62,102.5 64,95.5 58,91 65.5,91" fill="#8bb9df" fill-opacity="0.88"/>
+  <circle cx="44" cy="116" r="3" fill="#b7d5ee"/>
+  <circle cx="24" cy="96" r="2.4" fill="#6f9ec4" fill-opacity="0.6"/>
+</svg></div>
+      <div class="ea-hanging is-right"><svg viewBox="0 0 96 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="0" x2="28" y2="54" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+  <line x1="68" y1="0" x2="68" y2="82" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+  <path d="M12 64 Q12 52 24 52 Q29 41 42 44 Q52 46 53 56 Q62 56 62 66 Q62 74 52 74 H20 Q12 74 12 64 Z" fill="#ffffff" stroke="#8db7d8" stroke-width="1.4"/>
+  <polygon points="68,84 70.5,91 78,91 72,95.5 74,102.5 68,98 62,102.5 64,95.5 58,91 65.5,91" fill="#8bb9df" fill-opacity="0.88"/>
+  <circle cx="44" cy="116" r="3" fill="#b7d5ee"/>
+  <circle cx="24" cy="96" r="2.4" fill="#6f9ec4" fill-opacity="0.6"/>
+</svg></div>
+    </div>
+    <div class="ea-cover-card">
+      <div class="ea-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="25" fill="#e6f1fa" stroke="#7aa7cb" stroke-width="1.4"/>
+  <path d="M15 39 Q15 31 23 31 Q26 22 36 24 Q43 26 44 33 Q50 33 50 40 Q50 45 43 45 H22 Q15 45 15 39 Z" fill="#ffffff" stroke="#4b7ea8" stroke-width="1.4"/>
+  <circle cx="23" cy="20" r="2.2" fill="#6a9bc4"/>
+  <circle cx="45" cy="19" r="2.8" fill="#8cb8dc"/>
+</svg></div>
+      <p class="ea-cover-sub">Tasyakuran Aqiqah & Tasmiyah</p>
+      <p class="ea-cover-kicker">Baby Cloud Pastel · Welcoming Our Little Blessing</p>
+      <h2 class="ea-cover-names">Arshaka Keenan Pratama</h2>
+      <p class="ea-cover-date">Minggu, 12 September 2027 · Griya Seruni, Surabaya</p>
+      <div class="ea-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ea-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ea-section ea-hero">
+      <div class="ea-hangings" aria-hidden="true">
+        <div class="ea-hanging"><svg viewBox="0 0 96 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="0" x2="28" y2="54" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+  <line x1="68" y1="0" x2="68" y2="82" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+  <path d="M12 64 Q12 52 24 52 Q29 41 42 44 Q52 46 53 56 Q62 56 62 66 Q62 74 52 74 H20 Q12 74 12 64 Z" fill="#ffffff" stroke="#8db7d8" stroke-width="1.4"/>
+  <polygon points="68,84 70.5,91 78,91 72,95.5 74,102.5 68,98 62,102.5 64,95.5 58,91 65.5,91" fill="#8bb9df" fill-opacity="0.88"/>
+  <circle cx="44" cy="116" r="3" fill="#b7d5ee"/>
+  <circle cx="24" cy="96" r="2.4" fill="#6f9ec4" fill-opacity="0.6"/>
+</svg></div>
+        <div class="ea-hanging is-right"><svg viewBox="0 0 96 146" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="28" y1="0" x2="28" y2="54" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+  <line x1="68" y1="0" x2="68" y2="82" stroke="#4b7ea8" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+  <path d="M12 64 Q12 52 24 52 Q29 41 42 44 Q52 46 53 56 Q62 56 62 66 Q62 74 52 74 H20 Q12 74 12 64 Z" fill="#ffffff" stroke="#8db7d8" stroke-width="1.4"/>
+  <polygon points="68,84 70.5,91 78,91 72,95.5 74,102.5 68,98 62,102.5 64,95.5 58,91 65.5,91" fill="#8bb9df" fill-opacity="0.88"/>
+  <circle cx="44" cy="116" r="3" fill="#b7d5ee"/>
+  <circle cx="24" cy="96" r="2.4" fill="#6f9ec4" fill-opacity="0.6"/>
+</svg></div>
+      </div>
+      <div class="ea-inner ea-hero-panel">
+        <div class="ea-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M20 22 Q54 14 88 22" stroke="#7aa7cb" stroke-width="1.2" stroke-opacity="0.7"/>
+  <path d="M152 22 Q186 14 220 22" stroke="#7aa7cb" stroke-width="1.2" stroke-opacity="0.7"/>
+  <path d="M100 26 Q100 18 109 18 Q112 10 122 12 Q129 14 130 20 Q138 20 138 27 Q138 32 130 32 H108 Q100 32 100 26 Z" fill="#ffffff" stroke="#4b7ea8" stroke-width="1.3"/>
+</svg></div>
+        <div class="ea-hero-crest editable">Tasyakuran Aqiqah · Doa Terbaik Untuk Buah Hati</div>
+        <p class="ea-hero-eyebrow editable">Alhamdulillah Telah Lahir Putra Kami Tercinta</p>
+        <h1 class="editable">Arshaka Keenan Pratama</h1>
+        <p class="ea-hero-intro editable">Dengan penuh rasa syukur atas karunia Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam Tasyakuran Aqiqah dan doa bersama untuk putra kami.</p>
+        <p class="ea-hero-greet" id="ea-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ea-hero-date editable">Minggu, 12 September 2027 · Griya Seruni, Surabaya</div>
+
+        <div class="ea-countdown" data-countdown-date="2027-09-12T09:00:00+07:00" aria-label="Hitung mundur Tasyakuran Aqiqah">
+          <div class="ea-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ea-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ea-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ea-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ea-section is-alt">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-card ea-quote-box">
+          <p class="ea-quote-motif editable">Marhaban Ya Maulud</p>
+          <p class="ea-quote-extra editable">Sambutan Buah Hati Kami</p>
+          <p class="ea-quote-text editable">“Semoga Allah menjadikan ananda Arshaka anak yang penuh berkah, lembut hatinya, luas ilmunya, sehat selalu, serta menjadi penyejuk mata bagi keluarga dan sesama.”</p>
+          <p class="ea-quote-source editable">Keluarga Dimas Pratama & Nabila Azzahra</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="ea-section">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Ayah & Bunda Tercinta</p>
+          <h2 class="editable">Orang Tua Ananda Arshaka</h2>
+          <p class="editable">Arshaka Keenan Pratama lahir pada Jumat, 20 Agustus 2027 dengan berat 3,2 kg & panjang 50 cm di Surabaya.</p>
+        </div>
+
+        <div class="ea-couple-grid">
+          <article class="ea-card ea-profile">
+            <div class="ea-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Ayahanda Aqiqah Baby Cloud Pastel" />
+            </div>
+            <p class="ea-profile-role editable">Ayahanda</p>
+            <h3 class="editable">Dimas Pratama, S.Kom.</h3>
+            <p class="editable">Putra dari Bapak Ir. Bambang Pratama & Ibu Endang Sri</p>
+            <p class="ea-profile-origin editable">Gubeng · Surabaya</p>
+          </article>
+
+          <article class="ea-card ea-profile">
+            <div class="ea-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Ibunda Aqiqah Baby Cloud Pastel" />
+            </div>
+            <p class="ea-profile-role editable">Ibunda</p>
+            <h3 class="editable">Nabila Azzahra, S.Kep.</h3>
+            <p class="editable">Putri dari Bapak Drs. Wahyu Hidayat & Ibu Laila Fitri</p>
+            <p class="ea-profile-origin editable">Sidoarjo · Jawa Timur</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ea-section is-alt">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Rangkaian Acara</p>
+          <h2 class="editable">Doa Bersama & Ramah Tamah</h2>
+          <p class="editable">Nuansa busana santai rapi: baby blue, putih awan, abu lembut, atau krem pastel.</p>
+        </div>
+
+        <div class="ea-events-grid">
+          <article class="ea-card ea-event-card">
+            <span class="ea-event-badge editable">Tasmiyah</span>
+            <h3 class="editable">Pembacaan Doa & Tasmiyah</h3>
+            <p class="ea-event-date editable">Minggu, 12 September 2027</p>
+            <p class="editable">09.00 – 10.00 WIB</p>
+            <p class="editable ea-muted">Ruang Taman Awan, Griya Seruni</p>
+          </article>
+          <article class="ea-card ea-event-card">
+            <span class="ea-event-badge editable">Cukur Rambut</span>
+            <h3 class="editable">Prosesi Potong Rambut Bayi</h3>
+            <p class="ea-event-date editable">Minggu, 12 September 2027</p>
+            <p class="editable">10.00 – 10.45 WIB</p>
+            <p class="editable ea-muted">Paviliun Keluarga Griya Seruni</p>
+          </article>
+          <article class="ea-card ea-event-card">
+            <span class="ea-event-badge editable">Syukuran</span>
+            <h3 class="editable">Santap Siang & Silaturahmi</h3>
+            <p class="ea-event-date editable">Minggu, 12 September 2027</p>
+            <p class="editable">10.45 – 13.30 WIB</p>
+            <p class="editable ea-muted">Griya Seruni Hall, Surabaya</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ea-section">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Lokasi & Arah · Surabaya</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Griya Seruni Hall, Jl. Raya Darmo No. 78, Surabaya</p>
+        </div>
+
+        <div class="ea-card ea-map-card">
+          <div class="ea-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Aqiqah Baby Cloud Pastel"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.2892,112.7393&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ea-map-address editable">Jl. Raya Darmo No. 78, Wonokromo, Kota Surabaya, Jawa Timur 60241</p>
+          <a
+            class="ea-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.2892,112.7393"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="ea-section is-alt">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Momen Pertama</p>
+          <h2 class="editable">Kisah Kehadiran Arshaka</h2>
+          <p class="editable">Langkah awal ananda membawa tawa dan kebahagiaan di tengah keluarga kecil kami.</p>
+        </div>
+
+        <div class="ea-timeline">
+          <article class="ea-card ea-story-item">
+            <div class="ea-story-year editable">20 Agu 27</div>
+            <div>
+              <h3 class="editable">Tangisan Pertama</h3>
+              <p class="editable">Tepat pukul 06.15 WIB, Arshaka Keenan Pratama lahir sehat ke dunia membawa haru dan bahagia.</p>
+            </div>
+          </article>
+          <article class="ea-card ea-story-item">
+            <div class="ea-story-year editable">27 Agu 27</div>
+            <div>
+              <h3 class="editable">Pulang ke Rumah Hangat</h3>
+              <p class="editable">Disambut senyum hangat kakek, nenek, dan kerabat terdekat yang tak sabar menimang.</p>
+            </div>
+          </article>
+          <article class="ea-card ea-story-item">
+            <div class="ea-story-year editable">12 Sep 27</div>
+            <div>
+              <h3 class="editable">Tasyakuran Aqiqah</h3>
+              <p class="editable">Berbagi kebahagiaan dan memanjatkan doa bersama demi masa depan ananda yang bercahaya.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ea-section">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Galeri Hangat</p>
+          <h2 class="editable">Potret Keluarga Kecil Kami</h2>
+          <p class="editable">Kenangan lembut menyambut kehadiran ananda Arshaka di rumah penuh cinta.</p>
+        </div>
+
+        <div class="ea-gallery-grid">
+          <div class="ea-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Keluarga Aqiqah Baby Cloud Pastel" /></div>
+          <div class="ea-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Tasyakuran Aqiqah Baby Cloud Pastel" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ea-section is-alt">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Kado & Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa tulus Anda adalah hadiah terindah bagi buah hati kami. Jika berkenan mengirimkan kado secara digital:</p>
+        </div>
+
+        <div class="ea-gift-grid">
+          <article class="ea-gift-card">
+            <div class="ea-gift-seal" aria-hidden="true"><span>DP</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1420 0892 3174 5</code>
+            <p class="editable ea-muted">a.n. Dimas Pratama</p>
+            <button type="button" class="ea-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ea-gift-card">
+            <div class="ea-gift-seal" aria-hidden="true"><span>NA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0887 4312 6904</code>
+            <p class="editable ea-muted">a.n. Nabila Azzahra</p>
+            <button type="button" class="ea-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ea-section">
+      <div class="ea-inner ea-reveal">
+        <div class="ea-heading">
+          <p class="ea-eyebrow editable">Buku Tamu & Doa</p>
+          <h2 class="editable">Ucapan Untuk Baby Arshaka</h2>
+          <p class="editable">Titipkan doa dan konfirmasi kehadiran Anda untuk acara Tasyakuran Aqiqah.</p>
+        </div>
+
+        <div class="ea-card ea-rsvp-wrap">
+          <div class="ea-rsvp-summary" id="ea-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ea-rsvp-form" class="ea-rsvp-form" novalidate>
+            <div class="ea-field">
+              <label for="ea-guest-input">Nama Lengkap</label>
+              <input id="ea-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ea-field-row">
+              <div class="ea-field">
+                <label for="ea-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ea-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ea-field">
+                <label for="ea-count-input">Jumlah Tamu</label>
+                <input id="ea-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ea-field">
+              <label for="ea-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ea-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa hangat untuk Arshaka..." required></textarea>
+            </div>
+            <button type="submit" class="ea-btn-primary ea-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ea-rsvp-list" class="ea-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ea-section ea-footer is-alt">
+      <div class="ea-inner ea-reveal">
+        <p class="ea-footer-title editable">Terima Kasih Atas Doa & Kehadirannya</p>
+        <p class="ea-footer-text editable">Semoga kebaikan dan doa tulus Bapak/Ibu/Saudara/i dibalas dengan keberkahan berlimpah oleh Allah SWT.</p>
+        <a
+          class="ea-btn-primary"
+          href="https://wa.me/6281223344562?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20Tasyakuran%20Aqiqah%20Arshaka%20Keenan"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ea-footer-names editable">Arshaka Keenan Pratama</strong>
+        <p class="ea-footer-families editable">Keluarga Dimas Pratama & Nabila Azzahra</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ea-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Lullaby Piano Aqiqah Pastel">
+    <span class="ea-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ea-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Ortu</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ea-lightbox" class="ea-lightbox">
+    <button type="button" id="ea-lightbox-close" class="ea-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ea-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ea-toast" class="ea-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-17"></script>
+  <script src="editor.js?v=20261220-17"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
