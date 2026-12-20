@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#471d0f" />
+  <meta name="description" content="Undangan pernikahan adat Bugis Kerajaan Bone bernuansa cokelat marun (#471d0f) dan emas sutera (#f0c95e) dengan ornamen mahkota saloko, tenun lipa’ sabbe, peta lokasi, RSVP, dan amplop digital." />
+  <title>Bugis Bone Royal Gold · Undangan Pernikahan Adat Bugis Bone</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-12" />
+</head>
+<body class="bg-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="bg-particles" class="bg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bg-cover" class="bg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bg-hangings" aria-hidden="true">
+      <div class="bg-hanging"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f0c95e" stroke-width="1.5"/>
+      <polygon points="40,28 24,52 40,76 56,52" fill="#5f2916" stroke="#f0c95e" stroke-width="1.4"/>
+      <polygon points="40,38 31,52 40,66 49,52" fill="#f0c95e" opacity="0.58"/>
+      <path d="M22 76C30 92 34 102 40 108C46 102 50 92 58 76" stroke="#f0c95e" stroke-width="1.2"/>
+      <line x1="40" y1="76" x2="40" y2="146" stroke="#f0c95e" stroke-width="1.3"/>
+      <line x1="32" y1="84" x2="29" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <line x1="48" y1="84" x2="51" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fff0bd"/>
+    </svg></div>
+      <div class="bg-hanging is-right"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f0c95e" stroke-width="1.5"/>
+      <polygon points="40,28 24,52 40,76 56,52" fill="#5f2916" stroke="#f0c95e" stroke-width="1.4"/>
+      <polygon points="40,38 31,52 40,66 49,52" fill="#f0c95e" opacity="0.58"/>
+      <path d="M22 76C30 92 34 102 40 108C46 102 50 92 58 76" stroke="#f0c95e" stroke-width="1.2"/>
+      <line x1="40" y1="76" x2="40" y2="146" stroke="#f0c95e" stroke-width="1.3"/>
+      <line x1="32" y1="84" x2="29" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <line x1="48" y1="84" x2="51" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fff0bd"/>
+    </svg></div>
+    </div>
+    <div class="bg-cover-card">
+      <div class="bg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="25" stroke="#f0c95e" stroke-width="1.3" stroke-dasharray="3 2"/>
+      <path d="M14 40L20 22L27 31L32 16L37 31L44 22L50 40H14Z" fill="rgba(240,201,94,0.20)" stroke="#fff0bd" stroke-width="1.3"/>
+      <rect x="16" y="42" width="32" height="4" rx="2" fill="#f0c95e"/>
+    </svg></div>
+      <p class="bg-cover-sub">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="bg-cover-kicker">Walimatul Ursy · Adat Bugis Kerajaan Bone</p>
+      <h2 class="bg-cover-names">Rayhan &amp; Tenri</h2>
+      <p class="bg-cover-date">Sabtu, 17 November 2029 · Makassar, Sulawesi Selatan</p>
+      <div class="bg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bg-section bg-hero">
+      <div class="bg-hangings" aria-hidden="true">
+        <div class="bg-hanging"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f0c95e" stroke-width="1.5"/>
+      <polygon points="40,28 24,52 40,76 56,52" fill="#5f2916" stroke="#f0c95e" stroke-width="1.4"/>
+      <polygon points="40,38 31,52 40,66 49,52" fill="#f0c95e" opacity="0.58"/>
+      <path d="M22 76C30 92 34 102 40 108C46 102 50 92 58 76" stroke="#f0c95e" stroke-width="1.2"/>
+      <line x1="40" y1="76" x2="40" y2="146" stroke="#f0c95e" stroke-width="1.3"/>
+      <line x1="32" y1="84" x2="29" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <line x1="48" y1="84" x2="51" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fff0bd"/>
+    </svg></div>
+        <div class="bg-hanging is-right"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f0c95e" stroke-width="1.5"/>
+      <polygon points="40,28 24,52 40,76 56,52" fill="#5f2916" stroke="#f0c95e" stroke-width="1.4"/>
+      <polygon points="40,38 31,52 40,66 49,52" fill="#f0c95e" opacity="0.58"/>
+      <path d="M22 76C30 92 34 102 40 108C46 102 50 92 58 76" stroke="#f0c95e" stroke-width="1.2"/>
+      <line x1="40" y1="76" x2="40" y2="146" stroke="#f0c95e" stroke-width="1.3"/>
+      <line x1="32" y1="84" x2="29" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <line x1="48" y1="84" x2="51" y2="128" stroke="#f0c95e" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fff0bd"/>
+    </svg></div>
+      </div>
+      <div class="bg-inner bg-hero-panel">
+        <div class="bg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="21" x2="80" y2="21" stroke="#f0c95e" stroke-width="1.2"/>
+      <line x1="160" y1="21" x2="228" y2="21" stroke="#f0c95e" stroke-width="1.2"/>
+      <path d="M90 30L98 16L110 24L120 8L130 24L142 16L150 30H90Z" fill="rgba(240,201,94,0.20)" stroke="#fff0bd" stroke-width="1.2"/>
+      <line x1="90" y1="33" x2="150" y2="33" stroke="#f0c95e" stroke-width="1"/>
+    </svg></div>
+        <div class="bg-hero-crest editable">Saloko Bone · Lipa’ Sabbe · Sutera Emas</div>
+        <p class="bg-hero-eyebrow editable">Undangan Pernikahan Adat Bugis</p>
+        <h1 class="editable">Rayhan &amp; Tenri</h1>
+        <p class="bg-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri dan memberikan doa restu pada prosesi pernikahan putra-putri kami.</p>
+        <p class="bg-hero-greet" id="bg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bg-hero-date editable">Sabtu, 17 November 2029 · Makassar, Sulawesi Selatan</div>
+
+        <div class="bg-countdown" data-countdown-date="2029-11-17T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bg-section is-alt">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-card bg-quote-box">
+          <p class="bg-quote-motif editable">QS. Ar-Rum : 21 · Sipakatau Sipakalebbi</p>
+          <p class="bg-quote-arabic editable">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <p class="bg-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan hidup untukmu agar kamu merasa tenteram kepadanya, serta menjadikan di antaramu rasa kasih dan sayang.”</p>
+          <p class="bg-quote-source editable">Surah Ar-Rum Ayat 21 · Falsafah Bugis Bone</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="bg-section">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Kedua Mempelai · Tanah Bone</p>
+          <h2 class="editable">Sipakatau, Sipakalebbi, Sipakainge</h2>
+          <p class="editable">Menjunjung tinggi adab dan restu keluarga besar, kami mempersembahkan undangan bahagia untuk putra-putri kami.</p>
+        </div>
+
+        <div class="bg-couple-grid">
+          <article class="bg-card bg-profile">
+            <div class="bg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Bugis Bone Royal Gold" />
+            </div>
+            <p class="bg-profile-role editable">Mempelai Pria · Botting Burane</p>
+            <h3 class="editable">Andi Muhammad Rayhan, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak Andi H. Mappatunru &amp; Ibu Andi Hj. Besse Kartini</p>
+            <p class="bg-profile-origin editable">Watampone, Bone · Sulawesi Selatan</p>
+          </article>
+
+          <article class="bg-card bg-profile">
+            <div class="bg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Bugis Bone Royal Gold" />
+            </div>
+            <p class="bg-profile-role editable">Mempelai Wanita · Botting Makkunrai</p>
+            <h3 class="editable">Andi Tenri Uleng Azzahra, S.Farm.</h3>
+            <p class="editable">Putri kedua dari Bapak Andi H. Darwis Bone &amp; Ibu Andi Hj. St. Maryam</p>
+            <p class="bg-profile-origin editable">Makassar · Sulawesi Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bg-section is-alt">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Rangkaian Adat · Makassar</p>
+          <h2 class="editable">Mappenre Botting &amp; Tudang Sipulung</h2>
+          <p class="editable">Doa restu dan kehadiran Anda menjadi kehormatan mulia bagi keluarga kami. Busana bernuansa marun, emas sutera, atau krem gading sangat dianjurkan.</p>
+        </div>
+
+        <div class="bg-events-grid">
+          <article class="bg-card bg-event-card">
+            <span class="bg-event-badge editable">Mappenre Botting</span>
+            <h3 class="editable">Prosesi Adat Antar Mempelai</h3>
+            <p class="bg-event-date editable">Sabtu, 17 November 2029</p>
+            <p class="editable">07.30 – 08.30 WITA</p>
+            <p class="editable bg-muted">Kediaman Keluarga Besar, Pettarani</p>
+          </article>
+          <article class="bg-card bg-event-card">
+            <span class="bg-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Qabul Suci</h3>
+            <p class="bg-event-date editable">Sabtu, 17 November 2029</p>
+            <p class="editable">09.00 – 10.30 WITA</p>
+            <p class="editable bg-muted">Masjid Raya Makassar, Sulawesi Selatan</p>
+          </article>
+          <article class="bg-card bg-event-card">
+            <span class="bg-event-badge editable">Resepsi Adat</span>
+            <h3 class="editable">Persandingan Royal Gold Bone</h3>
+            <p class="bg-event-date editable">Sabtu, 17 November 2029</p>
+            <p class="editable">12.00 – 15.30 WITA</p>
+            <p class="editable bg-muted">Sandeq Ballroom, Claro Hotel Makassar</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bg-section">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Lokasi Acara · Makassar, Sulsel</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Claro Hotel Makassar, Jl. A. P. Pettarani</p>
+        </div>
+
+        <div class="bg-card bg-map-card">
+          <div class="bg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Bugis Bone Royal Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-5.1585,119.4316&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bg-map-address editable">Jl. A. P. Pettarani No. 3, Mannuruki, Kec. Tamalate, Kota Makassar, Sulawesi Selatan 90221</p>
+          <a
+            class="bg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-5.1585,119.4316"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="bg-section is-alt">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Tenunan Janji dari Tanah Bugis</h2>
+          <p class="editable">Dua hati yang dipertemukan dalam adab, kesabaran, dan doa kedua orang tua.</p>
+        </div>
+
+        <div class="bg-timeline">
+          <article class="bg-card bg-story-item">
+            <div class="bg-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama di Losari</h3>
+              <p class="editable">Di senja hangat kota Makassar, perkenalan singkat atas nama keluarga membuka jalan cerita kami.</p>
+            </div>
+          </article>
+          <article class="bg-card bg-story-item">
+            <div class="bg-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Mappetuada & Panai</h3>
+              <p class="editable">Silaturahmi adat dua keluarga besar dalam balutan sarung sutera lipa’ sabbe menyatukan kesepakatan hari bahagia.</p>
+            </div>
+          </article>
+          <article class="bg-card bg-story-item">
+            <div class="bg-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Tudang Sipulung Penuh Berkah</h3>
+              <p class="editable">Bersama melangkah membina rumah tangga penuh kasih, saling memuliakan, dan saling mengingatkan dalam kebaikan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bg-section">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Galeri · Pesona Sutera Bugis</p>
+          <h2 class="editable">Potret Bahagia Rayhan &amp; Tenri</h2>
+          <p class="editable">Keindahan tenun sutera emas Kerajaan Bone mengiringi perjalanan cinta kami.</p>
+        </div>
+
+        <div class="bg-gallery-grid">
+          <div class="bg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Bugis Bone Royal Gold" /></div>
+          <div class="bg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Bugis Bone Royal Gold" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bg-section is-alt">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terindah. Tanda kasih digital dapat disampaikan melalui:</p>
+        </div>
+
+        <div class="bg-gift-grid">
+          <article class="bg-gift-card">
+            <div class="bg-gift-seal" aria-hidden="true">AR</div>
+            <h3 class="editable">Bank Sulselbar / Mandiri</h3>
+            <code class="editable" data-copy-target>1520 0334 8810 4</code>
+            <p class="editable bg-muted">a.n. Andi Muhammad Rayhan</p>
+            <button type="button" class="bg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="bg-gift-card">
+            <div class="bg-gift-seal" aria-hidden="true">AT</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7990 1124 6678</code>
+            <p class="editable bg-muted">a.n. Andi Tenri Uleng Azzahra</p>
+            <button type="button" class="bg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bg-section">
+      <div class="bg-inner bg-reveal">
+        <div class="bg-heading">
+          <p class="bg-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bg-card bg-rsvp-wrap">
+          <div class="bg-rsvp-summary" id="bg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bg-rsvp-form" class="bg-rsvp-form" novalidate>
+            <div class="bg-field">
+              <label for="bg-guest-input">Nama Lengkap</label>
+              <input id="bg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bg-field-row">
+              <div class="bg-field">
+                <label for="bg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bg-field">
+                <label for="bg-count-input">Jumlah Tamu</label>
+                <input id="bg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bg-field">
+              <label for="bg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="bg-btn-primary bg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bg-rsvp-list" class="bg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bg-section bg-footer is-alt">
+      <div class="bg-inner bg-reveal">
+        <p class="bg-footer-title editable">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="bg-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="bg-btn-primary"
+          href="https://wa.me/6281342007788?text=Assalamualaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Rayhan%20%26%20Tenri"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bg-footer-names editable">Rayhan &amp; Tenri</strong>
+        <p class="bg-footer-families editable">Keluarga Besar Andi H. Mappatunru &amp; Keluarga Besar Andi H. Darwis Bone</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Suling Bugis Bone">
+    <span class="bg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bg-lightbox" class="bg-lightbox">
+    <button type="button" id="bg-lightbox-close" class="bg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bg-toast" class="bg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-12"></script>
+  <script src="editor.js?v=20261220-12"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

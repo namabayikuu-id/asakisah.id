@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d2b22" />
+  <meta name="description" content="Undangan pernikahan mewah bergaya istana beludru hijau zamrud (#0d2b22) dan bingkai emas berkilau (#e8c468) dengan ornamen chandelier klasik, galeri elegan, peta lokasi, RSVP, dan amplop digital." />
+  <title>Emerald Velvet Palace · Undangan Pernikahan Eksklusif Emerald Gold</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-12" />
+</head>
+<body class="le-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="le-particles" class="le-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="le-cover" class="le-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="le-hangings" aria-hidden="true">
+      <div class="le-hanging"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8c468" stroke-width="1.3"/>
+      <path d="M22 46C30 40 36 35 40 28C44 35 50 40 58 46" stroke="#e8c468" stroke-width="1.4"/>
+      <path d="M26 48L40 76L54 48H26Z" fill="#143f32" stroke="#e8c468" stroke-width="1.3"/>
+      <polygon points="40,76 32,98 40,118 48,98" fill="rgba(232,196,104,0.22)" stroke="#f2d68a" stroke-width="1.2"/>
+      <line x1="26" y1="48" x2="24" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <line x1="54" y1="48" x2="56" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="24" cy="90" r="2.8" fill="#e8c468"/>
+      <circle cx="56" cy="90" r="2.8" fill="#e8c468"/>
+      <line x1="40" y1="118" x2="40" y2="146" stroke="#e8c468" stroke-width="1.1"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fbf0ce"/>
+    </svg></div>
+      <div class="le-hanging is-right"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8c468" stroke-width="1.3"/>
+      <path d="M22 46C30 40 36 35 40 28C44 35 50 40 58 46" stroke="#e8c468" stroke-width="1.4"/>
+      <path d="M26 48L40 76L54 48H26Z" fill="#143f32" stroke="#e8c468" stroke-width="1.3"/>
+      <polygon points="40,76 32,98 40,118 48,98" fill="rgba(232,196,104,0.22)" stroke="#f2d68a" stroke-width="1.2"/>
+      <line x1="26" y1="48" x2="24" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <line x1="54" y1="48" x2="56" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="24" cy="90" r="2.8" fill="#e8c468"/>
+      <circle cx="56" cy="90" r="2.8" fill="#e8c468"/>
+      <line x1="40" y1="118" x2="40" y2="146" stroke="#e8c468" stroke-width="1.1"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fbf0ce"/>
+    </svg></div>
+    </div>
+    <div class="le-cover-card">
+      <div class="le-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="13" y="13" width="38" height="38" rx="4" transform="rotate(45 32 32)" stroke="#e8c468" stroke-width="1.2" fill="rgba(232,196,104,0.10)"/>
+      <circle cx="32" cy="32" r="14" stroke="#fbf0ce" stroke-width="1.2"/>
+      <path d="M32 21L35 29L43 32L35 35L32 43L29 35L21 32L29 29L32 21Z" fill="rgba(232,196,104,0.34)" stroke="#e8c468" stroke-width="0.9"/>
+    </svg></div>
+      <p class="le-cover-sub">The Wedding Celebration of</p>
+      <p class="le-cover-kicker">Black Tie · Emerald Velvet Palace</p>
+      <h2 class="le-cover-names">Adrian &amp; Clarissa</h2>
+      <p class="le-cover-date">Sabtu, 10 November 2029 · Kebayoran Baru, Jakarta</p>
+      <div class="le-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="le-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="le-section le-hero">
+      <div class="le-hangings" aria-hidden="true">
+        <div class="le-hanging"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8c468" stroke-width="1.3"/>
+      <path d="M22 46C30 40 36 35 40 28C44 35 50 40 58 46" stroke="#e8c468" stroke-width="1.4"/>
+      <path d="M26 48L40 76L54 48H26Z" fill="#143f32" stroke="#e8c468" stroke-width="1.3"/>
+      <polygon points="40,76 32,98 40,118 48,98" fill="rgba(232,196,104,0.22)" stroke="#f2d68a" stroke-width="1.2"/>
+      <line x1="26" y1="48" x2="24" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <line x1="54" y1="48" x2="56" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="24" cy="90" r="2.8" fill="#e8c468"/>
+      <circle cx="56" cy="90" r="2.8" fill="#e8c468"/>
+      <line x1="40" y1="118" x2="40" y2="146" stroke="#e8c468" stroke-width="1.1"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fbf0ce"/>
+    </svg></div>
+        <div class="le-hanging is-right"><svg viewBox="0 0 80 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e8c468" stroke-width="1.3"/>
+      <path d="M22 46C30 40 36 35 40 28C44 35 50 40 58 46" stroke="#e8c468" stroke-width="1.4"/>
+      <path d="M26 48L40 76L54 48H26Z" fill="#143f32" stroke="#e8c468" stroke-width="1.3"/>
+      <polygon points="40,76 32,98 40,118 48,98" fill="rgba(232,196,104,0.22)" stroke="#f2d68a" stroke-width="1.2"/>
+      <line x1="26" y1="48" x2="24" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <line x1="54" y1="48" x2="56" y2="86" stroke="#e8c468" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="24" cy="90" r="2.8" fill="#e8c468"/>
+      <circle cx="56" cy="90" r="2.8" fill="#e8c468"/>
+      <line x1="40" y1="118" x2="40" y2="146" stroke="#e8c468" stroke-width="1.1"/>
+      <circle cx="40" cy="150" r="4.2" fill="#fbf0ce"/>
+    </svg></div>
+      </div>
+      <div class="le-inner le-hero-panel">
+        <div class="le-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="21" x2="84" y2="21" stroke="#e8c468" stroke-width="1"/>
+      <line x1="156" y1="21" x2="230" y2="21" stroke="#e8c468" stroke-width="1"/>
+      <path d="M90 21C98 13 108 11 120 11C132 11 142 13 150 21C142 29 132 31 120 31C108 31 98 29 90 21Z" stroke="#e8c468" stroke-width="1.2" fill="rgba(232,196,104,0.14)"/>
+      <circle cx="120" cy="21" r="4" fill="#fbf0ce"/>
+      <circle cx="102" cy="21" r="1.8" fill="#e8c468"/>
+      <circle cx="138" cy="21" r="1.8" fill="#e8c468"/>
+    </svg></div>
+        <div class="le-hero-crest editable">Emerald Velvet · Gilded Palace · Timeless Gala</div>
+        <p class="le-hero-eyebrow editable">Exclusive Wedding Invitation</p>
+        <h1 class="editable">Adrian &amp; Clarissa</h1>
+        <p class="le-hero-intro editable">Dengan sukacita yang mendalam, kami mengundang Bapak/Ibu/Saudara/i untuk hadir menyaksikan dan merayakan momen suci pernikahan kami dalam balutan keanggunan malam zamrud dan emas.</p>
+        <p class="le-hero-greet" id="le-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="le-hero-date editable">Sabtu, 10 November 2029 · Kebayoran Baru, Jakarta</div>
+
+        <div class="le-countdown" data-countdown-date="2029-11-10T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="le-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="le-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="le-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="le-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="le-section is-alt">
+      <div class="le-inner le-reveal">
+        <div class="le-card le-quote-box">
+          <p class="le-quote-motif editable">A Timeless Vow</p>
+          <p class="le-quote-text editable">“Cinta sejati bukan sekadar menemukan seseorang untuk hidup bersama, melainkan memilih berjalan berdampingan dengan penuh hormat, syukur, dan kehangatan sepanjang waktu.”</p>
+          <p class="le-quote-source editable">Adrian & Clarissa · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="le-section">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">The Bride & Groom</p>
+          <h2 class="editable">Two Hearts, One Royal Promise</h2>
+          <p class="editable">Dengan restu kedua orang tua dan keluarga besar, kami dengan bangga mengundang Anda ke perayaan pernikahan kami.</p>
+        </div>
+
+        <div class="le-couple-grid">
+          <article class="le-card le-profile">
+            <div class="le-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Emerald Velvet Palace" />
+            </div>
+            <p class="le-profile-role editable">The Groom</p>
+            <h3 class="editable">Adrian Wijaya Kusuma, M.B.A.</h3>
+            <p class="editable">Putra pertama dari Bapak Ir. Hendrawan Kusuma &amp; Ibu Evelyn Gunawan</p>
+            <p class="le-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+
+          <article class="le-card le-profile">
+            <div class="le-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Emerald Velvet Palace" />
+            </div>
+            <p class="le-profile-role editable">The Bride</p>
+            <h3 class="editable">Clarissa Maharani Santoso, S.Ds.</h3>
+            <p class="editable">Putri tunggal dari Bapak Dr. Pramono Santoso &amp; Ibu Natasha Halim</p>
+            <p class="le-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="le-section is-alt">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">Order of Events · Gala Evening</p>
+          <h2 class="editable">Ceremony &amp; Palace Reception</h2>
+          <p class="editable">Kehadiran Anda menyempurnakan malam perayaan kami. Dress code: Emerald Green, Champagne Gold, atau Black Tie Formal.</p>
+        </div>
+
+        <div class="le-events-grid">
+          <article class="le-card le-event-card">
+            <span class="le-event-badge editable">Holy Matrimony</span>
+            <h3 class="editable">Pemberkatan & Ikrar Suci</h3>
+            <p class="le-event-date editable">Sabtu, 10 November 2029</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="editable le-muted">The Glass Pavilion, Kebayoran Baru</p>
+          </article>
+          <article class="le-card le-event-card">
+            <span class="le-event-badge editable">Cocktail Hour</span>
+            <h3 class="editable">Emerald Terrace Toast</h3>
+            <p class="le-event-date editable">Sabtu, 10 November 2029</p>
+            <p class="editable">17.30 – 18.45 WIB</p>
+            <p class="editable le-muted">Poolside Garden, The Dharmawangsa</p>
+          </article>
+          <article class="le-card le-event-card">
+            <span class="le-event-badge editable">Grand Reception</span>
+            <h3 class="editable">Velvet Palace Gala Dinner</h3>
+            <p class="le-event-date editable">Sabtu, 10 November 2029</p>
+            <p class="editable">19.00 – 22.00 WIB</p>
+            <p class="editable le-muted">Grand Ballroom, The Dharmawangsa Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="le-section">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">Venue & Directions · Jakarta Selatan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">The Dharmawangsa Jakarta, Kebayoran Baru</p>
+        </div>
+
+        <div class="le-card le-map-card">
+          <div class="le-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Emerald Velvet Palace"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2562,106.8012&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="le-map-address editable">Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a
+            class="le-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2562,106.8012"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="le-section is-alt">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">Our Love Story</p>
+          <h2 class="editable">Written in Emerald &amp; Gold</h2>
+          <p class="editable">Kisah singkat yang membawa dua dunia berbeda menjadi satu ikatan abadi.</p>
+        </div>
+
+        <div class="le-timeline">
+          <article class="le-card le-story-item">
+            <div class="le-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">First Encounter in Menteng</h3>
+              <p class="editable">Berawal dari pameran arsitektur dan seni kontemporer, obrolan hangat pertama kami terasa begitu akrab dan effortless.</p>
+            </div>
+          </article>
+          <article class="le-card le-story-item">
+            <div class="le-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">An Evening Proposal</h3>
+              <p class="editable">Di bawah cahaya lampu kota dan taman hijau yang tenang, sebuah janji seumur hidup terucap dengan sederhana namun tulus.</p>
+            </div>
+          </article>
+          <article class="le-card le-story-item">
+            <div class="le-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">The Palace Celebration</h3>
+              <p class="editable">Merayakan babak baru bersama orang-orang tercinta dalam kehangatan suasana klasik zamrud dan emas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="le-section">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">Editorial Gallery</p>
+          <h2 class="editable">Moments of Adrian &amp; Clarissa</h2>
+          <p class="editable">Potret keanggunan sebelum hari bahagia yang kami abadikan dengan penuh cinta.</p>
+        </div>
+
+        <div class="le-gallery-grid">
+          <div class="le-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Emerald Velvet Palace" /></div>
+          <div class="le-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Emerald Velvet Palace" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="le-section is-alt">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">Wedding Gift · Digital Envelope</p>
+          <h2 class="editable">Wishes &amp; Tokens of Love</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah hadiah terindah. Bagi yang ingin mengirimkan tanda kasih digital:</p>
+        </div>
+
+        <div class="le-gift-grid">
+          <article class="le-gift-card">
+            <div class="le-gift-seal" aria-hidden="true">AW</div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>2060 9981 3340</code>
+            <p class="editable le-muted">a.n. Adrian Wijaya Kusuma</p>
+            <button type="button" class="le-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="le-gift-card">
+            <div class="le-gift-seal" aria-hidden="true">CM</div>
+            <h3 class="editable">Bank Mandiri Private</h3>
+            <code class="editable" data-copy-target>1240 0889 5510 3</code>
+            <p class="editable le-muted">a.n. Clarissa Maharani Santoso</p>
+            <button type="button" class="le-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="le-section">
+      <div class="le-inner le-reveal">
+        <div class="le-heading">
+          <p class="le-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="le-card le-rsvp-wrap">
+          <div class="le-rsvp-summary" id="le-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="le-rsvp-form" class="le-rsvp-form" novalidate>
+            <div class="le-field">
+              <label for="le-guest-input">Nama Lengkap</label>
+              <input id="le-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="le-field-row">
+              <div class="le-field">
+                <label for="le-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="le-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="le-field">
+                <label for="le-count-input">Jumlah Tamu</label>
+                <input id="le-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="le-field">
+              <label for="le-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="le-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="le-btn-primary le-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="le-rsvp-list" class="le-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="le-section le-footer is-alt">
+      <div class="le-inner le-reveal">
+        <p class="le-footer-title editable">With Love & Gratitude</p>
+        <p class="le-footer-text editable">Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan berbagi kebahagiaan di malam istimewa ini.</p>
+        <a
+          class="le-btn-primary"
+          href="https://wa.me/6281188992200?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Adrian%20%26%20Clarissa"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="le-footer-names editable">Adrian &amp; Clarissa</strong>
+        <p class="le-footer-families editable">Keluarga Besar Ir. Hendrawan Kusuma &amp; Keluarga Besar Dr. Pramono Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="le-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Grand Piano Gala">
+    <span class="le-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="le-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="le-lightbox" class="le-lightbox">
+    <button type="button" id="le-lightbox-close" class="le-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="le-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="le-toast" class="le-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-12"></script>
+  <script src="editor.js?v=20261220-12"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
