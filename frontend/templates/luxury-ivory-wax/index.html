@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f3ea" />
+  <meta name="description" content="Undangan pernikahan mewah bergaya kertas katun gading (#f8f3ea) dengan segel lilin merah marun kerajaan (#7a1c1c), pita sutra klasik, galeri, peta lokasi, dan RSVP." />
+  <title>Ivory Wax Seal Royal · Undangan Pernikahan Klasik Mewah</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-16" />
+</head>
+<body class="iw-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="iw-particles" class="iw-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="iw-cover" class="iw-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="iw-hangings" aria-hidden="true">
+      <div class="iw-hanging"><svg viewBox="0 0 80 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M28 0 L28 118 L40 104 L52 118 L52 0 Z" fill="#7a1c1c" fill-opacity="0.82"/>
+  <path d="M32 0 L32 108 M48 0 L48 108" stroke="#e4cda3" stroke-width="0.9" stroke-opacity="0.7"/>
+  <circle cx="40" cy="132" r="14" fill="#7a1c1c" stroke="#521111" stroke-width="1.2"/>
+  <circle cx="40" cy="132" r="10" stroke="#e4cda3" stroke-width="0.9" stroke-dasharray="2 2"/>
+</svg></div>
+      <div class="iw-hanging is-right"><svg viewBox="0 0 80 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M28 0 L28 118 L40 104 L52 118 L52 0 Z" fill="#7a1c1c" fill-opacity="0.82"/>
+  <path d="M32 0 L32 108 M48 0 L48 108" stroke="#e4cda3" stroke-width="0.9" stroke-opacity="0.7"/>
+  <circle cx="40" cy="132" r="14" fill="#7a1c1c" stroke="#521111" stroke-width="1.2"/>
+  <circle cx="40" cy="132" r="10" stroke="#e4cda3" stroke-width="0.9" stroke-dasharray="2 2"/>
+</svg></div>
+    </div>
+    <div class="iw-cover-card">
+      <div class="iw-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 7 C40 6 48 12 52 18 C57 25 58 35 53 44 C49 52 40 57 31 57 C21 57 12 51 9 41 C6 32 9 21 16 14 C21 9 26 8 32 7 Z" fill="#8f2222" stroke="#f2dfc1" stroke-width="1"/>
+  <circle cx="32" cy="32" r="17" stroke="#f2dfc1" stroke-width="1.2" stroke-opacity="0.82"/>
+  <path d="M32 20 L35 28 L43 28 L36.5 33 L39 41 L32 36 L25 41 L27.5 33 L21 28 L29 28 Z" fill="#f8f3ea" fill-opacity="0.9"/>
+</svg></div>
+      <p class="iw-cover-sub">Sealed With Eternal Devotion</p>
+      <p class="iw-cover-kicker">Cotton Ivory · Royal Crimson Wax Seal</p>
+      <h2 class="iw-cover-names">Reza &amp; Amalia</h2>
+      <p class="iw-cover-date">Minggu, 24 Maret 2030 · The Dharmawangsa Courtyard, Jakarta</p>
+      <div class="iw-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="iw-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="iw-section iw-hero">
+      <div class="iw-hangings" aria-hidden="true">
+        <div class="iw-hanging"><svg viewBox="0 0 80 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M28 0 L28 118 L40 104 L52 118 L52 0 Z" fill="#7a1c1c" fill-opacity="0.82"/>
+  <path d="M32 0 L32 108 M48 0 L48 108" stroke="#e4cda3" stroke-width="0.9" stroke-opacity="0.7"/>
+  <circle cx="40" cy="132" r="14" fill="#7a1c1c" stroke="#521111" stroke-width="1.2"/>
+  <circle cx="40" cy="132" r="10" stroke="#e4cda3" stroke-width="0.9" stroke-dasharray="2 2"/>
+</svg></div>
+        <div class="iw-hanging is-right"><svg viewBox="0 0 80 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M28 0 L28 118 L40 104 L52 118 L52 0 Z" fill="#7a1c1c" fill-opacity="0.82"/>
+  <path d="M32 0 L32 108 M48 0 L48 108" stroke="#e4cda3" stroke-width="0.9" stroke-opacity="0.7"/>
+  <circle cx="40" cy="132" r="14" fill="#7a1c1c" stroke="#521111" stroke-width="1.2"/>
+  <circle cx="40" cy="132" r="10" stroke="#e4cda3" stroke-width="0.9" stroke-dasharray="2 2"/>
+</svg></div>
+      </div>
+      <div class="iw-inner iw-hero-panel">
+        <div class="iw-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="16" y1="20" x2="86" y2="20" stroke="#7a1c1c" stroke-width="1" stroke-opacity="0.58"/>
+  <line x1="154" y1="20" x2="224" y2="20" stroke="#7a1c1c" stroke-width="1" stroke-opacity="0.58"/>
+  <circle cx="120" cy="20" r="12" fill="#7a1c1c"/>
+  <circle cx="120" cy="20" r="8.5" stroke="#f8f3ea" stroke-width="0.9" stroke-opacity="0.85"/>
+  <circle cx="120" cy="20" r="2.6" fill="#f8f3ea"/>
+</svg></div>
+        <div class="iw-hero-crest editable">Kertas Katun Gading · Segel Lilin Kerajaan</div>
+        <p class="iw-hero-eyebrow editable">By Family Honour We Invite You To</p>
+        <h1 class="editable">Reza &amp; Amalia</h1>
+        <p class="iw-hero-intro editable">Tertulis di atas lembaran katun gading yang tersegel lilin merah penuh kehormatan, kami mengundang Bapak/Ibu/Saudara/i hadir dalam hari bahagia kami.</p>
+        <p class="iw-hero-greet" id="iw-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="iw-hero-date editable">Minggu, 24 Maret 2030 · The Dharmawangsa Courtyard, Jakarta</div>
+
+        <div class="iw-countdown" data-countdown-date="2030-03-24T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="iw-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="iw-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="iw-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="iw-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="iw-section is-alt">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-card iw-quote-box">
+          <p class="iw-quote-motif editable">In Perpetuum Amor</p>
+          <p class="iw-quote-extra editable">Segel Janji Setia Dua Keluarga</p>
+          <p class="iw-quote-text editable">“Cinta yang tulus bagaikan surat bersegel lilin kerajaan—terjaga dengan hormat, abadi melintasi waktu, dan selalu hangat saat dibuka kembali.”</p>
+          <p class="iw-quote-source editable">Reza &amp; Amalia · Jakarta 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="iw-section">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">The Happy Couple</p>
+          <h2 class="editable">Reza &amp; Amalia</h2>
+          <p class="editable">Dengan kerendahan hati dan rasa syukur, kami mempersembahkan undangan pernikahan putra-putri kami.</p>
+        </div>
+
+        <div class="iw-couple-grid">
+          <article class="iw-card iw-profile">
+            <div class="iw-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Ivory Wax Seal Royal" />
+            </div>
+            <p class="iw-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Reza Darmawan, S.E.</h3>
+            <p class="editable">Putra dari Bapak Ir. Surya Darmawan &amp; Ibu Kartini Wijaya</p>
+            <p class="iw-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+
+          <article class="iw-card iw-profile">
+            <div class="iw-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Ivory Wax Seal Royal" />
+            </div>
+            <p class="iw-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Amalia Pratiwi, S.H.</h3>
+            <p class="editable">Putri dari Bapak Drs. Arifin Pratiwi &amp; Ibu Melati Kusuma</p>
+            <p class="iw-profile-origin editable">Darmo · Surabaya</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="iw-section is-alt">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">Susunan Acara</p>
+          <h2 class="editable">Akad Nikah &amp; Jamuan Resepsi</h2>
+          <p class="editable">Dress code: Formal Classic dalam palet ivory, champagne, charcoal, atau burgundy.</p>
+        </div>
+
+        <div class="iw-events-grid">
+          <article class="iw-card iw-event-card">
+            <span class="iw-event-badge editable">Akad</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="iw-event-date editable">Minggu, 24 Maret 2030</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable iw-muted">Heritage Pavilion, Dharmawangsa</p>
+          </article>
+          <article class="iw-card iw-event-card">
+            <span class="iw-event-badge editable">Prosesi</span>
+            <h3 class="editable">Ramah Tamah Keluarga</h3>
+            <p class="iw-event-date editable">Minggu, 24 Maret 2030</p>
+            <p class="editable">10.30 – 11.15 WIB</p>
+            <p class="editable iw-muted">Ivory Courtyard Lounge</p>
+          </article>
+          <article class="iw-card iw-event-card">
+            <span class="iw-event-badge editable">Resepsi</span>
+            <h3 class="editable">Royal Luncheon Reception</h3>
+            <p class="iw-event-date editable">Minggu, 24 Maret 2030</p>
+            <p class="editable">11.30 – 14.30 WIB</p>
+            <p class="editable iw-muted">The Dharmawangsa Courtyard, Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="iw-section">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">Peta Lokasi · Jakarta Selatan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">The Dharmawangsa Heritage Courtyard</p>
+        </div>
+
+        <div class="iw-card iw-map-card">
+          <div class="iw-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Ivory Wax Seal Royal"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2546,106.8035&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="iw-map-address editable">Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a
+            class="iw-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2546,106.8035"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="iw-section is-alt">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Lembaran Kisah Kami</h2>
+          <p class="editable">Setiap bab yang tertulis membawa kami pada ikrar pernikahan yang suci.</p>
+        </div>
+
+        <div class="iw-timeline">
+          <article class="iw-card iw-story-item">
+            <div class="iw-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Di sebuah jamuan keluarga di Jakarta, sapaan hangat menjadi awal komunikasi yang penuh makna.</p>
+            </div>
+          </article>
+          <article class="iw-card iw-story-item">
+            <div class="iw-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Surat Lamaran Bersegel</h3>
+              <p class="editable">Diiringi restu kedua orang tua, janji untuk membangun rumah tangga bersama terucap dengan khidmat.</p>
+            </div>
+          </article>
+          <article class="iw-card iw-story-item">
+            <div class="iw-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Mengikat janji suci di hadapan keluarga besar dan sahabat terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="iw-section">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Reza &amp; Amalia</h2>
+          <p class="editable">Rangkaian potret abadi Reza &amp; Amalia dalam nuansa klasik editorial.</p>
+        </div>
+
+        <div class="iw-gallery-grid">
+          <div class="iw-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Ivory Wax Seal Royal" /></div>
+          <div class="iw-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Ivory Wax Seal Royal" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="iw-section is-alt">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="iw-gift-grid">
+          <article class="iw-gift-card">
+            <div class="iw-gift-seal" aria-hidden="true"><span>RD</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>5270 6119 4088</code>
+            <p class="editable iw-muted">a.n. Reza Darmawan</p>
+            <button type="button" class="iw-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="iw-gift-card">
+            <div class="iw-gift-seal" aria-hidden="true"><span>AP</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1420 0778 2190 5</code>
+            <p class="editable iw-muted">a.n. Amalia Pratiwi</p>
+            <button type="button" class="iw-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="iw-section">
+      <div class="iw-inner iw-reveal">
+        <div class="iw-heading">
+          <p class="iw-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="iw-card iw-rsvp-wrap">
+          <div class="iw-rsvp-summary" id="iw-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="iw-rsvp-form" class="iw-rsvp-form" novalidate>
+            <div class="iw-field">
+              <label for="iw-guest-input">Nama Lengkap</label>
+              <input id="iw-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="iw-field-row">
+              <div class="iw-field">
+                <label for="iw-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="iw-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="iw-field">
+                <label for="iw-count-input">Jumlah Tamu</label>
+                <input id="iw-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="iw-field">
+              <label for="iw-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="iw-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="iw-btn-primary iw-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="iw-rsvp-list" class="iw-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="iw-section iw-footer is-alt">
+      <div class="iw-inner iw-reveal">
+        <p class="iw-footer-title editable">Dengan Hormat &amp; Rasa Syukur</p>
+        <p class="iw-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="iw-btn-primary"
+          href="https://wa.me/6281198877662?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Reza%20%26%20Amalia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="iw-footer-names editable">Reza &amp; Amalia</strong>
+        <p class="iw-footer-families editable">Keluarga Besar Surya Darmawan &amp; Keluarga Besar Arifin Pratiwi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="iw-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Klasik Kerajaan">
+    <span class="iw-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="iw-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="iw-lightbox" class="iw-lightbox">
+    <button type="button" id="iw-lightbox-close" class="iw-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="iw-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="iw-toast" class="iw-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-16"></script>
+  <script src="editor.js?v=20261220-16"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
