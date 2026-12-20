@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a2b" />
+  <meta name="description" content="Undangan pernikahan floral tropis Bali bernuansa hijau zamrud (#1e3a2b) dan emas (#e3c26e) dengan inspirasi pura taman Ubud, daun tropis, dan bunga Kamboja Frangipani, tipografi Playfair Display dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital." />
+  <title>Ubud Tropical Gold · Undangan Pernikahan Taman Tropis Bali</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-07" />
+</head>
+<body class="ut-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="ut-particles" class="ut-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ut-cover" class="ut-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ut-hangings" aria-hidden="true">
+      <div class="ut-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 22 44 40 40 66" stroke="#e3c26e" stroke-width="1.6"/>
+      <path d="M40 22C24 22 18 36 28 42C34 45 38 34 40 22Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 36C56 36 62 50 52 56C46 59 42 48 40 36Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 50C24 52 20 66 30 72C36 74 39 62 40 50Z" fill="rgba(227,194,110,0.22)" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="10" fill="#1e3a2b" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="3.5" fill="#e3c26e"/>
+      <line x1="40" y1="96" x2="40" y2="132" stroke="#e3c26e" stroke-width="1.3"/>
+    </svg></div>
+      <div class="ut-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 22 44 40 40 66" stroke="#e3c26e" stroke-width="1.6"/>
+      <path d="M40 22C24 22 18 36 28 42C34 45 38 34 40 22Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 36C56 36 62 50 52 56C46 59 42 48 40 36Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 50C24 52 20 66 30 72C36 74 39 62 40 50Z" fill="rgba(227,194,110,0.22)" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="10" fill="#1e3a2b" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="3.5" fill="#e3c26e"/>
+      <line x1="40" y1="96" x2="40" y2="132" stroke="#e3c26e" stroke-width="1.3"/>
+    </svg></div>
+    </div>
+
+    <div class="ut-cover-card">
+      <div class="ut-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e3c26e" stroke-width="1.3" stroke-dasharray="3 3"/>
+      <ellipse cx="32" cy="18" rx="5.5" ry="9" fill="rgba(246,226,165,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <ellipse cx="45" cy="28" rx="5.5" ry="9" transform="rotate(72 45 28)" fill="rgba(246,226,165,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <ellipse cx="40" cy="43" rx="5.5" ry="9" transform="rotate(144 40 43)" fill="rgba(246,226,165,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <ellipse cx="24" cy="43" rx="5.5" ry="9" transform="rotate(-144 24 43)" fill="rgba(246,226,165,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <ellipse cx="19" cy="28" rx="5.5" ry="9" transform="rotate(-72 19 28)" fill="rgba(246,226,165,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <circle cx="32" cy="32" r="4.5" fill="#e3c26e"/>
+    </svg></div>
+      <p class="ut-cover-sub">Om Swastyastu · Sanctum of Ubud</p>
+      <p class="ut-cover-kicker">Pawiwahan & Resepsi · Taman Tropis Ubud</p>
+      <h2 class="ut-cover-names">Arya & Kirana</h2>
+      <p class="ut-cover-date">Minggu, 22 Oktober 2028 · Ubud, Gianyar</p>
+      <div class="ut-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ut-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ut-section ut-hero">
+      <div class="ut-hangings" aria-hidden="true">
+        <div class="ut-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 22 44 40 40 66" stroke="#e3c26e" stroke-width="1.6"/>
+      <path d="M40 22C24 22 18 36 28 42C34 45 38 34 40 22Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 36C56 36 62 50 52 56C46 59 42 48 40 36Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 50C24 52 20 66 30 72C36 74 39 62 40 50Z" fill="rgba(227,194,110,0.22)" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="10" fill="#1e3a2b" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="3.5" fill="#e3c26e"/>
+      <line x1="40" y1="96" x2="40" y2="132" stroke="#e3c26e" stroke-width="1.3"/>
+    </svg></div>
+        <div class="ut-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 22 44 40 40 66" stroke="#e3c26e" stroke-width="1.6"/>
+      <path d="M40 22C24 22 18 36 28 42C34 45 38 34 40 22Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 36C56 36 62 50 52 56C46 59 42 48 40 36Z" fill="rgba(227,194,110,0.2)" stroke="#e3c26e" stroke-width="1.4"/>
+      <path d="M40 50C24 52 20 66 30 72C36 74 39 62 40 50Z" fill="rgba(227,194,110,0.22)" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="10" fill="#1e3a2b" stroke="#f6e2a5" stroke-width="1.4"/>
+      <circle cx="40" cy="86" r="3.5" fill="#e3c26e"/>
+      <line x1="40" y1="96" x2="40" y2="132" stroke="#e3c26e" stroke-width="1.3"/>
+    </svg></div>
+      </div>
+
+      <div class="ut-inner">
+        <div class="ut-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 22H92" stroke="#e3c26e" stroke-width="1.2"/>
+      <path d="M148 22H222" stroke="#e3c26e" stroke-width="1.2"/>
+      <path d="M100 22C108 14 114 14 120 22C114 30 108 30 100 22Z" fill="rgba(227,194,110,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <path d="M140 22C132 14 126 14 120 22C126 30 132 30 140 22Z" fill="rgba(227,194,110,0.22)" stroke="#f6e2a5" stroke-width="1.3"/>
+      <circle cx="120" cy="22" r="4" fill="#e3c26e"/>
+    </svg></div>
+        <div class="ut-hero-crest editable">Pura Taman Ubud · Daun Tropis · Bunga Kamboja</div>
+        <p class="ut-hero-eyebrow editable">Undangan Pernikahan Floral Tropis Bali</p>
+        <h1 class="editable">Arya & Kirana</h1>
+        <p class="ut-hero-intro editable">Atas asung kertha wara nugraha Ida Sang Hyang Widhi Wasa, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri serta memberikan doa restu pada upacara Pawiwahan dan Resepsi Taman kami.</p>
+        <p class="ut-hero-greet" id="ut-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ut-hero-date editable">Minggu, 22 Oktober 2028 · Ubud, Gianyar</div>
+
+        <div class="ut-countdown" data-countdown-date="2028-10-22T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ut-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ut-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ut-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ut-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ut-section is-alt">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-card ut-quote-box">
+          <p class="ut-quote-motif editable">Tri Hita Karana · Tat Twam Asi</p>
+          <p class="ut-quote-text editable">“Semoga kedua mempelai selalu bersatu dalam cinta, keharmonisan bersama Sang Pencipta, sesama, dan semesta hijau yang teduh sepanjang masa.”</p>
+          <p class="ut-quote-source editable">Doa Restu · Taman Ubud, Bali</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ut-section">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Kedua Mempelai · Ubud & Sanur</p>
+          <h2 class="editable">Bersemi dalam Keteduhan Cinta</h2>
+          <p class="editable">Dengan sukacita dan doa restu keluarga besar, kami memperkenalkan kedua mempelai terkasih.</p>
+        </div>
+
+        <div class="ut-couple-grid">
+          <article class="ut-card ut-profile">
+            <div class="ut-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Bali Ubud" />
+            </div>
+            <p class="ut-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">I Gusti Ngurah Arya Pradana, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bapak I Gusti Made Pradana & Ibu Ni Luh Putu Sariani</p>
+            <p class="ut-profile-origin editable">Ubud · Kabupaten Gianyar, Bali</p>
+          </article>
+
+          <article class="ut-card ut-profile">
+            <div class="ut-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Bali Ubud" />
+            </div>
+            <p class="ut-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Ni Kadek Kirana Gayatri, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bapak I Wayan Darmawan & Ibu Ni Made Astuti</p>
+            <p class="ut-profile-origin editable">Sanur · Kota Denpasar, Bali</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ut-section is-alt">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Tata Upacara · Ubud, Gianyar</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi kebahagiaan besar bagi keluarga kami.</p>
+        </div>
+
+        <div class="ut-events-grid">
+
+          <article class="ut-card ut-event-card">
+            <span class="ut-event-badge editable">Upacara Adat</span>
+            <h3 class="editable">Mapamit & Mekala-kalaan</h3>
+            <p class="ut-event-date editable">Minggu, 22 Oktober 2028</p>
+            <p class="editable">08.00 – 10.30 WITA</p>
+            <p class="editable ut-muted">Puri Taman Saraswati, Ubud, Gianyar</p>
+          </article>
+
+          <article class="ut-card ut-event-card">
+            <span class="ut-event-badge editable">Resepsi Taman</span>
+            <h3 class="editable">Garden Celebration & Frangipani</h3>
+            <p class="ut-event-date editable">Minggu, 22 Oktober 2028</p>
+            <p class="editable">16.00 – 18.30 WITA</p>
+            <p class="editable ut-muted">Sayan Valley Terrace, Ubud</p>
+          </article>
+
+          <article class="ut-card ut-event-card">
+            <span class="ut-event-badge editable">Jamuan Malam</span>
+            <h3 class="editable">Candlelight Tropical Dinner</h3>
+            <p class="ut-event-date editable">Minggu, 22 Oktober 2028</p>
+            <p class="editable">18.30 – 21.30 WITA</p>
+            <p class="editable ut-muted">Pendopo Ubud Pavilion · Kebaya / Earth Tone Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ut-section">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Lokasi Acara · Ubud, Bali</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Sayan Valley Terrace & Pendopo Ubud Pavilion</p>
+        </div>
+
+        <div class="ut-card ut-map-card">
+          <div class="ut-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Ubud Tropical Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.5069,115.2625&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ut-map-address editable">Jl. Raya Sayan No. 28, Sayan, Kec. Ubud, Kabupaten Gianyar, Bali 80571</p>
+          <a
+            class="ut-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.5069,115.2625"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ut-section is-alt">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Senja Teduh di Lembah Campuhan</h2>
+          <p class="editable">Bertumbuh bersama dalam harmoni alam tropis, doa restu, dan kelembutan hati.</p>
+        </div>
+
+        <div class="ut-timeline">
+
+          <article class="ut-card ut-story-item">
+            <div class="ut-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Sore Teduh di Campuhan Ridge</h3>
+              <p class="editable">Bertemu di antara rimbun daun tropis dan harum bunga kamboja saat senja menyapa perbukitan Ubud.</p>
+            </div>
+          </article>
+
+          <article class="ut-card ut-story-item">
+            <div class="ut-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Upacara Memadik Keluarga</h3>
+              <p class="editable">Keluarga besar Ubud dan Sanur bertukar doa restu dalam suasana sejuk dan penuh keakraban.</p>
+            </div>
+          </article>
+
+          <article class="ut-card ut-story-item">
+            <div class="ut-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Pawiwahan Taman Tropis</h3>
+              <p class="editable">Merayakan cinta di bawah cahaya lentera emas, diiringi rindangnya taman dan alunan lembut gamelan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ut-section">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Galeri · Kamboja & Taman Ubud</p>
+          <h2 class="editable">Harmoni Hijau & Kilau Emas</h2>
+          <p class="editable">Kesegaran dedaunan tropis dan hangatnya bunga Kamboja mengiringi awal kisah baru kami.</p>
+        </div>
+
+        <div class="ut-gallery-grid">
+          <div class="ut-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Ubud Tropical Gold" /></div>
+          <div class="ut-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Ubud Tropical Gold" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ut-section is-alt">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="ut-gift-grid">
+
+          <article class="ut-gift-card">
+            <div class="ut-gift-seal" aria-hidden="true">AP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7720 4491 83</code>
+            <p class="editable ut-muted">a.n. I Gusti Ngurah Arya Pradana</p>
+            <button type="button" class="ut-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="ut-gift-card">
+            <div class="ut-gift-seal" aria-hidden="true">KG</div>
+            <h3 class="editable">Bank BPD Bali</h3>
+            <code class="editable" data-copy-target>0140 2201 9841 6</code>
+            <p class="editable ut-muted">a.n. Ni Kadek Kirana Gayatri</p>
+            <button type="button" class="ut-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ut-section">
+      <div class="ut-inner ut-reveal">
+        <div class="ut-heading">
+          <p class="ut-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ut-card ut-rsvp-wrap">
+          <div class="ut-rsvp-summary" id="ut-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ut-rsvp-form" class="ut-rsvp-form" novalidate>
+            <div class="ut-field">
+              <label for="ut-guest-input">Nama Lengkap</label>
+              <input id="ut-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ut-field-row">
+              <div class="ut-field">
+                <label for="ut-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ut-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ut-field">
+                <label for="ut-count-input">Jumlah Tamu</label>
+                <input id="ut-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ut-field">
+              <label for="ut-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ut-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="ut-btn-primary ut-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ut-rsvp-list" class="ut-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ut-section ut-footer is-alt">
+      <div class="ut-inner ut-reveal">
+        <p class="ut-footer-title editable">Matur Suksma · Terima Kasih</p>
+        <p class="ut-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu. Om Shanti Shanti Shanti Om.</p>
+        <a
+          class="ut-btn-primary"
+          href="https://wa.me/6281236001841?text=Om%20Swastyastu%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pawiwahan%20Arya%20%26%20Kirana"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ut-footer-names editable">Arya & Kirana</strong>
+        <p class="ut-footer-families editable">Keluarga Besar I Gusti Made Pradana & Keluarga Besar I Wayan Darmawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ut-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Taman Ubud & Saron">
+    <span class="ut-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ut-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ut-lightbox" class="ut-lightbox">
+    <button type="button" id="ut-lightbox-close" class="ut-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ut-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ut-toast" class="ut-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-07"></script>
+  <script src="editor.js?v=20261220-07"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

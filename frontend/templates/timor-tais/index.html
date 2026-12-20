@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#591814" />
+  <meta name="description" content="Undangan pernikahan adat Timor bernuansa merah marun (#591814) dan emas (#e8c064) dengan inspirasi geometris kain Tenun Buna Timor, tipografi Marcellus dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital." />
+  <title>Timor Tenun Buna · Undangan Pernikahan Adat Timor</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-07" />
+</head>
+<body class="tt-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="tt-particles" class="tt-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="tt-cover" class="tt-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="tt-hangings" aria-hidden="true">
+      <div class="tt-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#e8c064" stroke-width="2.2"/>
+      <polygon points="40,24 58,48 40,72 22,48" fill="#591814" stroke="#e8c064" stroke-width="1.8"/>
+      <polygon points="40,34 50,48 40,62 30,48" fill="none" stroke="#f8dfa0" stroke-width="1.3"/>
+      <polygon points="40,42 45,48 40,54 35,48" fill="#f8dfa0"/>
+      <polygon points="40,76 50,90 40,104 30,90" fill="rgba(232,192,100,0.22)" stroke="#e8c064" stroke-width="1.4"/>
+      <line x1="40" y1="104" x2="40" y2="142" stroke="#e8c064" stroke-width="1.6"/>
+      <line x1="32" y1="112" x2="32" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+      <line x1="48" y1="112" x2="48" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+    </svg></div>
+      <div class="tt-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#e8c064" stroke-width="2.2"/>
+      <polygon points="40,24 58,48 40,72 22,48" fill="#591814" stroke="#e8c064" stroke-width="1.8"/>
+      <polygon points="40,34 50,48 40,62 30,48" fill="none" stroke="#f8dfa0" stroke-width="1.3"/>
+      <polygon points="40,42 45,48 40,54 35,48" fill="#f8dfa0"/>
+      <polygon points="40,76 50,90 40,104 30,90" fill="rgba(232,192,100,0.22)" stroke="#e8c064" stroke-width="1.4"/>
+      <line x1="40" y1="104" x2="40" y2="142" stroke="#e8c064" stroke-width="1.6"/>
+      <line x1="32" y1="112" x2="32" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+      <line x1="48" y1="112" x2="48" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+    </svg></div>
+    </div>
+
+    <div class="tt-cover-card">
+      <div class="tt-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="32,6 58,32 32,58 6,32" fill="rgba(232,192,100,0.12)" stroke="#e8c064" stroke-width="1.6"/>
+      <polygon points="32,14 50,32 32,50 14,32" fill="none" stroke="#f8dfa0" stroke-width="1.2"/>
+      <polygon points="32,22 42,32 32,42 22,32" fill="#e8c064"/>
+    </svg></div>
+      <p class="tt-cover-sub">Shalom & Tabe · Nekaf Mese</p>
+      <p class="tt-cover-kicker">Pemberkatan & Resepsi · Tenun Buna Timor</p>
+      <h2 class="tt-cover-names">Mateus & Elisabeth</h2>
+      <p class="tt-cover-date">Sabtu, 23 September 2028 · Kota Kupang</p>
+      <div class="tt-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="tt-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="tt-section tt-hero">
+      <div class="tt-hangings" aria-hidden="true">
+        <div class="tt-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#e8c064" stroke-width="2.2"/>
+      <polygon points="40,24 58,48 40,72 22,48" fill="#591814" stroke="#e8c064" stroke-width="1.8"/>
+      <polygon points="40,34 50,48 40,62 30,48" fill="none" stroke="#f8dfa0" stroke-width="1.3"/>
+      <polygon points="40,42 45,48 40,54 35,48" fill="#f8dfa0"/>
+      <polygon points="40,76 50,90 40,104 30,90" fill="rgba(232,192,100,0.22)" stroke="#e8c064" stroke-width="1.4"/>
+      <line x1="40" y1="104" x2="40" y2="142" stroke="#e8c064" stroke-width="1.6"/>
+      <line x1="32" y1="112" x2="32" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+      <line x1="48" y1="112" x2="48" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+    </svg></div>
+        <div class="tt-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="24" stroke="#e8c064" stroke-width="2.2"/>
+      <polygon points="40,24 58,48 40,72 22,48" fill="#591814" stroke="#e8c064" stroke-width="1.8"/>
+      <polygon points="40,34 50,48 40,62 30,48" fill="none" stroke="#f8dfa0" stroke-width="1.3"/>
+      <polygon points="40,42 45,48 40,54 35,48" fill="#f8dfa0"/>
+      <polygon points="40,76 50,90 40,104 30,90" fill="rgba(232,192,100,0.22)" stroke="#e8c064" stroke-width="1.4"/>
+      <line x1="40" y1="104" x2="40" y2="142" stroke="#e8c064" stroke-width="1.6"/>
+      <line x1="32" y1="112" x2="32" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+      <line x1="48" y1="112" x2="48" y2="132" stroke="#e8c064" stroke-width="1.1"/>
+    </svg></div>
+      </div>
+
+      <div class="tt-inner">
+        <div class="tt-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="22" x2="86" y2="22" stroke="#e8c064" stroke-width="1.3"/>
+      <line x1="154" y1="22" x2="224" y2="22" stroke="#e8c064" stroke-width="1.3"/>
+      <polygon points="104,22 120,8 136,22 120,36" fill="rgba(232,192,100,0.2)" stroke="#f8dfa0" stroke-width="1.5"/>
+      <polygon points="113,22 120,15 127,22 120,29" fill="#e8c064"/>
+    </svg></div>
+        <div class="tt-hero-crest editable">Tenun Buna Timor · Motif Geometris · Atoin Meto</div>
+        <p class="tt-hero-eyebrow editable">Undangan Pernikahan Adat Timor NTT</p>
+        <h1 class="editable">Mateus & Elisabeth</h1>
+        <p class="tt-hero-intro editable">Dengan mengucap syukur kepada Tuhan Yang Maha Kasih dan restu kedua keluarga besar, kami mengundang Bapak/Ibu/Saudara/i menghadiri Ibadah Pemberkatan dan Resepsi Pernikahan kami.</p>
+        <p class="tt-hero-greet" id="tt-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="tt-hero-date editable">Sabtu, 23 September 2028 · Kota Kupang</div>
+
+        <div class="tt-countdown" data-countdown-date="2028-09-23T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="tt-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="tt-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="tt-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="tt-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="tt-section is-alt">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-card tt-quote-box">
+          <p class="tt-quote-motif editable">Nekaf Mese Ansaof Mese</p>
+          <p class="tt-quote-text editable">“Kasih itu sabar; kasih itu murah hati; ia tidak memegahkan diri, ia menutupi segala sesuatu, percaya segala sesuatu, dan sabar menanggung segala sesuatu.”</p>
+          <p class="tt-quote-source editable">1 Korintus 13:4–7 · Semboyan Luhur Tanah Timor</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="tt-section">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Kedua Mempelai · Kain Buna Merah Emas</p>
+          <h2 class="editable">Satu Hati, Satu Jiwa dalam Kasih</h2>
+          <p class="editable">Dengan sukacita dan ucapan syukur keluarga besar, kami memperkenalkan kedua mempelai terkasih.</p>
+        </div>
+
+        <div class="tt-couple-grid">
+          <article class="tt-card tt-profile">
+            <div class="tt-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Timor" />
+            </div>
+            <p class="tt-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Mateus Rinaldi Kase, S.IP.</h3>
+            <p class="editable">Putra pertama dari Bapak Yohanes Kase & Ibu Martha Taneo</p>
+            <p class="tt-profile-origin editable">Soe · Timor Tengah Selatan, NTT</p>
+          </article>
+
+          <article class="tt-card tt-profile">
+            <div class="tt-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Timor" />
+            </div>
+            <p class="tt-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Elisabeth Clara Taolin, S.Kep.</h3>
+            <p class="editable">Putri bungsu dari Bapak Paulus Taolin & Ibu Regina Bria</p>
+            <p class="tt-profile-origin editable">Kota Kupang · Nusa Tenggara Timur</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="tt-section is-alt">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Tata Upacara · Adat Timor</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi pelengkap kebahagiaan keluarga besar kami.</p>
+        </div>
+
+        <div class="tt-events-grid">
+
+          <article class="tt-card tt-event-card">
+            <span class="tt-event-badge editable">Adat Timor</span>
+            <h3 class="editable">Hae Puah Manus (Sirih Pinang)</h3>
+            <p class="tt-event-date editable">Jumat, 22 September 2028</p>
+            <p class="editable">15.30 – 18.00 WITA</p>
+            <p class="editable tt-muted">Rumah Besar Keluarga Kase, Kota Kupang</p>
+          </article>
+
+          <article class="tt-card tt-event-card">
+            <span class="tt-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="tt-event-date editable">Sabtu, 23 September 2028</p>
+            <p class="editable">09.00 – 11.00 WITA</p>
+            <p class="editable tt-muted">Gereja Kota Kupang (GMIT), Kupang</p>
+          </article>
+
+          <article class="tt-card tt-event-card">
+            <span class="tt-event-badge editable">Resepsi</span>
+            <h3 class="editable">Jamuan Kasih Tenun Buna</h3>
+            <p class="tt-event-date editable">Sabtu, 23 September 2028</p>
+            <p class="editable">18.30 – 22.00 WITA</p>
+            <p class="editable tt-muted">Aston Kupang Grand Ballroom · Busana Tenun Timor / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="tt-section">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Lokasi Acara · Kota Kupang</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Gereja Kota Kupang & Aston Kupang Ballroom</p>
+        </div>
+
+        <div class="tt-card tt-map-card">
+          <div class="tt-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Timor Tenun Buna"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-10.1772,123.6070&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="tt-map-address editable">Jl. Timor Raya No. 142, Kel. Kelapa Lima, Kec. Kelapa Lima, Kota Kupang, NTT 85228</p>
+          <a
+            class="tt-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-10.1772,123.6070"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="tt-section is-alt">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Jalinan Kasih di Bumi Flobamora</h2>
+          <p class="editable">Dipertemukan oleh doa, restu orang tua, dan kehangatan tradisi Timor.</p>
+        </div>
+
+        <div class="tt-timeline">
+
+          <article class="tt-card tt-story-item">
+            <div class="tt-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Perjumpaan di Pesta Tenun NTT</h3>
+              <p class="editable">Dipertemukan oleh kecintaan yang sama pada tenun Buna merah-hitam-emas dan alunan merdu Sasando.</p>
+            </div>
+          </article>
+
+          <article class="tt-card tt-story-item">
+            <div class="tt-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Prosesi Sirih Pinang Keluarga</h3>
+              <p class="editable">Pertemuan hangat kedua rumpun keluarga Timor menyatukan doa restu dalam ikatan adat.</p>
+            </div>
+          </article>
+
+          <article class="tt-card tt-story-item">
+            <div class="tt-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Pemberkatan & Resepsi Buna</h3>
+              <p class="editable">Berbalut kain Tenun Buna kebesaran mengukuhkan janji setia dalam satu hati satu jiwa.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="tt-section">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Galeri · Geometris Buna Emas</p>
+          <h2 class="editable">Kehangatan Tenun Buna Timor</h2>
+          <p class="editable">Ragam geometris merah marun, hitam, dan emas melambangkan keberanian, persaudaraan, dan keluhuran kasih.</p>
+        </div>
+
+        <div class="tt-gallery-grid">
+          <div class="tt-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Timor Tenun Buna" /></div>
+          <div class="tt-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Dekorasi Pernikahan Timor Tenun Buna" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="tt-section is-alt">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="tt-gift-grid">
+
+          <article class="tt-gift-card">
+            <div class="tt-gift-seal" aria-hidden="true">MK</div>
+            <h3 class="editable">Bank NTT</h3>
+            <code class="editable" data-copy-target>0010 2149 8820 5</code>
+            <p class="editable tt-muted">a.n. Mateus Rinaldi Kase</p>
+            <button type="button" class="tt-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="tt-gift-card">
+            <div class="tt-gift-seal" aria-hidden="true">ET</div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0039 0104 8219 532</code>
+            <p class="editable tt-muted">a.n. Elisabeth Clara Taolin</p>
+            <button type="button" class="tt-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="tt-section">
+      <div class="tt-inner tt-reveal">
+        <div class="tt-heading">
+          <p class="tt-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="tt-card tt-rsvp-wrap">
+          <div class="tt-rsvp-summary" id="tt-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="tt-rsvp-form" class="tt-rsvp-form" novalidate>
+            <div class="tt-field">
+              <label for="tt-guest-input">Nama Lengkap</label>
+              <input id="tt-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="tt-field-row">
+              <div class="tt-field">
+                <label for="tt-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="tt-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="tt-field">
+                <label for="tt-count-input">Jumlah Tamu</label>
+                <input id="tt-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="tt-field">
+              <label for="tt-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="tt-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="tt-btn-primary tt-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="tt-rsvp-list" class="tt-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="tt-section tt-footer is-alt">
+      <div class="tt-inner tt-reveal">
+        <p class="tt-footer-title editable">Tabe & Terima Kasih</p>
+        <p class="tt-footer-text editable">Atas kehadiran, doa restu, serta perhatian Bapak/Ibu/Saudara/i, kami mengucapkan limpah terima kasih. Tuhan memberkati kita semua.</p>
+        <a
+          class="tt-btn-primary"
+          href="https://wa.me/6281239001839?text=Shalom%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Mateus%20%26%20Elisabeth"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="tt-footer-names editable">Mateus & Elisabeth</strong>
+        <p class="tt-footer-families editable">Keluarga Besar Yohanes Kase & Keluarga Besar Paulus Taolin</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="tt-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Sasando Timor">
+    <span class="tt-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="tt-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="tt-lightbox" class="tt-lightbox">
+    <button type="button" id="tt-lightbox-close" class="tt-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="tt-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="tt-toast" class="tt-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-07"></script>
+  <script src="editor.js?v=20261220-07"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
