@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#471612" />
+  <meta name="description" content="Undangan pernikahan adat Dayak Iban bernuansa merah marun Tenun Pua Kumbu (#471612) dan emas manik enggang (#e5b653) dengan bingkai geometris Kalimantan, galeri, peta lokasi, dan RSVP." />
+  <title>Dayak Iban Tenun Pua · Undangan Pernikahan Adat Dayak</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-15" />
+</head>
+<body class="di-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="di-particles" class="di-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="di-cover" class="di-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="di-hangings" aria-hidden="true">
+      <div class="di-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5b653" stroke-width="1.3"/>
+  <polygon points="40,30 56,56 40,82 24,56" fill="#6b2019" stroke="#e5b653" stroke-width="1.5"/>
+  <polygon points="40,40 48,56 40,72 32,56" fill="#2b0b08" stroke="#fff0c7" stroke-width="1"/>
+  <circle cx="40" cy="56" r="3.5" fill="#e5b653"/>
+  <path d="M26 88 Q40 100 54 88 L49 112 L40 104 L31 112 Z" fill="#8f2c22" stroke="#e5b653" stroke-width="1.2"/>
+  <circle cx="32" cy="122" r="3" fill="#e5b653"/>
+  <circle cx="40" cy="128" r="3.5" fill="#fff0c7"/>
+  <circle cx="48" cy="122" r="3" fill="#e5b653"/>
+  <line x1="32" y1="125" x2="29" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+  <line x1="40" y1="131" x2="40" y2="168" stroke="#fff0c7" stroke-width="1.3"/>
+  <line x1="48" y1="125" x2="51" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+</svg></div>
+      <div class="di-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5b653" stroke-width="1.3"/>
+  <polygon points="40,30 56,56 40,82 24,56" fill="#6b2019" stroke="#e5b653" stroke-width="1.5"/>
+  <polygon points="40,40 48,56 40,72 32,56" fill="#2b0b08" stroke="#fff0c7" stroke-width="1"/>
+  <circle cx="40" cy="56" r="3.5" fill="#e5b653"/>
+  <path d="M26 88 Q40 100 54 88 L49 112 L40 104 L31 112 Z" fill="#8f2c22" stroke="#e5b653" stroke-width="1.2"/>
+  <circle cx="32" cy="122" r="3" fill="#e5b653"/>
+  <circle cx="40" cy="128" r="3.5" fill="#fff0c7"/>
+  <circle cx="48" cy="122" r="3" fill="#e5b653"/>
+  <line x1="32" y1="125" x2="29" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+  <line x1="40" y1="131" x2="40" y2="168" stroke="#fff0c7" stroke-width="1.3"/>
+  <line x1="48" y1="125" x2="51" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+</svg></div>
+    </div>
+    <div class="di-cover-card">
+      <div class="di-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="32,6 56,32 32,58 8,32" stroke="#e5b653" stroke-width="1.5" fill="rgba(229,182,83,0.08)"/>
+  <path d="M18 36 Q32 14 46 36 Q32 28 18 36 Z" fill="rgba(229,182,83,0.32)" stroke="#fff0c7" stroke-width="1.3"/>
+  <path d="M24 44 L32 32 L40 44 Z" fill="#e5b653" opacity="0.85"/>
+  <circle cx="32" cy="22" r="2.6" fill="#fff0c7"/>
+</svg></div>
+      <p class="di-cover-sub">Gawai Belah Pinang · Adat Dayak Iban</p>
+      <p class="di-cover-kicker">Tenun Pua Kumbu · Pesona Enggang Borneo</p>
+      <h2 class="di-cover-names">Bambang &amp; Sinta</h2>
+      <p class="di-cover-date">Sabtu, 12 Januari 2030 · Rumah Radakng Heritage Hall, Pontianak</p>
+      <div class="di-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="di-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="di-section di-hero">
+      <div class="di-hangings" aria-hidden="true">
+        <div class="di-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5b653" stroke-width="1.3"/>
+  <polygon points="40,30 56,56 40,82 24,56" fill="#6b2019" stroke="#e5b653" stroke-width="1.5"/>
+  <polygon points="40,40 48,56 40,72 32,56" fill="#2b0b08" stroke="#fff0c7" stroke-width="1"/>
+  <circle cx="40" cy="56" r="3.5" fill="#e5b653"/>
+  <path d="M26 88 Q40 100 54 88 L49 112 L40 104 L31 112 Z" fill="#8f2c22" stroke="#e5b653" stroke-width="1.2"/>
+  <circle cx="32" cy="122" r="3" fill="#e5b653"/>
+  <circle cx="40" cy="128" r="3.5" fill="#fff0c7"/>
+  <circle cx="48" cy="122" r="3" fill="#e5b653"/>
+  <line x1="32" y1="125" x2="29" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+  <line x1="40" y1="131" x2="40" y2="168" stroke="#fff0c7" stroke-width="1.3"/>
+  <line x1="48" y1="125" x2="51" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+</svg></div>
+        <div class="di-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#e5b653" stroke-width="1.3"/>
+  <polygon points="40,30 56,56 40,82 24,56" fill="#6b2019" stroke="#e5b653" stroke-width="1.5"/>
+  <polygon points="40,40 48,56 40,72 32,56" fill="#2b0b08" stroke="#fff0c7" stroke-width="1"/>
+  <circle cx="40" cy="56" r="3.5" fill="#e5b653"/>
+  <path d="M26 88 Q40 100 54 88 L49 112 L40 104 L31 112 Z" fill="#8f2c22" stroke="#e5b653" stroke-width="1.2"/>
+  <circle cx="32" cy="122" r="3" fill="#e5b653"/>
+  <circle cx="40" cy="128" r="3.5" fill="#fff0c7"/>
+  <circle cx="48" cy="122" r="3" fill="#e5b653"/>
+  <line x1="32" y1="125" x2="29" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+  <line x1="40" y1="131" x2="40" y2="168" stroke="#fff0c7" stroke-width="1.3"/>
+  <line x1="48" y1="125" x2="51" y2="158" stroke="#e5b653" stroke-width="1.2"/>
+</svg></div>
+      </div>
+      <div class="di-inner di-hero-panel">
+        <div class="di-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="12" y1="20" x2="82" y2="20" stroke="#e5b653" stroke-width="1.1"/>
+  <line x1="158" y1="20" x2="228" y2="20" stroke="#e5b653" stroke-width="1.1"/>
+  <polygon points="120,6 138,20 120,34 102,20" fill="rgba(229,182,83,0.18)" stroke="#e5b653" stroke-width="1.5"/>
+  <polygon points="120,13 128,20 120,27 112,20" fill="#fff0c7"/>
+  <circle cx="90" cy="20" r="2.4" fill="#e5b653"/>
+  <circle cx="150" cy="20" r="2.4" fill="#e5b653"/>
+</svg></div>
+        <div class="di-hero-crest editable">Tenun Pua Kumbu · Manik Emas · Bulu Enggang</div>
+        <p class="di-hero-eyebrow editable">Undangan Pernikahan Adat</p>
+        <h1 class="editable">Bambang &amp; Sinta</h1>
+        <p class="di-hero-intro editable">Dengan penuh hormat dan syukur atas berkah leluhur serta Tuhan Yang Maha Esa, kami mengundang Bapak/Ibu/Saudara/i menghadiri ikatan janji suci pernikahan kami.</p>
+        <p class="di-hero-greet" id="di-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="di-hero-date editable">Sabtu, 12 Januari 2030 · Rumah Radakng Heritage Hall, Pontianak</div>
+
+        <div class="di-countdown" data-countdown-date="2030-01-12T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="di-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="di-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="di-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="di-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="di-section is-alt">
+      <div class="di-inner di-reveal">
+        <div class="di-card di-quote-box">
+          <p class="di-quote-motif editable">Adil Ka’ Talino, Bacuramin Ka’ Saruga</p>
+          <p class="di-quote-extra editable">Basengat Ka’ Jubata</p>
+          <p class="di-quote-text editable">“Sebagaimana benang Pua Kumbu yang ditenun dengan ketabahan dan doa, semoga ikatan dua jiwa ini kuat menjaga kasih, menghormati sesama, dan lestari sepanjang masa.”</p>
+          <p class="di-quote-source editable">Filosofi Luhur Adat Dayak Borneo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="di-section">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Bambang &amp; Sinta</h2>
+          <p class="editable">Dua keluarga besar bersatu dalam naungan doa restu dan kearifan tradisi Kalimantan Barat.</p>
+        </div>
+
+        <div class="di-couple-grid">
+          <article class="di-card di-profile">
+            <div class="di-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Dayak Iban Tenun Pua" />
+            </div>
+            <p class="di-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bambang Jantau, S.T.</h3>
+            <p class="editable">Putra dari Bapak Jantau Libau &amp; Ibu Dayang Lema</p>
+            <p class="di-profile-origin editable">Pontianak · Kalimantan Barat</p>
+          </article>
+
+          <article class="di-card di-profile">
+            <div class="di-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Dayak Iban Tenun Pua" />
+            </div>
+            <p class="di-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Sinta Rina, S.Pd.</h3>
+            <p class="editable">Putri dari Bapak Rina Abang &amp; Ibu Mariam Urai</p>
+            <p class="di-profile-origin editable">Sintang · Kalimantan Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="di-section is-alt">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Rangkaian Upacara</p>
+          <h2 class="editable">Prosesi Adat &amp; Resepsi</h2>
+          <p class="editable">Kehadiran Anda merupakan kehormatan terbesar bagi keluarga besar kedua mempelai.</p>
+        </div>
+
+        <div class="di-events-grid">
+          <article class="di-card di-event-card">
+            <span class="di-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ikrar &amp; Belah Pinang</h3>
+            <p class="di-event-date editable">Sabtu, 12 Januari 2030</p>
+            <p class="editable">09.00 – 11.00 WIB</p>
+            <p class="editable di-muted">Balai Utama Rumah Radakng</p>
+          </article>
+          <article class="di-card di-event-card">
+            <span class="di-event-badge editable">Adat Gawai</span>
+            <h3 class="editable">Tari Enggang &amp; Doa Tetua</h3>
+            <p class="di-event-date editable">Sabtu, 12 Januari 2030</p>
+            <p class="editable">11.30 – 13.00 WIB</p>
+            <p class="editable di-muted">Pelataran Heritage Hall</p>
+          </article>
+          <article class="di-card di-event-card">
+            <span class="di-event-badge editable">Resepsi</span>
+            <h3 class="editable">Ramah Tamah &amp; Jamuan</h3>
+            <p class="di-event-date editable">Sabtu, 12 Januari 2030</p>
+            <p class="editable">13.30 – 17.00 WIB</p>
+            <p class="editable di-muted">Rumah Radakng Heritage Hall, Pontianak</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="di-section">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Lokasi Acara · Kalimantan Barat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Rumah Radakng Heritage Hall, Pontianak</p>
+        </div>
+
+        <div class="di-card di-map-card">
+          <div class="di-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Dayak Iban Tenun Pua"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-0.0439,109.3189&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="di-map-address editable">Jl. Sutan Syahrir No. 89, Sungai Bangkong, Kec. Pontianak Kota, Kota Pontianak, Kalimantan Barat</p>
+          <a
+            class="di-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-0.0439,109.3189"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="di-section is-alt">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Tenun Kisah Dua Hati</h2>
+          <p class="editable">Perjalanan sederhana yang dirajut menjadi ikrar abadi penuh hormat dan kasih sayang.</p>
+        </div>
+
+        <div class="di-timeline">
+          <article class="di-card di-story-item">
+            <div class="di-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama di Khatulistiwa</h3>
+              <p class="editable">Berjumpa di acara budaya Pontianak dan saling bertukar cerita mengenai pelestarian tenun tradisional.</p>
+            </div>
+          </article>
+          <article class="di-card di-story-item">
+            <div class="di-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Lamaran Adat di Sintang</h3>
+              <p class="editable">Kedua keluarga bertemu dengan hangat membawa hantaran tradisi dan sepakat menyatukan langkah.</p>
+            </div>
+          </article>
+          <article class="di-card di-story-item">
+            <div class="di-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Mengikat Janji Suci</h3>
+              <p class="editable">Merayakan awal kehidupan rumah tangga dalam balutan kemegahan Tenun Pua Kumbu dan doa restu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="di-section">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Bambang &amp; Sinta</h2>
+          <p class="editable">Rangkaian potret penuh kebahagiaan dalam harmoni adat dan cinta yang tulus.</p>
+        </div>
+
+        <div class="di-gallery-grid">
+          <div class="di-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Dayak Iban Tenun Pua" /></div>
+          <div class="di-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Dayak Iban Tenun Pua" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="di-section is-alt">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="di-gift-grid">
+          <article class="di-gift-card">
+            <div class="di-gift-seal" aria-hidden="true"><span>BJ</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1460 0198 4421 0</code>
+            <p class="editable di-muted">a.n. Bambang Jantau</p>
+            <button type="button" class="di-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="di-gift-card">
+            <div class="di-gift-seal" aria-hidden="true"><span>SR</span></div>
+            <h3 class="editable">Bank Kalbar / BCA</h3>
+            <code class="editable" data-copy-target>7902 5531 8810</code>
+            <p class="editable di-muted">a.n. Sinta Rina</p>
+            <button type="button" class="di-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="di-section">
+      <div class="di-inner di-reveal">
+        <div class="di-heading">
+          <p class="di-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="di-card di-rsvp-wrap">
+          <div class="di-rsvp-summary" id="di-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="di-rsvp-form" class="di-rsvp-form" novalidate>
+            <div class="di-field">
+              <label for="di-guest-input">Nama Lengkap</label>
+              <input id="di-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="di-field-row">
+              <div class="di-field">
+                <label for="di-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="di-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="di-field">
+                <label for="di-count-input">Jumlah Tamu</label>
+                <input id="di-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="di-field">
+              <label for="di-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="di-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="di-btn-primary di-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="di-rsvp-list" class="di-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="di-section di-footer is-alt">
+      <div class="di-inner di-reveal">
+        <p class="di-footer-title editable">Terima Kasih Atas Doa Restu Anda</p>
+        <p class="di-footer-text editable">Kehadiran dan doa tulus Bapak/Ibu/Saudara/i menjadi pelita keberkahan bagi rumah tangga kami.</p>
+        <a
+          class="di-btn-primary"
+          href="https://wa.me/6281256789012?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Bambang%20%26%20Sinta"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="di-footer-names editable">Bambang &amp; Sinta</strong>
+        <p class="di-footer-families editable">Keluarga Besar Jantau Libau &amp; Keluarga Besar Rina Abang</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="di-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Saron & Gawai Borneo">
+    <span class="di-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="di-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="di-lightbox" class="di-lightbox">
+    <button type="button" id="di-lightbox-close" class="di-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="di-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="di-toast" class="di-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-15"></script>
+  <script src="editor.js?v=20261220-15"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

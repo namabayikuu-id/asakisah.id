@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6e2a3b" />
+  <meta name="description" content="Undangan pernikahan floral Kyoto bernuansa merah plum lembut (#6e2a3b) dan merah muda kelopak sakura (#f6c8d3) dengan gerbang Torii, kipas lipat Jepang, galeri, peta lokasi, dan RSVP." />
+  <title>Sakura Kyoto Blush · Undangan Pernikahan Floral Jepang</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-15" />
+</head>
+<body class="sk-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="sk-particles" class="sk-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/mandarin-guzheng.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="sk-cover" class="sk-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="sk-hangings" aria-hidden="true">
+      <div class="sk-hanging"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#f6c8d3" stroke-width="1.2"/>
+  <path d="M16 58 Q40 28 64 58 L40 82 Z" fill="rgba(246,200,211,0.25)" stroke="#f6c8d3" stroke-width="1.4"/>
+  <line x1="40" y1="82" x2="28" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="40" y2="40" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="52" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <circle cx="40" cy="82" r="3" fill="#f6c8d3"/>
+  <line x1="40" y1="85" x2="40" y2="148" stroke="#f6c8d3" stroke-width="1.2"/>
+  <circle cx="40" cy="118" r="5" fill="#f6c8d3" opacity="0.75"/>
+</svg></div>
+      <div class="sk-hanging is-right"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#f6c8d3" stroke-width="1.2"/>
+  <path d="M16 58 Q40 28 64 58 L40 82 Z" fill="rgba(246,200,211,0.25)" stroke="#f6c8d3" stroke-width="1.4"/>
+  <line x1="40" y1="82" x2="28" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="40" y2="40" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="52" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <circle cx="40" cy="82" r="3" fill="#f6c8d3"/>
+  <line x1="40" y1="85" x2="40" y2="148" stroke="#f6c8d3" stroke-width="1.2"/>
+  <circle cx="40" cy="118" r="5" fill="#f6c8d3" opacity="0.75"/>
+</svg></div>
+    </div>
+    <div class="sk-cover-card">
+      <div class="sk-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="24" stroke="#f6c8d3" stroke-width="1.3" fill="rgba(246,200,211,0.1)"/>
+  <path d="M16 24 Q32 28 48 24" stroke="#fff0f4" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="20" y1="30" x2="44" y2="30" stroke="#f6c8d3" stroke-width="1.6"/>
+  <line x1="24" y1="26" x2="24" y2="46" stroke="#f6c8d3" stroke-width="2"/>
+  <line x1="40" y1="26" x2="40" y2="46" stroke="#f6c8d3" stroke-width="2"/>
+</svg></div>
+      <p class="sk-cover-sub">Hanami · Musim Semi Kasih</p>
+      <p class="sk-cover-kicker">Sakura Kyoto Blush · Torii &amp; Sensu</p>
+      <h2 class="sk-cover-names">Raka &amp; Hana</h2>
+      <p class="sk-cover-date">Sabtu, 2 Februari 2030 · Sakura Pavilion Garden, Lembang</p>
+      <div class="sk-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="sk-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="sk-section sk-hero">
+      <div class="sk-hangings" aria-hidden="true">
+        <div class="sk-hanging"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#f6c8d3" stroke-width="1.2"/>
+  <path d="M16 58 Q40 28 64 58 L40 82 Z" fill="rgba(246,200,211,0.25)" stroke="#f6c8d3" stroke-width="1.4"/>
+  <line x1="40" y1="82" x2="28" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="40" y2="40" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="52" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <circle cx="40" cy="82" r="3" fill="#f6c8d3"/>
+  <line x1="40" y1="85" x2="40" y2="148" stroke="#f6c8d3" stroke-width="1.2"/>
+  <circle cx="40" cy="118" r="5" fill="#f6c8d3" opacity="0.75"/>
+</svg></div>
+        <div class="sk-hanging is-right"><svg viewBox="0 0 80 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#f6c8d3" stroke-width="1.2"/>
+  <path d="M16 58 Q40 28 64 58 L40 82 Z" fill="rgba(246,200,211,0.25)" stroke="#f6c8d3" stroke-width="1.4"/>
+  <line x1="40" y1="82" x2="28" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="40" y2="40" stroke="#ffdbe4" stroke-width="0.9"/>
+  <line x1="40" y1="82" x2="52" y2="46" stroke="#ffdbe4" stroke-width="0.9"/>
+  <circle cx="40" cy="82" r="3" fill="#f6c8d3"/>
+  <line x1="40" y1="85" x2="40" y2="148" stroke="#f6c8d3" stroke-width="1.2"/>
+  <circle cx="40" cy="118" r="5" fill="#f6c8d3" opacity="0.75"/>
+</svg></div>
+      </div>
+      <div class="sk-inner sk-hero-panel">
+        <div class="sk-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 22 Q68 12 120 20 Q172 28 224 18" stroke="#f6c8d3" stroke-width="1.3" fill="none"/>
+  <circle cx="92" cy="18" r="4" fill="#ffdbe4"/>
+  <circle cx="120" cy="20" r="5.5" fill="#f6c8d3"/>
+  <circle cx="148" cy="22" r="4" fill="#ffdbe4"/>
+  <circle cx="120" cy="20" r="2" fill="#6e2a3b"/>
+</svg></div>
+        <div class="sk-hero-crest editable">Gerbang Torii · Kelopak Sakura · Kipas Lipat</div>
+        <p class="sk-hero-eyebrow editable">Undangan Pernikahan</p>
+        <h1 class="editable">Raka &amp; Hana</h1>
+        <p class="sk-hero-intro editable">Bagaikan kelopak sakura yang bermekaran lembut diterpa angin pagi Kyoto, kami mengundang Anda merayakan mekarnya janji suci pernikahan kami.</p>
+        <p class="sk-hero-greet" id="sk-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="sk-hero-date editable">Sabtu, 2 Februari 2030 · Sakura Pavilion Garden, Lembang</div>
+
+        <div class="sk-countdown" data-countdown-date="2030-02-02T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="sk-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="sk-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="sk-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="sk-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="sk-section is-alt">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-card sk-quote-box">
+          <p class="sk-quote-motif editable">Mono no Aware · Keindahan yang Tulus</p>
+          <p class="sk-quote-extra editable">Two Petals, One Spring</p>
+          <p class="sk-quote-text editable">“Setiap kelopak yang jatuh mengingatkan kita untuk menghargai setiap detik kebersamaan dengan penuh kelembutan, rasa syukur, dan cinta yang abadi.”</p>
+          <p class="sk-quote-source editable">Raka &amp; Hana · Kyoto &amp; Lembang</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="sk-section">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Raka &amp; Hana</h2>
+          <p class="editable">Dua budaya indah berpadu dalam kesederhanaan, kelembutan, dan doa restu keluarga.</p>
+        </div>
+
+        <div class="sk-couple-grid">
+          <article class="sk-card sk-profile">
+            <div class="sk-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Sakura Kyoto Blush" />
+            </div>
+            <p class="sk-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raka Mahendra, S.Kom.</h3>
+            <p class="editable">Putra dari Bapak Dedi Mahendra &amp; Ibu Yuniarti</p>
+            <p class="sk-profile-origin editable">Surabaya · Jawa Timur</p>
+          </article>
+
+          <article class="sk-card sk-profile">
+            <div class="sk-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Sakura Kyoto Blush" />
+            </div>
+            <p class="sk-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Hana Sato, S.Hum.</h3>
+            <p class="editable">Putri dari Bapak Kenji Sato &amp; Ibu Dewi Lestari</p>
+            <p class="sk-profile-origin editable">Kyoto &amp; Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="sk-section is-alt">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Rangkaian Acara</p>
+          <h2 class="editable">Tea Ceremony &amp; Hanami Reception</h2>
+          <p class="editable">Kami menyambut hangat kehadiran Anda dalam balutan busana bernuansa blush, maroon, atau krem.</p>
+        </div>
+
+        <div class="sk-events-grid">
+          <article class="sk-card sk-event-card">
+            <span class="sk-event-badge editable">Ceremony</span>
+            <h3 class="editable">Akad &amp; Upacara Teh</h3>
+            <p class="sk-event-date editable">Sabtu, 2 Februari 2030</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="editable sk-muted">Torii Garden Pavilion</p>
+          </article>
+          <article class="sk-card sk-event-card">
+            <span class="sk-event-badge editable">Hanami</span>
+            <h3 class="editable">Foto Bersama &amp; Akustik</h3>
+            <p class="sk-event-date editable">Sabtu, 2 Februari 2030</p>
+            <p class="editable">12.00 – 13.00 WIB</p>
+            <p class="editable sk-muted">Blossom Courtyard</p>
+          </article>
+          <article class="sk-card sk-event-card">
+            <span class="sk-event-badge editable">Resepsi</span>
+            <h3 class="editable">Kyoto Kaiseki Jamuan</h3>
+            <p class="sk-event-date editable">Sabtu, 2 Februari 2030</p>
+            <p class="editable">13.30 – 16.30 WIB</p>
+            <p class="editable sk-muted">Sakura Pavilion Garden, Lembang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="sk-section">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Lokasi Acara · Bandung Barat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Sakura Pavilion Garden, Lembang</p>
+        </div>
+
+        <div class="sk-card sk-map-card">
+          <div class="sk-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sakura Kyoto Blush"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8147,107.6186&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="sk-map-address editable">Jl. Raya Tangkuban Parahu Km. 8, Cikole, Kec. Lembang, Kab. Bandung Barat, Jawa Barat</p>
+          <a
+            class="sk-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8147,107.6186"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="sk-section is-alt">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Kelopak Cerita Kami</h2>
+          <p class="editable">Kisah lembut yang tumbuh dari pertemuan tak terduga di antara dedaunan musim semi.</p>
+        </div>
+
+        <div class="sk-timeline">
+          <article class="sk-card sk-story-item">
+            <div class="sk-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Pertemuan di Taman Maruyama</h3>
+              <p class="editable">Satu payung bening di tengah gerimis ringan mempertemukan dua langkah menuju arah yang sama.</p>
+            </div>
+          </article>
+          <article class="sk-card sk-story-item">
+            <div class="sk-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Lamaran di Tepi Sungai Kamogawa</h3>
+              <p class="editable">Suara air mengalir menjadi saksi janji sederhana untuk saling menjaga hingga akhir waktu.</p>
+            </div>
+          </article>
+          <article class="sk-card sk-story-item">
+            <div class="sk-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Mekar di Taman Sakura Lembang</h3>
+              <p class="editable">Merayakan ikrar pernikahan bersama seluruh keluarga dan sahabat terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="sk-section">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Raka &amp; Hana</h2>
+          <p class="editable">Bingkai kenangan lembut yang menyimpan hangatnya senyum dan cinta kami.</p>
+        </div>
+
+        <div class="sk-gallery-grid">
+          <div class="sk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Sakura Kyoto Blush" /></div>
+          <div class="sk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Sakura Kyoto Blush" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="sk-section is-alt">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="sk-gift-grid">
+          <article class="sk-gift-card">
+            <div class="sk-gift-seal" aria-hidden="true"><span>RM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4580 1129 6678</code>
+            <p class="editable sk-muted">a.n. Raka Mahendra</p>
+            <button type="button" class="sk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="sk-gift-card">
+            <div class="sk-gift-seal" aria-hidden="true"><span>HS</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1400 0983 2214 1</code>
+            <p class="editable sk-muted">a.n. Hana Sato</p>
+            <button type="button" class="sk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="sk-section">
+      <div class="sk-inner sk-reveal">
+        <div class="sk-heading">
+          <p class="sk-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="sk-card sk-rsvp-wrap">
+          <div class="sk-rsvp-summary" id="sk-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="sk-rsvp-form" class="sk-rsvp-form" novalidate>
+            <div class="sk-field">
+              <label for="sk-guest-input">Nama Lengkap</label>
+              <input id="sk-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="sk-field-row">
+              <div class="sk-field">
+                <label for="sk-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="sk-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="sk-field">
+                <label for="sk-count-input">Jumlah Tamu</label>
+                <input id="sk-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="sk-field">
+              <label for="sk-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="sk-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="sk-btn-primary sk-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="sk-rsvp-list" class="sk-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="sk-section sk-footer is-alt">
+      <div class="sk-inner sk-reveal">
+        <p class="sk-footer-title editable">Arigatou &amp; Terima Kasih</p>
+        <p class="sk-footer-text editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadikan musim semi kami terasa semakin sempurna.</p>
+        <a
+          class="sk-btn-primary"
+          href="https://wa.me/6281577889900?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Raka%20%26%20Hana"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="sk-footer-names editable">Raka &amp; Hana</strong>
+        <p class="sk-footer-families editable">Keluarga Besar Dedi Mahendra &amp; Keluarga Besar Kenji Sato</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="sk-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Taman Sakura Kyoto">
+    <span class="sk-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="sk-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="sk-lightbox" class="sk-lightbox">
+    <button type="button" id="sk-lightbox-close" class="sk-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="sk-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="sk-toast" class="sk-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-15"></script>
+  <script src="editor.js?v=20261220-15"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

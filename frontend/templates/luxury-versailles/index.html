@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#211a14" />
+  <meta name="description" content="Undangan pernikahan mewah bergaya istana Versailles bernuansa espresso obsidian (#211a14) dan emas Barok (#e8c56b) dengan bingkai ukir kerajaan, galeri, peta lokasi, dan RSVP." />
+  <title>Versailles Baroque · Undangan Pernikahan Royal Luxury</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-15" />
+</head>
+<body class="lv-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="lv-particles" class="lv-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lv-cover" class="lv-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lv-hangings" aria-hidden="true">
+      <div class="lv-hanging"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#e8c56b" stroke-width="1.2"/>
+  <path d="M24 44 Q40 28 56 44 Q48 64 40 68 Q32 64 24 44 Z" fill="rgba(232,197,107,0.16)" stroke="#e8c56b" stroke-width="1.3"/>
+  <circle cx="40" cy="48" r="4" fill="#fff3d1"/>
+  <path d="M26 78 C20 96 34 102 40 116 C46 102 60 96 54 78" stroke="#e8c56b" stroke-width="1.2" fill="none"/>
+  <polygon points="40,116 46,132 40,148 34,132" fill="#e8c56b" opacity="0.88"/>
+  <circle cx="40" cy="156" r="2.6" fill="#fff3d1"/>
+</svg></div>
+      <div class="lv-hanging is-right"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#e8c56b" stroke-width="1.2"/>
+  <path d="M24 44 Q40 28 56 44 Q48 64 40 68 Q32 64 24 44 Z" fill="rgba(232,197,107,0.16)" stroke="#e8c56b" stroke-width="1.3"/>
+  <circle cx="40" cy="48" r="4" fill="#fff3d1"/>
+  <path d="M26 78 C20 96 34 102 40 116 C46 102 60 96 54 78" stroke="#e8c56b" stroke-width="1.2" fill="none"/>
+  <polygon points="40,116 46,132 40,148 34,132" fill="#e8c56b" opacity="0.88"/>
+  <circle cx="40" cy="156" r="2.6" fill="#fff3d1"/>
+</svg></div>
+    </div>
+    <div class="lv-cover-card">
+      <div class="lv-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="24" stroke="#e8c56b" stroke-width="1.4" fill="rgba(232,197,107,0.08)"/>
+  <circle cx="32" cy="32" r="19" stroke="#f6dfa0" stroke-width="0.9" stroke-dasharray="2 3"/>
+  <path d="M18 40 L22 25 L29 33 L32 18 L35 33 L42 25 L46 40 Z" fill="rgba(232,197,107,0.34)" stroke="#fff3d1" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="20" y="40" width="24" height="4" rx="1.5" fill="#e8c56b"/>
+</svg></div>
+      <p class="lv-cover-sub">A Royal Baroque Evening</p>
+      <p class="lv-cover-kicker">Versailles Gold · Timeless Grandeur</p>
+      <h2 class="lv-cover-names">Adrian &amp; Celine</h2>
+      <p class="lv-cover-date">Sabtu, 26 Januari 2030 · The Grand Ballroom, St. Regis Jakarta</p>
+      <div class="lv-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lv-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lv-section lv-hero">
+      <div class="lv-hangings" aria-hidden="true">
+        <div class="lv-hanging"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#e8c56b" stroke-width="1.2"/>
+  <path d="M24 44 Q40 28 56 44 Q48 64 40 68 Q32 64 24 44 Z" fill="rgba(232,197,107,0.16)" stroke="#e8c56b" stroke-width="1.3"/>
+  <circle cx="40" cy="48" r="4" fill="#fff3d1"/>
+  <path d="M26 78 C20 96 34 102 40 116 C46 102 60 96 54 78" stroke="#e8c56b" stroke-width="1.2" fill="none"/>
+  <polygon points="40,116 46,132 40,148 34,132" fill="#e8c56b" opacity="0.88"/>
+  <circle cx="40" cy="156" r="2.6" fill="#fff3d1"/>
+</svg></div>
+        <div class="lv-hanging is-right"><svg viewBox="0 0 80 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="34" stroke="#e8c56b" stroke-width="1.2"/>
+  <path d="M24 44 Q40 28 56 44 Q48 64 40 68 Q32 64 24 44 Z" fill="rgba(232,197,107,0.16)" stroke="#e8c56b" stroke-width="1.3"/>
+  <circle cx="40" cy="48" r="4" fill="#fff3d1"/>
+  <path d="M26 78 C20 96 34 102 40 116 C46 102 60 96 54 78" stroke="#e8c56b" stroke-width="1.2" fill="none"/>
+  <polygon points="40,116 46,132 40,148 34,132" fill="#e8c56b" opacity="0.88"/>
+  <circle cx="40" cy="156" r="2.6" fill="#fff3d1"/>
+</svg></div>
+      </div>
+      <div class="lv-inner lv-hero-panel">
+        <div class="lv-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="12" y1="20" x2="76" y2="20" stroke="#e8c56b" stroke-width="1"/>
+  <line x1="164" y1="20" x2="228" y2="20" stroke="#e8c56b" stroke-width="1"/>
+  <path d="M84 20 Q98 6 112 20 Q120 28 128 20 Q142 6 156 20" stroke="#e8c56b" stroke-width="1.5" fill="none"/>
+  <path d="M96 20 Q120 34 144 20" stroke="#f6dfa0" stroke-width="1" fill="none"/>
+  <circle cx="120" cy="11" r="2.8" fill="#fff3d1"/>
+</svg></div>
+        <div class="lv-hero-crest editable">Ornamen Barok Klasik · Ukir Istana Emas</div>
+        <p class="lv-hero-eyebrow editable">By Royal Honour We Invite You To</p>
+        <h1 class="editable">Adrian &amp; Celine</h1>
+        <p class="lv-hero-intro editable">Dengan penuh rasa syukur dan kehormatan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan pernikahan kami dalam nuansa klasik istana Versailles.</p>
+        <p class="lv-hero-greet" id="lv-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lv-hero-date editable">Sabtu, 26 Januari 2030 · The Grand Ballroom, St. Regis Jakarta</div>
+
+        <div class="lv-countdown" data-countdown-date="2030-01-26T16:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="lv-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lv-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lv-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lv-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lv-section is-alt">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-card lv-quote-box">
+          <p class="lv-quote-motif editable">Amour Éternel</p>
+          <p class="lv-quote-extra editable">L’Art de S’Aimer</p>
+          <p class="lv-quote-text editable">“Cinta sejati bagaikan mahakarya klasik yang tak pernah pudar ditelan waktu—semakin berharga, semakin indah, dan selalu anggun di setiap masa.”</p>
+          <p class="lv-quote-source editable">Adrian &amp; Celine · Jakarta 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="lv-section">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">The Happy Couple</p>
+          <h2 class="editable">Adrian &amp; Celine</h2>
+          <p class="editable">Bersatunya dua keluarga terhormat dalam ikrar pernikahan suci dan doa restu.</p>
+        </div>
+
+        <div class="lv-couple-grid">
+          <article class="lv-card lv-profile">
+            <div class="lv-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Versailles Baroque" />
+            </div>
+            <p class="lv-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Adrian Wijaya, M.B.A.</h3>
+            <p class="editable">Putra dari Bapak Hartono Wijaya &amp; Ibu Evelyn Tan</p>
+            <p class="lv-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+
+          <article class="lv-card lv-profile">
+            <div class="lv-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Versailles Baroque" />
+            </div>
+            <p class="lv-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Celine Kusuma, S.Ds.</h3>
+            <p class="editable">Putri dari Bapak Gunawan Kusuma &amp; Ibu Diana Halim</p>
+            <p class="lv-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lv-section is-alt">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">Order of Events</p>
+          <h2 class="editable">Holy Matrimony &amp; Gala Banquet</h2>
+          <p class="editable">Dress code: Black Tie / Formal Evening Gown dalam palet hitam, sampanye, atau emas.</p>
+        </div>
+
+        <div class="lv-events-grid">
+          <article class="lv-card lv-event-card">
+            <span class="lv-event-badge editable">Ceremony</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="lv-event-date editable">Sabtu, 26 Januari 2030</p>
+            <p class="editable">16.00 – 17.30 WIB</p>
+            <p class="editable lv-muted">Astor Salon, St. Regis</p>
+          </article>
+          <article class="lv-card lv-event-card">
+            <span class="lv-event-badge editable">Aperitif</span>
+            <h3 class="editable">Champagne &amp; Quartet</h3>
+            <p class="lv-event-date editable">Sabtu, 26 Januari 2030</p>
+            <p class="editable">18.00 – 18.45 WIB</p>
+            <p class="editable lv-muted">Grand Foyer Terrace</p>
+          </article>
+          <article class="lv-card lv-event-card">
+            <span class="lv-event-badge editable">Banquet</span>
+            <h3 class="editable">Royal Gala Dinner</h3>
+            <p class="lv-event-date editable">Sabtu, 26 Januari 2030</p>
+            <p class="editable">19.00 – 22.00 WIB</p>
+            <p class="editable lv-muted">The Grand Ballroom, Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lv-section">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">Venue &amp; Directions · Jakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">The Grand Ballroom, St. Regis Jakarta</p>
+        </div>
+
+        <div class="lv-card lv-map-card">
+          <div class="lv-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Versailles Baroque"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2291,106.8271&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lv-map-address editable">Rajawali Place, Jl. H. R. Rasuna Said Kav. B4, Kuningan, Jakarta Selatan 12910</p>
+          <a
+            class="lv-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2291,106.8271"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="lv-section is-alt">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Chronicle of Our Love</h2>
+          <p class="editable">Babak indah yang terangkai dengan kesetiaan, elegansi, dan doa kedua keluarga.</p>
+        </div>
+
+        <div class="lv-timeline">
+          <article class="lv-card lv-story-item">
+            <div class="lv-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Malam Gala di Jakarta</h3>
+              <p class="editable">Perkenalan hangat di acara amal seni menjadi awal percakapan yang tak pernah kehilangan makna.</p>
+            </div>
+          </article>
+          <article class="lv-card lv-story-item">
+            <div class="lv-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Janji di Musim Gugur Paris</h3>
+              <p class="editable">Di taman istana berhias lentera keemasan, janji untuk melangkah bersama selamanya terucap.</p>
+            </div>
+          </article>
+          <article class="lv-card lv-story-item">
+            <div class="lv-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Perayaan Agung Pernikahan</h3>
+              <p class="editable">Menyambut hari paling istimewa bersama keluarga dan sahabat tercinta di Grand Ballroom.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lv-section">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret Bahagia Adrian &amp; Celine</h2>
+          <p class="editable">Koleksi potret elegan menuju malam perayaan pernikahan kami.</p>
+        </div>
+
+        <div class="lv-gallery-grid">
+          <div class="lv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Versailles Baroque" /></div>
+          <div class="lv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Versailles Baroque" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lv-section is-alt">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda merupakan anugerah terindah bagi kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="lv-gift-grid">
+          <article class="lv-gift-card">
+            <div class="lv-gift-seal" aria-hidden="true"><span>AW</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>6800 9123 7744</code>
+            <p class="editable lv-muted">a.n. Adrian Wijaya</p>
+            <button type="button" class="lv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lv-gift-card">
+            <div class="lv-gift-seal" aria-hidden="true"><span>CK</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0776 5512 8</code>
+            <p class="editable lv-muted">a.n. Celine Kusuma</p>
+            <button type="button" class="lv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lv-section">
+      <div class="lv-inner lv-reveal">
+        <div class="lv-heading">
+          <p class="lv-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lv-card lv-rsvp-wrap">
+          <div class="lv-rsvp-summary" id="lv-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lv-rsvp-form" class="lv-rsvp-form" novalidate>
+            <div class="lv-field">
+              <label for="lv-guest-input">Nama Lengkap</label>
+              <input id="lv-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lv-field-row">
+              <div class="lv-field">
+                <label for="lv-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lv-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lv-field">
+                <label for="lv-count-input">Jumlah Tamu</label>
+                <input id="lv-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lv-field">
+              <label for="lv-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lv-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="lv-btn-primary lv-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lv-rsvp-list" class="lv-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lv-section lv-footer is-alt">
+      <div class="lv-inner lv-reveal">
+        <p class="lv-footer-title editable">With Eternal Gratitude</p>
+        <p class="lv-footer-text editable">Kehadiran dan doa restu Anda adalah kehormatan yang tak ternilai bagi kedua keluarga besar kami.</p>
+        <a
+          class="lv-btn-primary"
+          href="https://wa.me/6281199882233?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Adrian%20%26%20Celine"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lv-footer-names editable">Adrian &amp; Celine</strong>
+        <p class="lv-footer-families editable">Keluarga Besar Hartono Wijaya &amp; Keluarga Besar Gunawan Kusuma</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lv-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Klasik Istana">
+    <span class="lv-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lv-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lv-lightbox" class="lv-lightbox">
+    <button type="button" id="lv-lightbox-close" class="lv-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lv-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lv-toast" class="lv-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-15"></script>
+  <script src="editor.js?v=20261220-15"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

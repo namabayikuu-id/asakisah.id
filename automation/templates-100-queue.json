@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T11:03:32.309Z",
-    "last_batch_completed_at": "2026-12-20T11:06:58.142Z",
-    "next_eligible_at": "2026-12-20T17:03:32.309Z"
+    "last_batch_started_at": "2026-12-20T12:04:08.200Z",
+    "last_batch_completed_at": "2026-12-20T12:07:41.008Z",
+    "next_eligible_at": "2026-12-20T18:04:08.200Z"
   },
   "items": [
     {
@@ -1212,8 +1212,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Tenun Pua Kumbu Dayak Iban, ornamen manik & bulu enggang",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T12:07:40.967Z"
     },
     {
       "index": 87,
@@ -1226,8 +1226,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Lengkung Bohemian terracotta, matahari terbenam lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T12:07:40.967Z"
     },
     {
       "index": 88,
@@ -1240,8 +1240,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 195000,
       "motifs": "Ornamen Barok klasik, bingkai ukir istana emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T12:07:40.967Z"
     },
     {
       "index": 89,
@@ -1254,8 +1254,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Gerbang Torii, kelopak sakura jatuh, kipas lipat Jepang",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T12:07:40.967Z"
     },
     {
       "index": 90,
@@ -1268,8 +1268,8 @@
       "font_pair": "Montserrat + DM Mono + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Tema tiket pesawat & paspor untuk destination wedding",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T12:07:40.967Z"
     },
     {
       "index": 91,
@@ -1282,8 +1282,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Bingkai mutiara lembut, kaligrafi Arab minimalis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T12:07:40.967Z"
     },
     {
       "index": 92,
