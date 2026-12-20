@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#354a36" />
+  <meta name="description" content="Undangan pernikahan Islami Zaitun Garden bernuansa hijau zaitun alami (#354a36), putih gading taman, dan emas lembut (#e0c78b) dengan ornamen melati serta lengkungan sage." />
+  <title>Islami Zaitun Garden · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-23" />
+</head>
+<body class="izg-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="izg-particles" class="izg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="izg-cover" class="izg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="izg-hangings" aria-hidden="true">
+      <div class="izg-hanging"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0 Q34 55 42 110 Q38 148 40 176" stroke="#e0c78b" stroke-width="1.5" fill="none"/>
+  <path d="M38 40 Q20 34 18 46 Q28 52 38 44 Z" fill="#6d8968" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M39 74 Q58 66 60 80 Q49 86 39 78 Z" fill="#526e53" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M41 112 Q22 106 20 118 Q30 124 41 116 Z" fill="#7c9877" stroke="#e0c78b" stroke-width="0.9"/>
+  <circle cx="40" cy="144" r="5" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.1"/>
+  <circle cx="40" cy="179" r="6" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.2"/>
+</svg></div>
+      <div class="izg-hanging is-right"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0 Q34 55 42 110 Q38 148 40 176" stroke="#e0c78b" stroke-width="1.5" fill="none"/>
+  <path d="M38 40 Q20 34 18 46 Q28 52 38 44 Z" fill="#6d8968" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M39 74 Q58 66 60 80 Q49 86 39 78 Z" fill="#526e53" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M41 112 Q22 106 20 118 Q30 124 41 116 Z" fill="#7c9877" stroke="#e0c78b" stroke-width="0.9"/>
+  <circle cx="40" cy="144" r="5" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.1"/>
+  <circle cx="40" cy="179" r="6" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.2"/>
+</svg></div>
+    </div>
+    <div class="izg-cover-card">
+      <div class="izg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M16 48 V28 C16 17 24 12 32 10 C40 12 48 17 48 28 V48 Z" fill="rgba(53,74,54,0.10)" stroke="#354a36" stroke-width="1.5"/>
+  <path d="M22 44 Q24 30 32 24 Q40 30 42 44" stroke="#b6954f" stroke-width="1.3" fill="none"/>
+  <circle cx="32" cy="30" r="3.4" fill="#fbfcf8" stroke="#b6954f" stroke-width="1.2"/>
+  <line x1="12" y1="48" x2="52" y2="48" stroke="#354a36" stroke-width="1.4"/>
+</svg></div>
+      <p class="izg-cover-sub is-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="izg-cover-kicker">Walimatul Ursy · Taman Zaitun & Melati</p>
+      <h2 class="izg-cover-names">Rafka & Hanifa</h2>
+      <p class="izg-cover-date">Sabtu, 4 November 2028 · Bogor</p>
+      <div class="izg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="izg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="izg-section izg-hero">
+      <div class="izg-hangings" aria-hidden="true">
+        <div class="izg-hanging"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0 Q34 55 42 110 Q38 148 40 176" stroke="#e0c78b" stroke-width="1.5" fill="none"/>
+  <path d="M38 40 Q20 34 18 46 Q28 52 38 44 Z" fill="#6d8968" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M39 74 Q58 66 60 80 Q49 86 39 78 Z" fill="#526e53" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M41 112 Q22 106 20 118 Q30 124 41 116 Z" fill="#7c9877" stroke="#e0c78b" stroke-width="0.9"/>
+  <circle cx="40" cy="144" r="5" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.1"/>
+  <circle cx="40" cy="179" r="6" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.2"/>
+</svg></div>
+        <div class="izg-hanging is-right"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0 Q34 55 42 110 Q38 148 40 176" stroke="#e0c78b" stroke-width="1.5" fill="none"/>
+  <path d="M38 40 Q20 34 18 46 Q28 52 38 44 Z" fill="#6d8968" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M39 74 Q58 66 60 80 Q49 86 39 78 Z" fill="#526e53" stroke="#e0c78b" stroke-width="0.9"/>
+  <path d="M41 112 Q22 106 20 118 Q30 124 41 116 Z" fill="#7c9877" stroke="#e0c78b" stroke-width="0.9"/>
+  <circle cx="40" cy="144" r="5" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.1"/>
+  <circle cx="40" cy="179" r="6" fill="#fbfcf8" stroke="#e0c78b" stroke-width="1.2"/>
+</svg></div>
+      </div>
+      <div class="izg-inner izg-hero-panel">
+        <div class="izg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M24 30 Q68 34 106 26" stroke="#354a36" stroke-width="1.3" fill="none"/>
+  <path d="M216 30 Q172 34 134 26" stroke="#354a36" stroke-width="1.3" fill="none"/>
+  <path d="M74 28 Q64 16 56 22 Q64 30 74 28 Z" fill="#6b8967"/>
+  <path d="M166 28 Q176 16 184 22 Q176 30 166 28 Z" fill="#6b8967"/>
+  <circle cx="120" cy="24" r="7" fill="rgba(224,199,139,0.34)" stroke="#b6954f" stroke-width="1.4"/>
+  <circle cx="120" cy="24" r="2.6" fill="#354a36"/>
+</svg></div>
+        <div class="izg-hero-crest is-arabic editable">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+        <p class="izg-hero-eyebrow editable">Undangan Pernikahan Islami · Taman Zaitun</p>
+        <h1 class="editable">Rafka & Hanifa</h1>
+        <p class="izg-hero-intro editable">Dengan mengharap limpahan rahmat serta keberkahan Allah SWT, kami mengundang Anda untuk menghadiri akad nikah dan walimatul ursy putra-putri kami.</p>
+        <p class="izg-hero-greet" id="izg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="izg-hero-date editable">Sabtu, 4 November 2028 · Bogor</div>
+
+        <div class="izg-countdown" data-countdown-date="2028-11-04T08:30:00+07:00" aria-label="Hitung mundur hari bahagia Rafka & Hanifa">
+          <div class="izg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="izg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="izg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="izg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="izg-section is-alt">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-card izg-quote-box">
+          <p class="izg-quote-motif is-arabic editable">وَأَنْكِحُوا الْأَيَامَىٰ مِنْكُمْ وَالصَّالِحِينَ مِنْ عِبَادِكُمْ وَإِمَائِكُمْ</p>
+          <p class="izg-quote-extra editable">QS. An-Nur · Ayat 32</p>
+          <p class="izg-quote-text editable">“Dan nikahkanlah orang-orang yang masih membujang di antara kamu, serta orang-orang yang layak dari hamba-hamba sahayamu yang laki-laki dan perempuan.”</p>
+          <p class="izg-quote-source editable">Rafka & Hanifa · Bogor 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="izg-section">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Rafka Danendra & Hanifa Azkia</h2>
+          <p class="editable">Atas izin Allah SWT dan doa restu kedua orang tua, kami mengundang Bapak/Ibu/Saudara/i untuk turut mendoakan keberkahan rumah tangga kami.</p>
+        </div>
+
+        <div class="izg-couple-grid">
+          <article class="izg-card izg-profile">
+            <div class="izg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Islami Zaitun Garden" />
+            </div>
+            <p class="izg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Rafka Danendra Pratama, S.T.</h3>
+            <p class="editable">Putra kedua dari Bpk. H. Bambang Pratama & Ibu Hj. Rina Marlina</p>
+            <p class="izg-profile-origin editable">Bogor Utara · Kota Bogor</p>
+          </article>
+
+          <article class="izg-card izg-profile">
+            <div class="izg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Islami Zaitun Garden" />
+            </div>
+            <p class="izg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Hanifa Azkia Rahmah, S.Farm.</h3>
+            <p class="editable">Putri pertama dari Bpk. H. Wahyu Hidayat & Ibu Hj. Dewi Lestari</p>
+            <p class="izg-profile-origin editable">Sentul City · Kab. Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="izg-section is-alt">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Akad Nikah &amp; Walimatul Ursy</h2>
+          <p class="editable">Dress code: Busana muslim/muslimah bernuansa hijau sage, putih melati, krem zaitun, atau champagne.</p>
+        </div>
+
+        <div class="izg-events-grid">
+          <article class="izg-card izg-event-card">
+            <span class="izg-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="izg-event-date editable">Sabtu, 4 November 2028</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable izg-muted">Masjid Raya Kota Bogor, Pajajaran</p>
+          </article>
+          <article class="izg-card izg-event-card">
+            <span class="izg-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Walimatul Ursy Sesi 1</h3>
+            <p class="izg-event-date editable">Sabtu, 4 November 2028</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable izg-muted">Pendopo Taman Budaya Sentul City</p>
+          </article>
+          <article class="izg-card izg-event-card">
+            <span class="izg-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Walimatul Ursy Sesi 2</h3>
+            <p class="izg-event-date editable">Sabtu, 4 November 2028</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable izg-muted">Pendopo Taman Budaya Sentul City</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="izg-section">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Lokasi Acara · Bogor</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Masjid Raya Bogor & Pendopo Taman Budaya</p>
+        </div>
+
+        <div class="izg-card izg-map-card">
+          <div class="izg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Islami Zaitun Garden"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.5673,106.8548&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="izg-map-address editable">Jl. Siliwangi No. 1, Sumur Batu, Kec. Babakan Madang, Sentul City, Bogor 16810</p>
+          <a
+            class="izg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.5673,106.8548"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="izg-section is-alt">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Kisah Tumbuh Bersama · Sejuk & Tenang</p>
+          <h2 class="editable">Benih Cinta dalam Doa</h2>
+          <p class="editable">Bagaikan ranting zaitun yang teduh dan bunga melati yang lembut, kasih ini tumbuh dengan izin-Nya.</p>
+        </div>
+
+        <div class="izg-timeline">
+          <article class="izg-card izg-story-item">
+            <div class="izg-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Sapaan di Kota Hujan</h3>
+              <p class="editable">Pertama kali mengenal saat menghadiri acara keluarga sahabat di taman hijau kota Bogor.</p>
+            </div>
+          </article>
+          <article class="izg-card izg-story-item">
+            <div class="izg-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Hangat</h3>
+              <p class="editable">Diiringi lantunan doa dan aroma melati putih, kedua keluarga sepakat melangkah ke jenjang pernikahan.</p>
+            </div>
+          </article>
+          <article class="izg-card izg-story-item">
+            <div class="izg-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Menuju Halal</h3>
+              <p class="editable">Merangkai rumah tangga yang sejuk, lapang, dan senantiasa dipenuhi rasa syukur.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="izg-section">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Taman Zaitun & Melati Putih</h2>
+          <p class="editable">Rangkaian kenangan sederhana penuh keteduhan menuju hari istimewa kami.</p>
+        </div>
+
+        <div class="izg-gallery-grid">
+          <div class="izg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Islami Zaitun Garden 1" /></div>
+          <div class="izg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Islami Zaitun Garden 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="izg-section is-alt">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda adalah karunia terbesar. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="izg-gift-grid">
+          <article class="izg-gift-card">
+            <div class="izg-gift-seal" aria-hidden="true"><span>RD</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7380 4129 5502</code>
+            <p class="editable izg-muted">a.n. Rafka Danendra Pratama</p>
+            <button type="button" class="izg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="izg-gift-card">
+            <div class="izg-gift-seal" aria-hidden="true"><span>HA</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7165 2048 9311</code>
+            <p class="editable izg-muted">a.n. Hanifa Azkia Rahmah</p>
+            <button type="button" class="izg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="izg-section">
+      <div class="izg-inner izg-reveal">
+        <div class="izg-heading">
+          <p class="izg-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="izg-card izg-rsvp-wrap">
+          <div class="izg-rsvp-summary" id="izg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="izg-rsvp-form" class="izg-rsvp-form" novalidate>
+            <div class="izg-field">
+              <label for="izg-guest-input">Nama Lengkap</label>
+              <input id="izg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="izg-field-row">
+              <div class="izg-field">
+                <label for="izg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="izg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="izg-field">
+                <label for="izg-count-input">Jumlah Tamu</label>
+                <input id="izg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="izg-field">
+              <label for="izg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="izg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Rafka & Hanifa..." required></textarea>
+            </div>
+            <button type="submit" class="izg-btn-primary izg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="izg-rsvp-list" class="izg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="izg-section izg-footer is-alt">
+      <div class="izg-inner izg-reveal">
+        <p class="izg-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="izg-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="izg-btn-primary"
+          href="https://wa.me/6281216072028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20walimatul%20ursy%20Rafka%20%26%20Hanifa."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="izg-footer-names editable">Rafka & Hanifa</strong>
+        <p class="izg-footer-families editable">Keluarga Bpk. H. Bambang Pratama & Keluarga Bpk. H. Wahyu Hidayat</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="izg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud &amp; Gambus Islami">
+    <span class="izg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="izg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="izg-lightbox" class="izg-lightbox">
+    <button type="button" id="izg-lightbox-close" class="izg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="izg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="izg-toast" class="izg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-23"></script>
+  <script src="editor.js?v=20261221-23"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

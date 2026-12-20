@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#13284c" />
+  <meta name="description" content="Undangan pernikahan Islami Kubah Safir bernuansa biru safir Persia (#13284c) dan emas antik (#e6c675) dengan kubah mozaik serta bintang delapan sudut yang anggun." />
+  <title>Islami Kubah Safir · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-23" />
+</head>
+<body class="iks-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="iks-particles" class="iks-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="iks-cover" class="iks-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="iks-hangings" aria-hidden="true">
+      <div class="iks-hanging"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="26" stroke="#e6c675" stroke-width="1.8"/>
+  <path d="M40 26 C26 42 18 58 22 76 L40 94 L58 76 C62 58 54 42 40 26 Z" fill="#0a162c" stroke="#e6c675" stroke-width="1.6"/>
+  <polygon points="40,42 49,60 40,78 31,60" fill="rgba(247,223,160,0.32)" stroke="#f7dfa0" stroke-width="1.2"/>
+  <circle cx="40" cy="60" r="3.5" fill="#f7dfa0"/>
+  <path d="M29 94 L40 108 L51 94" stroke="#e6c675" stroke-width="1.4" fill="none"/>
+  <line x1="40" y1="108" x2="40" y2="174" stroke="#e6c675" stroke-width="1.4"/>
+  <polygon points="40,174 45,182 40,190 35,182" fill="rgba(230,198,117,0.35)" stroke="#e6c675" stroke-width="1.3"/>
+</svg></div>
+      <div class="iks-hanging is-right"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="26" stroke="#e6c675" stroke-width="1.8"/>
+  <path d="M40 26 C26 42 18 58 22 76 L40 94 L58 76 C62 58 54 42 40 26 Z" fill="#0a162c" stroke="#e6c675" stroke-width="1.6"/>
+  <polygon points="40,42 49,60 40,78 31,60" fill="rgba(247,223,160,0.32)" stroke="#f7dfa0" stroke-width="1.2"/>
+  <circle cx="40" cy="60" r="3.5" fill="#f7dfa0"/>
+  <path d="M29 94 L40 108 L51 94" stroke="#e6c675" stroke-width="1.4" fill="none"/>
+  <line x1="40" y1="108" x2="40" y2="174" stroke="#e6c675" stroke-width="1.4"/>
+  <polygon points="40,174 45,182 40,190 35,182" fill="rgba(230,198,117,0.35)" stroke="#e6c675" stroke-width="1.3"/>
+</svg></div>
+    </div>
+    <div class="iks-cover-card">
+      <div class="iks-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="16" y="16" width="32" height="32" stroke="#e6c675" stroke-width="1.5" fill="rgba(10,22,44,0.72)"/>
+  <rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)" stroke="#f7dfa0" stroke-width="1.5" fill="rgba(19,40,76,0.45)"/>
+  <path d="M24 41 V30 C24 24 28 21 32 19 C36 21 40 24 40 30 V41 Z" fill="rgba(230,198,117,0.22)" stroke="#e6c675" stroke-width="1.3"/>
+  <circle cx="32" cy="31" r="2.2" fill="#f7dfa0"/>
+</svg></div>
+      <p class="iks-cover-sub is-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="iks-cover-kicker">Walimatul Ursy · Kubah Mozaik Safir</p>
+      <h2 class="iks-cover-names">Daffa & Nabila</h2>
+      <p class="iks-cover-date">Sabtu, 14 Oktober 2028 · Jakarta Selatan</p>
+      <div class="iks-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="iks-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="iks-section iks-hero">
+      <div class="iks-hangings" aria-hidden="true">
+        <div class="iks-hanging"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="26" stroke="#e6c675" stroke-width="1.8"/>
+  <path d="M40 26 C26 42 18 58 22 76 L40 94 L58 76 C62 58 54 42 40 26 Z" fill="#0a162c" stroke="#e6c675" stroke-width="1.6"/>
+  <polygon points="40,42 49,60 40,78 31,60" fill="rgba(247,223,160,0.32)" stroke="#f7dfa0" stroke-width="1.2"/>
+  <circle cx="40" cy="60" r="3.5" fill="#f7dfa0"/>
+  <path d="M29 94 L40 108 L51 94" stroke="#e6c675" stroke-width="1.4" fill="none"/>
+  <line x1="40" y1="108" x2="40" y2="174" stroke="#e6c675" stroke-width="1.4"/>
+  <polygon points="40,174 45,182 40,190 35,182" fill="rgba(230,198,117,0.35)" stroke="#e6c675" stroke-width="1.3"/>
+</svg></div>
+        <div class="iks-hanging is-right"><svg viewBox="0 0 80 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="26" stroke="#e6c675" stroke-width="1.8"/>
+  <path d="M40 26 C26 42 18 58 22 76 L40 94 L58 76 C62 58 54 42 40 26 Z" fill="#0a162c" stroke="#e6c675" stroke-width="1.6"/>
+  <polygon points="40,42 49,60 40,78 31,60" fill="rgba(247,223,160,0.32)" stroke="#f7dfa0" stroke-width="1.2"/>
+  <circle cx="40" cy="60" r="3.5" fill="#f7dfa0"/>
+  <path d="M29 94 L40 108 L51 94" stroke="#e6c675" stroke-width="1.4" fill="none"/>
+  <line x1="40" y1="108" x2="40" y2="174" stroke="#e6c675" stroke-width="1.4"/>
+  <polygon points="40,174 45,182 40,190 35,182" fill="rgba(230,198,117,0.35)" stroke="#e6c675" stroke-width="1.3"/>
+</svg></div>
+      </div>
+      <div class="iks-inner iks-hero-panel">
+        <div class="iks-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="16" y1="36" x2="88" y2="36" stroke="#e6c675" stroke-width="1.2"/>
+  <line x1="152" y1="36" x2="224" y2="36" stroke="#e6c675" stroke-width="1.2"/>
+  <path d="M90 36 C96 20 108 10 120 7 C132 10 144 20 150 36" stroke="#e6c675" stroke-width="1.6" fill="rgba(230,198,117,0.14)"/>
+  <rect x="112" y="19" width="16" height="16" stroke="#f7dfa0" stroke-width="1.2" fill="none"/>
+  <rect x="112" y="19" width="16" height="16" transform="rotate(45 120 27)" stroke="#f7dfa0" stroke-width="1.2" fill="rgba(247,223,160,0.2)"/>
+  <circle cx="62" cy="36" r="2.6" fill="#e6c675"/>
+  <circle cx="178" cy="36" r="2.6" fill="#e6c675"/>
+</svg></div>
+        <div class="iks-hero-crest is-arabic editable">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+        <p class="iks-hero-eyebrow editable">Undangan Pernikahan Islami · Kubah Safir Persia</p>
+        <h1 class="editable">Daffa & Nabila</h1>
+        <p class="iks-hero-intro editable">Dengan mengharap limpahan rahmat serta keberkahan Allah SWT, kami mengundang Anda untuk menghadiri akad nikah dan walimatul ursy putra-putri kami.</p>
+        <p class="iks-hero-greet" id="iks-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="iks-hero-date editable">Sabtu, 14 Oktober 2028 · Jakarta Selatan</div>
+
+        <div class="iks-countdown" data-countdown-date="2028-10-14T08:00:00+07:00" aria-label="Hitung mundur hari bahagia Daffa & Nabila">
+          <div class="iks-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="iks-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="iks-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="iks-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="iks-section is-alt">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-card iks-quote-box">
+          <p class="iks-quote-motif is-arabic editable">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً</p>
+          <p class="iks-quote-extra editable">QS. Ar-Rum · Ayat 21</p>
+          <p class="iks-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram, serta dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+          <p class="iks-quote-source editable">Daffa & Nabila · Jakarta 2028</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="iks-section">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Daffa Rasyid & Nabila Azzahra</h2>
+          <p class="editable">Atas izin Allah SWT dan doa restu kedua orang tua, kami mengundang Bapak/Ibu/Saudara/i untuk turut mendoakan keberkahan rumah tangga kami.</p>
+        </div>
+
+        <div class="iks-couple-grid">
+          <article class="iks-card iks-profile">
+            <div class="iks-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Islami Kubah Safir" />
+            </div>
+            <p class="iks-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Daffa Rasyid Mahendra, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bpk. H. Rahmad Mahendra & Ibu Hj. Aminah Kartika</p>
+            <p class="iks-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+
+          <article class="iks-card iks-profile">
+            <div class="iks-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Islami Kubah Safir" />
+            </div>
+            <p class="iks-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nabila Azzahra Putri, S.Psi.</h3>
+            <p class="editable">Putri kedua dari Bpk. H. Hendra Gunawan & Ibu Hj. Sri Wahyuni</p>
+            <p class="iks-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="iks-section is-alt">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Akad Nikah &amp; Walimatul Ursy</h2>
+          <p class="editable">Dress code: Busana muslim/muslimah elegan bernuansa biru safir, putih gading, atau sentuhan emas.</p>
+        </div>
+
+        <div class="iks-events-grid">
+          <article class="iks-card iks-event-card">
+            <span class="iks-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="iks-event-date editable">Sabtu, 14 Oktober 2028</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="editable iks-muted">Masjid Agung Al-Azhar, Kebayoran Baru</p>
+          </article>
+          <article class="iks-card iks-event-card">
+            <span class="iks-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Walimatul Ursy Sesi 1</h3>
+            <p class="iks-event-date editable">Sabtu, 14 Oktober 2028</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable iks-muted">Aula Buya Hamka · Ruang Safir</p>
+          </article>
+          <article class="iks-card iks-event-card">
+            <span class="iks-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Walimatul Ursy Sesi 2</h3>
+            <p class="iks-event-date editable">Sabtu, 14 Oktober 2028</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable iks-muted">Aula Buya Hamka · Ruang Safir</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="iks-section">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Lokasi Acara · Jakarta Selatan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Masjid Agung Al-Azhar & Aula Buya Hamka</p>
+        </div>
+
+        <div class="iks-card iks-map-card">
+          <div class="iks-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Islami Kubah Safir"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2348,106.7995&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="iks-map-address editable">Jl. Sisingamangaraja No. 1, Selong, Kec. Kebayoran Baru, Kota Jakarta Selatan 12110</p>
+          <a
+            class="iks-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2348,106.7995"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="iks-section is-alt">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Jejak Taaruf · Bintang Delapan</p>
+          <h2 class="editable">Kisah Menuju Sakinah</h2>
+          <p class="editable">Di bawah langit doa dan restu keluarga, setiap pertemuan menjadi langkah menuju ibadah abadi.</p>
+        </div>
+
+        <div class="iks-timeline">
+          <article class="iks-card iks-story-item">
+            <div class="iks-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Dipertemukan dalam forum diskusi arsitektur dan psikologi ruang di Jakarta Selatan dengan keselarasan nilai hidup.</p>
+            </div>
+          </article>
+          <article class="iks-card iks-story-item">
+            <div class="iks-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Khitbah Keluarga</h3>
+              <p class="editable">Kedua keluarga besar bersilaturahmi dan menyatukan niat suci dalam suasana hangat penuh keberkahan.</p>
+            </div>
+          </article>
+          <article class="iks-card iks-story-item">
+            <div class="iks-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Walimah</h3>
+              <p class="editable">Menyempurnakan separuh agama dengan ikrar suci di Masjid Agung Al-Azhar disaksikan sahabat dan kerabat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="iks-section">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Mozaik Safir & Cahaya Emas</h2>
+          <p class="editable">Abadikan momen syahdu dalam harmoni biru safir dan kilau bintang delapan sudut.</p>
+        </div>
+
+        <div class="iks-gallery-grid">
+          <div class="iks-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Islami Kubah Safir 1" /></div>
+          <div class="iks-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Islami Kubah Safir 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="iks-section is-alt">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda adalah karunia terbesar. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="iks-gift-grid">
+          <article class="iks-gift-card">
+            <div class="iks-gift-seal" aria-hidden="true"><span>DR</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7184 9203 1156</code>
+            <p class="editable iks-muted">a.n. Daffa Rasyid Mahendra</p>
+            <button type="button" class="iks-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="iks-gift-card">
+            <div class="iks-gift-seal" aria-hidden="true"><span>NA</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0981 3345 2</code>
+            <p class="editable iks-muted">a.n. Nabila Azzahra Putri</p>
+            <button type="button" class="iks-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="iks-section">
+      <div class="iks-inner iks-reveal">
+        <div class="iks-heading">
+          <p class="iks-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="iks-card iks-rsvp-wrap">
+          <div class="iks-rsvp-summary" id="iks-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="iks-rsvp-form" class="iks-rsvp-form" novalidate>
+            <div class="iks-field">
+              <label for="iks-guest-input">Nama Lengkap</label>
+              <input id="iks-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="iks-field-row">
+              <div class="iks-field">
+                <label for="iks-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="iks-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="iks-field">
+                <label for="iks-count-input">Jumlah Tamu</label>
+                <input id="iks-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="iks-field">
+              <label for="iks-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="iks-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Daffa & Nabila..." required></textarea>
+            </div>
+            <button type="submit" class="iks-btn-primary iks-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="iks-rsvp-list" class="iks-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="iks-section iks-footer is-alt">
+      <div class="iks-inner iks-reveal">
+        <p class="iks-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="iks-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="iks-btn-primary"
+          href="https://wa.me/6281216072028?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20walimatul%20ursy%20Daffa%20%26%20Nabila."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="iks-footer-names editable">Daffa & Nabila</strong>
+        <p class="iks-footer-families editable">Keluarga Bpk. H. Rahmad Mahendra & Keluarga Bpk. H. Hendra Gunawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="iks-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud &amp; Gambus Islami">
+    <span class="iks-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="iks-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="iks-lightbox" class="iks-lightbox">
+    <button type="button" id="iks-lightbox-close" class="iks-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="iks-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="iks-toast" class="iks-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-23"></script>
+  <script src="editor.js?v=20261221-23"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
