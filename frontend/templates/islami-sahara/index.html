@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#efe6d8" />
+  <meta name="description" content="Undangan pernikahan Islami syari minimalis tanpa foto mempelai bernuansa pasir gurun hangat (#efe6d8) dan perunggu lembut (#8c6a3b) dengan kaligrafi elegan, monogram inisial, lembaran doa, peta lokasi, RSVP, dan amplop digital." />
+  <title>Sahara Sand Syari · Undangan Pernikahan Syari Minimalis Pasir Gurun</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-09" />
+</head>
+<body class="ss-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="ss-particles" class="ss-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ss-cover" class="ss-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+
+    <div class="ss-cover-card">
+      
+      <div class="ss-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 48V34C16 23 26 16 32 10C38 16 48 23 48 34V48H16Z" fill="rgba(140,106,59,0.12)" stroke="#8c6a3b" stroke-width="1.4"/>
+      <path d="M35 24A8 8 0 1 0 35 38A6.5 6.5 0 1 1 35 24Z" fill="#8c6a3b"/>
+    </svg></div>
+      <p class="ss-arabic-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="ss-cover-sub">Assalamu'alaikum · Walimah Syari</p>
+      <p class="ss-cover-kicker">Sahara Sand Syari · Tanpa Foto Mempelai</p>
+      <h2 class="ss-cover-names">Umar & Hafshah</h2>
+      <p class="ss-cover-date">Ahad, 16 September 2029 · Kota Yogyakarta</p>
+      <div class="ss-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ss-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ss-section ss-hero">
+
+      <div class="ss-inner ss-hero-panel">
+        
+        <div class="ss-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="22" x2="88" y2="22" stroke="#8c6a3b" stroke-width="1.1"/>
+      <line x1="152" y1="22" x2="222" y2="22" stroke="#8c6a3b" stroke-width="1.1"/>
+      <path d="M96 26C106 14 114 10 120 10C126 10 134 14 144 26" stroke="#8c6a3b" stroke-width="1.3" fill="rgba(140,106,59,0.10)"/>
+      <circle cx="120" cy="22" r="2.8" fill="#8c6a3b"/>
+    </svg></div>
+        <div class="ss-hero-crest editable">Nuansa Syari · Kaligrafi Elegan · Pasir Gurun</div>
+        <p class="ss-hero-eyebrow editable">Undangan Pernikahan Minimalis Syari</p>
+        <h1 class="editable">Umar & Hafshah</h1>
+        <p class="ss-hero-intro editable">Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri dan mendoakan Akad Nikah serta Walimatul Ursy putra-putri kami.</p>
+        <p class="ss-hero-greet" id="ss-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ss-hero-date editable">Ahad, 16 September 2029 · Kota Yogyakarta</div>
+
+        <div class="ss-countdown" data-countdown-date="2029-09-16T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ss-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ss-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ss-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ss-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+      <svg class="ss-dune-wave" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 72C190 22 410 104 640 58C870 12 1040 48 1200 32V110H0V72Z" fill="rgba(223,210,189,0.68)"/>
+        <path d="M0 88C240 46 460 112 720 74C960 38 1090 66 1200 54V110H0V88Z" fill="rgba(230,217,196,0.92)"/>
+      </svg>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ss-section is-alt">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-card ss-quote-box">
+          <p class="ss-quote-motif editable">Firman Allah SWT · Ketenangan Jiwa</p>
+          <p class="ss-quote-arabic">وَمِنْ كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُوْنَ</p>
+          <p class="ss-quote-text editable">“Dan segala sesuatu Kami ciptakan berpasang-pasangan agar kamu mengingat kebesaran Allah.”</p>
+          <p class="ss-quote-source editable">QS. Az-Zariyat (51) : 49</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ss-section">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Kedua Mempelai · Edisi Syari Tanpa Foto</p>
+          <h2 class="editable">Putra & Putri yang InsyaAllah Disatukan</h2>
+          <p class="editable">Untuk menjaga adab dan kesederhanaan, profil kedua mempelai ditampilkan dengan monogram kaligrafi tanpa foto.</p>
+        </div>
+
+        <div class="ss-couple-grid">
+          <article class="ss-card ss-profile">
+            <div class="ss-monogram-frame" data-syari-no-photo="true" aria-label="Monogram Mempelai Pria Tanpa Foto">
+              <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="70" cy="70" r="62" stroke="#8c6a3b" stroke-width="1.3"/>
+      <circle cx="70" cy="70" r="54" stroke="#8c6a3b" stroke-width="0.9" stroke-dasharray="4 3"/>
+      <path d="M36 96V68C36 48 56 34 70 22C84 34 104 48 104 68V96H36Z" fill="rgba(140,106,59,0.09)" stroke="#8c6a3b" stroke-width="1.2"/>
+    </svg>
+              <span class="ss-monogram-letter">U</span>
+            </div>
+            <p class="ss-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Umar Al-Fatih, S.Pd.I.</h3>
+            <p class="editable">Putra dari Bapak H. Abdul Karim & Ibu Hj. Maryam Salma</p>
+            <p class="ss-profile-origin editable">Mantrijeron · Kota Yogyakarta</p>
+          </article>
+
+          <article class="ss-card ss-profile">
+            <div class="ss-monogram-frame" data-syari-no-photo="true" aria-label="Monogram Mempelai Wanita Tanpa Foto">
+              <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="70" cy="70" r="62" stroke="#8c6a3b" stroke-width="1.3"/>
+      <circle cx="70" cy="70" r="54" stroke="#8c6a3b" stroke-width="0.9" stroke-dasharray="4 3"/>
+      <rect x="44" y="44" width="52" height="52" rx="4" transform="rotate(45 70 70)" fill="rgba(140,106,59,0.09)" stroke="#8c6a3b" stroke-width="1.2"/>
+    </svg>
+              <span class="ss-monogram-letter">H</span>
+            </div>
+            <p class="ss-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Hafshah Azzahra, S.Gz.</h3>
+            <p class="editable">Putri dari Bapak H. Yusuf Mansuruddin & Ibu Hj. Khadijah</p>
+            <p class="ss-profile-origin editable">Kotagede · Kota Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ss-section is-alt">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Rangkaian Walimah · Adab Terjaga</p>
+          <h2 class="editable">Waktu Akad & Walimatul Ursy</h2>
+          <p class="editable">Acara walimah diselenggarakan dengan pemisahan area tamu ikhwan dan akhwat agar nyaman serta berkah.</p>
+        </div>
+
+        <div class="ss-events-grid">
+
+          <article class="ss-card ss-event-card">
+            <span class="ss-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Masjid Jogokariyan</h3>
+            <p class="ss-event-date editable">Ahad, 16 September 2029</p>
+            <p class="editable">08.00 – 09.30 WIB</p>
+            <p class="editable ss-muted">Serambi Utama Masjid Jogokariyan, Yogyakarta</p>
+          </article>
+          <article class="ss-card ss-event-card">
+            <span class="ss-event-badge editable">Tamu Ikhwan</span>
+            <h3 class="editable">Walimatul Ursy Sesi Putra</h3>
+            <p class="ss-event-date editable">Ahad, 16 September 2029</p>
+            <p class="editable">10.30 – 12.00 WIB</p>
+            <p class="editable ss-muted">Pendopo Timur, Jl. Laksda Adisucipto, Yogyakarta</p>
+          </article>
+          <article class="ss-card ss-event-card">
+            <span class="ss-event-badge editable">Tamu Akhwat</span>
+            <h3 class="editable">Walimatul Ursy Sesi Putri</h3>
+            <p class="ss-event-date editable">Ahad, 16 September 2029</p>
+            <p class="editable">12.30 – 14.30 WIB</p>
+            <p class="editable ss-muted">Paviliun Taman Barat, Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ss-section">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Lokasi Acara · Kota Yogyakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Masjid Jogokariyan & Area Walimah Yogyakarta</p>
+        </div>
+
+        <div class="ss-card ss-map-card">
+          <div class="ss-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sahara Sand Syari"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.8240,110.3654&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ss-map-address editable">Jl. Jogokariyan No. 36, Mantrijeron, Kec. Mantrijeron, Kota Yogyakarta, DIY 55143</p>
+          <a
+            class="ss-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.8240,110.3654"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ss-section is-alt">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Adab & Ikhtiar Menuju Halal</h2>
+          <p class="editable">Langkah sederhana yang dimulai dari doa panjang dan restu kedua orang tua.</p>
+        </div>
+
+        <div class="ss-timeline">
+
+          <article class="ss-card ss-story-item">
+            <div class="ss-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Ikhtiar Doa & Istikharah</h3>
+              <p class="editable">Kedua pihak mengenal latar keluarga melalui jalur ta’aruf yang terjaga dan penuh adab.</p>
+            </div>
+          </article>
+          <article class="ss-card ss-story-item">
+            <div class="ss-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Silaturahmi & Khitbah</h3>
+              <p class="editable">Orang tua bersua di Kotagede dalam kesederhanaan, menyatukan doa serta tanggal baik.</p>
+            </div>
+          </article>
+          <article class="ss-card ss-story-item">
+            <div class="ss-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Akad & Walimah Syari</h3>
+              <p class="editable">Menapaki kehidupan baru dengan harapan selalu dalam naungan ridho Allah Ta’ala.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN / LEMBARAN DOA SECTION -->
+    <section id="galeri" class="ss-section">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Lembaran Doa · Pengganti Galeri Foto</p>
+          <h2 class="editable">Untaian Kaligrafi & Doa Pengantin</h2>
+          <p class="editable">Ketuk setiap lembaran kaligrafi untuk membacanya lebih dekat sebagai penyejuk hati.</p>
+        </div>
+
+        <div class="ss-gallery-grid ss-art-grid">
+          <button type="button" class="ss-art-card" aria-label="Buka lembaran doa HR. Abu Dawud & At-Tirmidzi">
+            <span class="ss-art-kicker">Lembaran 01 · Doa Pengantin</span>
+            <p class="ss-art-arabic">بَارَكَ اللهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+            <p class="ss-art-meaning">Semoga Allah memberkahimu di waktu bahagia, memberkahimu di waktu susah, dan mengumpulkan kalian berdua dalam kebaikan.</p>
+            <strong class="ss-art-ref">HR. Abu Dawud & At-Tirmidzi</strong>
+          </button>
+          <button type="button" class="ss-art-card" aria-label="Buka lembaran doa QS. Ar-Rum : 21">
+            <span class="ss-art-kicker">Lembaran 02 · Sakinah</span>
+            <p class="ss-art-arabic">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا</p>
+            <p class="ss-art-meaning">Agar kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.</p>
+            <strong class="ss-art-ref">QS. Ar-Rum : 21</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ss-section is-alt">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="ss-gift-grid">
+
+          <article class="ss-gift-card">
+            <div class="ss-gift-seal" aria-hidden="true">UA</div>
+            <h3 class="editable">Bank Syariah Indonesia (BSI)</h3>
+            <code class="editable" data-copy-target>7209 3318 4501</code>
+            <p class="editable ss-muted">a.n. Umar Al-Fatih</p>
+            <button type="button" class="ss-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ss-gift-card">
+            <div class="ss-gift-seal" aria-hidden="true">HA</div>
+            <h3 class="editable">Bank Muamalat</h3>
+            <code class="editable" data-copy-target>5310 0092 4187</code>
+            <p class="editable ss-muted">a.n. Hafshah Azzahra</p>
+            <button type="button" class="ss-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ss-section">
+      <div class="ss-inner ss-reveal">
+        <div class="ss-heading">
+          <p class="ss-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ss-card ss-rsvp-wrap">
+          <div class="ss-rsvp-summary" id="ss-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ss-rsvp-form" class="ss-rsvp-form" novalidate>
+            <div class="ss-field">
+              <label for="ss-guest-input">Nama Lengkap</label>
+              <input id="ss-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ss-field-row">
+              <div class="ss-field">
+                <label for="ss-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ss-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ss-field">
+                <label for="ss-count-input">Jumlah Tamu</label>
+                <input id="ss-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ss-field">
+              <label for="ss-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ss-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="ss-btn-primary ss-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ss-rsvp-list" class="ss-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ss-section ss-footer is-alt">
+      <div class="ss-inner ss-reveal">
+        <p class="ss-footer-title editable">Jazakumullahu Khairan Katsiran</p>
+        <p class="ss-footer-text editable">Atas kehadiran, doa restu, serta adab yang senantiasa terjaga, kami mengucapkan terima kasih sebesar-besarnya. Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="ss-btn-primary"
+          href="https://wa.me/6281328005566?text=Assalamu'alaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20Walimah%20Umar%20%26%20Hafshah"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ss-footer-names editable">Umar & Hafshah</strong>
+        <p class="ss-footer-families editable">Keluarga Besar H. Abdul Karim & Keluarga Besar H. Yusuf Mansuruddin</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ss-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Teduh Gurun Sahara">
+    <span class="ss-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ss-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Doa</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ss-lightbox" class="ss-lightbox ss-lightbox-art">
+    <button type="button" id="ss-lightbox-close" class="ss-lightbox-close" aria-label="Tutup pratinjau">×</button>
+    <div id="ss-lightbox-body" class="ss-lightbox-body"></div>
+  </dialog>
+
+  <div id="ss-toast" class="ss-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-09"></script>
+  <script src="editor.js?v=20261220-09"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

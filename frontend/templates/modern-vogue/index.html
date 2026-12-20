@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f6" />
+  <meta name="description" content="Undangan pernikahan modern editorial bernuansa alabaster (#faf9f6) dan hitam obsidian (#141414) bergaya sampul majalah mewah dengan tipografi Playfair Display kontras tinggi, grid presisi, peta lokasi, RSVP, dan amplop digital." />
+  <title>Vogue Editorial Magazine · Editorial Wedding Edition</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-09" />
+</head>
+<body class="mv-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="mv-particles" class="mv-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mv-cover" class="mv-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+
+    <div class="mv-cover-card">
+      <div class="mv-masthead"><span>EDISI SPESIAL · PERNIKAHAN</span><span>NO. 09 / 2029</span></div>
+      <p class="mv-cover-sub">The Marriage Issue</p>
+      <p class="mv-cover-kicker">Jakarta · Saturday, August Eleventh</p>
+      <h2 class="mv-cover-names">Adrian & Clarissa</h2>
+      <p class="mv-cover-date">Sabtu, 11 Agustus 2029 · Jakarta Pusat</p>
+      <div class="mv-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mv-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mv-section mv-hero">
+
+      <div class="mv-inner mv-hero-panel">
+        <div class="mv-masthead"><span>EDISI SPESIAL · PERNIKAHAN</span><span>NO. 09 / 2029</span></div>
+        <div class="mv-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="12" x2="108" y2="12" stroke="#141414" stroke-width="1"/>
+      <line x1="132" y1="12" x2="224" y2="12" stroke="#141414" stroke-width="1"/>
+      <rect x="116" y="8" width="8" height="8" transform="rotate(45 120 12)" fill="#141414"/>
+    </svg></div>
+        <div class="mv-hero-crest editable">VOL. IX · SPECIAL WEDDING EDITION</div>
+        <p class="mv-hero-eyebrow editable">The Editorial Invitation</p>
+        <h1 class="editable">Adrian & Clarissa</h1>
+        <p class="mv-hero-intro editable">With gratitude and quiet joy, we invite you to celebrate the union of two lives in an intimate gathering in the heart of Menteng.</p>
+        <p class="mv-hero-greet" id="mv-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mv-hero-date editable">Sabtu, 11 Agustus 2029 · Jakarta Pusat</div>
+
+        <div class="mv-countdown" data-countdown-date="2029-08-11T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mv-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mv-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mv-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mv-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mv-section is-alt">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-card mv-quote-box">
+          <p class="mv-quote-motif editable">Editorial Note · Chapter One</p>
+          <p class="mv-quote-text editable">“In a world that moves fast, choosing one person to slow down with is the truest luxury of all.”</p>
+          <p class="mv-quote-source editable">Menteng, Jakarta · 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mv-section">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">The Couple · Featured Profiles</p>
+          <h2 class="editable">Adrian Mahendra & Clarissa Hartono</h2>
+          <p class="editable">Two distinct perspectives brought together by shared values, design, and effortless warmth.</p>
+        </div>
+
+        <div class="mv-couple-grid">
+          <article class="mv-card mv-profile">
+            <div class="mv-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Vogue Editorial Magazine" />
+            </div>
+            <p class="mv-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Adrian Mahendra, M.B.A.</h3>
+            <p class="editable">Putra dari Bapak Surya Mahendra & Ibu Linda Kusuma</p>
+            <p class="mv-profile-origin editable">Senopati · Jakarta Selatan</p>
+          </article>
+
+          <article class="mv-card mv-profile">
+            <div class="mv-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Vogue Editorial Magazine" />
+            </div>
+            <p class="mv-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Clarissa Hartono, B.Des.</h3>
+            <p class="editable">Putri dari Bapak Budi Hartono & Ibu Michelle Wijaya</p>
+            <p class="mv-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mv-section is-alt">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">The Itinerary · Order of Day</p>
+          <h2 class="editable">Schedule of Events</h2>
+          <p class="editable">Dress code: Black Tie / Monochrome Formal (Ivory, Taupe, Charcoal, or Noir).</p>
+        </div>
+
+        <div class="mv-events-grid">
+
+          <article class="mv-card mv-event-card">
+            <span class="mv-event-badge editable">01 · Vows</span>
+            <h3 class="editable">Holy Matrimony / Akad</h3>
+            <p class="mv-event-date editable">Sabtu, 11 Agustus 2029</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="editable mv-muted">Glasshouse Pavilion, Menteng, Jakarta Pusat</p>
+          </article>
+          <article class="mv-card mv-event-card">
+            <span class="mv-event-badge editable">02 · Aperitif</span>
+            <h3 class="editable">Gallery Cocktail Reception</h3>
+            <p class="mv-event-date editable">Sabtu, 11 Agustus 2029</p>
+            <p class="editable">17.30 – 18.45 WIB</p>
+            <p class="editable mv-muted">Veranda Lounge, The Hermitage Menteng</p>
+          </article>
+          <article class="mv-card mv-event-card">
+            <span class="mv-event-badge editable">03 · Dinner</span>
+            <h3 class="editable">Black Tie Evening Gala</h3>
+            <p class="mv-event-date editable">Sabtu, 11 Agustus 2029</p>
+            <p class="editable">19.00 – 22.00 WIB</p>
+            <p class="editable mv-muted">Grand Salon, The Hermitage Menteng</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mv-section">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">Lokasi Acara · Jakarta Pusat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">The Hermitage & Glasshouse Menteng, Jakarta Pusat</p>
+        </div>
+
+        <div class="mv-card mv-map-card">
+          <div class="mv-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Vogue Editorial Magazine"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1997,106.8358&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mv-map-address editable">Jl. Cilacap No. 1, Menteng, Kec. Menteng, Jakarta Pusat, DKI Jakarta 10310</p>
+          <a
+            class="mv-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1997,106.8358"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mv-section is-alt">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">The Archive · Our Story</h2>
+          <p class="editable">Three defining moments from our earliest conversation to forever.</p>
+        </div>
+
+        <div class="mv-timeline">
+
+          <article class="mv-card mv-story-item">
+            <div class="mv-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Issue 01 · First Encounter</h3>
+              <p class="editable">Crossed paths during a private architectural monograph launch in Kemang.</p>
+            </div>
+          </article>
+          <article class="mv-card mv-story-item">
+            <div class="mv-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Issue 02 · The Engagement</h3>
+              <p class="editable">A quiet candlelit dinner surrounded only by our immediate families and vinyl records.</p>
+            </div>
+          </article>
+          <article class="mv-card mv-story-item">
+            <div class="mv-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Issue 03 · Always</h3>
+              <p class="editable">Beginning our permanent chapter together at Menteng, Jakarta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN / LEMBARAN DOA SECTION -->
+    <section id="galeri" class="mv-section">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">Lookbook · Editorial Portraits</p>
+          <h2 class="editable">Selected Frames</h2>
+          <p class="editable">Timeless monochrome-inspired frames celebrating understated elegance.</p>
+        </div>
+
+        <div class="mv-gallery-grid">
+          <div class="mv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Vogue Editorial Magazine" /></div>
+          <div class="mv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Vogue Editorial Magazine" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mv-section is-alt">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="mv-gift-grid">
+
+          <article class="mv-gift-card">
+            <div class="mv-gift-seal" aria-hidden="true">AM</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5410 8821 0049</code>
+            <p class="editable mv-muted">a.n. Adrian Mahendra</p>
+            <button type="button" class="mv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mv-gift-card">
+            <div class="mv-gift-seal" aria-hidden="true">CH</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1020 0194 7721 6</code>
+            <p class="editable mv-muted">a.n. Clarissa Hartono</p>
+            <button type="button" class="mv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mv-section">
+      <div class="mv-inner mv-reveal">
+        <div class="mv-heading">
+          <p class="mv-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mv-card mv-rsvp-wrap">
+          <div class="mv-rsvp-summary" id="mv-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mv-rsvp-form" class="mv-rsvp-form" novalidate>
+            <div class="mv-field">
+              <label for="mv-guest-input">Nama Lengkap</label>
+              <input id="mv-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mv-field-row">
+              <div class="mv-field">
+                <label for="mv-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mv-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mv-field">
+                <label for="mv-count-input">Jumlah Tamu</label>
+                <input id="mv-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mv-field">
+              <label for="mv-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mv-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mv-btn-primary mv-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mv-rsvp-list" class="mv-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mv-section mv-footer is-alt">
+      <div class="mv-inner mv-reveal">
+        <p class="mv-footer-title editable">With Love & Gratitude</p>
+        <p class="mv-footer-text editable">Thank you for being part of our story. Kindly confirm your attendance via RSVP or WhatsApp below.</p>
+        <a
+          class="mv-btn-primary"
+          href="https://wa.me/6281112224499?text=Hello%2C%20I%20would%20like%20to%20RSVP%20for%20Adrian%20%26%20Clarissa%27s%20wedding"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mv-footer-names editable">Adrian & Clarissa</strong>
+        <p class="mv-footer-families editable">Keluarga Besar Surya Mahendra & Keluarga Besar Budi Hartono</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mv-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Minimalist Editorial Piano">
+    <span class="mv-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mv-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mv-lightbox" class="mv-lightbox">
+    <button type="button" id="mv-lightbox-close" class="mv-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mv-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mv-toast" class="mv-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-09"></script>
+  <script src="editor.js?v=20261220-09"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
