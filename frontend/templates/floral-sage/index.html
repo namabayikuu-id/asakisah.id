@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eef3ec" />
+  <meta name="description" content="Undangan pernikahan botani segar bernuansa hijau sage lembut (#eef3ec) dan hijau hutan eucalyptus (#3d5a45) dengan ornamen daun eucalyptus bergoyang, bingkai cat air, peta lokasi, RSVP, dan amplop digital." />
+  <title>Eucalyptus Sage Garden · Undangan Pernikahan Taman Botani Eucalyptus</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-09" />
+</head>
+<body class="sg-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="sg-particles" class="sg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="sg-cover" class="sg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="sg-hangings" aria-hidden="true">
+      <div class="sg-hanging"><svg viewBox="0 0 82 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 28 48 64 38 124" stroke="#3d5a45" stroke-width="1.6"/>
+      <ellipse cx="26" cy="28" rx="13" ry="7" transform="rotate(-24 26 28)" fill="rgba(104,142,114,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="52" cy="48" rx="13" ry="7" transform="rotate(22 52 48)" fill="rgba(143,173,150,0.46)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="27" cy="70" rx="12" ry="6.5" transform="rotate(-28 27 70)" fill="rgba(104,142,114,0.38)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="51" cy="92" rx="11" ry="6" transform="rotate(24 51 92)" fill="rgba(143,173,150,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="32" cy="112" rx="9" ry="5" transform="rotate(-18 32 112)" fill="rgba(104,142,114,0.35)" stroke="#3d5a45" stroke-width="1"/>
+    </svg></div>
+      <div class="sg-hanging is-right"><svg viewBox="0 0 82 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 28 48 64 38 124" stroke="#3d5a45" stroke-width="1.6"/>
+      <ellipse cx="26" cy="28" rx="13" ry="7" transform="rotate(-24 26 28)" fill="rgba(104,142,114,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="52" cy="48" rx="13" ry="7" transform="rotate(22 52 48)" fill="rgba(143,173,150,0.46)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="27" cy="70" rx="12" ry="6.5" transform="rotate(-28 27 70)" fill="rgba(104,142,114,0.38)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="51" cy="92" rx="11" ry="6" transform="rotate(24 51 92)" fill="rgba(143,173,150,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="32" cy="112" rx="9" ry="5" transform="rotate(-18 32 112)" fill="rgba(104,142,114,0.35)" stroke="#3d5a45" stroke-width="1"/>
+    </svg></div>
+    </div>
+    <div class="sg-cover-card">
+      
+      <div class="sg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="22" stroke="#3d5a45" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <path d="M32 48V18" stroke="#3d5a45" stroke-width="1.4"/>
+      <ellipse cx="23" cy="30" rx="8" ry="4.5" transform="rotate(-28 23 30)" fill="rgba(104,142,114,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="41" cy="28" rx="8" ry="4.5" transform="rotate(28 41 28)" fill="rgba(143,173,150,0.46)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="32" cy="19" rx="4.5" ry="7" fill="rgba(104,142,114,0.40)" stroke="#3d5a45" stroke-width="1"/>
+    </svg></div>
+      <p class="sg-cover-sub">With Joy and Gratitude</p>
+      <p class="sg-cover-kicker">The Botanical Wedding · Sage Garden</p>
+      <h2 class="sg-cover-names">Bima & Nadia</h2>
+      <p class="sg-cover-date">Sabtu, 02 Juni 2029 · Kota Bogor</p>
+      <div class="sg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="sg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="sg-section sg-hero">
+    <div class="sg-hangings" aria-hidden="true">
+      <div class="sg-hanging"><svg viewBox="0 0 82 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 28 48 64 38 124" stroke="#3d5a45" stroke-width="1.6"/>
+      <ellipse cx="26" cy="28" rx="13" ry="7" transform="rotate(-24 26 28)" fill="rgba(104,142,114,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="52" cy="48" rx="13" ry="7" transform="rotate(22 52 48)" fill="rgba(143,173,150,0.46)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="27" cy="70" rx="12" ry="6.5" transform="rotate(-28 27 70)" fill="rgba(104,142,114,0.38)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="51" cy="92" rx="11" ry="6" transform="rotate(24 51 92)" fill="rgba(143,173,150,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="32" cy="112" rx="9" ry="5" transform="rotate(-18 32 112)" fill="rgba(104,142,114,0.35)" stroke="#3d5a45" stroke-width="1"/>
+    </svg></div>
+      <div class="sg-hanging is-right"><svg viewBox="0 0 82 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 0C36 28 48 64 38 124" stroke="#3d5a45" stroke-width="1.6"/>
+      <ellipse cx="26" cy="28" rx="13" ry="7" transform="rotate(-24 26 28)" fill="rgba(104,142,114,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="52" cy="48" rx="13" ry="7" transform="rotate(22 52 48)" fill="rgba(143,173,150,0.46)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="27" cy="70" rx="12" ry="6.5" transform="rotate(-28 27 70)" fill="rgba(104,142,114,0.38)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="51" cy="92" rx="11" ry="6" transform="rotate(24 51 92)" fill="rgba(143,173,150,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="32" cy="112" rx="9" ry="5" transform="rotate(-18 32 112)" fill="rgba(104,142,114,0.35)" stroke="#3d5a45" stroke-width="1"/>
+    </svg></div>
+    </div>
+      <div class="sg-inner sg-hero-panel">
+        
+        <div class="sg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="21" x2="90" y2="21" stroke="#3d5a45" stroke-width="1.1"/>
+      <line x1="150" y1="21" x2="222" y2="21" stroke="#3d5a45" stroke-width="1.1"/>
+      <ellipse cx="108" cy="21" rx="10" ry="4.5" transform="rotate(-14 108 21)" fill="rgba(104,142,114,0.38)" stroke="#3d5a45" stroke-width="1"/>
+      <ellipse cx="132" cy="21" rx="10" ry="4.5" transform="rotate(14 132 21)" fill="rgba(143,173,150,0.42)" stroke="#3d5a45" stroke-width="1"/>
+      <circle cx="120" cy="21" r="2.8" fill="#3d5a45"/>
+    </svg></div>
+        <div class="sg-hero-crest editable">Daun Eucalyptus · Botani Cat Air · Sage Mist</div>
+        <p class="sg-hero-eyebrow editable">Undangan Pernikahan Garden Party</p>
+        <h1 class="editable">Bima & Nadia</h1>
+        <p class="sg-hero-intro editable">Dengan penuh cinta dan sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk turut menjadi saksi janji suci kami di tengah teduhnya taman Bogor.</p>
+        <p class="sg-hero-greet" id="sg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="sg-hero-date editable">Sabtu, 02 Juni 2029 · Kota Bogor</div>
+
+        <div class="sg-countdown" data-countdown-date="2029-06-02T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="sg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="sg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="sg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="sg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="sg-section is-alt">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-card sg-quote-box">
+          <p class="sg-quote-motif editable">Filosofi Taman · Tumbuh Bersama</p>
+          <p class="sg-quote-text editable">“Seperti daun eucalyptus yang meneduhkan dan tetap harum dalam segala musim, kiranya cinta kami selalu bertumbuh dalam kesabaran, rasa syukur, dan kelembutan.”</p>
+          <p class="sg-quote-source editable">Catatan Cinta · Bima & Nadia</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="sg-section">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Kedua Mempelai · Taman Botani</p>
+          <h2 class="editable">Bersemi dalam Satu Langkah</h2>
+          <p class="editable">Dengan restu kedua orang tua, kami mengabarkan hari paling membahagiakan dalam hidup kami.</p>
+        </div>
+
+        <div class="sg-couple-grid">
+          <article class="sg-card sg-profile">
+            <div class="sg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Eucalyptus Sage Garden" />
+            </div>
+            <p class="sg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bima Narendra Putra, S.Ars.</h3>
+            <p class="editable">Putra dari Bapak Ir. Hendra Narendra & Ibu Ratna Dewi</p>
+            <p class="sg-profile-origin editable">Bogor Timur · Jawa Barat</p>
+          </article>
+
+          <article class="sg-card sg-profile">
+            <div class="sg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Eucalyptus Sage Garden" />
+            </div>
+            <p class="sg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadia Larasati Dewi, S.Sn.</h3>
+            <p class="editable">Putri dari Bapak Agung Wibowo & Ibu Maya Larasati</p>
+            <p class="sg-profile-origin editable">Cibinong · Kabupaten Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="sg-section is-alt">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Susunan Acara · Rancamaya Estate</p>
+          <h2 class="editable">Janji Suci & Garden Reception</h2>
+          <p class="editable">Kenakan busana bernuansa sage, krem, atau earthy pastel untuk menyatu bersama suasana taman.</p>
+        </div>
+
+        <div class="sg-events-grid">
+
+          <article class="sg-card sg-event-card">
+            <span class="sg-event-badge editable">Akad / Pemberkatan</span>
+            <h3 class="editable">Morning Garden Vows</h3>
+            <p class="sg-event-date editable">Sabtu, 02 Juni 2029</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable sg-muted">Paviliun Kaca Rancamaya Estate, Bogor</p>
+          </article>
+          <article class="sg-card sg-event-card">
+            <span class="sg-event-badge editable">Cocktail Hour</span>
+            <h3 class="editable">Teh Sore & Musik Akustik</h3>
+            <p class="sg-event-date editable">Sabtu, 02 Juni 2029</p>
+            <p class="editable">10.45 – 11.45 WIB</p>
+            <p class="editable sg-muted">Botanical Terrace, Rancamaya</p>
+          </article>
+          <article class="sg-card sg-event-card">
+            <span class="sg-event-badge editable">Resepsi Taman</span>
+            <h3 class="editable">Eucalyptus Sage Luncheon</h3>
+            <p class="sg-event-date editable">Sabtu, 02 Juni 2029</p>
+            <p class="editable">12.00 – 15.00 WIB</p>
+            <p class="editable sg-muted">Meadow Lawn Rancamaya Golf Estate, Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="sg-section">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Lokasi Acara · Kota Bogor</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Paviliun & Taman Rancamaya Golf Estate, Bogor</p>
+        </div>
+
+        <div class="sg-card sg-map-card">
+          <div class="sg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Eucalyptus Sage Garden"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.6525,106.8224&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="sg-map-address editable">Jl. Rancamaya Utama, Kertamaya, Kec. Bogor Selatan, Kota Bogor, Jawa Barat 16139</p>
+          <a
+            class="sg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.6525,106.8224"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="sg-section is-alt">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Akar & Tumbuhnya Kisah Kami</h2>
+          <p class="editable">Dari pagi berkabut di Bogor hingga keputusan untuk berjalan beriringan selamanya.</p>
+        </div>
+
+        <div class="sg-timeline">
+
+          <article class="sg-card sg-story-item">
+            <div class="sg-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Sketsa Pertama di Kebun Raya</h3>
+              <p class="editable">Bima sedang menggambar paviliun kaca dan Nadia memotret daun eucalyptus di sudut taman yang sama.</p>
+            </div>
+          </article>
+          <article class="sg-card sg-story-item">
+            <div class="sg-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Intimate Proposal di Puncak</h3>
+              <p class="editable">Di antara kabut pagi dan secangkir teh hangat, janji sederhana itu terucap penuh keyakinan.</p>
+            </div>
+          </article>
+          <article class="sg-card sg-story-item">
+            <div class="sg-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Eucalyptus Sage Wedding</h3>
+              <p class="editable">Merayakan ikatan suci di taman terbuka dikelilingi keluarga serta sahabat terdekat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN / LEMBARAN DOA SECTION -->
+    <section id="galeri" class="sg-section">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Galeri · Botanical Sage</p>
+          <h2 class="editable">Potret Hangat Bima & Nadia</h2>
+          <p class="editable">Lembutnya cahaya pagi dan palet hijau sage merangkum kebahagiaan kami.</p>
+        </div>
+
+        <div class="sg-gallery-grid">
+          <div class="sg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Eucalyptus Sage Garden" /></div>
+          <div class="sg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Eucalyptus Sage Garden" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="sg-section is-alt">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="sg-gift-grid">
+
+          <article class="sg-gift-card">
+            <div class="sg-gift-seal" aria-hidden="true">BN</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0953 4120 7781</code>
+            <p class="editable sg-muted">a.n. Bima Narendra Putra</p>
+            <button type="button" class="sg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="sg-gift-card">
+            <div class="sg-gift-seal" aria-hidden="true">NL</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1330 0249 6610 8</code>
+            <p class="editable sg-muted">a.n. Nadia Larasati Dewi</p>
+            <button type="button" class="sg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="sg-section">
+      <div class="sg-inner sg-reveal">
+        <div class="sg-heading">
+          <p class="sg-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="sg-card sg-rsvp-wrap">
+          <div class="sg-rsvp-summary" id="sg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="sg-rsvp-form" class="sg-rsvp-form" novalidate>
+            <div class="sg-field">
+              <label for="sg-guest-input">Nama Lengkap</label>
+              <input id="sg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="sg-field-row">
+              <div class="sg-field">
+                <label for="sg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="sg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="sg-field">
+                <label for="sg-count-input">Jumlah Tamu</label>
+                <input id="sg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="sg-field">
+              <label for="sg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="sg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="sg-btn-primary sg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="sg-rsvp-list" class="sg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="sg-section sg-footer is-alt">
+      <div class="sg-inner sg-reveal">
+        <p class="sg-footer-title editable">Sampai Jumpa di Taman Bahagia</p>
+        <p class="sg-footer-text editable">Kehadiran dan doa tulus Bapak/Ibu/Saudara/i adalah kado terindah bagi langkah baru kami.</p>
+        <a
+          class="sg-btn-primary"
+          href="https://wa.me/6281298003344?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20Pernikahan%20Bima%20%26%20Nadia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="sg-footer-names editable">Bima & Nadia</strong>
+        <p class="sg-footer-families editable">Keluarga Besar Ir. Hendra Narendra & Keluarga Besar Agung Wibowo</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="sg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Piano Taman Eucalyptus">
+    <span class="sg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="sg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="sg-lightbox" class="sg-lightbox">
+    <button type="button" id="sg-lightbox-close" class="sg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="sg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="sg-toast" class="sg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-09"></script>
+  <script src="editor.js?v=20261220-09"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

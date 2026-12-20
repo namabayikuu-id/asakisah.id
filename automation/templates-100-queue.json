@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T05:02:48.559Z",
-    "last_batch_completed_at": "2026-12-20T05:05:45.372Z",
-    "next_eligible_at": "2026-12-20T11:02:48.559Z"
+    "last_batch_started_at": "2026-12-20T06:03:06.808Z",
+    "last_batch_completed_at": "2026-12-20T06:06:51.989Z",
+    "next_eligible_at": "2026-12-20T12:03:06.808Z"
   },
   "items": [
     {
@@ -708,8 +708,8 @@
       "font_pair": "Cormorant Garamond + Amiri + Manrope",
       "base_price": 175000,
       "motifs": "Kubah hijau lembut, kaligrafi Bismillah, cahaya lentera hangat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T06:06:51.917Z"
     },
     {
       "index": 51,
@@ -722,8 +722,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Ornamen Zellige Maroko, lentera gantung berayun, nuansa gading emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T06:06:51.917Z"
     },
     {
       "index": 52,
@@ -736,8 +736,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Manrope",
       "base_price": 180000,
       "motifs": "Motif Tulip Utsmaniyah, bingkai kaligrafi emas, bintang berkilau",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T06:06:51.917Z"
     },
     {
       "index": 53,
@@ -750,8 +750,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Daun eucalyptus bergoyang, bingkai botani cat air",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T06:06:51.917Z"
     },
     {
       "index": 54,
@@ -764,8 +764,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Gaya sampul majalah editorial mewah, tipografi kontras tinggi",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T06:06:51.917Z"
     },
     {
       "index": 55,
@@ -778,8 +778,8 @@
       "font_pair": "Lora + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Nuansa syari tanpa foto mempelai, kaligrafi elegan, pasir gurun",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T06:06:51.917Z"
     },
     {
       "index": 56,

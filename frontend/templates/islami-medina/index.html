@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f3b2c" />
+  <meta name="description" content="Undangan pernikahan Islami bernuansa hijau zamrud Madinah (#0f3b2c) dan emas hangat (#ebd082) dengan siluet kubah hijau lembut, kaligrafi Bismillah Amiri, lentera berpendar, peta lokasi, RSVP, dan amplop digital." />
+  <title>Medina Emerald Gold · Undangan Pernikahan Islami Kubah Zamrud</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-09" />
+</head>
+<body class="im-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="im-particles" class="im-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="im-cover" class="im-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="im-hangings" aria-hidden="true">
+      <div class="im-hanging"><svg viewBox="0 0 76 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="34" stroke="#ebd082" stroke-width="1.8"/>
+      <path d="M28 42C28 36 33 32 38 30C43 32 48 36 48 42L52 50H24L28 42Z" fill="#0f3b2c" stroke="#ebd082" stroke-width="1.5"/>
+      <path d="M22 50H54L50 86C46 92 30 92 26 86L22 50Z" fill="rgba(235,208,130,0.20)" stroke="#ebd082" stroke-width="1.5"/>
+      <ellipse cx="38" cy="68" rx="7" ry="12" fill="rgba(250,235,192,0.58)"/>
+      <path d="M30 90L38 106L46 90" stroke="#ebd082" stroke-width="1.4"/>
+      <line x1="38" y1="106" x2="38" y2="146" stroke="#ebd082" stroke-width="1.3"/>
+      <circle cx="38" cy="149" r="3.5" fill="#faebc0"/>
+    </svg></div>
+      <div class="im-hanging is-right"><svg viewBox="0 0 76 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="34" stroke="#ebd082" stroke-width="1.8"/>
+      <path d="M28 42C28 36 33 32 38 30C43 32 48 36 48 42L52 50H24L28 42Z" fill="#0f3b2c" stroke="#ebd082" stroke-width="1.5"/>
+      <path d="M22 50H54L50 86C46 92 30 92 26 86L22 50Z" fill="rgba(235,208,130,0.20)" stroke="#ebd082" stroke-width="1.5"/>
+      <ellipse cx="38" cy="68" rx="7" ry="12" fill="rgba(250,235,192,0.58)"/>
+      <path d="M30 90L38 106L46 90" stroke="#ebd082" stroke-width="1.4"/>
+      <line x1="38" y1="106" x2="38" y2="146" stroke="#ebd082" stroke-width="1.3"/>
+      <circle cx="38" cy="149" r="3.5" fill="#faebc0"/>
+    </svg></div>
+    </div>
+    <div class="im-cover-card">
+      
+      <div class="im-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 48V34C16 24 26 16 32 10C38 16 48 24 48 34V48H16Z" fill="rgba(235,208,130,0.16)" stroke="#ebd082" stroke-width="1.6"/>
+      <path d="M22 48V36C22 29 28 23 32 19C36 23 42 29 42 36V48" stroke="#faebc0" stroke-width="1.1"/>
+      <circle cx="32" cy="36" r="4.5" fill="#ebd082"/>
+      <line x1="12" y1="48" x2="52" y2="48" stroke="#ebd082" stroke-width="1.5"/>
+    </svg></div>
+      <p class="im-arabic-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="im-cover-sub">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="im-cover-kicker">Walimatul Ursy · Kubah Zamrud Madinah</p>
+      <h2 class="im-cover-names">Fathan & Nayla</h2>
+      <p class="im-cover-date">Sabtu, 14 April 2029 · Kota Bandung</p>
+      <div class="im-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="im-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="im-section im-hero">
+    <div class="im-hangings" aria-hidden="true">
+      <div class="im-hanging"><svg viewBox="0 0 76 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="34" stroke="#ebd082" stroke-width="1.8"/>
+      <path d="M28 42C28 36 33 32 38 30C43 32 48 36 48 42L52 50H24L28 42Z" fill="#0f3b2c" stroke="#ebd082" stroke-width="1.5"/>
+      <path d="M22 50H54L50 86C46 92 30 92 26 86L22 50Z" fill="rgba(235,208,130,0.20)" stroke="#ebd082" stroke-width="1.5"/>
+      <ellipse cx="38" cy="68" rx="7" ry="12" fill="rgba(250,235,192,0.58)"/>
+      <path d="M30 90L38 106L46 90" stroke="#ebd082" stroke-width="1.4"/>
+      <line x1="38" y1="106" x2="38" y2="146" stroke="#ebd082" stroke-width="1.3"/>
+      <circle cx="38" cy="149" r="3.5" fill="#faebc0"/>
+    </svg></div>
+      <div class="im-hanging is-right"><svg viewBox="0 0 76 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="34" stroke="#ebd082" stroke-width="1.8"/>
+      <path d="M28 42C28 36 33 32 38 30C43 32 48 36 48 42L52 50H24L28 42Z" fill="#0f3b2c" stroke="#ebd082" stroke-width="1.5"/>
+      <path d="M22 50H54L50 86C46 92 30 92 26 86L22 50Z" fill="rgba(235,208,130,0.20)" stroke="#ebd082" stroke-width="1.5"/>
+      <ellipse cx="38" cy="68" rx="7" ry="12" fill="rgba(250,235,192,0.58)"/>
+      <path d="M30 90L38 106L46 90" stroke="#ebd082" stroke-width="1.4"/>
+      <line x1="38" y1="106" x2="38" y2="146" stroke="#ebd082" stroke-width="1.3"/>
+      <circle cx="38" cy="149" r="3.5" fill="#faebc0"/>
+    </svg></div>
+    </div>
+      <div class="im-inner im-hero-panel">
+        
+        <div class="im-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="14" y1="26" x2="88" y2="26" stroke="#ebd082" stroke-width="1.2"/>
+      <line x1="152" y1="26" x2="226" y2="26" stroke="#ebd082" stroke-width="1.2"/>
+      <path d="M100 32V24C100 16 112 10 120 5C128 10 140 16 140 24V32H100Z" fill="rgba(235,208,130,0.18)" stroke="#faebc0" stroke-width="1.3"/>
+      <circle cx="120" cy="22" r="3" fill="#ebd082"/>
+    </svg></div>
+        <div class="im-hero-crest editable">Kubah Hijau · Cahaya Lentera · Doa Sakinah</div>
+        <p class="im-hero-eyebrow editable">Undangan Pernikahan Islami</p>
+        <h1 class="editable">Fathan & Nayla</h1>
+        <p class="im-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan Akad Nikah serta Walimatul Ursy putra-putri kami.</p>
+        <p class="im-hero-greet" id="im-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="im-hero-date editable">Sabtu, 14 April 2029 · Kota Bandung</div>
+
+        <div class="im-countdown" data-countdown-date="2029-04-14T08:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="im-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="im-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="im-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="im-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="im-section is-alt">
+      <div class="im-inner im-reveal">
+        <div class="im-card im-quote-box">
+          <p class="im-quote-motif editable">Firman Allah SWT · Surah Ar-Rum Ayat 21</p>
+          <p class="im-quote-arabic">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً</p>
+          <p class="im-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+          <p class="im-quote-source editable">QS. Ar-Rum (30) : 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="im-section">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Kedua Mempelai · Barakallahu Lakuma</p>
+          <h2 class="editable">Ikatan Suci Dua Keluarga</h2>
+          <p class="editable">Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan dalam naungan iman dan kasih sayang.</p>
+        </div>
+
+        <div class="im-couple-grid">
+          <article class="im-card im-profile">
+            <div class="im-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Medina Emerald Gold" />
+            </div>
+            <p class="im-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Fathan Malik Al-Farisi, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Ridwan Al-Farisi & Ibu Hj. Aminah Zahra</p>
+            <p class="im-profile-origin editable">Dago Atas · Kota Bandung, Jawa Barat</p>
+          </article>
+
+          <article class="im-card im-profile">
+            <div class="im-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Medina Emerald Gold" />
+            </div>
+            <p class="im-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nayla Azzahra Putri, S.Psi.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Fauzi Rahman & Ibu Hj. Siti Fatimah</p>
+            <p class="im-profile-origin editable">Padalarang · Bandung Barat, Jawa Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="im-section is-alt">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Rangkaian Acara · Walimatul Ursy</p>
+          <h2 class="editable">Waktu & Tempat Bahagia</h2>
+          <p class="editable">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.</p>
+        </div>
+
+        <div class="im-events-grid">
+
+          <article class="im-card im-event-card">
+            <span class="im-event-badge editable">Pengajian</span>
+            <h3 class="editable">Khatmil Quran & Doa Bersama</h3>
+            <p class="im-event-date editable">Jumat, 13 April 2029</p>
+            <p class="editable">15.30 – 18.00 WIB</p>
+            <p class="editable im-muted">Kediaman Mempelai Wanita, Padalarang</p>
+          </article>
+          <article class="im-card im-event-card">
+            <span class="im-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Ijab Kabul Khidmat</h3>
+            <p class="im-event-date editable">Sabtu, 14 April 2029</p>
+            <p class="editable">08.00 – 10.00 WIB</p>
+            <p class="editable im-muted">Masjid Al-Irsyad Satya, Kota Baru Parahyangan</p>
+          </article>
+          <article class="im-card im-event-card">
+            <span class="im-event-badge editable">Resepsi</span>
+            <h3 class="editable">Walimatul Ursy Medina Gold</h3>
+            <p class="im-event-date editable">Sabtu, 14 April 2029</p>
+            <p class="editable">11.30 – 15.00 WIB</p>
+            <p class="editable im-muted">Grand Ballroom Hotel Pullman Bandung Central</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="im-section">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Lokasi Acara · Kota Bandung</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Masjid Al-Irsyad Satya & Kawasan Pullman Bandung Central</p>
+        </div>
+
+        <div class="im-card im-map-card">
+          <div class="im-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Medina Emerald Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8906,107.6104&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="im-map-address editable">Jl. Diponegoro No. 27, Citarum, Kec. Bandung Wetan, Kota Bandung, Jawa Barat 40115</p>
+          <a
+            class="im-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8906,107.6104"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="im-section is-alt">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Perjalanan Menuju Halal</h2>
+          <p class="editable">Allah mempertemukan dua langkah sederhana di waktu terbaik yang telah Ia tetapkan.</p>
+        </div>
+
+        <div class="im-timeline">
+
+          <article class="im-card im-story-item">
+            <div class="im-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Ta’aruf yang Dipertemukan</h3>
+              <p class="editable">Dipertemukan melalui perantara ustadz dan sahabat dekat di sebuah majelis kajian arsitektur Islam.</p>
+            </div>
+          </article>
+          <article class="im-card im-story-item">
+            <div class="im-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Khitbah Keluarga Besar</h3>
+              <p class="editable">Kedua keluarga bersilaturahmi di Bandung untuk memantapkan niat suci menuju pernikahan.</p>
+            </div>
+          </article>
+          <article class="im-card im-story-item">
+            <div class="im-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Akad & Walimatul Ursy</h3>
+              <p class="editable">Melangkah bersama mengarungi ibadah terpanjang dalam bingkai sakinah, mawaddah, dan rahmah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN / LEMBARAN DOA SECTION -->
+    <section id="galeri" class="im-section">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Galeri · Zamrud & Cahaya Lentera</p>
+          <h2 class="editable">Potret Syahdu Mempelai</h2>
+          <p class="editable">Sentuhan hijau zamrud lembut dan hangat lentera keemasan menghiasi langkah awal kami.</p>
+        </div>
+
+        <div class="im-gallery-grid">
+          <div class="im-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Medina Emerald Gold" /></div>
+          <div class="im-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Medina Emerald Gold" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="im-section is-alt">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="im-gift-grid">
+
+          <article class="im-gift-card">
+            <div class="im-gift-seal" aria-hidden="true">FM</div>
+            <h3 class="editable">Bank Syariah Indonesia (BSI)</h3>
+            <code class="editable" data-copy-target>7194 0821 3301</code>
+            <p class="editable im-muted">a.n. Fathan Malik Al-Farisi</p>
+            <button type="button" class="im-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="im-gift-card">
+            <div class="im-gift-seal" aria-hidden="true">NA</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1310 0198 4420 5</code>
+            <p class="editable im-muted">a.n. Nayla Azzahra Putri</p>
+            <button type="button" class="im-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="im-section">
+      <div class="im-inner im-reveal">
+        <div class="im-heading">
+          <p class="im-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="im-card im-rsvp-wrap">
+          <div class="im-rsvp-summary" id="im-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="im-rsvp-form" class="im-rsvp-form" novalidate>
+            <div class="im-field">
+              <label for="im-guest-input">Nama Lengkap</label>
+              <input id="im-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="im-field-row">
+              <div class="im-field">
+                <label for="im-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="im-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="im-field">
+                <label for="im-count-input">Jumlah Tamu</label>
+                <input id="im-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="im-field">
+              <label for="im-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="im-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="im-btn-primary im-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="im-rsvp-list" class="im-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="im-section im-footer is-alt">
+      <div class="im-inner im-reveal">
+        <p class="im-footer-title editable">Jazakumullahu Khairan Katsiran</p>
+        <p class="im-footer-text editable">Atas kehadiran serta doa restu yang diberikan kepada kedua mempelai, kami mengucapkan terima kasih sebesar-besarnya. Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
+        <a
+          class="im-btn-primary"
+          href="https://wa.me/6281224009911?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20pada%20Walimatul%20Ursy%20Fathan%20%26%20Nayla"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="im-footer-names editable">Fathan & Nayla</strong>
+        <p class="im-footer-families editable">Keluarga Besar H. Ridwan Al-Farisi & Keluarga Besar H. Fauzi Rahman</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="im-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud Madinah">
+    <span class="im-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="im-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="im-lightbox" class="im-lightbox">
+    <button type="button" id="im-lightbox-close" class="im-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="im-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="im-toast" class="im-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-09"></script>
+  <script src="editor.js?v=20261220-09"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
