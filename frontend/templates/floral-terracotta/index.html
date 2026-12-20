@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf2eb" />
+  <meta name="description" content="Undangan pernikahan floral bohemian bernuansa krem pasir hangat (#faf2eb) dan terracotta (#a85232) dengan aksen pampas kering bergoyang lembut, bingkai lengkung arch, galeri, peta lokasi, dan RSVP." />
+  <title>Terracotta Dried Bloom · Undangan Pernikahan Pampas & Terracotta</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-13" />
+</head>
+<body class="ft-locked" data-theme-mode="light">
+  <!-- Floating Cultural Particles -->
+  <div id="ft-particles" class="ft-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ft-cover" class="ft-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ft-hangings" aria-hidden="true">
+      <div class="ft-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0Q32 62 40 160" stroke="#9e6d4e" stroke-width="1.4" fill="none"/>
+  <path d="M40 24C22 18 14 34 38 40" fill="rgba(218,184,152,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 34C58 26 66 44 41 50" fill="rgba(226,196,166,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 54C19 46 15 66 39 74" fill="rgba(214,162,134,0.48)" stroke="#a85232" stroke-width="0.8"/>
+  <path d="M40 66C61 58 65 78 41 86" fill="rgba(218,184,152,0.52)" stroke="#c29572" stroke-width="0.9"/>
+  <circle cx="28" cy="108" r="6" fill="rgba(168,82,50,0.68)"/>
+  <circle cx="52" cy="96" r="5" fill="rgba(202,118,82,0.72)"/>
+  <circle cx="40" cy="130" r="4" fill="rgba(220,174,136,0.85)"/>
+</svg></div>
+      <div class="ft-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0Q32 62 40 160" stroke="#9e6d4e" stroke-width="1.4" fill="none"/>
+  <path d="M40 24C22 18 14 34 38 40" fill="rgba(218,184,152,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 34C58 26 66 44 41 50" fill="rgba(226,196,166,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 54C19 46 15 66 39 74" fill="rgba(214,162,134,0.48)" stroke="#a85232" stroke-width="0.8"/>
+  <path d="M40 66C61 58 65 78 41 86" fill="rgba(218,184,152,0.52)" stroke="#c29572" stroke-width="0.9"/>
+  <circle cx="28" cy="108" r="6" fill="rgba(168,82,50,0.68)"/>
+  <circle cx="52" cy="96" r="5" fill="rgba(202,118,82,0.72)"/>
+  <circle cx="40" cy="130" r="4" fill="rgba(220,174,136,0.85)"/>
+</svg></div>
+    </div>
+    <div class="ft-cover-card">
+      <div class="ft-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M18 46V28C18 19 24 12 32 12C40 12 46 19 46 28V46H18Z" stroke="#a85232" stroke-width="1.3" fill="rgba(168,82,50,0.08)"/>
+  <path d="M32 46V22" stroke="#a85232" stroke-width="1.3"/>
+  <ellipse cx="26" cy="30" rx="5" ry="3" transform="rotate(-35 26 30)" fill="rgba(208,144,108,0.55)"/>
+  <ellipse cx="38" cy="30" rx="5" ry="3" transform="rotate(35 38 30)" fill="rgba(168,82,50,0.45)"/>
+  <circle cx="32" cy="21" r="3.6" fill="#a85232"/>
+</svg></div>
+      <p class="ft-cover-sub">A Bohemian Sunset Wedding</p>
+      <p class="ft-cover-kicker">Terracotta · Dried Pampas Bloom</p>
+      <h2 class="ft-cover-names">Raka &amp; Alisha</h2>
+      <p class="ft-cover-date">Minggu, 16 Desember 2029 · Villa Botanica, Ubud Bali</p>
+      <div class="ft-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ft-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ft-section ft-hero">
+      <div class="ft-hangings" aria-hidden="true">
+        <div class="ft-hanging"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0Q32 62 40 160" stroke="#9e6d4e" stroke-width="1.4" fill="none"/>
+  <path d="M40 24C22 18 14 34 38 40" fill="rgba(218,184,152,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 34C58 26 66 44 41 50" fill="rgba(226,196,166,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 54C19 46 15 66 39 74" fill="rgba(214,162,134,0.48)" stroke="#a85232" stroke-width="0.8"/>
+  <path d="M40 66C61 58 65 78 41 86" fill="rgba(218,184,152,0.52)" stroke="#c29572" stroke-width="0.9"/>
+  <circle cx="28" cy="108" r="6" fill="rgba(168,82,50,0.68)"/>
+  <circle cx="52" cy="96" r="5" fill="rgba(202,118,82,0.72)"/>
+  <circle cx="40" cy="130" r="4" fill="rgba(220,174,136,0.85)"/>
+</svg></div>
+        <div class="ft-hanging is-right"><svg viewBox="0 0 80 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M40 0Q32 62 40 160" stroke="#9e6d4e" stroke-width="1.4" fill="none"/>
+  <path d="M40 24C22 18 14 34 38 40" fill="rgba(218,184,152,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 34C58 26 66 44 41 50" fill="rgba(226,196,166,0.55)" stroke="#c29572" stroke-width="0.9"/>
+  <path d="M40 54C19 46 15 66 39 74" fill="rgba(214,162,134,0.48)" stroke="#a85232" stroke-width="0.8"/>
+  <path d="M40 66C61 58 65 78 41 86" fill="rgba(218,184,152,0.52)" stroke="#c29572" stroke-width="0.9"/>
+  <circle cx="28" cy="108" r="6" fill="rgba(168,82,50,0.68)"/>
+  <circle cx="52" cy="96" r="5" fill="rgba(202,118,82,0.72)"/>
+  <circle cx="40" cy="130" r="4" fill="rgba(220,174,136,0.85)"/>
+</svg></div>
+      </div>
+      <div class="ft-inner ft-hero-panel">
+        <div class="ft-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="12" y1="20" x2="88" y2="20" stroke="#a85232" stroke-width="1"/>
+  <line x1="152" y1="20" x2="228" y2="20" stroke="#a85232" stroke-width="1"/>
+  <ellipse cx="104" cy="20" rx="9" ry="4" fill="rgba(218,180,148,0.65)" stroke="#a85232" stroke-width="0.9"/>
+  <ellipse cx="136" cy="20" rx="9" ry="4" fill="rgba(218,180,148,0.65)" stroke="#a85232" stroke-width="0.9"/>
+  <circle cx="120" cy="20" r="4.5" fill="#a85232"/>
+</svg></div>
+        <div class="ft-hero-crest editable">Pampas Kering · Bunga Terracotta · Senja Hangat</div>
+        <p class="ft-hero-eyebrow editable">Undangan Pernikahan Intim</p>
+        <h1 class="editable">Raka &amp; Alisha</h1>
+        <p class="ft-hero-intro editable">Di bawah langit senja hangat dan goyangan lembut pampas kering, kami mengundang Anda untuk merayakan awal perjalanan baru kami dengan penuh cinta dan tawa.</p>
+        <p class="ft-hero-greet" id="ft-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ft-hero-date editable">Minggu, 16 Desember 2029 · Villa Botanica, Ubud Bali</div>
+
+        <div class="ft-countdown" data-countdown-date="2029-12-16T15:30:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="ft-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ft-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ft-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ft-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ft-section is-alt">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-card ft-quote-box">
+          <p class="ft-quote-motif editable">Bloom Where You Are Loved</p>
+          <p class="ft-quote-text editable">“Seperti bunga kering yang tetap memancarkan keindahan di tiap musim, cinta kami belajar tumbuh perlahan, hangat, dan abadi dalam ketulusan.”</p>
+          <p class="ft-quote-source editable">Raka &amp; Alisha · Ubud 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="ft-section">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Kedua Mempelai</p>
+          <h2 class="editable">Raka &amp; Alisha</h2>
+          <p class="editable">Dengan restu kedua orang tua tercinta, kami mengundang keluarga dan sahabat terbaik di hari bahagia kami.</p>
+        </div>
+
+        <div class="ft-couple-grid">
+          <article class="ft-card ft-profile">
+            <div class="ft-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Terracotta Dried Bloom" />
+            </div>
+            <p class="ft-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raka Mahendra, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bapak Ir. Bambang Mahendra &amp; Ibu Sri Wahyuni</p>
+            <p class="ft-profile-origin editable">Ubud · Bali</p>
+          </article>
+
+          <article class="ft-card ft-profile">
+            <div class="ft-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Terracotta Dried Bloom" />
+            </div>
+            <p class="ft-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Alisha Pramesti, S.I.Kom.</h3>
+            <p class="editable">Putri tunggal dari Bapak Hendra Wijaya &amp; Ibu Kartika Sari</p>
+            <p class="ft-profile-origin editable">Canggu · Bali</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ft-section is-alt">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Susunan Acara · Golden Hour</p>
+          <h2 class="editable">Ikrar Taman &amp; Makan Malam Senja</h2>
+          <p class="editable">Dress code: Terracotta, Burnt Sienna, Sand Beige, atau Warm Ivory linen bernuansa santai elegan.</p>
+        </div>
+
+        <div class="ft-events-grid">
+          <article class="ft-card ft-event-card">
+            <span class="ft-event-badge editable">Ceremony</span>
+            <h3 class="editable">Ikrar Janji di Lengkung Pampas</h3>
+            <p class="ft-event-date editable">Minggu, 16 Desember 2029</p>
+            <p class="editable">15.30 – 16.30 WITA</p>
+            <p class="editable ft-muted">Garden Arch, Villa Botanica Ubud</p>
+          </article>
+          <article class="ft-card ft-event-card">
+            <span class="ft-event-badge editable">Sunset Toast</span>
+            <h3 class="editable">Koktail &amp; Foto Senja</h3>
+            <p class="ft-event-date editable">Minggu, 16 Desember 2029</p>
+            <p class="editable">16.30 – 17.30 WITA</p>
+            <p class="editable ft-muted">Terracotta Deck, Ubud</p>
+          </article>
+          <article class="ft-card ft-event-card">
+            <span class="ft-event-badge editable">Intimate Dinner</span>
+            <h3 class="editable">Jamuan Makan Malam Terbuka</h3>
+            <p class="ft-event-date editable">Minggu, 16 Desember 2029</p>
+            <p class="editable">18.00 – 21.30 WITA</p>
+            <p class="editable ft-muted">Candlelight Courtyard, Villa Botanica</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ft-section">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Lokasi Perayaan · Ubud Bali</p>
+          <h2 class="editable">Peta Menuju Villa Botanica</h2>
+          <p class="editable">Villa Botanica, Ubud Gianyar</p>
+        </div>
+
+        <div class="ft-card ft-map-card">
+          <div class="ft-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Terracotta Dried Bloom"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.5069,115.2625&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ft-map-address editable">Jl. Raya Sayan, Ubud, Kec. Gianyar, Bali 80571</p>
+          <a
+            class="ft-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.5069,115.2625"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="ft-section is-alt">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Kisah Kami</p>
+          <h2 class="editable">Tumbuh Bersama Waktu</h2>
+          <p class="editable">Dari sapaan sederhana menuju keyakinan yang mekar hangat.</p>
+        </div>
+
+        <div class="ft-timeline">
+          <article class="ft-card ft-story-item">
+            <div class="ft-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Sore Hangat di Canggu</h3>
+              <p class="editable">Obrolan santai saat matahari terbenam berubah menjadi awal persahabatan dan cerita tanpa habis.</p>
+            </div>
+          </article>
+          <article class="ft-card ft-story-item">
+            <div class="ft-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Janji di Bukit Ubud</h3>
+              <p class="editable">Ditemani udara lembah yang tenang, kami memutuskan untuk menapaki masa depan dalam satu langkah.</p>
+            </div>
+          </article>
+          <article class="ft-card ft-story-item">
+            <div class="ft-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Terracotta Sunset Vow</h3>
+              <p class="editable">Merayakan cinta bersama orang-orang tersayang dalam kehangatan bunga kering dan cahaya lilin.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ft-section">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Potret Senja Raka &amp; Alisha</h2>
+          <p class="editable">Bingkai kenangan manis sebelum hari ikrar janji.</p>
+        </div>
+
+        <div class="ft-gallery-grid">
+          <div class="ft-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Terracotta Dried Bloom" /></div>
+          <div class="ft-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Romantis Terracotta Dried Bloom" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ft-section is-alt">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Tanda Kasih · Wedding Gift</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran Anda di Ubud adalah hadiah terbaik kami. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+        </div>
+
+        <div class="ft-gift-grid">
+          <article class="ft-gift-card">
+            <div class="ft-gift-seal" aria-hidden="true"><span>RM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7720 8841 3390</code>
+            <p class="editable ft-muted">a.n. Raka Mahendra</p>
+            <button type="button" class="ft-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ft-gift-card">
+            <div class="ft-gift-seal" aria-hidden="true"><span>AP</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1450 0921 6640 2</code>
+            <p class="editable ft-muted">a.n. Alisha Pramesti</p>
+            <button type="button" class="ft-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ft-section">
+      <div class="ft-inner ft-reveal">
+        <div class="ft-heading">
+          <p class="ft-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ft-card ft-rsvp-wrap">
+          <div class="ft-rsvp-summary" id="ft-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ft-rsvp-form" class="ft-rsvp-form" novalidate>
+            <div class="ft-field">
+              <label for="ft-guest-input">Nama Lengkap</label>
+              <input id="ft-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ft-field-row">
+              <div class="ft-field">
+                <label for="ft-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ft-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ft-field">
+                <label for="ft-count-input">Jumlah Tamu</label>
+                <input id="ft-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ft-field">
+              <label for="ft-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ft-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="ft-btn-primary ft-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ft-rsvp-list" class="ft-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ft-section ft-footer is-alt">
+      <div class="ft-inner ft-reveal">
+        <p class="ft-footer-title editable">Dengan Cinta &amp; Hangat</p>
+        <p class="ft-footer-text editable">Terima kasih atas doa restu dan kehadiran Anda dalam perayaan intim kami di Ubud.</p>
+        <a
+          class="ft-btn-primary"
+          href="https://wa.me/6281911223344?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Raka%20%26%20Alisha"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ft-footer-names editable">Raka &amp; Alisha</strong>
+        <p class="ft-footer-families editable">Keluarga Besar Ir. Bambang Mahendra &amp; Keluarga Besar Hendra Wijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ft-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Sunlit Terracotta Melody">
+    <span class="ft-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ft-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ft-lightbox" class="ft-lightbox">
+    <button type="button" id="ft-lightbox-close" class="ft-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ft-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ft-toast" class="ft-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-13"></script>
+  <script src="editor.js?v=20261220-13"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
