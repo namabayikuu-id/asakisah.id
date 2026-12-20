@@ -3,22 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orvia Invitation · Platform Reseller Undangan Digital White-Label</title>
-  <meta name="description" content="Orvia Invitation — Platform B2B penyedia template undangan digital white-label untuk seller, WO, dan agensi kreatif. Website sendiri, Design Studio visual, checkout 2 paket, dan 100% margin untuk Anda." />
+  <meta name="theme-color" content="#1c1510" />
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+  <title>Asakisah.id · Platform Reseller Undangan Digital White-Label</title>
+  <meta name="description" content="Asakisah.id — Platform B2B penyedia template undangan digital white-label untuk seller, WO, dan agensi kreatif. Website sendiri, Design Studio visual, checkout 2 paket, dan 100% margin untuk Anda." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #0f172a;
-      --dark: #111827;
-      --lime: #e6ff66;
-      --gold: #d4a84f;
-      --paper: #f8fafc;
+      --ink: #231a12;
+      --dark: #1c1510;
+      --dark-mid: #2e2217;
+      --gold: #d4a24c;
+      --gold-light: #f4d898;
+      --gold-deep: #966218;
+      --gold-grad: linear-gradient(135deg, #f6dca0 0%, #d4a24c 52%, #a87122 100%);
+      --paper: #fdf9f0;
       --surface: #ffffff;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --green: #15803d;
+      --cream-soft: #f6eedc;
+      --muted: #6e5f4f;
+      --line: #eadfce;
+      --green: #1f7a4c;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -29,34 +35,34 @@
     /* Navbar */
     .navbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(17, 24, 39, 0.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #fff;
+      background: rgba(28, 21, 16, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 162, 76, 0.22); color: #fef8ea;
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 0.85rem; }
-    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fff; font-weight: 800; letter-spacing: -0.03em; font-size: 1rem; min-width: 0; }
-    .brand span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--lime); color: var(--dark); display: grid; place-items: center; font-weight: 900; flex-shrink: 0; }
-    .nav-links { display: flex; gap: 1.35rem; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fef8ea; font-weight: 700; letter-spacing: 0.01em; font-size: 1.05rem; min-width: 0; }
+    .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.01em; color: #fef8ea; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .brand-logo-img { height: 32px; width: auto; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); }
+    .nav-links { display: flex; gap: 1.35rem; font-size: 0.86rem; font-weight: 600; color: #dfd4c2; }
     .nav-links a { color: inherit; text-decoration: none; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--lime); }
+    .nav-links a:hover { color: var(--gold-light); }
     .nav-actions { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
     .nav-toggle {
       display: none; align-items: center; justify-content: center;
       width: 40px; height: 40px; border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
-      color: #fff; cursor: pointer; padding: 0; flex-shrink: 0;
+      border: 1px solid rgba(212, 162, 76, 0.35); background: rgba(212, 162, 76, 0.1);
+      color: var(--gold-light); cursor: pointer; padding: 0; flex-shrink: 0;
     }
     .mobile-menu {
-      display: none; border-top: 1px solid rgba(255,255,255,0.09);
-      background: #0f172a; padding: 0.85rem clamp(1rem, 3vw, 1.75rem) 1.1rem;
+      display: none; border-top: 1px solid rgba(212, 162, 76, 0.18);
+      background: #17110d; padding: 0.85rem clamp(1rem, 3vw, 1.75rem) 1.1rem;
     }
     .mobile-menu.is-open { display: block; }
     .mobile-menu-links { display: grid; gap: 0.2rem; margin-bottom: 0.85rem; }
     .mobile-menu-links a {
-      color: #e2e8f0; text-decoration: none; font-size: 0.92rem; font-weight: 600;
+      color: #f3e9d6; text-decoration: none; font-size: 0.92rem; font-weight: 600;
       padding: 0.68rem 0.75rem; border-radius: 10px; transition: background 0.15s;
     }
-    .mobile-menu-links a:hover { background: rgba(255,255,255,0.08); color: var(--lime); }
+    .mobile-menu-links a:hover { background: rgba(212, 162, 76, 0.14); color: var(--gold-light); }
     .mobile-menu-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 
     /* Buttons */
@@ -66,112 +72,116 @@
       font: 700 0.86rem inherit; text-decoration: none; cursor: pointer;
       transition: transform 0.16s, opacity 0.16s, box-shadow 0.16s; white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
-    .btn-lime { background: var(--lime); color: var(--dark); }
-    .btn-dark { background: var(--dark); color: #fff; }
-    .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.22); }
-    .btn-outline { background: #fff; color: var(--ink); border-color: #cbd5e1; }
+    .btn-gold { background: var(--gold-grad); color: var(--dark); box-shadow: 0 8px 22px rgba(168, 113, 34, 0.28); }
+    .btn-dark { background: var(--dark); color: #fef8ea; border-color: rgba(212, 162, 76, 0.28); }
+    .btn-ghost { background: rgba(254, 248, 234, 0.08); color: #fef8ea; border-color: rgba(212, 162, 76, 0.35); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #d9cbb3; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-deep); }
     .btn-sm { padding: 0.52rem 0.95rem; font-size: 0.78rem; }
     .btn-block { width: 100%; border-radius: 12px; padding: 0.88rem 1.2rem; }
 
     /* Hero */
     .hero {
       position: relative; overflow: hidden;
-      background: radial-gradient(circle at 82% 20%, rgba(230, 255, 102, 0.16), transparent 45%),
-                  radial-gradient(circle at 12% 85%, rgba(212, 168, 79, 0.16), transparent 42%),
-                  linear-gradient(145deg, #0b1120 0%, #111827 55%, #1e293b 100%);
-      color: #fff; padding: clamp(2.6rem, 6.5vw, 5.6rem) 0;
+      background: radial-gradient(circle at 82% 20%, rgba(212, 162, 76, 0.24), transparent 46%),
+                  radial-gradient(circle at 12% 85%, rgba(244, 216, 152, 0.14), transparent 42%),
+                  linear-gradient(145deg, #16100c 0%, #1c1510 56%, #2e2217 100%);
+      color: #fef8ea; padding: clamp(2.6rem, 6.5vw, 5.6rem) 0;
+      border-bottom: 1px solid rgba(212, 162, 76, 0.2);
     }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 4vw, 3rem); align-items: center; }
     .eyebrow {
       display: inline-block; padding: 0.36rem 0.82rem; border-radius: 999px;
-      background: rgba(230, 255, 102, 0.12); border: 1px solid rgba(230, 255, 102, 0.3);
-      color: var(--lime); font: 500 0.7rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.05rem;
+      background: rgba(212, 162, 76, 0.14); border: 1px solid rgba(212, 162, 76, 0.38);
+      color: var(--gold-light); font: 500 0.7rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.05rem;
     }
     .hero h1 {
-      margin: 0 0 1rem; font-size: clamp(1.95rem, 4.4vw, 3.55rem); line-height: 1.09;
-      letter-spacing: -0.045em; font-weight: 800;
+      margin: 0 0 1rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.2rem, 4.8vw, 3.85rem); line-height: 1.06;
+      letter-spacing: -0.02em; font-weight: 700; color: #fef8ea;
     }
-    .hero h1 span { color: var(--lime); }
-    .hero p.lead { margin: 0 0 1.65rem; color: #cbd5e1; font-size: clamp(0.92rem, 1.8vw, 1.04rem); max-width: 580px; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p.lead { margin: 0 0 1.65rem; color: #dfd4c2; font-size: clamp(0.92rem, 1.8vw, 1.04rem); max-width: 580px; }
     .hero-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 1.9rem; }
-    .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-top: 1.35rem; border-top: 1px solid rgba(255,255,255,0.12); }
-    .hero-metrics strong { display: block; font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--lime); line-height: 1.2; }
-    .hero-metrics span { display: block; font-size: 0.76rem; color: #94a3b8; margin-top: 0.2rem; line-height: 1.4; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-top: 1.35rem; border-top: 1px solid rgba(212, 162, 76, 0.22); }
+    .hero-metrics strong { display: block; font-size: clamp(1.2rem, 2.5vw, 1.5rem); color: var(--gold-light); line-height: 1.2; }
+    .hero-metrics span { display: block; font-size: 0.76rem; color: #cbbba3; margin-top: 0.2rem; line-height: 1.4; }
 
     /* Showcase Deck */
     .hero-deck { position: relative; min-height: 390px; display: grid; place-items: center; overflow: visible; }
     .deck-card {
       position: absolute; width: 212px; height: 300px; border-radius: 22px; overflow: hidden;
-      border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 30px 65px rgba(0,0,0,0.48); background: #1e293b;
+      border: 2px solid rgba(244, 216, 152, 0.3); box-shadow: 0 30px 65px rgba(0,0,0,0.52); background: #2a2016;
       transition: transform 0.3s ease;
     }
     .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .deck-cap {
       position: absolute; inset: auto 0 0 0; padding: 0.85rem;
-      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.88));
-      font-size: 0.78rem; font-weight: 700; color: #fff;
+      background: linear-gradient(180deg, transparent, rgba(20, 14, 10, 0.9));
+      font-size: 0.78rem; font-weight: 700; color: #fef8ea;
     }
     .deck-card:nth-child(1) { transform: translate(-86px, 18px) rotate(-8deg); z-index: 1; }
-    .deck-card:nth-child(2) { transform: translate(0, -10px) scale(1.06); z-index: 3; border-color: var(--lime); }
+    .deck-card:nth-child(2) { transform: translate(0, -10px) scale(1.06); z-index: 3; border-color: var(--gold); }
     .deck-card:nth-child(3) { transform: translate(88px, 22px) rotate(8deg); z-index: 2; }
 
     /* Sections */
     .section { padding: clamp(2.8rem, 6vw, 5rem) 0; }
     .section-white { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .section-head { text-align: center; max-width: 700px; margin: 0 auto clamp(1.8rem, 4vw, 2.6rem); }
-    .kicker { font: 600 0.72rem 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #475569; display: block; margin-bottom: 0.5rem; }
-    .section-head h2 { margin: 0 0 0.6rem; font-size: clamp(1.6rem, 3.2vw, 2.55rem); letter-spacing: -0.04em; line-height: 1.14; }
+    .kicker { font: 600 0.72rem 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); display: block; margin-bottom: 0.5rem; }
+    .section-head h2 { margin: 0 0 0.6rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; line-height: 1.12; color: var(--ink); }
     .section-head p { margin: 0; color: var(--muted); font-size: clamp(0.88rem, 1.8vw, 0.96rem); }
 
     /* Features */
     .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.95rem, 2vw, 1.3rem); }
-    .feat-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.2rem, 2.5vw, 1.5rem); transition: transform 0.18s, box-shadow 0.18s; }
-    .feat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(15, 23, 42, 0.06); }
-    .feat-ico { width: 42px; height: 42px; border-radius: 12px; background: var(--dark); color: var(--lime); display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.9rem; }
-    .feat-card h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+    .feat-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.2rem, 2.5vw, 1.5rem); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+    .feat-card:hover { transform: translateY(-3px); border-color: rgba(212, 162, 76, 0.55); box-shadow: 0 14px 32px rgba(35, 26, 18, 0.07); }
+    .feat-ico { width: 42px; height: 42px; border-radius: 12px; background: var(--dark); color: var(--gold-light); border: 1px solid rgba(212, 162, 76, 0.35); display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; margin-bottom: 0.9rem; }
+    .feat-card h3 { margin: 0 0 0.4rem; font-size: 1.02rem; color: var(--ink); }
     .feat-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
 
     /* ROI Calculator */
     .calc-box {
-      background: linear-gradient(135deg, #111827, #1e293b); color: #fff;
+      background: radial-gradient(circle at 88% 15%, rgba(212, 162, 76, 0.2), transparent 46%),
+                  linear-gradient(135deg, #16100c, #2a2016);
+      color: #fef8ea; border: 1px solid rgba(212, 162, 76, 0.28);
       border-radius: 24px; padding: clamp(1.35rem, 4vw, 2.8rem);
       display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.5rem, 3.5vw, 2.2rem); align-items: center;
     }
     .calc-controls { display: grid; gap: 1.3rem; }
     .calc-controls label { display: grid; gap: 0.45rem; font-size: 0.88rem; font-weight: 700; }
-    .calc-controls .val { color: var(--lime); font-family: 'DM Mono', monospace; }
-    .calc-controls input[type="range"] { width: 100%; accent-color: var(--lime); cursor: pointer; }
+    .calc-controls .val { color: var(--gold-light); font-family: 'DM Mono', monospace; }
+    .calc-controls input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
     .calc-result {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(254, 248, 234, 0.06); border: 1px solid rgba(212, 162, 76, 0.24);
       border-radius: 18px; padding: clamp(1.15rem, 3vw, 1.6rem); display: grid; gap: 0.85rem;
     }
-    .calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.86rem; color: #cbd5e1; }
-    .calc-profit { border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 0.95rem; }
-    .calc-profit small { display: block; color: #94a3b8; font-size: 0.76rem; }
-    .calc-profit strong { font-size: clamp(1.5rem, 3.5vw, 2.05rem); color: var(--lime); letter-spacing: -0.03em; word-break: break-word; }
+    .calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.86rem; color: #dfd4c2; }
+    .calc-profit { border-top: 1px dashed rgba(212, 162, 76, 0.32); padding-top: 0.95rem; }
+    .calc-profit small { display: block; color: #cbbba3; font-size: 0.76rem; }
+    .calc-profit strong { font-size: clamp(1.5rem, 3.5vw, 2.05rem); color: var(--gold-light); letter-spacing: -0.03em; word-break: break-word; }
 
     /* Template Showcase */
     .tpl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.35rem); }
-    .tpl-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; min-width: 0; }
-    .tpl-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+    .tpl-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; min-width: 0; }
+    .tpl-card:hover { transform: translateY(-4px); border-color: rgba(212, 162, 76, 0.55); box-shadow: 0 18px 40px rgba(35, 26, 18, 0.09); }
     .tpl-thumb { position: relative; aspect-ratio: 4 / 3; min-height: 210px; padding: 1.2rem; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
     .tpl-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .tpl-card:hover .tpl-thumb img { transform: scale(1.05); }
-    .tpl-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,.08), rgba(15,23,42,.86)); }
+    .tpl-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,21,16,.08), rgba(28,21,16,.86)); }
     .tpl-thumb > * { position: relative; z-index: 2; }
-    .tpl-cat { align-self: flex-start; padding: 0.22rem 0.62rem; border-radius: 999px; background: rgba(15,23,42,0.7); color: var(--lime); font: 500 0.68rem 'DM Mono', monospace; text-transform: uppercase; }
-    .tpl-thumb h3 { margin: 0.45rem 0 0; color: #fff; font: 700 clamp(1.32rem, 2vw, 1.5rem) 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
+    .tpl-cat { align-self: flex-start; padding: 0.22rem 0.62rem; border-radius: 999px; background: rgba(28, 21, 16, 0.78); border: 1px solid rgba(212, 162, 76, 0.4); color: var(--gold-light); font: 500 0.68rem 'DM Mono', monospace; text-transform: uppercase; }
+    .tpl-thumb h3 { margin: 0.45rem 0 0; color: #fef8ea; font: 700 clamp(1.32rem, 2vw, 1.5rem) 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
     .tpl-body { padding: 1rem 1.15rem 1.15rem; display: flex; justify-content: space-between; align-items: center; gap: 0.65rem; flex-wrap: wrap; }
 
     /* Reviews */
-    .rev-summary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.95rem; border-radius: 999px; background: #fefce8; border: 1px solid #fde68a; color: #854d0e; font: 700 0.82rem inherit; margin-top: 0.85rem; }
+    .rev-summary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.95rem; border-radius: 999px; background: var(--cream-soft); border: 1px solid rgba(212, 162, 76, 0.45); color: var(--gold-deep); font: 700 0.82rem inherit; margin-top: 0.85rem; }
     .rev-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.25rem); }
     .rev-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; display: flex; flex-direction: column; gap: 0.8rem; }
-    .rev-stars { color: #eab308; font-size: 1rem; letter-spacing: 0.12em; }
-    .rev-quote { margin: 0; color: #334155; font-size: 0.88rem; line-height: 1.65; flex: 1; }
-    .rev-author { border-top: 1px solid #f1f5f9; padding-top: 0.75rem; }
+    .rev-stars { color: var(--gold); font-size: 1rem; letter-spacing: 0.12em; }
+    .rev-quote { margin: 0; color: #3d3126; font-size: 0.88rem; line-height: 1.65; flex: 1; }
+    .rev-author { border-top: 1px solid var(--line); padding-top: 0.75rem; }
     .rev-author strong { display: block; font-size: 0.9rem; color: var(--ink); }
     .rev-author small { color: var(--muted); font-size: 0.76rem; }
 
@@ -182,42 +192,45 @@
       display: flex; flex-direction: column; gap: 1rem;
     }
     .plan-card.popular {
-      background: var(--dark); color: #fff; border-color: var(--lime);
-      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.22);
+      background: linear-gradient(160deg, #1c1510 0%, #2a2016 100%); color: #fef8ea; border-color: var(--gold);
+      box-shadow: 0 24px 55px rgba(28, 21, 16, 0.25);
     }
-    .plan-badge { align-self: flex-start; padding: 0.28rem 0.7rem; border-radius: 999px; font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase; background: #f1f5f9; color: #334155; }
-    .plan-card.popular .plan-badge { background: var(--lime); color: var(--dark); }
+    .plan-badge { align-self: flex-start; padding: 0.28rem 0.7rem; border-radius: 999px; font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase; background: var(--cream-soft); color: var(--gold-deep); }
+    .plan-card.popular .plan-badge { background: var(--gold-grad); color: var(--dark); }
     .plan-price { font-size: clamp(1.65rem, 3vw, 1.98rem); font-weight: 800; letter-spacing: -0.04em; }
     .plan-price small { font-size: 0.85rem; font-weight: 500; opacity: 0.72; }
     .plan-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.86rem; flex: 1; }
     .plan-list li::before { content: '✓ '; color: var(--green); font-weight: 800; }
-    .plan-card.popular .plan-list li::before { color: var(--lime); }
+    .plan-card.popular .plan-list li::before { color: var(--gold-light); }
 
     /* Lead Acquisition Form Section */
     .lead-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 3.5vw, 2.4rem); align-items: start; }
     .lead-panel {
-      background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 3vw, 1.85rem);
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+      background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 3vw, 1.85rem);
+      box-shadow: 0 18px 45px rgba(35, 26, 18, 0.06);
     }
     .form-grid { display: grid; gap: 0.9rem; }
     .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    .form-grid label { display: grid; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: #334155; }
+    .form-grid label { display: grid; gap: 0.35rem; font-size: 0.8rem; font-weight: 700; color: #3d3126; }
     .form-grid input, .form-grid select, .form-grid textarea {
-      border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.72rem 0.85rem; font: inherit; font-size: 0.9rem; width: 100%;
+      border: 1px solid #dfd3be; border-radius: 10px; padding: 0.72rem 0.85rem; font: inherit; font-size: 0.9rem; width: 100%; background: #fff; color: var(--ink);
     }
-    .msg-err { color: #dc2626; font-size: 0.82rem; margin: 0; min-height: 1rem; }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { outline: 2px solid rgba(212, 162, 76, 0.35); border-color: var(--gold); }
+    .msg-err { color: #b91c1c; font-size: 0.82rem; margin: 0; min-height: 1rem; }
     .lead-success { text-align: center; display: grid; gap: 0.85rem; padding: 1rem 0; }
     .lead-success h3 { margin: 0; color: var(--green); font-size: 1.35rem; }
 
     /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.7); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 1rem; z-index: 60; }
-    .modal-card { width: min(100%, 480px); background: #fff; border-radius: 20px; padding: clamp(1.2rem, 3.5vw, 1.6rem); max-height: 92vh; overflow: auto; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 21, 16, 0.72); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 1rem; z-index: 60; }
+    .modal-card { width: min(100%, 480px); background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.2rem, 3.5vw, 1.6rem); max-height: 92vh; overflow: auto; }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; }
     .modal-head h2 { margin: 0; font-size: clamp(1.12rem, 2.8vw, 1.3rem); line-height: 1.25; }
-    .modal-close { border: 0; background: #f1f5f9; width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
+    .modal-close { border: 0; background: var(--cream-soft); color: var(--ink); width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
 
-    footer { background: var(--dark); color: #94a3b8; padding: 2.4rem 0; font-size: 0.84rem; }
+    footer { background: var(--dark); color: #cbbba3; padding: 2.4rem 0; font-size: 0.84rem; border-top: 1px solid rgba(212, 162, 76, 0.22); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: 0.65rem; }
+    .footer-brand img { height: 26px; width: auto; display: block; }
 
     @media (max-width: 980px) {
       .nav-links { display: none; }
@@ -231,6 +244,8 @@
     }
     @media (max-width: 640px) {
       .nav-inner { min-height: 62px; }
+      .brand-logo-img { height: 28px; }
+      .brand-name { font-size: 1.25rem; }
       .nav-actions .btn-trial-top { display: none; }
       .feat-grid, .tpl-grid, .rev-grid, .plan-grid, .form-row-2 { grid-template-columns: 1fr; }
       .hero-cta { flex-direction: column; }
@@ -251,8 +266,8 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="brand-mark">O</span>
-        <span>Orvia Invitation</span>
+        <img class="brand-logo-img" src="assets/brand/asakisah-logo-mark.png" alt="Logo Asakisah.id" />
+        <span class="brand-name">Asakisah.id</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#keunggulan">Keunggulan</a>
@@ -264,7 +279,7 @@
       </nav>
       <div class="nav-actions">
         <a href="index.html" class="btn btn-ghost btn-sm">Masuk</a>
-        <button type="button" id="open-trial-nav" class="btn btn-lime btn-sm btn-trial-top">Coba Gratis 14 Hari</button>
+        <button type="button" id="open-trial-nav" class="btn btn-gold btn-sm btn-trial-top">Coba Gratis 14 Hari</button>
         <button type="button" id="land-nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="land-mobile-menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
@@ -281,7 +296,7 @@
       </nav>
       <div class="mobile-menu-cta">
         <a href="index.html" class="btn btn-ghost btn-sm">Masuk Dashboard</a>
-        <button type="button" id="open-trial-mobile" class="btn btn-lime btn-sm">Coba Gratis 14 Hari</button>
+        <button type="button" id="open-trial-mobile" class="btn btn-gold btn-sm">Coba Gratis 14 Hari</button>
       </div>
     </div>
   </header>
@@ -289,15 +304,15 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Orvia Invitation · Platform Partner Reseller &amp; WO</span>
+        <span class="eyebrow">Asakisah.id · Platform Partner Reseller &amp; WO</span>
         <h1>Punya Bisnis <span>Undangan Digital</span> Brand Sendiri Dalam 5 Menit.</h1>
-        <p class="lead">Jual puluhan desain undangan adat Nusantara hingga modern dengan website company profile &amp; subdomain gratis (atau custom domain sendiri). Bebas tentukan harga jual, 100% profit masuk ke rekening Anda.</p>
+        <p class="lead">Jual ratusan desain undangan adat Nusantara hingga modern dengan website company profile &amp; subdomain gratis (atau custom domain sendiri). Bebas tentukan harga jual, 100% profit masuk ke rekening Anda.</p>
         <div class="hero-cta">
-          <button type="button" id="open-trial-hero" class="btn btn-lime">Aktifkan Trial 14 Hari Gratis →</button>
+          <button type="button" id="open-trial-hero" class="btn btn-gold">Aktifkan Trial 14 Hari Gratis →</button>
           <a href="#konsultasi" class="btn btn-ghost">Konsultasi &amp; Minta Penawaran</a>
         </div>
         <div class="hero-metrics">
-          <div><strong id="m-templates">21+</strong><span>Template Siap Jual &amp; Terus Bertambah</span></div>
+          <div><strong id="m-templates">150+</strong><span>Template Siap Jual &amp; Terus Bertambah</span></div>
           <div><strong id="m-sellers">12+</strong><span>Partner Seller &amp; WO Aktif</span></div>
           <div><strong>100%</strong><span>Margin Penjualan Milik Seller</span></div>
         </div>
@@ -317,7 +332,7 @@
         <article class="feat-card">
           <div class="feat-ico">01</div>
           <h3>Website Company Profile &amp; Pilihan Domain</h3>
-          <p>Setiap seller mendapat landing page personal lengkap dengan subdomain gratis (namabrand.orviainvitation.com) atau opsi custom domain sendiri untuk Partner Tahunan.</p>
+          <p>Setiap seller mendapat landing page personal lengkap dengan subdomain gratis (namabrand.asakisah.id) atau opsi custom domain sendiri untuk Partner Tahunan.</p>
         </article>
         <article class="feat-card">
           <div class="feat-ico">02</div>
@@ -354,8 +369,8 @@
         <div class="calc-controls">
           <div>
             <span class="eyebrow" style="margin-bottom:.6rem">Simulasi Potensi Penghasilan</span>
-            <h2 style="margin:0 0 .45rem;font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.12">Balik Modal Dari 1 Klien Pertama Anda.</h2>
-            <p style="margin:0;color:#cbd5e1;font-size:.9rem">Geser slider untuk menghitung estimasi profit bersih bisnis undangan digital Anda setiap bulan.</p>
+            <h2 style="margin:0 0 .45rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.75rem,3.2vw,2.45rem);line-height:1.1">Balik Modal Dari 1 Klien Pertama Anda.</h2>
+            <p style="margin:0;color:#dfd4c2;font-size:.9rem">Geser slider untuk menghitung estimasi profit bersih bisnis undangan digital Anda setiap bulan.</p>
           </div>
           <label>
             <span>Target Klien per Bulan: <strong id="calc-clients-val" class="val">12 klien</strong></span>
@@ -369,12 +384,12 @@
         <div class="calc-result">
           <div class="calc-row"><span>Estimasi Omzet Kotor / Bulan</span><strong id="calc-gross">Rp 2.400.000</strong></div>
           <div class="calc-row"><span>Biaya Langganan Platform</span><strong>Rp 150.000</strong></div>
-          <div class="calc-row"><span>Bagi Hasil / Komisi Transaksi</span><strong style="color:var(--lime)">Rp 0 (0%)</strong></div>
+          <div class="calc-row"><span>Bagi Hasil / Komisi Transaksi</span><strong style="color:var(--gold-light)">Rp 0 (0%)</strong></div>
           <div class="calc-profit">
             <small>ESTIMASI PROFIT BERSIH / BULAN</small>
             <strong id="calc-net">Rp 2.250.000</strong>
           </div>
-          <a href="#konsultasi" class="btn btn-lime btn-block">Mulai Bangun Bisnis Saya →</a>
+          <a href="#konsultasi" class="btn btn-gold btn-block">Mulai Bangun Bisnis Saya →</a>
         </div>
       </div>
     </div>
@@ -399,8 +414,8 @@
       <div class="section-head">
         <span class="kicker">Review Partner Seller</span>
         <h2>Dipercaya Para Seller &amp; WO di Indonesia</h2>
-        <p>Ulasan langsung dari partner seller yang menjalankan bisnis undangan digital bersama Orvia Invitation.</p>
-        <div id="platform-rev-summary" class="rev-summary">★★★★★ 5.0 / 5 · Ulasan Partner Orvia</div>
+        <p>Ulasan langsung dari partner seller yang menjalankan bisnis undangan digital bersama Asakisah.id.</p>
+        <div id="platform-rev-summary" class="rev-summary">★★★★★ 5.0 / 5 · Ulasan Partner Asakisah.id</div>
       </div>
       <div id="platform-rev-grid" class="rev-grid"></div>
     </div>
@@ -419,8 +434,8 @@
           <h3 style="margin:0">Starter Bulanan</h3>
           <div class="plan-price">Rp 150.000 <small>/ bulan</small></div>
           <ul class="plan-list">
-            <li>Mendapat <strong>Subdomain gratis</strong> (namabrand.orviainvitation.com)</li>
-            <li>Akses semua template published (21+ &amp; terus bertambah)</li>
+            <li>Mendapat <strong>Subdomain gratis</strong> (namabrand.asakisah.id)</li>
+            <li>Akses semua template published (150+ &amp; terus bertambah)</li>
             <li>Website Company Profile &amp; Etalase Seller personal</li>
             <li>Unlimited klien, daftar tamu, RSVP &amp; QR Check-in</li>
             <li>Design Studio penuh + 2 paket harga jual (Terima Beres &amp; Self-Edit)</li>
@@ -435,11 +450,11 @@
           <ul class="plan-list">
             <li><strong>Bebas pilih domain:</strong> pakai <strong>Subdomain gratis</strong> atau hubungkan <strong>Custom Domain sendiri</strong> (.com / .id — biaya domain terpisah)</li>
             <li>Semua fitur Starter Bulanan (hemat Rp 360.000/thn)</li>
-            <li>Otomatis mendapat seluruh koleksi 100 template baru</li>
+            <li>Otomatis mendapat seluruh koleksi template baru</li>
             <li>Bantuan setup profil etalase, domain &amp; pembayaran checkout</li>
             <li>Prioritas dukungan teknis via WhatsApp</li>
           </ul>
-          <button type="button" class="btn btn-lime btn-block" data-select-plan="yearly">Pilih Partner Tahunan →</button>
+          <button type="button" class="btn btn-gold btn-block" data-select-plan="yearly">Pilih Partner Tahunan →</button>
         </article>
         <article class="plan-card">
           <span class="plan-badge">WO &amp; Agensi Besar</span>
@@ -461,9 +476,9 @@
     <div class="container lead-layout">
       <div>
         <span class="kicker">Akuisisi Partner Baru</span>
-        <h2 style="margin:0 0 .85rem;font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:-.04em;line-height:1.12">Tertarik Jadi Partner Seller? Tinggalkan Kontak Anda.</h2>
+        <h2 style="margin:0 0 .85rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.9rem,3.5vw,2.7rem);letter-spacing:-.02em;line-height:1.1">Tertarik Jadi Partner Seller? Tinggalkan Kontak Anda.</h2>
         <p style="color:var(--muted);margin:0 0 1.35rem">Tim kami siap membantu demo langsung, aktivasi domain etalase Anda, dan strategi jualan paket Terima Beres vs Self-Edit agar cepat balik modal.</p>
-        <div style="display:grid;gap:.75rem;font-size:.88rem;color:#334155">
+        <div style="display:grid;gap:.75rem;font-size:.88rem;color:#3d3126">
           <div>✓ <strong>Respon cepat via WhatsApp</strong> dari tim onboarding kami</div>
           <div>✓ <strong>Gratis uji coba 14 hari</strong> tanpa komitmen kartu kredit</div>
           <div>✓ <strong>Bisa langsung jualan hari ini</strong> begitu akun diaktifkan</div>
@@ -495,7 +510,7 @@
             </label>
             <label>Pilihan Domain Etalase
               <select id="lead-domain-pref">
-                <option value="Subdomain gratis (namabrand.orviainvitation.com)">Subdomain Gratis (.orviainvitation.com)</option>
+                <option value="Subdomain gratis (namabrand.asakisah.id)">Subdomain Gratis (.asakisah.id)</option>
                 <option value="Custom Domain sendiri (.com/.id — biaya terpisah, khusus Partner Tahunan/Agency)">Custom Domain Sendiri (biaya domain terpisah)</option>
               </select>
             </label>
@@ -517,7 +532,7 @@
           <div style="font-size:2.6rem;line-height:1">✓</div>
           <h3>Data Anda Berhasil Terkirim!</h3>
           <p id="lead-success-msg" style="margin:0;color:var(--muted);font-size:.9rem"></p>
-          <button type="button" id="lead-open-trial" class="btn btn-lime btn-block">Ingin Langsung Coba? Aktifkan Trial 14 Hari Sekarang →</button>
+          <button type="button" id="lead-open-trial" class="btn btn-gold btn-block">Ingin Langsung Coba? Aktifkan Trial 14 Hari Sekarang →</button>
           <button type="button" id="lead-reset" class="btn btn-outline btn-block">Kirim Formulir Lain</button>
         </div>
       </div>
@@ -526,7 +541,10 @@
 
   <footer>
     <div class="container footer-inner">
-      <div><strong>Orvia Invitation</strong> — Platform White-Label Undangan Digital untuk Seller &amp; WO Indonesia.</div>
+      <div class="footer-brand">
+        <img src="assets/brand/asakisah-logo-mark.png" alt="Logo Asakisah.id" />
+        <div><strong style="color:#fef8ea">Asakisah.id</strong> — Platform White-Label Undangan Digital untuk Seller &amp; WO Indonesia.</div>
+      </div>
     </div>
   </footer>
 
@@ -535,19 +553,19 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <h2>Aktifkan Akun Seller Orvia (Trial 14 Hari)</h2>
+          <h2>Aktifkan Akun Seller Asakisah.id (Trial 14 Hari)</h2>
           <p style="margin:4px 0 0;color:var(--muted);font-size:.82rem">Langsung aktif dengan subdomain gratis &amp; dashboard Seller Anda.</p>
         </div>
         <button type="button" id="trial-close" class="modal-close">×</button>
       </div>
       <form id="trial-form" class="form-grid">
         <label>Nama Usaha / Brand<input id="tr-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
-        <label>Subdomain Etalase (namabrand.orviainvitation.com)<input id="tr-domain" required placeholder="contoh: undangan-nusantara" /></label>
+        <label>Subdomain Etalase (namabrand.asakisah.id)<input id="tr-domain" required placeholder="contoh: undangan-nusantara" /></label>
         <label>No. WhatsApp Bisnis<input id="tr-wa" type="tel" required placeholder="081234567890" /></label>
         <label>Email Login<input id="tr-email" type="email" required /></label>
         <label>Password<input id="tr-password" type="password" required minlength="8" placeholder="Minimal 8 karakter" /></label>
         <p id="tr-error" class="msg-err"></p>
-        <button type="submit" id="tr-submit" class="btn btn-dark btn-block">Buat Akun &amp; Masuk Dashboard →</button>
+        <button type="submit" id="tr-submit" class="btn btn-gold btn-block">Buat Akun &amp; Masuk Dashboard →</button>
       </form>
     </div>
   </div>
@@ -764,14 +782,14 @@
         `).join('');
 
         const fallbackReviews = [
-          { author_name: 'Nadia Kusuma', author_role: 'Owner · Aksara Wedding Studio', rating: 5, comment: 'Minggu pertama gabung Orvia Invitation langsung closing 4 klien. Design Studio-nya bikin revisi teks & foto cuma hitungan menit!' },
+          { author_name: 'Nadia Kusuma', author_role: 'Owner · Aksara Wedding Studio', rating: 5, comment: 'Minggu pertama gabung Asakisah.id langsung closing 4 klien. Design Studio-nya bikin revisi teks & foto cuma hitungan menit!' },
           { author_name: 'Dimas Pratama', author_role: 'Founder · Mahar Digital WO', rating: 5, comment: 'Fitur 2 paket harga (Terima Beres & Self-Edit) benar-benar menaikkan omzet kami. Klien suka banget dengan fitur kirim WA personal & QR buku tamu.' },
           { author_name: 'Rina Wijaya', author_role: 'Creative Lead · Langit Senja Invitation', rating: 5, comment: 'Katalog adat Nusantaranya mewah dan terus bertambah otomatis. Website etalase white-label membuat brand kami tampil sangat profesional.' }
         ];
         const realReviews = Array.isArray(data.reviews) && data.reviews.length ? data.reviews : fallbackReviews;
         const summary = data.review_summary || {};
         const avg = summary.total ? Number(summary.avg_rating || 5).toFixed(1) : '5.0';
-        const countLabel = summary.total ? `${summary.total} Ulasan Partner Terverifikasi` : 'Review Partner Orvia Invitation';
+        const countLabel = summary.total ? `${summary.total} Ulasan Partner Terverifikasi` : 'Review Partner Asakisah.id';
         $('#platform-rev-summary').textContent = `★★★★★ ${avg} / 5 · ${countLabel}`;
         $('#platform-rev-grid').innerHTML = realReviews.slice(0, 6).map((r) => {
           const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
@@ -781,7 +799,7 @@
               <p class="rev-quote">"${esc(r.comment)}"</p>
               <div class="rev-author">
                 <strong>${esc(r.author_name)}</strong>
-                <small>${esc(r.author_role || 'Partner Seller Orvia Invitation')}</small>
+                <small>${esc(r.author_role || 'Partner Seller Asakisah.id')}</small>
               </div>
             </article>
           `;

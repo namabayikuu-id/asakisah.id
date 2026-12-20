@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Mono:wght@400;500&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&family=Marcellus&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@500;700&display=swap');
 
-:root { --ink:#111827; --slate:#667085; --line:#e7e9ee; --paper:#f8f9fb; --accent:#e6ff66; --green:#20a46a; }
+:root { --ink:#1c1510; --slate:#6e5f4f; --line:#eadfce; --paper:#fdf9f0; --accent:#d4a24c; --accent-light:#f4d898; --accent-deep:#966218; --green:#1f7a4c; }
 .template-preview-link { display:inline-block; text-decoration:none; }
 * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--paper); font-family:Manrope,Arial,sans-serif; } button,input { font:inherit; } .hidden { display:none !important; }
 .login-layout { min-height:100vh; display:grid; grid-template-columns:1.1fr .9fr; } .brand-panel { background:var(--ink); color:#fff; padding:clamp(2.5rem,8vw,9rem); display:flex; flex-direction:column; justify-content:center; } .eyebrow { margin:0 0 .75rem; color:#8d99ac; font:500 .72rem 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; } .brand-panel h1 { max-width:680px; font-size:clamp(2.8rem,5vw,5.7rem); line-height:.98; letter-spacing:-.07em; margin:0 0 1.5rem; } .brand-panel>p:last-child { max-width:400px; color:#aeb7c6; font-size:1.1rem; line-height:1.65; }
@@ -70,7 +70,7 @@
 .catalog-toggle-row { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
 .catalog-toggle-row label { display:inline-flex; align-items:center; gap:.45rem; font-size:.76rem; cursor:pointer; }
 .catalog-toggle-row input[type="checkbox"] { width:16px; height:16px; }
-.studio-btn { background:#111827 !important; color:#e6ff66 !important; font-weight:700; }
+.studio-btn { background:#1c1510 !important; color:#f4d898 !important; font-weight:700; border:1px solid rgba(212,162,76,.45); }
 .workspace-section-title { margin:1.6rem 0 .85rem; font-size:.92rem; color:var(--slate); letter-spacing:.02em; }
 .guest-rsvp-panel { margin-top:1.2rem; min-height:0; }
 .guest-rsvp-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
@@ -79,15 +79,15 @@
 .guest-rsvp-row strong, .guest-rsvp-row small { display:block; }
 .guest-rsvp-row small { color:#7b8493; margin-top:.2rem; }
 .badge-row { display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin-top:.35rem; }
-.mini-pill { display:inline-block; padding:.2rem .48rem; border-radius:999px; background:#edf0f5; color:#344054; font:500 .64rem 'DM Mono',monospace; }
+.mini-pill { display:inline-block; padding:.2rem .48rem; border-radius:999px; background:#f6eedc; color:#4c3d2e; font:500 .64rem 'DM Mono',monospace; }
 .mini-pill.is-pub { background:#e8f8f0; color:#14734c; }
 .template-preview.has-thumb { justify-content:flex-end; align-items:flex-start; text-align:left; min-height:215px; color:#fff; text-shadow:0 2px 10px rgba(0,0,0,.65); }
 .template-preview.has-thumb::before { display:none; }
 .template-thumb-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:0; transition:transform .35s ease; }
 .template-card:hover .template-thumb-img,.catalog-card:hover .template-thumb-img { transform:scale(1.04); }
-.template-thumb-scrim { position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,23,42,.08) 0%,rgba(15,23,42,.28) 48%,rgba(15,23,42,.88) 100%); z-index:1; pointer-events:none; }
+.template-thumb-scrim { position:absolute; inset:0; background:linear-gradient(180deg,rgba(28,21,16,.08) 0%,rgba(28,21,16,.28) 48%,rgba(28,21,16,.88) 100%); z-index:1; pointer-events:none; }
 .template-preview.has-thumb p,.template-preview.has-thumb h3,.template-preview.has-thumb small { z-index:2; }
-.template-preview.has-thumb p { background:rgba(15,23,42,.68); color:#e6ff66; padding:.22rem .62rem; border-radius:999px; display:inline-block; backdrop-filter:blur(4px); }
+.template-preview.has-thumb p { background:rgba(28,21,16,.76); border:1px solid rgba(212,162,76,.4); color:#f4d898; padding:.22rem .62rem; border-radius:999px; display:inline-block; backdrop-filter:blur(4px); }
 .template-preview.has-thumb h3 { color:#fff; }
 .template-preview.has-thumb small { color:#e2e8f0; letter-spacing:.08em; }
 .bulk-import-box { margin:0 0 1rem; padding:1rem; border:1px dashed #cbd5e1; border-radius:12px; background:#f8fafc; display:grid; gap:.65rem; }
@@ -355,4 +355,137 @@ body { overflow-x: clip; }
   input, select, textarea { font-size: 16px; }
   .app-modal-card { padding: 1.15rem; }
 }
+
+/* Asakisah.id Brand Logo & Gold-Ivory-Espresso Theme Polish */
+.brand-panel {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(212, 162, 76, 0.22), transparent 46%),
+    radial-gradient(circle at 12% 88%, rgba(244, 216, 152, 0.12), transparent 44%),
+    linear-gradient(150deg, #16100c 0%, #1c1510 58%, #2e2217 100%);
+  color: #fef8ea;
+}
+.brand-panel .eyebrow { color: var(--accent-light); }
+.brand-panel > p:last-child { color: #dfd4c2; }
+.brand-panel-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+.brand-panel-logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+}
+.brand-panel-logo span {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fef8ea;
+}
+.login-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px;
+  background: #1c1510;
+  border: 1px solid rgba(212, 162, 76, 0.4);
+  box-shadow: 0 8px 22px rgba(28, 21, 16, 0.14);
+}
+.login-brand-mark img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+.sidebar {
+  background: linear-gradient(180deg, #16100c 0%, #1c1510 65%, #241b13 100%);
+  color: #fef8ea;
+  border-right: 1px solid rgba(212, 162, 76, 0.16);
+}
+.sidebar .logo {
+  gap: 0.6rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fef8ea;
+}
+.sidebar-logo-img {
+  height: 26px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+.sidebar nav a { color: #d8ccb8; }
+.sidebar nav a.active,
+.sidebar nav a:hover,
+.workspace-subnav button:hover {
+  background: rgba(212, 162, 76, 0.18);
+  color: var(--accent-light);
+}
+.workspace-subnav { border-left-color: rgba(212, 162, 76, 0.28); }
+.workspace-subnav button { color: #d8ccb8; }
+.sidebar-toggle {
+  border-color: rgba(212, 162, 76, 0.35);
+  background: rgba(212, 162, 76, 0.12);
+  color: var(--accent-light);
+}
+.switch-dashboard {
+  color: var(--accent-light);
+  border-color: rgba(212, 162, 76, 0.38);
+}
+.logout {
+  color: #dfd4c2;
+  border-color: rgba(212, 162, 76, 0.24);
+}
+.accent-button,
+.lime-action {
+  background: linear-gradient(135deg, #f6dca0 0%, #d4a24c 52%, #a87122 100%);
+  color: #1c1510;
+  box-shadow: 0 6px 18px rgba(168, 113, 34, 0.22);
+}
+.secondary-button,
+.table-action,
+.auth-tabs button,
+.portal-tabs button,
+.chart-periods button {
+  background: #f6eedc;
+  color: #3d3126;
+}
+.auth-tabs button.active,
+.portal-tabs button.active,
+.chart-periods button.active {
+  background: var(--ink);
+  color: var(--accent-light);
+}
+.seller-revenue-bar {
+  background: linear-gradient(180deg, #f4d898 0%, #d4a24c 55%, #1c1510 100%);
+}
+.finance-bar-monthly,
+.monthly-key { background: #1c1510; }
+.finance-bar-yearly,
+.yearly-key { background: #d4a24c; }
+.font-preview-card {
+  background: linear-gradient(135deg, #16100c 0%, #2e2217 100%);
+  border-color: rgba(212, 162, 76, 0.35);
+}
+input, select, textarea { border-color: #dfd3be; }
+input:focus, select:focus, textarea:focus {
+  border-color: #d4a24c;
+  box-shadow: 0 0 0 3px rgba(212, 162, 76, 0.22);
+}
+.template-featured { background: #f6eedc; color: #966218; }
+.nav-pill-badge { background: #d4a24c; color: #1c1510; }
+.asset-spec-banner,
+.bulk-import-box,
+.checkin-bar,
+.msg-preview-box,
+.guest-card-msg {
+  background: #fdf9f0;
+  border-color: #eadfce;
+}
+
 

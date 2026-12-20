@@ -409,11 +409,11 @@ async function handlePublicInvitationSharePage(req, res, next) {
   ${ogImage ? `<meta name="twitter:image" content="${escapeHtmlAttr(ogImage)}" />` : ''}
   <noscript><meta http-equiv="refresh" content="0;url=${escapeHtmlAttr(redirectHref)}" /></noscript>
 </head>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#111827;color:#f8fafc;text-align:center;padding:1.5rem">
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#1c1510;color:#fef8ea;text-align:center;padding:1.5rem">
   <div>
     <h1 style="font-size:1.35rem;margin:0 0 .5rem">${escapeHtmlAttr(coupleNames)}</h1>
-    <p style="opacity:.8;margin:0 0 1.2rem">Membuka undangan digital Anda…</p>
-    <a href="${escapeHtmlAttr(redirectHref)}" style="display:inline-block;padding:.75rem 1.25rem;border-radius:999px;background:#e6ff66;color:#111827;font-weight:700;text-decoration:none">Buka Undangan</a>
+    <p style="opacity:.82;margin:0 0 1.2rem">Membuka undangan digital Anda…</p>
+    <a href="${escapeHtmlAttr(redirectHref)}" style="display:inline-block;padding:.75rem 1.25rem;border-radius:999px;background:linear-gradient(135deg,#f6dca0,#d4a24c);color:#1c1510;font-weight:700;text-decoration:none">Buka Undangan</a>
   </div>
   <script>window.location.replace(${JSON.stringify(redirectHref)});</script>
 </body>
@@ -1290,7 +1290,7 @@ app.put('/api/seller/platform-review', requireAuth, requireActiveSeller, require
       saved = inserted.rows[0];
     }
     await writeAuditLog(req.admin.id, 'seller_platform_review_saved', { rating });
-    res.json({ review: saved, message: 'Ulasan Anda tersimpan dan tampil di landing page Orvia Invitation!' });
+    res.json({ review: saved, message: 'Ulasan Anda tersimpan dan tampil di landing page Asakisah.id!' });
   } catch (error) { next(error); }
 });
 
@@ -3455,9 +3455,9 @@ app.delete('/api/workspace-uploads/:id', requireAuth, requireActiveSeller, requi
 // =============================================================================
 function defaultInvoiceDesign(admin) {
   return {
-    business_name: admin.display_name || admin.email || 'Orvia Invitation',
+    business_name: admin.display_name || admin.email || 'Asakisah.id',
     primary_color: '#1f2937',
-    accent_color: '#e6ff66',
+    accent_color: '#d4a24c',
     footer_note: 'Terima kasih atas kepercayaan Anda.'
   };
 }
@@ -3663,7 +3663,7 @@ function sellerInvoiceMessage(seller, invoiceNumber, daysRemaining) {
   const expiry = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(`${toDateOnly(seller.expiry_date)}T00:00:00`));
   const duration = daysRemaining >= 0 ? `${daysRemaining} hari` : `telah melewati ${Math.abs(daysRemaining)} hari`;
   const cycle = seller.billing_cycle === 'monthly' ? 'bulanan' : 'tahunan';
-  return `Subjek: Invoice perpanjangan layanan ${seller.seller_name} - ${invoiceNumber}\n\nHalo ${seller.seller_name},\n\nMasa aktif layanan untuk domain ${seller.seller_domain} akan berakhir pada ${expiry} (${duration}).\n\nBerikut tagihan perpanjangan layanan ${cycle}:\nNomor invoice: ${invoiceNumber}\nTotal tagihan: ${amount}\nJatuh tempo: ${expiry}\n\nMohon lakukan pembayaran sebelum tanggal jatuh tempo agar layanan tetap aktif.\n\nTerima kasih,\nTim Orvia Invitation`;
+  return `Subjek: Invoice perpanjangan layanan ${seller.seller_name} - ${invoiceNumber}\n\nHalo ${seller.seller_name},\n\nMasa aktif layanan untuk domain ${seller.seller_domain} akan berakhir pada ${expiry} (${duration}).\n\nBerikut tagihan perpanjangan layanan ${cycle}:\nNomor invoice: ${invoiceNumber}\nTotal tagihan: ${amount}\nJatuh tempo: ${expiry}\n\nMohon lakukan pembayaran sebelum tanggal jatuh tempo agar layanan tetap aktif.\n\nTerima kasih,\nTim Asakisah.id`;
 }
 
 function toDateOnly(value) {
@@ -3749,7 +3749,7 @@ app.get('/api/seller-invoices/:id/pdf', requireAuth, requirePermission('seller_i
     const pdf = new PDFDocument({ size: 'A4', margin: 52 });
     pdf.pipe(res);
     pdf.rect(52, 52, 491, 58).fill('#111827');
-    pdf.fillColor('#e6ff66').fontSize(9).text('ORVIA INVITATION', 70, 68, { characterSpacing: 1.8 });
+    pdf.fillColor('#d4a24c').fontSize(9).text('ASAKISAH.ID', 70, 68, { characterSpacing: 1.8 });
     pdf.fillColor('#ffffff').fontSize(22).text('INVOICE', 70, 83);
     pdf.fillColor('#111827').fontSize(10).text(`Invoice no.  ${invoice.invoice_number}`, 52, 137);
     pdf.text(`Issued        ${new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(new Date(invoice.issued_at))}`, 52, 154);
@@ -3762,7 +3762,7 @@ app.get('/api/seller-invoices/:id/pdf', requireAuth, requirePermission('seller_i
     pdf.moveTo(52, 365).lineTo(543, 365).strokeColor('#e7e9ee').stroke();
     pdf.fontSize(11).text('TOTAL DUE', 52, 386); pdf.fontSize(18).text(amount, 418, 381, { width: 125, align: 'right' });
     pdf.fillColor('#667085').fontSize(10).text(`Payment due: ${expiry}`, 52, 425).text('Please complete payment before the expiry date to keep the service active.', 52, 445, { width: 440 });
-    pdf.fillColor('#98a1b0').fontSize(8).text('Generated by Orvia Invitation', 52, 760, { align: 'center', width: 491 });
+    pdf.fillColor('#98a1b0').fontSize(8).text('Generated by Asakisah.id', 52, 760, { align: 'center', width: 491 });
     pdf.end();
   } catch (error) { next(error); }
 });
@@ -4004,9 +4004,9 @@ app.get('/api/invoices/:id/pdf', requireAuth, requireActiveSeller, requirePermis
     if (!invoice) return res.status(404).json({ message: 'Invoice not found.' });
 
     const design = {
-      businessName: invoice.business_name || invoice.seller_name || req.admin.display_name || 'Orvia Invitation',
+      businessName: invoice.business_name || invoice.seller_name || req.admin.display_name || 'Asakisah.id',
       primaryColor: invoice.primary_color || '#1f2937',
-      accentColor: invoice.accent_color || '#e6ff66',
+      accentColor: invoice.accent_color || '#d4a24c',
       footerNote: invoice.footer_note || 'Terima kasih atas kepercayaan Anda.'
     };
     const formatMoney = (value) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: invoice.currency || 'IDR', maximumFractionDigits: 0 }).format(Number(value || 0));

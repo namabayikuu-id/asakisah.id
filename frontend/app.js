@@ -290,7 +290,7 @@ async function setDashboard(name) {
   $('#master-nav').classList.toggle('hidden', name !== 'master');
   $('#seller-nav').classList.toggle('hidden', name !== 'seller');
   $('#client-nav').classList.toggle('hidden', name !== 'client');
-  $('#dashboard-label').textContent = name === 'master' ? 'Orvia Master' : name === 'seller' ? 'Orvia Seller' : 'Orvia Client';
+  $('#dashboard-label').textContent = name === 'master' ? 'Asakisah Master' : name === 'seller' ? 'Asakisah Seller' : 'Asakisah Client';
   $('#dashboard-eyebrow').textContent = name === 'master' ? 'Master dashboard' : name === 'seller' ? 'Seller dashboard' : 'Client dashboard';
 
   if (name === 'master') {
@@ -1003,7 +1003,7 @@ function ensureMasterLeadsUI() {
         </div>
       </article>
       <article id="master-platform-reviews-panel" class="panel seller-topup-panel">
-        <div class="panel-title"><div><h2>Review Partner Seller (Tampil di Landing Page Orvia Invitation)</h2><span>Moderasi ulasan seller yang ditampilkan di halaman utama.</span></div></div>
+        <div class="panel-title"><div><h2>Review Partner Seller (Tampil di Landing Page Asakisah.id)</h2><span>Moderasi ulasan seller yang ditampilkan di halaman utama.</span></div></div>
         <div id="master-platform-reviews-list"></div>
       </article>
     </section>
@@ -1028,7 +1028,7 @@ function renderMasterLeads() {
   const planLabels = { trial: 'Trial 14 Hari', monthly: 'Starter Bulanan', yearly: 'Partner Tahunan', enterprise: 'Agency / Custom' };
 
   $('#master-leads-table').innerHTML = list.length ? list.map((l) => {
-    const waText = encodeURIComponent(`Halo Kak ${l.full_name} dari ${l.business_name}, terima kasih sudah mendaftar minat partner seller di Orvia Invitation (${planLabels[l.plan_interest] || l.plan_interest}). Apakah ada waktu 5 menit untuk kami bantu aktivasi akun & demo etalasenya?`);
+    const waText = encodeURIComponent(`Halo Kak ${l.full_name} dari ${l.business_name}, terima kasih sudah mendaftar minat partner seller di Asakisah.id (${planLabels[l.plan_interest] || l.plan_interest}). Apakah ada waktu 5 menit untuk kami bantu aktivasi akun & demo etalasenya?`);
     const isConverted = l.status === 'converted';
     return `
       <tr>
@@ -1130,7 +1130,7 @@ function ensureSellerOverviewExtras() {
         <div id="seller-revenue-chart" class="seller-revenue-chart"></div>
       </article>
       <article class="panel">
-        <div class="panel-title"><div><h2>Review Anda untuk Orvia Invitation</h2><span>Tampil di landing page utama Orvia</span></div></div>
+        <div class="panel-title"><div><h2>Review Anda untuk Asakisah.id</h2><span>Tampil di landing page utama Asakisah.id</span></div></div>
         <form id="seller-platform-review-form" class="invoice-form" style="margin-top:.85rem">
           <label>Rating
             <select id="spr-rating">
@@ -1143,9 +1143,9 @@ function ensureSellerOverviewExtras() {
           </label>
           <label>Nama Tampilan<input id="spr-name" required maxlength="160" placeholder="Nama Anda" /></label>
           <label>Nama Studio / Peran<input id="spr-role" maxlength="160" placeholder="Owner · Studio Undangan Anda" /></label>
-          <label>Ulasan Anda<textarea id="spr-comment" rows="3" required minlength="10" maxlength="1000" placeholder="Bagikan pengalaman Anda berjualan bersama Orvia Invitation..."></textarea></label>
+          <label>Ulasan Anda<textarea id="spr-comment" rows="3" required minlength="10" maxlength="1000" placeholder="Bagikan pengalaman Anda berjualan bersama Asakisah.id..."></textarea></label>
           <p id="spr-status" class="form-error" style="color:#14734c"></p>
-          <button type="submit">Simpan Review ke Orvia <span>→</span></button>
+          <button type="submit">Simpan Review ke Asakisah.id <span>→</span></button>
         </form>
       </article>
     </div>
@@ -1214,7 +1214,7 @@ function renderSellerOverview(data) {
 function ensureInvoiceDesignUI() {
   if ($('#invoice-design-view')) return;
   $('#seller-nav').insertAdjacentHTML('beforeend', '<a href="#invoice-design" data-view="invoice-design" data-permission="clients.manage">Desain invoice</a>');
-  $('#clients-view').insertAdjacentHTML('afterend', '<section id="invoice-design-view" class="view-section hidden"><div class="section-heading"><div><p class="eyebrow">Seller dashboard</p><h2>Desain invoice</h2><p class="muted">Atur tampilan invoice PDF yang digunakan khusus untuk klien Anda.</p></div></div><div class="panels invoice-design-layout"><article class="panel"><div class="panel-title"><div><h2>Template invoice</h2><span>Identitas dan warna PDF</span></div></div><form id="invoice-design-form" class="user-form"><label>Nama bisnis<input id="invoice-design-business" required maxlength="160" /></label><label>Warna utama<input id="invoice-design-primary" type="color" value="#1f2937" /></label><label>Warna aksen<input id="invoice-design-accent" type="color" value="#e6ff66" /></label><label style="grid-column:1/-1">Catatan footer<textarea id="invoice-design-footer" rows="3" maxlength="280"></textarea></label><p id="invoice-design-error" class="form-error"></p><div class="form-actions"><button type="submit">Simpan desain <span>→</span></button></div></form></article><article class="panel invoice-design-preview-panel"><div class="panel-title"><div><h2>Pratinjau</h2><span>Contoh PDF invoice</span></div></div><div id="invoice-design-preview" class="invoice-design-preview"></div></article></div></section>');
+  $('#clients-view').insertAdjacentHTML('afterend', '<section id="invoice-design-view" class="view-section hidden"><div class="section-heading"><div><p class="eyebrow">Seller dashboard</p><h2>Desain invoice</h2><p class="muted">Atur tampilan invoice PDF yang digunakan khusus untuk klien Anda.</p></div></div><div class="panels invoice-design-layout"><article class="panel"><div class="panel-title"><div><h2>Template invoice</h2><span>Identitas dan warna PDF</span></div></div><form id="invoice-design-form" class="user-form"><label>Nama bisnis<input id="invoice-design-business" required maxlength="160" /></label><label>Warna utama<input id="invoice-design-primary" type="color" value="#1c1510" /></label><label>Warna aksen<input id="invoice-design-accent" type="color" value="#d4a24c" /></label><label style="grid-column:1/-1">Catatan footer<textarea id="invoice-design-footer" rows="3" maxlength="280"></textarea></label><p id="invoice-design-error" class="form-error"></p><div class="form-actions"><button type="submit">Simpan desain <span>→</span></button></div></form></article><article class="panel invoice-design-preview-panel"><div class="panel-title"><div><h2>Pratinjau</h2><span>Contoh PDF invoice</span></div></div><div id="invoice-design-preview" class="invoice-design-preview"></div></article></div></section>');
 }
 
 function ensureSellerWorkspaceUI() {
@@ -1897,7 +1897,7 @@ async function downloadWorkspaceUpload(uploadId) {
 function renderInvoiceDesignPreview() {
   const businessName = $('#invoice-design-business').value || 'Nama bisnis';
   const primary = $('#invoice-design-primary').value || '#1f2937';
-  const accent = $('#invoice-design-accent').value || '#e6ff66';
+  const accent = $('#invoice-design-accent').value || '#d4a24c';
   const footer = $('#invoice-design-footer').value || 'Terima kasih atas kepercayaan Anda.';
   $('#invoice-design-preview').innerHTML = `<div class="invoice-design-sheet"><header style="background:${escapeHtml(primary)}"><strong>${escapeHtml(businessName)}</strong><span style="color:${escapeHtml(accent)}">INVOICE</span></header><div><small>DITAGIHKAN KEPADA</small><h3>Nama klien</h3><p>Layanan undangan digital</p><hr /><strong>Total &nbsp; Rp1.000.000</strong><footer>${escapeHtml(footer)}</footer></div></div>`;
 }
@@ -1906,7 +1906,7 @@ function renderInvoiceDesign(design) {
   state.invoiceDesign = design;
   $('#invoice-design-business').value = design.business_name || '';
   $('#invoice-design-primary').value = design.primary_color || '#1f2937';
-  $('#invoice-design-accent').value = design.accent_color || '#e6ff66';
+  $('#invoice-design-accent').value = design.accent_color || '#d4a24c';
   $('#invoice-design-footer').value = design.footer_note || '';
   $('#invoice-design-error').textContent = '';
   renderInvoiceDesignPreview();
