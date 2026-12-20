@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6e0f12" />
+  <title>Batak Karo Uis Gara · Undangan Pernikahan Adat Karo</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-05" />
+</head>
+<body class="bk-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="bk-particles" class="bk-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bk-cover" class="bk-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bk-hangings" aria-hidden="true">
+      <div class="bk-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c268" stroke-width="2.2"/>
+      <polygon points="40,26 58,46 22,46" fill="#8f191d" stroke="#e8c268" stroke-width="1.8"/>
+      <rect x="26" y="46" width="28" height="22" fill="#6e0f12" stroke="#e8c268" stroke-width="1.6"/>
+      <polygon points="40,74 48,86 40,98 32,86" fill="#e8c268"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e8c268" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+    </svg></div>
+      <div class="bk-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c268" stroke-width="2.2"/>
+      <polygon points="40,26 58,46 22,46" fill="#8f191d" stroke="#e8c268" stroke-width="1.8"/>
+      <rect x="26" y="46" width="28" height="22" fill="#6e0f12" stroke="#e8c268" stroke-width="1.6"/>
+      <polygon points="40,74 48,86 40,98 32,86" fill="#e8c268"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e8c268" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="bk-cover-card">
+      <div class="bk-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e8c268" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M16 40L32 16L48 40H16Z" fill="rgba(232,194,104,0.18)" stroke="#fae0a0" stroke-width="1.8"/>
+      <line x1="22" y1="40" x2="22" y2="48" stroke="#e8c268" stroke-width="2"/>
+      <line x1="42" y1="40" x2="42" y2="48" stroke="#e8c268" stroke-width="2"/>
+      <circle cx="32" cy="31" r="3.5" fill="#fae0a0"/>
+    </svg></div>
+      <p class="bk-cover-sub">Mejuah-juah Kita Kerina</p>
+      <p class="bk-cover-kicker">Pesta Adat Pernikahan Batak Karo</p>
+      <h2 class="bk-cover-names">Reza & Dinda</h2>
+      <p class="bk-cover-date">Sabtu, 20 Mei 2028 · Berastagi</p>
+      <div class="bk-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bk-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bk-section bk-hero">
+      <div class="bk-hangings" aria-hidden="true">
+        <div class="bk-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c268" stroke-width="2.2"/>
+      <polygon points="40,26 58,46 22,46" fill="#8f191d" stroke="#e8c268" stroke-width="1.8"/>
+      <rect x="26" y="46" width="28" height="22" fill="#6e0f12" stroke="#e8c268" stroke-width="1.6"/>
+      <polygon points="40,74 48,86 40,98 32,86" fill="#e8c268"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e8c268" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+    </svg></div>
+        <div class="bk-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#e8c268" stroke-width="2.2"/>
+      <polygon points="40,26 58,46 22,46" fill="#8f191d" stroke="#e8c268" stroke-width="1.8"/>
+      <rect x="26" y="46" width="28" height="22" fill="#6e0f12" stroke="#e8c268" stroke-width="1.6"/>
+      <polygon points="40,74 48,86 40,98 32,86" fill="#e8c268"/>
+      <line x1="40" y1="98" x2="40" y2="128" stroke="#e8c268" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#e8c268" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="bk-inner">
+        <div class="bk-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="24" x2="80" y2="24" stroke="#e8c268" stroke-width="1.4"/>
+      <line x1="160" y1="24" x2="222" y2="24" stroke="#e8c268" stroke-width="1.4"/>
+      <path d="M96 32L120 12L144 32Z" fill="rgba(232,194,104,0.2)" stroke="#fae0a0" stroke-width="1.6"/>
+      <polygon points="120,18 126,26 120,34 114,26" fill="#e8c268"/>
+    </svg></div>
+        <div class="bk-hero-crest editable">Uis Gara · Sertali Emas · Siwaluh Jabu</div>
+        <p class="bk-hero-eyebrow editable">Undangan Pernikahan Adat Tanah Karo</p>
+        <h1 class="editable">Reza & Dinda</h1>
+        <p class="bk-hero-intro editable">Atas berkat Tuhan Yang Maha Kuasa dan restu Merga Silima serta Rakut Sitelu, kami mengundang Bapak/Ibu/Saudara/i menghadiri Pasu-Pasu dan Pesta Adat Pernikahan kami.</p>
+        <p class="bk-hero-greet" id="bk-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bk-hero-date editable">Sabtu, 20 Mei 2028 · Berastagi</div>
+
+        <div class="bk-countdown" data-countdown-date="2028-05-20T08:30:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="bk-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bk-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bk-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bk-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bk-section is-alt">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-card bk-quote-box">
+          <p class="bk-quote-motif editable">Ersada Ukur, Ersada Langkah</p>
+          <p class="bk-quote-text editable">“Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Tuhan tidak boleh diceraikan manusia.”</p>
+          <p class="bk-quote-source editable">Falsafah Rakut Sitelu · Matius 19:6</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="bk-section">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Kedua Mempelai · Merga & Beru</p>
+          <h2 class="editable">Terikat dalam Kemuliaan Uis Gara</h2>
+          <p class="editable">Dengan sukacita besar kedua keluarga memperkenalkan putra-putri terkasih kami.</p>
+        </div>
+
+        <div class="bk-couple-grid">
+          <article class="bk-card bk-profile">
+            <div class="bk-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Batak Karo" />
+            </div>
+            <p class="bk-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Reza Ginting, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bapak Sempurna Ginting & Ibu Rosita br. Tarigan</p>
+            <p class="bk-profile-origin editable">Kabanjahe · Kab. Karo, Sumatra Utara</p>
+          </article>
+
+          <article class="bk-card bk-profile">
+            <div class="bk-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Batak Karo" />
+            </div>
+            <p class="bk-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Dinda Sembiring, S.E.</h3>
+            <p class="editable">Putri kedua dari Bapak Surya Sembiring & Ibu Sari br. Sitepu</p>
+            <p class="bk-profile-origin editable">Berastagi · Kab. Karo, Sumatra Utara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bk-section is-alt">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Tata Upacara · Tanah Karo</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu mempererat ikatan keluarga besar Rakut Sitelu.</p>
+        </div>
+
+        <div class="bk-events-grid">
+
+          <article class="bk-card bk-event-card">
+            <span class="bk-event-badge editable">Adat Karo</span>
+            <h3 class="editable">Prosesi Nganting Manuk</h3>
+            <p class="bk-event-date editable">Jumat, 19 Mei 2028</p>
+            <p class="editable">14.00 – 17.00 WIB</p>
+            <p class="editable bk-muted">Rumah Adat Keluarga, Kabanjahe</p>
+          </article>
+
+          <article class="bk-card bk-event-card">
+            <span class="bk-event-badge editable">Pasu-Pasu</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="bk-event-date editable">Sabtu, 20 Mei 2028</p>
+            <p class="editable">08.30 – 10.30 WIB</p>
+            <p class="editable bk-muted">GBKP Berastagi Kota</p>
+          </article>
+
+          <article class="bk-card bk-event-card">
+            <span class="bk-event-badge editable">Pesta Adat</span>
+            <h3 class="editable">Kerja Adat & Resepsi</h3>
+            <p class="bk-event-date editable">Sabtu, 20 Mei 2028</p>
+            <p class="editable">11.30 – 17.00 WIB</p>
+            <p class="editable bk-muted">Jambur Sibayak, Berastagi · Uis Gara / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bk-section">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Lokasi Acara · Berastagi</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">GBKP Berastagi Kota & Jambur Sibayak</p>
+        </div>
+
+        <div class="bk-card bk-map-card">
+          <div class="bk-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Batak Karo Uis Gara"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=3.1846,98.5048&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bk-map-address editable">Jl. Veteran No. 68, Gundaling I, Kec. Berastagi, Kab. Karo, Sumatra Utara 22152</p>
+          <a
+            class="bk-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=3.1846,98.5048"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="bk-section is-alt">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Bersemi di Sejuknya Bukit Gundaling</h2>
+          <p class="editable">Ditenun erat sehangat kain Uis Gara merah-emas yang penuh doa restu.</p>
+        </div>
+
+        <div class="bk-timeline">
+
+          <article class="bk-card bk-story-item">
+            <div class="bk-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Pagi di Bukit Gundaling</h3>
+              <p class="editable">Pertemuan sederhana di tengah kabut sejuk Berastagi berlanjut menjadi persahabatan erat.</p>
+            </div>
+          </article>
+
+          <article class="bk-card bk-story-item">
+            <div class="bk-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Nganting Manuk di Kabanjahe</h3>
+              <p class="editable">Keluarga besar duduk bersama dalam adat Rakut Sitelu menyepakati hari bahagia.</p>
+            </div>
+          </article>
+
+          <article class="bk-card bk-story-item">
+            <div class="bk-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Pasu-Pasu & Pesta Adat</h3>
+              <p class="editable">Resmi dipersatukan dalam janji suci di bawah naungan doa dan tradisi Siwaluh Jabu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bk-section">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Galeri · Pesona Tanah Karo</p>
+          <h2 class="editable">Wibawa Merah Uis Gara</h2>
+          <p class="editable">Perpaduan tenun merah marun dan kilau emas Sertali yang sakral dan megah.</p>
+        </div>
+
+        <div class="bk-gallery-grid">
+          <div class="bk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Nusantara" /></div>
+          <div class="bk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bk-section is-alt">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Kehadiran Bapak/Ibu merupakan sukacita terbesar kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="bk-gift-grid">
+
+          <article class="bk-gift-card">
+            <div class="bk-gift-seal" aria-hidden="true">RG</div>
+            <h3 class="editable">Bank Sumut</h3>
+            <code class="editable" data-copy-target>1000 2044 7761 3</code>
+            <p class="editable bk-muted">a.n. Reza Ginting</p>
+            <button type="button" class="bk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="bk-gift-card">
+            <div class="bk-gift-seal" aria-hidden="true">DS</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1050 0144 8290 2</code>
+            <p class="editable bk-muted">a.n. Dinda Sembiring</p>
+            <button type="button" class="bk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bk-section">
+      <div class="bk-inner bk-reveal">
+        <div class="bk-heading">
+          <p class="bk-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bk-card bk-rsvp-wrap">
+          <div class="bk-rsvp-summary" id="bk-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bk-rsvp-form" class="bk-rsvp-form" novalidate>
+            <div class="bk-field">
+              <label for="bk-guest-input">Nama Lengkap</label>
+              <input id="bk-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bk-field-row">
+              <div class="bk-field">
+                <label for="bk-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bk-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bk-field">
+                <label for="bk-count-input">Jumlah Tamu</label>
+                <input id="bk-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bk-field">
+              <label for="bk-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bk-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="bk-btn-primary bk-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bk-rsvp-list" class="bk-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bk-section bk-footer is-alt">
+      <div class="bk-inner bk-reveal">
+        <p class="bk-footer-title editable">Bujur Melala · Mejuah-juah</p>
+        <p class="bk-footer-text editable">Dengan penuh rasa syukur kami mengucapkan terima kasih atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
+        <a
+          class="bk-btn-primary"
+          href="https://wa.me/6281263004455?text=Mejuah-juah%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pesta%20Pernikahan%20Reza%20%26%20Dinda"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bk-footer-names editable">Reza & Dinda</strong>
+        <p class="bk-footer-families editable">Keluarga Besar Ginting & Keluarga Besar Sembiring</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bk-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Seruling Tanah Karo">
+    <span class="bk-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bk-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bk-lightbox" class="bk-lightbox">
+    <button type="button" id="bk-lightbox-close" class="bk-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bk-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bk-toast" class="bk-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-05"></script>
+  <script src="editor.js?v=20261220-05"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

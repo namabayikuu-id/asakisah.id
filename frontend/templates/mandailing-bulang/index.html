@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#520a0e" />
+  <title>Mandailing Bulang Emas · Undangan Pernikahan Adat Mandailing</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-05" />
+</head>
+<body class="mb-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="mb-particles" class="mb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mb-cover" class="mb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mb-hangings" aria-hidden="true">
+      <div class="mb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f2c85b" stroke-width="2.2"/>
+      <path d="M22 50L30 34L40 44L50 34L58 50Z" fill="#741218" stroke="#f2c85b" stroke-width="1.8"/>
+      <rect x="24" y="50" width="32" height="10" rx="3" fill="#f2c85b"/>
+      <circle cx="40" cy="80" r="8" fill="rgba(242,200,91,0.2)" stroke="#ffea9e" stroke-width="1.6"/>
+      <line x1="40" y1="88" x2="40" y2="128" stroke="#f2c85b" stroke-width="1.5"/>
+      <line x1="33" y1="104" x2="33" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+      <line x1="47" y1="104" x2="47" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+    </svg></div>
+      <div class="mb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f2c85b" stroke-width="2.2"/>
+      <path d="M22 50L30 34L40 44L50 34L58 50Z" fill="#741218" stroke="#f2c85b" stroke-width="1.8"/>
+      <rect x="24" y="50" width="32" height="10" rx="3" fill="#f2c85b"/>
+      <circle cx="40" cy="80" r="8" fill="rgba(242,200,91,0.2)" stroke="#ffea9e" stroke-width="1.6"/>
+      <line x1="40" y1="88" x2="40" y2="128" stroke="#f2c85b" stroke-width="1.5"/>
+      <line x1="33" y1="104" x2="33" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+      <line x1="47" y1="104" x2="47" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="mb-cover-card">
+      <div class="mb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#f2c85b" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M16 42L20 26L28 33L32 18L36 33L44 26L48 42H16Z" fill="rgba(242,200,91,0.22)" stroke="#ffea9e" stroke-width="1.7"/>
+      <rect x="18" y="42" width="28" height="5" rx="2" fill="#f2c85b"/>
+    </svg></div>
+      <p class="mb-cover-sub">Assalamu'alaikum Wr. Wb. · Horas</p>
+      <p class="mb-cover-kicker">Horja Godang Pernikahan Adat Mandailing</p>
+      <h2 class="mb-cover-names">Rizky & Aulia</h2>
+      <p class="mb-cover-date">Sabtu, 24 Juni 2028 · Medan</p>
+      <div class="mb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mb-section mb-hero">
+      <div class="mb-hangings" aria-hidden="true">
+        <div class="mb-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f2c85b" stroke-width="2.2"/>
+      <path d="M22 50L30 34L40 44L50 34L58 50Z" fill="#741218" stroke="#f2c85b" stroke-width="1.8"/>
+      <rect x="24" y="50" width="32" height="10" rx="3" fill="#f2c85b"/>
+      <circle cx="40" cy="80" r="8" fill="rgba(242,200,91,0.2)" stroke="#ffea9e" stroke-width="1.6"/>
+      <line x1="40" y1="88" x2="40" y2="128" stroke="#f2c85b" stroke-width="1.5"/>
+      <line x1="33" y1="104" x2="33" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+      <line x1="47" y1="104" x2="47" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+    </svg></div>
+        <div class="mb-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#f2c85b" stroke-width="2.2"/>
+      <path d="M22 50L30 34L40 44L50 34L58 50Z" fill="#741218" stroke="#f2c85b" stroke-width="1.8"/>
+      <rect x="24" y="50" width="32" height="10" rx="3" fill="#f2c85b"/>
+      <circle cx="40" cy="80" r="8" fill="rgba(242,200,91,0.2)" stroke="#ffea9e" stroke-width="1.6"/>
+      <line x1="40" y1="88" x2="40" y2="128" stroke="#f2c85b" stroke-width="1.5"/>
+      <line x1="33" y1="104" x2="33" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+      <line x1="47" y1="104" x2="47" y2="122" stroke="#f2c85b" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="mb-inner">
+        <div class="mb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="24" x2="78" y2="24" stroke="#f2c85b" stroke-width="1.4"/>
+      <line x1="162" y1="24" x2="222" y2="24" stroke="#f2c85b" stroke-width="1.4"/>
+      <path d="M96 32L104 18L112 25L120 12L128 25L136 18L144 32Z" fill="rgba(242,200,91,0.2)" stroke="#ffea9e" stroke-width="1.7"/>
+      <line x1="94" y1="36" x2="146" y2="36" stroke="#f2c85b" stroke-width="1.5"/>
+    </svg></div>
+        <div class="mb-hero-crest editable">Bulang Emas · Gordang Sambilan · Dalihan Na Tolu</div>
+        <p class="mb-hero-eyebrow editable">Undangan Walimatul Ursy & Adat Mandailing</p>
+        <h1 class="editable">Rizky & Aulia</h1>
+        <p class="mb-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT serta menjunjung adat luhur Dalihan Na Tolu, kami mengundang Bapak/Ibu/Saudara/i menghadiri Akad Nikah dan Horja Godang pernikahan kami.</p>
+        <p class="mb-hero-greet" id="mb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mb-hero-date editable">Sabtu, 24 Juni 2028 · Medan</div>
+
+        <div class="mb-countdown" data-countdown-date="2028-06-24T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-card mb-quote-box">
+          <p class="mb-quote-motif editable">QS. Ar-Rum : 21 · Sakinah Mawaddah Warahmah</p>
+          <p class="mb-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan hidup untukmu dari jenismu sendiri, agar kamu merasa tenteram, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+          <p class="mb-quote-source editable">Al-Qur’an Surat Ar-Rum Ayat 21 · Falsafah Dalihan Na Tolu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Kedua Mempelai · Mora & Kahanggi</p>
+          <h2 class="editable">Memadu Kasih dalam Kemuliaan Adat</h2>
+          <p class="editable">Atas izin Allah SWT dan doa restu orang tua, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</p>
+        </div>
+
+        <div class="mb-couple-grid">
+          <article class="mb-card mb-profile">
+            <div class="mb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Mandailing" />
+            </div>
+            <p class="mb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Rizky Nasution, S.H.</h3>
+            <p class="editable">Putra pertama dari Bapak H. Ahmad Fauzi Nasution & Ibu Hj. Rahma Siregar</p>
+            <p class="mb-profile-origin editable">Panyabungan · Mandailing Natal</p>
+          </article>
+
+          <article class="mb-card mb-profile">
+            <div class="mb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Mandailing" />
+            </div>
+            <p class="mb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Aulia Lubis, S.Ked.</h3>
+            <p class="editable">Putri kedua dari Bapak H. Syarifuddin Lubis & Ibu Hj. Nurhayati Harahap</p>
+            <p class="mb-profile-origin editable">Medan · Sumatra Utara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Rangkaian Acara · Medan</p>
+          <h2 class="editable">Jadwal Akad & Horja Godang</h2>
+          <p class="editable">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu berkenan hadir memberikan doa restu.</p>
+        </div>
+
+        <div class="mb-events-grid">
+
+          <article class="mb-card mb-event-card">
+            <span class="mb-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad & Khutbah Nikah</h3>
+            <p class="mb-event-date editable">Sabtu, 24 Juni 2028</p>
+            <p class="editable">09.00 – 11.00 WIB</p>
+            <p class="editable mb-muted">Masjid Raya Al-Mashun Medan</p>
+          </article>
+
+          <article class="mb-card mb-event-card">
+            <span class="mb-event-badge editable">Horja Godang</span>
+            <h3 class="editable">Prosesi Gordang Sambilan</h3>
+            <p class="mb-event-date editable">Sabtu, 24 Juni 2028</p>
+            <p class="editable">11.30 – 14.00 WIB</p>
+            <p class="editable mb-muted">Pelataran Adat Adimulia, Medan</p>
+          </article>
+
+          <article class="mb-card mb-event-card">
+            <span class="mb-event-badge editable">Resepsi</span>
+            <h3 class="editable">Walimatul Ursy Bulang Emas</h3>
+            <p class="mb-event-date editable">Sabtu, 24 Juni 2028</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable mb-muted">Ballroom Adimulia Hotel Medan · Busana Adat / Muslim Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Lokasi Acara · Kota Medan</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Masjid Raya Al-Mashun & Adimulia Hotel Medan</p>
+        </div>
+
+        <div class="mb-card mb-map-card">
+          <div class="mb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Mandailing Bulang Emas"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=3.5752,98.6875&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mb-map-address editable">Jl. Mahkamah No. 74C, Mesjid, Kec. Medan Kota, Kota Medan, Sumatra Utara 20212</p>
+          <a
+            class="mb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=3.5752,98.6875"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Langkah Tulus Menuju Pelaminan</h2>
+          <p class="editable">Dipertemukan dalam doa orang tua dan disatukan dalam kemuliaan adat Mandailing.</p>
+        </div>
+
+        <div class="mb-timeline">
+
+          <article class="mb-card mb-story-item">
+            <div class="mb-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Silaturahmi di Panyabungan</h3>
+              <p class="editable">Berkenalan melalui silaturahmi hangat keluarga besar di tanah kelahiran Mandailing Natal.</p>
+            </div>
+          </article>
+
+          <article class="mb-card mb-story-item">
+            <div class="mb-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Manyunduti & Khitbah</h3>
+              <p class="editable">Kedua keluarga besar bersatu hati dalam doa dan prosesi lamaran resmi di Kota Medan.</p>
+            </div>
+          </article>
+
+          <article class="mb-card mb-story-item">
+            <div class="mb-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Akad & Horja Godang</h3>
+              <p class="editable">Memulai rumah tangga sakinah, mawaddah, warahmah diiringi tabuhan doa Gordang Sambilan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Galeri · Kemegahan Mandailing</p>
+          <h2 class="editable">Kilau Mahkota Bulang Emas</h2>
+          <p class="editable">Harmoni merah marun beludru dan emas bertingkat yang melambangkan kehormatan keluarga.</p>
+        </div>
+
+        <div class="mb-gallery-grid">
+          <div class="mb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Nusantara" /></div>
+          <div class="mb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mb-section is-alt">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Amplop Digital</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah karunia paling berarti. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="mb-gift-grid">
+
+          <article class="mb-gift-card">
+            <div class="mb-gift-seal" aria-hidden="true">RN</div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7190 3344 1280</code>
+            <p class="editable mb-muted">a.n. Rizky Nasution</p>
+            <button type="button" class="mb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="mb-gift-card">
+            <div class="mb-gift-seal" aria-hidden="true">AL</div>
+            <h3 class="editable">Bank Sumut Syariah</h3>
+            <code class="editable" data-copy-target>6100 2881 4409 1</code>
+            <p class="editable mb-muted">a.n. Aulia Lubis</p>
+            <button type="button" class="mb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mb-section">
+      <div class="mb-inner mb-reveal">
+        <div class="mb-heading">
+          <p class="mb-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mb-card mb-rsvp-wrap">
+          <div class="mb-rsvp-summary" id="mb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mb-rsvp-form" class="mb-rsvp-form" novalidate>
+            <div class="mb-field">
+              <label for="mb-guest-input">Nama Lengkap</label>
+              <input id="mb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mb-field-row">
+              <div class="mb-field">
+                <label for="mb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mb-field">
+                <label for="mb-count-input">Jumlah Tamu</label>
+                <input id="mb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mb-field">
+              <label for="mb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mb-btn-primary mb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mb-rsvp-list" class="mb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mb-section mb-footer is-alt">
+      <div class="mb-inner mb-reveal">
+        <p class="mb-footer-title editable">Horas · Wassalamu’alaikum Wr. Wb.</p>
+        <p class="mb-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang sebesar-besarnya.</p>
+        <a
+          class="mb-btn-primary"
+          href="https://wa.me/6281265009911?text=Assalamu'alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Rizky%20%26%20Aulia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mb-footer-names editable">Rizky & Aulia</strong>
+        <p class="mb-footer-families editable">Keluarga Besar Nasution & Keluarga Besar Lubis</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Gordang &amp; Seruling Mandailing">
+    <span class="mb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mb-lightbox" class="mb-lightbox">
+    <button type="button" id="mb-lightbox-close" class="mb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mb-toast" class="mb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-05"></script>
+  <script src="editor.js?v=20261220-05"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
