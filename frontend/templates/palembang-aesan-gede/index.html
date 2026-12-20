@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#660b1c" />
+  <meta name="description" content="Undangan pernikahan adat Palembang Aesan Gede bernuansa merah marun songket Lepus (#660b1c) dan emas mahkota (#f3cb63) dengan aksen Jembatan Musi klasik." />
+  <title>Palembang Aesan Gede · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-19" />
+</head>
+<body class="pag-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="pag-particles" class="pag-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/minang-seruling.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="pag-cover" class="pag-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pag-hangings" aria-hidden="true">
+      <div class="pag-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f3cb63" stroke-width="2"/>
+  <path d="M26 30 H54 L48 48 L40 58 L32 48 Z" fill="#660b1c" stroke="#f3cb63" stroke-width="1.6"/>
+  <circle cx="40" cy="42" r="5" fill="#fde396"/>
+  <line x1="40" y1="58" x2="40" y2="108" stroke="#f3cb63" stroke-width="1.6"/>
+  <path d="M40 108 L54 122 L40 136 L26 122 Z" fill="rgba(243,203,99,0.22)" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M40 115 L47 122 L40 129 L33 122 Z" fill="#fde396"/>
+  <line x1="40" y1="136" x2="40" y2="172" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M31 172 H49 L45 193 L40 198 L35 193 Z" fill="#f3cb63" fill-opacity="0.9"/>
+</svg></div>
+      <div class="pag-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f3cb63" stroke-width="2"/>
+  <path d="M26 30 H54 L48 48 L40 58 L32 48 Z" fill="#660b1c" stroke="#f3cb63" stroke-width="1.6"/>
+  <circle cx="40" cy="42" r="5" fill="#fde396"/>
+  <line x1="40" y1="58" x2="40" y2="108" stroke="#f3cb63" stroke-width="1.6"/>
+  <path d="M40 108 L54 122 L40 136 L26 122 Z" fill="rgba(243,203,99,0.22)" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M40 115 L47 122 L40 129 L33 122 Z" fill="#fde396"/>
+  <line x1="40" y1="136" x2="40" y2="172" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M31 172 H49 L45 193 L40 198 L35 193 Z" fill="#f3cb63" fill-opacity="0.9"/>
+</svg></div>
+    </div>
+    <div class="pag-cover-card">
+      <div class="pag-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" stroke="#f3cb63" stroke-width="1.4" fill="rgba(102,11,28,0.52)"/>
+  <path d="M13 42 L19 22 L26 30 L32 14 L38 30 L45 22 L51 42 Z" fill="rgba(243,203,99,0.25)" stroke="#f3cb63" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="32" cy="12" r="2.2" fill="#fde396"/>
+  <path d="M15 47 H49" stroke="#fde396" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M22 47 C22 42 42 42 42 47" stroke="#f3cb63" stroke-width="1.3"/>
+</svg></div>
+      <p class="pag-cover-sub">Assalamu'alaikum Wr. Wb.</p>
+      <p class="pag-cover-kicker">Aesan Gede & Songket Lepus Palembang</p>
+      <h2 class="pag-cover-names">Farhan & Nabila</h2>
+      <p class="pag-cover-date">Sabtu, 20 November 2027 · Tepian Sungai Musi, Palembang</p>
+      <div class="pag-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pag-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="pag-section pag-hero">
+      <div class="pag-hangings" aria-hidden="true">
+        <div class="pag-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f3cb63" stroke-width="2"/>
+  <path d="M26 30 H54 L48 48 L40 58 L32 48 Z" fill="#660b1c" stroke="#f3cb63" stroke-width="1.6"/>
+  <circle cx="40" cy="42" r="5" fill="#fde396"/>
+  <line x1="40" y1="58" x2="40" y2="108" stroke="#f3cb63" stroke-width="1.6"/>
+  <path d="M40 108 L54 122 L40 136 L26 122 Z" fill="rgba(243,203,99,0.22)" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M40 115 L47 122 L40 129 L33 122 Z" fill="#fde396"/>
+  <line x1="40" y1="136" x2="40" y2="172" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M31 172 H49 L45 193 L40 198 L35 193 Z" fill="#f3cb63" fill-opacity="0.9"/>
+</svg></div>
+        <div class="pag-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f3cb63" stroke-width="2"/>
+  <path d="M26 30 H54 L48 48 L40 58 L32 48 Z" fill="#660b1c" stroke="#f3cb63" stroke-width="1.6"/>
+  <circle cx="40" cy="42" r="5" fill="#fde396"/>
+  <line x1="40" y1="58" x2="40" y2="108" stroke="#f3cb63" stroke-width="1.6"/>
+  <path d="M40 108 L54 122 L40 136 L26 122 Z" fill="rgba(243,203,99,0.22)" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M40 115 L47 122 L40 129 L33 122 Z" fill="#fde396"/>
+  <line x1="40" y1="136" x2="40" y2="172" stroke="#f3cb63" stroke-width="1.5"/>
+  <path d="M31 172 H49 L45 193 L40 198 L35 193 Z" fill="#f3cb63" fill-opacity="0.9"/>
+</svg></div>
+      </div>
+      <div class="pag-inner pag-hero-panel">
+        <div class="pag-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 24 H86 L98 16 L110 24 H130 L142 16 L154 24 H230" stroke="#f3cb63" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M104 28 L112 12 L120 20 L128 12 L136 28 Z" fill="rgba(243,203,99,0.34)" stroke="#f3cb63" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="120" cy="34" r="2.6" fill="#fde396"/>
+</svg></div>
+        <div class="pag-hero-crest editable">Mahkota Aesan Gede & Songket Lepus</div>
+        <p class="pag-hero-eyebrow editable">Undangan Walimatul Ursy Adat Palembang</p>
+        <h1 class="editable">Farhan & Nabila</h1>
+        <p class="pag-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada pernikahan putra-putri kami.</p>
+        <p class="pag-hero-greet" id="pag-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="pag-hero-date editable">Sabtu, 20 November 2027 · Tepian Sungai Musi, Palembang</div>
+
+        <div class="pag-countdown" data-countdown-date="2027-11-20T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan Farhan & Nabila">
+          <div class="pag-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pag-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pag-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pag-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="pag-section is-alt">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-card pag-quote-box">
+          <p class="pag-quote-motif editable">QS. Ar-Rum: 21</p>
+          <p class="pag-quote-extra editable">Doa Restu Pernikahan</p>
+          <p class="pag-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, serta dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+          <p class="pag-quote-source editable">Farhan & Nabila · Palembang 2027</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="pag-section">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Calon Mempelai · Purwo & Kesatria</p>
+          <h2 class="editable">Raden M. Farhan & Nyimas Nabila</h2>
+          <p class="editable">Atas restu kedua keluarga besar, kami bermaksud mengikat janji suci pernikahan dalam adat luhur Palembang Darussalam.</p>
+        </div>
+
+        <div class="pag-couple-grid">
+          <article class="pag-card pag-profile">
+            <div class="pag-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Palembang Aesan Gede" />
+            </div>
+            <p class="pag-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raden M. Farhan Pratama, S.T.</h3>
+            <p class="editable">Putra pertama dari Raden H. Iskandar Syah & Nyimas Hj. Kartika Sari</p>
+            <p class="pag-profile-origin editable">Bukit Besar · Palembang</p>
+          </article>
+
+          <article class="pag-card pag-profile">
+            <div class="pag-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Palembang Aesan Gede" />
+            </div>
+            <p class="pag-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nyimas Nabila Aulia, S.E.</h3>
+            <p class="editable">Putri kedua dari Kemas H. Ahmad Fauzi & Nyimas Hj. Rohana</p>
+            <p class="pag-profile-origin editable">Ilir Timur · Palembang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="pag-section is-alt">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Rangkaian Prosesi · Darussalam</p>
+          <h2 class="editable">Munggah, Akad & Resepsi</h2>
+          <p class="editable">Dress code: Busana songket Palembang, baju kurung, atau busana formal bernuansa merah marun dan emas.</p>
+        </div>
+
+        <div class="pag-events-grid">
+          <article class="pag-card pag-event-card">
+            <span class="pag-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Munggah & Gending Sriwijaya</h3>
+            <p class="pag-event-date editable">Sabtu, 20 November 2027</p>
+            <p class="editable">08.00 – 09.00 WIB</p>
+            <p class="editable pag-muted">Pendopo Benteng Kuto Besak</p>
+          </article>
+          <article class="pag-card pag-event-card">
+            <span class="pag-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="pag-event-date editable">Sabtu, 20 November 2027</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable pag-muted">Masjid Agung Sultan Mahmud Badaruddin I</p>
+          </article>
+          <article class="pag-card pag-event-card">
+            <span class="pag-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Aesan Gede</h3>
+            <p class="pag-event-date editable">Sabtu, 20 November 2027</p>
+            <p class="editable">11.00 – 15.00 WIB</p>
+            <p class="editable pag-muted">Balai Agung Tepian Musi, Palembang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="pag-section">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Lokasi Acara · Palembang</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Kawasan Benteng Kuto Besak & Tepian Sungai Musi</p>
+        </div>
+
+        <div class="pag-card pag-map-card">
+          <div class="pag-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Palembang Aesan Gede"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-2.9911,104.7634&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="pag-map-address editable">Jl. Sultan Mahmud Badaruddin II, 19 Ilir, Bukit Kecil, Kota Palembang, Sumatera Selatan 30113</p>
+          <a
+            class="pag-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-2.9911,104.7634"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="pag-section is-alt">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Jejak Kasih · Palembang</p>
+          <h2 class="editable">Perjalanan Menuju Pelaminan</h2>
+          <p class="editable">Dari perjumpaan hangat di tepian Sungai Musi hingga mengikat janji dalam balutan songket Lepus emas.</p>
+        </div>
+
+        <div class="pag-timeline">
+          <article class="pag-card pag-story-item">
+            <div class="pag-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Pertemuan di Tepian Sungai Musi</h3>
+              <p class="editable">Berawal dari kolaborasi proyek pelestarian arsitektur klasik dekat Jembatan Ampera.</p>
+            </div>
+          </article>
+          <article class="pag-card pag-story-item">
+            <div class="pag-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Madik & Menyengguk Keluarga</h3>
+              <p class="editable">Silaturahmi dua keluarga besar berlangsung khidmat membawa hantaran tenun dan restu penuh.</p>
+            </div>
+          </article>
+          <article class="pag-card pag-story-item">
+            <div class="pag-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Walimatul Ursy Aesan Gede</h3>
+              <p class="editable">Memohon doa restu untuk melangkah membangun rumah tangga sakinah, mawaddah, warahmah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="pag-section">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Potret Songket & Emas</h2>
+          <p class="editable">Keanggunan benang emas songket Lepus dan hangat cahaya senja menuju hari bahagia kami.</p>
+        </div>
+
+        <div class="pag-gallery-grid">
+          <div class="pag-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Palembang Aesan Gede 1" /></div>
+          <div class="pag-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Palembang Aesan Gede 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="pag-section is-alt">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="pag-gift-grid">
+          <article class="pag-gift-card">
+            <div class="pag-gift-seal" aria-hidden="true"><span>FN</span></div>
+            <h3 class="editable">Bank Sumsel Babel</h3>
+            <code class="editable" data-copy-target>1400 8821 7305</code>
+            <p class="editable pag-muted">a.n. Raden M. Farhan Pratama</p>
+            <button type="button" class="pag-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="pag-gift-card">
+            <div class="pag-gift-seal" aria-hidden="true"><span>NA</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1130 0984 2216 8</code>
+            <p class="editable pag-muted">a.n. Nyimas Nabila Aulia</p>
+            <button type="button" class="pag-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="pag-section">
+      <div class="pag-inner pag-reveal">
+        <div class="pag-heading">
+          <p class="pag-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="pag-card pag-rsvp-wrap">
+          <div class="pag-rsvp-summary" id="pag-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="pag-rsvp-form" class="pag-rsvp-form" novalidate>
+            <div class="pag-field">
+              <label for="pag-guest-input">Nama Lengkap</label>
+              <input id="pag-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="pag-field-row">
+              <div class="pag-field">
+                <label for="pag-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="pag-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="pag-field">
+                <label for="pag-count-input">Jumlah Tamu</label>
+                <input id="pag-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="pag-field">
+              <label for="pag-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="pag-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Farhan & Nabila..." required></textarea>
+            </div>
+            <button type="submit" class="pag-btn-primary pag-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="pag-rsvp-list" class="pag-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="pag-section pag-footer is-alt">
+      <div class="pag-inner pag-reveal">
+        <p class="pag-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="pag-footer-text editable">Merupakan kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+        <a
+          class="pag-btn-primary"
+          href="https://wa.me/6281271190401?text=Assalamu%27alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Farhan%20%26%20Nabila."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pag-footer-names editable">Farhan & Nabila</strong>
+        <p class="pag-footer-families editable">Keluarga Raden H. Iskandar Syah & Keluarga Kemas H. Ahmad Fauzi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="pag-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Seruling Adat Palembang">
+    <span class="pag-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="pag-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pag-lightbox" class="pag-lightbox">
+    <button type="button" id="pag-lightbox-close" class="pag-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pag-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pag-toast" class="pag-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-19"></script>
+  <script src="editor.js?v=20261220-19"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

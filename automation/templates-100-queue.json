@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T15:03:50.115Z",
-    "last_batch_completed_at": "2026-12-20T15:07:02.636Z",
-    "next_eligible_at": "2026-12-20T21:03:50.115Z"
+    "last_batch_started_at": "2026-12-20T16:00:51.145Z",
+    "last_batch_completed_at": "2026-12-20T16:04:16.470Z",
+    "next_eligible_at": "2026-12-20T22:00:51.145Z"
   },
   "items": [
     {
@@ -1548,8 +1548,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 190000,
       "motifs": "Mahkota Aesan Gede, songket Lepus benang emas, jembatan Musi klasik",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T16:04:16.412Z"
     },
     {
       "index": 111,
@@ -1562,8 +1562,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Songket Subahnale Lombok, lumbung Sasak, aksen emas tenun ikat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T16:04:16.412Z"
     },
     {
       "index": 112,
@@ -1576,8 +1576,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Mahkota Baamar Galung Pancar Matahari, kain Sasirangan kuning emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T16:04:16.412Z"
     },
     {
       "index": 113,
@@ -1590,8 +1590,8 @@
       "font_pair": "Cinzel + Manrope",
       "base_price": 180000,
       "motifs": "Batang Garing Pohon Kehidupan, tameng Talawang, manik-manik Dayak",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T16:04:16.412Z"
     },
     {
       "index": 114,
@@ -1604,8 +1604,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Ukiran Paqtedong Toraja, atap Tongkonan, tenun Sekomandi",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T16:04:16.412Z"
     },
     {
       "index": 115,
@@ -1618,8 +1618,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Kain Bentenan Minahasa, burung Manguni, aksen merah dan emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T16:04:16.412Z"
     },
     {
       "index": 116,

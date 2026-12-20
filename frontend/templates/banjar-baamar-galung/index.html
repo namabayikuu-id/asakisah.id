@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a2b0d" />
+  <meta name="description" content="Undangan pernikahan adat Banjar Baamar Galung Pancar Matahari bernuansa cokelat soga keraton (#4a2b0d) dan kuning emas Sasirangan (#f2cd5c)." />
+  <title>Banjar Baamar Galung · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-19" />
+</head>
+<body class="bbg-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="bbg-particles" class="bbg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bbg-cover" class="bbg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bbg-hangings" aria-hidden="true">
+      <div class="bbg-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="32" stroke="#f2cd5c" stroke-width="2"/>
+  <circle cx="40" cy="48" r="14" fill="#4a2b0d" stroke="#f2cd5c" stroke-width="1.6"/>
+  <g stroke="#fbe38c" stroke-width="1.4" stroke-linecap="round">
+    <line x1="40" y1="28" x2="40" y2="34"/><line x1="40" y1="62" x2="40" y2="68"/>
+    <line x1="20" y1="48" x2="26" y2="48"/><line x1="54" y1="48" x2="60" y2="48"/>
+  </g>
+  <circle cx="40" cy="48" r="5" fill="#fbe38c"/>
+  <line x1="40" y1="68" x2="40" y2="122" stroke="#f2cd5c" stroke-width="1.6"/>
+  <path d="M28 122 L52 122 L40 144 Z" fill="rgba(242,205,92,0.28)" stroke="#f2cd5c" stroke-width="1.4"/>
+  <line x1="40" y1="144" x2="40" y2="176" stroke="#f2cd5c" stroke-width="1.5"/>
+  <path d="M33 176 H47 L43 196 H37 Z" fill="#f2cd5c"/>
+</svg></div>
+      <div class="bbg-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="32" stroke="#f2cd5c" stroke-width="2"/>
+  <circle cx="40" cy="48" r="14" fill="#4a2b0d" stroke="#f2cd5c" stroke-width="1.6"/>
+  <g stroke="#fbe38c" stroke-width="1.4" stroke-linecap="round">
+    <line x1="40" y1="28" x2="40" y2="34"/><line x1="40" y1="62" x2="40" y2="68"/>
+    <line x1="20" y1="48" x2="26" y2="48"/><line x1="54" y1="48" x2="60" y2="48"/>
+  </g>
+  <circle cx="40" cy="48" r="5" fill="#fbe38c"/>
+  <line x1="40" y1="68" x2="40" y2="122" stroke="#f2cd5c" stroke-width="1.6"/>
+  <path d="M28 122 L52 122 L40 144 Z" fill="rgba(242,205,92,0.28)" stroke="#f2cd5c" stroke-width="1.4"/>
+  <line x1="40" y1="144" x2="40" y2="176" stroke="#f2cd5c" stroke-width="1.5"/>
+  <path d="M33 176 H47 L43 196 H37 Z" fill="#f2cd5c"/>
+</svg></div>
+    </div>
+    <div class="bbg-cover-card">
+      <div class="bbg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" stroke="#f2cd5c" stroke-width="1.4" fill="rgba(74,43,13,0.58)"/>
+  <circle cx="32" cy="32" r="12" fill="rgba(242,205,92,0.24)" stroke="#f2cd5c" stroke-width="1.6"/>
+  <g stroke="#fbe38c" stroke-width="1.6" stroke-linecap="round">
+    <line x1="32" y1="12" x2="32" y2="17"/><line x1="32" y1="47" x2="32" y2="52"/>
+    <line x1="12" y1="32" x2="17" y2="32"/><line x1="47" y1="32" x2="52" y2="32"/>
+    <line x1="18" y1="18" x2="21.5" y2="21.5"/><line x1="42.5" y1="42.5" x2="46" y2="46"/>
+    <line x1="46" y1="18" x2="42.5" y2="21.5"/><line x1="21.5" y1="42.5" x2="18" y2="46"/>
+  </g>
+  <circle cx="32" cy="32" r="4" fill="#fbe38c"/>
+</svg></div>
+      <p class="bbg-cover-sub">Assalamu'alaikum Wr. Wb.</p>
+      <p class="bbg-cover-kicker">Baamar Galung & Kain Sasirangan</p>
+      <h2 class="bbg-cover-names">Rizky & Rahmah</h2>
+      <p class="bbg-cover-date">Sabtu, 04 Desember 2027 · Banjarmasin, Kalimantan Selatan</p>
+      <div class="bbg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bbg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bbg-section bbg-hero">
+      <div class="bbg-hangings" aria-hidden="true">
+        <div class="bbg-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="32" stroke="#f2cd5c" stroke-width="2"/>
+  <circle cx="40" cy="48" r="14" fill="#4a2b0d" stroke="#f2cd5c" stroke-width="1.6"/>
+  <g stroke="#fbe38c" stroke-width="1.4" stroke-linecap="round">
+    <line x1="40" y1="28" x2="40" y2="34"/><line x1="40" y1="62" x2="40" y2="68"/>
+    <line x1="20" y1="48" x2="26" y2="48"/><line x1="54" y1="48" x2="60" y2="48"/>
+  </g>
+  <circle cx="40" cy="48" r="5" fill="#fbe38c"/>
+  <line x1="40" y1="68" x2="40" y2="122" stroke="#f2cd5c" stroke-width="1.6"/>
+  <path d="M28 122 L52 122 L40 144 Z" fill="rgba(242,205,92,0.28)" stroke="#f2cd5c" stroke-width="1.4"/>
+  <line x1="40" y1="144" x2="40" y2="176" stroke="#f2cd5c" stroke-width="1.5"/>
+  <path d="M33 176 H47 L43 196 H37 Z" fill="#f2cd5c"/>
+</svg></div>
+        <div class="bbg-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="32" stroke="#f2cd5c" stroke-width="2"/>
+  <circle cx="40" cy="48" r="14" fill="#4a2b0d" stroke="#f2cd5c" stroke-width="1.6"/>
+  <g stroke="#fbe38c" stroke-width="1.4" stroke-linecap="round">
+    <line x1="40" y1="28" x2="40" y2="34"/><line x1="40" y1="62" x2="40" y2="68"/>
+    <line x1="20" y1="48" x2="26" y2="48"/><line x1="54" y1="48" x2="60" y2="48"/>
+  </g>
+  <circle cx="40" cy="48" r="5" fill="#fbe38c"/>
+  <line x1="40" y1="68" x2="40" y2="122" stroke="#f2cd5c" stroke-width="1.6"/>
+  <path d="M28 122 L52 122 L40 144 Z" fill="rgba(242,205,92,0.28)" stroke="#f2cd5c" stroke-width="1.4"/>
+  <line x1="40" y1="144" x2="40" y2="176" stroke="#f2cd5c" stroke-width="1.5"/>
+  <path d="M33 176 H47 L43 196 H37 Z" fill="#f2cd5c"/>
+</svg></div>
+      </div>
+      <div class="bbg-inner bbg-hero-panel">
+        <div class="bbg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 24 C46 14 74 30 98 22 M142 22 C166 30 194 14 228 24" stroke="#f2cd5c" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="120" cy="22" r="9" fill="rgba(242,205,92,0.25)" stroke="#f2cd5c" stroke-width="1.4"/>
+  <line x1="120" y1="6" x2="120" y2="11" stroke="#fbe38c" stroke-width="1.4"/>
+  <line x1="120" y1="33" x2="120" y2="38" stroke="#fbe38c" stroke-width="1.4"/>
+  <circle cx="120" cy="22" r="3.2" fill="#fbe38c"/>
+</svg></div>
+        <div class="bbg-hero-crest editable">Mahkota Pancar Matahari & Sasirangan</div>
+        <p class="bbg-hero-eyebrow editable">Undangan Basanding Adat Banjar</p>
+        <h1 class="editable">Rizky & Rahmah</h1>
+        <p class="bbg-hero-intro editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir memberikan doa restu pada pernikahan putra-putri kami.</p>
+        <p class="bbg-hero-greet" id="bbg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bbg-hero-date editable">Sabtu, 04 Desember 2027 · Banjarmasin, Kalimantan Selatan</div>
+
+        <div class="bbg-countdown" data-countdown-date="2027-12-04T09:30:00+08:00" aria-label="Hitung mundur hari pernikahan Rizky & Rahmah">
+          <div class="bbg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bbg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bbg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bbg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bbg-section is-alt">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-card bbg-quote-box">
+          <p class="bbg-quote-motif editable">QS. Ar-Rum: 21</p>
+          <p class="bbg-quote-extra editable">Untaian Doa Restu</p>
+          <p class="bbg-quote-text editable">“Semoga Allah menghimpun yang terserak dari keduanya, memberkahi perjalanan keduanya, serta melimpahkan ketenteraman dan rahmat di dalam rumah tangga mereka.”</p>
+          <p class="bbg-quote-source editable">Rizky & Rahmah · Banjarmasin 2027</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="bbg-section">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Pengantin Bagajah Gamuling · Banjar</p>
+          <h2 class="editable">M. Rizky Anshari & Siti Rahmah</h2>
+          <p class="editable">Berbalut kuning emas Sasirangan dan kilau mahkota Baamar Galung Pancar Matahari, kedua keluarga besar memohon doa restu.</p>
+        </div>
+
+        <div class="bbg-couple-grid">
+          <article class="bbg-card bbg-profile">
+            <div class="bbg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Banjar Baamar Galung" />
+            </div>
+            <p class="bbg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">M. Rizky Anshari, S.H.</h3>
+            <p class="editable">Putra kedua dari H. Abdul Majid & Hj. Faridah Hasan</p>
+            <p class="bbg-profile-origin editable">Martapura · Kalimantan Selatan</p>
+          </article>
+
+          <article class="bbg-card bbg-profile">
+            <div class="bbg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Banjar Baamar Galung" />
+            </div>
+            <p class="bbg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Siti Rahmah Maulida, S.Farm.</h3>
+            <p class="editable">Putri pertama dari H. Syamsuddin Noor & Hj. Norlaila</p>
+            <p class="bbg-profile-origin editable">Banjarmasin · Kalimantan Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bbg-section is-alt">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Rangkaian Prosesi · Banua Banjar</p>
+          <h2 class="editable">Bapapai, Akad & Basanding</h2>
+          <p class="editable">Dress code: Busana kain Sasirangan, kebaya Banjar, atau formal bernuansa cokelat soga dan kuning emas.</p>
+        </div>
+
+        <div class="bbg-events-grid">
+          <article class="bbg-card bbg-event-card">
+            <span class="bbg-event-badge editable">Prosesi Adat</span>
+            <h3 class="editable">Basasuluh & Bapapai</h3>
+            <p class="bbg-event-date editable">Sabtu, 04 Desember 2027</p>
+            <p class="editable">08.00 – 09.15 WITA</p>
+            <p class="editable bbg-muted">Rumah Bubungan Tinggi</p>
+          </article>
+          <article class="bbg-card bbg-event-card">
+            <span class="bbg-event-badge editable">Akad Nikah</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="bbg-event-date editable">Sabtu, 04 Desember 2027</p>
+            <p class="editable">09.30 – 11.00 WITA</p>
+            <p class="editable bbg-muted">Masjid Raya Sabilal Muhtadin</p>
+          </article>
+          <article class="bbg-card bbg-event-card">
+            <span class="bbg-event-badge editable">Resepsi</span>
+            <h3 class="editable">Basanding Baamar Galung</h3>
+            <p class="bbg-event-date editable">Sabtu, 04 Desember 2027</p>
+            <p class="editable">11.30 – 15.30 WITA</p>
+            <p class="editable bbg-muted">Gedung Mahligai Pancasila, Banjarmasin</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bbg-section">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Lokasi Acara · Banjarmasin</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Gedung Mahligai Pancasila, Banjarmasin</p>
+        </div>
+
+        <div class="bbg-card bbg-map-card">
+          <div class="bbg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Banjar Baamar Galung"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-3.3186,114.5944&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bbg-map-address editable">Jl. Suprapto No. 1, Antasan Besar, Banjarmasin Tengah, Kalimantan Selatan 70114</p>
+          <a
+            class="bbg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-3.3186,114.5944"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="bbg-section is-alt">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Jejak Kasih · Banua</p>
+          <h2 class="editable">Dari Tepian Martapura ke Pelaminan</h2>
+          <p class="editable">Pertemuan penuh keberkahan yang dirawat dengan kesabaran, doa orang tua, dan restu keluarga besar.</p>
+        </div>
+
+        <div class="bbg-timeline">
+          <article class="bbg-card bbg-story-item">
+            <div class="bbg-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Pertemuan di Tepian Martapura</h3>
+              <p class="editable">Saling mengenal dalam kegiatan bakti sosial dan kajian kepemudaan di Banjarmasin.</p>
+            </div>
+          </article>
+          <article class="bbg-card bbg-story-item">
+            <div class="bbg-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Maantar Jujuran & Batunangan</h3>
+              <p class="editable">Dua keluarga besar berkumpul hangat menyatukan niat baik sesuai tradisi adat Banjar.</p>
+            </div>
+          </article>
+          <article class="bbg-card bbg-story-item">
+            <div class="bbg-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Basanding Baamar Galung</h3>
+              <p class="editable">Memohon doa restu agar keluarga kecil kami senantiasa dalam lindungan Allah SWT.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bbg-section">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Potret Sasirangan Emas</h2>
+          <p class="editable">Kemilau kuning emas kain Sasirangan dan tradisi luhur Banjar dalam perjalanan menuju hari sakral kami.</p>
+        </div>
+
+        <div class="bbg-gallery-grid">
+          <div class="bbg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Banjar Baamar Galung 1" /></div>
+          <div class="bbg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Banjar Baamar Galung 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bbg-section is-alt">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa restu Anda adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih, dapat melalui rekening berikut:</p>
+        </div>
+
+        <div class="bbg-gift-grid">
+          <article class="bbg-gift-card">
+            <div class="bbg-gift-seal" aria-hidden="true"><span>RA</span></div>
+            <h3 class="editable">Bank Kalsel</h3>
+            <code class="editable" data-copy-target>0020 7145 8832</code>
+            <p class="editable bbg-muted">a.n. M. Rizky Anshari</p>
+            <button type="button" class="bbg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="bbg-gift-card">
+            <div class="bbg-gift-seal" aria-hidden="true"><span>SR</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>0310 0954 1127 6</code>
+            <p class="editable bbg-muted">a.n. Siti Rahmah Maulida</p>
+            <button type="button" class="bbg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bbg-section">
+      <div class="bbg-inner bbg-reveal">
+        <div class="bbg-heading">
+          <p class="bbg-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="bbg-card bbg-rsvp-wrap">
+          <div class="bbg-rsvp-summary" id="bbg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bbg-rsvp-form" class="bbg-rsvp-form" novalidate>
+            <div class="bbg-field">
+              <label for="bbg-guest-input">Nama Lengkap</label>
+              <input id="bbg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bbg-field-row">
+              <div class="bbg-field">
+                <label for="bbg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bbg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bbg-field">
+                <label for="bbg-count-input">Jumlah Tamu</label>
+                <input id="bbg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bbg-field">
+              <label for="bbg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bbg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Rizky & Rahmah..." required></textarea>
+            </div>
+            <button type="submit" class="bbg-btn-primary bbg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bbg-rsvp-list" class="bbg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bbg-section bbg-footer is-alt">
+      <div class="bbg-inner bbg-reveal">
+        <p class="bbg-footer-title editable">Wassalamu'alaikum Wr. Wb.</p>
+        <p class="bbg-footer-text editable">Terima kasih atas segala doa dan kehadiran Bapak/Ibu/Saudara/i. Semoga Allah membalas dengan keberkahan berlipat.</p>
+        <a
+          class="bbg-btn-primary"
+          href="https://wa.me/628115110403?text=Assalamu%27alaikum%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Rizky%20%26%20Rahmah."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bbg-footer-names editable">Rizky & Rahmah</strong>
+        <p class="bbg-footer-families editable">Keluarga H. Abdul Majid & Keluarga H. Syamsuddin Noor</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bbg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Gambus & Oud Adat Banjar">
+    <span class="bbg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bbg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bbg-lightbox" class="bbg-lightbox">
+    <button type="button" id="bbg-lightbox-close" class="bbg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bbg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bbg-toast" class="bbg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-19"></script>
+  <script src="editor.js?v=20261220-19"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
