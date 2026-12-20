@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b1222" />
+  <meta name="description" content="Undangan Palang Pintu & Dandanan Care Haji adat Betawi bernuansa merah marun burgundy (#6b1222) dan emas kembang kelapa (#f1c966) dengan ornamen gigi balang dan mutiara Siangko." />
+  <title>Betawi Dandanan Care Haji · Undangan Pernikahan Adat Betawi</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-18" />
+</head>
+<body class="bch-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="bch-particles" class="bch-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="bch-cover" class="bch-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bch-hangings" aria-hidden="true">
+      <div class="bch-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f1c966" stroke-width="2"/>
+  <circle cx="40" cy="36" r="4" fill="#fffaf0"/>
+  <circle cx="40" cy="48" r="4.4" fill="#fffaf0"/>
+  <circle cx="40" cy="60" r="3.8" fill="#f1c966"/>
+  <path d="M40 72 L24 94 M40 72 L56 94 M40 72 L22 78 M40 72 L58 78 M40 72 L30 104 M40 72 L50 104 M40 72 L40 112" stroke="#f1c966" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="72" r="5" fill="#fce299"/>
+  <circle cx="40" cy="126" r="3.8" fill="#fffaf0"/>
+  <circle cx="40" cy="138" r="3.5" fill="#fffaf0"/>
+  <circle cx="40" cy="150" r="3.2" fill="#f1c966"/>
+  <path d="M34 156 L46 156 L40 176 Z" fill="#f1c966"/>
+</svg></div>
+      <div class="bch-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f1c966" stroke-width="2"/>
+  <circle cx="40" cy="36" r="4" fill="#fffaf0"/>
+  <circle cx="40" cy="48" r="4.4" fill="#fffaf0"/>
+  <circle cx="40" cy="60" r="3.8" fill="#f1c966"/>
+  <path d="M40 72 L24 94 M40 72 L56 94 M40 72 L22 78 M40 72 L58 78 M40 72 L30 104 M40 72 L50 104 M40 72 L40 112" stroke="#f1c966" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="72" r="5" fill="#fce299"/>
+  <circle cx="40" cy="126" r="3.8" fill="#fffaf0"/>
+  <circle cx="40" cy="138" r="3.5" fill="#fffaf0"/>
+  <circle cx="40" cy="150" r="3.2" fill="#f1c966"/>
+  <path d="M34 156 L46 156 L40 176 Z" fill="#f1c966"/>
+</svg></div>
+    </div>
+    <div class="bch-cover-card">
+      <div class="bch-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="27" stroke="#f1c966" stroke-width="1.4" fill="rgba(107,18,34,0.58)"/>
+  <path d="M12 24 L20 34 L26 24 L32 34 L38 24 L44 34 L52 24" stroke="#f1c966" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="22" cy="40" r="3" fill="#fffaf0"/>
+  <circle cx="32" cy="44" r="3.5" fill="#fce299"/>
+  <circle cx="42" cy="40" r="3" fill="#fffaf0"/>
+</svg></div>
+      <p class="bch-cover-sub">Dandanan Care Haji · Adat Betawi</p>
+      <p class="bch-cover-kicker">Siangko Mutiara, Gigi Balang &amp; Kembang Kelapa</p>
+      <h2 class="bch-cover-names">Haidar &amp; Salma</h2>
+      <p class="bch-cover-date">Sabtu, 18 Desember 2027 · Anjungan Betawi, Jakarta Timur</p>
+      <div class="bch-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bch-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="bch-section bch-hero">
+      <div class="bch-hangings" aria-hidden="true">
+        <div class="bch-hanging"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f1c966" stroke-width="2"/>
+  <circle cx="40" cy="36" r="4" fill="#fffaf0"/>
+  <circle cx="40" cy="48" r="4.4" fill="#fffaf0"/>
+  <circle cx="40" cy="60" r="3.8" fill="#f1c966"/>
+  <path d="M40 72 L24 94 M40 72 L56 94 M40 72 L22 78 M40 72 L58 78 M40 72 L30 104 M40 72 L50 104 M40 72 L40 112" stroke="#f1c966" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="72" r="5" fill="#fce299"/>
+  <circle cx="40" cy="126" r="3.8" fill="#fffaf0"/>
+  <circle cx="40" cy="138" r="3.5" fill="#fffaf0"/>
+  <circle cx="40" cy="150" r="3.2" fill="#f1c966"/>
+  <path d="M34 156 L46 156 L40 176 Z" fill="#f1c966"/>
+</svg></div>
+        <div class="bch-hanging is-right"><svg viewBox="0 0 80 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <line x1="40" y1="0" x2="40" y2="30" stroke="#f1c966" stroke-width="2"/>
+  <circle cx="40" cy="36" r="4" fill="#fffaf0"/>
+  <circle cx="40" cy="48" r="4.4" fill="#fffaf0"/>
+  <circle cx="40" cy="60" r="3.8" fill="#f1c966"/>
+  <path d="M40 72 L24 94 M40 72 L56 94 M40 72 L22 78 M40 72 L58 78 M40 72 L30 104 M40 72 L50 104 M40 72 L40 112" stroke="#f1c966" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="40" cy="72" r="5" fill="#fce299"/>
+  <circle cx="40" cy="126" r="3.8" fill="#fffaf0"/>
+  <circle cx="40" cy="138" r="3.5" fill="#fffaf0"/>
+  <circle cx="40" cy="150" r="3.2" fill="#f1c966"/>
+  <path d="M34 156 L46 156 L40 176 Z" fill="#f1c966"/>
+</svg></div>
+      </div>
+      <div class="bch-inner bch-hero-panel">
+        <div class="bch-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 22 L88 22 M152 22 H228" stroke="#f1c966" stroke-width="1.3"/>
+  <path d="M92 26 L100 16 L108 26 L116 16 L124 26 L132 16 L140 26 L148 16" stroke="#f1c966" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="120" cy="31" r="2.6" fill="#fffaf0"/>
+</svg></div>
+        <div class="bch-hero-crest editable">Palang Pintu &amp; Siangko Mutiara</div>
+        <p class="bch-hero-eyebrow editable">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <h1 class="editable">Haidar &amp; Salma</h1>
+        <p class="bch-hero-intro editable">Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri prosesi Akad Nikah, Palang Pintu, serta Resepsi adat Betawi putra-putri kami.</p>
+        <p class="bch-hero-greet" id="bch-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="bch-hero-date editable">Sabtu, 18 Desember 2027 · Anjungan Betawi, Jakarta Timur</div>
+
+        <div class="bch-countdown" data-countdown-date="2027-12-18T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan Haidar &amp; Salma">
+          <div class="bch-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bch-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bch-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bch-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="bch-section is-alt">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-card bch-quote-box">
+          <p class="bch-quote-motif editable">Jalan-jalan ke Pasar Baru, jangan lupa beli selendang biru · Doa restu Bapak dan Ibu, jadi berkah buat rumah tangga baru</p>
+          <p class="bch-quote-extra editable">QS. Al-Furqan: 74</p>
+          <p class="bch-quote-text editable">“Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan kami sebagai penyenang hati kami, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.”</p>
+          <p class="bch-quote-source editable">Haidar &amp; Salma · Jakarta 2027</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="bch-section">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Pengantin Betawi</p>
+          <h2 class="editable">Haidar &amp; Salma</h2>
+          <p class="editable">Dengan penuh rasa syukur dan restu orang tua, kami melangkah bersama menuju jenjang pernikahan suci.</p>
+        </div>
+
+        <div class="bch-couple-grid">
+          <article class="bch-card bch-profile">
+            <div class="bch-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Betawi Dandanan Care Haji" />
+            </div>
+            <p class="bch-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Haidar Maulana, S.E.</h3>
+            <p class="editable">Putra dari Bapak H. Ahmad Fauzi &amp; Ibu Hj. Siti Aminah</p>
+            <p class="bch-profile-origin editable">Condet · Jakarta Timur</p>
+          </article>
+
+          <article class="bch-card bch-profile">
+            <div class="bch-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Betawi Dandanan Care Haji" />
+            </div>
+            <p class="bch-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Salma Fathiyah, S.Psi.</h3>
+            <p class="editable">Putri dari Bapak H. M. Ridwan &amp; Ibu Hj. Laila Karimah</p>
+            <p class="bch-profile-origin editable">Setu Babakan · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="bch-section is-alt">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Rangkaian Acara Betawi</p>
+          <h2 class="editable">Akad, Palang Pintu &amp; Resepsi</h2>
+          <p class="editable">Dress code: Busana muslim rapi, kebaya encim, atau batik Betawi bernuansa merah marun, gading, dan emas.</p>
+        </div>
+
+        <div class="bch-events-grid">
+          <article class="bch-card bch-event-card">
+            <span class="bch-event-badge editable">Ijab Qobul</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="bch-event-date editable">Sabtu, 18 Desember 2027</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable bch-muted">Pendopo Utama Anjungan Betawi</p>
+          </article>
+          <article class="bch-card bch-event-card">
+            <span class="bch-event-badge editable">Adat Betawi</span>
+            <h3 class="editable">Palang Pintu &amp; Roti Buaya</h3>
+            <p class="bch-event-date editable">Sabtu, 18 Desember 2027</p>
+            <p class="editable">10.45 – 11.45 WIB</p>
+            <p class="editable bch-muted">Pelataran Gigi Balang, TMII</p>
+          </article>
+          <article class="bch-card bch-event-card">
+            <span class="bch-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Care Haji</h3>
+            <p class="bch-event-date editable">Sabtu, 18 Desember 2027</p>
+            <p class="editable">12.00 – 16.00 WIB</p>
+            <p class="editable bch-muted">Anjungan Betawi Heritage, Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="bch-section">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Lokasi Acara · DKI Jakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Anjungan Betawi Heritage, Taman Mini, Jakarta Timur</p>
+        </div>
+
+        <div class="bch-card bch-map-card">
+          <div class="bch-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Betawi Dandanan Care Haji"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.3025,106.8951&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bch-map-address editable">Jl. Taman Mini Indonesia Indah, Ceger, Cipayung, Kota Jakarta Timur, DKI Jakarta 13820</p>
+          <a
+            class="bch-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.3025,106.8951"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="bch-section is-alt">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Jejak Langkah · Kisah Kasih</p>
+          <h2 class="editable">Kisah Pertemuan Kami</h2>
+          <p class="editable">Berawal dari sapa sederhana di sudut kota Jakarta hingga mengikat janji dalam tradisi luhur Betawi.</p>
+        </div>
+
+        <div class="bch-timeline">
+          <article class="bch-card bch-story-item">
+            <div class="bch-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Setu Babakan</h3>
+              <p class="editable">Sama-sama menjadi relawan festival budaya Betawi membuat perbincangan kami terasa akrab dan hangat.</p>
+            </div>
+          </article>
+          <article class="bch-card bch-story-item">
+            <div class="bch-story-year editable">2025</div>
+            <div>
+              <h3 class="editable">Ngedelengin &amp; Bawa Roti Buaya</h3>
+              <p class="editable">Keluarga besar kedua pihak bersilaturahmi penuh canda tawa dan pantun dalam lamaran adat.</p>
+            </div>
+          </article>
+          <article class="bch-card bch-story-item">
+            <div class="bch-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Resepsi Dandanan Care Haji</h3>
+              <p class="editable">Dengan syukur dan kebahagiaan, kami melangkah ke babak baru sebagai pasangan suami istri.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="bch-section">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Galeri Prewedding</p>
+          <h2 class="editable">Anggunnya Care Haji &amp; Mutiara</h2>
+          <p class="editable">Kilau Siangko mutiara, kembang kelapa emas, dan hangatnya tradisi Betawi.</p>
+        </div>
+
+        <div class="bch-gallery-grid">
+          <div class="bch-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Betawi Dandanan Care Haji 1" /></div>
+          <div class="bch-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Betawi Dandanan Care Haji 2" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="bch-section is-alt">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih:</p>
+        </div>
+
+        <div class="bch-gift-grid">
+          <article class="bch-gift-card">
+            <div class="bch-gift-seal" aria-hidden="true"><span>HM</span></div>
+            <h3 class="editable">Bank DKI</h3>
+            <code class="editable" data-copy-target>1082 3409 7712</code>
+            <p class="editable bch-muted">a.n. Haidar Maulana</p>
+            <button type="button" class="bch-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="bch-gift-card">
+            <div class="bch-gift-seal" aria-hidden="true"><span>SF</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6041 8823 5519</code>
+            <p class="editable bch-muted">a.n. Salma Fathiyah</p>
+            <button type="button" class="bch-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="bch-section">
+      <div class="bch-inner bch-reveal">
+        <div class="bch-heading">
+          <p class="bch-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran dan kirimkan pantun atau doa terbaik untuk kami berdua.</p>
+        </div>
+
+        <div class="bch-card bch-rsvp-wrap">
+          <div class="bch-rsvp-summary" id="bch-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="bch-rsvp-form" class="bch-rsvp-form" novalidate>
+            <div class="bch-field">
+              <label for="bch-guest-input">Nama Lengkap</label>
+              <input id="bch-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bch-field-row">
+              <div class="bch-field">
+                <label for="bch-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="bch-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bch-field">
+                <label for="bch-count-input">Jumlah Tamu</label>
+                <input id="bch-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bch-field">
+              <label for="bch-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="bch-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Haidar &amp; Salma..." required></textarea>
+            </div>
+            <button type="submit" class="bch-btn-primary bch-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="bch-rsvp-list" class="bch-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="bch-section bch-footer is-alt">
+      <div class="bch-inner bch-reveal">
+        <p class="bch-footer-title editable">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="bch-footer-text editable">Buka pintu pake pantun, makan ketupat di hari raya. Kami haturkan terima kasih santun, atas kehadiran serta doanya.</p>
+        <a
+          class="bch-btn-primary"
+          href="https://wa.me/6281211110906?text=Assalamualaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20adat%20Betawi%20Haidar%20%26%20Salma."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bch-footer-names editable">Haidar &amp; Salma</strong>
+        <p class="bch-footer-families editable">Keluarga Besar H. Ahmad Fauzi &amp; Keluarga Besar H. M. Ridwan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="bch-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Iringan Musik Klasik Betawi">
+    <span class="bch-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bch-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="bch-lightbox" class="bch-lightbox">
+    <button type="button" id="bch-lightbox-close" class="bch-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bch-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bch-toast" class="bch-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-18"></script>
+  <script src="editor.js?v=20261220-18"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
