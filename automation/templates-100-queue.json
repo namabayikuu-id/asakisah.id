@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T17:02:20.694Z",
-    "last_batch_completed_at": "2026-12-20T17:05:26.322Z",
-    "next_eligible_at": "2026-12-20T23:02:20.694Z"
+    "last_batch_started_at": "2026-12-20T18:01:53.949Z",
+    "last_batch_completed_at": "2026-12-20T18:04:18.133Z",
+    "next_eligible_at": "2026-12-21T00:01:53.949Z"
   },
   "items": [
     {
@@ -1716,8 +1716,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Batik Gentongan Tanjung Bumi Madura, aksen merah marun dan emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T18:04:18.059Z"
     },
     {
       "index": 123,
@@ -1730,8 +1730,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Tenun Siak Sri Indrapura, motif pucuk rebung emas, istana Melayu",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T18:04:18.059Z"
     },
     {
       "index": 124,
@@ -1744,8 +1744,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Siger Pepadun 9 lekuk emas, kain Tapis gading, aksen putih mutiara",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T18:04:18.059Z"
     },
     {
       "index": 125,
@@ -1758,8 +1758,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Burung Cenderawasih emas, motif ukiran Asmat & batik Papua",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T18:04:18.059Z"
     },
     {
       "index": 126,
@@ -1772,8 +1772,8 @@
       "font_pair": "Cormorant Garamond + Amiri + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Lengkungan kubah Masjid Quba, dedaunan zaitun, ornamen geometri Arabesque",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T18:04:18.059Z"
     },
     {
       "index": 127,
@@ -1786,8 +1786,8 @@
       "font_pair": "Cinzel + Amiri + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Payung megah Masjid Nabawi, kubah hijau zamrud, kaligrafi emas halus",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-20T18:04:18.059Z"
     },
     {
       "index": 128,
