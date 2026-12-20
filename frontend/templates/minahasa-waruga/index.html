@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#223047" />
+  <title>Minahasa Waruga Gold · Undangan Pernikahan Adat Minahasa</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-05" />
+</head>
+<body class="mw-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="mw-particles" class="mw-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="mw-cover" class="mw-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mw-hangings" aria-hidden="true">
+      <div class="mw-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e3be68" stroke-width="2.2"/>
+      <polygon points="40,26 56,48 40,70 24,48" fill="#223047" stroke="#e3be68" stroke-width="1.8"/>
+      <polygon points="40,37 48,48 40,59 32,48" fill="#e3be68"/>
+      <path d="M22 86C28 76 34 74 40 78C46 74 52 76 58 86C52 84 46 86 40 94C34 86 28 84 22 86Z" fill="rgba(227,190,104,0.22)" stroke="#f7e09f" stroke-width="1.6"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#e3be68" stroke-width="1.5"/>
+      <line x1="33" y1="106" x2="33" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+      <line x1="47" y1="106" x2="47" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+    </svg></div>
+      <div class="mw-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e3be68" stroke-width="2.2"/>
+      <polygon points="40,26 56,48 40,70 24,48" fill="#223047" stroke="#e3be68" stroke-width="1.8"/>
+      <polygon points="40,37 48,48 40,59 32,48" fill="#e3be68"/>
+      <path d="M22 86C28 76 34 74 40 78C46 74 52 76 58 86C52 84 46 86 40 94C34 86 28 84 22 86Z" fill="rgba(227,190,104,0.22)" stroke="#f7e09f" stroke-width="1.6"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#e3be68" stroke-width="1.5"/>
+      <line x1="33" y1="106" x2="33" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+      <line x1="47" y1="106" x2="47" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="mw-cover-card">
+      <div class="mw-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e3be68" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M16 28C22 18 28 20 32 25C36 20 42 18 48 28C43 29 38 33 32 42C26 33 21 29 16 28Z" fill="rgba(227,190,104,0.2)" stroke="#f7e09f" stroke-width="1.8"/>
+      <circle cx="28" cy="28" r="2" fill="#f7e09f"/>
+      <circle cx="36" cy="28" r="2" fill="#f7e09f"/>
+      <path d="M32 31L30 35H34L32 31Z" fill="#e3be68"/>
+    </svg></div>
+      <p class="mw-cover-sub">Si Tou Timou Tumou Tou · Tabea</p>
+      <p class="mw-cover-kicker">Upacara Pernikahan Adat Minahasa</p>
+      <h2 class="mw-cover-names">Gabriel & Natalia</h2>
+      <p class="mw-cover-date">Sabtu, 19 Februari 2028 · Manado</p>
+      <div class="mw-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mw-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="mw-section mw-hero">
+      <div class="mw-hangings" aria-hidden="true">
+        <div class="mw-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e3be68" stroke-width="2.2"/>
+      <polygon points="40,26 56,48 40,70 24,48" fill="#223047" stroke="#e3be68" stroke-width="1.8"/>
+      <polygon points="40,37 48,48 40,59 32,48" fill="#e3be68"/>
+      <path d="M22 86C28 76 34 74 40 78C46 74 52 76 58 86C52 84 46 86 40 94C34 86 28 84 22 86Z" fill="rgba(227,190,104,0.22)" stroke="#f7e09f" stroke-width="1.6"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#e3be68" stroke-width="1.5"/>
+      <line x1="33" y1="106" x2="33" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+      <line x1="47" y1="106" x2="47" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+    </svg></div>
+        <div class="mw-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#e3be68" stroke-width="2.2"/>
+      <polygon points="40,26 56,48 40,70 24,48" fill="#223047" stroke="#e3be68" stroke-width="1.8"/>
+      <polygon points="40,37 48,48 40,59 32,48" fill="#e3be68"/>
+      <path d="M22 86C28 76 34 74 40 78C46 74 52 76 58 86C52 84 46 86 40 94C34 86 28 84 22 86Z" fill="rgba(227,190,104,0.22)" stroke="#f7e09f" stroke-width="1.6"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#e3be68" stroke-width="1.5"/>
+      <line x1="33" y1="106" x2="33" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+      <line x1="47" y1="106" x2="47" y2="122" stroke="#e3be68" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="mw-inner">
+        <div class="mw-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="24" x2="82" y2="24" stroke="#e3be68" stroke-width="1.4"/>
+      <line x1="158" y1="24" x2="222" y2="24" stroke="#e3be68" stroke-width="1.4"/>
+      <path d="M90 24C98 10 110 12 120 20C130 12 142 10 150 24C140 26 130 31 120 40C110 31 100 26 90 24Z" fill="rgba(227,190,104,0.22)" stroke="#f7e09f" stroke-width="1.7"/>
+      <circle cx="120" cy="24" r="3.5" fill="#e3be68"/>
+    </svg></div>
+        <div class="mw-hero-crest editable">Manguni Emas · Tenun Bentenan · I Yayat U Santi</div>
+        <p class="mw-hero-eyebrow editable">Undangan Pernikahan Adat Sulawesi Utara</p>
+        <h1 class="editable">Gabriel & Natalia</h1>
+        <p class="mw-hero-intro editable">Dengan penuh rasa syukur kepada Tuhan Yang Maha Esa serta menjunjung keluhuran adat Minahasa, kami mengundang Bapak/Ibu/Saudara/i menghadiri Pemberkatan dan Resepsi Pernikahan kami.</p>
+        <p class="mw-hero-greet" id="mw-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mw-hero-date editable">Sabtu, 19 Februari 2028 · Manado</div>
+
+        <div class="mw-countdown" data-countdown-date="2028-02-19T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="mw-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mw-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mw-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mw-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="mw-section is-alt">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-card mw-quote-box">
+          <p class="mw-quote-motif editable">Si Tou Timou Tumou Tou</p>
+          <p class="mw-quote-text editable">“Di atas segalanya, kenakanlah kasih sebagai pengikat yang mempersatukan dan menyempurnakan segala sesuatu dalam damai sejahtera.”</p>
+          <p class="mw-quote-source editable">Falsafah Minahasa · Kolose 3:14</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="mw-section">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Kedua Mempelai · Toar & Lumimuut</p>
+          <h2 class="editable">Dua Hati dalam Kasih Mulia</h2>
+          <p class="editable">Atas berkat Tuhan dan doa restu kedua keluarga besar, kami memperkenalkan putra-putri terkasih.</p>
+        </div>
+
+        <div class="mw-couple-grid">
+          <article class="mw-card mw-profile">
+            <div class="mw-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Minahasa" />
+            </div>
+            <p class="mw-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Gabriel Pangemanan, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Hendra Pangemanan & Ibu Meiske Runtuwene</p>
+            <p class="mw-profile-origin editable">Tondano · Minahasa, Sulawesi Utara</p>
+          </article>
+
+          <article class="mw-card mw-profile">
+            <div class="mw-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Minahasa" />
+            </div>
+            <p class="mw-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Natalia Sondakh, S.Psi.</h3>
+            <p class="editable">Putri kedua dari Bapak Daniel Sondakh & Ibu Grace Kumaat</p>
+            <p class="mw-profile-origin editable">Tomohon · Sulawesi Utara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="mw-section is-alt">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Tata Upacara · Minahasa</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu menjadi kehormatan bagi kedua keluarga besar.</p>
+        </div>
+
+        <div class="mw-events-grid">
+
+          <article class="mw-card mw-event-card">
+            <span class="mw-event-badge editable">Adat Minahasa</span>
+            <h3 class="editable">Prosesi Antar Mas Kawin</h3>
+            <p class="mw-event-date editable">Jumat, 18 Februari 2028</p>
+            <p class="editable">15.00 – 18.00 WITA</p>
+            <p class="editable mw-muted">Rumah Adat Wale, Tondano</p>
+          </article>
+
+          <article class="mw-card mw-event-card">
+            <span class="mw-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="mw-event-date editable">Sabtu, 19 Februari 2028</p>
+            <p class="editable">09.00 – 11.00 WITA</p>
+            <p class="editable mw-muted">GMIM Sentrum Manado</p>
+          </article>
+
+          <article class="mw-card mw-event-card">
+            <span class="mw-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Agung Waruga Gold</h3>
+            <p class="mw-event-date editable">Sabtu, 19 Februari 2028</p>
+            <p class="editable">18.30 – 22.00 WITA</p>
+            <p class="editable mw-muted">Grand Kawanua Convention Center · Formal / Bentenan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="mw-section">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Lokasi Acara · Kota Manado</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Grand Kawanua Convention Center & GMIM Sentrum Manado</p>
+        </div>
+
+        <div class="mw-card mw-map-card">
+          <div class="mw-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Minahasa Waruga Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=1.4748,124.8421&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mw-map-address editable">Jl. Piere Tendean, Sario, Kec. Sario, Kota Manado, Sulawesi Utara 95111</p>
+          <a
+            class="mw-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=1.4748,124.8421"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="mw-section is-alt">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Jejak Langkah dari Tondano ke Manado</h2>
+          <p class="editable">Dipelihara dengan doa, ketulusan, dan semangat saling memanusiakan.</p>
+        </div>
+
+        <div class="mw-timeline">
+
+          <article class="mw-card mw-story-item">
+            <div class="mw-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Pertemuan di Danau Tondano</h3>
+              <p class="editable">Berkenalan dalam kegiatan pelayanan pemuda dan pelestarian seni tenun Bentenan Sulawesi Utara.</p>
+            </div>
+          </article>
+
+          <article class="mw-card mw-story-item">
+            <div class="mw-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Pertunangan di Kota Bunga Tomohon</h3>
+              <p class="editable">Kedua rumpun keluarga berkumpul penuh syukur mengikat janji pertunangan dalam hangatnya adat.</p>
+            </div>
+          </article>
+
+          <article class="mw-card mw-story-item">
+            <div class="mw-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Janji Suci di Kota Manado</h3>
+              <p class="editable">Memasuki babak hidup baru bersama dalam berkat Tuhan dan restu orang tua.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="mw-section">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Galeri · Pesona Nyiur Melambai</p>
+          <h2 class="editable">Keanggunan Minahasa</h2>
+          <p class="editable">Harmoni biru kerajaan dan kilau emas yang melambangkan keteguhan cinta sejati.</p>
+        </div>
+
+        <div class="mw-gallery-grid">
+          <div class="mw-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Nusantara" /></div>
+          <div class="mw-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="mw-section is-alt">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah sukacita terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="mw-gift-grid">
+
+          <article class="mw-gift-card">
+            <div class="mw-gift-seal" aria-hidden="true">GP</div>
+            <h3 class="editable">Bank SulutGo</h3>
+            <code class="editable" data-copy-target>0010 2184 5590 1</code>
+            <p class="editable mw-muted">a.n. Gabriel Pangemanan</p>
+            <button type="button" class="mw-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="mw-gift-card">
+            <div class="mw-gift-seal" aria-hidden="true">NS</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1500 0198 4421 7</code>
+            <p class="editable mw-muted">a.n. Natalia Sondakh</p>
+            <button type="button" class="mw-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="mw-section">
+      <div class="mw-inner mw-reveal">
+        <div class="mw-heading">
+          <p class="mw-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="mw-card mw-rsvp-wrap">
+          <div class="mw-rsvp-summary" id="mw-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="mw-rsvp-form" class="mw-rsvp-form" novalidate>
+            <div class="mw-field">
+              <label for="mw-guest-input">Nama Lengkap</label>
+              <input id="mw-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mw-field-row">
+              <div class="mw-field">
+                <label for="mw-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mw-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mw-field">
+                <label for="mw-count-input">Jumlah Tamu</label>
+                <input id="mw-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mw-field">
+              <label for="mw-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mw-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="mw-btn-primary mw-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="mw-rsvp-list" class="mw-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="mw-section mw-footer is-alt">
+      <div class="mw-inner mw-reveal">
+        <p class="mw-footer-title editable">Terima Kasih & Tabea</p>
+        <p class="mw-footer-text editable">Dengan penuh kerendahan hati kami menghaturkan terima kasih atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
+        <a
+          class="mw-btn-primary"
+          href="https://wa.me/6281243008811?text=Tabea%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Gabriel%20%26%20Natalia"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mw-footer-names editable">Gabriel & Natalia</strong>
+        <p class="mw-footer-families editable">Keluarga Besar Pangemanan & Keluarga Besar Sondakh</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="mw-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Romantis Manado">
+    <span class="mw-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="mw-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="mw-lightbox" class="mw-lightbox">
+    <button type="button" id="mw-lightbox-close" class="mw-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mw-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mw-toast" class="mw-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-05"></script>
+  <script src="editor.js?v=20261220-05"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

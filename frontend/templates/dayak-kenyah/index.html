@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3b120e" />
+  <title>Dayak Kenyah Borneo · Undangan Pernikahan Adat Kalimantan</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-05" />
+</head>
+<body class="dk-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="dk-particles" class="dk-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="dk-cover" class="dk-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="dk-hangings" aria-hidden="true">
+      <div class="dk-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#eab84c" stroke-width="2"/>
+      <path d="M40 28C54 44 54 68 40 96C26 68 26 44 40 28Z" fill="rgba(234,184,76,0.18)" stroke="#eab84c" stroke-width="1.8"/>
+      <line x1="40" y1="32" x2="40" y2="118" stroke="#fce09a" stroke-width="1.6"/>
+      <path d="M30 56L40 48L50 56" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <path d="M30 70L40 62L50 70" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <polygon points="40,118 46,128 40,138 34,128" fill="#eab84c"/>
+    </svg></div>
+      <div class="dk-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#eab84c" stroke-width="2"/>
+      <path d="M40 28C54 44 54 68 40 96C26 68 26 44 40 28Z" fill="rgba(234,184,76,0.18)" stroke="#eab84c" stroke-width="1.8"/>
+      <line x1="40" y1="32" x2="40" y2="118" stroke="#fce09a" stroke-width="1.6"/>
+      <path d="M30 56L40 48L50 56" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <path d="M30 70L40 62L50 70" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <polygon points="40,118 46,128 40,138 34,128" fill="#eab84c"/>
+    </svg></div>
+    </div>
+
+    <div class="dk-cover-card">
+      <div class="dk-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 10L50 22V40C50 48 41 53 32 56C23 53 14 48 14 40V22L32 10Z" fill="rgba(234,184,76,0.16)" stroke="#eab84c" stroke-width="1.8"/>
+      <path d="M24 32C24 24 32 20 32 32C32 44 40 40 40 32" stroke="#fce09a" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="4" fill="#eab84c"/>
+    </svg></div>
+      <p class="dk-cover-sub">Adil Ka' Talino · Bacuramin Ka' Saruga</p>
+      <p class="dk-cover-kicker">Upacara Pernikahan Adat Dayak Kenyah</p>
+      <h2 class="dk-cover-names">Rian & Seline</h2>
+      <p class="dk-cover-date">Sabtu, 22 April 2028 · Samarinda</p>
+      <div class="dk-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="dk-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="dk-section dk-hero">
+      <div class="dk-hangings" aria-hidden="true">
+        <div class="dk-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#eab84c" stroke-width="2"/>
+      <path d="M40 28C54 44 54 68 40 96C26 68 26 44 40 28Z" fill="rgba(234,184,76,0.18)" stroke="#eab84c" stroke-width="1.8"/>
+      <line x1="40" y1="32" x2="40" y2="118" stroke="#fce09a" stroke-width="1.6"/>
+      <path d="M30 56L40 48L50 56" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <path d="M30 70L40 62L50 70" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <polygon points="40,118 46,128 40,138 34,128" fill="#eab84c"/>
+    </svg></div>
+        <div class="dk-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="30" stroke="#eab84c" stroke-width="2"/>
+      <path d="M40 28C54 44 54 68 40 96C26 68 26 44 40 28Z" fill="rgba(234,184,76,0.18)" stroke="#eab84c" stroke-width="1.8"/>
+      <line x1="40" y1="32" x2="40" y2="118" stroke="#fce09a" stroke-width="1.6"/>
+      <path d="M30 56L40 48L50 56" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <path d="M30 70L40 62L50 70" stroke="#eab84c" stroke-width="1.4" fill="none"/>
+      <polygon points="40,118 46,128 40,138 34,128" fill="#eab84c"/>
+    </svg></div>
+      </div>
+
+      <div class="dk-inner">
+        <div class="dk-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="24" x2="78" y2="24" stroke="#eab84c" stroke-width="1.4"/>
+      <line x1="162" y1="24" x2="222" y2="24" stroke="#eab84c" stroke-width="1.4"/>
+      <polygon points="120,8 136,24 120,40 104,24" fill="rgba(234,184,76,0.22)" stroke="#fce09a" stroke-width="1.7"/>
+      <path d="M84 24C90 14 96 14 102 24" stroke="#eab84c" stroke-width="1.5"/>
+      <path d="M138 24C144 14 150 14 156 24" stroke="#eab84c" stroke-width="1.5"/>
+    </svg></div>
+        <div class="dk-hero-crest editable">Burung Enggang · Kelawit · Manik Kenyah</div>
+        <p class="dk-hero-eyebrow editable">Undangan Pernikahan Adat Kalimantan Timur</p>
+        <h1 class="editable">Rian & Seline</h1>
+        <p class="dk-hero-intro editable">Atas berkat Tuhan Yang Maha Kuasa serta kehormatan tradisi leluhur Borneo, kami mengundang Bapak/Ibu/Saudara/i menghadiri Pemberkatan dan Resepsi Pernikahan kami.</p>
+        <p class="dk-hero-greet" id="dk-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="dk-hero-date editable">Sabtu, 22 April 2028 · Samarinda</div>
+
+        <div class="dk-countdown" data-countdown-date="2028-04-22T09:00:00+08:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="dk-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="dk-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="dk-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="dk-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="dk-section is-alt">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-card dk-quote-box">
+          <p class="dk-quote-motif editable">Tali Tiga Lembar Tak Mudah Diputuskan</p>
+          <p class="dk-quote-text editable">“Berdua lebih baik dari pada seorang diri, karena mereka menerima upah yang baik dalam jerih payah mereka; ikatan kasih menjadi perisai sepanjang masa.”</p>
+          <p class="dk-quote-source editable">Falsafah Harmoni Dayak Kenyah · Pengkhotbah 4:9-12</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="dk-section">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Kedua Mempelai · Putra-Putri Borneo</p>
+          <h2 class="editable">Dipatuhi Adat, Diberkati Kasih</h2>
+          <p class="editable">Dengan penuh rasa syukur kami memperkenalkan kedua mempelai yang akan mengucap janji setia.</p>
+        </div>
+
+        <div class="dk-couple-grid">
+          <article class="dk-card dk-profile">
+            <div class="dk-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Dayak Kenyah" />
+            </div>
+            <p class="dk-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Rian Bilung, S.Hut.</h3>
+            <p class="editable">Putra pertama dari Bapak Dominggus Bilung & Ibu Martina Jok</p>
+            <p class="dk-profile-origin editable">Samarinda · Kalimantan Timur</p>
+          </article>
+
+          <article class="dk-card dk-profile">
+            <div class="dk-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Dayak Kenyah" />
+            </div>
+            <p class="dk-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Seline Lajang, S.Pd.</h3>
+            <p class="editable">Putri kedua dari Bapak Petrus Lajang & Ibu Veronica Uyang</p>
+            <p class="dk-profile-origin editable">Desa Budaya Pampang · Kalimantan Timur</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="dk-section is-alt">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Tata Upacara · Kalimantan Timur</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran dan doa restu Bapak/Ibu menjadi kehormatan mulia bagi rumpun keluarga kami.</p>
+        </div>
+
+        <div class="dk-events-grid">
+
+          <article class="dk-card dk-event-card">
+            <span class="dk-event-badge editable">Adat Kenyah</span>
+            <h3 class="editable">Prosesi Adat & Lamin Emas</h3>
+            <p class="dk-event-date editable">Jumat, 21 April 2028</p>
+            <p class="editable">14.00 – 17.30 WITA</p>
+            <p class="editable dk-muted">Rumah Lamin Adat, Desa Budaya Pampang</p>
+          </article>
+
+          <article class="dk-card dk-event-card">
+            <span class="dk-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="dk-event-date editable">Sabtu, 22 April 2028</p>
+            <p class="editable">09.00 – 11.00 WITA</p>
+            <p class="editable dk-muted">Gereja Katedral St. Maria Samarinda</p>
+          </article>
+
+          <article class="dk-card dk-event-card">
+            <span class="dk-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Agung Burung Enggang</h3>
+            <p class="dk-event-date editable">Sabtu, 22 April 2028</p>
+            <p class="editable">18.30 – 22.00 WITA</p>
+            <p class="editable dk-muted">Convention Hall Samarinda · Manik Kenyah / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="dk-section">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Lokasi Acara · Samarinda</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">Gereja Katedral St. Maria & Convention Hall Samarinda</p>
+        </div>
+
+        <div class="dk-card dk-map-card">
+          <div class="dk-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Dayak Kenyah Borneo"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-0.4948,117.1436&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="dk-map-address editable">Jl. Pahlawan No. 1, Dadi Mulya, Kec. Samarinda Ulu, Kota Samarinda, Kalimantan Timur 75123</p>
+          <a
+            class="dk-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-0.4948,117.1436"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="dk-section is-alt">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Bersemi di Tepi Sungai Mahakam</h2>
+          <p class="editable">Diukir sehalus kelawit dan dijaga seanggun sayap Burung Enggang Borneo.</p>
+        </div>
+
+        <div class="dk-timeline">
+
+          <article class="dk-card dk-story-item">
+            <div class="dk-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Festival Budaya Pampang</h3>
+              <p class="editable">Berkenalan saat menjaga stan kerajinan manik dan dokumentasi tari Burung Enggang.</p>
+            </div>
+          </article>
+
+          <article class="dk-card dk-story-item">
+            <div class="dk-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Musyawarah di Rumah Lamin</h3>
+              <p class="editable">Kedua keluarga besar bersatu dalam doa dan adat menyerahkan tanda kesungguhan.</p>
+            </div>
+          </article>
+
+          <article class="dk-card dk-story-item">
+            <div class="dk-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Satu Ikatan Borneo</h3>
+              <p class="editable">Menjalani kehidupan baru dalam perlindungan Tuhan dan doa para tetua adat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="dk-section">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Galeri · Pesona Kalimantan</p>
+          <h2 class="editable">Keagungan Dayak Kenyah</h2>
+          <p class="editable">Kayu ulin hangat dan detail emas kelawit yang memancarkan kewibawaan budaya Borneo.</p>
+        </div>
+
+        <div class="dk-gallery-grid">
+          <div class="dk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Nusantara" /></div>
+          <div class="dk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="dk-section is-alt">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah hadiah paling berharga. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="dk-gift-grid">
+
+          <article class="dk-gift-card">
+            <div class="dk-gift-seal" aria-hidden="true">RB</div>
+            <h3 class="editable">Bankaltimtara</h3>
+            <code class="editable" data-copy-target>0020 3319 8840 1</code>
+            <p class="editable dk-muted">a.n. Rian Bilung</p>
+            <button type="button" class="dk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="dk-gift-card">
+            <div class="dk-gift-seal" aria-hidden="true">SL</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7910 5521 4408</code>
+            <p class="editable dk-muted">a.n. Seline Lajang</p>
+            <button type="button" class="dk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="dk-section">
+      <div class="dk-inner dk-reveal">
+        <div class="dk-heading">
+          <p class="dk-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="dk-card dk-rsvp-wrap">
+          <div class="dk-rsvp-summary" id="dk-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="dk-rsvp-form" class="dk-rsvp-form" novalidate>
+            <div class="dk-field">
+              <label for="dk-guest-input">Nama Lengkap</label>
+              <input id="dk-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="dk-field-row">
+              <div class="dk-field">
+                <label for="dk-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="dk-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="dk-field">
+                <label for="dk-count-input">Jumlah Tamu</label>
+                <input id="dk-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="dk-field">
+              <label for="dk-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="dk-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="dk-btn-primary dk-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="dk-rsvp-list" class="dk-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="dk-section dk-footer is-alt">
+      <div class="dk-inner dk-reveal">
+        <p class="dk-footer-title editable">Terima Kasih · Tabea</p>
+        <p class="dk-footer-text editable">Dengan penuh rasa syukur kami mengucapkan terima kasih atas kehadiran serta doa restu Bapak/Ibu/Saudara/i.</p>
+        <a
+          class="dk-btn-primary"
+          href="https://wa.me/6281254007722?text=Salam%20hormat%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Rian%20%26%20Seline"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="dk-footer-names editable">Rian & Seline</strong>
+        <p class="dk-footer-families editable">Keluarga Besar Bilung & Keluarga Besar Lajang</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="dk-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Gema Sape Borneo">
+    <span class="dk-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="dk-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="dk-lightbox" class="dk-lightbox">
+    <button type="button" id="dk-lightbox-close" class="dk-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="dk-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="dk-toast" class="dk-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-05"></script>
+  <script src="editor.js?v=20261220-05"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

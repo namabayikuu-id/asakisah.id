@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a1b10" />
+  <title>Nias Omo Sebua Gold · Undangan Pernikahan Adat Nias</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-05" />
+</head>
+<body class="nh-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="nh-particles" class="nh-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/bali-saron.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="nh-cover" class="nh-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="nh-hangings" aria-hidden="true">
+      <div class="nh-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#eab949" stroke-width="2.2"/>
+      <polygon points="40,26 60,52 20,52" fill="#6a2819" stroke="#eab949" stroke-width="1.8"/>
+      <rect x="26" y="52" width="28" height="18" fill="#4a1b10" stroke="#eab949" stroke-width="1.6"/>
+      <circle cx="40" cy="84" r="9" fill="none" stroke="#fce09a" stroke-width="2"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#eab949" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#eab949" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#eab949" stroke-width="1.2"/>
+    </svg></div>
+      <div class="nh-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#eab949" stroke-width="2.2"/>
+      <polygon points="40,26 60,52 20,52" fill="#6a2819" stroke="#eab949" stroke-width="1.8"/>
+      <rect x="26" y="52" width="28" height="18" fill="#4a1b10" stroke="#eab949" stroke-width="1.6"/>
+      <circle cx="40" cy="84" r="9" fill="none" stroke="#fce09a" stroke-width="2"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#eab949" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#eab949" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#eab949" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+
+    <div class="nh-cover-card">
+      <div class="nh-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#eab949" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <polygon points="32,14 48,38 16,38" fill="rgba(234,185,73,0.18)" stroke="#fce09a" stroke-width="1.8"/>
+      <path d="M22 44C26 50 38 50 42 44" stroke="#eab949" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="32" cy="30" r="3" fill="#eab949"/>
+    </svg></div>
+      <p class="nh-cover-sub">Ya'ahowu · Ono Niha</p>
+      <p class="nh-cover-kicker">Upacara Pernikahan Adat Pulau Nias</p>
+      <h2 class="nh-cover-names">Kevin & Grace</h2>
+      <p class="nh-cover-date">Sabtu, 22 Juli 2028 · Gunungsitoli</p>
+      <div class="nh-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="nh-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="nh-section nh-hero">
+      <div class="nh-hangings" aria-hidden="true">
+        <div class="nh-hanging"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#eab949" stroke-width="2.2"/>
+      <polygon points="40,26 60,52 20,52" fill="#6a2819" stroke="#eab949" stroke-width="1.8"/>
+      <rect x="26" y="52" width="28" height="18" fill="#4a1b10" stroke="#eab949" stroke-width="1.6"/>
+      <circle cx="40" cy="84" r="9" fill="none" stroke="#fce09a" stroke-width="2"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#eab949" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#eab949" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#eab949" stroke-width="1.2"/>
+    </svg></div>
+        <div class="nh-hanging is-right"><svg viewBox="0 0 80 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="0" x2="40" y2="28" stroke="#eab949" stroke-width="2.2"/>
+      <polygon points="40,26 60,52 20,52" fill="#6a2819" stroke="#eab949" stroke-width="1.8"/>
+      <rect x="26" y="52" width="28" height="18" fill="#4a1b10" stroke="#eab949" stroke-width="1.6"/>
+      <circle cx="40" cy="84" r="9" fill="none" stroke="#fce09a" stroke-width="2"/>
+      <line x1="40" y1="94" x2="40" y2="128" stroke="#eab949" stroke-width="1.4"/>
+      <line x1="33" y1="108" x2="33" y2="124" stroke="#eab949" stroke-width="1.2"/>
+      <line x1="47" y1="108" x2="47" y2="124" stroke="#eab949" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+
+      <div class="nh-inner">
+        <div class="nh-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="18" y1="24" x2="80" y2="24" stroke="#eab949" stroke-width="1.4"/>
+      <line x1="160" y1="24" x2="222" y2="24" stroke="#eab949" stroke-width="1.4"/>
+      <polygon points="120,8 142,32 98,32" fill="rgba(234,185,73,0.2)" stroke="#fce09a" stroke-width="1.7"/>
+      <circle cx="120" cy="24" r="3.5" fill="#eab949"/>
+    </svg></div>
+        <div class="nh-hero-crest editable">Omo Sebua · Mahkota Emas · Fa’omasi</div>
+        <p class="nh-hero-eyebrow editable">Undangan Pernikahan Adat Ono Niha</p>
+        <h1 class="editable">Kevin & Grace</h1>
+        <p class="nh-hero-intro editable">Atas berkat Tuhan Yang Maha Kuasa serta keluhuran adat Ono Niha, kami mengundang Bapak/Ibu/Saudara/i menghadiri Ibadah Pemberkatan dan Resepsi Pernikahan kami.</p>
+        <p class="nh-hero-greet" id="nh-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="nh-hero-date editable">Sabtu, 22 Juli 2028 · Gunungsitoli</div>
+
+        <div class="nh-countdown" data-countdown-date="2028-07-22T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="nh-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="nh-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="nh-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="nh-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="nh-section is-alt">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-card nh-quote-box">
+          <p class="nh-quote-motif editable">Hasambua Zikhala, Hasambua Dödö</p>
+          <p class="nh-quote-text editable">“Sebab itu, di atas semuanya itu kenakanlah kasih, sebagai pengikat yang mempersatukan dan menyempurnakan kehidupan bersama.”</p>
+          <p class="nh-quote-source editable">Falsafah Fa’omasi Ono Niha · Kolose 3:14</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="nh-section">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Kedua Mempelai · Ono Niha</p>
+          <h2 class="editable">Bersatu dalam Kehormatan Adat</h2>
+          <p class="editable">Dengan penuh rasa syukur kami memperkenalkan putra-putri terkasih dari kedua keluarga besar.</p>
+        </div>
+
+        <div class="nh-couple-grid">
+          <article class="nh-card nh-profile">
+            <div class="nh-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Nias" />
+            </div>
+            <p class="nh-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Kevin Harefa, S.T.</h3>
+            <p class="editable">Putra pertama dari Bapak Talifao Harefa & Ibu Yulina Zendrato</p>
+            <p class="nh-profile-origin editable">Gunungsitoli · Pulau Nias</p>
+          </article>
+
+          <article class="nh-card nh-profile">
+            <div class="nh-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Nias" />
+            </div>
+            <p class="nh-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Grace Telaumbanua, S.Kep.</h3>
+            <p class="editable">Putri kedua dari Bapak Emanuel Telaumbanua & Ibu Rosma Zebua</p>
+            <p class="nh-profile-origin editable">Teluk Dalam · Nias Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="nh-section is-alt">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Tata Upacara · Pulau Nias</p>
+          <h2 class="editable">Rangkaian Hari Bahagia</h2>
+          <p class="editable">Kehadiran serta doa restu Bapak/Ibu adalah kemuliaan dan sukacita bagi keluarga kami.</p>
+        </div>
+
+        <div class="nh-events-grid">
+
+          <article class="nh-card nh-event-card">
+            <span class="nh-event-badge editable">Adat Nias</span>
+            <h3 class="editable">Prosesi Fangowalu & Bowo</h3>
+            <p class="nh-event-date editable">Jumat, 21 Juli 2028</p>
+            <p class="editable">14.00 – 17.30 WIB</p>
+            <p class="editable nh-muted">Omo Sebua, Desa Bawömataluo</p>
+          </article>
+
+          <article class="nh-card nh-event-card">
+            <span class="nh-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Ibadah Pemberkatan Nikah</h3>
+            <p class="nh-event-date editable">Sabtu, 22 Juli 2028</p>
+            <p class="editable">09.00 – 11.00 WIB</p>
+            <p class="editable nh-muted">BNKP Jemaat Kota Gunungsitoli</p>
+          </article>
+
+          <article class="nh-card nh-event-card">
+            <span class="nh-event-badge editable">Resepsi</span>
+            <h3 class="editable">Resepsi Agung Omo Sebua</h3>
+            <p class="nh-event-date editable">Sabtu, 22 Juli 2028</p>
+            <p class="editable">18.30 – 22.00 WIB</p>
+            <p class="editable nh-muted">Gedung Howu-Howu Gunungsitoli · Adat Nias / Formal</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="nh-section">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Lokasi Acara · Gunungsitoli</p>
+          <h2 class="editable">Peta & Petunjuk Arah</h2>
+          <p class="editable">BNKP Kota Gunungsitoli & Gedung Howu-Howu</p>
+        </div>
+
+        <div class="nh-card nh-map-card">
+          <div class="nh-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Nias Omo Sebua Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=1.2846,97.6194&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="nh-map-address editable">Jl. Diponegoro No. 45, Pasar Gunungsitoli, Kec. Gunungsitoli, Kota Gunungsitoli, Sumatra Utara 22811</p>
+          <a
+            class="nh-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=1.2846,97.6194"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="nh-section is-alt">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Kisah Kasih</p>
+          <h2 class="editable">Berawal dari Nias Selatan hingga Gunungsitoli</h2>
+          <p class="editable">Kokoh laksana tiang Omo Sebua yang teguh berdiri di atas segala musim.</p>
+        </div>
+
+        <div class="nh-timeline">
+
+          <article class="nh-card nh-story-item">
+            <div class="nh-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Senja di Pantai Sorake</h3>
+              <p class="editable">Pertama kali berkenalan dalam kegiatan bakti sosial kesehatan di wilayah Teluk Dalam.</p>
+            </div>
+          </article>
+
+          <article class="nh-card nh-story-item">
+            <div class="nh-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Musyawarah Keluarga & Bowo</h3>
+              <p class="editable">Kedua keluarga besar duduk bersama di rumah adat menyatukan doa dan janji pernikahan.</p>
+            </div>
+          </article>
+
+          <article class="nh-card nh-story-item">
+            <div class="nh-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Ibadah & Resepsi Agung</h3>
+              <p class="editable">Memulai lembaran baru penuh damai dalam berkat Tuhan dan restu para tetua Ono Niha.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="nh-section">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Galeri · Pesona Pulau Nias</p>
+          <h2 class="editable">Kemegahan Omo Sebua Gold</h2>
+          <p class="editable">Harmoni merah, kuning emas, dan kayu mahoni khas warisan agung Kepulauan Nias.</p>
+        </div>
+
+        <div class="nh-gallery-grid">
+          <div class="nh-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Adat Nusantara" /></div>
+          <div class="nh-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Hangat Dekorasi Pernikahan" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="nh-section is-alt">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Tanda Kasih · Digital Gift</p>
+          <h2 class="editable">Doa Restu & Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu adalah sukacita terbesar kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="nh-gift-grid">
+
+          <article class="nh-gift-card">
+            <div class="nh-gift-seal" aria-hidden="true">KH</div>
+            <h3 class="editable">Bank Sumut</h3>
+            <code class="editable" data-copy-target>3100 2055 9912 4</code>
+            <p class="editable nh-muted">a.n. Kevin Harefa</p>
+            <button type="button" class="nh-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+
+          <article class="nh-gift-card">
+            <div class="nh-gift-seal" aria-hidden="true">GT</div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0412 0108 6621 509</code>
+            <p class="editable nh-muted">a.n. Grace Telaumbanua</p>
+            <button type="button" class="nh-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="nh-section">
+      <div class="nh-inner nh-reveal">
+        <div class="nh-heading">
+          <p class="nh-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="nh-card nh-rsvp-wrap">
+          <div class="nh-rsvp-summary" id="nh-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="nh-rsvp-form" class="nh-rsvp-form" novalidate>
+            <div class="nh-field">
+              <label for="nh-guest-input">Nama Lengkap</label>
+              <input id="nh-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="nh-field-row">
+              <div class="nh-field">
+                <label for="nh-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="nh-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="nh-field">
+                <label for="nh-count-input">Jumlah Tamu</label>
+                <input id="nh-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="nh-field">
+              <label for="nh-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="nh-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="nh-btn-primary nh-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="nh-rsvp-list" class="nh-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="nh-section nh-footer is-alt">
+      <div class="nh-inner nh-reveal">
+        <p class="nh-footer-title editable">Saohagölö · Ya'ahowu</p>
+        <p class="nh-footer-text editable">Dengan penuh kerendahan hati kami mengucapkan terima kasih atas kehadiran dan doa restu Bapak/Ibu/Saudara/i.</p>
+        <a
+          class="nh-btn-primary"
+          href="https://wa.me/6281264003388?text=Ya'ahowu%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20Pernikahan%20Kevin%20%26%20Grace"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="nh-footer-names editable">Kevin & Grace</strong>
+        <p class="nh-footer-families editable">Keluarga Besar Harefa & Keluarga Besar Telaumbanua</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="nh-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Gema Tradisi Ono Niha">
+    <span class="nh-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="nh-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="nh-lightbox" class="nh-lightbox">
+    <button type="button" id="nh-lightbox-close" class="nh-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="nh-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="nh-toast" class="nh-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-05"></script>
+  <script src="editor.js?v=20261220-05"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
