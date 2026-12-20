@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-20T07:09:21.629Z",
+  "assets": {
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Gatsby Art Deco Gold\" (Bingkai kipas Art Deco 1920-an, garis simetris emas berkilau), palette #121722 with #e8c15d gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Gatsby Art Deco Gold\" (Bingkai kipas Art Deco 1920-an, garis simetris emas berkilau), palette #121722 with #e8c15d gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Gatsby Art Deco Gold\" (Bingkai kipas Art Deco 1920-an, garis simetris emas berkilau), couple standing gracefully in an ornate heritage venue with palette #121722 and #e8c15d, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Gatsby Art Deco Gold\" featuring authentic Bingkai kipas Art Deco 1920-an, garis simetris emas berkilau, decor details in #121722 and #e8c15d tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    },
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Gatsby Art Deco Gold\" (Luxury Indonesian heritage theme). Featuring authentic Bingkai kipas Art Deco 1920-an, garis simetris emas berkilau, rich color harmony of #121722 and warm #e8c15d gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": null
+    }
+  }
+}

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#921224" />
+  <meta name="description" content="Undangan pernikahan Tionghoa floral nan mewah bernuansa merah imperial (#921224) dan emas sampanye (#f7d996) dengan motif bunga peony mekar, kisi jendela Tiongkok, kelopak jatuh, peta lokasi, RSVP, dan amplop digital." />
+  <title>Peony Blossom Imlek · Undangan Pernikahan Sangjit &amp; Tea Ceremony</title>
+  <link rel="stylesheet" href="styles.css?v=20261220-10" />
+</head>
+<body class="pb-locked" data-theme-mode="dark">
+  <!-- Floating Cultural Particles -->
+  <div id="pb-particles" class="pb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/mandarin-guzheng.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="pb-cover" class="pb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="pb-hangings" aria-hidden="true">
+      <div class="pb-hanging"><svg viewBox="0 0 76 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="26" stroke="#f7d996" stroke-width="1.8"/>
+      <rect x="28" y="26" width="20" height="6" rx="2" fill="#f7d996"/>
+      <ellipse cx="38" cy="56" rx="20" ry="26" fill="#b31a2f" stroke="#f7d996" stroke-width="1.6"/>
+      <ellipse cx="38" cy="56" rx="10" ry="26" fill="none" stroke="rgba(247,217,150,0.55)" stroke-width="1"/>
+      <circle cx="38" cy="56" r="6" fill="rgba(255,232,175,0.45)"/>
+      <rect x="28" y="80" width="20" height="6" rx="2" fill="#f7d996"/>
+      <line x1="38" y1="86" x2="38" y2="122" stroke="#f7d996" stroke-width="1.8"/>
+      <line x1="33" y1="122" x2="29" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="38" y1="122" x2="38" y2="154" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="43" y1="122" x2="47" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+    </svg></div>
+      <div class="pb-hanging is-right"><svg viewBox="0 0 76 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="26" stroke="#f7d996" stroke-width="1.8"/>
+      <rect x="28" y="26" width="20" height="6" rx="2" fill="#f7d996"/>
+      <ellipse cx="38" cy="56" rx="20" ry="26" fill="#b31a2f" stroke="#f7d996" stroke-width="1.6"/>
+      <ellipse cx="38" cy="56" rx="10" ry="26" fill="none" stroke="rgba(247,217,150,0.55)" stroke-width="1"/>
+      <circle cx="38" cy="56" r="6" fill="rgba(255,232,175,0.45)"/>
+      <rect x="28" y="80" width="20" height="6" rx="2" fill="#f7d996"/>
+      <line x1="38" y1="86" x2="38" y2="122" stroke="#f7d996" stroke-width="1.8"/>
+      <line x1="33" y1="122" x2="29" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="38" y1="122" x2="38" y2="154" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="43" y1="122" x2="47" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+    </svg></div>
+    </div>
+    <div class="pb-cover-card">
+      <div class="pb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#f7d996" stroke-width="1.5"/>
+      <circle cx="32" cy="32" r="18" stroke="rgba(247,217,150,0.5)" stroke-width="1"/>
+      <circle cx="32" cy="24" r="7" fill="rgba(255,214,222,0.28)" stroke="#f7d996" stroke-width="1.2"/>
+      <circle cx="24" cy="31" r="7" fill="rgba(255,214,222,0.28)" stroke="#f7d996" stroke-width="1.2"/>
+      <circle cx="40" cy="31" r="7" fill="rgba(255,214,222,0.28)" stroke="#f7d996" stroke-width="1.2"/>
+      <circle cx="27" cy="39" r="7" fill="rgba(255,214,222,0.28)" stroke="#f7d996" stroke-width="1.2"/>
+      <circle cx="37" cy="39" r="7" fill="rgba(255,214,222,0.28)" stroke="#f7d996" stroke-width="1.2"/>
+      <circle cx="32" cy="32" r="4.5" fill="#f7d996"/>
+    </svg></div>
+      <p class="pb-cover-sub">百年好合 · 永結同心</p>
+      <p class="pb-cover-kicker">The Double Happiness · Peony Blossom Imlek</p>
+      <h2 class="pb-cover-names">Kevin Tanoto &amp; Evelyn Wijaya</h2>
+      <p class="pb-cover-date">Minggu, 19 Agustus 2029 · Jakarta Barat</p>
+      <div class="pb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="pb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="pb-section pb-hero">
+      <div class="pb-hangings" aria-hidden="true">
+        <div class="pb-hanging"><svg viewBox="0 0 76 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="26" stroke="#f7d996" stroke-width="1.8"/>
+      <rect x="28" y="26" width="20" height="6" rx="2" fill="#f7d996"/>
+      <ellipse cx="38" cy="56" rx="20" ry="26" fill="#b31a2f" stroke="#f7d996" stroke-width="1.6"/>
+      <ellipse cx="38" cy="56" rx="10" ry="26" fill="none" stroke="rgba(247,217,150,0.55)" stroke-width="1"/>
+      <circle cx="38" cy="56" r="6" fill="rgba(255,232,175,0.45)"/>
+      <rect x="28" y="80" width="20" height="6" rx="2" fill="#f7d996"/>
+      <line x1="38" y1="86" x2="38" y2="122" stroke="#f7d996" stroke-width="1.8"/>
+      <line x1="33" y1="122" x2="29" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="38" y1="122" x2="38" y2="154" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="43" y1="122" x2="47" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+    </svg></div>
+        <div class="pb-hanging is-right"><svg viewBox="0 0 76 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="38" y1="0" x2="38" y2="26" stroke="#f7d996" stroke-width="1.8"/>
+      <rect x="28" y="26" width="20" height="6" rx="2" fill="#f7d996"/>
+      <ellipse cx="38" cy="56" rx="20" ry="26" fill="#b31a2f" stroke="#f7d996" stroke-width="1.6"/>
+      <ellipse cx="38" cy="56" rx="10" ry="26" fill="none" stroke="rgba(247,217,150,0.55)" stroke-width="1"/>
+      <circle cx="38" cy="56" r="6" fill="rgba(255,232,175,0.45)"/>
+      <rect x="28" y="80" width="20" height="6" rx="2" fill="#f7d996"/>
+      <line x1="38" y1="86" x2="38" y2="122" stroke="#f7d996" stroke-width="1.8"/>
+      <line x1="33" y1="122" x2="29" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="38" y1="122" x2="38" y2="154" stroke="#f7d996" stroke-width="1.3"/>
+      <line x1="43" y1="122" x2="47" y2="150" stroke="#f7d996" stroke-width="1.3"/>
+    </svg></div>
+      </div>
+      <div class="pb-inner pb-hero-panel">
+        <div class="pb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 21H78M162 21H222" stroke="#f7d996" stroke-width="1.3"/>
+      <rect x="84" y="15" width="12" height="12" stroke="#f7d996" stroke-width="1.1"/>
+      <rect x="144" y="15" width="12" height="12" stroke="#f7d996" stroke-width="1.1"/>
+      <circle cx="120" cy="21" r="10" fill="rgba(255,214,222,0.22)" stroke="#f7d996" stroke-width="1.4"/>
+      <circle cx="120" cy="21" r="4" fill="#f7d996"/>
+    </svg></div>
+        <div class="pb-hero-crest editable">Bunga Peony Mekar · Kisi Jendela Tiongkok · Lentera Emas</div>
+        <p class="pb-hero-eyebrow editable">Undangan Pernikahan &amp; Tea Ceremony</p>
+        <h1 class="editable">Kevin Tanoto &amp; Evelyn Wijaya</h1>
+        <p class="pb-hero-intro editable">Dengan penuh kebahagiaan dan restu orang tua, kami mengundang Bapak/Ibu/Saudara/i beserta keluarga untuk merayakan hari bahagia kami dalam nuansa bunga peony nan makmur.</p>
+        <p class="pb-hero-greet" id="pb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="pb-hero-date editable">Minggu, 19 Agustus 2029 · Jakarta Barat</div>
+
+        <div class="pb-countdown" data-countdown-date="2029-08-19T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+          <div class="pb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="pb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="pb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="pb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="pb-section is-alt">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-card pb-quote-box">
+          <p class="pb-quote-motif editable">花好月圓 · Bunga Mekar &amp; Purnama Penuh</p>
+          
+          <p class="pb-quote-text editable">“Bagaikan bunga peony yang mekar membawa berkah kemakmuran, semoga cinta kami senantiasa hangat, harmonis, dan bertumbuh bersama sepanjang musim.”</p>
+          <p class="pb-quote-source editable">Pepatah Klasik · Kebahagiaan Abadi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI SECTION -->
+    <section id="mempelai" class="pb-section">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Kedua Mempelai · 佳偶天成</p>
+          <h2 class="editable">Menyatukan Dua Keluarga</h2>
+          <p class="editable">Atas doa restu kedua orang tua dan leluhur, kami dengan sukacita memperkenalkan kedua mempelai.</p>
+        </div>
+
+        <div class="pb-couple-grid">
+          <article class="pb-card pb-profile">
+            <div class="pb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Foto Mempelai Pria Peony Blossom Imlek" />
+            </div>
+            <p class="pb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Kevin Hendra Tanoto, B.Com.</h3>
+            <p class="editable">Putra dari Bapak Hendra Tanoto &amp; Ibu Liana Susanto</p>
+            <p class="pb-profile-origin editable">Pluit · Jakarta Utara</p>
+          </article>
+
+          <article class="pb-card pb-profile">
+            <div class="pb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Peony Blossom Imlek" />
+            </div>
+            <p class="pb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Evelyn Priscilla Wijaya, S.Ds.</h3>
+            <p class="editable">Putri dari Bapak Budiarto Wijaya &amp; Ibu Fenny Hartini</p>
+            <p class="pb-profile-origin editable">Puri Indah · Jakarta Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="pb-section is-alt">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Rangkaian Perayaan · Imperial Pavilion</p>
+          <h2 class="editable">Tea Ceremony &amp; Wedding Banquet</h2>
+          <p class="editable">Busana bernuansa merah marun, champagne gold, atau krem elegan akan memperindah momen kebersamaan.</p>
+        </div>
+
+        <div class="pb-events-grid">
+          <article class="pb-card pb-event-card">
+            <span class="pb-event-badge editable">Pai Teh</span>
+            <h3 class="editable">Traditional Tea Ceremony</h3>
+            <p class="pb-event-date editable">Minggu, 19 Agustus 2029</p>
+            <p class="editable">09.00 – 11.00 WIB</p>
+            <p class="editable pb-muted">Jade Suite, Hotel Mulia Senayan</p>
+          </article>
+          <article class="pb-card pb-event-card">
+            <span class="pb-event-badge editable">Pemberkatan</span>
+            <h3 class="editable">Holy Matrimony Vows</h3>
+            <p class="pb-event-date editable">Minggu, 19 Agustus 2029</p>
+            <p class="editable">12.30 – 14.00 WIB</p>
+            <p class="editable pb-muted">Grand Conservatory, Jakarta Pusat</p>
+          </article>
+          <article class="pb-card pb-event-card">
+            <span class="pb-event-badge editable">Resepsi Malam</span>
+            <h3 class="editable">Peony Imperial Dinner Banquet</h3>
+            <p class="pb-event-date editable">Minggu, 19 Agustus 2029</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable pb-muted">Grand Ballroom, Central Park Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="pb-section">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Lokasi Acara · Jakarta Barat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Arah</h2>
+          <p class="editable">Pullman Central Park Grand Ballroom</p>
+        </div>
+
+        <div class="pb-card pb-map-card">
+          <div class="pb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Peony Blossom Imlek"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1774,106.7907&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="pb-map-address editable">Podomoro City, Jl. Letjen S. Parman Kav. 28, Tanjung Duren Selatan, Jakarta Barat 11470</p>
+          <a
+            class="pb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1774,106.7907"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA SECTION -->
+    <section id="kisah" class="pb-section is-alt">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Kisah Cinta</p>
+          <h2 class="editable">Mekarnya Cinta di Musim Semi</h2>
+          <p class="editable">Dari pertemuan singkat saat jamuan keluarga Imlek hingga janji setia yang dipersatukan dalam doa.</p>
+        </div>
+
+        <div class="pb-timeline">
+          <article class="pb-card pb-story-item">
+            <div class="pb-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Perayaan Imlek Pertama</h3>
+              <p class="editable">Satu meja makan bundar mempertemukan dua insan lewat obrolan ringan soal teh oolong dan seni ilustrasi.</p>
+            </div>
+          </article>
+          <article class="pb-card pb-story-item">
+            <div class="pb-story-year editable">2028</div>
+            <div>
+              <h3 class="editable">Prosesi Sangjit Hangat</h3>
+              <p class="editable">Antaran merah keemasan dan senyum bahagia kedua keluarga menjadi penanda babak baru yang penuh berkah.</p>
+            </div>
+          </article>
+          <article class="pb-card pb-story-item">
+            <div class="pb-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Peony Blossom Celebration</h3>
+              <p class="editable">Merayakan ikatan suci dalam cahaya lentera merah dan taburan kelopak bunga peony.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="pb-section">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Galeri · Imperial Romance</p>
+          <h2 class="editable">Momen Kevin &amp; Evelyn</h2>
+          <p class="editable">Potret keanggunan tradisi berpadu romantisme modern dalam balutan merah dan emas.</p>
+        </div>
+
+        <div class="pb-gallery-grid">
+          <div class="pb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Peony Blossom Imlek" /></div>
+          <div class="pb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Pernikahan Peony Blossom Imlek" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="pb-section is-alt">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Tanda Kasih · Amplop Digital</p>
+          <h2 class="editable">Doa Restu &amp; Tanda Kasih</h2>
+          <p class="editable">Doa restu Bapak/Ibu/Saudara/i adalah anugerah terbesar bagi kami. Tanda kasih digital dapat dikirimkan melalui:</p>
+        </div>
+
+        <div class="pb-gift-grid">
+          <article class="pb-gift-card">
+            <div class="pb-gift-seal" aria-hidden="true">KT</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4810 2298 6615</code>
+            <p class="editable pb-muted">a.n. Kevin Hendra Tanoto</p>
+            <button type="button" class="pb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="pb-gift-card">
+            <div class="pb-gift-seal" aria-hidden="true">EW</div>
+            <h3 class="editable">Bank OCBC</h3>
+            <code class="editable" data-copy-target>0298 1104 7723</code>
+            <p class="editable pb-muted">a.n. Evelyn Priscilla Wijaya</p>
+            <button type="button" class="pb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="pb-section">
+      <div class="pb-inner pb-reveal">
+        <div class="pb-heading">
+          <p class="pb-eyebrow editable">Buku Tamu &amp; Konfirmasi</p>
+          <h2 class="editable">Ucapan &amp; Doa Restu</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="pb-card pb-rsvp-wrap">
+          <div class="pb-rsvp-summary" id="pb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="pb-rsvp-form" class="pb-rsvp-form" novalidate>
+            <div class="pb-field">
+              <label for="pb-guest-input">Nama Lengkap</label>
+              <input id="pb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="pb-field-row">
+              <div class="pb-field">
+                <label for="pb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="pb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="pb-field">
+                <label for="pb-count-input">Jumlah Tamu</label>
+                <input id="pb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="pb-field">
+              <label for="pb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="pb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="pb-btn-primary pb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="pb-rsvp-list" class="pb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="pb-section pb-footer is-alt">
+      <div class="pb-inner pb-reveal">
+        <p class="pb-footer-title editable">永結同心 · Terima Kasih</p>
+        <p class="pb-footer-text editable">Doa restu dan kehadiran Bapak/Ibu/Saudara/i merupakan berkah yang tak ternilai bagi perjalanan baru kami.</p>
+        <a
+          class="pb-btn-primary"
+          href="https://wa.me/6281192004455?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20Pernikahan%20Kevin%20%26%20Evelyn"
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="pb-footer-names editable">Kevin Tanoto &amp; Evelyn Wijaya</strong>
+        <p class="pb-footer-families editable">Keluarga Besar Hendra Tanoto &amp; Keluarga Besar Budiarto Wijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="pb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Guzheng Peony Imperial">
+    <span class="pb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="pb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pb-lightbox" class="pb-lightbox">
+    <button type="button" id="pb-lightbox-close" class="pb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pb-toast" class="pb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261220-10"></script>
+  <script src="editor.js?v=20261220-10"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
