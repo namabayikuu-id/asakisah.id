@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-21T08:10:16.363Z",
-  "total": 213,
+  "generated_at": "2026-12-21T08:34:49.407Z",
+  "total": 214,
   "categories": [
     {
       "category": "Tradisional",
@@ -16,7 +16,7 @@
     },
     {
       "category": "Modern",
-      "count": 23
+      "count": 24
     },
     {
       "category": "Islami",
@@ -142,7 +142,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-andalusia/assets/thumb.jpg",
-      "updated_at": "2026-12-21T08:06:13.426Z"
+      "updated_at": "2026-12-21T08:11:15.730Z"
     },
     {
       "template_key": "BABEL-CUAL",
@@ -430,7 +430,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/thumb.jpg",
-      "updated_at": "2026-12-21T08:08:55.234Z"
+      "updated_at": "2026-12-21T08:11:15.733Z"
     },
     {
       "template_key": "BIRTHDAY-MILESTONE-GOLD",
@@ -446,7 +446,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/thumb.jpg",
-      "updated_at": "2026-12-21T08:10:00.918Z"
+      "updated_at": "2026-12-21T08:11:15.738Z"
     },
     {
       "template_key": "BOTANICAL-EUCALYPTUS",
@@ -1854,7 +1854,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/thumb.jpg",
-      "updated_at": "2026-12-21T08:07:43.042Z"
+      "updated_at": "2026-12-21T08:11:15.742Z"
     },
     {
       "template_key": "LAMARAN-SAGE-GOLD",
@@ -1870,7 +1870,7 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/thumb.jpg",
-      "updated_at": "2026-12-21T08:06:37.354Z"
+      "updated_at": "2026-12-21T08:11:15.747Z"
     },
     {
       "template_key": "LAMPUNG-PEPADUN-IVORY",
@@ -3342,7 +3342,23 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/thumb.jpg",
-      "updated_at": "2026-12-21T08:08:30.286Z"
+      "updated_at": "2026-12-21T08:11:15.752Z"
+    },
+    {
+      "template_key": "SYUKURAN-KELUARGA-ROYAL",
+      "slug": "syukuran-keluarga-royal",
+      "name": "Syukuran & Gala Keluarga",
+      "category": "Modern",
+      "description": "Undangan formal hangat untuk syukuran, halal bihalal, atau gala keluarga bernuansa biru royal navy (#1f364d) dan emas champagne (#e4c373) dengan bingkai lengkung klasik, kilau hangat lampu gantung, serta tipografi Cormorant Garamond + Plus Jakarta Sans.",
+      "primary_color": "#1f364d",
+      "accent_color": "#e4c373",
+      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
+      "base_price": 160000,
+      "status": "published",
+      "is_featured": false,
+      "has_files": true,
+      "thumbnail_url": "templates/syukuran-keluarga-royal/assets/thumb.jpg",
+      "updated_at": "2026-12-21T08:34:06.338Z"
     },
     {
       "template_key": "TEAPAI-CRIMSON-SILK",

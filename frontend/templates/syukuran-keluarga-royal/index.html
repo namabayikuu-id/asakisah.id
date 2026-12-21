@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f364d" />
+  <meta name="description" content="Undangan Syukuran & Gala Keluarga bernuansa formal hangat biru royal navy dan emas untuk acara syukuran, halal bihalal, reuni, atau jamuan keluarga besar." />
+  <title>Syukuran &amp; Gala Keluarga · Keluarga Besar Prawira</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-34" />
+</head>
+<body class="skr-locked" data-theme-mode="dark">
+  <div id="skr-particles" class="skr-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="skr-cover" class="skr-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="skr-cover-card">
+      <div class="skr-crest" aria-hidden="true">
+        <svg viewBox="0 0 96 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 28 H32" stroke="#e4c373" stroke-width="1"/>
+          <path d="M64 28 H84" stroke="#e4c373" stroke-width="1"/>
+          <path d="M34 38 V24 C34 15 41 10 48 10 C55 10 62 15 62 24 V38 Z" fill="rgba(228,195,115,0.12)" stroke="#e4c373" stroke-width="1.3"/>
+          <path d="M40 36 V25 C40 19.5 43.5 16 48 16 C52.5 16 56 19.5 56 25 V36" stroke="#e4c373" stroke-width="0.9" opacity="0.75"/>
+          <circle cx="48" cy="25" r="3" fill="#e4c373"/>
+        </svg>
+      </div>
+      <p class="skr-cover-eyebrow">Undangan Silaturahmi &amp; Syukuran</p>
+      <h2 class="skr-cover-names">Gala Keluarga Prawira</h2>
+      <p class="skr-cover-date">Sabtu, 08 Februari 2031 · Dharmawangsa, Jakarta</p>
+      <div class="skr-guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="skr-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="skr-section skr-hero">
+      <div class="skr-hero-glow" aria-hidden="true"></div>
+      <div class="skr-inner skr-hero-card">
+        <span class="skr-pill editable">Royal Navy &amp; Gold · Family Gala</span>
+        <p class="skr-eyebrow editable">Tasyakuran, Halal Bihalal &amp; Jamuan Hangat</p>
+        <h1 class="editable">Syukuran &amp; Gala Keluarga Besar</h1>
+        <p class="skr-hero-lead editable">Dengan penuh rasa syukur atas segala limpahan rahmat dan kebersamaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam malam syukuran dan silaturahmi hangat keluarga besar kami.</p>
+        <p class="skr-hero-greet">Merupakan kehormatan menyambut <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="skr-hero-date editable">Sabtu, 08 Februari 2031 · Nusantara Grand Hall</div>
+
+        <div class="skr-countdown" data-countdown-date="2031-02-08T18:00:00+07:00" aria-label="Hitung mundur Syukuran dan Gala Keluarga">
+          <div class="skr-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="skr-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="skr-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="skr-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SAMBUTAN -->
+    <section id="ayat" class="skr-section is-navy-alt">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-card skr-quote-card">
+          <span class="skr-gold-line" aria-hidden="true"></span>
+          <p class="skr-quote-kicker editable">Makna Kebersamaan</p>
+          <p class="skr-quote-text editable">“Silaturahmi yang hangat melapangkan rezeki, memanjangkan keberkahan usia, serta menguatkan tali kasih lintas generasi dalam naungan rasa syukur.”</p>
+          <p class="skr-quote-ref editable">Keluarga Besar H. Pradipta Prawira · Jakarta</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TUAN RUMAH -->
+    <section id="mempelai" class="skr-section">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Tuan Rumah</p>
+          <h2 class="editable">Penyelenggara Acara</h2>
+          <p class="editable">Menyambut kehadiran seluruh keluarga besar, sahabat, dan kolega dalam satu meja penuh syukur.</p>
+        </div>
+        <div class="skr-couple-grid">
+          <article class="skr-card skr-person">
+            <div class="skr-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Tuan Rumah Pria Syukuran & Gala Keluarga" loading="lazy" decoding="async" />
+            </div>
+            <p class="skr-role editable">Kepala Keluarga</p>
+            <h3 class="editable">Ir. H. Pradipta Prawira</h3>
+            <p class="editable">Beserta seluruh putra-putri dan keluarga besar Prawira</p>
+            <p class="skr-origin editable">Dharmawangsa · Jakarta Selatan</p>
+          </article>
+          <article class="skr-card skr-person">
+            <div class="skr-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Tuan Rumah Wanita Syukuran & Gala Keluarga" loading="lazy" decoding="async" />
+            </div>
+            <p class="skr-role editable">Ibu Rumah Tangga &amp; Host</p>
+            <h3 class="editable">Hj. Sekar Ayu Prawira</h3>
+            <p class="editable">Ketua Panitia Silaturahmi &amp; Syukuran Tahunan Keluarga</p>
+            <p class="skr-origin editable">Kebayoran Baru · Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="skr-section is-navy-alt">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Susunan Acara</p>
+          <h2 class="editable">Doa Syukur &amp; Gala Dinner</h2>
+          <p class="editable">Busana rapi formal / batik elegan bernuansa biru navy, champagne gold, atau putih gading.</p>
+        </div>
+        <div class="skr-events-grid">
+          <article class="skr-card skr-event">
+            <span class="skr-tag editable">Sesi Pembuka</span>
+            <h3 class="editable">Tasyakuran &amp; Doa Bersama</h3>
+            <p class="skr-event-date editable">Sabtu, 08 Februari 2031</p>
+            <p class="editable">18.00 – 19.30 WIB</p>
+            <p class="skr-muted editable">Ruang Anggrek · Nusantara Grand Hall</p>
+          </article>
+          <article class="skr-card skr-event">
+            <span class="skr-tag editable">Gala Malam</span>
+            <h3 class="editable">Ramah Tamah &amp; Jamuan Makan</h3>
+            <p class="skr-event-date editable">Sabtu, 08 Februari 2031</p>
+            <p class="editable">19.30 – 22.00 WIB</p>
+            <p class="skr-muted editable">Ballroom Utama · Nusantara Grand Hall</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="skr-section">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Lokasi Acara</p>
+          <h2 class="editable">Nusantara Grand Hall</h2>
+          <p class="editable">Jl. Brawijaya Raya No. 26, Dharmawangsa, Jakarta Selatan</p>
+        </div>
+        <div class="skr-card skr-map-card">
+          <div class="skr-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Syukuran & Gala Keluarga"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2535,106.8038&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="skr-map-address editable">Jl. Brawijaya Raya No. 26, Pulo, Kec. Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a class="skr-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2535,106.8038" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RANGKAIAN MOMEN -->
+    <section id="kisah" class="skr-section is-navy-alt">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Agenda Hangat</p>
+          <h2 class="editable">Sorotan Malam Kebersamaan</h2>
+          <p class="editable">Momen-momen istimewa yang disiapkan untuk mempererat kehangatan seluruh tamu.</p>
+        </div>
+        <div class="skr-story-grid">
+          <article class="skr-card skr-story-card">
+            <span class="skr-story-year editable">18.00 WIB</span>
+            <h3 class="editable">Penyambutan &amp; Foto Keluarga</h3>
+            <p class="editable">Registrasi tamu, jamuan teh hangat, dan sesi potret bersama seluruh generasi keluarga.</p>
+          </article>
+          <article class="skr-card skr-story-card">
+            <span class="skr-story-year editable">19.00 WIB</span>
+            <h3 class="editable">Sambutan &amp; Tausiyah Syukur</h3>
+            <p class="editable">Untaian doa bersama, pemotongan tumpeng syukur, serta berbagi kisah penuh inspirasi.</p>
+          </article>
+          <article class="skr-card skr-story-card">
+            <span class="skr-story-year editable">20.00 WIB</span>
+            <h3 class="editable">Gala Dinner &amp; Akustik</h3>
+            <p class="editable">Menikmati sajian khas Nusantara ditemani alunan musik akustik hangat dan pembagian cenderamata.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="skr-section">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Dokumentasi</p>
+          <h2 class="editable">Galeri Kebersamaan</h2>
+          <p class="editable">Ketuk foto untuk membuka pratinjau ukuran penuh.</p>
+        </div>
+        <div class="skr-gallery-grid">
+          <div class="skr-card skr-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Syukuran & Gala Keluarga 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="skr-card skr-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Syukuran & Gala Keluarga 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH / KAS SOSIAL -->
+    <section id="angpao" class="skr-section is-navy-alt">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Tanda Kasih &amp; Santunan</p>
+          <h2 class="editable">Partisipasi &amp; Donasi Sosial</h2>
+          <p class="editable">Kehadiran dan doa Bapak/Ibu adalah kehormatan utama. Bagi yang ingin berpartisipasi pada program santunan keluarga:</p>
+        </div>
+        <div class="skr-gift-grid">
+          <article class="skr-card skr-gift-card">
+            <div class="skr-gift-monogram" aria-hidden="true">PP</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1260 0081 4402 5</code>
+            <p class="skr-muted editable">a.n. Pradipta Prawira</p>
+            <button type="button" class="skr-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="skr-card skr-gift-card">
+            <div class="skr-gift-monogram" aria-hidden="true">SA</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5012 9903 7741</code>
+            <p class="skr-muted editable">a.n. Sekar Ayu Prawira</p>
+            <button type="button" class="skr-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="skr-section">
+      <div class="skr-inner skr-reveal">
+        <div class="skr-heading">
+          <p class="skr-eyebrow editable">Buku Tamu &amp; RSVP</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi jumlah anggota keluarga yang hadir agar kami dapat menyiapkan meja terbaik.</p>
+        </div>
+        <div class="skr-card skr-rsvp-card">
+          <div class="skr-rsvp-summary" id="skr-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="skr-rsvp-form" class="skr-rsvp-form" novalidate>
+            <div class="skr-field">
+              <label for="skr-guest-input">Nama Lengkap / Perwakilan Keluarga</label>
+              <input id="skr-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="skr-field-row">
+              <div class="skr-field">
+                <label for="skr-attendance-input">Kehadiran</label>
+                <select id="skr-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="skr-field">
+                <label for="skr-count-input">Jumlah Tamu</label>
+                <input id="skr-count-input" name="guestCount" type="number" min="1" max="15" value="2" />
+              </div>
+            </div>
+            <div class="skr-field">
+              <label for="skr-message-input">Ucapan &amp; Doa</label>
+              <textarea id="skr-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa atau salam hangat untuk keluarga besar..." required></textarea>
+            </div>
+            <button type="submit" class="skr-btn skr-submit">Kirim Konfirmasi</button>
+          </form>
+          <div id="skr-rsvp-list" class="skr-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="skr-section skr-footer is-navy-alt">
+      <div class="skr-inner skr-reveal">
+        <p class="skr-footer-kicker editable">Terima Kasih Atas Kehadiran &amp; Doanya</p>
+        <p class="skr-footer-copy editable">Merupakan kebahagiaan dan kehormatan besar bagi kami dapat bersilaturahmi bersama Bapak/Ibu/Saudara/i pada malam syukuran ini.</p>
+        <a class="skr-btn" href="https://wa.me/6281288103401?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20Syukuran%20dan%20Gala%20Keluarga%20Prawira." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="skr-footer-names editable">Keluarga Besar Prawira</strong>
+        <p class="skr-footer-families editable">Syukuran &amp; Gala Keluarga · 2031</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="skr-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="skr-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="skr-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Host</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="skr-lightbox" class="skr-lightbox">
+    <button type="button" id="skr-lightbox-close" class="skr-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="skr-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="skr-toast" class="skr-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-34"></script>
+  <script src="editor.js?v=20261221-34"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
