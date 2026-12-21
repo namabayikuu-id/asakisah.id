@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a0d19" />
+  <meta name="description" content="Undangan pernikahan Luxury Burgundy Velvet bernuansa beludru merah anggur gelap (#4a0d19) berpadu emas champagne (#e8c476), segel lilin kerajaan, dan kilau chandelier kristal." />
+  <title>Luxury Burgundy Velvet · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-27" />
+</head>
+<body class="lbv-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lbv-particles" class="lbv-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lbv-cover" class="lbv-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lbv-hangings" aria-hidden="true">
+      <div class="lbv-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="112" stroke="#e8c476" stroke-width="1.3"/>
+      <circle cx="44" cy="36" r="5" fill="none" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 46 L52 60 L44 74 L36 60 Z" fill="rgba(250,235,194,0.34)" stroke="#e8c476" stroke-width="1.1"/>
+      <circle cx="44" cy="96" r="7" fill="rgba(232,196,118,0.18)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 112 L56 138 L44 166 L32 138 Z" fill="rgba(250,235,194,0.28)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 124 L50 138 L44 152 L38 138 Z" fill="#e8c476" opacity="0.65"/>
+      <circle cx="44" cy="176" r="3.5" fill="#e8c476"/>
+    </svg></div>
+      <div class="lbv-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="112" stroke="#e8c476" stroke-width="1.3"/>
+      <circle cx="44" cy="36" r="5" fill="none" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 46 L52 60 L44 74 L36 60 Z" fill="rgba(250,235,194,0.34)" stroke="#e8c476" stroke-width="1.1"/>
+      <circle cx="44" cy="96" r="7" fill="rgba(232,196,118,0.18)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 112 L56 138 L44 166 L32 138 Z" fill="rgba(250,235,194,0.28)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 124 L50 138 L44 152 L38 138 Z" fill="#e8c476" opacity="0.65"/>
+      <circle cx="44" cy="176" r="3.5" fill="#e8c476"/>
+    </svg></div>
+    </div>
+    <div class="lbv-cover-card">
+      <div class="lbv-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e8c476" stroke-width="1.5" fill="rgba(74,13,25,0.9)"/>
+      <circle cx="32" cy="32" r="19" stroke="#e8c476" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <path d="M22 38 L25 24 L32 30 L39 24 L42 38 Z" fill="none" stroke="#f3d999" stroke-width="1.4" stroke-linejoin="round"/>
+      <line x1="22" y1="42" x2="42" y2="42" stroke="#e8c476" stroke-width="1.3"/>
+      <circle cx="32" cy="20" r="2" fill="#f3d999"/>
+    </svg></div>
+      <p class="lbv-cover-sub">Black Tie Grand Celebration</p>
+      <p class="lbv-cover-kicker">Burgundy Velvet · Gilded Wax Seal</p>
+      <h2 class="lbv-cover-names">Arjuna &amp; Natasha</h2>
+      <p class="lbv-cover-date">Sabtu, 15 September 2029 · Kuningan, Jakarta</p>
+      <div class="lbv-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lbv-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lbv-section lbv-hero">
+      <div class="lbv-hangings" aria-hidden="true">
+        <div class="lbv-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="112" stroke="#e8c476" stroke-width="1.3"/>
+      <circle cx="44" cy="36" r="5" fill="none" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 46 L52 60 L44 74 L36 60 Z" fill="rgba(250,235,194,0.34)" stroke="#e8c476" stroke-width="1.1"/>
+      <circle cx="44" cy="96" r="7" fill="rgba(232,196,118,0.18)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 112 L56 138 L44 166 L32 138 Z" fill="rgba(250,235,194,0.28)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 124 L50 138 L44 152 L38 138 Z" fill="#e8c476" opacity="0.65"/>
+      <circle cx="44" cy="176" r="3.5" fill="#e8c476"/>
+    </svg></div>
+        <div class="lbv-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="112" stroke="#e8c476" stroke-width="1.3"/>
+      <circle cx="44" cy="36" r="5" fill="none" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 46 L52 60 L44 74 L36 60 Z" fill="rgba(250,235,194,0.34)" stroke="#e8c476" stroke-width="1.1"/>
+      <circle cx="44" cy="96" r="7" fill="rgba(232,196,118,0.18)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 112 L56 138 L44 166 L32 138 Z" fill="rgba(250,235,194,0.28)" stroke="#e8c476" stroke-width="1.2"/>
+      <path d="M44 124 L50 138 L44 152 L38 138 Z" fill="#e8c476" opacity="0.65"/>
+      <circle cx="44" cy="176" r="3.5" fill="#e8c476"/>
+    </svg></div>
+      </div>
+      <div class="lbv-inner lbv-hero-panel">
+        <div class="lbv-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="23" x2="88" y2="23" stroke="#e8c476" stroke-width="1.1"/>
+      <line x1="152" y1="23" x2="224" y2="23" stroke="#e8c476" stroke-width="1.1"/>
+      <path d="M92 23 Q106 8 120 23 Q134 8 148 23 Q134 38 120 23 Q106 38 92 23 Z" fill="rgba(232,196,118,0.18)" stroke="#e8c476" stroke-width="1.1"/>
+      <polygon points="120,13 128,23 120,33 112,23" fill="#e8c476"/>
+      <circle cx="88" cy="23" r="2.2" fill="#f3d999"/>
+      <circle cx="152" cy="23" r="2.2" fill="#f3d999"/>
+    </svg></div>
+        <div class="lbv-hero-crest editable">Beludru Anggur · Segel Lilin Emas · Ballroom</div>
+        <p class="lbv-hero-eyebrow editable">The Royal Wedding Invitation</p>
+        <h1 class="editable">Arjuna &amp; Natasha</h1>
+        <p class="lbv-hero-intro editable">Dengan penuh kehormatan dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan makan malam pernikahan kami di bawah kilau chandelier Grand Ballroom Jakarta.</p>
+        <p class="lbv-hero-greet" id="lbv-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lbv-hero-date editable">Sabtu, 15 September 2029 · Kuningan, Jakarta</div>
+
+        <div class="lbv-countdown" data-countdown-date="2029-09-15T18:30:00+07:00" aria-label="Hitung mundur hari bahagia Arjuna &amp; Natasha">
+          <div class="lbv-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lbv-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lbv-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lbv-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lbv-section is-alt">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-card lbv-quote-box">
+          <p class="lbv-quote-motif editable">Kemuliaan Kasih · Keanggunan Abadi</p>
+          <p class="lbv-quote-extra editable">Untaian Doa</p>
+          <p class="lbv-quote-text editable">“Dua hati yang dipersatukan dalam kasih, kehormatan, dan ketulusan akan selalu memancarkan kehangatan yang tak lekang oleh waktu.”</p>
+          <p class="lbv-quote-source editable">Arjuna &amp; Natasha · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lbv-section">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Arjuna &amp; Natasha</h2>
+          <p class="editable">Menghormati jejak langkah kedua keluarga tercinta, kami mengawali perjalanan mulia menuju kehidupan pernikahan yang penuh berkah.</p>
+        </div>
+
+        <div class="lbv-couple-grid">
+          <article class="lbv-card lbv-profile">
+            <div class="lbv-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Burgundy Velvet" loading="lazy" decoding="async" />
+            </div>
+            <p class="lbv-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Arjuna Prawira, M.B.A.</h3>
+            <p class="editable">Putra pertama dari Bpk. Wiratma Prawira &amp; Ibu Cynthia Gunawan</p>
+            <p class="lbv-profile-origin editable">Pondok Indah · Jakarta Selatan</p>
+          </article>
+
+          <article class="lbv-card lbv-profile">
+            <div class="lbv-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Burgundy Velvet" loading="lazy" decoding="async" />
+            </div>
+            <p class="lbv-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Natasha Halim, S.E.</h3>
+            <p class="editable">Putri kedua dari Bpk. Hendri Halim &amp; Ibu Evelyn Tan</p>
+            <p class="lbv-profile-origin editable">Mega Kuningan · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lbv-section is-alt">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Rangkaian Acara · Grand Ballroom</p>
+          <h2 class="editable">Pemberkatan &amp; Gala Dinner</h2>
+          <p class="editable">Dress code: Black Tie — Burgundy velvet, champagne gold, atau jas hitam formal.</p>
+        </div>
+
+        <div class="lbv-events-grid">
+          <article class="lbv-card lbv-event-card">
+            <span class="lbv-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="lbv-event-date editable">Sabtu, 15 September 2029</p>
+            <p class="editable">14.00 – 15.30 WIB</p>
+            <p class="editable lbv-muted">The Astor Chapel · Mega Kuningan</p>
+          </article>
+          <article class="lbv-card lbv-event-card">
+            <span class="lbv-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Champagne Cocktail Hour</h3>
+            <p class="lbv-event-date editable">Sabtu, 15 September 2029</p>
+            <p class="editable">17.30 – 18.30 WIB</p>
+            <p class="editable lbv-muted">Foyer Chandelier · Lantai 2</p>
+          </article>
+          <article class="lbv-card lbv-event-card">
+            <span class="lbv-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Grand Velvet Gala Dinner</h3>
+            <p class="lbv-event-date editable">Sabtu, 15 September 2029</p>
+            <p class="editable">18.30 – 22.00 WIB</p>
+            <p class="editable lbv-muted">Grand Ballroom · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lbv-section">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Lokasi Acara · Kuningan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Grand Ballroom Mega Kuningan · Jakarta Selatan</p>
+        </div>
+
+        <div class="lbv-card lbv-map-card">
+          <div class="lbv-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Burgundy Velvet"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2155%2C106.8266&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lbv-map-address editable">Jl. HR Rasuna Said Kav. 62, Karet Kuningan, Kec. Setiabudi, Jakarta Selatan 12920</p>
+          <a
+            class="lbv-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2155%2C106.8266"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lbv-section is-alt">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Jejak Cerita · Velvet Gold</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari perjamuan malam penuh tawa di Jakarta hingga janji abadi yang kini siap kami rayakan bersama Anda.</p>
+        </div>
+
+        <div class="lbv-timeline">
+          <article class="lbv-card lbv-story-item">
+            <div class="lbv-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan Malam Gala</h3>
+              <p class="editable">Diperkenalkan oleh sahabat dekat saat malam amal tahunan di pusat kota Jakarta.</p>
+            </div>
+          </article>
+          <article class="lbv-card lbv-story-item">
+            <div class="lbv-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Momen Lamaran</h3>
+              <p class="editable">Pesta pertunangan hangat dengan segel lilin emas dan alunan kuartet gesek klasik.</p>
+            </div>
+          </article>
+          <article class="lbv-card lbv-story-item">
+            <div class="lbv-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Grand Wedding</h3>
+              <p class="editable">Menyatukan dua keluarga dalam malam perayaan megah penuh doa dan kehangatan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lbv-section">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Velvet &amp; Champagne Gold</h2>
+          <p class="editable">Kilau lembut cahaya ballroom dan keanggunan klasik yang mengiringi kisah cinta kami.</p>
+        </div>
+
+        <div class="lbv-gallery-grid">
+          <div class="lbv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Burgundy Velvet 1" loading="lazy" decoding="async" /></div>
+          <div class="lbv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Burgundy Velvet 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lbv-section is-alt">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lbv-gift-grid">
+          <article class="lbv-gift-card">
+            <div class="lbv-gift-seal" aria-hidden="true"><span>AP</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>8820 4419 7703</code>
+            <p class="editable lbv-muted">a.n. Arjuna Prawira</p>
+            <button type="button" class="lbv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lbv-gift-card">
+            <div class="lbv-gift-seal" aria-hidden="true"><span>NH</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0981 3345 7</code>
+            <p class="editable lbv-muted">a.n. Natasha Halim</p>
+            <button type="button" class="lbv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lbv-section">
+      <div class="lbv-inner lbv-reveal">
+        <div class="lbv-heading">
+          <p class="lbv-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lbv-card lbv-rsvp-wrap">
+          <div class="lbv-rsvp-summary" id="lbv-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lbv-rsvp-form" class="lbv-rsvp-form" novalidate>
+            <div class="lbv-field">
+              <label for="lbv-guest-input">Nama Lengkap</label>
+              <input id="lbv-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lbv-field-row">
+              <div class="lbv-field">
+                <label for="lbv-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lbv-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lbv-field">
+                <label for="lbv-count-input">Jumlah Tamu</label>
+                <input id="lbv-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lbv-field">
+              <label for="lbv-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lbv-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Arjuna &amp; Natasha..." required></textarea>
+            </div>
+            <button type="submit" class="lbv-btn-primary lbv-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lbv-rsvp-list" class="lbv-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lbv-section lbv-footer is-alt">
+      <div class="lbv-inner lbv-reveal">
+        <p class="lbv-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lbv-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lbv-btn-primary"
+          href="https://wa.me/6281277002162?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Arjuna%20%26%20Natasha."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lbv-footer-names editable">Arjuna &amp; Natasha</strong>
+        <p class="lbv-footer-families editable">Keluarga Bpk. Wiratma Prawira &amp; Keluarga Bpk. Hendri Halim</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lbv-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Grand Ballroom">
+    <span class="lbv-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lbv-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lbv-lightbox" class="lbv-lightbox">
+    <button type="button" id="lbv-lightbox-close" class="lbv-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lbv-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lbv-toast" class="lbv-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-27"></script>
+  <script src="editor.js?v=20261221-27"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

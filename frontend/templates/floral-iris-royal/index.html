@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#382452" />
+  <meta name="description" content="Undangan pernikahan Floral Iris Royal Violet dengan palet ungu iris ningrat (#382452), lavender lembut (#dec7eb), kelopak beludru elegan, dan bingkai perak keemasan." />
+  <title>Floral Iris Royal Violet · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-27" />
+</head>
+<body class="fir-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fir-particles" class="fir-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fir-cover" class="fir-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fir-hangings" aria-hidden="true">
+      <div class="fir-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C44 46 38 96 32 166" stroke="#382452" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M42 40 C26 30 16 44 26 58 C34 56 40 50 42 40 Z" fill="rgba(222,199,235,0.88)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M42 44 C56 32 68 44 60 60 C50 60 44 54 42 44 Z" fill="rgba(104,76,138,0.68)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 90 C22 86 14 100 22 114 C32 110 36 102 36 90 Z" fill="rgba(155,124,186,0.72)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 94 C52 86 60 100 52 116 C42 114 38 104 36 94 Z" fill="rgba(222,199,235,0.85)" stroke="#382452" stroke-width="1.1"/>
+      <ellipse cx="32" cy="170" rx="5" ry="9" fill="#684c8a" stroke="#c9b47d" stroke-width="1.1"/>
+      <line x1="44" y1="0" x2="44" y2="20" stroke="#c9b47d" stroke-width="1.2"/>
+    </svg></div>
+      <div class="fir-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C44 46 38 96 32 166" stroke="#382452" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M42 40 C26 30 16 44 26 58 C34 56 40 50 42 40 Z" fill="rgba(222,199,235,0.88)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M42 44 C56 32 68 44 60 60 C50 60 44 54 42 44 Z" fill="rgba(104,76,138,0.68)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 90 C22 86 14 100 22 114 C32 110 36 102 36 90 Z" fill="rgba(155,124,186,0.72)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 94 C52 86 60 100 52 116 C42 114 38 104 36 94 Z" fill="rgba(222,199,235,0.85)" stroke="#382452" stroke-width="1.1"/>
+      <ellipse cx="32" cy="170" rx="5" ry="9" fill="#684c8a" stroke="#c9b47d" stroke-width="1.1"/>
+      <line x1="44" y1="0" x2="44" y2="20" stroke="#c9b47d" stroke-width="1.2"/>
+    </svg></div>
+    </div>
+    <div class="fir-cover-card">
+      <div class="fir-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="32" rx="22" ry="25" stroke="#382452" stroke-width="1.2" fill="rgba(222,199,235,0.34)"/>
+      <ellipse cx="32" cy="32" rx="18" ry="21" stroke="#b9a6c8" stroke-width="0.9"/>
+      <path d="M32 48 V26" stroke="#382452" stroke-width="1.3"/>
+      <path d="M32 28 C25 18 19 26 24 34 C28 36 31 32 32 28 Z" fill="#dec7eb" stroke="#382452" stroke-width="1"/>
+      <path d="M32 28 C39 18 45 26 40 34 C36 36 33 32 32 28 Z" fill="#8b6ba8" stroke="#382452" stroke-width="1"/>
+      <path d="M32 14 C37 18 37 25 32 29 C27 25 27 18 32 14 Z" fill="#684c8a" stroke="#382452" stroke-width="1"/>
+    </svg></div>
+      <p class="fir-cover-sub">Royal Violet Iris</p>
+      <p class="fir-cover-kicker">The Velvet Floral Edition · Heritage Conservatory</p>
+      <h2 class="fir-cover-names">Damar &amp; Aurelia</h2>
+      <p class="fir-cover-date">Minggu, 5 Agustus 2029 · Menteng, Jakarta</p>
+      <div class="fir-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fir-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fir-section fir-hero">
+      <div class="fir-hangings" aria-hidden="true">
+        <div class="fir-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C44 46 38 96 32 166" stroke="#382452" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M42 40 C26 30 16 44 26 58 C34 56 40 50 42 40 Z" fill="rgba(222,199,235,0.88)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M42 44 C56 32 68 44 60 60 C50 60 44 54 42 44 Z" fill="rgba(104,76,138,0.68)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 90 C22 86 14 100 22 114 C32 110 36 102 36 90 Z" fill="rgba(155,124,186,0.72)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 94 C52 86 60 100 52 116 C42 114 38 104 36 94 Z" fill="rgba(222,199,235,0.85)" stroke="#382452" stroke-width="1.1"/>
+      <ellipse cx="32" cy="170" rx="5" ry="9" fill="#684c8a" stroke="#c9b47d" stroke-width="1.1"/>
+      <line x1="44" y1="0" x2="44" y2="20" stroke="#c9b47d" stroke-width="1.2"/>
+    </svg></div>
+        <div class="fir-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C44 46 38 96 32 166" stroke="#382452" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M42 40 C26 30 16 44 26 58 C34 56 40 50 42 40 Z" fill="rgba(222,199,235,0.88)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M42 44 C56 32 68 44 60 60 C50 60 44 54 42 44 Z" fill="rgba(104,76,138,0.68)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 90 C22 86 14 100 22 114 C32 110 36 102 36 90 Z" fill="rgba(155,124,186,0.72)" stroke="#382452" stroke-width="1.1"/>
+      <path d="M36 94 C52 86 60 100 52 116 C42 114 38 104 36 94 Z" fill="rgba(222,199,235,0.85)" stroke="#382452" stroke-width="1.1"/>
+      <ellipse cx="32" cy="170" rx="5" ry="9" fill="#684c8a" stroke="#c9b47d" stroke-width="1.1"/>
+      <line x1="44" y1="0" x2="44" y2="20" stroke="#c9b47d" stroke-width="1.2"/>
+    </svg></div>
+      </div>
+      <div class="fir-inner fir-hero-panel">
+        <div class="fir-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 24 H86 M154 24 H224" stroke="#8b7ca0" stroke-width="1.1"/>
+      <path d="M96 24 C106 10 118 8 120 24 C122 8 134 10 144 24 C134 36 122 34 120 24 C118 34 106 36 96 24 Z" fill="rgba(222,199,235,0.68)" stroke="#382452" stroke-width="1.1"/>
+      <ellipse cx="120" cy="24" rx="4.5" ry="6" fill="#684c8a" stroke="#c9b47d" stroke-width="1"/>
+      <circle cx="86" cy="24" r="2.2" fill="#382452"/>
+      <circle cx="154" cy="24" r="2.2" fill="#382452"/>
+    </svg></div>
+        <div class="fir-hero-crest editable">Bunga Iris · Beludru Ungu · Bingkai Perak</div>
+        <p class="fir-hero-eyebrow editable">Undangan Pernikahan Elegan</p>
+        <h1 class="editable">Damar &amp; Aurelia</h1>
+        <p class="fir-hero-intro editable">Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk turut menyaksikan dan mendoakan penyatuan janji suci kami dalam hangatnya jamuan konservatori Menteng.</p>
+        <p class="fir-hero-greet" id="fir-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fir-hero-date editable">Minggu, 5 Agustus 2029 · Menteng, Jakarta</div>
+
+        <div class="fir-countdown" data-countdown-date="2029-08-05T10:00:00+07:00" aria-label="Hitung mundur hari bahagia Damar &amp; Aurelia">
+          <div class="fir-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fir-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fir-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fir-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fir-section is-alt">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-card fir-quote-box">
+          <p class="fir-quote-motif editable">Anggun Violet · Setia dalam Kelembutan</p>
+          <p class="fir-quote-extra editable">Untaian Doa</p>
+          <p class="fir-quote-text editable">“Semoga ikatan ini senantiasa anggun seperti kelopak iris di senja hari, kokoh dalam saling menghormati, dan berkilau lembut oleh kasih sayang sepanjang masa.”</p>
+          <p class="fir-quote-source editable">Damar &amp; Aurelia · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fir-section">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Damar &amp; Aurelia</h2>
+          <p class="editable">Bersama restu kedua keluarga besar, kami bersiap menapaki lembaran baru penuh doa, kesetiaan, dan kebersamaan.</p>
+        </div>
+
+        <div class="fir-couple-grid">
+          <article class="fir-card fir-profile">
+            <div class="fir-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Iris Royal Violet" loading="lazy" decoding="async" />
+            </div>
+            <p class="fir-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Damar Wicaksono, S.E.</h3>
+            <p class="editable">Putra pertama dari Bpk. Suryo Wicaksono &amp; Ibu Indah Permata</p>
+            <p class="fir-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+
+          <article class="fir-card fir-profile">
+            <div class="fir-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Iris Royal Violet" loading="lazy" decoding="async" />
+            </div>
+            <p class="fir-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Aurelia Laras, S.H.</h3>
+            <p class="editable">Putri sulung dari Bpk. Budi Santoso &amp; Ibu Marisa Kartika</p>
+            <p class="fir-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fir-section is-alt">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Rangkaian Acara · Violet Hall</p>
+          <h2 class="editable">Pemberkatan &amp; Jamuan Malam</h2>
+          <p class="editable">Dress code: Royal plum, lilac lembut, abu perak, atau hitam klasik.</p>
+        </div>
+
+        <div class="fir-events-grid">
+          <article class="fir-card fir-event-card">
+            <span class="fir-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Akad / Pemberkatan</h3>
+            <p class="fir-event-date editable">Minggu, 5 Agustus 2029</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="editable fir-muted">Ruang Kaca Heritage, Menteng Conservatory</p>
+          </article>
+          <article class="fir-card fir-event-card">
+            <span class="fir-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Jamuan Siang Keluarga</h3>
+            <p class="fir-event-date editable">Minggu, 5 Agustus 2029</p>
+            <p class="editable">12.00 – 14.00 WIB</p>
+            <p class="editable fir-muted">Paviliun Anggrek · Menteng</p>
+          </article>
+          <article class="fir-card fir-event-card">
+            <span class="fir-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Evening Violet Reception</h3>
+            <p class="fir-event-date editable">Minggu, 5 Agustus 2029</p>
+            <p class="editable">18.30 – 21.00 WIB</p>
+            <p class="editable fir-muted">Ballroom Taman · Menteng</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fir-section">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Lokasi Acara · Menteng</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Taman Kaca Menteng Heritage · Jakarta Pusat</p>
+        </div>
+
+        <div class="fir-card fir-map-card">
+          <div class="fir-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Iris Royal Violet"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1944%2C106.8294&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fir-map-address editable">Jl. Teuku Umar No. 41, Gondangdia, Kec. Menteng, Kota Jakarta Pusat 10350</p>
+          <a
+            class="fir-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1944%2C106.8294"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fir-section is-alt">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Jejak Cerita · Iris Violet</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Pertemuan sederhana di malam resital musik klasik yang perlahan menjelma menjadi rumah tempat saling pulang.</p>
+        </div>
+
+        <div class="fir-timeline">
+          <article class="fir-card fir-story-item">
+            <div class="fir-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Resital Senja</h3>
+              <p class="editable">Duduk berdampingan di konser piano kamar dan berlanjut dengan diskusi hangat tentang sastra klasik.</p>
+            </div>
+          </article>
+          <article class="fir-card fir-story-item">
+            <div class="fir-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Pertunangan Resmi</h3>
+              <p class="editable">Momen intim penuh kehangatan bersama keluarga inti dalam balutan warna lilac dan perak halus.</p>
+            </div>
+          </article>
+          <article class="fir-card fir-story-item">
+            <div class="fir-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Merayakan ikrar sehidup semati di bawah kilau lampu kaca konservatori Menteng.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fir-section">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Velvet Violet &amp; Silver Mist</h2>
+          <p class="editable">Potret kelembutan dan keanggunan yang kami abadikan menuju hari penuh makna.</p>
+        </div>
+
+        <div class="fir-gallery-grid">
+          <div class="fir-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Iris Royal Violet 1" loading="lazy" decoding="async" /></div>
+          <div class="fir-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Iris Royal Violet 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fir-section is-alt">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fir-gift-grid">
+          <article class="fir-gift-card">
+            <div class="fir-gift-seal" aria-hidden="true"><span>DW</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>2810 6634 1908</code>
+            <p class="editable fir-muted">a.n. Damar Wicaksono</p>
+            <button type="button" class="fir-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fir-gift-card">
+            <div class="fir-gift-seal" aria-hidden="true"><span>AL</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1030 0722 4518 6</code>
+            <p class="editable fir-muted">a.n. Aurelia Laras</p>
+            <button type="button" class="fir-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fir-section">
+      <div class="fir-inner fir-reveal">
+        <div class="fir-heading">
+          <p class="fir-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fir-card fir-rsvp-wrap">
+          <div class="fir-rsvp-summary" id="fir-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fir-rsvp-form" class="fir-rsvp-form" novalidate>
+            <div class="fir-field">
+              <label for="fir-guest-input">Nama Lengkap</label>
+              <input id="fir-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fir-field-row">
+              <div class="fir-field">
+                <label for="fir-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fir-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fir-field">
+                <label for="fir-count-input">Jumlah Tamu</label>
+                <input id="fir-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fir-field">
+              <label for="fir-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fir-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Damar &amp; Aurelia..." required></textarea>
+            </div>
+            <button type="submit" class="fir-btn-primary fir-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fir-rsvp-list" class="fir-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fir-section fir-footer is-alt">
+      <div class="fir-inner fir-reveal">
+        <p class="fir-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fir-footer-text editable">Atas kehadiran serta untaian doa terbaik dari Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang tulus.</p>
+        <a
+          class="fir-btn-primary"
+          href="https://wa.me/6281277002159?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Damar%20%26%20Aurelia."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fir-footer-names editable">Damar &amp; Aurelia</strong>
+        <p class="fir-footer-families editable">Keluarga Bpk. Suryo Wicaksono &amp; Keluarga Bpk. Budi Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fir-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Violet Iris">
+    <span class="fir-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fir-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fir-lightbox" class="fir-lightbox">
+    <button type="button" id="fir-lightbox-close" class="fir-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fir-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fir-toast" class="fir-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-27"></script>
+  <script src="editor.js?v=20261221-27"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

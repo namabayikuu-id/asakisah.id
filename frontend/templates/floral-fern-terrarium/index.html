@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d382a" />
+  <meta name="description" content="Undangan pernikahan Floral Fern Greenhouse bertema rumah kaca botani penuh pakis hijau tropis (#1d382a) dan cahaya sage lembut (#c9d9be) yang sejuk dan asri." />
+  <title>Floral Fern Greenhouse · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-27" />
+</head>
+<body class="fft-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fft-particles" class="fft-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fft-cover" class="fft-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fft-hangings" aria-hidden="true">
+      <div class="fft-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 46 36 98 30 176" stroke="#1d382a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#406a52" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#1d382a" stroke-width="0.9" stroke-linecap="round"/>
+      <circle cx="30" cy="176" r="3" fill="#c9d9be" stroke="#1d382a" stroke-width="1"/>
+    </svg></div>
+      <div class="fft-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 46 36 98 30 176" stroke="#1d382a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#406a52" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#1d382a" stroke-width="0.9" stroke-linecap="round"/>
+      <circle cx="30" cy="176" r="3" fill="#c9d9be" stroke="#1d382a" stroke-width="1"/>
+    </svg></div>
+    </div>
+    <div class="fft-cover-card">
+      <div class="fft-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="32,7 55,24 47,53 17,53 9,24" fill="rgba(201,217,190,0.38)" stroke="#1d382a" stroke-width="1.3"/>
+      <path d="M32 48 V18" stroke="#1d382a" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M32 40 L20 35 M32 40 L44 35 M32 32 L21 26 M32 32 L43 26 M32 24 L25 19 M32 24 L39 19" stroke="#2f5742" stroke-width="2" stroke-linecap="round"/>
+    </svg></div>
+      <p class="fft-cover-sub">Botanical Glasshouse Vows</p>
+      <p class="fft-cover-kicker">Tropical Fern Terrarium · Bogor</p>
+      <h2 class="fft-cover-names">Bagas &amp; Senja</h2>
+      <p class="fft-cover-date">Sabtu, 1 September 2029 · Kebun Raya Bogor</p>
+      <div class="fft-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fft-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fft-section fft-hero">
+      <div class="fft-hangings" aria-hidden="true">
+        <div class="fft-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 46 36 98 30 176" stroke="#1d382a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#406a52" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#1d382a" stroke-width="0.9" stroke-linecap="round"/>
+      <circle cx="30" cy="176" r="3" fill="#c9d9be" stroke="#1d382a" stroke-width="1"/>
+    </svg></div>
+        <div class="fft-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 46 36 98 30 176" stroke="#1d382a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#406a52" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M41 28 L20 22 M41 28 L60 20 M39 48 L14 44 M39 48 L64 42 M37 70 L16 68 M37 70 L60 66 M35 94 L18 94 M35 94 L56 92 M33 118 L20 120 M33 118 L52 118 M31 144 L22 148 M31 144 L44 146" stroke="#1d382a" stroke-width="0.9" stroke-linecap="round"/>
+      <circle cx="30" cy="176" r="3" fill="#c9d9be" stroke="#1d382a" stroke-width="1"/>
+    </svg></div>
+      </div>
+      <div class="fft-inner fft-hero-panel">
+        <div class="fft-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="26" x2="90" y2="26" stroke="#406a52" stroke-width="1.1"/>
+      <line x1="150" y1="26" x2="224" y2="26" stroke="#406a52" stroke-width="1.1"/>
+      <path d="M96 26 L120 10 L144 26 L120 38 Z" fill="rgba(201,217,190,0.55)" stroke="#1d382a" stroke-width="1.1"/>
+      <path d="M120 14 V34 M112 24 H128" stroke="#1d382a" stroke-width="1"/>
+    </svg></div>
+        <div class="fft-hero-crest editable">Pakis Tropis · Rumah Kaca · Cahaya Pagi</div>
+        <p class="fft-hero-eyebrow editable">Undangan Pernikahan Rumah Kaca</p>
+        <h1 class="editable">Bagas &amp; Senja</h1>
+        <p class="fft-hero-intro editable">Dengan rasa syukur atas semesta dan restu keluarga, kami mengundang Bapak/Ibu/Saudara/i merayakan hari bahagia kami di tengah rindangnya rumah kaca pakis Bogor.</p>
+        <p class="fft-hero-greet" id="fft-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fft-hero-date editable">Sabtu, 1 September 2029 · Kebun Raya Bogor</div>
+
+        <div class="fft-countdown" data-countdown-date="2029-09-01T08:30:00+07:00" aria-label="Hitung mundur hari bahagia Bagas &amp; Senja">
+          <div class="fft-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fft-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fft-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fft-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fft-section is-alt">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-card fft-quote-box">
+          <p class="fft-quote-motif editable">Akar yang Kuat · Tumbuh Bersama Cahaya</p>
+          <p class="fft-quote-extra editable">Untaian Doa</p>
+          <p class="fft-quote-text editable">“Seperti pakis tropis yang tumbuh subur di bawah naungan kaca dan hangat matahari pagi, semoga rumah tangga kami selalu sejuk, asri, dan penuh keberkahan.”</p>
+          <p class="fft-quote-source editable">Bagas &amp; Senja · Bogor 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fft-section">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Bagas &amp; Senja</h2>
+          <p class="editable">Dipadukan oleh kecintaan pada alam hijau, desain berkelanjutan, dan hangatnya kebersamaan keluarga.</p>
+        </div>
+
+        <div class="fft-couple-grid">
+          <article class="fft-card fft-profile">
+            <div class="fft-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Fern Greenhouse" loading="lazy" decoding="async" />
+            </div>
+            <p class="fft-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bagas Wirawan, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bpk. Agus Wirawan &amp; Ibu Endah Susanti</p>
+            <p class="fft-profile-origin editable">Bogor Timur · Kota Bogor</p>
+          </article>
+
+          <article class="fft-card fft-profile">
+            <div class="fft-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Fern Greenhouse" loading="lazy" decoding="async" />
+            </div>
+            <p class="fft-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Senja Maharani, S.Hut.</h3>
+            <p class="editable">Putri sulung dari Bpk. Taufik Rahman &amp; Ibu Yulianti Sari</p>
+            <p class="fft-profile-origin editable">Sentul City · Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fft-section is-alt">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Rangkaian Acara · Glasshouse</p>
+          <h2 class="editable">Akad &amp; Botanical Brunch</h2>
+          <p class="editable">Dress code: Forest green, sage mist, krem gading, atau cokelat tanah.</p>
+        </div>
+
+        <div class="fft-events-grid">
+          <article class="fft-card fft-event-card">
+            <span class="fft-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="fft-event-date editable">Sabtu, 1 September 2029</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable fft-muted">Konservatori Kaca, Area Kebun Raya Bogor</p>
+          </article>
+          <article class="fft-card fft-event-card">
+            <span class="fft-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Greenhouse Brunch</h3>
+            <p class="fft-event-date editable">Sabtu, 1 September 2029</p>
+            <p class="editable">10.30 – 12.30 WIB</p>
+            <p class="editable fft-muted">Paviliun Pakis · Bogor</p>
+          </article>
+          <article class="fft-card fft-event-card">
+            <span class="fft-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Garden Tea Mingling</h3>
+            <p class="fft-event-date editable">Sabtu, 1 September 2029</p>
+            <p class="editable">13.00 – 15.00 WIB</p>
+            <p class="editable fft-muted">Teras Kolam Teratai · Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fft-section">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Lokasi Acara · Bogor</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Rumah Kaca Kebun Raya · Bogor</p>
+        </div>
+
+        <div class="fft-card fft-map-card">
+          <div class="fft-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Fern Greenhouse"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.5976%2C106.7996&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fft-map-address editable">Jl. Ir. H. Juanda No. 13, Paledang, Kec. Bogor Tengah, Kota Bogor 16122</p>
+          <a
+            class="fft-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.5976%2C106.7996"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fft-section is-alt">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Jejak Cerita · Terrarium</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Berawal dari proyek konservasi tanaman tropis dan secangkir kopi tubruk di beranda rumah kaca yang berembun.</p>
+        </div>
+
+        <div class="fft-timeline">
+          <article class="fft-card fft-story-item">
+            <div class="fft-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Proyek Konservatori</h3>
+              <p class="editable">Bekerja bersama merancang ruang kaca edukasi dan langsung merasa akrab sejak hari pertama.</p>
+            </div>
+          </article>
+          <article class="fft-card fft-story-item">
+            <div class="fft-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Keluarga</h3>
+              <p class="editable">Pertemuan hangat dua keluarga di rumah kaca kecil yang dihiasi rangkaian pakis segar.</p>
+            </div>
+          </article>
+          <article class="fft-card fft-story-item">
+            <div class="fft-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Mengucap janji sehidup semati dikelilingi dedaunan hijau dan cahaya matahari pagi Bogor.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fft-section">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Glasshouse &amp; Tropical Fern</h2>
+          <p class="editable">Potret kesejukan alam hijau dan cahaya yang menembus kaca dalam langkah menuju pernikahan kami.</p>
+        </div>
+
+        <div class="fft-gallery-grid">
+          <div class="fft-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Fern Greenhouse 1" loading="lazy" decoding="async" /></div>
+          <div class="fft-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Fern Greenhouse 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fft-section is-alt">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fft-gift-grid">
+          <article class="fft-gift-card">
+            <div class="fft-gift-seal" aria-hidden="true"><span>BW</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0950 3842 1179</code>
+            <p class="editable fft-muted">a.n. Bagas Wirawan</p>
+            <button type="button" class="fft-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fft-gift-card">
+            <div class="fft-gift-seal" aria-hidden="true"><span>SM</span></div>
+            <h3 class="editable">Bank Syariah Indonesia</h3>
+            <code class="editable" data-copy-target>7192 4805 3321</code>
+            <p class="editable fft-muted">a.n. Senja Maharani</p>
+            <button type="button" class="fft-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fft-section">
+      <div class="fft-inner fft-reveal">
+        <div class="fft-heading">
+          <p class="fft-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fft-card fft-rsvp-wrap">
+          <div class="fft-rsvp-summary" id="fft-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fft-rsvp-form" class="fft-rsvp-form" novalidate>
+            <div class="fft-field">
+              <label for="fft-guest-input">Nama Lengkap</label>
+              <input id="fft-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fft-field-row">
+              <div class="fft-field">
+                <label for="fft-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fft-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fft-field">
+                <label for="fft-count-input">Jumlah Tamu</label>
+                <input id="fft-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fft-field">
+              <label for="fft-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fft-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Bagas &amp; Senja..." required></textarea>
+            </div>
+            <button type="submit" class="fft-btn-primary fft-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fft-rsvp-list" class="fft-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fft-section fft-footer is-alt">
+      <div class="fft-inner fft-reveal">
+        <p class="fft-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fft-footer-text editable">Kehadiran serta doa terbaik Bapak/Ibu/Saudara/i sangat berarti bagi kebahagiaan dan keberkahan kami.</p>
+        <a
+          class="fft-btn-primary"
+          href="https://wa.me/6281277002161?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Bagas%20%26%20Senja."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fft-footer-names editable">Bagas &amp; Senja</strong>
+        <p class="fft-footer-families editable">Keluarga Bpk. Agus Wirawan &amp; Keluarga Bpk. Taufik Rahman</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fft-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Rumah Kaca Botani">
+    <span class="fft-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fft-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fft-lightbox" class="fft-lightbox">
+    <button type="button" id="fft-lightbox-close" class="fft-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fft-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fft-toast" class="fft-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-27"></script>
+  <script src="editor.js?v=20261221-27"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

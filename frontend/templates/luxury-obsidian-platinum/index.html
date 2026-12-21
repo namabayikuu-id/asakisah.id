@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121318" />
+  <meta name="description" content="Undangan pernikahan Luxury Obsidian Platinum bertema hitam obsidian modern (#121318) dengan garis perak platinum presisi (#d4d8e0) dan atmosfer gala ballroom dramatis." />
+  <title>Luxury Obsidian Platinum · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-27" />
+</head>
+<body class="lop-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lop-particles" class="lop-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lop-cover" class="lop-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lop-hangings" aria-hidden="true">
+      <div class="lop-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="128" stroke="#d4d8e0" stroke-width="1.2"/>
+      <line x1="34" y1="0" x2="34" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <line x1="54" y1="0" x2="54" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <rect x="34" y="76" width="20" height="20" transform="rotate(45 44 86)" fill="rgba(212,216,224,0.12)" stroke="#d4d8e0" stroke-width="1.1"/>
+      <rect x="36" y="132" width="16" height="30" fill="rgba(212,216,224,0.10)" stroke="#d4d8e0" stroke-width="1.2"/>
+      <polygon points="44,122 50,132 44,142 38,132" fill="#d4d8e0"/>
+      <line x1="44" y1="162" x2="44" y2="180" stroke="#8a919e" stroke-width="1"/>
+    </svg></div>
+      <div class="lop-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="128" stroke="#d4d8e0" stroke-width="1.2"/>
+      <line x1="34" y1="0" x2="34" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <line x1="54" y1="0" x2="54" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <rect x="34" y="76" width="20" height="20" transform="rotate(45 44 86)" fill="rgba(212,216,224,0.12)" stroke="#d4d8e0" stroke-width="1.1"/>
+      <rect x="36" y="132" width="16" height="30" fill="rgba(212,216,224,0.10)" stroke="#d4d8e0" stroke-width="1.2"/>
+      <polygon points="44,122 50,132 44,142 38,132" fill="#d4d8e0"/>
+      <line x1="44" y1="162" x2="44" y2="180" stroke="#8a919e" stroke-width="1"/>
+    </svg></div>
+    </div>
+    <div class="lop-cover-card">
+      <div class="lop-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="20,8 44,8 56,20 56,44 44,56 20,56 8,44 8,20" fill="rgba(212,216,224,0.06)" stroke="#d4d8e0" stroke-width="1.3"/>
+      <polygon points="23,13 41,13 51,23 51,41 41,51 23,51 13,41 13,23" fill="none" stroke="#8a919e" stroke-width="0.8"/>
+      <polygon points="32,18 45,32 32,46 19,32" fill="none" stroke="#eef1f6" stroke-width="1.3"/>
+      <circle cx="32" cy="32" r="3" fill="#d4d8e0"/>
+    </svg></div>
+      <p class="lop-cover-sub">Monochrome Black Tie Gala</p>
+      <p class="lop-cover-kicker">Obsidian Noir · Brushed Platinum</p>
+      <h2 class="lop-cover-names">Adrian &amp; Valerie</h2>
+      <p class="lop-cover-date">Sabtu, 29 September 2029 · SCBD, Jakarta</p>
+      <div class="lop-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lop-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lop-section lop-hero">
+      <div class="lop-hangings" aria-hidden="true">
+        <div class="lop-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="128" stroke="#d4d8e0" stroke-width="1.2"/>
+      <line x1="34" y1="0" x2="34" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <line x1="54" y1="0" x2="54" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <rect x="34" y="76" width="20" height="20" transform="rotate(45 44 86)" fill="rgba(212,216,224,0.12)" stroke="#d4d8e0" stroke-width="1.1"/>
+      <rect x="36" y="132" width="16" height="30" fill="rgba(212,216,224,0.10)" stroke="#d4d8e0" stroke-width="1.2"/>
+      <polygon points="44,122 50,132 44,142 38,132" fill="#d4d8e0"/>
+      <line x1="44" y1="162" x2="44" y2="180" stroke="#8a919e" stroke-width="1"/>
+    </svg></div>
+        <div class="lop-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="128" stroke="#d4d8e0" stroke-width="1.2"/>
+      <line x1="34" y1="0" x2="34" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <line x1="54" y1="0" x2="54" y2="76" stroke="#8a919e" stroke-width="0.9"/>
+      <rect x="34" y="76" width="20" height="20" transform="rotate(45 44 86)" fill="rgba(212,216,224,0.12)" stroke="#d4d8e0" stroke-width="1.1"/>
+      <rect x="36" y="132" width="16" height="30" fill="rgba(212,216,224,0.10)" stroke="#d4d8e0" stroke-width="1.2"/>
+      <polygon points="44,122 50,132 44,142 38,132" fill="#d4d8e0"/>
+      <line x1="44" y1="162" x2="44" y2="180" stroke="#8a919e" stroke-width="1"/>
+    </svg></div>
+      </div>
+      <div class="lop-inner lop-hero-panel">
+        <div class="lop-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="23" x2="86" y2="23" stroke="#8a919e" stroke-width="1"/>
+      <line x1="154" y1="23" x2="224" y2="23" stroke="#8a919e" stroke-width="1"/>
+      <polyline points="86,23 102,13 120,23 138,13 154,23" stroke="#d4d8e0" stroke-width="1.1" fill="none"/>
+      <polyline points="86,23 102,33 120,23 138,33 154,23" stroke="#d4d8e0" stroke-width="1.1" fill="none"/>
+      <polygon points="120,14 129,23 120,32 111,23" fill="#d4d8e0"/>
+    </svg></div>
+        <div class="lop-hero-crest editable">Obsidian · Garis Platinum · Ballroom Gala</div>
+        <p class="lop-hero-eyebrow editable">Formal Evening Invitation</p>
+        <h1 class="editable">Adrian &amp; Valerie</h1>
+        <p class="lop-hero-intro editable">Suatu kehormatan bagi kami untuk mengundang Bapak/Ibu/Saudara/i hadir dalam malam selebrasi pernikahan kami di The Grand Glass Ballroom, SCBD Jakarta.</p>
+        <p class="lop-hero-greet" id="lop-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lop-hero-date editable">Sabtu, 29 September 2029 · SCBD, Jakarta</div>
+
+        <div class="lop-countdown" data-countdown-date="2029-09-29T19:00:00+07:00" aria-label="Hitung mundur hari bahagia Adrian &amp; Valerie">
+          <div class="lop-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lop-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lop-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lop-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lop-section is-alt">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-card lop-quote-box">
+          <p class="lop-quote-motif editable">Abadi dalam Kesederhanaan · Bersinar Tenang</p>
+          <p class="lop-quote-extra editable">Untaian Doa</p>
+          <p class="lop-quote-text editable">“Seperti platinum murni yang tak lekang oleh masa, semoga ikatan pernikahan kami selalu jernih dalam niat, kokoh menghadapi musim, dan penuh damai.”</p>
+          <p class="lop-quote-source editable">Adrian &amp; Valerie · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lop-section">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Adrian &amp; Valerie</h2>
+          <p class="editable">Dengan restu orang tua dan rasa syukur yang mendalam, kami mengawali hidup baru bersama dalam keteguhan cinta.</p>
+        </div>
+
+        <div class="lop-couple-grid">
+          <article class="lop-card lop-profile">
+            <div class="lop-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Obsidian Platinum" loading="lazy" decoding="async" />
+            </div>
+            <p class="lop-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Adrian Kusuma, M.Sc.</h3>
+            <p class="editable">Putra pertama dari Bpk. Wijaya Kusuma &amp; Ibu Helena Susanto</p>
+            <p class="lop-profile-origin editable">Senopati · Jakarta Selatan</p>
+          </article>
+
+          <article class="lop-card lop-profile">
+            <div class="lop-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Obsidian Platinum" loading="lazy" decoding="async" />
+            </div>
+            <p class="lop-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Valerie Tanoto, B.Des.</h3>
+            <p class="editable">Putri sulung dari Bpk. Robert Tanoto &amp; Ibu Grace Santoso</p>
+            <p class="lop-profile-origin editable">SCBD · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lop-section is-alt">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Rangkaian Acara · SCBD Jakarta</p>
+          <h2 class="editable">Pemberkatan &amp; Platinum Gala</h2>
+          <p class="editable">Dress code: Formal Black Tie — Hitam obsidian, charcoal, abu perak, atau platinum.</p>
+        </div>
+
+        <div class="lop-events-grid">
+          <article class="lop-card lop-event-card">
+            <span class="lop-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="lop-event-date editable">Sabtu, 29 September 2029</p>
+            <p class="editable">14.30 – 16.00 WIB</p>
+            <p class="editable lop-muted">The Glass Sanctuary · SCBD</p>
+          </article>
+          <article class="lop-card lop-event-card">
+            <span class="lop-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Platinum Aperitif</h3>
+            <p class="lop-event-date editable">Sabtu, 29 September 2029</p>
+            <p class="editable">18.00 – 19.00 WIB</p>
+            <p class="editable lop-muted">Sky Foyer · Lantai 8</p>
+          </article>
+          <article class="lop-card lop-event-card">
+            <span class="lop-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Formal Dinner Gala</h3>
+            <p class="lop-event-date editable">Sabtu, 29 September 2029</p>
+            <p class="editable">19.00 – 22.00 WIB</p>
+            <p class="editable lop-muted">The Grand Glass Ballroom · SCBD</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lop-section">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Lokasi Acara · SCBD</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">The Grand Glass Ballroom · SCBD Jakarta</p>
+        </div>
+
+        <div class="lop-card lop-map-card">
+          <div class="lop-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Obsidian Platinum"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2246%2C106.8099&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lop-map-address editable">Jl. Jend. Sudirman Kav. 52–53, Senayan, Kec. Kebayoran Baru, Jakarta Selatan 12190</p>
+          <a
+            class="lop-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2246%2C106.8099"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lop-section is-alt">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Jejak Cerita · Monochrome</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Pertemuan singkat di kota besar yang perlahan menjadi komitmen penuh ketenangan dan rasa saling percaya.</p>
+        </div>
+
+        <div class="lop-timeline">
+          <article class="lop-card lop-story-item">
+            <div class="lop-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Arsitektur &amp; Cahaya</h3>
+              <p class="editable">Bertemu dalam symposium desain urban dan melanjutkan obrolan hangat di tengah gemerlap malam SCBD.</p>
+            </div>
+          </article>
+          <article class="lop-card lop-story-item">
+            <div class="lop-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Janji Pertunangan</h3>
+              <p class="editable">Malam intim bersama keluarga di lounge monokrom yang disinari lilin perak dan alunan jazz lembut.</p>
+            </div>
+          </article>
+          <article class="lop-card lop-story-item">
+            <div class="lop-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Melangkah resmi sebagai pasangan suami istri disaksikan keluarga dan kerabat terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lop-section">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Obsidian &amp; Brushed Silver</h2>
+          <p class="editable">Nuansa hitam elegan dan cahaya perak yang menyoroti ketulusan kisah kami berdua.</p>
+        </div>
+
+        <div class="lop-gallery-grid">
+          <div class="lop-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Obsidian Platinum 1" loading="lazy" decoding="async" /></div>
+          <div class="lop-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Obsidian Platinum 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lop-section is-alt">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lop-gift-grid">
+          <article class="lop-gift-card">
+            <div class="lop-gift-seal" aria-hidden="true"><span>AK</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7740 5192 8830</code>
+            <p class="editable lop-muted">a.n. Adrian Kusuma</p>
+            <button type="button" class="lop-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lop-gift-card">
+            <div class="lop-gift-seal" aria-hidden="true"><span>VT</span></div>
+            <h3 class="editable">Bank Permata</h3>
+            <code class="editable" data-copy-target>4120 9981 5542</code>
+            <p class="editable lop-muted">a.n. Valerie Tanoto</p>
+            <button type="button" class="lop-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lop-section">
+      <div class="lop-inner lop-reveal">
+        <div class="lop-heading">
+          <p class="lop-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lop-card lop-rsvp-wrap">
+          <div class="lop-rsvp-summary" id="lop-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lop-rsvp-form" class="lop-rsvp-form" novalidate>
+            <div class="lop-field">
+              <label for="lop-guest-input">Nama Lengkap</label>
+              <input id="lop-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lop-field-row">
+              <div class="lop-field">
+                <label for="lop-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lop-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lop-field">
+                <label for="lop-count-input">Jumlah Tamu</label>
+                <input id="lop-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lop-field">
+              <label for="lop-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lop-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Adrian &amp; Valerie..." required></textarea>
+            </div>
+            <button type="submit" class="lop-btn-primary lop-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lop-rsvp-list" class="lop-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lop-section lop-footer is-alt">
+      <div class="lop-inner lop-reveal">
+        <p class="lop-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lop-footer-text editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah kehormatan terbesar bagi kami di malam istimewa ini.</p>
+        <a
+          class="lop-btn-primary"
+          href="https://wa.me/6281277002163?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Adrian%20%26%20Valerie."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lop-footer-names editable">Adrian &amp; Valerie</strong>
+        <p class="lop-footer-families editable">Keluarga Bpk. Wijaya Kusuma &amp; Keluarga Bpk. Robert Tanoto</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lop-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Obsidian Gala">
+    <span class="lop-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lop-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lop-lightbox" class="lop-lightbox">
+    <button type="button" id="lop-lightbox-close" class="lop-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lop-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lop-toast" class="lop-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-27"></script>
+  <script src="editor.js?v=20261221-27"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
