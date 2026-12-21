@@ -113,7 +113,7 @@ Setiap folder `frontend/templates/<slug>/` **wajib** memiliki:
 1. Update `automation/templates-100-queue.json`:
    - Set `"status": "done"` dan `"completed_at": "<ISO timestamp>"` pada setiap template yang berhasil selesai di batch ini.
    - Jalankan `node automation/batch-gate.mjs finish` agar `schedule_state` ikut tersinkron.
-2. Optimasi aset gambar otomatis (Progressive JPEG + thumbnail katalog `thumb.jpg` + `loading="lazy"`) & rebuild katalog statis agar preview Vercel / server produksi / mode offline selalu cepat & sinkron:
+2. Optimasi aset gambar otomatis (Progressive JPEG + thumbnail katalog `thumb.jpg` + `loading="lazy"`) & rebuild katalog statis agar server produksi / mode offline selalu cepat & sinkron:
    ```bash
    node automation/optimize-assets.mjs --add-lazy
    node automation/build-static-catalog.mjs

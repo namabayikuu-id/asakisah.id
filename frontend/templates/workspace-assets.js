@@ -6,7 +6,8 @@
   const isEditor = params.get('edit') === '1';
   if (!isEditor || !clientId) return;
 
-  const apiUrl = `${location.protocol}//${location.hostname}:4000/api`;
+  const isLocalHost = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  const apiUrl = `${isLocalHost ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000` : location.origin}/api`;
   const token = () => localStorage.getItem('admin_dashboard_token');
   let uploads = [];
   let selectedImage = null;

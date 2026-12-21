@@ -559,13 +559,20 @@
         <button type="button" id="trial-close" class="modal-close">×</button>
       </div>
       <form id="trial-form" class="form-grid">
+        <label>Pilihan Aktivasi
+          <select id="tr-plan">
+            <option value="trial">Uji Coba Gratis 14 Hari (Langsung Masuk Dashboard)</option>
+            <option value="monthly">Langganan Starter Bulanan — Rp 150.000/bln (Bayar via QRIS)</option>
+            <option value="yearly">Langganan Partner Tahunan — Rp 1.440.000/thn (Bayar via QRIS)</option>
+          </select>
+        </label>
         <label>Nama Usaha / Brand<input id="tr-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
         <label>Subdomain Etalase (namabrand.asakisah.id)<input id="tr-domain" required placeholder="contoh: undangan-nusantara" /></label>
         <label>No. WhatsApp Bisnis<input id="tr-wa" type="tel" required placeholder="081234567890" /></label>
         <label>Email Login<input id="tr-email" type="email" required /></label>
         <label>Password<input id="tr-password" type="password" required minlength="8" placeholder="Minimal 8 karakter" /></label>
         <p id="tr-error" class="msg-err"></p>
-        <button type="submit" id="tr-submit" class="btn btn-gold btn-block">Buat Akun &amp; Masuk Dashboard →</button>
+        <button type="submit" id="tr-submit" class="btn btn-gold btn-block">Buat Akun &amp; Lanjutkan →</button>
       </form>
     </div>
   </div>
@@ -609,16 +616,6 @@
       $('#lead-plan').addEventListener('change', syncDomainPrefByPlan);
       syncDomainPrefByPlan();
 
-      // Plan buttons scroll to lead form and preselect plan
-      document.querySelectorAll('[data-select-plan]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          $('#lead-plan').value = btn.dataset.selectPlan;
-          syncDomainPrefByPlan();
-          $('#konsultasi').scrollIntoView({ behavior: 'smooth' });
-          $('#lead-name').focus();
-        });
-      });
-
       // Mobile Navigation Drawer
       const navToggle = $('#land-nav-toggle');
       const mobileMenu = $('#land-mobile-menu');
@@ -634,17 +631,58 @@
         if (e.target.closest('a')) closeMobileMenu();
       });
 
-      // Instant Trial Modal
-      const openTrial = () => {
+      const updateTrialButtonLabel = () => {
+        const p = $('#tr-plan').value;
+        $('#tr-submit').textContent = p === 'trial'
+          ? 'Buat Akun & Masuk Dashboard →'
+          : 'Daftar & Lanjut ke Pembayaran QRIS →';
+      };
+      $('#tr-plan').addEventListener('change', updateTrialButtonLabel);
+
+      // Instant Trial / QRIS Subscription Modal
+      const openTrial = (defaultPlan = 'trial') => {
         closeMobileMenu();
         $('#tr-error').textContent = '';
+        $('#tr-plan').value = ['trial', 'monthly', 'yearly'].includes(defaultPlan) ? defaultPlan : 'trial';
+        updateTrialButtonLabel();
         if ($('#lead-business').value) $('#tr-name').value = $('#lead-business').value;
         if ($('#lead-wa').value) $('#tr-wa').value = $('#lead-wa').value;
         if ($('#lead-email').value) $('#tr-email').value = $('#lead-email').value;
         $('#trial-modal').classList.remove('hidden');
       };
+
+      // Plan buttons: monthly/yearly open subscription modal (redirects to private QRIS payment page); enterprise scrolls to consultation form
+      document.querySelectorAll('[data-select-plan]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const plan = btn.dataset.selectPlan;
+          if (plan === 'monthly' || plan === 'yearly') {
+            const existingToken = localStorage.getItem('admin_dashboard_token');
+            if (existingToken) {
+              try {
+                const subRes = await fetch(`${apiOrigin}/api/seller/subscription/checkout-qris`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${existingToken}` },
+                  body: JSON.stringify({ planCode: plan })
+                });
+                const subData = await subRes.json().catch(() => ({}));
+                if (subRes.ok && subData.paymentPageUrl) {
+                  location.href = subData.paymentPageUrl;
+                  return;
+                }
+              } catch { /* fall through to registration modal */ }
+            }
+            openTrial(plan);
+            return;
+          }
+          $('#lead-plan').value = plan;
+          syncDomainPrefByPlan();
+          $('#konsultasi').scrollIntoView({ behavior: 'smooth' });
+          $('#lead-name').focus();
+        });
+      });
+
       ['#open-trial-nav', '#open-trial-mobile', '#open-trial-hero', '#open-trial-bottom', '#lead-open-trial'].forEach((id) => {
-        $(id)?.addEventListener('click', openTrial);
+        $(id)?.addEventListener('click', () => openTrial('trial'));
       });
       $('#trial-close').addEventListener('click', () => $('#trial-modal').classList.add('hidden'));
       $('#trial-modal').addEventListener('click', (e) => {
@@ -656,6 +694,7 @@
         $('#tr-error').textContent = '';
         $('#tr-submit').disabled = true;
         try {
+          const selectedPlan = $('#tr-plan').value;
           const res = await fetch(`${apiOrigin}/api/auth/register-seller`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -670,6 +709,19 @@
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data.message || 'Gagal mendaftar seller.');
           localStorage.setItem('admin_dashboard_token', data.token);
+
+          if (selectedPlan === 'monthly' || selectedPlan === 'yearly') {
+            const subRes = await fetch(`${apiOrigin}/api/seller/subscription/checkout-qris`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.token}` },
+              body: JSON.stringify({ planCode: selectedPlan })
+            });
+            const subData = await subRes.json().catch(() => ({}));
+            if (subRes.ok && subData.paymentPageUrl) {
+              location.href = subData.paymentPageUrl;
+              return;
+            }
+          }
           location.href = 'index.html';
         } catch (err) {
           $('#tr-error').textContent = err.message;
