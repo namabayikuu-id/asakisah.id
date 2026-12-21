@@ -46,12 +46,100 @@ const SLOTS = {
 };
 
 function loadQueueItem(slug) {
+  let queueItem = null;
   try {
     const q = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
-    return (q.items || []).find((item) => item.slug === slug) || null;
+    queueItem = (q.items || []).find((item) => item.slug === slug) || null;
   } catch {
-    return null;
+    queueItem = null;
   }
+  let templateMeta = null;
+  try {
+    const tp = path.join(TEMPLATES_DIR, slug, 'template.json');
+    if (fs.existsSync(tp)) templateMeta = JSON.parse(fs.readFileSync(tp, 'utf8'));
+  } catch {
+    templateMeta = null;
+  }
+  if (!queueItem && !templateMeta) return null;
+  return {
+    ...(templateMeta || {}),
+    ...(queueItem || {}),
+    motifs: queueItem?.motifs || templateMeta?.description || null
+  };
+}
+
+function resolveHeroStyle(slug, category, name) {
+  const hay = `${slug} ${category} ${name}`.toLowerCase();
+  if (/aqiqah|akikah/.test(hay)) {
+    return {
+      occasion: 'Islamic baby Aqiqah & Tasmiyah celebration invitation cover background',
+      atmosphere: 'gentle dreamy pastel lighting, refined soft architectural Islamic arch framing, delicate botanicals and crescent accents, serene joyful nursery-inspired fine art aesthetic'
+    };
+  }
+  if (/khitan|sunat/.test(hay)) {
+    return {
+      occasion: 'Islamic circumcision (Walimatul Khitan) celebration invitation cover background',
+      atmosphere: 'warm dignified celebratory lighting, refined mosque dome arch or Nusantara decorative framing, uplifting festive family fine art aesthetic'
+    };
+  }
+  if (/sweet17|sweet seventeen/.test(hay)) {
+    return {
+      occasion: 'glamorous Sweet Seventeen birthday party invitation cover background',
+      atmosphere: 'sparkling soft bokeh fairy lights, satin pastel balloons and ribbon accents framing the edges, chic editorial luxury party aesthetic'
+    };
+  }
+  if (/safari|kids/.test(hay)) {
+    return {
+      occasion: 'cheerful tropical safari kids birthday party invitation cover background',
+      atmosphere: 'lush tropical monstera and palm leaves framing the border, warm sunny golden-hour glow, charming storybook watercolor and editorial illustration finish'
+    };
+  }
+  if (/birthday|ulang tahun/.test(hay)) {
+    return {
+      occasion: 'elegant milestone birthday celebration gala invitation cover background',
+      atmosphere: 'warm celebratory champagne bokeh lights, refined art-deco or festive framing around the borders, upscale editorial evening gala aesthetic'
+    };
+  }
+  if (/lamaran|engagement|sangjit|teapai/.test(hay)) {
+    return {
+      occasion: 'romantic luxury engagement (Lamaran) invitation cover background',
+      atmosphere: 'delicate botanical or floral border framing, soft silk drapery and warm golden studio lighting, intimate refined stationery fine art finish'
+    };
+  }
+  if (/syukuran|gala/.test(hay)) {
+    return {
+      occasion: 'formal warm family thanksgiving & gala invitation cover background',
+      atmosphere: 'refined architectural paneling, warm chandelier ambient glow in the upper corners, timeless ceremonial fine art editorial aesthetic'
+    };
+  }
+  if (category === 'Islami' || /islami|maroko|andalusia|cordoba|madinah|alhambra|ramadhan|quba|nabawi|fez|istanbul|damascus|baitullah|taj/.test(hay)) {
+    return {
+      occasion: 'luxury Islamic wedding invitation cover background',
+      atmosphere: 'ornate Islamic geometric arabesque and Moorish arch framing around the borders, warm lantern glow, serene architectural fine art editorial finish'
+    };
+  }
+  if (category === 'Floral' || /floral|botanical|sakura|garden|peony|rose|wisteria|lavender|meadow|orchid|eucalyptus|camellia|dahlia|magnolia|sunflower|tulip|lotus|wildflower|olive/.test(hay)) {
+    return {
+      occasion: 'luxury botanical & floral wedding invitation cover background',
+      atmosphere: 'lush painterly blooms and foliage gracefully framing the top and bottom borders, soft sunlit silk or textured cotton paper backdrop, romantic fine art stationery aesthetic'
+    };
+  }
+  if (category === 'Luxury' || /luxury|velvet|marble|baroque|gatsby|ballroom|champagne|chateau|palazzo|obsidian|crystal|emerald|sapphire|ruby|pearl|amalfi|riviera/.test(hay)) {
+    return {
+      occasion: 'ultra-luxury editorial wedding invitation cover background',
+      atmosphere: 'opulent architectural molding, metallic foil filigree framing, dramatic soft chiaroscuro chandelier light, haute-couture fine art stationery finish'
+    };
+  }
+  if (category === 'Modern' || category === 'Minimalis' || /modern|minimalis|editorial|kinfolk|scandi|zen|glass|clay|boho|coastal|cinema|film|coquette|monochrome|terracotta/.test(hay)) {
+    return {
+      occasion: 'contemporary editorial wedding invitation cover background',
+      atmosphere: 'clean architectural minimalism, tactile natural plaster or linen texture, sculpted sunlit shadow play, refined modern gallery aesthetic'
+    };
+  }
+  return {
+    occasion: `luxury Indonesian traditional heritage wedding invitation cover background (${category} theme)`,
+    atmosphere: 'authentic Nusantara architectural and textile-inspired border framing, warm ceremonial lighting, high-end fine art editorial finish'
+  };
 }
 
 function buildPrompt(slotFile, slug, item) {
@@ -63,7 +151,8 @@ function buildPrompt(slotFile, slug, item) {
   const accent = item?.accent_color || '#e2c16b';
 
   if (slotFile === 'hero-bg.jpg') {
-    return `Vertical 9:16 (${spec.target_width}x${spec.target_height}px) luxury wedding invitation cover background for "${name}" (${category} Indonesian heritage theme). Featuring authentic ${motifs}, rich color harmony of ${primary} and warm ${accent} gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.`;
+    const style = resolveHeroStyle(slug, category, name);
+    return `Vertical 9:16 (${spec.target_width}x${spec.target_height}px) ${style.occasion} for "${name}". Featuring authentic ${motifs}, cohesive color harmony of ${primary} and ${accent} accents, ${style.atmosphere}, with generous clean unobstructed center negative space for elegant typography overlay. STRICTLY NO text, NO letters, NO words, NO calligraphy, NO numbers, NO people, NO faces, NO watermark, NO logos.`;
   }
   if (slotFile === 'groom.jpg') {
     return `Vertical 3:4 (${spec.target_width}x${spec.target_height}px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by "${name}" (${motifs}), palette ${primary} with ${accent} gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.`;
