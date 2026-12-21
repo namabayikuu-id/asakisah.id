@@ -42,11 +42,11 @@ export const SELLER_SUBSCRIPTION_PLANS = {
   yearly: {
     code: 'yearly',
     name: 'Partner Tahunan',
-    amount: 1440000,
+    amount: 1200000,
     currency: 'IDR',
     durationDays: 365,
     billingCycle: 'yearly',
-    description: 'Langganan Partner Seller Asakisah.id (1 Tahun · Hemat 20% + Custom Domain Ready)'
+    description: 'Langganan Partner Seller Asakisah.id (1 Tahun · Hemat 33% + Custom Domain Ready)'
   }
 };
 
