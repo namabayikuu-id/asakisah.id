@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#293d30" />
+  <meta name="description" content="Undangan pernikahan Floral Jasmine White bernuansa hijau daun sirih (#293d30) dan emas sampanye lembut (#e6d39c) dengan motif ronce melati putih segar yang sakral dan romantis." />
+  <title>Floral Jasmine White · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-25" />
+</head>
+<body class="fjk-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fjk-particles" class="fjk-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/gamelan-jawa.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fjk-cover" class="fjk-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fjk-hangings" aria-hidden="true">
+      <div class="fjk-hanging"><svg viewBox="0 0 80 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 V158" stroke="#e6d39c" stroke-width="1.4"/>
+        <path d="M40 28 C28 34 26 48 34 52 C40 52 44 42 40 28 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <path d="M40 46 C52 52 54 66 46 70 C40 70 36 60 40 46 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <circle cx="40" cy="84" r="5.2" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="100" r="5.2" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="116" r="4.8" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="132" r="4.4" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <path d="M40 144 C36 150 36 160 40 166 C44 160 44 150 40 144 Z" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+      </svg></div>
+      <div class="fjk-hanging is-right"><svg viewBox="0 0 80 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 V158" stroke="#e6d39c" stroke-width="1.4"/>
+        <path d="M40 28 C28 34 26 48 34 52 C40 52 44 42 40 28 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <path d="M40 46 C52 52 54 66 46 70 C40 70 36 60 40 46 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <circle cx="40" cy="84" r="5.2" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="100" r="5.2" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="116" r="4.8" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="132" r="4.4" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <path d="M40 144 C36 150 36 160 40 166 C44 160 44 150 40 144 Z" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+      </svg></div>
+    </div>
+    <div class="fjk-cover-card">
+      <div class="fjk-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="23" stroke="#e6d39c" stroke-width="1.4" fill="rgba(41,61,48,0.10)"/>
+        <path d="M32 14 C23 24 22 36 32 48 C42 36 41 24 32 14 Z" fill="rgba(41,61,48,0.22)" stroke="#293d30" stroke-width="1.1"/>
+        <circle cx="32" cy="28" r="5" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+        <circle cx="26" cy="34" r="4" fill="#fcfaf0" stroke="#8b7338" stroke-width="0.9"/>
+        <circle cx="38" cy="34" r="4" fill="#fcfaf0" stroke="#8b7338" stroke-width="0.9"/>
+        <circle cx="32" cy="32" r="1.9" fill="#e6d39c"/>
+      </svg></div>
+      <p class="fjk-cover-sub">Sacred Jasmine Grace</p>
+      <p class="fjk-cover-kicker">The Floral Wedding · Jasmine White</p>
+      <h2 class="fjk-cover-names">Dharma & Sekarini</h2>
+      <p class="fjk-cover-date">Sabtu, 7 April 2029 · Yogyakarta</p>
+      <div class="fjk-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fjk-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fjk-section fjk-hero">
+      <div class="fjk-hangings" aria-hidden="true">
+        <div class="fjk-hanging"><svg viewBox="0 0 80 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 V158" stroke="#e6d39c" stroke-width="1.4"/>
+        <path d="M40 28 C28 34 26 48 34 52 C40 52 44 42 40 28 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <path d="M40 46 C52 52 54 66 46 70 C40 70 36 60 40 46 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <circle cx="40" cy="84" r="5.2" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="100" r="5.2" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="116" r="4.8" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="132" r="4.4" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <path d="M40 144 C36 150 36 160 40 166 C44 160 44 150 40 144 Z" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+      </svg></div>
+        <div class="fjk-hanging is-right"><svg viewBox="0 0 80 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 0 V158" stroke="#e6d39c" stroke-width="1.4"/>
+        <path d="M40 28 C28 34 26 48 34 52 C40 52 44 42 40 28 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <path d="M40 46 C52 52 54 66 46 70 C40 70 36 60 40 46 Z" fill="rgba(41,61,48,0.68)" stroke="#e6d39c" stroke-width="0.9"/>
+        <circle cx="40" cy="84" r="5.2" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="100" r="5.2" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="116" r="4.8" fill="#ffffff" stroke="#e6d39c" stroke-width="1.1"/>
+        <circle cx="40" cy="132" r="4.4" fill="#fcfaf2" stroke="#e6d39c" stroke-width="1.1"/>
+        <path d="M40 144 C36 150 36 160 40 166 C44 160 44 150 40 144 Z" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+      </svg></div>
+      </div>
+      <div class="fjk-inner fjk-hero-panel">
+        <div class="fjk-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="16" y1="23" x2="88" y2="23" stroke="#d4bd7b" stroke-width="1.3"/>
+        <line x1="152" y1="23" x2="224" y2="23" stroke="#d4bd7b" stroke-width="1.3"/>
+        <circle cx="106" cy="23" r="4.2" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+        <circle cx="120" cy="23" r="6" fill="#ffffff" stroke="#8b7338" stroke-width="1.2"/>
+        <circle cx="120" cy="23" r="2" fill="#e6d39c"/>
+        <circle cx="134" cy="23" r="4.2" fill="#ffffff" stroke="#293d30" stroke-width="1"/>
+      </svg></div>
+        <div class="fjk-hero-crest editable">Ronce Melati Putih · Daun Sirih · Emas Romantis</div>
+        <p class="fjk-hero-eyebrow editable">Undangan Pernikahan Adat & Floral</p>
+        <h1 class="editable">Dharma & Sekarini</h1>
+        <p class="fjk-hero-intro editable">Dengan penuh kerendahan hati dan memohon ridho-Nya, kami mengundang Bapak/Ibu/Saudara/i untuk memberikan doa restu pada pernikahan kami yang dihiasi keharuman ronce melati putih.</p>
+        <p class="fjk-hero-greet" id="fjk-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fjk-hero-date editable">Sabtu, 7 April 2029 · Yogyakarta</div>
+
+        <div class="fjk-countdown" data-countdown-date="2029-04-07T08:00:00+07:00" aria-label="Hitung mundur hari bahagia Dharma & Sekarini">
+          <div class="fjk-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fjk-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fjk-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fjk-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fjk-section is-alt">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-card fjk-quote-box">
+          <p class="fjk-quote-motif editable">Harum Melati · Luhur Budi</p>
+          <p class="fjk-quote-extra editable">Pesan Luhur</p>
+          <p class="fjk-quote-text editable">“Bak ronce melati putih yang dirangkai satu per satu dengan ketelitian dan kasih, semoga ikatan suci kami terjaga dalam keharmonisan, kesetiaan, dan keberkahan.”</p>
+          <p class="fjk-quote-source editable">Dharma & Sekarini · Yogyakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fjk-section">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Dharma & Sekarini</h2>
+          <p class="editable">Bersama doa restu orang tua dan keluarga besar, kami berniat mengikat janji suci pernikahan.</p>
+        </div>
+
+        <div class="fjk-couple-grid">
+          <article class="fjk-card fjk-profile">
+            <div class="fjk-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Jasmine White" loading="lazy" decoding="async" />
+            </div>
+            <p class="fjk-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Dharma Pradipta Nugroho, S.T.</h3>
+            <p class="editable">Putra pertama dari Bpk. Supriyanto Nugroho & Ibu Endang Lestari</p>
+            <p class="fjk-profile-origin editable">Kotabaru · Kota Yogyakarta</p>
+          </article>
+
+          <article class="fjk-card fjk-profile">
+            <div class="fjk-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Jasmine White" loading="lazy" decoding="async" />
+            </div>
+            <p class="fjk-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Sekarini Ayu Larasati, S.I.Kom.</h3>
+            <p class="editable">Putri kedua dari Bpk. Hartono Wibisana & Ibu Sri Wahyuni</p>
+            <p class="fjk-profile-origin editable">Sariharjo · Sleman, Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fjk-section is-alt">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Rangkaian Acara · Pendopo Melati</p>
+          <h2 class="editable">Akad Nikah & Pawiwahan</h2>
+          <p class="editable">Dress code: Kebaya/batik bernuansa hijau botol, putih gading, atau emas sampanye lembut.</p>
+        </div>
+
+        <div class="fjk-events-grid">
+          <article class="fjk-card fjk-event-card">
+            <span class="fjk-event-badge editable">Sakral</span>
+            <h3 class="editable">Akad Nikah & Sungkeman</h3>
+            <p class="fjk-event-date editable">Sabtu, 7 April 2029</p>
+            <p class="editable">08.00 – 10.00 WIB</p>
+            <p class="editable fjk-muted">Pendopo Taman Melati, Sleman</p>
+          </article>
+          <article class="fjk-card fjk-event-card">
+            <span class="fjk-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Resepsi Keluarga & Tamu</h3>
+            <p class="fjk-event-date editable">Sabtu, 7 April 2029</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable fjk-muted">Pendopo Taman Melati · Yogyakarta</p>
+          </article>
+          <article class="fjk-card fjk-event-card">
+            <span class="fjk-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Ramah Tamah Sahabat</h3>
+            <p class="fjk-event-date editable">Sabtu, 7 April 2029</p>
+            <p class="editable">13.30 – 15.00 WIB</p>
+            <p class="editable fjk-muted">Pendopo Taman Melati · Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fjk-section">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Lokasi Acara · Yogyakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Pendopo Taman Melati, Sleman</p>
+        </div>
+
+        <div class="fjk-card fjk-map-card">
+          <div class="fjk-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Jasmine White"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.7470,110.3554&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fjk-map-address editable">Jl. Palagan Tentara Pelajar Km 7, Sariharjo, Kec. Ngaglik, Sleman, DI Yogyakarta 55581</p>
+          <a
+            class="fjk-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.7470,110.3554"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fjk-section is-alt">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Kisah Cinta · Untaian Melati</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Perjalanan sederhana yang dipertemukan waktu dan dirawat bersama dengan doa kedua keluarga.</p>
+        </div>
+
+        <div class="fjk-timeline">
+          <article class="fjk-card fjk-story-item">
+            <div class="fjk-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Sapaan di Yogyakarta</h3>
+              <p class="editable">Pertemuan pertama dalam sebuah acara budaya dan seni tradisi di kawasan Kotabaru.</p>
+            </div>
+          </article>
+          <article class="fjk-card fjk-story-item">
+            <div class="fjk-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Prosesi Lamaran</h3>
+              <p class="editable">Ditemani wangi melati segar, kedua keluarga saling mengikat silaturahmi.</p>
+            </div>
+          </article>
+          <article class="fjk-card fjk-story-item">
+            <div class="fjk-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Ikrar Pernikahan</h3>
+              <p class="editable">Memulai rumah tangga baru dengan doa restu penuh dari orang-orang terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fjk-section">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Ronce Melati & Emas Sampanye</h2>
+          <p class="editable">Kehangatan nuansa daun sirih hijau pekat berpadu putih melati dan aksen emas yang anggun.</p>
+        </div>
+
+        <div class="fjk-gallery-grid">
+          <div class="fjk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Jasmine White 1" loading="lazy" decoding="async" /></div>
+          <div class="fjk-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Jasmine White 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fjk-section is-alt">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fjk-gift-grid">
+          <article class="fjk-gift-card">
+            <div class="fjk-gift-seal" aria-hidden="true"><span>DP</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1370 0194 5528 1</code>
+            <p class="editable fjk-muted">a.n. Dharma Pradipta Nugroho</p>
+            <button type="button" class="fjk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fjk-gift-card">
+            <div class="fjk-gift-seal" aria-hidden="true"><span>SA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4560 7782 1109</code>
+            <p class="editable fjk-muted">a.n. Sekarini Ayu Larasati</p>
+            <button type="button" class="fjk-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fjk-section">
+      <div class="fjk-inner fjk-reveal">
+        <div class="fjk-heading">
+          <p class="fjk-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fjk-card fjk-rsvp-wrap">
+          <div class="fjk-rsvp-summary" id="fjk-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fjk-rsvp-form" class="fjk-rsvp-form" novalidate>
+            <div class="fjk-field">
+              <label for="fjk-guest-input">Nama Lengkap</label>
+              <input id="fjk-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fjk-field-row">
+              <div class="fjk-field">
+                <label for="fjk-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fjk-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fjk-field">
+                <label for="fjk-count-input">Jumlah Tamu</label>
+                <input id="fjk-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fjk-field">
+              <label for="fjk-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fjk-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Dharma & Sekarini..." required></textarea>
+            </div>
+            <button type="submit" class="fjk-btn-primary fjk-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fjk-rsvp-list" class="fjk-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fjk-section fjk-footer is-alt">
+      <div class="fjk-inner fjk-reveal">
+        <p class="fjk-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fjk-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fjk-btn-primary"
+          href="https://wa.me/6281244002029?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Dharma%20%26%20Sekarini."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fjk-footer-names editable">Dharma & Sekarini</strong>
+        <p class="fjk-footer-families editable">Keluarga Bpk. Supriyanto Nugroho & Keluarga Bpk. Hartono Wibisana</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fjk-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Gamelan Melati Kraton">
+    <span class="fjk-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fjk-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fjk-lightbox" class="fjk-lightbox">
+    <button type="button" id="fjk-lightbox-close" class="fjk-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fjk-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fjk-toast" class="fjk-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-25"></script>
+  <script src="editor.js?v=20261221-25"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

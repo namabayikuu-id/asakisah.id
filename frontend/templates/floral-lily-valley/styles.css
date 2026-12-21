@@ -1,0 +1,1168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #2d4739;
+  --accent: #edf2ea;
+  --flv-deep: #1e3127;
+  --flv-main: #2d4739;
+  --flv-mid: #4d735e;
+  --flv-accent: #edf2ea;
+  --flv-accent-strong: #385b48;
+  --flv-accent-soft: #20352a;
+  --flv-text: #24362c;
+  --flv-muted: rgba(36, 54, 44, 0.78);
+  --flv-page-bg: radial-gradient(circle at 18% 10%, rgba(169, 198, 174, 0.34), transparent 46%), linear-gradient(180deg, #f6f9f4 0%, #eaf0e6 55%, #dfe8da 100%);
+  --flv-main-bg: linear-gradient(180deg, #fafcf8 0%, #eef3eb 52%, #f7faf5 100%);
+  --flv-card-bg: linear-gradient(165deg, rgba(255, 255, 253, 0.96), rgba(240, 245, 237, 0.96));
+  --flv-alt-bg: rgba(218, 229, 214, 0.48);
+  --flv-surface: rgba(45, 71, 57, 0.07);
+  --flv-border: rgba(45, 71, 57, 0.24);
+  --flv-border-soft: rgba(130, 162, 138, 0.42);
+  --flv-shadow: 0 22px 54px rgba(30, 49, 39, 0.13);
+  --flv-btn-bg: linear-gradient(135deg, #2d4739 0%, #3f6350 58%, #1e3127 100%);
+  --flv-btn-text: #f4f8f2;
+  --flv-btn-border: rgba(237, 242, 234, 0.78);
+  --flv-input-bg: rgba(255, 255, 254, 0.98);
+  --flv-nav-bg: rgba(248, 251, 246, 0.95);
+  --flv-cover-scrim: radial-gradient(circle at 50% 45%, rgba(255, 255, 253, 0.12), rgba(30, 49, 39, 0.26) 80%), linear-gradient(180deg, rgba(30, 49, 39, 0.18) 0%, rgba(45, 71, 57, 0.10) 50%, rgba(30, 49, 39, 0.28) 100%);
+  --flv-hero-scrim: radial-gradient(circle at 50% 35%, rgba(255, 255, 253, 0.24), transparent 62%), linear-gradient(180deg, rgba(45, 71, 57, 0.22) 0%, rgba(237, 242, 234, 0.45) 60%, rgba(246, 249, 244, 0.96) 100%);
+  --flv-hero-panel-bg: rgba(252, 254, 250, 0.90);
+  --flv-portrait-frame-bg: linear-gradient(180deg, #edf2ea 0%, #c8d9c8 48%, #2d4739 100%);
+  --flv-seal-bg: radial-gradient(circle at 35% 30%, #ffffff, #e5eee2);
+  --flv-badge-hadir-bg: rgba(45, 120, 78, 0.14);
+  --flv-badge-hadir-fg: #1f5a38;
+  --flv-badge-ragu-bg: rgba(196, 168, 92, 0.22);
+  --flv-badge-ragu-fg: #6a5216;
+  --flv-badge-no-bg: rgba(168, 62, 68, 0.14);
+  --flv-badge-no-fg: #7c242a;
+  --flv-card-radius: 26px;
+  --flv-portrait-radius: 140px 140px 24px 24px;
+  --flv-portrait-img-radius: 134px 134px 18px 18px;
+  --flv-font-display: 'Cormorant Garamond', Georgia, serif;
+  --flv-font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--flv-text);
+  background: var(--flv-page-bg);
+  font-family: var(--flv-font-body);
+  line-height: 1.68;
+  overflow-x: hidden;
+}
+
+body.flv-locked {
+  overflow: hidden;
+}
+
+@keyframes flvSealGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 211, 156, 0.24), 0 12px 28px rgba(0, 0, 0, 0.14); }
+  50% { box-shadow: 0 0 0 10px rgba(230, 211, 156, 0), 0 16px 34px rgba(0, 0, 0, 0.20); }
+}
+
+@keyframes flvFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes flvSway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+@keyframes flvParticleFall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.72; }
+  85% { opacity: 0.48; }
+  100% { transform: translate3d(var(--drift, 28px), 108vh, 0) rotate(220deg); opacity: 0; }
+}
+
+@keyframes flvSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.flv-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 15;
+}
+
+.flv-particle {
+  position: absolute;
+  top: -24px;
+  width: var(--size, 8px);
+  height: var(--size, 8px);
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 50% 50% 62% 62%; background: radial-gradient(circle at 35% 30%, #ffffff, #e1ebd9 70%, rgba(45,71,57,0.22) 100%); box-shadow: 0 2px 6px rgba(45,71,57,0.12);
+  animation: flvParticleFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+.flv-particle.is-alt {
+  border-radius: 50%; background: radial-gradient(circle, #ffffff, rgba(237,242,234,0.65));
+}
+
+.flv-hangings {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 clamp(10px, 4vw, 32px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.flv-hanging {
+  width: clamp(56px, 14vw, 88px);
+  transform-origin: top center;
+  animation: flvSway 5.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.flv-hanging.is-right {
+  animation-delay: -2.9s;
+}
+
+.flv-hanging.is-right svg {
+  transform: scaleX(-1);
+}
+
+.flv-hanging svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+/* COVER GATE */
+.flv-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    var(--flv-cover-scrim),
+    url('assets/hero-bg.jpg') center center / cover no-repeat;
+  transition: opacity 0.72s ease, transform 0.72s ease, visibility 0.72s ease;
+}
+
+.flv-cover.is-opened,
+body.canva-studio-active .flv-cover {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.flv-cover-card {
+  position: relative;
+  z-index: 6;
+  width: min(446px, 100%);
+  padding: clamp(30px, 6vw, 44px) clamp(22px, 5vw, 34px);
+  border-radius: var(--flv-card-radius);
+  background: var(--flv-hero-panel-bg);
+  border: 1.5px solid var(--flv-border);
+  box-shadow: var(--flv-shadow);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+
+.flv-cover-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: calc(var(--flv-card-radius) - 5px);
+  border: 1px solid var(--flv-border-soft);
+  pointer-events: none;
+}
+
+.flv-cover-card::after,
+.flv-hero-panel::after {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #96b59b, #2d4739, #96b59b, transparent);
+  pointer-events: none;
+}
+
+.flv-seal {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--flv-seal-bg);
+  border: 1.5px solid var(--flv-accent);
+  display: grid;
+  place-items: center;
+  animation: flvSealGlow 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.flv-seal svg {
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+}
+
+.flv-cover-sub {
+  font-family: var(--flv-font-display);
+  font-size: clamp(1.02rem, 2.7vw, 1.24rem);
+  letter-spacing: 0.05em;
+  color: var(--flv-accent-strong);
+  margin: 0 0 6px;
+}
+
+.flv-cover-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--flv-muted);
+}
+
+.flv-cover-names {
+  font-family: var(--flv-font-display);
+  font-size: clamp(2.05rem, 5.8vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 12px 0 8px;
+  color: var(--flv-accent-soft);
+  letter-spacing: 0.02em;
+}
+
+.flv-cover-date {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--flv-text);
+  letter-spacing: 0.02em;
+}
+
+.flv-guest-box {
+  margin: 20px auto 24px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--flv-surface);
+  border: 1px solid var(--flv-border);
+}
+
+.flv-guest-box small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flv-muted);
+  margin-bottom: 4px;
+}
+
+.flv-guest-box strong {
+  font-family: var(--flv-font-display);
+  font-size: 1.22rem;
+  color: var(--flv-accent-soft);
+}
+
+.flv-btn-primary {
+  position: relative;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: 1px solid var(--flv-btn-border);
+  border-radius: 999px;
+  background: var(--flv-btn-bg);
+  color: var(--flv-btn-text);
+  font-family: var(--flv-font-body);
+  font-weight: 800;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.flv-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+}
+
+#open-invitation {
+  position: relative;
+  z-index: 10;
+  cursor: pointer;
+}
+
+/* MAIN CONTAINER & SECTIONS */
+main#app {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-bottom: 96px;
+  background: var(--flv-main-bg);
+  box-shadow: 0 0 72px rgba(0, 0, 0, 0.16);
+  border-left: 1px solid var(--flv-border-soft);
+  border-right: 1px solid var(--flv-border-soft);
+}
+
+.flv-section {
+  position: relative;
+  padding: clamp(50px, 8vw, 86px) clamp(18px, 5vw, 48px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--flv-border-soft);
+}
+
+.flv-section.is-alt {
+  background-image: radial-gradient(rgba(45, 71, 57, 0.08) 1.3px, transparent 1.3px);
+  background-size: 28px 28px;
+  background-color: var(--flv-alt-bg);
+}
+
+.flv-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.flv-card {
+  position: relative;
+  padding: clamp(24px, 4.5vw, 36px);
+  border-radius: var(--flv-card-radius);
+  background: var(--flv-card-bg);
+  border: 1px solid var(--flv-border);
+  box-shadow: var(--flv-shadow);
+  backdrop-filter: blur(8px);
+}
+
+.flv-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: calc(var(--flv-card-radius) - 5px);
+  border: 1px solid var(--flv-border-soft);
+  pointer-events: none;
+}
+
+.flv-heading {
+  text-align: center;
+  margin-bottom: clamp(26px, 5vw, 40px);
+}
+
+.flv-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--flv-accent-strong);
+}
+
+.flv-heading h2 {
+  margin: 0 0 10px;
+  font-family: var(--flv-font-display);
+  font-size: clamp(1.75rem, 4.8vw, 2.5rem);
+  color: var(--flv-accent-soft);
+  letter-spacing: 0.02em;
+  line-height: 1.24;
+}
+
+.flv-heading p {
+  margin: 0 auto;
+  max-width: 560px;
+  color: var(--flv-muted);
+  font-size: 0.92rem;
+}
+
+/* Hero */
+.flv-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: clamp(98px, 15vw, 134px);
+  background:
+    var(--flv-hero-scrim),
+    url('assets/hero-bg.jpg') center center / cover no-repeat;
+}
+
+.flv-hero-panel {
+  position: relative;
+  padding: clamp(30px, 5vw, 46px) clamp(20px, 5vw, 42px);
+  border-radius: var(--flv-card-radius);
+  background: var(--flv-hero-panel-bg);
+  border: 1px solid var(--flv-border);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--flv-shadow);
+  overflow: hidden;
+}
+
+.flv-hero-panel::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: calc(var(--flv-card-radius) - 5px);
+  border: 1px solid var(--flv-border-soft);
+  pointer-events: none;
+}
+
+.flv-hero-ornament {
+  width: min(240px, 72%);
+  margin: 0 auto 12px;
+  animation: flvFloat 5.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.flv-hero-ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.flv-hero-crest {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--flv-accent-strong);
+  font-family: var(--flv-font-display);
+  font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+  letter-spacing: 0.08em;
+}
+
+.flv-hero-eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--flv-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.flv-hero h1 {
+  margin: 12px 0 14px;
+  font-family: var(--flv-font-display);
+  font-size: clamp(2.2rem, 6.2vw, 3.6rem);
+  line-height: 1.16;
+  color: var(--flv-accent-soft);
+  font-weight: 700;
+}
+
+.flv-hero-intro {
+  max-width: 540px;
+  margin: 0 auto;
+  color: var(--flv-text);
+  font-size: 0.94rem;
+}
+
+.flv-hero-greet {
+  margin: 12px auto 0;
+  font-size: 0.86rem;
+  color: var(--flv-muted);
+}
+
+.flv-hero-greet strong {
+  color: var(--flv-accent-strong);
+}
+
+.flv-hero-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto 24px;
+  padding: 9px 22px;
+  border-radius: 16px;
+  max-width: 100%;
+  background: var(--flv-surface);
+  border: 1px solid var(--flv-border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flv-accent-soft);
+}
+
+.flv-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(58px, 1fr));
+  gap: clamp(8px, 2vw, 14px);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.flv-cd-box {
+  padding: 13px 8px;
+  border-radius: 12px;
+  background: var(--flv-surface);
+  border: 1px solid var(--flv-border);
+}
+
+.flv-cd-box strong {
+  display: block;
+  font-family: var(--flv-font-display);
+  font-size: clamp(1.38rem, 3.8vw, 1.95rem);
+  color: var(--flv-accent-soft);
+  line-height: 1.1;
+}
+
+.flv-cd-box span {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flv-muted);
+}
+
+/* Quote */
+.flv-quote-box {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.flv-quote-motif {
+  font-family: var(--flv-font-display);
+  font-size: clamp(1.12rem, 2.8vw, 1.44rem);
+  color: var(--flv-accent-strong);
+  margin: 0 0 8px;
+}
+
+.flv-quote-extra {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--flv-accent-strong);
+  margin: 0 0 12px;
+}
+
+.flv-quote-text {
+  font-size: clamp(0.98rem, 2.4vw, 1.14rem);
+  font-style: italic;
+  margin: 0 0 14px;
+  color: var(--flv-text);
+}
+
+.flv-quote-source {
+  margin: 0;
+  color: var(--flv-accent-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Couple */
+.flv-couple-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.flv-profile {
+  text-align: center;
+}
+
+.flv-portrait-frame {
+  width: clamp(166px, 40vw, 214px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 18px;
+  padding: 6px;
+  border-radius: var(--flv-portrait-radius);
+  background: var(--flv-portrait-frame-bg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+.flv-portrait-frame img,
+.flv-portrait-frame svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--flv-portrait-img-radius);
+  display: block;
+}
+
+.flv-profile-role {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--flv-accent-strong);
+  margin: 0 0 4px;
+}
+
+.flv-profile h3 {
+  margin: 0 0 8px;
+  font-family: var(--flv-font-display);
+  font-size: clamp(1.22rem, 2.8vw, 1.48rem);
+  color: var(--flv-accent-soft);
+}
+
+.flv-profile p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--flv-muted);
+}
+
+.flv-profile-origin {
+  margin-top: 8px !important;
+  color: var(--flv-accent-strong) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+/* Events */
+.flv-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.flv-event-card {
+  text-align: center;
+}
+
+.flv-event-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--flv-border);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--flv-accent-soft);
+  background: var(--flv-surface);
+  margin-bottom: 12px;
+}
+
+.flv-event-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--flv-font-display);
+  font-size: 1.24rem;
+  color: var(--flv-accent-soft);
+}
+
+.flv-event-card p {
+  margin: 4px 0;
+  font-size: 0.88rem;
+}
+
+.flv-event-date {
+  color: var(--flv-accent-strong);
+  font-weight: 700;
+}
+
+.flv-muted {
+  color: var(--flv-muted);
+}
+
+/* Map */
+.flv-map-card {
+  text-align: center;
+}
+
+.flv-map-box {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--flv-border);
+  background: var(--flv-surface);
+  margin-bottom: 16px;
+}
+
+.maps-embed {
+  width: 100%;
+  height: clamp(230px, 42vw, 330px);
+  border: 0;
+  display: block;
+}
+
+.flv-map-address {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--flv-muted);
+}
+
+/* Story */
+.flv-timeline {
+  display: grid;
+  gap: 14px;
+}
+
+.flv-story-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.flv-story-year {
+  min-width: 82px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-family: var(--flv-font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--flv-btn-text);
+  background: var(--flv-btn-bg);
+}
+
+.flv-story-item h3 {
+  margin: 0 0 4px;
+  font-family: var(--flv-font-display);
+  color: var(--flv-accent-soft);
+  font-size: 1.2rem;
+}
+
+.flv-story-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--flv-muted);
+}
+
+/* Gallery */
+.flv-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.flv-gallery-item {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--flv-border);
+  background: var(--flv-surface);
+  aspect-ratio: 4 / 3;
+}
+
+.flv-gallery-item img,
+.flv-gallery-item svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flv-gallery-item img {
+  cursor: zoom-in;
+  transition: transform 0.42s ease;
+}
+
+.flv-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+/* Gift */
+.flv-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.flv-gift-card {
+  position: relative;
+  text-align: center;
+  padding: 26px 20px;
+  border-radius: var(--flv-card-radius);
+  background: var(--flv-card-bg);
+  border: 1px solid var(--flv-border);
+  box-shadow: var(--flv-shadow);
+}
+
+.flv-gift-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: calc(var(--flv-card-radius) - 5px);
+  border: 1px solid var(--flv-border-soft);
+  pointer-events: none;
+}
+
+.flv-gift-seal {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--flv-btn-bg);
+  color: var(--flv-btn-text);
+  font-family: var(--flv-font-display);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+}
+
+.flv-gift-card h3 {
+  margin: 0;
+  font-family: var(--flv-font-display);
+  color: var(--flv-accent-soft);
+}
+
+.flv-gift-card code {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--flv-text);
+}
+
+.flv-copy-btn {
+  position: relative;
+  z-index: 4;
+  margin-top: 12px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--flv-border);
+  background: var(--flv-surface);
+  color: var(--flv-accent-soft);
+  font-family: var(--flv-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.flv-copy-btn:hover {
+  background: var(--flv-btn-bg);
+  color: var(--flv-btn-text);
+}
+
+/* RSVP & Guestbook */
+.flv-rsvp-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.flv-rsvp-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.flv-rsvp-summary > div {
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: var(--flv-surface);
+  border: 1px solid var(--flv-border-soft);
+}
+
+.flv-rsvp-summary strong {
+  display: block;
+  font-family: var(--flv-font-display);
+  font-size: 1.54rem;
+  color: var(--flv-accent-soft);
+  line-height: 1.1;
+}
+
+.flv-rsvp-summary span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--flv-muted);
+}
+
+.flv-rsvp-form {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.flv-field-row {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 12px;
+}
+
+.flv-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--flv-accent-soft);
+}
+
+.flv-field input,
+.flv-field select,
+.flv-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--flv-border);
+  background: var(--flv-input-bg);
+  color: var(--flv-text);
+  font-family: var(--flv-font-body);
+  font-size: 0.9rem;
+}
+
+.flv-field input:focus,
+.flv-field select:focus,
+.flv-field textarea:focus {
+  outline: 2px solid #6f9678;
+  outline-offset: 1px;
+}
+
+.flv-submit-btn {
+  justify-self: start;
+}
+
+.flv-rsvp-list {
+  display: grid;
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.flv-wish-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--flv-surface);
+  border: 1px solid var(--flv-border-soft);
+}
+
+.flv-wish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.flv-wish-head strong {
+  font-size: 0.9rem;
+  color: var(--flv-accent-soft);
+}
+
+.flv-wish-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.flv-wish-badge.is-hadir { background: var(--flv-badge-hadir-bg); color: var(--flv-badge-hadir-fg); }
+.flv-wish-badge.is-ragu { background: var(--flv-badge-ragu-bg); color: var(--flv-badge-ragu-fg); }
+.flv-wish-badge.is-tidak_hadir { background: var(--flv-badge-no-bg); color: var(--flv-badge-no-fg); }
+
+.flv-wish-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--flv-muted);
+}
+
+/* Footer */
+.flv-footer {
+  text-align: center;
+  border-bottom: none;
+}
+
+.flv-footer-title {
+  font-family: var(--flv-font-display);
+  font-size: clamp(1.38rem, 3.6vw, 1.9rem);
+  color: var(--flv-accent-soft);
+  margin: 0 0 8px;
+}
+
+.flv-footer-text {
+  max-width: 540px;
+  margin: 0 auto 22px;
+  color: var(--flv-muted);
+}
+
+.flv-footer-names {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--flv-font-display);
+  font-size: 1.66rem;
+  color: var(--flv-accent-strong);
+  font-weight: 700;
+}
+
+.flv-footer-families {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: var(--flv-muted);
+}
+
+/* Floating Music Button */
+.flv-music-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 72px;
+  z-index: 95;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid #5d8469;
+  background: var(--flv-nav-bg);
+  color: var(--flv-accent-soft);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.flv-music-btn.is-playing .flv-music-icon {
+  animation: flvSpin 4s linear infinite;
+}
+
+/* Bottom Navigation */
+.flv-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--flv-nav-bg);
+  border: 1px solid rgba(45, 71, 57, 0.26);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  max-width: calc(100vw - 20px);
+  overflow-x: auto;
+}
+
+.flv-nav a {
+  padding: 6px 7px;
+  border-radius: 999px;
+  color: var(--flv-accent-soft);
+  text-decoration: none;
+  font-size: 0.69rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.flv-nav a:hover {
+  background: var(--flv-surface);
+}
+
+/* Reveal */
+.flv-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.62s ease, transform 0.62s ease;
+}
+
+.flv-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Lightbox */
+.flv-lightbox {
+  position: relative;
+  padding: 0;
+  border: 1.5px solid var(--flv-accent);
+  border-radius: 14px;
+  background: #f6f9f4;
+  color: var(--flv-text);
+  max-width: min(92vw, 720px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.50);
+}
+
+.flv-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  pointer-events: none;
+}
+
+.flv-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+}
+
+.flv-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--flv-accent);
+  background: var(--flv-nav-bg);
+  color: var(--flv-accent-soft);
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 4;
+}
+
+.flv-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 78px;
+  transform: translate(-50%, 16px);
+  z-index: 250;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--flv-nav-bg);
+  border: 1px solid var(--flv-accent);
+  color: var(--flv-accent-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.flv-toast.is-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 560px) {
+  .flv-story-item {
+    grid-template-columns: 1fr;
+  }
+  .flv-field-row {
+    grid-template-columns: 1fr;
+  }
+  .flv-cover-card {
+    padding: 26px 18px;
+  }
+  .flv-rsvp-summary {
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flv-particle,
+  .flv-hanging,
+  .flv-seal,
+  .flv-hero-ornament,
+  .flv-music-btn.is-playing .flv-music-icon {
+    animation: none !important;
+  }
+}

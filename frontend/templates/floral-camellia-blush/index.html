@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6e3b46" />
+  <meta name="description" content="Undangan pernikahan Floral Camellia Blush bernuansa rosewood plum (#6e3b46) dan blush kamelia lembut (#f7d6d9) dengan bingkai oval klasik serta tekstur kertas linen halus." />
+  <title>Floral Camellia Blush · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-25" />
+</head>
+<body class="fcb-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fcb-particles" class="fcb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fcb-cover" class="fcb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fcb-hangings" aria-hidden="true">
+      <div class="fcb-hanging"><svg viewBox="0 0 84 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 Q44 42 42 96" stroke="#b9868f" stroke-width="1.4"/>
+        <ellipse cx="42" cy="112" rx="18" ry="22" stroke="#6e3b46" stroke-width="1.1" fill="rgba(247,214,217,0.22)"/>
+        <circle cx="42" cy="108" r="11" fill="#f7d6d9" stroke="#6e3b46" stroke-width="1.1"/>
+        <circle cx="42" cy="108" r="6" fill="#fbe8ea" stroke="#945a66" stroke-width="0.9"/>
+        <circle cx="42" cy="108" r="2.2" fill="#d9a87e"/>
+        <path d="M27 98 Q20 92 25 87 Q33 91 31 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M57 98 Q64 92 59 87 Q51 91 53 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M42 134 V162" stroke="#b9868f" stroke-width="1.3"/>
+      </svg></div>
+      <div class="fcb-hanging is-right"><svg viewBox="0 0 84 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 Q44 42 42 96" stroke="#b9868f" stroke-width="1.4"/>
+        <ellipse cx="42" cy="112" rx="18" ry="22" stroke="#6e3b46" stroke-width="1.1" fill="rgba(247,214,217,0.22)"/>
+        <circle cx="42" cy="108" r="11" fill="#f7d6d9" stroke="#6e3b46" stroke-width="1.1"/>
+        <circle cx="42" cy="108" r="6" fill="#fbe8ea" stroke="#945a66" stroke-width="0.9"/>
+        <circle cx="42" cy="108" r="2.2" fill="#d9a87e"/>
+        <path d="M27 98 Q20 92 25 87 Q33 91 31 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M57 98 Q64 92 59 87 Q51 91 53 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M42 134 V162" stroke="#b9868f" stroke-width="1.3"/>
+      </svg></div>
+    </div>
+    <div class="fcb-cover-card">
+      <div class="fcb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="32" cy="32" rx="20" ry="25" stroke="#6e3b46" stroke-width="1.2" fill="rgba(247,214,217,0.32)"/>
+        <ellipse cx="32" cy="32" rx="16" ry="21" stroke="#b9868f" stroke-width="0.8" stroke-dasharray="2 2"/>
+        <circle cx="32" cy="31" r="10.5" fill="#f7d6d9" stroke="#6e3b46" stroke-width="1.1"/>
+        <path d="M26 31 C26 26 38 26 38 31 C38 36 26 36 26 31 Z" fill="#fff0f1" stroke="#945a66" stroke-width="0.9"/>
+        <circle cx="32" cy="31" r="2.2" fill="#c9936d"/>
+      </svg></div>
+      <p class="fcb-cover-sub">Timeless Linen Romance</p>
+      <p class="fcb-cover-kicker">The Floral Wedding · Camellia Blush</p>
+      <h2 class="fcb-cover-names">Bagas & Calista</h2>
+      <p class="fcb-cover-date">Minggu, 11 Maret 2029 · Jakarta Selatan</p>
+      <div class="fcb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fcb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fcb-section fcb-hero">
+      <div class="fcb-hangings" aria-hidden="true">
+        <div class="fcb-hanging"><svg viewBox="0 0 84 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 Q44 42 42 96" stroke="#b9868f" stroke-width="1.4"/>
+        <ellipse cx="42" cy="112" rx="18" ry="22" stroke="#6e3b46" stroke-width="1.1" fill="rgba(247,214,217,0.22)"/>
+        <circle cx="42" cy="108" r="11" fill="#f7d6d9" stroke="#6e3b46" stroke-width="1.1"/>
+        <circle cx="42" cy="108" r="6" fill="#fbe8ea" stroke="#945a66" stroke-width="0.9"/>
+        <circle cx="42" cy="108" r="2.2" fill="#d9a87e"/>
+        <path d="M27 98 Q20 92 25 87 Q33 91 31 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M57 98 Q64 92 59 87 Q51 91 53 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M42 134 V162" stroke="#b9868f" stroke-width="1.3"/>
+      </svg></div>
+        <div class="fcb-hanging is-right"><svg viewBox="0 0 84 186" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 Q44 42 42 96" stroke="#b9868f" stroke-width="1.4"/>
+        <ellipse cx="42" cy="112" rx="18" ry="22" stroke="#6e3b46" stroke-width="1.1" fill="rgba(247,214,217,0.22)"/>
+        <circle cx="42" cy="108" r="11" fill="#f7d6d9" stroke="#6e3b46" stroke-width="1.1"/>
+        <circle cx="42" cy="108" r="6" fill="#fbe8ea" stroke="#945a66" stroke-width="0.9"/>
+        <circle cx="42" cy="108" r="2.2" fill="#d9a87e"/>
+        <path d="M27 98 Q20 92 25 87 Q33 91 31 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M57 98 Q64 92 59 87 Q51 91 53 99" fill="rgba(110,59,70,0.35)"/>
+        <path d="M42 134 V162" stroke="#b9868f" stroke-width="1.3"/>
+      </svg></div>
+      </div>
+      <div class="fcb-inner fcb-hero-panel">
+        <div class="fcb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="16" y1="23" x2="88" y2="23" stroke="#d8a7ad" stroke-width="1.3"/>
+        <line x1="152" y1="23" x2="224" y2="23" stroke="#d8a7ad" stroke-width="1.3"/>
+        <ellipse cx="120" cy="23" rx="16" ry="11" fill="rgba(247,214,217,0.45)" stroke="#6e3b46" stroke-width="1.1"/>
+        <circle cx="120" cy="23" r="5" fill="#f7d6d9" stroke="#6e3b46" stroke-width="1"/>
+        <circle cx="120" cy="23" r="1.8" fill="#6e3b46"/>
+      </svg></div>
+        <div class="fcb-hero-crest editable">Kamelia Merah Muda · Bingkai Oval Klasik · Kertas Linen</div>
+        <p class="fcb-hero-eyebrow editable">Undangan Pernikahan Klasik Romantis</p>
+        <h1 class="editable">Bagas & Calista</h1>
+        <p class="fcb-hero-intro editable">Dengan kelembutan hati dan restu keluarga, kami mengundang Bapak/Ibu/Saudara/i untuk turut merayakan hari penuh cinta dalam balutan nuansa kamelia blush dan tekstur linen hangat.</p>
+        <p class="fcb-hero-greet" id="fcb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fcb-hero-date editable">Minggu, 11 Maret 2029 · Jakarta Selatan</div>
+
+        <div class="fcb-countdown" data-countdown-date="2029-03-11T09:30:00+07:00" aria-label="Hitung mundur hari bahagia Bagas & Calista">
+          <div class="fcb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fcb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fcb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fcb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fcb-section is-alt">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-card fcb-quote-box">
+          <p class="fcb-quote-motif editable">Keanggunan Kamelia · Cinta Abadi</p>
+          <p class="fcb-quote-extra editable">Syair Kasih</p>
+          <p class="fcb-quote-text editable">“Dalam tiap kelopak kamelia yang lembut dan kertas linen yang menyimpan kisah, kami memilih saling menggenggam erat hari ini, esok, dan selamanya.”</p>
+          <p class="fcb-quote-source editable">Bagas & Calista · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fcb-section">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Bagas & Calista</h2>
+          <p class="editable">Berawal dari saling memahami dan doa terbaik orang tua, kami bersiap menyambut kehidupan baru bersama.</p>
+        </div>
+
+        <div class="fcb-couple-grid">
+          <article class="fcb-card fcb-profile">
+            <div class="fcb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Camellia Blush" loading="lazy" decoding="async" />
+            </div>
+            <p class="fcb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bagas Prawira Utama, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bpk. Arifin Utama & Ibu Widiastuti</p>
+            <p class="fcb-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+
+          <article class="fcb-card fcb-profile">
+            <div class="fcb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Camellia Blush" loading="lazy" decoding="async" />
+            </div>
+            <p class="fcb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Calista Aurelia Kartika, S.E.</h3>
+            <p class="editable">Putri tunggal dari Bpk. Gunawan Kartika & Ibu Maya Sari</p>
+            <p class="fcb-profile-origin editable">Kemang · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fcb-section is-alt">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Rangkaian Acara · Classic Oval Soiree</p>
+          <h2 class="editable">Janji Suci & Jamuan Sore</h2>
+          <p class="editable">Dress code: Blush pastel, dusty rose, champagne linen, atau rosewood elegan.</p>
+        </div>
+
+        <div class="fcb-events-grid">
+          <article class="fcb-card fcb-event-card">
+            <span class="fcb-event-badge editable">Ceremony</span>
+            <h3 class="editable">Akad / Pemberkatan</h3>
+            <p class="fcb-event-date editable">Minggu, 11 Maret 2029</p>
+            <p class="editable">09.30 – 11.00 WIB</p>
+            <p class="editable fcb-muted">Ruang Kamelia, Kemang House</p>
+          </article>
+          <article class="fcb-card fcb-event-card">
+            <span class="fcb-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Intimate Luncheon</h3>
+            <p class="fcb-event-date editable">Minggu, 11 Maret 2029</p>
+            <p class="editable">11.30 – 13.30 WIB</p>
+            <p class="editable fcb-muted">Paviliun Linen · Jakarta Selatan</p>
+          </article>
+          <article class="fcb-card fcb-event-card">
+            <span class="fcb-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Afternoon Tea & Toast</h3>
+            <p class="fcb-event-date editable">Minggu, 11 Maret 2029</p>
+            <p class="editable">14.00 – 16.00 WIB</p>
+            <p class="editable fcb-muted">Paviliun Linen · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fcb-section">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Lokasi Acara · Jakarta Selatan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Paviliun Linen Kemang</p>
+        </div>
+
+        <div class="fcb-card fcb-map-card">
+          <div class="fcb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Camellia Blush"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2607,106.8133&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fcb-map-address editable">Jl. Kemang Raya No. 48, Bangka, Kec. Mampang Prapatan, Jakarta Selatan 12730</p>
+          <a
+            class="fcb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2607,106.8133"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fcb-section is-alt">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Kisah Kami · Lembaran Linen</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Setiap bab perjalanan kami ditulis dengan tawa sederhana, saling percaya, dan rasa syukur yang tak pernah pudar.</p>
+        </div>
+
+        <div class="fcb-timeline">
+          <article class="fcb-card fcb-story-item">
+            <div class="fcb-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Obrolan Pertama</h3>
+              <p class="editable">Dipertemukan di sebuah toko buku dan galeri seni klasik di kawasan Kemang.</p>
+            </div>
+          </article>
+          <article class="fcb-card fcb-story-item">
+            <div class="fcb-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Momen Pertunangan</h3>
+              <p class="editable">Dengan cincin sederhana dan buket kamelia merah muda, kami berjanji melangkah lebih jauh.</p>
+            </div>
+          </article>
+          <article class="fcb-card fcb-story-item">
+            <div class="fcb-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Awal Selamanya</h3>
+              <p class="editable">Mengikat janji suci di hadapan keluarga dan sahabat yang kami cintai.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fcb-section">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Kamelia Blush & Bingkai Oval</h2>
+          <p class="editable">Rangkaian potret bernuansa lembut dusty rose, kertas linen krem, dan senyum hangat berdua.</p>
+        </div>
+
+        <div class="fcb-gallery-grid">
+          <div class="fcb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Camellia Blush 1" loading="lazy" decoding="async" /></div>
+          <div class="fcb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Camellia Blush 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fcb-section is-alt">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fcb-gift-grid">
+          <article class="fcb-gift-card">
+            <div class="fcb-gift-seal" aria-hidden="true"><span>BP</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5270 8841 9034</code>
+            <p class="editable fcb-muted">a.n. Bagas Prawira Utama</p>
+            <button type="button" class="fcb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fcb-gift-card">
+            <div class="fcb-gift-seal" aria-hidden="true"><span>CA</span></div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0842 1193 675</code>
+            <p class="editable fcb-muted">a.n. Calista Aurelia Kartika</p>
+            <button type="button" class="fcb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fcb-section">
+      <div class="fcb-inner fcb-reveal">
+        <div class="fcb-heading">
+          <p class="fcb-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fcb-card fcb-rsvp-wrap">
+          <div class="fcb-rsvp-summary" id="fcb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fcb-rsvp-form" class="fcb-rsvp-form" novalidate>
+            <div class="fcb-field">
+              <label for="fcb-guest-input">Nama Lengkap</label>
+              <input id="fcb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fcb-field-row">
+              <div class="fcb-field">
+                <label for="fcb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fcb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fcb-field">
+                <label for="fcb-count-input">Jumlah Tamu</label>
+                <input id="fcb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fcb-field">
+              <label for="fcb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fcb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Bagas & Calista..." required></textarea>
+            </div>
+            <button type="submit" class="fcb-btn-primary fcb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fcb-rsvp-list" class="fcb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fcb-section fcb-footer is-alt">
+      <div class="fcb-inner fcb-reveal">
+        <p class="fcb-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fcb-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fcb-btn-primary"
+          href="https://wa.me/6281388002029?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Bagas%20%26%20Calista."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fcb-footer-names editable">Bagas & Calista</strong>
+        <p class="fcb-footer-families editable">Keluarga Bpk. Arifin Utama & Keluarga Bpk. Gunawan Kartika</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fcb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Kertas Linen">
+    <span class="fcb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fcb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fcb-lightbox" class="fcb-lightbox">
+    <button type="button" id="fcb-lightbox-close" class="fcb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fcb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fcb-toast" class="fcb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-25"></script>
+  <script src="editor.js?v=20261221-25"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#594218" />
+  <meta name="description" content="Undangan pernikahan Floral Sunflower Meadow bernuansa madu hangat (#594218) dan kuning matahari keemasan (#f2c94c) dengan suasana ladang outdoor yang ceria dan penuh cahaya sore." />
+  <title>Floral Sunflower Meadow · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-25" />
+</head>
+<body class="fsm-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fsm-particles" class="fsm-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fsm-cover" class="fsm-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fsm-hangings" aria-hidden="true">
+      <div class="fsm-hanging"><svg viewBox="0 0 84 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 V94" stroke="#b58d24" stroke-width="1.4"/>
+        <circle cx="42" cy="112" r="14" fill="#f2c94c" stroke="#594218" stroke-width="1"/>
+        <path d="M42 93 L46 105 L59 101 L50 112 L59 123 L46 119 L42 131 L38 119 L25 123 L34 112 L25 101 L38 105 Z" fill="#f2c94c" stroke="#9a710f" stroke-width="0.9"/>
+        <circle cx="42" cy="112" r="6.8" fill="#594218"/>
+        <circle cx="42" cy="112" r="2.6" fill="#d9b13a"/>
+        <path d="M42 132 V160" stroke="#b58d24" stroke-width="1.3"/>
+      </svg></div>
+      <div class="fsm-hanging is-right"><svg viewBox="0 0 84 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 V94" stroke="#b58d24" stroke-width="1.4"/>
+        <circle cx="42" cy="112" r="14" fill="#f2c94c" stroke="#594218" stroke-width="1"/>
+        <path d="M42 93 L46 105 L59 101 L50 112 L59 123 L46 119 L42 131 L38 119 L25 123 L34 112 L25 101 L38 105 Z" fill="#f2c94c" stroke="#9a710f" stroke-width="0.9"/>
+        <circle cx="42" cy="112" r="6.8" fill="#594218"/>
+        <circle cx="42" cy="112" r="2.6" fill="#d9b13a"/>
+        <path d="M42 132 V160" stroke="#b58d24" stroke-width="1.3"/>
+      </svg></div>
+    </div>
+    <div class="fsm-cover-card">
+      <div class="fsm-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="23" stroke="#9a710f" stroke-width="1.2" fill="rgba(242,201,76,0.22)"/>
+        <path d="M32 13 L36 24 L47 20 L39 30 L49 32 L39 35 L46 45 L35 39 L32 51 L29 39 L18 45 L25 35 L15 32 L25 30 L17 20 L28 24 Z" fill="#f2c94c" stroke="#594218" stroke-width="1"/>
+        <circle cx="32" cy="32" r="7" fill="#594218"/>
+      </svg></div>
+      <p class="fsm-cover-sub">Golden Hour Celebration</p>
+      <p class="fsm-cover-kicker">The Floral Wedding · Sunflower Meadow</p>
+      <h2 class="fsm-cover-names">Rendra & Mentari</h2>
+      <p class="fsm-cover-date">Sabtu, 12 Mei 2029 · Batu, Malang</p>
+      <div class="fsm-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fsm-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fsm-section fsm-hero">
+      <div class="fsm-hangings" aria-hidden="true">
+        <div class="fsm-hanging"><svg viewBox="0 0 84 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 V94" stroke="#b58d24" stroke-width="1.4"/>
+        <circle cx="42" cy="112" r="14" fill="#f2c94c" stroke="#594218" stroke-width="1"/>
+        <path d="M42 93 L46 105 L59 101 L50 112 L59 123 L46 119 L42 131 L38 119 L25 123 L34 112 L25 101 L38 105 Z" fill="#f2c94c" stroke="#9a710f" stroke-width="0.9"/>
+        <circle cx="42" cy="112" r="6.8" fill="#594218"/>
+        <circle cx="42" cy="112" r="2.6" fill="#d9b13a"/>
+        <path d="M42 132 V160" stroke="#b58d24" stroke-width="1.3"/>
+      </svg></div>
+        <div class="fsm-hanging is-right"><svg viewBox="0 0 84 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 V94" stroke="#b58d24" stroke-width="1.4"/>
+        <circle cx="42" cy="112" r="14" fill="#f2c94c" stroke="#594218" stroke-width="1"/>
+        <path d="M42 93 L46 105 L59 101 L50 112 L59 123 L46 119 L42 131 L38 119 L25 123 L34 112 L25 101 L38 105 Z" fill="#f2c94c" stroke="#9a710f" stroke-width="0.9"/>
+        <circle cx="42" cy="112" r="6.8" fill="#594218"/>
+        <circle cx="42" cy="112" r="2.6" fill="#d9b13a"/>
+        <path d="M42 132 V160" stroke="#b58d24" stroke-width="1.3"/>
+      </svg></div>
+      </div>
+      <div class="fsm-inner fsm-hero-panel">
+        <div class="fsm-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="16" y1="23" x2="90" y2="23" stroke="#d9b13a" stroke-width="1.3"/>
+        <line x1="150" y1="23" x2="224" y2="23" stroke="#d9b13a" stroke-width="1.3"/>
+        <circle cx="120" cy="23" r="9.5" fill="#f2c94c" stroke="#594218" stroke-width="1.1"/>
+        <circle cx="120" cy="23" r="4.5" fill="#594218"/>
+        <circle cx="96" cy="23" r="2.5" fill="#9a710f"/>
+        <circle cx="144" cy="23" r="2.5" fill="#9a710f"/>
+      </svg></div>
+        <div class="fsm-hero-crest editable">Bunga Matahari Emas · Sore Hangat · Suasana Outdoor</div>
+        <p class="fsm-hero-eyebrow editable">Undangan Pernikahan Outdoor Hangat</p>
+        <h1 class="editable">Rendra & Mentari</h1>
+        <p class="fsm-hero-intro editable">Dengan senyum cerah dan hati penuh syukur, kami mengundang Bapak/Ibu/Saudara/i merayakan hari bahagia kami di tengah hangatnya cahaya sore ladang bunga matahari Kota Batu.</p>
+        <p class="fsm-hero-greet" id="fsm-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fsm-hero-date editable">Sabtu, 12 Mei 2029 · Batu, Malang</div>
+
+        <div class="fsm-countdown" data-countdown-date="2029-05-12T15:30:00+07:00" aria-label="Hitung mundur hari bahagia Rendra & Mentari">
+          <div class="fsm-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fsm-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fsm-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fsm-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fsm-section is-alt">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-card fsm-quote-box">
+          <p class="fsm-quote-motif editable">Cahaya Sore · Setia Menghadap</p>
+          <p class="fsm-quote-extra editable">Pesan Mentari</p>
+          <p class="fsm-quote-text editable">“Sebagaimana bunga matahari yang selalu setia menghadap cahaya, semoga hati kami berdua senantiasa mencari kebaikan, kehangatan, dan tawa bersama.”</p>
+          <p class="fsm-quote-source editable">Rendra & Mentari · Batu 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fsm-section">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Rendra & Mentari</h2>
+          <p class="editable">Menyambut hari baru bersama restu kedua orang tua dan doa tulus seluruh sahabat.</p>
+        </div>
+
+        <div class="fsm-couple-grid">
+          <article class="fsm-card fsm-profile">
+            <div class="fsm-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Sunflower Meadow" loading="lazy" decoding="async" />
+            </div>
+            <p class="fsm-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Rendra Surya Saputra, S.P.</h3>
+            <p class="editable">Putra kedua dari Bpk. Wahyu Saputra & Ibu Sunarti</p>
+            <p class="fsm-profile-origin editable">Lowokwaru · Kota Malang</p>
+          </article>
+
+          <article class="fsm-card fsm-profile">
+            <div class="fsm-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Sunflower Meadow" loading="lazy" decoding="async" />
+            </div>
+            <p class="fsm-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Mentari Cahya Kirani, S.Pd.</h3>
+            <p class="editable">Putri pertama dari Bpk. Agus Purnomo & Ibu Dewi Anggraini</p>
+            <p class="fsm-profile-origin editable">Bumiaji · Kota Batu</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fsm-section is-alt">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Rangkaian Acara · Golden Meadow Party</p>
+          <h2 class="editable">Janji Suci & Pesta Kebun Sore</h2>
+          <p class="editable">Dress code: Earth tone hangat, kuning mustard lembut, cokelat madu, atau krem gading.</p>
+        </div>
+
+        <div class="fsm-events-grid">
+          <article class="fsm-card fsm-event-card">
+            <span class="fsm-event-badge editable">Akad / Janji</span>
+            <h3 class="editable">Upacara Pernikahan</h3>
+            <p class="fsm-event-date editable">Sabtu, 12 Mei 2029</p>
+            <p class="editable">15.30 – 16.45 WIB</p>
+            <p class="editable fsm-muted">Gazebo Ladang Surya, Batu</p>
+          </article>
+          <article class="fsm-card fsm-event-card">
+            <span class="fsm-event-badge editable">Golden Hour</span>
+            <h3 class="editable">Sunset Garden Reception</h3>
+            <p class="fsm-event-date editable">Sabtu, 12 Mei 2029</p>
+            <p class="editable">17.00 – 19.00 WIB</p>
+            <p class="editable fsm-muted">Padang Surya Agro Estate · Batu</p>
+          </article>
+          <article class="fsm-card fsm-event-card">
+            <span class="fsm-event-badge editable">Evening</span>
+            <h3 class="editable">Acoustic Music & Dinner</h3>
+            <p class="fsm-event-date editable">Sabtu, 12 Mei 2029</p>
+            <p class="editable">19.00 – 20.30 WIB</p>
+            <p class="editable fsm-muted">Padang Surya Agro Estate · Batu</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fsm-section">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Lokasi Acara · Kota Batu, Malang</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Padang Surya Agro Estate, Kota Batu</p>
+        </div>
+
+        <div class="fsm-card fsm-map-card">
+          <div class="fsm-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Sunflower Meadow"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.8712,112.5269&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fsm-map-address editable">Jl. Selecta Raya No. 19, Tulungrejo, Kec. Bumiaji, Kota Batu, Jawa Timur 65336</p>
+          <a
+            class="fsm-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.8712,112.5269"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fsm-section is-alt">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Kisah Kami · Ladang Cahaya</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Berawal dari kebetulan yang menyenangkan di kaki gunung hingga tumbuh menjadi cinta yang hangat.</p>
+        </div>
+
+        <div class="fsm-timeline">
+          <article class="fsm-card fsm-story-item">
+            <div class="fsm-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Sore di Kebun Bunga</h3>
+              <p class="editable">Pertama kali saling menyapa saat menjadi relawan acara panen dan fotografi sore di Batu.</p>
+            </div>
+          </article>
+          <article class="fsm-card fsm-story-item">
+            <div class="fsm-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Janji Bersama</h3>
+              <p class="editable">Keluarga besar bertemu dengan penuh kehangatan dan memberikan restu terbaik.</p>
+            </div>
+          </article>
+          <article class="fsm-card fsm-story-item">
+            <div class="fsm-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Merayakan Mentari</h3>
+              <p class="editable">Mengucapkan janji suci saat cahaya keemasan sore menyinari bukit Kota Batu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fsm-section">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Ladang Matahari & Cahaya Sore</h2>
+          <p class="editable">Potret ceria penuh energi hangat bernuansa kuning keemasan, cokelat madu, dan senyum lepas.</p>
+        </div>
+
+        <div class="fsm-gallery-grid">
+          <div class="fsm-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Sunflower Meadow 1" loading="lazy" decoding="async" /></div>
+          <div class="fsm-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Sunflower Meadow 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fsm-section is-alt">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fsm-gift-grid">
+          <article class="fsm-gift-card">
+            <div class="fsm-gift-seal" aria-hidden="true"><span>RS</span></div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0051 0104 8832 509</code>
+            <p class="editable fsm-muted">a.n. Rendra Surya Saputra</p>
+            <button type="button" class="fsm-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fsm-gift-card">
+            <div class="fsm-gift-seal" aria-hidden="true"><span>MC</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>3150 6472 9104</code>
+            <p class="editable fsm-muted">a.n. Mentari Cahya Kirani</p>
+            <button type="button" class="fsm-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fsm-section">
+      <div class="fsm-inner fsm-reveal">
+        <div class="fsm-heading">
+          <p class="fsm-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fsm-card fsm-rsvp-wrap">
+          <div class="fsm-rsvp-summary" id="fsm-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fsm-rsvp-form" class="fsm-rsvp-form" novalidate>
+            <div class="fsm-field">
+              <label for="fsm-guest-input">Nama Lengkap</label>
+              <input id="fsm-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fsm-field-row">
+              <div class="fsm-field">
+                <label for="fsm-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fsm-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fsm-field">
+                <label for="fsm-count-input">Jumlah Tamu</label>
+                <input id="fsm-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fsm-field">
+              <label for="fsm-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fsm-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Rendra & Mentari..." required></textarea>
+            </div>
+            <button type="submit" class="fsm-btn-primary fsm-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fsm-rsvp-list" class="fsm-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fsm-section fsm-footer is-alt">
+      <div class="fsm-inner fsm-reveal">
+        <p class="fsm-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fsm-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fsm-btn-primary"
+          href="https://wa.me/6281555002029?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Rendra%20%26%20Mentari."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fsm-footer-names editable">Rendra & Mentari</strong>
+        <p class="fsm-footer-families editable">Keluarga Bpk. Wahyu Saputra & Keluarga Bpk. Agus Purnomo</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fsm-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Sore Keemasan">
+    <span class="fsm-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fsm-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fsm-lightbox" class="fsm-lightbox">
+    <button type="button" id="fsm-lightbox-close" class="fsm-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fsm-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fsm-toast" class="fsm-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-25"></script>
+  <script src="editor.js?v=20261221-25"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

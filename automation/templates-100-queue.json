@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-20T21:02:11.482Z",
-    "last_batch_completed_at": "2026-12-20T21:05:11.649Z",
-    "next_eligible_at": "2026-12-21T03:02:11.482Z"
+    "last_batch_started_at": "2026-12-21T00:19:47.224Z",
+    "last_batch_completed_at": "2026-12-21T00:24:03.072Z",
+    "next_eligible_at": "2026-12-21T06:19:47.224Z"
   },
   "items": [
     {
@@ -2052,8 +2052,8 @@
       "font_pair": "Cormorant Garamond + Manrope",
       "base_price": 170000,
       "motifs": "Bunga lily lembah putih menjuntai, dedaunan hijau zamrud lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T00:24:02.985Z"
     },
     {
       "index": 147,
@@ -2066,8 +2066,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Bunga kamelia merah muda pucat, bingkai oval klasik, tekstur kertas linen",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T00:24:02.985Z"
     },
     {
       "index": 148,
@@ -2080,8 +2080,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Ronce melati putih segar, daun sirih hijau tua, sentuhan emas romantis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T00:24:02.985Z"
     },
     {
       "index": 149,
@@ -2094,8 +2094,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Bunga dahlia merah anggur pekat, mawar dusty, dedaunan musim gugur",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T00:24:02.985Z"
     },
     {
       "index": 150,
@@ -2108,8 +2108,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Ladang bunga matahari keemasan sore hari, suasana outdoor hangat ceria",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T00:24:02.985Z"
     },
     {
       "index": 151,
@@ -2122,8 +2122,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Ranting bunga sakura merah muda lembut, kelopak gugur melayang halus",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T00:24:02.985Z"
     },
     {
       "index": 152,
