@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2a2433" />
+  <meta name="description" content="Undangan pernikahan Luxury Crystal Ballroom bernuansa plum-charcoal elegan (#2a2433) dengan lampu gantung kristal megah, pilar marmer hotel bintang lima, dan kilau bokeh emas sampanye (#f0d8a8)." />
+  <title>Luxury Crystal Ballroom · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-28" />
+</head>
+<body class="lcb-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lcb-particles" class="lcb-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lcb-cover" class="lcb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lcb-hangings" aria-hidden="true">
+      <div class="lcb-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#f0d8a8" stroke-width="1.2"/>
+      <line x1="26" y1="0" x2="26" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <line x1="62" y1="0" x2="62" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="44" cy="24" r="4" fill="#fff4da" opacity="0.8"/>
+      <path d="M26 112 L33 128 L26 144 L19 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M62 112 L69 128 L62 144 L55 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M44 86 L58 118 L44 152 L30 118 Z" fill="rgba(255,244,218,0.26)" stroke="#f0d8a8" stroke-width="1.2"/>
+      <path d="M44 98 L51 118 L44 138 L37 118 Z" fill="#f0d8a8" opacity="0.58"/>
+      <path d="M44 158 L50 176 L44 192 L38 176 Z" fill="rgba(255,244,218,0.34)" stroke="#f0d8a8" stroke-width="1"/>
+      <circle cx="44" cy="198" r="2.8" fill="#fff4da"/>
+    </svg></div>
+      <div class="lcb-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#f0d8a8" stroke-width="1.2"/>
+      <line x1="26" y1="0" x2="26" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <line x1="62" y1="0" x2="62" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="44" cy="24" r="4" fill="#fff4da" opacity="0.8"/>
+      <path d="M26 112 L33 128 L26 144 L19 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M62 112 L69 128 L62 144 L55 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M44 86 L58 118 L44 152 L30 118 Z" fill="rgba(255,244,218,0.26)" stroke="#f0d8a8" stroke-width="1.2"/>
+      <path d="M44 98 L51 118 L44 138 L37 118 Z" fill="#f0d8a8" opacity="0.58"/>
+      <path d="M44 158 L50 176 L44 192 L38 176 Z" fill="rgba(255,244,218,0.34)" stroke="#f0d8a8" stroke-width="1"/>
+      <circle cx="44" cy="198" r="2.8" fill="#fff4da"/>
+    </svg></div>
+    </div>
+    <div class="lcb-cover-card">
+      <div class="lcb-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="25" stroke="#f0d8a8" stroke-width="1.4" stroke-dasharray="2 2"/>
+      <polygon points="32,12 46,28 32,52 18,28" stroke="#fff4da" stroke-width="1.35" fill="rgba(240,216,168,0.12)"/>
+      <polyline points="18,28 32,33 46,28" stroke="#f0d8a8" stroke-width="1.1"/>
+      <line x1="32" y1="12" x2="32" y2="52" stroke="#f0d8a8" stroke-width="0.9" opacity="0.7"/>
+      <circle cx="32" cy="24" r="2.4" fill="#fff4da"/>
+    </svg></div>
+      <p class="lcb-cover-sub">Five-Star Grand Ballroom Celebration</p>
+      <p class="lcb-cover-kicker">Crystal Chandelier · Marble Pillars · Gold Bokeh</p>
+      <h2 class="lcb-cover-names">Raffael &amp; Aurelia</h2>
+      <p class="lcb-cover-date">Sabtu, 24 November 2029 · Senayan, Jakarta</p>
+      <div class="lcb-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lcb-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lcb-section lcb-hero">
+      <div class="lcb-hangings" aria-hidden="true">
+        <div class="lcb-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#f0d8a8" stroke-width="1.2"/>
+      <line x1="26" y1="0" x2="26" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <line x1="62" y1="0" x2="62" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="44" cy="24" r="4" fill="#fff4da" opacity="0.8"/>
+      <path d="M26 112 L33 128 L26 144 L19 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M62 112 L69 128 L62 144 L55 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M44 86 L58 118 L44 152 L30 118 Z" fill="rgba(255,244,218,0.26)" stroke="#f0d8a8" stroke-width="1.2"/>
+      <path d="M44 98 L51 118 L44 138 L37 118 Z" fill="#f0d8a8" opacity="0.58"/>
+      <path d="M44 158 L50 176 L44 192 L38 176 Z" fill="rgba(255,244,218,0.34)" stroke="#f0d8a8" stroke-width="1"/>
+      <circle cx="44" cy="198" r="2.8" fill="#fff4da"/>
+    </svg></div>
+        <div class="lcb-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#f0d8a8" stroke-width="1.2"/>
+      <line x1="26" y1="0" x2="26" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <line x1="62" y1="0" x2="62" y2="112" stroke="#f0d8a8" stroke-width="0.9" opacity="0.72"/>
+      <circle cx="44" cy="24" r="4" fill="#fff4da" opacity="0.8"/>
+      <path d="M26 112 L33 128 L26 144 L19 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M62 112 L69 128 L62 144 L55 128 Z" fill="rgba(255,244,218,0.28)" stroke="#f0d8a8" stroke-width="1"/>
+      <path d="M44 86 L58 118 L44 152 L30 118 Z" fill="rgba(255,244,218,0.26)" stroke="#f0d8a8" stroke-width="1.2"/>
+      <path d="M44 98 L51 118 L44 138 L37 118 Z" fill="#f0d8a8" opacity="0.58"/>
+      <path d="M44 158 L50 176 L44 192 L38 176 Z" fill="rgba(255,244,218,0.34)" stroke="#f0d8a8" stroke-width="1"/>
+      <circle cx="44" cy="198" r="2.8" fill="#fff4da"/>
+    </svg></div>
+      </div>
+      <div class="lcb-inner lcb-hero-panel">
+        <div class="lcb-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="23" x2="84" y2="23" stroke="#f0d8a8" stroke-width="1"/>
+      <line x1="156" y1="23" x2="228" y2="23" stroke="#f0d8a8" stroke-width="1"/>
+      <polygon points="96,23 106,15 116,23 106,31" fill="rgba(240,216,168,0.22)" stroke="#f0d8a8" stroke-width="1"/>
+      <polygon points="124,23 134,15 144,23 134,31" fill="rgba(240,216,168,0.22)" stroke="#f0d8a8" stroke-width="1"/>
+      <polygon points="120,7 130,23 120,39 110,23" fill="rgba(255,244,218,0.30)" stroke="#fff4da" stroke-width="1.15"/>
+      <circle cx="84" cy="23" r="2.2" fill="#f0d8a8"/>
+      <circle cx="156" cy="23" r="2.2" fill="#f0d8a8"/>
+    </svg></div>
+        <div class="lcb-hero-crest editable">Chandelier Kristal · Marmer Grand Ballroom</div>
+        <p class="lcb-hero-eyebrow editable">The Grand Wedding Celebration</p>
+        <h1 class="editable">Raffael &amp; Aurelia</h1>
+        <p class="lcb-hero-intro editable">Dengan sukacita dan penuh hormat, kami mengundang Bapak/Ibu/Saudara/i untuk turut merayakan malam ikrar suci kami di bawah gemerlap lampu kristal Grand Ballroom Senayan.</p>
+        <p class="lcb-hero-greet" id="lcb-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lcb-hero-date editable">Sabtu, 24 November 2029 · Senayan, Jakarta</div>
+
+        <div class="lcb-countdown" data-countdown-date="2029-11-24T18:30:00+07:00" aria-label="Hitung mundur hari bahagia Raffael &amp; Aurelia">
+          <div class="lcb-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lcb-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lcb-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lcb-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lcb-section is-alt">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-card lcb-quote-box">
+          <p class="lcb-quote-motif editable">Kemilau Abadi · Janji Sejati</p>
+          <p class="lcb-quote-extra editable">Untaian Doa</p>
+          <p class="lcb-quote-text editable">“Seperti kristal yang memantulkan cahaya dari segala arah, semoga cinta dan rumah tangga kami senantiasa memancarkan kehangatan, keteduhan, dan berkah bagi sesama.”</p>
+          <p class="lcb-quote-source editable">Raffael &amp; Aurelia · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lcb-section">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Raffael &amp; Aurelia</h2>
+          <p class="editable">Dengan penuh rasa syukur dan menghormati restu kedua keluarga tercinta, kami melangkah bersama menuju babak baru kehidupan.</p>
+        </div>
+
+        <div class="lcb-couple-grid">
+          <article class="lcb-card lcb-profile">
+            <div class="lcb-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Crystal Ballroom" loading="lazy" decoding="async" />
+            </div>
+            <p class="lcb-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raffael Wijaya, M.Sc.</h3>
+            <p class="editable">Putra pertama dari Bpk. Handoyo Wijaya &amp; Ibu Evelyn Kusuma</p>
+            <p class="lcb-profile-origin editable">Senayan Residence · Jakarta Pusat</p>
+          </article>
+
+          <article class="lcb-card lcb-profile">
+            <div class="lcb-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Crystal Ballroom" loading="lazy" decoding="async" />
+            </div>
+            <p class="lcb-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Aurelia Santoso, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bpk. Darmawan Santoso &amp; Ibu Clarissa Lim</p>
+            <p class="lcb-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lcb-section is-alt">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Rangkaian Acara · Grand Ballroom</p>
+          <h2 class="editable">Pemberkatan &amp; Resepsi Malam</h2>
+          <p class="editable">Dress code: Black Tie — Midnight plum, champagne gold, atau satin perak.</p>
+        </div>
+
+        <div class="lcb-events-grid">
+          <article class="lcb-card lcb-event-card">
+            <span class="lcb-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="lcb-event-date editable">Sabtu, 24 November 2029</p>
+            <p class="editable">14.30 – 16.00 WIB</p>
+            <p class="editable lcb-muted">Glass Pavilion Chapel · Senayan</p>
+          </article>
+          <article class="lcb-card lcb-event-card">
+            <span class="lcb-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Crystal Cocktail Hour</h3>
+            <p class="lcb-event-date editable">Sabtu, 24 November 2029</p>
+            <p class="editable">17.30 – 18.30 WIB</p>
+            <p class="editable lcb-muted">Crystal Foyer · Lantai 3</p>
+          </article>
+          <article class="lcb-card lcb-event-card">
+            <span class="lcb-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Grand Ballroom Reception</h3>
+            <p class="lcb-event-date editable">Sabtu, 24 November 2029</p>
+            <p class="editable">18.30 – 22.00 WIB</p>
+            <p class="editable lcb-muted">Grand Ballroom Senayan · Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lcb-section">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Lokasi Acara · Senayan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Grand Ballroom Hotel Mulia · Jakarta Pusat</p>
+        </div>
+
+        <div class="lcb-card lcb-map-card">
+          <div class="lcb-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Crystal Ballroom"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2251,106.7997&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lcb-map-address editable">Jl. Asia Afrika No. 8, Gelora, Kec. Tanah Abang, Kota Jakarta Pusat 10270</p>
+          <a
+            class="lcb-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2251,106.7997"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lcb-section is-alt">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Jejak Cerita · Crystal &amp; Gold</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari pertemuan tak terduga di bawah cahaya kota hingga langkah mantap menuju altar suci.</p>
+        </div>
+
+        <div class="lcb-timeline">
+          <article class="lcb-card lcb-story-item">
+            <div class="lcb-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Malam Konser</h3>
+              <p class="editable">Bertemu secara kebetulan pada malam pertunjukan orkestra simfoni klasik di pusat kota Jakarta.</p>
+            </div>
+          </article>
+          <article class="lcb-card lcb-story-item">
+            <div class="lcb-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Janji Pertunangan</h3>
+              <p class="editable">Makan malam privat dengan iringan piano akustik dan restu hangat dari kedua keluarga besar.</p>
+            </div>
+          </article>
+          <article class="lcb-card lcb-story-item">
+            <div class="lcb-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Grand Crystal Wedding</h3>
+              <p class="editable">Merayakan penyatuan dua hati bersama sahabat dan keluarga di Grand Ballroom Senayan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lcb-section">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Gemerlap Kristal &amp; Emas</h2>
+          <p class="editable">Potret keanggunan klasik dan hangatnya kebersamaan yang menghiasi perjalanan cinta kami.</p>
+        </div>
+
+        <div class="lcb-gallery-grid">
+          <div class="lcb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Crystal Ballroom 1" loading="lazy" decoding="async" /></div>
+          <div class="lcb-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Crystal Ballroom 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lcb-section is-alt">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lcb-gift-grid">
+          <article class="lcb-gift-card">
+            <div class="lcb-gift-seal" aria-hidden="true"><span>RW</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>7310 5542 8910</code>
+            <p class="editable lcb-muted">a.n. Raffael Wijaya</p>
+            <button type="button" class="lcb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lcb-gift-card">
+            <div class="lcb-gift-seal" aria-hidden="true"><span>AS</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1220 0894 5512 4</code>
+            <p class="editable lcb-muted">a.n. Aurelia Santoso</p>
+            <button type="button" class="lcb-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lcb-section">
+      <div class="lcb-inner lcb-reveal">
+        <div class="lcb-heading">
+          <p class="lcb-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lcb-card lcb-rsvp-wrap">
+          <div class="lcb-rsvp-summary" id="lcb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lcb-rsvp-form" class="lcb-rsvp-form" novalidate>
+            <div class="lcb-field">
+              <label for="lcb-guest-input">Nama Lengkap</label>
+              <input id="lcb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lcb-field-row">
+              <div class="lcb-field">
+                <label for="lcb-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lcb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lcb-field">
+                <label for="lcb-count-input">Jumlah Tamu</label>
+                <input id="lcb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lcb-field">
+              <label for="lcb-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lcb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Raffael &amp; Aurelia..." required></textarea>
+            </div>
+            <button type="submit" class="lcb-btn-primary lcb-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lcb-rsvp-list" class="lcb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lcb-section lcb-footer is-alt">
+      <div class="lcb-inner lcb-reveal">
+        <p class="lcb-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lcb-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lcb-btn-primary"
+          href="https://wa.me/6281290884412?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raffael%20%26%20Aurelia."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lcb-footer-names editable">Raffael &amp; Aurelia</strong>
+        <p class="lcb-footer-families editable">Keluarga Bpk. Handoyo Wijaya &amp; Keluarga Bpk. Darmawan Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lcb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Grand Ballroom">
+    <span class="lcb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lcb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lcb-lightbox" class="lcb-lightbox">
+    <button type="button" id="lcb-lightbox-close" class="lcb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lcb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lcb-toast" class="lcb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-28"></script>
+  <script src="editor.js?v=20261221-28"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

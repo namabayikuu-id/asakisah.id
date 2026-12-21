@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#42372c" />
+  <meta name="description" content="Undangan pernikahan Luxury Baroque Ivory menampilkan ornamen ukiran Baroque Eropa berwarna gading hangat, tinta espresso-taupe klasik (#42372c), dan sepuhan emas antik (#e6c882)." />
+  <title>Luxury Baroque Ivory · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-28" />
+</head>
+<body class="lbi-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="lbi-particles" class="lbi-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lbi-cover" class="lbi-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lbi-hangings" aria-hidden="true">
+      <div class="lbi-hanging"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="68" stroke="#a88844" stroke-width="1.2"/>
+      <path d="M44 68 C22 76 18 106 34 118 C22 126 24 148 44 156 C64 148 66 126 54 118 C70 106 66 76 44 68 Z" fill="rgba(230,200,130,0.20)" stroke="#8a6c2a" stroke-width="1.25"/>
+      <path d="M44 82 C30 92 30 112 44 124 C58 112 58 92 44 82 Z" fill="rgba(255,252,244,0.65)" stroke="#42372c" stroke-width="1"/>
+      <line x1="44" y1="156" x2="44" y2="180" stroke="#8a6c2a" stroke-width="1.3"/>
+      <circle cx="44" cy="184" r="3.5" fill="#42372c"/>
+    </svg></div>
+      <div class="lbi-hanging is-right"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="68" stroke="#a88844" stroke-width="1.2"/>
+      <path d="M44 68 C22 76 18 106 34 118 C22 126 24 148 44 156 C64 148 66 126 54 118 C70 106 66 76 44 68 Z" fill="rgba(230,200,130,0.20)" stroke="#8a6c2a" stroke-width="1.25"/>
+      <path d="M44 82 C30 92 30 112 44 124 C58 112 58 92 44 82 Z" fill="rgba(255,252,244,0.65)" stroke="#42372c" stroke-width="1"/>
+      <line x1="44" y1="156" x2="44" y2="180" stroke="#8a6c2a" stroke-width="1.3"/>
+      <circle cx="44" cy="184" r="3.5" fill="#42372c"/>
+    </svg></div>
+    </div>
+    <div class="lbi-cover-card">
+      <div class="lbi-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 6 L40 12 L52 12 L52 24 L58 32 L52 40 L52 52 L40 52 L32 58 L24 52 L12 52 L12 40 L6 32 L12 24 L12 12 L24 12 Z" stroke="#8a6c2a" stroke-width="1.3" fill="rgba(230,200,130,0.16)"/>
+      <circle cx="32" cy="32" r="16" stroke="#42372c" stroke-width="1.2"/>
+      <path d="M32 20 C27 26 25 32 32 44 C39 32 37 26 32 20 Z" fill="rgba(66,55,44,0.16)" stroke="#42372c" stroke-width="1.15"/>
+      <circle cx="32" cy="32" r="2.2" fill="#8a6c2a"/>
+    </svg></div>
+      <p class="lbi-cover-sub">Classic Baroque Grandeur</p>
+      <p class="lbi-cover-kicker">Ivory Relief · Espresso Taupe · Antique Gold</p>
+      <h2 class="lbi-cover-names">Julian &amp; Giselle</h2>
+      <p class="lbi-cover-date">Sabtu, 13 Oktober 2029 · Pondok Indah, Jakarta</p>
+      <div class="lbi-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lbi-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lbi-section lbi-hero">
+      <div class="lbi-hangings" aria-hidden="true">
+        <div class="lbi-hanging"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="68" stroke="#a88844" stroke-width="1.2"/>
+      <path d="M44 68 C22 76 18 106 34 118 C22 126 24 148 44 156 C64 148 66 126 54 118 C70 106 66 76 44 68 Z" fill="rgba(230,200,130,0.20)" stroke="#8a6c2a" stroke-width="1.25"/>
+      <path d="M44 82 C30 92 30 112 44 124 C58 112 58 92 44 82 Z" fill="rgba(255,252,244,0.65)" stroke="#42372c" stroke-width="1"/>
+      <line x1="44" y1="156" x2="44" y2="180" stroke="#8a6c2a" stroke-width="1.3"/>
+      <circle cx="44" cy="184" r="3.5" fill="#42372c"/>
+    </svg></div>
+        <div class="lbi-hanging is-right"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="68" stroke="#a88844" stroke-width="1.2"/>
+      <path d="M44 68 C22 76 18 106 34 118 C22 126 24 148 44 156 C64 148 66 126 54 118 C70 106 66 76 44 68 Z" fill="rgba(230,200,130,0.20)" stroke="#8a6c2a" stroke-width="1.25"/>
+      <path d="M44 82 C30 92 30 112 44 124 C58 112 58 92 44 82 Z" fill="rgba(255,252,244,0.65)" stroke="#42372c" stroke-width="1"/>
+      <line x1="44" y1="156" x2="44" y2="180" stroke="#8a6c2a" stroke-width="1.3"/>
+      <circle cx="44" cy="184" r="3.5" fill="#42372c"/>
+    </svg></div>
+      </div>
+      <div class="lbi-inner lbi-hero-panel">
+        <div class="lbi-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="10" y1="23" x2="78" y2="23" stroke="#8a6c2a" stroke-width="1.1"/>
+      <line x1="162" y1="23" x2="230" y2="23" stroke="#8a6c2a" stroke-width="1.1"/>
+      <path d="M78 23 C92 8 106 8 120 23 C134 8 148 8 162 23 C148 38 134 38 120 23 C106 38 92 38 78 23 Z" fill="rgba(230,200,130,0.24)" stroke="#8a6c2a" stroke-width="1.15"/>
+      <polygon points="120,12 128,23 120,34 112,23" fill="#42372c"/>
+      <circle cx="120" cy="23" r="2.5" fill="#e6c882"/>
+    </svg></div>
+        <div class="lbi-hero-crest editable">Ukiran Baroque Gading · Emas Antik</div>
+        <p class="lbi-hero-eyebrow editable">Timeless Wedding Invitation</p>
+        <h1 class="editable">Julian &amp; Giselle</h1>
+        <p class="lbi-hero-intro editable">Dengan penuh rasa hormat dan syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan pernikahan klasik bernuansa istana Baroque Eropa di Pondok Indah.</p>
+        <p class="lbi-hero-greet" id="lbi-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lbi-hero-date editable">Sabtu, 13 Oktober 2029 · Pondok Indah, Jakarta</div>
+
+        <div class="lbi-countdown" data-countdown-date="2029-10-13T18:00:00+07:00" aria-label="Hitung mundur hari bahagia Julian &amp; Giselle">
+          <div class="lbi-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lbi-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lbi-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lbi-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lbi-section is-alt">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-card lbi-quote-box">
+          <p class="lbi-quote-motif editable">Agung Dalam Kesederhanaan</p>
+          <p class="lbi-quote-extra editable">Untaian Doa</p>
+          <p class="lbi-quote-text editable">“Seperti ukiran klasik yang kian bernilai seiring waktu, kiranya cinta dan kebersamaan kami selalu bertumbuh dalam kebijaksanaan, kelembutan, dan berkah Ilahi.”</p>
+          <p class="lbi-quote-source editable">Julian &amp; Giselle · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lbi-section">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Julian &amp; Giselle</h2>
+          <p class="editable">Dengan restu kedua orang tua dan keluarga besar, izinkan kami berbagi kebahagiaan dalam menyatukan dua hati menuju kehidupan baru.</p>
+        </div>
+
+        <div class="lbi-couple-grid">
+          <article class="lbi-card lbi-profile">
+            <div class="lbi-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Baroque Ivory" loading="lazy" decoding="async" />
+            </div>
+            <p class="lbi-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Julian Kusnadi, S.T.</h3>
+            <p class="editable">Putra pertama dari Bpk. Raymond Kusnadi &amp; Ibu Veronica Widjaja</p>
+            <p class="lbi-profile-origin editable">Pondok Indah · Jakarta Selatan</p>
+          </article>
+
+          <article class="lbi-card lbi-profile">
+            <div class="lbi-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Baroque Ivory" loading="lazy" decoding="async" />
+            </div>
+            <p class="lbi-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Giselle Tanuwijaya, M.A.</h3>
+            <p class="editable">Putri sulung dari Bpk. Albert Tanuwijaya &amp; Ibu Helena Ong</p>
+            <p class="lbi-profile-origin editable">Pantai Indah Kapuk · Jakarta Utara</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lbi-section is-alt">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Rangkaian Acara · Grand Paviliun</p>
+          <h2 class="editable">Pemberkatan &amp; Jamuan Lilin</h2>
+          <p class="editable">Dress code: Antique Formal — Ivory, espresso taupe, champagne, atau emas antik.</p>
+        </div>
+
+        <div class="lbi-events-grid">
+          <article class="lbi-card lbi-event-card">
+            <span class="lbi-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Pemberkatan Klasik</h3>
+            <p class="lbi-event-date editable">Sabtu, 13 Oktober 2029</p>
+            <p class="editable">13.30 – 15.00 WIB</p>
+            <p class="editable lbi-muted">Kapel Kaca · Pondok Indah</p>
+          </article>
+          <article class="lbi-card lbi-event-card">
+            <span class="lbi-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Chamber Music Tea</h3>
+            <p class="lbi-event-date editable">Sabtu, 13 Oktober 2029</p>
+            <p class="editable">16.30 – 18.00 WIB</p>
+            <p class="editable lbi-muted">Ivory Salon Gallery · Lantai 1</p>
+          </article>
+          <article class="lbi-card lbi-event-card">
+            <span class="lbi-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Baroque Candlelight Dinner</h3>
+            <p class="lbi-event-date editable">Sabtu, 13 Oktober 2029</p>
+            <p class="editable">18.00 – 21.30 WIB</p>
+            <p class="editable lbi-muted">Grand Paviliun · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lbi-section">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Lokasi Acara · Pondok Indah</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Grand Paviliun Pondok Indah · Jakarta Selatan</p>
+        </div>
+
+        <div class="lbi-card lbi-map-card">
+          <div class="lbi-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Baroque Ivory"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2655,106.7832&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lbi-map-address editable">Jl. Metro Pondok Indah Kav. IV, Kebayoran Lama, Jakarta Selatan 12310</p>
+          <a
+            class="lbi-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2655,106.7832"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lbi-section is-alt">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Jejak Cerita · Baroque Ivory</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Lembaran cerita penuh kehangatan yang terukir perlahan hingga menuju altar suci.</p>
+        </div>
+
+        <div class="lbi-timeline">
+          <article class="lbi-card lbi-story-item">
+            <div class="lbi-story-year editable">2022</div>
+            <div>
+              <h3 class="editable">Resital Musik Klasik</h3>
+              <p class="editable">Berkenalan pada malam resital biola dan cello bersama lingkaran sahabat dekat.</p>
+            </div>
+          </article>
+          <article class="lbi-card lbi-story-item">
+            <div class="lbi-story-year editable">2026</div>
+            <div>
+              <h3 class="editable">Pertemuan Dua Keluarga</h3>
+              <p class="editable">Makan siang penuh keakraban yang mempererat restu dan dukungan kedua keluarga besar.</p>
+            </div>
+          </article>
+          <article class="lbi-card lbi-story-item">
+            <div class="lbi-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Janji Di Bawah Lilin</h3>
+              <p class="editable">Merayakan pernikahan klasik nan hangat bersama Anda yang kami kasihi.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lbi-section">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Gading Hangat &amp; Emas Antik</h2>
+          <p class="editable">Keanggunan klasik yang tak lekang oleh waktu dalam bingkai kisah cinta kami.</p>
+        </div>
+
+        <div class="lbi-gallery-grid">
+          <div class="lbi-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Baroque Ivory 1" loading="lazy" decoding="async" /></div>
+          <div class="lbi-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Baroque Ivory 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lbi-section is-alt">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lbi-gift-grid">
+          <article class="lbi-gift-card">
+            <div class="lbi-gift-seal" aria-hidden="true"><span>JK</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>2870 9143 6620</code>
+            <p class="editable lbi-muted">a.n. Julian Kusnadi</p>
+            <button type="button" class="lbi-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lbi-gift-card">
+            <div class="lbi-gift-seal" aria-hidden="true"><span>GT</span></div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0894 3312 775</code>
+            <p class="editable lbi-muted">a.n. Giselle Tanuwijaya</p>
+            <button type="button" class="lbi-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lbi-section">
+      <div class="lbi-inner lbi-reveal">
+        <div class="lbi-heading">
+          <p class="lbi-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lbi-card lbi-rsvp-wrap">
+          <div class="lbi-rsvp-summary" id="lbi-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lbi-rsvp-form" class="lbi-rsvp-form" novalidate>
+            <div class="lbi-field">
+              <label for="lbi-guest-input">Nama Lengkap</label>
+              <input id="lbi-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lbi-field-row">
+              <div class="lbi-field">
+                <label for="lbi-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lbi-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lbi-field">
+                <label for="lbi-count-input">Jumlah Tamu</label>
+                <input id="lbi-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lbi-field">
+              <label for="lbi-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lbi-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Julian &amp; Giselle..." required></textarea>
+            </div>
+            <button type="submit" class="lbi-btn-primary lbi-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lbi-rsvp-list" class="lbi-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lbi-section lbi-footer is-alt">
+      <div class="lbi-inner lbi-reveal">
+        <p class="lbi-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lbi-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lbi-btn-primary"
+          href="https://wa.me/6281277883104?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Julian%20%26%20Giselle."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lbi-footer-names editable">Julian &amp; Giselle</strong>
+        <p class="lbi-footer-families editable">Keluarga Bpk. Raymond Kusnadi &amp; Keluarga Bpk. Albert Tanuwijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lbi-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Baroque Klasik">
+    <span class="lbi-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lbi-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lbi-lightbox" class="lbi-lightbox">
+    <button type="button" id="lbi-lightbox-close" class="lbi-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lbi-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lbi-toast" class="lbi-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-28"></script>
+  <script src="editor.js?v=20261221-28"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

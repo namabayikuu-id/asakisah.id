@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T02:02:55.482Z",
-    "last_batch_completed_at": "2026-12-21T02:06:24.473Z",
-    "next_eligible_at": "2026-12-21T08:02:55.482Z"
+    "last_batch_started_at": "2026-12-21T03:01:36.892Z",
+    "last_batch_completed_at": "2026-12-21T03:05:32.388Z",
+    "next_eligible_at": "2026-12-21T09:01:36.892Z"
   },
   "items": [
     {
@@ -2304,8 +2304,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 195000,
       "motifs": "Lampu gantung kristal megah, pilar marmer hotel bintang lima, kilau bokeh emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T03:05:32.310Z"
     },
     {
       "index": 165,
@@ -2318,8 +2318,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Ilustrasi klasik Toile de Jouy biru porselen Prancis dengan bingkai emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T03:05:32.310Z"
     },
     {
       "index": 166,
@@ -2332,8 +2332,8 @@
       "font_pair": "Playfair Display + Manrope",
       "base_price": 180000,
       "motifs": "Keramik majolica Amalfi, lemon emas Mediterania, biru laut Italia",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T03:05:32.310Z"
     },
     {
       "index": 167,
@@ -2346,8 +2346,8 @@
       "font_pair": "Cinzel + Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 190000,
       "motifs": "Ornamen ukiran Baroque Eropa berwarna gading dan emas antik",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T03:05:32.310Z"
     },
     {
       "index": 168,
@@ -2360,8 +2360,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 190000,
       "motifs": "Biru safir kerajaan dengan monogram mahkota emas dan sinar lembut",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T03:05:32.310Z"
     },
     {
       "index": 169,
@@ -2374,8 +2374,8 @@
       "font_pair": "Cormorant Garamond + Manrope",
       "base_price": 185000,
       "motifs": "Lipatan kain sutra sampanye berkilau dan taburan mutiara putih alami",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T03:05:32.310Z"
     },
     {
       "index": 170,

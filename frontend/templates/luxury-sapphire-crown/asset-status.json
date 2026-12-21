@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-21T03:05:12.652Z",
+  "assets": {
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Luxury Sapphire Crown\" (Biru safir kerajaan dengan monogram mahkota emas dan sinar lembut), palette #0f2147 with #e8c772 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Luxury Sapphire Crown\" (Biru safir kerajaan dengan monogram mahkota emas dan sinar lembut), palette #0f2147 with #e8c772 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Luxury Sapphire Crown\" (Biru safir kerajaan dengan monogram mahkota emas dan sinar lembut), couple standing gracefully in an ornate heritage venue with palette #0f2147 and #e8c772, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Luxury Sapphire Crown\" featuring authentic Biru safir kerajaan dengan monogram mahkota emas dan sinar lembut, decor details in #0f2147 and #e8c772 tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    },
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/sunda-priangan/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Luxury Sapphire Crown\" (Luxury Indonesian heritage theme). Featuring authentic Biru safir kerajaan dengan monogram mahkota emas dan sinar lembut, rich color harmony of #0f2147 and warm #e8c772 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    }
+  }
+}

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4a433e" />
+  <meta name="description" content="Undangan pernikahan Luxury Silk &amp; Pearl menonjolkan kelembutan lipatan kain sutra taupe hangat (#4a433e) dan kilau taburan mutiara putih alami sampanye (#f2e8dc)." />
+  <title>Luxury Silk &amp; Pearl · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-28" />
+</head>
+<body class="lsp-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lsp-particles" class="lsp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lsp-cover" class="lsp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lsp-hangings" aria-hidden="true">
+      <div class="lsp-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="164" stroke="rgba(242,232,220,0.68)" stroke-width="1"/>
+      <circle cx="44" cy="26" r="4" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.8"/>
+      <circle cx="44" cy="54" r="5" fill="#f5ede4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="86" r="6" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="122" r="7.5" fill="#f2e8dc" stroke="#c8b9a9" stroke-width="1"/>
+      <path d="M44 134 C28 148 32 172 44 190 C56 172 60 148 44 134 Z" fill="rgba(242,232,220,0.16)" stroke="#f2e8dc" stroke-width="1"/>
+      <circle cx="44" cy="164" r="9" fill="#fff9f2" stroke="#cbbcae" stroke-width="1"/>
+      <circle cx="41" cy="161" r="2.2" fill="#ffffff" opacity="0.9"/>
+    </svg></div>
+      <div class="lsp-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="164" stroke="rgba(242,232,220,0.68)" stroke-width="1"/>
+      <circle cx="44" cy="26" r="4" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.8"/>
+      <circle cx="44" cy="54" r="5" fill="#f5ede4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="86" r="6" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="122" r="7.5" fill="#f2e8dc" stroke="#c8b9a9" stroke-width="1"/>
+      <path d="M44 134 C28 148 32 172 44 190 C56 172 60 148 44 134 Z" fill="rgba(242,232,220,0.16)" stroke="#f2e8dc" stroke-width="1"/>
+      <circle cx="44" cy="164" r="9" fill="#fff9f2" stroke="#cbbcae" stroke-width="1"/>
+      <circle cx="41" cy="161" r="2.2" fill="#ffffff" opacity="0.9"/>
+    </svg></div>
+    </div>
+    <div class="lsp-cover-card">
+      <div class="lsp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#f2e8dc" stroke-width="1.35"/>
+      <circle cx="32" cy="32" r="19" stroke="rgba(242,232,220,0.45)" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="M18 32 Q26 19 32 32 Q38 45 46 32" stroke="#f2e8dc" stroke-width="1.35" fill="none"/>
+      <circle cx="32" cy="32" r="8" fill="#fff9f2" stroke="#c8b9a9" stroke-width="1"/>
+      <circle cx="29.5" cy="29.5" r="2" fill="#ffffff"/>
+    </svg></div>
+      <p class="lsp-cover-sub">Graceful Intimate Celebration</p>
+      <p class="lsp-cover-kicker">Champagne Silk · Freshwater Pearls · Soft Glow</p>
+      <h2 class="lsp-cover-names">Adrian &amp; Celine</h2>
+      <p class="lsp-cover-date">Minggu, 25 November 2029 · Kemang, Jakarta</p>
+      <div class="lsp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lsp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lsp-section lsp-hero">
+      <div class="lsp-hangings" aria-hidden="true">
+        <div class="lsp-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="164" stroke="rgba(242,232,220,0.68)" stroke-width="1"/>
+      <circle cx="44" cy="26" r="4" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.8"/>
+      <circle cx="44" cy="54" r="5" fill="#f5ede4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="86" r="6" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="122" r="7.5" fill="#f2e8dc" stroke="#c8b9a9" stroke-width="1"/>
+      <path d="M44 134 C28 148 32 172 44 190 C56 172 60 148 44 134 Z" fill="rgba(242,232,220,0.16)" stroke="#f2e8dc" stroke-width="1"/>
+      <circle cx="44" cy="164" r="9" fill="#fff9f2" stroke="#cbbcae" stroke-width="1"/>
+      <circle cx="41" cy="161" r="2.2" fill="#ffffff" opacity="0.9"/>
+    </svg></div>
+        <div class="lsp-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="164" stroke="rgba(242,232,220,0.68)" stroke-width="1"/>
+      <circle cx="44" cy="26" r="4" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.8"/>
+      <circle cx="44" cy="54" r="5" fill="#f5ede4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="86" r="6" fill="#fffaf4" stroke="#d5c6b6" stroke-width="0.9"/>
+      <circle cx="44" cy="122" r="7.5" fill="#f2e8dc" stroke="#c8b9a9" stroke-width="1"/>
+      <path d="M44 134 C28 148 32 172 44 190 C56 172 60 148 44 134 Z" fill="rgba(242,232,220,0.16)" stroke="#f2e8dc" stroke-width="1"/>
+      <circle cx="44" cy="164" r="9" fill="#fff9f2" stroke="#cbbcae" stroke-width="1"/>
+      <circle cx="41" cy="161" r="2.2" fill="#ffffff" opacity="0.9"/>
+    </svg></div>
+      </div>
+      <div class="lsp-inner lsp-hero-panel">
+        <div class="lsp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 23 Q54 14 96 23" stroke="rgba(242,232,220,0.68)" stroke-width="1.15" fill="none"/>
+      <path d="M144 23 Q186 32 228 23" stroke="rgba(242,232,220,0.68)" stroke-width="1.15" fill="none"/>
+      <circle cx="104" cy="23" r="3.2" fill="#f2e8dc"/>
+      <circle cx="120" cy="23" r="6" fill="#fff9f2" stroke="#cbbcae" stroke-width="1"/>
+      <circle cx="118" cy="21" r="1.5" fill="#ffffff"/>
+      <circle cx="136" cy="23" r="3.2" fill="#f2e8dc"/>
+    </svg></div>
+        <div class="lsp-hero-crest editable">Sutra Sampanye · Mutiara Alami</div>
+        <p class="lsp-hero-eyebrow editable">An Intimate Wedding Celebration</p>
+        <h1 class="editable">Adrian &amp; Celine</h1>
+        <p class="lsp-hero-intro editable">Dengan ketulusan dan penuh kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam perayaan makan malam pernikahan yang intim dan hangat di Glasshouse Kemang.</p>
+        <p class="lsp-hero-greet" id="lsp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lsp-hero-date editable">Minggu, 25 November 2029 · Kemang, Jakarta</div>
+
+        <div class="lsp-countdown" data-countdown-date="2029-11-25T17:00:00+07:00" aria-label="Hitung mundur hari bahagia Adrian &amp; Celine">
+          <div class="lsp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lsp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lsp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lsp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lsp-section is-alt">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-card lsp-quote-box">
+          <p class="lsp-quote-motif editable">Lembut Seperti Sutra · Murni Bagai Mutiara</p>
+          <p class="lsp-quote-extra editable">Untaian Doa</p>
+          <p class="lsp-quote-text editable">“Sebutir mutiara terbentuk dari kesabaran dan keteguhan waktu; demikian pula cinta kami yang tumbuh tenang, tulus, dan bersinar lembut selamanya.”</p>
+          <p class="lsp-quote-source editable">Adrian &amp; Celine · Kemang 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lsp-section">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Adrian &amp; Celine</h2>
+          <p class="editable">Menghargai kehangatan setiap langkah bersama orang-orang tersayang, kami mengawali kehidupan baru dengan penuh syukur.</p>
+        </div>
+
+        <div class="lsp-couple-grid">
+          <article class="lsp-card lsp-profile">
+            <div class="lsp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Silk &amp; Pearl" loading="lazy" decoding="async" />
+            </div>
+            <p class="lsp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Adrian Hartono, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bpk. Gunadi Hartono &amp; Ibu Melissa Tjokro</p>
+            <p class="lsp-profile-origin editable">Cipete · Jakarta Selatan</p>
+          </article>
+
+          <article class="lsp-card lsp-profile">
+            <div class="lsp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Silk &amp; Pearl" loading="lazy" decoding="async" />
+            </div>
+            <p class="lsp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Celine Suryadi, S.Psi.</h3>
+            <p class="editable">Putri bungsu dari Bpk. Felix Suryadi &amp; Ibu Natalie Wijaya</p>
+            <p class="lsp-profile-origin editable">Kemang · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lsp-section is-alt">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Rangkaian Acara · Glasshouse</p>
+          <h2 class="editable">Pemberkatan &amp; Candlelit Dinner</h2>
+          <p class="editable">Dress code: Silk &amp; Neutral Elegance — Warm taupe, pearl ivory, champagne, atau espresso.</p>
+        </div>
+
+        <div class="lsp-events-grid">
+          <article class="lsp-card lsp-event-card">
+            <span class="lsp-event-badge editable">Sore</span>
+            <h3 class="editable">Intimate Vow Ceremony</h3>
+            <p class="lsp-event-date editable">Minggu, 25 November 2029</p>
+            <p class="editable">15.30 – 16.30 WIB</p>
+            <p class="editable lsp-muted">Silk Conservatory · Kemang</p>
+          </article>
+          <article class="lsp-card lsp-event-card">
+            <span class="lsp-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Pearl Hour Aperitif</h3>
+            <p class="lsp-event-date editable">Minggu, 25 November 2029</p>
+            <p class="editable">16.30 – 18.00 WIB</p>
+            <p class="editable lsp-muted">Terrace Courtyard · Jakarta Selatan</p>
+          </article>
+          <article class="lsp-card lsp-event-card">
+            <span class="lsp-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Candlelit Silk Dinner</h3>
+            <p class="lsp-event-date editable">Minggu, 25 November 2029</p>
+            <p class="editable">18.00 – 21.30 WIB</p>
+            <p class="editable lsp-muted">Glasshouse Kemang · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lsp-section">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Lokasi Acara · Kemang</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Glasshouse Kemang · Jakarta Selatan</p>
+        </div>
+
+        <div class="lsp-card lsp-map-card">
+          <div class="lsp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Silk &amp; Pearl"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2607,106.8135&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lsp-map-address editable">Jl. Kemang Raya No. 78, Bangka, Kec. Mampang Prapatan, Jakarta Selatan 12730</p>
+          <a
+            class="lsp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.2607,106.8135"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lsp-section is-alt">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Jejak Cerita · Silk &amp; Pearl</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Sebuah perjalanan lembut penuh tawa dan pengertian yang berujung pada janji abadi.</p>
+        </div>
+
+        <div class="lsp-timeline">
+          <article class="lsp-card lsp-story-item">
+            <div class="lsp-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Sore Di Kedai Kopi</h3>
+              <p class="editable">Obrolan hangat tentang musik, buku, dan perjalanan hidup yang mengalir begitu alami.</p>
+            </div>
+          </article>
+          <article class="lsp-card lsp-story-item">
+            <div class="lsp-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Pertunangan Intim</h3>
+              <p class="editable">Dihadiri keluarga inti dalam jamuan makan malam bernuansa putih gading dan lilin hangat.</p>
+            </div>
+          </article>
+          <article class="lsp-card lsp-story-item">
+            <div class="lsp-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Penyatuan</h3>
+              <p class="editable">Berbagi kehangatan dan rasa syukur bersama sahabat terbaik di bawah atap kaca Kemang.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lsp-section">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Lembut Sutra &amp; Kilau Mutiara</h2>
+          <p class="editable">Nuansa hangat yang tenang dan abadi mengiringi setiap detik kebersamaan kami.</p>
+        </div>
+
+        <div class="lsp-gallery-grid">
+          <div class="lsp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Silk &amp; Pearl 1" loading="lazy" decoding="async" /></div>
+          <div class="lsp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Silk &amp; Pearl 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lsp-section is-alt">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lsp-gift-grid">
+          <article class="lsp-gift-card">
+            <div class="lsp-gift-seal" aria-hidden="true"><span>AH</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4990 2271 8814</code>
+            <p class="editable lsp-muted">a.n. Adrian Hartono</p>
+            <button type="button" class="lsp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lsp-gift-card">
+            <div class="lsp-gift-seal" aria-hidden="true"><span>CS</span></div>
+            <h3 class="editable">Bank CIMB Niaga</h3>
+            <code class="editable" data-copy-target>7056 1129 4403</code>
+            <p class="editable lsp-muted">a.n. Celine Suryadi</p>
+            <button type="button" class="lsp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lsp-section">
+      <div class="lsp-inner lsp-reveal">
+        <div class="lsp-heading">
+          <p class="lsp-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lsp-card lsp-rsvp-wrap">
+          <div class="lsp-rsvp-summary" id="lsp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lsp-rsvp-form" class="lsp-rsvp-form" novalidate>
+            <div class="lsp-field">
+              <label for="lsp-guest-input">Nama Lengkap</label>
+              <input id="lsp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lsp-field-row">
+              <div class="lsp-field">
+                <label for="lsp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lsp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lsp-field">
+                <label for="lsp-count-input">Jumlah Tamu</label>
+                <input id="lsp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lsp-field">
+              <label for="lsp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lsp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Adrian &amp; Celine..." required></textarea>
+            </div>
+            <button type="submit" class="lsp-btn-primary lsp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lsp-rsvp-list" class="lsp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lsp-section lsp-footer is-alt">
+      <div class="lsp-inner lsp-reveal">
+        <p class="lsp-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lsp-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lsp-btn-primary"
+          href="https://wa.me/6281280445599?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Adrian%20%26%20Celine."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lsp-footer-names editable">Adrian &amp; Celine</strong>
+        <p class="lsp-footer-families editable">Keluarga Bpk. Gunadi Hartono &amp; Keluarga Bpk. Felix Suryadi</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lsp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Lembut Kemang">
+    <span class="lsp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lsp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lsp-lightbox" class="lsp-lightbox">
+    <button type="button" id="lsp-lightbox-close" class="lsp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lsp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lsp-toast" class="lsp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-28"></script>
+  <script src="editor.js?v=20261221-28"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2147" />
+  <meta name="description" content="Undangan pernikahan Luxury Sapphire Crown bernuansa biru safir kerajaan (#0f2147) berpadu lambang mahkota emas (#e8c772), sinar cahaya lembut, dan detail filigree bangsawan." />
+  <title>Luxury Sapphire Crown · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-28" />
+</head>
+<body class="lsc-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lsc-particles" class="lsc-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lsc-cover" class="lsc-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lsc-hangings" aria-hidden="true">
+      <div class="lsc-hanging"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e8c772" stroke-width="1.25"/>
+      <path d="M28 114 L32 98 L44 106 L56 98 L60 114 Z" fill="rgba(232,199,114,0.22)" stroke="#e8c772" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="44" cy="92" r="2.8" fill="#fbf0ce"/>
+      <rect x="30" y="118" width="28" height="4" rx="2" fill="#e8c772"/>
+      <polygon points="44,126 53,144 44,162 35,144" fill="rgba(60,115,214,0.45)" stroke="#e8c772" stroke-width="1.15"/>
+      <line x1="39" y1="166" x2="36" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+      <line x1="44" y1="166" x2="44" y2="192" stroke="#e8c772" stroke-width="1.2"/>
+      <line x1="49" y1="166" x2="52" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+    </svg></div>
+      <div class="lsc-hanging is-right"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e8c772" stroke-width="1.25"/>
+      <path d="M28 114 L32 98 L44 106 L56 98 L60 114 Z" fill="rgba(232,199,114,0.22)" stroke="#e8c772" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="44" cy="92" r="2.8" fill="#fbf0ce"/>
+      <rect x="30" y="118" width="28" height="4" rx="2" fill="#e8c772"/>
+      <polygon points="44,126 53,144 44,162 35,144" fill="rgba(60,115,214,0.45)" stroke="#e8c772" stroke-width="1.15"/>
+      <line x1="39" y1="166" x2="36" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+      <line x1="44" y1="166" x2="44" y2="192" stroke="#e8c772" stroke-width="1.2"/>
+      <line x1="49" y1="166" x2="52" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+    </svg></div>
+    </div>
+    <div class="lsc-cover-card">
+      <div class="lsc-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e8c772" stroke-width="1.4"/>
+      <circle cx="32" cy="32" r="19" stroke="#e8c772" stroke-width="0.9" stroke-dasharray="3 2"/>
+      <path d="M18 40 L21 24 L28 31 L32 19 L36 31 L43 24 L46 40 Z" fill="rgba(232,199,114,0.20)" stroke="#fbf0ce" stroke-width="1.35" stroke-linejoin="round"/>
+      <line x1="19" y1="44" x2="45" y2="44" stroke="#e8c772" stroke-width="1.4"/>
+      <circle cx="32" cy="17" r="2" fill="#fbf0ce"/>
+    </svg></div>
+      <p class="lsc-cover-sub">Royal Sapphire Gala</p>
+      <p class="lsc-cover-kicker">Imperial Sapphire · Crown Emblem · Gilded Rays</p>
+      <h2 class="lsc-cover-names">Nicholas &amp; Valerie</h2>
+      <p class="lsc-cover-date">Sabtu, 8 Desember 2029 · Surabaya Barat</p>
+      <div class="lsc-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lsc-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lsc-section lsc-hero">
+      <div class="lsc-hangings" aria-hidden="true">
+        <div class="lsc-hanging"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e8c772" stroke-width="1.25"/>
+      <path d="M28 114 L32 98 L44 106 L56 98 L60 114 Z" fill="rgba(232,199,114,0.22)" stroke="#e8c772" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="44" cy="92" r="2.8" fill="#fbf0ce"/>
+      <rect x="30" y="118" width="28" height="4" rx="2" fill="#e8c772"/>
+      <polygon points="44,126 53,144 44,162 35,144" fill="rgba(60,115,214,0.45)" stroke="#e8c772" stroke-width="1.15"/>
+      <line x1="39" y1="166" x2="36" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+      <line x1="44" y1="166" x2="44" y2="192" stroke="#e8c772" stroke-width="1.2"/>
+      <line x1="49" y1="166" x2="52" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+    </svg></div>
+        <div class="lsc-hanging is-right"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e8c772" stroke-width="1.25"/>
+      <path d="M28 114 L32 98 L44 106 L56 98 L60 114 Z" fill="rgba(232,199,114,0.22)" stroke="#e8c772" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="44" cy="92" r="2.8" fill="#fbf0ce"/>
+      <rect x="30" y="118" width="28" height="4" rx="2" fill="#e8c772"/>
+      <polygon points="44,126 53,144 44,162 35,144" fill="rgba(60,115,214,0.45)" stroke="#e8c772" stroke-width="1.15"/>
+      <line x1="39" y1="166" x2="36" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+      <line x1="44" y1="166" x2="44" y2="192" stroke="#e8c772" stroke-width="1.2"/>
+      <line x1="49" y1="166" x2="52" y2="188" stroke="#e8c772" stroke-width="1.1"/>
+    </svg></div>
+      </div>
+      <div class="lsc-inner lsc-hero-panel">
+        <div class="lsc-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="14" y1="24" x2="88" y2="24" stroke="#e8c772" stroke-width="1.1"/>
+      <line x1="152" y1="24" x2="226" y2="24" stroke="#e8c772" stroke-width="1.1"/>
+      <path d="M104 30 L107 16 L114 23 L120 12 L126 23 L133 16 L136 30 Z" fill="rgba(232,199,114,0.26)" stroke="#fbf0ce" stroke-width="1.15" stroke-linejoin="round"/>
+      <line x1="104" y1="34" x2="136" y2="34" stroke="#e8c772" stroke-width="1.2"/>
+      <circle cx="88" cy="24" r="2.2" fill="#e8c772"/>
+      <circle cx="152" cy="24" r="2.2" fill="#e8c772"/>
+    </svg></div>
+        <div class="lsc-hero-crest editable">Safir Kerajaan · Mahkota Emas</div>
+        <p class="lsc-hero-eyebrow editable">The Imperial Wedding Celebration</p>
+        <h1 class="editable">Nicholas &amp; Valerie</h1>
+        <p class="lsc-hero-intro editable">Dengan hormat dan rasa bahagia, kami mengundang Bapak/Ibu/Saudara/i untuk menjadi bagian dari malam perayaan pernikahan kami yang megah di The Royal Sapphire Hall, Surabaya.</p>
+        <p class="lsc-hero-greet" id="lsc-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lsc-hero-date editable">Sabtu, 8 Desember 2029 · Surabaya Barat</div>
+
+        <div class="lsc-countdown" data-countdown-date="2029-12-08T18:30:00+07:00" aria-label="Hitung mundur hari bahagia Nicholas &amp; Valerie">
+          <div class="lsc-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lsc-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lsc-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lsc-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lsc-section is-alt">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-card lsc-quote-box">
+          <p class="lsc-quote-motif editable">Kemuliaan Kasih · Kesetiaan Abadi</p>
+          <p class="lsc-quote-extra editable">Untaian Doa</p>
+          <p class="lsc-quote-text editable">“Bagai biru safir yang kokoh dan mahkota yang dijaga dengan kehormatan, semoga ikrar suci kami selalu diterangi kesetiaan, hikmat, dan rahmat yang kekal.”</p>
+          <p class="lsc-quote-source editable">Nicholas &amp; Valerie · Surabaya 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lsc-section">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Nicholas &amp; Valerie</h2>
+          <p class="editable">Berlandaskan doa kedua orang tua tercinta, kami mengawali perjalanan baru sebagai suami istri dalam penuh sukacita.</p>
+        </div>
+
+        <div class="lsc-couple-grid">
+          <article class="lsc-card lsc-profile">
+            <div class="lsc-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Sapphire Crown" loading="lazy" decoding="async" />
+            </div>
+            <p class="lsc-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Nicholas Darmawan, M.B.A.</h3>
+            <p class="editable">Putra pertama dari Bpk. Christian Darmawan &amp; Ibu Sylvia Handoko</p>
+            <p class="lsc-profile-origin editable">CitraLand · Surabaya Barat</p>
+          </article>
+
+          <article class="lsc-card lsc-profile">
+            <div class="lsc-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Sapphire Crown" loading="lazy" decoding="async" />
+            </div>
+            <p class="lsc-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Valerie Sutanto, S.Ked.</h3>
+            <p class="editable">Putri sulung dari Bpk. William Sutanto &amp; Ibu Irene Surya</p>
+            <p class="lsc-profile-origin editable">Graha Famili · Surabaya Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lsc-section is-alt">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Rangkaian Acara · Sapphire Hall</p>
+          <h2 class="editable">Pemberkatan &amp; Imperial Gala</h2>
+          <p class="editable">Dress code: Royal Black Tie — Deep sapphire navy, champagne gold, atau jas hitam klasik.</p>
+        </div>
+
+        <div class="lsc-events-grid">
+          <article class="lsc-card lsc-event-card">
+            <span class="lsc-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Pemberkatan Kudus</h3>
+            <p class="lsc-event-date editable">Sabtu, 8 Desember 2029</p>
+            <p class="editable">13.00 – 14.30 WIB</p>
+            <p class="editable lsc-muted">Chapel of Grace · Surabaya</p>
+          </article>
+          <article class="lsc-card lsc-event-card">
+            <span class="lsc-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Royal Welcome Reception</h3>
+            <p class="lsc-event-date editable">Sabtu, 8 Desember 2029</p>
+            <p class="editable">17.30 – 18.30 WIB</p>
+            <p class="editable lsc-muted">Sapphire Atrium · Lantai 2</p>
+          </article>
+          <article class="lsc-card lsc-event-card">
+            <span class="lsc-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Imperial Gala Banquet</h3>
+            <p class="lsc-event-date editable">Sabtu, 8 Desember 2029</p>
+            <p class="editable">18.30 – 22.00 WIB</p>
+            <p class="editable lsc-muted">The Royal Sapphire Hall · Surabaya</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lsc-section">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Lokasi Acara · Surabaya Barat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">The Royal Sapphire Hall · Dukuh Pakis, Surabaya</p>
+        </div>
+
+        <div class="lsc-card lsc-map-card">
+          <div class="lsc-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Sapphire Crown"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.2892,112.6758&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lsc-map-address editable">Jl. Mayjen Yono Suwoyo No. 2, Dukuh Pakis, Surabaya, Jawa Timur 60226</p>
+          <a
+            class="lsc-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.2892,112.6758"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lsc-section is-alt">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Jejak Cerita · Sapphire Crown</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Kisah bertumbuh bersama yang kini dimahkotai janji suci sehidup semati.</p>
+        </div>
+
+        <div class="lsc-timeline">
+          <article class="lsc-card lsc-story-item">
+            <div class="lsc-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Langkah Pertama Bersama</h3>
+              <p class="editable">Berawal dari diskusi komunitas alumni di Surabaya yang berlanjut menjadi persahabatan erat.</p>
+            </div>
+          </article>
+          <article class="lsc-card lsc-story-item">
+            <div class="lsc-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Cincin Safir</h3>
+              <p class="editable">Sebuah janji tulus diungkapkan pada perayaan ulang tahun keluarga yang penuh kehangatan.</p>
+            </div>
+          </article>
+          <article class="lsc-card lsc-story-item">
+            <div class="lsc-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Malam Kerajaan</h3>
+              <p class="editable">Memulai lembaran keluarga baru bersama restu dan doa dari seluruh tamu kehormatan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lsc-section">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Safir &amp; Cahaya Mahkota</h2>
+          <p class="editable">Kemegahan malam biru safir dan kehangatan kasih dalam setiap bingkai potret.</p>
+        </div>
+
+        <div class="lsc-gallery-grid">
+          <div class="lsc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Sapphire Crown 1" loading="lazy" decoding="async" /></div>
+          <div class="lsc-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Sapphire Crown 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lsc-section is-alt">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lsc-gift-grid">
+          <article class="lsc-gift-card">
+            <div class="lsc-gift-seal" aria-hidden="true"><span>ND</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>0880 6512 9431</code>
+            <p class="editable lsc-muted">a.n. Nicholas Darmawan</p>
+            <button type="button" class="lsc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lsc-gift-card">
+            <div class="lsc-gift-seal" aria-hidden="true"><span>VS</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1420 0665 1829 3</code>
+            <p class="editable lsc-muted">a.n. Valerie Sutanto</p>
+            <button type="button" class="lsc-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lsc-section">
+      <div class="lsc-inner lsc-reveal">
+        <div class="lsc-heading">
+          <p class="lsc-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lsc-card lsc-rsvp-wrap">
+          <div class="lsc-rsvp-summary" id="lsc-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lsc-rsvp-form" class="lsc-rsvp-form" novalidate>
+            <div class="lsc-field">
+              <label for="lsc-guest-input">Nama Lengkap</label>
+              <input id="lsc-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lsc-field-row">
+              <div class="lsc-field">
+                <label for="lsc-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lsc-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lsc-field">
+                <label for="lsc-count-input">Jumlah Tamu</label>
+                <input id="lsc-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lsc-field">
+              <label for="lsc-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lsc-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Nicholas &amp; Valerie..." required></textarea>
+            </div>
+            <button type="submit" class="lsc-btn-primary lsc-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lsc-rsvp-list" class="lsc-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lsc-section lsc-footer is-alt">
+      <div class="lsc-inner lsc-reveal">
+        <p class="lsc-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lsc-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lsc-btn-primary"
+          href="https://wa.me/6281231990845?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Nicholas%20%26%20Valerie."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lsc-footer-names editable">Nicholas &amp; Valerie</strong>
+        <p class="lsc-footer-families editable">Keluarga Bpk. Christian Darmawan &amp; Keluarga Bpk. William Sutanto</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lsc-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Gala Safir">
+    <span class="lsc-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lsc-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lsc-lightbox" class="lsc-lightbox">
+    <button type="button" id="lsc-lightbox-close" class="lsc-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lsc-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lsc-toast" class="lsc-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-28"></script>
+  <script src="editor.js?v=20261221-28"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
