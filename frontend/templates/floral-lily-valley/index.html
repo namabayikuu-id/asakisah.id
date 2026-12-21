@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2d4739" />
+  <meta name="description" content="Undangan pernikahan Floral Lily of the Valley bernuansa hijau zamrud lembut (#2d4739) dan putih kabut botani (#edf2ea) dengan ilustrasi bunga lily lembah menjuntai yang anggun." />
+  <title>Floral Lily of the Valley · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-25" />
+</head>
+<body class="flv-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="flv-particles" class="flv-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="flv-cover" class="flv-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="flv-hangings" aria-hidden="true">
+      <div class="flv-hanging"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 C40 44 36 86 26 146" stroke="#2d4739" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M42 26 C56 54 62 96 58 148" stroke="#4d735e" stroke-width="1.2" opacity="0.82"/>
+        <path d="M41 18 C22 44 16 74 20 108 C31 86 38 56 41 18 Z" fill="rgba(77,115,94,0.34)" stroke="#2d4739" stroke-width="1"/>
+        <path d="M35 62 C26 68 25 80 31 82 C36 82 40 74 37 64" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M30 92 C21 98 20 110 26 112 C31 112 35 104 32 94" fill="#f7faf4" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M26 120 C18 126 17 136 22 138 C27 138 30 131 28 122" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="58" cy="108" r="4.5" fill="#ffffff" stroke="#4d735e" stroke-width="1"/>
+        <circle cx="59" cy="130" r="3.6" fill="#edf2ea" stroke="#4d735e" stroke-width="1"/>
+      </svg></div>
+      <div class="flv-hanging is-right"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 C40 44 36 86 26 146" stroke="#2d4739" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M42 26 C56 54 62 96 58 148" stroke="#4d735e" stroke-width="1.2" opacity="0.82"/>
+        <path d="M41 18 C22 44 16 74 20 108 C31 86 38 56 41 18 Z" fill="rgba(77,115,94,0.34)" stroke="#2d4739" stroke-width="1"/>
+        <path d="M35 62 C26 68 25 80 31 82 C36 82 40 74 37 64" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M30 92 C21 98 20 110 26 112 C31 112 35 104 32 94" fill="#f7faf4" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M26 120 C18 126 17 136 22 138 C27 138 30 131 28 122" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="58" cy="108" r="4.5" fill="#ffffff" stroke="#4d735e" stroke-width="1"/>
+        <circle cx="59" cy="130" r="3.6" fill="#edf2ea" stroke="#4d735e" stroke-width="1"/>
+      </svg></div>
+    </div>
+    <div class="flv-cover-card">
+      <div class="flv-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="32" cy="32" rx="22" ry="25" stroke="#2d4739" stroke-width="1.2" fill="rgba(237,242,234,0.55)"/>
+        <path d="M32 48 C30 34 32 22 42 15" stroke="#2d4739" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M31 46 C21 38 18 26 24 18 C28 27 30 36 31 46 Z" fill="rgba(77,115,94,0.38)" stroke="#2d4739" stroke-width="1"/>
+        <path d="M36 22 C30 24 29 31 33 33 C37 33 40 28 38 22" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M34 33 C28 35 27 41 31 43 C34 43 37 39 36 34" fill="#f6f9f4" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="43" cy="18" r="3" fill="#ffffff" stroke="#2d4739" stroke-width="1"/>
+      </svg></div>
+      <p class="flv-cover-sub">Botanical Morning Promise</p>
+      <p class="flv-cover-kicker">The Floral Wedding · Lily of the Valley</p>
+      <h2 class="flv-cover-names">Aldi & Freya</h2>
+      <p class="flv-cover-date">Sabtu, 17 Februari 2029 · Bogor</p>
+      <div class="flv-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="flv-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="flv-section flv-hero">
+      <div class="flv-hangings" aria-hidden="true">
+        <div class="flv-hanging"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 C40 44 36 86 26 146" stroke="#2d4739" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M42 26 C56 54 62 96 58 148" stroke="#4d735e" stroke-width="1.2" opacity="0.82"/>
+        <path d="M41 18 C22 44 16 74 20 108 C31 86 38 56 41 18 Z" fill="rgba(77,115,94,0.34)" stroke="#2d4739" stroke-width="1"/>
+        <path d="M35 62 C26 68 25 80 31 82 C36 82 40 74 37 64" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M30 92 C21 98 20 110 26 112 C31 112 35 104 32 94" fill="#f7faf4" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M26 120 C18 126 17 136 22 138 C27 138 30 131 28 122" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="58" cy="108" r="4.5" fill="#ffffff" stroke="#4d735e" stroke-width="1"/>
+        <circle cx="59" cy="130" r="3.6" fill="#edf2ea" stroke="#4d735e" stroke-width="1"/>
+      </svg></div>
+        <div class="flv-hanging is-right"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M42 0 C40 44 36 86 26 146" stroke="#2d4739" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M42 26 C56 54 62 96 58 148" stroke="#4d735e" stroke-width="1.2" opacity="0.82"/>
+        <path d="M41 18 C22 44 16 74 20 108 C31 86 38 56 41 18 Z" fill="rgba(77,115,94,0.34)" stroke="#2d4739" stroke-width="1"/>
+        <path d="M35 62 C26 68 25 80 31 82 C36 82 40 74 37 64" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M30 92 C21 98 20 110 26 112 C31 112 35 104 32 94" fill="#f7faf4" stroke="#2d4739" stroke-width="1.1"/>
+        <path d="M26 120 C18 126 17 136 22 138 C27 138 30 131 28 122" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="58" cy="108" r="4.5" fill="#ffffff" stroke="#4d735e" stroke-width="1"/>
+        <circle cx="59" cy="130" r="3.6" fill="#edf2ea" stroke="#4d735e" stroke-width="1"/>
+      </svg></div>
+      </div>
+      <div class="flv-inner flv-hero-panel">
+        <div class="flv-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="16" y1="24" x2="90" y2="24" stroke="#85a68c" stroke-width="1.2"/>
+        <line x1="150" y1="24" x2="224" y2="24" stroke="#85a68c" stroke-width="1.2"/>
+        <path d="M104 24 C112 16 118 16 120 24 C122 16 128 16 136 24 C128 31 122 31 120 24 C118 31 112 31 104 24 Z" fill="rgba(77,115,94,0.28)" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="120" cy="15" r="4" fill="#ffffff" stroke="#2d4739" stroke-width="1.1"/>
+        <circle cx="88" cy="24" r="2.2" fill="#2d4739"/>
+        <circle cx="152" cy="24" r="2.2" fill="#2d4739"/>
+      </svg></div>
+        <div class="flv-hero-crest editable">Lily Lembah Putih · Daun Zamrud · Embun Pagi</div>
+        <p class="flv-hero-eyebrow editable">Undangan Pernikahan Botani</p>
+        <h1 class="editable">Aldi & Freya</h1>
+        <p class="flv-hero-intro editable">Dengan penuh rasa syukur dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir merayakan ikrar suci cinta kami di tengah sejuknya rumah kaca Kebun Raya Bogor.</p>
+        <p class="flv-hero-greet" id="flv-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="flv-hero-date editable">Sabtu, 17 Februari 2029 · Bogor</div>
+
+        <div class="flv-countdown" data-countdown-date="2029-02-17T09:00:00+07:00" aria-label="Hitung mundur hari bahagia Aldi & Freya">
+          <div class="flv-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="flv-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="flv-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="flv-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="flv-section is-alt">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-card flv-quote-box">
+          <p class="flv-quote-motif editable">Lembah Damai · Kesucian Cinta</p>
+          <p class="flv-quote-extra editable">Untaian Doa</p>
+          <p class="flv-quote-text editable">“Seperti lily lembah yang menunduk lembut di pagi berembun, semoga cinta kami selalu bertumbuh dalam kerendahan hati, ketulusan, dan kedamaian sepanjang hayat.”</p>
+          <p class="flv-quote-source editable">Aldi & Freya · Bogor 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="flv-section">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Aldi & Freya</h2>
+          <p class="editable">Atas doa restu kedua keluarga tercinta, kami melangkah bersama menuju babak baru kehidupan rumah tangga yang teduh dan penuh kasih.</p>
+        </div>
+
+        <div class="flv-couple-grid">
+          <article class="flv-card flv-profile">
+            <div class="flv-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Lily of the Valley" loading="lazy" decoding="async" />
+            </div>
+            <p class="flv-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Aldi Mahendra Kusuma, S.Ars.</h3>
+            <p class="editable">Putra pertama dari Bpk. Bambang Kusuma & Ibu Ratna Dewi</p>
+            <p class="flv-profile-origin editable">Taman Yasmin · Kota Bogor</p>
+          </article>
+
+          <article class="flv-card flv-profile">
+            <div class="flv-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Lily of the Valley" loading="lazy" decoding="async" />
+            </div>
+            <p class="flv-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Freya Anastasia Putri, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bpk. Surya Wijaya & Ibu Lina Halim</p>
+            <p class="flv-profile-origin editable">Pajajaran Indah · Kota Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="flv-section is-alt">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Rangkaian Acara · Glasshouse Celebration</p>
+          <h2 class="editable">Pemberkatan & Resepsi Taman</h2>
+          <p class="editable">Dress code: Nuansa hijau sage, emerald gelap, putih gading, atau krem linen.</p>
+        </div>
+
+        <div class="flv-events-grid">
+          <article class="flv-card flv-event-card">
+            <span class="flv-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Akad / Pemberkatan</h3>
+            <p class="flv-event-date editable">Sabtu, 17 Februari 2029</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable flv-muted">Paviliun Embun, Kebun Raya Bogor</p>
+          </article>
+          <article class="flv-card flv-event-card">
+            <span class="flv-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Morning Garden Brunch</h3>
+            <p class="flv-event-date editable">Sabtu, 17 Februari 2029</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable flv-muted">Glasshouse Botanica · Bogor Tengah</p>
+          </article>
+          <article class="flv-card flv-event-card">
+            <span class="flv-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Botanical Tea Gathering</h3>
+            <p class="flv-event-date editable">Sabtu, 17 Februari 2029</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable flv-muted">Glasshouse Botanica · Bogor Tengah</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="flv-section">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Lokasi Acara · Kota Bogor</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Glasshouse Botanica · Kebun Raya Bogor</p>
+        </div>
+
+        <div class="flv-card flv-map-card">
+          <div class="flv-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Lily of the Valley"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.5971,106.7996&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="flv-map-address editable">Jl. Ir. H. Juanda No. 13, Paledang, Kecamatan Bogor Tengah, Kota Bogor 16122</p>
+          <a
+            class="flv-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.5971,106.7996"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="flv-section is-alt">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Jejak Cinta · Embun Pagi</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari perbincangan hangat di bawah teduhnya pepohonan hujan hingga janji setia yang kami ucapkan bersama.</p>
+        </div>
+
+        <div class="flv-timeline">
+          <article class="flv-card flv-story-item">
+            <div class="flv-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Bertemu secara tak sengaja di pameran arsitektur lanskap di Bogor saat hujan sore turun perlahan.</p>
+            </div>
+          </article>
+          <article class="flv-card flv-story-item">
+            <div class="flv-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Keluarga</h3>
+              <p class="editable">Dua keluarga berkumpul dalam kehangatan dan merestui langkah kami menuju pernikahan.</p>
+            </div>
+          </article>
+          <article class="flv-card flv-story-item">
+            <div class="flv-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Merayakan janji sehidup semati dikelilingi keluarga, sahabat, dan aroma bunga lily lembah.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="flv-section">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Lily Lembah & Dedaunan Zamrud</h2>
+          <p class="editable">Potret kelembutan bernuansa putih susu, hijau zamrud botani, dan cahaya pagi yang menenangkan.</p>
+        </div>
+
+        <div class="flv-gallery-grid">
+          <div class="flv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Lily of the Valley 1" loading="lazy" decoding="async" /></div>
+          <div class="flv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Lily of the Valley 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="flv-section is-alt">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="flv-gift-grid">
+          <article class="flv-gift-card">
+            <div class="flv-gift-seal" aria-hidden="true"><span>AM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6830 4129 5502</code>
+            <p class="editable flv-muted">a.n. Aldi Mahendra Kusuma</p>
+            <button type="button" class="flv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="flv-gift-card">
+            <div class="flv-gift-seal" aria-hidden="true"><span>FA</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1330 0948 2216 4</code>
+            <p class="editable flv-muted">a.n. Freya Anastasia Putri</p>
+            <button type="button" class="flv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="flv-section">
+      <div class="flv-inner flv-reveal">
+        <div class="flv-heading">
+          <p class="flv-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="flv-card flv-rsvp-wrap">
+          <div class="flv-rsvp-summary" id="flv-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="flv-rsvp-form" class="flv-rsvp-form" novalidate>
+            <div class="flv-field">
+              <label for="flv-guest-input">Nama Lengkap</label>
+              <input id="flv-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="flv-field-row">
+              <div class="flv-field">
+                <label for="flv-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="flv-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="flv-field">
+                <label for="flv-count-input">Jumlah Tamu</label>
+                <input id="flv-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="flv-field">
+              <label for="flv-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="flv-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Aldi & Freya..." required></textarea>
+            </div>
+            <button type="submit" class="flv-btn-primary flv-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="flv-rsvp-list" class="flv-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="flv-section flv-footer is-alt">
+      <div class="flv-inner flv-reveal">
+        <p class="flv-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="flv-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="flv-btn-primary"
+          href="https://wa.me/6281277002029?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Aldi%20%26%20Freya."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="flv-footer-names editable">Aldi & Freya</strong>
+        <p class="flv-footer-families editable">Keluarga Bpk. Bambang Kusuma & Keluarga Bpk. Surya Wijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="flv-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Taman Embun">
+    <span class="flv-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="flv-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="flv-lightbox" class="flv-lightbox">
+    <button type="button" id="flv-lightbox-close" class="flv-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="flv-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="flv-toast" class="flv-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-25"></script>
+  <script src="editor.js?v=20261221-25"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
