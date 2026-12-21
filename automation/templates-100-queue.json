@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T04:01:26.108Z",
-    "last_batch_completed_at": "2026-12-21T04:04:41.601Z",
-    "next_eligible_at": "2026-12-21T10:01:26.108Z"
+    "last_batch_started_at": "2026-12-21T05:03:41.613Z",
+    "last_batch_completed_at": "2026-12-21T05:09:34.283Z",
+    "next_eligible_at": "2026-12-21T11:03:41.613Z"
   },
   "items": [
     {
@@ -2472,8 +2472,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Langit malam berbintang emas lembut, konstelasi romantis, aksen beludru navy",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T05:09:34.194Z"
     },
     {
       "index": 177,
@@ -2486,8 +2486,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Kolase foto polaroid estetik, catatan tulisan tangan romantis, latar kertas krem",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T05:09:34.194Z"
     },
     {
       "index": 178,
@@ -2500,8 +2500,8 @@
       "font_pair": "Space Grotesk + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Estetika piringan hitam vinyl & pemutar musik modern, tipografi bold bersih",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T05:09:34.194Z"
     },
     {
       "index": 179,
@@ -2514,8 +2514,8 @@
       "font_pair": "Playfair Display + Manrope",
       "base_price": 175000,
       "motifs": "Sampul majalah mode high-fashion, grid editorial tegas, ruang putih lega",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T05:09:34.194Z"
     },
     {
       "index": 180,
@@ -2528,8 +2528,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 160000,
       "motifs": "Ilustrasi garis tunggal minimalis (one-line art) di atas kertas tekstur halus",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T05:09:34.194Z"
     },
     {
       "index": 181,
@@ -2542,8 +2542,8 @@
       "font_pair": "Plus Jakarta Sans + Inter",
       "base_price": 160000,
       "motifs": "Tipografi Swiss ultra-bersih, garis grid arsitektural, hitam putih kontras",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T05:09:34.194Z"
     },
     {
       "index": 182,

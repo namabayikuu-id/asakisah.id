@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18181b" />
+  <meta name="description" content="Undangan pernikahan Modern Swiss Minimalist dengan tipografi Swiss ultra-bersih, garis grid arsitektural, dan kontras hitam putih tegas." />
+  <title>Modern Swiss Minimalist · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-30" />
+</head>
+<body class="msg-locked" data-theme-mode="light">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="msg-cover" class="msg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="msg-cover-card">
+      <div class="msg-cover-top">
+        <span>INV—2030</span>
+        <span>JKT / ID</span>
+      </div>
+      <div class="msg-cover-body">
+        <p class="msg-cover-kicker">Swiss Minimalist Grid · Wedding</p>
+        <h2 class="msg-cover-names">Bima &amp;<br />Nadia</h2>
+        <p class="msg-cover-date">20.07.2030 · Kuningan, Jakarta</p>
+        <div class="msg-guest-box">
+          <small>Kepada Yth.</small>
+          <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+        </div>
+        <button type="button" id="open-invitation" class="msg-btn-primary btn-open-invitation" data-open-invitation>
+          Buka Undangan <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="msg-section msg-hero">
+      <div class="msg-inner msg-hero-panel">
+        <div class="msg-grid-meta">
+          <span class="editable">[00] UNDANGAN PERNIKAHAN</span>
+          <span class="editable">20 JULI 2030</span>
+          <span class="editable">JAKARTA SELATAN</span>
+        </div>
+        <h1 class="editable">Bima &amp;<br />Nadia</h1>
+        <p class="msg-hero-intro editable">Dirancang dalam presisi dan kesederhanaan. Dengan penuh rasa syukur kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri hari pernikahan kami.</p>
+        <p class="msg-hero-greet">Tamu terhormat: <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="msg-hero-date editable">Sabtu, 20 Juli 2030 · Artotel Casa Kuningan</div>
+
+        <div class="msg-countdown" data-countdown-date="2030-07-20T16:30:00+07:00" aria-label="Hitung mundur hari bahagia Bima dan Nadia">
+          <div class="msg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="msg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="msg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="msg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="msg-section is-alt">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-card msg-quote-box">
+          <p class="msg-quote-text editable">“Kesederhanaan adalah bentuk kejelasan tertinggi; demikian pula kasih yang dibangun di atas kejujuran dan komitmen.”</p>
+          <p class="msg-quote-source editable">BIMA ADITYA &amp; NADIA PRAMESTI · 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="msg-section">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[01] Mempelai</p>
+          <h2 class="editable">Profil Kedua Mempelai</h2>
+          <p class="editable">Dengan restu kedua orang tua, kami memohon doa terbaik untuk langkah baru kami.</p>
+        </div>
+        <div class="msg-couple-grid">
+          <article class="msg-card msg-profile">
+            <div class="msg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Swiss Minimalist" loading="lazy" decoding="async" />
+            </div>
+            <p class="msg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bima Aditya, S.T.</h3>
+            <p class="editable">Putra pertama dari Bpk. Gunawan Aditya &amp; Ibu Renny Kartika</p>
+            <p class="msg-profile-origin editable">Surabaya · Jawa Timur</p>
+          </article>
+          <article class="msg-card msg-profile">
+            <div class="msg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Swiss Minimalist" loading="lazy" decoding="async" />
+            </div>
+            <p class="msg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadia Pramesti, M.Sc.</h3>
+            <p class="editable">Putri kedua dari Bpk. Suryo Pramesti &amp; Ibu Dewi Anjani</p>
+            <p class="msg-profile-origin editable">Jakarta Selatan · DKI Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="msg-section is-alt">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[02] Jadwal</p>
+          <h2 class="editable">Rangkaian Acara</h2>
+          <p class="editable">Dress code: Monochrome Minimal — Hitam, putih, abu arsitektural, atau slate.</p>
+        </div>
+        <div class="msg-events-grid">
+          <article class="msg-card msg-event-card">
+            <span class="msg-event-badge editable">01</span>
+            <h3 class="editable">Akad &amp; Janji Suci</h3>
+            <p class="msg-event-date editable">Sabtu, 20 Juli 2030</p>
+            <p class="editable">15.00 – 16.00 WIB</p>
+            <p class="editable msg-muted">Gallery Room · Kuningan</p>
+          </article>
+          <article class="msg-card msg-event-card">
+            <span class="msg-event-badge editable">02</span>
+            <h3 class="editable">Afternoon Reception</h3>
+            <p class="msg-event-date editable">Sabtu, 20 Juli 2030</p>
+            <p class="editable">16.30 – 18.00 WIB</p>
+            <p class="editable msg-muted">Terrace Hall · Lt. 3</p>
+          </article>
+          <article class="msg-card msg-event-card">
+            <span class="msg-event-badge editable">03</span>
+            <h3 class="editable">Contemporary Dinner</h3>
+            <p class="msg-event-date editable">Sabtu, 20 Juli 2030</p>
+            <p class="editable">18.30 – 21.00 WIB</p>
+            <p class="editable msg-muted">Artotel Casa Kuningan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="msg-section">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[03] Lokasi</p>
+          <h2 class="editable">Peta &amp; Koordinat</h2>
+          <p class="editable">Artotel Casa Kuningan Terrace · Jakarta Selatan</p>
+        </div>
+        <div class="msg-card msg-map-card">
+          <div class="msg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Swiss Minimalist"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2305,106.8322&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="msg-map-address editable">Jl. Denpasar Raya Kav. 16, Kuningan Timur, Kec. Setiabudi, Jakarta Selatan 12950</p>
+          <a class="msg-btn-primary btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2305,106.8322" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH -->
+    <section id="kisah" class="msg-section is-alt">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[04] Linimasa</p>
+          <h2 class="editable">Kisah Kami</h2>
+          <p class="editable">Tiga fase utama dari perkenalan hingga hari pernikahan.</p>
+        </div>
+        <div class="msg-timeline">
+          <article class="msg-story-item">
+            <div class="msg-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Bertemu pada simposium desain produk dan arsitektur di Surabaya.</p>
+            </div>
+          </article>
+          <article class="msg-story-item">
+            <div class="msg-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Pertunangan</h3>
+              <p class="editable">Menyatukan rencana masa depan bersama keluarga besar di Jakarta Selatan.</p>
+            </div>
+          </article>
+          <article class="msg-story-item">
+            <div class="msg-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Pernikahan</h3>
+              <p class="editable">Melangkah menuju babak baru kehidupan dengan penuh rasa syukur.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="msg-section">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[05] Galeri</p>
+          <h2 class="editable">Dokumentasi</h2>
+          <p class="editable">Klik foto untuk membuka tampilan penuh.</p>
+        </div>
+        <div class="msg-gallery-grid">
+          <div class="msg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Modern Swiss Minimalist 1" loading="lazy" decoding="async" /></div>
+          <div class="msg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Modern Swiss Minimalist 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="msg-section is-alt">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[06] Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa Anda merupakan hadiah terindah bagi kami.</p>
+        </div>
+        <div class="msg-gift-grid">
+          <article class="msg-gift-card">
+            <div class="msg-gift-seal" aria-hidden="true"><span>BA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5020 3918 7742</code>
+            <p class="editable msg-muted">a.n. Bima Aditya</p>
+            <button type="button" class="msg-copy-btn" data-copy-account>Salin Nomor</button>
+          </article>
+          <article class="msg-gift-card">
+            <div class="msg-gift-seal" aria-hidden="true"><span>NP</span></div>
+            <h3 class="editable">Jenius · BTPN</h3>
+            <code class="editable" data-copy-target>9001 4482 103</code>
+            <p class="editable msg-muted">a.n. Nadia Pramesti</p>
+            <button type="button" class="msg-copy-btn" data-copy-account>Salin Nomor</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="msg-section">
+      <div class="msg-inner msg-reveal">
+        <div class="msg-heading">
+          <p class="msg-eyebrow editable">[07] Konfirmasi</p>
+          <h2 class="editable">Buku Tamu &amp; RSVP</h2>
+          <p class="editable">Mohon isi formulir kehadiran dan doa restu di bawah ini.</p>
+        </div>
+        <div class="msg-card msg-rsvp-wrap">
+          <div class="msg-rsvp-summary" id="msg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="msg-rsvp-form" class="msg-rsvp-form" novalidate>
+            <div class="msg-field">
+              <label for="msg-guest-input">Nama Lengkap</label>
+              <input id="msg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="msg-field-row">
+              <div class="msg-field">
+                <label for="msg-attendance-input">Kehadiran</label>
+                <select id="msg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="msg-field">
+                <label for="msg-count-input">Jumlah Tamu</label>
+                <input id="msg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="msg-field">
+              <label for="msg-message-input">Ucapan &amp; Doa</label>
+              <textarea id="msg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa terbaik untuk Bima &amp; Nadia..." required></textarea>
+            </div>
+            <button type="submit" class="msg-btn-primary msg-submit-btn">Kirim RSVP</button>
+          </form>
+          <div id="msg-rsvp-list" class="msg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="msg-section msg-footer is-alt">
+      <div class="msg-inner msg-reveal">
+        <p class="msg-footer-title editable">Terima Kasih</p>
+        <p class="msg-footer-text editable">Merupakan kehormatan besar apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a class="msg-btn-primary" href="https://wa.me/6281294102288?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Bima%20%26%20Nadia." target="_blank" rel="noopener noreferrer">
+          Konfirmasi WhatsApp
+        </a>
+        <strong class="msg-footer-names editable">Bima &amp; Nadia</strong>
+        <p class="msg-footer-families editable">Keluarga Bpk. Gunawan Aditya &amp; Keluarga Bpk. Suryo Pramesti</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="msg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="msg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="msg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="msg-lightbox" class="msg-lightbox">
+    <button type="button" id="msg-lightbox-close" class="msg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="msg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="msg-toast" class="msg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-30"></script>
+  <script src="editor.js?v=20261221-30"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

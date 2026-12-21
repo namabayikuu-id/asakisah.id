@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f2ea" />
+  <meta name="description" content="Undangan pernikahan Modern Polaroid Story berlatar kertas krem hangat dengan kolase foto polaroid estetik dan catatan cinta romantis." />
+  <title>Modern Polaroid Story · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-30" />
+</head>
+<body class="mps-locked" data-theme-mode="light">
+  <div id="mps-particles" class="mps-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="mps-cover" class="mps-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mps-cover-card">
+      <p class="mps-cover-sub">Scrapbook of Love</p>
+      <p class="mps-cover-kicker">Warm Cream Paper · Polaroid Notes</p>
+      <div class="mps-polaroid-badge" aria-hidden="true">
+        <img src="assets/gallery-1.jpg" alt="" loading="lazy" decoding="async" />
+        <span>our little forever</span>
+      </div>
+      <h2 class="mps-cover-names">Raka &amp; Kira</h2>
+      <p class="mps-cover-date">Minggu, 24 Maret 2030 · Lembang, Bandung</p>
+      <div class="mps-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mps-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="mps-section mps-hero">
+      <div class="mps-inner mps-hero-panel">
+        <div class="mps-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 180 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="8" y1="21" x2="66" y2="21" stroke="#2e2b28" stroke-width="0.9" opacity="0.45"/>
+            <line x1="114" y1="21" x2="172" y2="21" stroke="#2e2b28" stroke-width="0.9" opacity="0.45"/>
+            <rect x="76" y="7" width="28" height="28" rx="1" transform="rotate(-5 90 21)" fill="#fffdf9" stroke="#2e2b28" stroke-width="1"/>
+            <rect x="80" y="11" width="20" height="16" transform="rotate(-5 90 19)" fill="#e5ccb0"/>
+          </svg>
+        </div>
+        <div class="mps-hero-crest editable">Saved in Every Frame</div>
+        <p class="mps-hero-eyebrow editable">The Wedding Celebration</p>
+        <h1 class="editable">Raka &amp; Kira</h1>
+        <p class="mps-hero-intro editable">Setiap potret kecil, tawa singkat, dan catatan sederhana mengantarkan kami pada satu halaman baru yang paling kami nanti bersama Anda.</p>
+        <p class="mps-hero-greet">Dengan hangat mengundang <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mps-hero-date editable">Minggu, 24 Maret 2030 · Lembang, Bandung</div>
+
+        <div class="mps-countdown" data-countdown-date="2030-03-24T10:00:00+07:00" aria-label="Hitung mundur hari bahagia Raka dan Kira">
+          <div class="mps-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mps-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mps-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mps-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="mps-section is-alt">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-card mps-quote-box">
+          <p class="mps-quote-text editable">“Cinta bukan hanya tentang foto terbaik di bingkai, melainkan tentang merawat setiap detik biasa menjadi kenangan yang selalu ingin kita ulang.”</p>
+          <p class="mps-quote-source editable">Catatan Raka &amp; Kira · 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mps-section">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Two Hearts · One Album</p>
+          <h2 class="editable">Raka &amp; Kira</h2>
+          <p class="editable">Dengan penuh syukur dan restu dari kedua keluarga, kami memperkenalkan kedua mempelai.</p>
+        </div>
+        <div class="mps-couple-grid">
+          <article class="mps-polaroid">
+            <div class="mps-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Polaroid Story" loading="lazy" decoding="async" />
+            </div>
+            <p class="mps-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raka Mahendra, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bpk. Surya Mahendra &amp; Ibu Dyah Puspita</p>
+            <p class="mps-profile-origin editable">Dago · Bandung</p>
+          </article>
+          <article class="mps-polaroid">
+            <div class="mps-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Polaroid Story" loading="lazy" decoding="async" />
+            </div>
+            <p class="mps-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Kirana Lestari, S.Psi.</h3>
+            <p class="editable">Putri kedua dari Bpk. Agus Santoso &amp; Ibu Wulan Sari</p>
+            <p class="mps-profile-origin editable">Kaliurang · Yogyakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mps-section is-alt">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Hari Bahagia</p>
+          <h2 class="editable">Rangkaian Acara</h2>
+          <p class="editable">Dress code: Warm Earth Tones — Krem, oat, cokelat pasir, atau hijau zaitun lembut.</p>
+        </div>
+        <div class="mps-events-grid">
+          <article class="mps-card mps-event-card">
+            <span class="mps-event-badge editable">Frame 01</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="mps-event-date editable">Minggu, 24 Maret 2030</p>
+            <p class="editable">08.30 – 10.00 WIB</p>
+            <p class="editable mps-muted">Pine Courtyard · Lembang</p>
+          </article>
+          <article class="mps-card mps-event-card">
+            <span class="mps-event-badge editable">Frame 02</span>
+            <h3 class="editable">Coffee &amp; Polaroid Corner</h3>
+            <p class="mps-event-date editable">Minggu, 24 Maret 2030</p>
+            <p class="editable">10.30 – 11.30 WIB</p>
+            <p class="editable mps-muted">Veranda Kertas · Lembang</p>
+          </article>
+          <article class="mps-card mps-event-card">
+            <span class="mps-event-badge editable">Frame 03</span>
+            <h3 class="editable">Garden Lunch</h3>
+            <p class="mps-event-date editable">Minggu, 24 Maret 2030</p>
+            <p class="editable">11.30 – 14.30 WIB</p>
+            <p class="editable mps-muted">Maja House · Bandung Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mps-section">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Lokasi Acara · Bandung Barat</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Maja House · Cihideung, Lembang</p>
+        </div>
+        <div class="mps-card mps-map-card">
+          <div class="mps-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Polaroid Story"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8241,107.6015&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mps-map-address editable">Jl. Terusan Sersan Bajuri No. 72, Cihideung, Kec. Parongpong, Bandung Barat 40559</p>
+          <a class="mps-btn-primary btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.8241,107.6015" target="_blank" rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH -->
+    <section id="kisah" class="mps-section is-alt">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Jejak Foto</p>
+          <h2 class="editable">Kisah Kami</h2>
+          <p class="editable">Halaman-halaman kecil yang mengikat tawa kami dari masa ke masa.</p>
+        </div>
+        <div class="mps-timeline">
+          <article class="mps-card mps-story-item">
+            <div class="mps-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Kedai Kopi Pertama</h3>
+              <p class="editable">Berkenalan di sudut kedai kopi Bandung saat sama-sama memotret sore hujan dengan kamera instan.</p>
+            </div>
+          </article>
+          <article class="mps-card mps-story-item">
+            <div class="mps-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Album Perjalanan &amp; Lamaran</h3>
+              <p class="editable">Di antara lembar foto perjalanan Jogja–Bandung, terselip satu pertanyaan yang dijawab dengan senyuman.</p>
+            </div>
+          </article>
+          <article class="mps-card mps-story-item">
+            <div class="mps-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Awal Selamanya</h3>
+              <p class="editable">Membuka album baru sebagai suami istri di udara sejuk Lembang bersama keluarga dan sahabat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mps-section">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Kolase Polaroid</p>
+          <h2 class="editable">Galeri Momen</h2>
+          <p class="editable">Ketuk foto untuk memperbesar kenangan kami.</p>
+        </div>
+        <div class="mps-gallery-grid">
+          <figure class="mps-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Modern Polaroid Story 1" loading="lazy" decoding="async" />
+            <figcaption class="mps-gallery-caption editable">Golden afternoon · 2029</figcaption>
+          </figure>
+          <figure class="mps-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Modern Polaroid Story 2" loading="lazy" decoding="async" />
+            <figcaption class="mps-gallery-caption editable">Forever starts here</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP DIGITAL -->
+    <section id="angpao" class="mps-section is-alt">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa hangat Anda adalah kado terindah bagi kami.</p>
+        </div>
+        <div class="mps-gift-grid">
+          <article class="mps-gift-card">
+            <div class="mps-gift-seal" aria-hidden="true"><span>RM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4380 5192 7710</code>
+            <p class="editable mps-muted">a.n. Raka Mahendra</p>
+            <button type="button" class="mps-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mps-gift-card">
+            <div class="mps-gift-seal" aria-hidden="true"><span>KL</span></div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0892 4105 63</code>
+            <p class="editable mps-muted">a.n. Kirana Lestari</p>
+            <button type="button" class="mps-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="mps-section">
+      <div class="mps-inner mps-reveal">
+        <div class="mps-heading">
+          <p class="mps-eyebrow editable">Buku Tamu</p>
+          <h2 class="editable">Catatan &amp; RSVP</h2>
+          <p class="editable">Tinggalkan doa terbaik dan konfirmasi kehadiran Anda di scrapbook kami.</p>
+        </div>
+        <div class="mps-card mps-rsvp-wrap">
+          <div class="mps-rsvp-summary" id="mps-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="mps-rsvp-form" class="mps-rsvp-form" novalidate>
+            <div class="mps-field">
+              <label for="mps-guest-input">Nama Lengkap</label>
+              <input id="mps-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mps-field-row">
+              <div class="mps-field">
+                <label for="mps-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mps-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mps-field">
+                <label for="mps-count-input">Jumlah Tamu</label>
+                <input id="mps-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mps-field">
+              <label for="mps-message-input">Catatan &amp; Doa Restu</label>
+              <textarea id="mps-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan pesan manis untuk Raka &amp; Kira..." required></textarea>
+            </div>
+            <button type="submit" class="mps-btn-primary mps-submit-btn">Kirim Catatan &amp; RSVP</button>
+          </form>
+          <div id="mps-rsvp-list" class="mps-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="mps-section mps-footer is-alt">
+      <div class="mps-inner mps-reveal">
+        <p class="mps-footer-title editable">Sampai Bertemu di Lembang</p>
+        <p class="mps-footer-text editable">Terima kasih sudah menjadi bagian dari kisah kami. Kehadiran Anda sungguh kami nantikan.</p>
+        <a class="mps-btn-primary" href="https://wa.me/6281294102288?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raka%20%26%20Kira." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mps-footer-names editable">Raka &amp; Kira</strong>
+        <p class="mps-footer-families editable">Keluarga Bpk. Surya Mahendra &amp; Keluarga Bpk. Agus Santoso</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="mps-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Hangat">
+    <span class="mps-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="mps-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="mps-lightbox" class="mps-lightbox">
+    <button type="button" id="mps-lightbox-close" class="mps-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mps-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mps-toast" class="mps-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-30"></script>
+  <script src="editor.js?v=20261221-30"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
