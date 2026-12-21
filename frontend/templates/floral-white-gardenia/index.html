@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#22332a" />
+  <meta name="description" content="Undangan pernikahan Floral White Gardenia bernuansa hijau daun gelap mewah (#22332a) dan gading emas halus (#e8e0cf) dengan bunga kaca piring putih bersih yang kontras dan anggun." />
+  <title>Floral White Gardenia · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-26" />
+</head>
+<body class="fwg-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="fwg-particles" class="fwg-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fwg-cover" class="fwg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fwg-hangings" aria-hidden="true">
+      <div class="fwg-hanging"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="42" y1="0" x2="42" y2="128" stroke="#e8e0cf" stroke-width="1" opacity="0.72"/>
+      <path d="M42 48 C24 44 16 56 26 70 C36 66 42 58 42 48 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <path d="M42 66 C60 62 68 74 58 88 C48 84 42 76 42 66 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="14" fill="#faf7f0" stroke="#c8bc9e" stroke-width="1"/>
+      <circle cx="42" cy="118" r="8" fill="#efe9dc" stroke="#c8bc9e" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="3" fill="#b5a37c"/>
+      <line x1="20" y1="0" x2="20" y2="42" stroke="#b5a37c" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="20" cy="45" r="2.2" fill="#e8e0cf"/>
+    </svg></div>
+      <div class="fwg-hanging is-right"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="42" y1="0" x2="42" y2="128" stroke="#e8e0cf" stroke-width="1" opacity="0.72"/>
+      <path d="M42 48 C24 44 16 56 26 70 C36 66 42 58 42 48 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <path d="M42 66 C60 62 68 74 58 88 C48 84 42 76 42 66 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="14" fill="#faf7f0" stroke="#c8bc9e" stroke-width="1"/>
+      <circle cx="42" cy="118" r="8" fill="#efe9dc" stroke="#c8bc9e" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="3" fill="#b5a37c"/>
+      <line x1="20" y1="0" x2="20" y2="42" stroke="#b5a37c" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="20" cy="45" r="2.2" fill="#e8e0cf"/>
+    </svg></div>
+    </div>
+    <div class="fwg-cover-card">
+      <div class="fwg-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="44" height="44" rx="22" stroke="#e8e0cf" stroke-width="1.2" fill="rgba(34,51,42,0.58)"/>
+      <circle cx="32" cy="32" r="14" fill="#faf7f0" stroke="#c8bc9e" stroke-width="1"/>
+      <path d="M32 20 C24 26 24 38 32 44 C40 38 40 26 32 20 Z" fill="#efe9dc" stroke="#b5a37c" stroke-width="0.8"/>
+      <path d="M20 32 C26 24 38 24 44 32 C38 40 26 40 20 32 Z" fill="rgba(255,255,255,0.78)" stroke="#b5a37c" stroke-width="0.8"/>
+      <circle cx="32" cy="32" r="3" fill="#b5a37c"/>
+    </svg></div>
+      <p class="fwg-cover-sub">Classic Emerald &amp; White Gardenia</p>
+      <p class="fwg-cover-kicker">The Formal Wedding · White Gardenia</p>
+      <h2 class="fwg-cover-names">Kevin &amp; Serena</h2>
+      <p class="fwg-cover-date">Minggu, 30 September 2029 · Menteng, Jakarta Pusat</p>
+      <div class="fwg-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fwg-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fwg-section fwg-hero">
+      <div class="fwg-hangings" aria-hidden="true">
+        <div class="fwg-hanging"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="42" y1="0" x2="42" y2="128" stroke="#e8e0cf" stroke-width="1" opacity="0.72"/>
+      <path d="M42 48 C24 44 16 56 26 70 C36 66 42 58 42 48 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <path d="M42 66 C60 62 68 74 58 88 C48 84 42 76 42 66 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="14" fill="#faf7f0" stroke="#c8bc9e" stroke-width="1"/>
+      <circle cx="42" cy="118" r="8" fill="#efe9dc" stroke="#c8bc9e" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="3" fill="#b5a37c"/>
+      <line x1="20" y1="0" x2="20" y2="42" stroke="#b5a37c" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="20" cy="45" r="2.2" fill="#e8e0cf"/>
+    </svg></div>
+        <div class="fwg-hanging is-right"><svg viewBox="0 0 84 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="42" y1="0" x2="42" y2="128" stroke="#e8e0cf" stroke-width="1" opacity="0.72"/>
+      <path d="M42 48 C24 44 16 56 26 70 C36 66 42 58 42 48 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <path d="M42 66 C60 62 68 74 58 88 C48 84 42 76 42 66 Z" fill="rgba(52,79,65,0.85)" stroke="#e8e0cf" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="14" fill="#faf7f0" stroke="#c8bc9e" stroke-width="1"/>
+      <circle cx="42" cy="118" r="8" fill="#efe9dc" stroke="#c8bc9e" stroke-width="0.9"/>
+      <circle cx="42" cy="118" r="3" fill="#b5a37c"/>
+      <line x1="20" y1="0" x2="20" y2="42" stroke="#b5a37c" stroke-width="0.8" opacity="0.6"/>
+      <circle cx="20" cy="45" r="2.2" fill="#e8e0cf"/>
+    </svg></div>
+      </div>
+      <div class="fwg-inner fwg-hero-panel">
+        <div class="fwg-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="24" x2="90" y2="24" stroke="#e8e0cf" stroke-width="1" opacity="0.72"/>
+      <line x1="150" y1="24" x2="224" y2="24" stroke="#e8e0cf" stroke-width="1" opacity="0.72"/>
+      <rect x="109" y="13" width="22" height="22" transform="rotate(45 120 24)" stroke="#e8e0cf" stroke-width="1.1" fill="rgba(52,79,65,0.55)"/>
+      <circle cx="120" cy="24" r="6" fill="#faf7f0" stroke="#b5a37c" stroke-width="1"/>
+      <circle cx="88" cy="24" r="2.2" fill="#e8e0cf"/>
+      <circle cx="152" cy="24" r="2.2" fill="#e8e0cf"/>
+    </svg></div>
+        <div class="fwg-hero-crest editable">Bunga Kaca Piring · Daun Gelap · Garis Emas</div>
+        <p class="fwg-hero-eyebrow editable">Undangan Pernikahan Klasik Mewah</p>
+        <h1 class="editable">Kevin &amp; Serena</h1>
+        <p class="fwg-hero-intro editable">Dengan penuh rasa hormat dan kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan pernikahan kami di ruang konservatori klasik Menteng.</p>
+        <p class="fwg-hero-greet" id="fwg-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fwg-hero-date editable">Minggu, 30 September 2029 · Menteng, Jakarta Pusat</div>
+
+        <div class="fwg-countdown" data-countdown-date="2029-09-30T18:00:00+07:00" aria-label="Hitung mundur hari bahagia Kevin &amp; Serena">
+          <div class="fwg-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fwg-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fwg-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fwg-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fwg-section is-alt">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-card fwg-quote-box">
+          <p class="fwg-quote-motif editable">Putih Gardenia · Janji Mulia</p>
+          <p class="fwg-quote-extra editable">Untaian Doa</p>
+          <p class="fwg-quote-text editable">“Seperti gardenia putih yang bersinar bersih di antara dedaunan hijau pekat, semoga cinta kami senantiasa murni, saling menghormati, dan bertumbuh anggun selamanya.”</p>
+          <p class="fwg-quote-source editable">Kevin &amp; Serena · Jakarta 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fwg-section">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Kevin &amp; Serena</h2>
+          <p class="editable">Dengan restu Tuhan Yang Maha Esa dan kedua keluarga besar, kami bersatu dalam ikatan pernikahan yang kudus dan abadi.</p>
+        </div>
+
+        <div class="fwg-couple-grid">
+          <article class="fwg-card fwg-profile">
+            <div class="fwg-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral White Gardenia" loading="lazy" decoding="async" />
+            </div>
+            <p class="fwg-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Kevin Hartanto Gunawan, S.H.</h3>
+            <p class="editable">Putra pertama dari Bpk. Wijaya Gunawan &amp; Ibu Evelyn Hartanto</p>
+            <p class="fwg-profile-origin editable">Pondok Indah · Jakarta Selatan</p>
+          </article>
+
+          <article class="fwg-card fwg-profile">
+            <div class="fwg-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral White Gardenia" loading="lazy" decoding="async" />
+            </div>
+            <p class="fwg-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Serena Alisha Salim, S.Ak.</h3>
+            <p class="editable">Putri pertama dari Bpk. Robert Salim &amp; Ibu Veronica Tan</p>
+            <p class="fwg-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fwg-section is-alt">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Rangkaian Acara · Glass Conservatory</p>
+          <h2 class="editable">Pemberkatan &amp; Gala Dinner</h2>
+          <p class="editable">Dress code: Black tie / formal emerald green, champagne gold, atau ivory.</p>
+        </div>
+
+        <div class="fwg-events-grid">
+          <article class="fwg-card fwg-event-card">
+            <span class="fwg-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="fwg-event-date editable">Minggu, 30 September 2029</p>
+            <p class="editable">16.00 – 17.30 WIB</p>
+            <p class="editable fwg-muted">Conservatory Chapel, Heritage Hall Menteng</p>
+          </article>
+          <article class="fwg-card fwg-event-card">
+            <span class="fwg-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Champagne Reception</h3>
+            <p class="fwg-event-date editable">Minggu, 30 September 2029</p>
+            <p class="editable">18.00 – 19.00 WIB</p>
+            <p class="editable fwg-muted">Gardenia Foyer · Menteng</p>
+          </article>
+          <article class="fwg-card fwg-event-card">
+            <span class="fwg-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Formal Gala Dinner</h3>
+            <p class="fwg-event-date editable">Minggu, 30 September 2029</p>
+            <p class="editable">19.15 – 21.45 WIB</p>
+            <p class="editable fwg-muted">Grand Glass Ballroom · Menteng</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fwg-section">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Lokasi Acara · Menteng</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Glass Conservatory Heritage Hall · Menteng, Jakarta</p>
+        </div>
+
+        <div class="fwg-card fwg-map-card">
+          <div class="fwg-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral White Gardenia"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1944%2C106.8229&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fwg-map-address editable">Jl. Teuku Umar No. 32, Gondangdia, Kec. Menteng, Kota Jakarta Pusat 10350</p>
+          <a
+            class="fwg-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1944%2C106.8229"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fwg-section is-alt">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Jejak Cinta · Kaca Piring</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Sebuah pertemuan berkesan di galeri seni Jakarta yang mengantarkan kami pada komitmen seumur hidup.</p>
+        </div>
+
+        <div class="fwg-timeline">
+          <article class="fwg-card fwg-story-item">
+            <div class="fwg-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Diperkenalkan oleh sahabat dekat pada jamuan pembukaan pameran seni di pusat Jakarta.</p>
+            </div>
+          </article>
+          <article class="fwg-card fwg-story-item">
+            <div class="fwg-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Keluarga</h3>
+              <p class="editable">Mengikat janji pertunangan dalam makan malam keluarga bertema gardenia putih dan lilin emas.</p>
+            </div>
+          </article>
+          <article class="fwg-card fwg-story-item">
+            <div class="fwg-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Merayakan awal kehidupan rumah tangga yang anggun dan bermakna bersama seluruh orang terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fwg-section">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Gardenia Putih &amp; Hijau Zamrud</h2>
+          <p class="editable">Kontras mewah bunga kaca piring putih bersih, daun hijau gelap mengilap, dan garis emas halus.</p>
+        </div>
+
+        <div class="fwg-gallery-grid">
+          <div class="fwg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral White Gardenia 1" loading="lazy" decoding="async" /></div>
+          <div class="fwg-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral White Gardenia 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fwg-section is-alt">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fwg-gift-grid">
+          <article class="fwg-gift-card">
+            <div class="fwg-gift-seal" aria-hidden="true"><span>KG</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>0063 8842 1950</code>
+            <p class="editable fwg-muted">a.n. Kevin Hartanto Gunawan</p>
+            <button type="button" class="fwg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fwg-gift-card">
+            <div class="fwg-gift-seal" aria-hidden="true"><span>SS</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0778 5230 9</code>
+            <p class="editable fwg-muted">a.n. Serena Alisha Salim</p>
+            <button type="button" class="fwg-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fwg-section">
+      <div class="fwg-inner fwg-reveal">
+        <div class="fwg-heading">
+          <p class="fwg-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fwg-card fwg-rsvp-wrap">
+          <div class="fwg-rsvp-summary" id="fwg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fwg-rsvp-form" class="fwg-rsvp-form" novalidate>
+            <div class="fwg-field">
+              <label for="fwg-guest-input">Nama Lengkap</label>
+              <input id="fwg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fwg-field-row">
+              <div class="fwg-field">
+                <label for="fwg-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fwg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fwg-field">
+                <label for="fwg-count-input">Jumlah Tamu</label>
+                <input id="fwg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fwg-field">
+              <label for="fwg-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fwg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Kevin &amp; Serena..." required></textarea>
+            </div>
+            <button type="submit" class="fwg-btn-primary fwg-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fwg-rsvp-list" class="fwg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fwg-section fwg-footer is-alt">
+      <div class="fwg-inner fwg-reveal">
+        <p class="fwg-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fwg-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fwg-btn-primary"
+          href="https://wa.me/6281277002157?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Kevin%20%26%20Serena."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fwg-footer-names editable">Kevin &amp; Serena</strong>
+        <p class="fwg-footer-families editable">Keluarga Bpk. Wijaya Gunawan &amp; Keluarga Bpk. Robert Salim</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fwg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Klasik Gardenia">
+    <span class="fwg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fwg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fwg-lightbox" class="fwg-lightbox">
+    <button type="button" id="fwg-lightbox-close" class="fwg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fwg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fwg-toast" class="fwg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-26"></script>
+  <script src="editor.js?v=20261221-26"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

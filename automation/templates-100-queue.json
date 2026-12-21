@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T00:19:47.224Z",
-    "last_batch_completed_at": "2026-12-21T00:24:03.072Z",
-    "next_eligible_at": "2026-12-21T06:19:47.224Z"
+    "last_batch_started_at": "2026-12-21T01:03:12.220Z",
+    "last_batch_completed_at": "2026-12-21T01:06:48.661Z",
+    "next_eligible_at": "2026-12-21T07:03:12.220Z"
   },
   "items": [
     {
@@ -2136,8 +2136,8 @@
       "font_pair": "Cormorant Garamond + Manrope",
       "base_price": 165000,
       "motifs": "Ranting zaitun Mediterania di atas tekstur kertas kapas krem natural",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T01:06:48.592Z"
     },
     {
       "index": 153,
@@ -2150,8 +2150,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Bunga protea tropis eksotis, palet terakota senja dan daun palem kering",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T01:06:48.592Z"
     },
     {
       "index": 154,
@@ -2164,8 +2164,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Bunga teratai merah muda mengapung di kolam tenang, embun pagi",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T01:06:48.592Z"
     },
     {
       "index": 155,
@@ -2178,8 +2178,8 @@
       "font_pair": "Playfair Display + Manrope",
       "base_price": 165000,
       "motifs": "Bunga liar padang rumput cat air lembut, kupu-kupu halus, suasana piknik",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T01:06:48.592Z"
     },
     {
       "index": 156,
@@ -2192,8 +2192,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Rumput pampas kering estetik, lengkungan rotan boho, tone krem hangat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T01:06:48.592Z"
     },
     {
       "index": 157,
@@ -2206,8 +2206,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 175000,
       "motifs": "Bunga kaca piring putih bersih dengan daun gelap kontras dan garis emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T01:06:48.592Z"
     },
     {
       "index": 158,

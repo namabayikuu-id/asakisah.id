@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#664f3b" />
+  <meta name="description" content="Undangan pernikahan Floral Dried Pampas Boho bernuansa cokelat bumi hangat (#664f3b) dan krem pasir (#e6d3b8) dengan estetika rumput pampas kering serta lengkungan rotan bohemian." />
+  <title>Floral Dried Pampas Boho · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-26" />
+</head>
+<body class="fdp-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fdp-particles" class="fdp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fdp-cover" class="fdp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fdp-hangings" aria-hidden="true">
+      <div class="fdp-hanging"><svg viewBox="0 0 88 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 48 34 94 28 160" stroke="#664f3b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M38 40 C24 38 14 48 20 62 C30 58 38 50 38 40 Z" fill="rgba(230,211,184,0.82)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M40 58 C56 54 68 62 62 76 C50 74 42 66 40 58 Z" fill="rgba(218,194,162,0.75)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 86 C18 82 10 96 18 110 C28 106 34 96 34 86 Z" fill="rgba(230,211,184,0.85)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 102 C50 96 60 108 54 122 C44 120 36 110 34 102 Z" fill="rgba(214,186,152,0.78)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M30 128 C20 128 18 144 26 154 C34 146 36 134 30 128 Z" fill="rgba(230,211,184,0.9)" stroke="#8e7156" stroke-width="0.9"/>
+    </svg></div>
+      <div class="fdp-hanging is-right"><svg viewBox="0 0 88 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 48 34 94 28 160" stroke="#664f3b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M38 40 C24 38 14 48 20 62 C30 58 38 50 38 40 Z" fill="rgba(230,211,184,0.82)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M40 58 C56 54 68 62 62 76 C50 74 42 66 40 58 Z" fill="rgba(218,194,162,0.75)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 86 C18 82 10 96 18 110 C28 106 34 96 34 86 Z" fill="rgba(230,211,184,0.85)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 102 C50 96 60 108 54 122 C44 120 36 110 34 102 Z" fill="rgba(214,186,152,0.78)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M30 128 C20 128 18 144 26 154 C34 146 36 134 30 128 Z" fill="rgba(230,211,184,0.9)" stroke="#8e7156" stroke-width="0.9"/>
+    </svg></div>
+    </div>
+    <div class="fdp-cover-card">
+      <div class="fdp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 48 V28 A14 14 0 0 1 46 28 V48 Z" stroke="#664f3b" stroke-width="1.3" fill="rgba(230,211,184,0.45)"/>
+      <path d="M23 48 V29 A9 9 0 0 1 41 29 V48" stroke="#8e7156" stroke-width="1" fill="none"/>
+      <path d="M32 46 C30 34 32 24 38 18" stroke="#664f3b" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M34 28 C26 24 24 30 31 35" fill="rgba(214,186,152,0.85)" stroke="#664f3b" stroke-width="0.8"/>
+      <path d="M35 23 C42 20 44 26 37 30" fill="rgba(230,211,184,0.9)" stroke="#664f3b" stroke-width="0.8"/>
+    </svg></div>
+      <p class="fdp-cover-sub">Warm Earth &amp; Rattan Boho</p>
+      <p class="fdp-cover-kicker">The Bohemian Wedding · Dried Pampas</p>
+      <h2 class="fdp-cover-names">Fajar &amp; Tierra</h2>
+      <p class="fdp-cover-date">Sabtu, 8 September 2029 · Canggu, Bali</p>
+      <div class="fdp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fdp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fdp-section fdp-hero">
+      <div class="fdp-hangings" aria-hidden="true">
+        <div class="fdp-hanging"><svg viewBox="0 0 88 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 48 34 94 28 160" stroke="#664f3b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M38 40 C24 38 14 48 20 62 C30 58 38 50 38 40 Z" fill="rgba(230,211,184,0.82)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M40 58 C56 54 68 62 62 76 C50 74 42 66 40 58 Z" fill="rgba(218,194,162,0.75)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 86 C18 82 10 96 18 110 C28 106 34 96 34 86 Z" fill="rgba(230,211,184,0.85)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 102 C50 96 60 108 54 122 C44 120 36 110 34 102 Z" fill="rgba(214,186,152,0.78)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M30 128 C20 128 18 144 26 154 C34 146 36 134 30 128 Z" fill="rgba(230,211,184,0.9)" stroke="#8e7156" stroke-width="0.9"/>
+    </svg></div>
+        <div class="fdp-hanging is-right"><svg viewBox="0 0 88 194" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 48 34 94 28 160" stroke="#664f3b" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M38 40 C24 38 14 48 20 62 C30 58 38 50 38 40 Z" fill="rgba(230,211,184,0.82)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M40 58 C56 54 68 62 62 76 C50 74 42 66 40 58 Z" fill="rgba(218,194,162,0.75)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 86 C18 82 10 96 18 110 C28 106 34 96 34 86 Z" fill="rgba(230,211,184,0.85)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M34 102 C50 96 60 108 54 122 C44 120 36 110 34 102 Z" fill="rgba(214,186,152,0.78)" stroke="#8e7156" stroke-width="0.9"/>
+      <path d="M30 128 C20 128 18 144 26 154 C34 146 36 134 30 128 Z" fill="rgba(230,211,184,0.9)" stroke="#8e7156" stroke-width="0.9"/>
+    </svg></div>
+      </div>
+      <div class="fdp-inner fdp-hero-panel">
+        <div class="fdp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="26" x2="88" y2="26" stroke="#a68a6c" stroke-width="1.1"/>
+      <line x1="152" y1="26" x2="224" y2="26" stroke="#a68a6c" stroke-width="1.1"/>
+      <path d="M104 34 V22 A16 16 0 0 1 136 22 V34" stroke="#664f3b" stroke-width="1.2" fill="rgba(230,211,184,0.42)"/>
+      <path d="M110 34 V23 A10 10 0 0 1 130 23 V34" stroke="#8e7156" stroke-width="1" fill="none"/>
+      <circle cx="88" cy="26" r="2.2" fill="#664f3b"/>
+      <circle cx="152" cy="26" r="2.2" fill="#664f3b"/>
+    </svg></div>
+        <div class="fdp-hero-crest editable">Rumput Pampas · Rotan Boho · Krem Hangat</div>
+        <p class="fdp-hero-eyebrow editable">Undangan Pernikahan Bohemian</p>
+        <h1 class="editable">Fajar &amp; Tierra</h1>
+        <p class="fdp-hero-intro editable">Di bawah lengkungan rotan dan lembutnya ilalang pampas kering, kami mengundang Bapak/Ibu/Saudara/i merayakan hari penuh kehangatan cinta kami.</p>
+        <p class="fdp-hero-greet" id="fdp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fdp-hero-date editable">Sabtu, 8 September 2029 · Canggu, Bali</div>
+
+        <div class="fdp-countdown" data-countdown-date="2029-09-08T15:30:00+08:00" aria-label="Hitung mundur hari bahagia Fajar &amp; Tierra">
+          <div class="fdp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fdp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fdp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fdp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fdp-section is-alt">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-card fdp-quote-box">
+          <p class="fdp-quote-motif editable">Teduh Bumi · Jiwa Bebas</p>
+          <p class="fdp-quote-extra editable">Untaian Doa</p>
+          <p class="fdp-quote-text editable">“Seperti pampas kering yang tetap indah bergoyang mengikuti arah angin senja, semoga rumah tangga kami selalu luwes, hangat, dan saling menguatkan dalam segala musim.”</p>
+          <p class="fdp-quote-source editable">Fajar &amp; Tierra · Canggu 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fdp-section">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Fajar &amp; Tierra</h2>
+          <p class="editable">Berbekal restu keluarga besar, kami siap menulis lembaran kisah baru yang bersahaja, hangat, dan penuh estetika kehidupan.</p>
+        </div>
+
+        <div class="fdp-couple-grid">
+          <article class="fdp-card fdp-profile">
+            <div class="fdp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Dried Pampas Boho" loading="lazy" decoding="async" />
+            </div>
+            <p class="fdp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Fajar Kusuma Wardana, S.M.</h3>
+            <p class="editable">Putra bungsu dari Bpk. Suryadi Wardana &amp; Ibu Sri Rahayu</p>
+            <p class="fdp-profile-origin editable">Seminyak · Kab. Badung</p>
+          </article>
+
+          <article class="fdp-card fdp-profile">
+            <div class="fdp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Dried Pampas Boho" loading="lazy" decoding="async" />
+            </div>
+            <p class="fdp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Tierra Adinda Permata, S.Sn.</h3>
+            <p class="editable">Putri pertama dari Bpk. Aditya Permata &amp; Ibu Maya Lestari</p>
+            <p class="fdp-profile-origin editable">Berawa, Canggu · Bali</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fdp-section is-alt">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Rangkaian Acara · Sand &amp; Rattan Barn</p>
+          <h2 class="editable">Pemberkatan &amp; Pesta Boho</h2>
+          <p class="editable">Dress code: Earth tone krem pasir, caramel taupe, mocha hangat, atau putih gading.</p>
+        </div>
+
+        <div class="fdp-events-grid">
+          <article class="fdp-card fdp-event-card">
+            <span class="fdp-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Rattan Arch Ceremony</h3>
+            <p class="fdp-event-date editable">Sabtu, 8 September 2029</p>
+            <p class="editable">15.30 – 17.00 WITA</p>
+            <p class="editable fdp-muted">Lengkungan Pampas, Sand &amp; Rattan Barn</p>
+          </article>
+          <article class="fdp-card fdp-event-card">
+            <span class="fdp-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Boho Sunset Mingle</h3>
+            <p class="fdp-event-date editable">Sabtu, 8 September 2029</p>
+            <p class="editable">17.30 – 18.45 WITA</p>
+            <p class="editable fdp-muted">Halaman Pasir · Canggu</p>
+          </article>
+          <article class="fdp-card fdp-event-card">
+            <span class="fdp-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Candlelight Barn Dinner</h3>
+            <p class="fdp-event-date editable">Sabtu, 8 September 2029</p>
+            <p class="editable">19.00 – 21.30 WITA</p>
+            <p class="editable fdp-muted">Timber Barn · Berawa, Canggu</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fdp-section">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Lokasi Acara · Canggu</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Sand &amp; Rattan Barn · Berawa, Canggu</p>
+        </div>
+
+        <div class="fdp-card fdp-map-card">
+          <div class="fdp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Dried Pampas Boho"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.6478%2C115.1385&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fdp-map-address editable">Jl. Pantai Berawa No. 54, Tibubeneng, Kec. Kuta Utara, Kabupaten Badung, Bali 80361</p>
+          <a
+            class="fdp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.6478%2C115.1385"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fdp-section is-alt">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Jejak Cinta · Krem Senja</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Bermula dari kedai kopi artisan beratap jerami di Canggu hingga mimpi besar membangun rumah bersama.</p>
+        </div>
+
+        <div class="fdp-timeline">
+          <article class="fdp-card fdp-story-item">
+            <div class="fdp-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Bertemu di workshop kerajinan rotan dan keramik lokal di sudut Berawa.</p>
+            </div>
+          </article>
+          <article class="fdp-card fdp-story-item">
+            <div class="fdp-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Keluarga</h3>
+              <p class="editable">Pertemuan dua keluarga berlangsung akrab dan penuh kehangatan di tepi pantai Canggu.</p>
+            </div>
+          </article>
+          <article class="fdp-card fdp-story-item">
+            <div class="fdp-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Mengikat janji seumur hidup dikelilingi cahaya lilin, pampas kering, dan orang-orang terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fdp-section">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Pampas Kering &amp; Nuansa Bumi</h2>
+          <p class="editable">Keindahan sederhana dari tekstur rotan, warna pasir hangat, dan semilir angin sore pulau dewata.</p>
+        </div>
+
+        <div class="fdp-gallery-grid">
+          <div class="fdp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Dried Pampas Boho 1" loading="lazy" decoding="async" /></div>
+          <div class="fdp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Dried Pampas Boho 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fdp-section is-alt">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fdp-gift-grid">
+          <article class="fdp-gift-card">
+            <div class="fdp-gift-seal" aria-hidden="true"><span>FW</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1450 0912 7384 6</code>
+            <p class="editable fdp-muted">a.n. Fajar Kusuma Wardana</p>
+            <button type="button" class="fdp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fdp-gift-card">
+            <div class="fdp-gift-seal" aria-hidden="true"><span>TP</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6110 4928 3315</code>
+            <p class="editable fdp-muted">a.n. Tierra Adinda Permata</p>
+            <button type="button" class="fdp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fdp-section">
+      <div class="fdp-inner fdp-reveal">
+        <div class="fdp-heading">
+          <p class="fdp-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fdp-card fdp-rsvp-wrap">
+          <div class="fdp-rsvp-summary" id="fdp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fdp-rsvp-form" class="fdp-rsvp-form" novalidate>
+            <div class="fdp-field">
+              <label for="fdp-guest-input">Nama Lengkap</label>
+              <input id="fdp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fdp-field-row">
+              <div class="fdp-field">
+                <label for="fdp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fdp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fdp-field">
+                <label for="fdp-count-input">Jumlah Tamu</label>
+                <input id="fdp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fdp-field">
+              <label for="fdp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fdp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Fajar &amp; Tierra..." required></textarea>
+            </div>
+            <button type="submit" class="fdp-btn-primary fdp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fdp-rsvp-list" class="fdp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fdp-section fdp-footer is-alt">
+      <div class="fdp-inner fdp-reveal">
+        <p class="fdp-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fdp-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fdp-btn-primary"
+          href="https://wa.me/6281277002156?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Fajar%20%26%20Tierra."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fdp-footer-names editable">Fajar &amp; Tierra</strong>
+        <p class="fdp-footer-families editable">Keluarga Bpk. Suryadi Wardana &amp; Keluarga Bpk. Aditya Permata</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fdp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Senja Boho">
+    <span class="fdp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fdp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fdp-lightbox" class="fdp-lightbox">
+    <button type="button" id="fdp-lightbox-close" class="fdp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fdp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fdp-toast" class="fdp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-26"></script>
+  <script src="editor.js?v=20261221-26"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
