@@ -8,10 +8,12 @@ const { Pool, types } = pg;
 // so a date entered in Jakarta cannot move to the previous day when JSON is sent.
 types.setTypeParser(1082, (value) => value);
 
+const sslConfig = config.useSsl ? { rejectUnauthorized: config.dbSslRejectUnauthorized } : false;
+
 export const pool = new Pool(
   config.databaseUrl
-    ? { connectionString: config.databaseUrl, ssl: config.useSsl ? { rejectUnauthorized: false } : false }
-    : { ...config.db, ssl: config.useSsl ? { rejectUnauthorized: false } : false }
+    ? { connectionString: config.databaseUrl, ssl: sslConfig }
+    : { ...config.db, ssl: sslConfig }
 );
 
 export async function initializeDatabase() {
@@ -38,6 +40,7 @@ export async function initializeDatabase() {
     );
 
     ALTER TABLE admins ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;
+    ALTER TABLE admins ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 1;
 
     CREATE TABLE IF NOT EXISTS audit_logs (
       id BIGSERIAL PRIMARY KEY,
@@ -169,6 +172,33 @@ export async function initializeDatabase() {
 
     ALTER TABLE seller_invoices ADD COLUMN IF NOT EXISTS paid_at TIMESTAMPTZ;
     CREATE INDEX IF NOT EXISTS seller_invoices_seller_status_idx ON seller_invoices (seller_row_id, status);
+
+    CREATE TABLE IF NOT EXISTS seller_subscription_payments (
+      id SERIAL PRIMARY KEY,
+      payment_ref VARCHAR(60) UNIQUE NOT NULL,
+      seller_row_id INTEGER NOT NULL REFERENCES sellers(id) ON DELETE CASCADE,
+      seller_admin_id INTEGER NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+      seller_invoice_id INTEGER REFERENCES seller_invoices(id) ON DELETE SET NULL,
+      plan_code VARCHAR(30) NOT NULL DEFAULT 'monthly' CHECK (plan_code IN ('monthly', 'yearly')),
+      amount NUMERIC(14, 2) NOT NULL CHECK (amount > 0),
+      currency CHAR(3) NOT NULL DEFAULT 'IDR',
+      payment_method VARCHAR(30) NOT NULL DEFAULT 'qris',
+      gateway_provider VARCHAR(40) NOT NULL DEFAULT 'custom_qris',
+      gateway_reference VARCHAR(160),
+      qris_payload TEXT,
+      qris_image_url TEXT,
+      gateway_checkout_url TEXT,
+      gateway_raw_response JSONB NOT NULL DEFAULT '{}'::jsonb,
+      status VARCHAR(30) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'paid', 'expired', 'failed', 'cancelled')),
+      expires_at TIMESTAMPTZ NOT NULL,
+      paid_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS seller_sub_payments_seller_status_idx
+      ON seller_subscription_payments (seller_row_id, status, created_at DESC);
+    CREATE INDEX IF NOT EXISTS seller_sub_payments_admin_idx
+      ON seller_subscription_payments (seller_admin_id, created_at DESC);
 
     CREATE TABLE IF NOT EXISTS seller_invoice_designs (
       seller_id INTEGER PRIMARY KEY REFERENCES admins(id) ON DELETE CASCADE,
@@ -424,6 +454,9 @@ export async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE payment_transactions ADD COLUMN IF NOT EXISTS qris_payload TEXT;
+    ALTER TABLE payment_transactions ADD COLUMN IF NOT EXISTS qris_image_url TEXT;
+    ALTER TABLE payment_transactions ADD COLUMN IF NOT EXISTS gateway_raw_response JSONB NOT NULL DEFAULT '{}'::jsonb;
     CREATE INDEX IF NOT EXISTS payment_transactions_seller_status_idx
       ON payment_transactions (seller_id, status, created_at DESC);
     CREATE INDEX IF NOT EXISTS payment_transactions_client_idx
@@ -870,7 +903,7 @@ export async function writeAuditLog(adminId, action, details = {}) {
 
 export async function getAdminAccess(adminId) {
   const { rows } = await pool.query(`
-    SELECT a.id, a.email, a.display_name, a.created_at, a.last_login_at, a.is_active,
+    SELECT a.id, a.email, a.display_name, a.created_at, a.last_login_at, a.is_active, a.token_version,
       COALESCE(array_agg(DISTINCT r.name) FILTER (WHERE r.id IS NOT NULL), '{}') AS roles,
       COALESCE(array_agg(DISTINCT r.role_key) FILTER (WHERE r.id IS NOT NULL), '{}') AS role_keys,
       COALESCE(array_agg(DISTINCT p.permission_key) FILTER (WHERE p.id IS NOT NULL), '{}') AS permissions

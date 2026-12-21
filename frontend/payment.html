@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1c1510" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+  <title>Pembayaran QRIS · Asakisah.id</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1c1510;
+      --ink-soft: #4e4338;
+      --muted: #76675a;
+      --bg: #faf6ef;
+      --surface: #ffffff;
+      --line: rgba(28, 21, 16, 0.11);
+      --gold: #c9973b;
+      --gold-soft: #f5e6c4;
+      --green: #14734c;
+      --danger: #b42318;
+      --radius: 20px;
+      --shadow: 0 22px 55px rgba(28, 21, 16, 0.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(201, 151, 59, 0.16), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(28, 21, 16, 0.06), transparent 42%),
+        var(--bg);
+      padding: 1.5rem 1rem 3rem;
+    }
+    .shell {
+      width: min(620px, 100%);
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .secure-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(20, 115, 76, 0.1);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-hero {
+      padding: 1.5rem 1.5rem 1.35rem;
+      background: linear-gradient(135deg, #1c1510 0%, #2d2118 60%, #1c1510 100%);
+      color: #fdf8ee;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e6c477;
+      margin-bottom: 0.35rem;
+    }
+    .card-hero h1 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 4.2vw, 2.2rem);
+      line-height: 1.15;
+    }
+    .ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ref-code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: #f3d58d;
+    }
+    .amount-main {
+      font-size: clamp(1.55rem, 4.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(230, 196, 119, 0.16);
+      border: 1px solid rgba(230, 196, 119, 0.35);
+      color: #f8e3b0;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 1.5rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+    .qris-stage {
+      text-align: center;
+      padding: 1.35rem 1rem;
+      border-radius: 16px;
+      border: 1.5px dashed rgba(201, 151, 59, 0.45);
+      background: linear-gradient(180deg, #fffdf9 0%, #faf4e8 100%);
+    }
+    .qris-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+    .qris-box {
+      display: inline-grid;
+      place-items: center;
+      padding: 14px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(28, 21, 16, 0.08);
+      max-width: 100%;
+    }
+    .qris-box img,
+    .qris-box svg {
+      display: block;
+      width: min(250px, 72vw);
+      height: auto;
+      border-radius: 8px;
+    }
+    .qris-hint {
+      margin: 0.85rem auto 0;
+      max-width: 420px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .notice-box {
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      background: #fff9eb;
+      border: 1px solid rgba(201, 151, 59, 0.38);
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .notice-box strong { color: var(--ink); }
+    .meta-list {
+      display: grid;
+      gap: 0.5rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      background: #f9f6f0;
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+    }
+    .meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .meta-line span { color: var(--muted); }
+    .meta-line strong { text-align: right; color: var(--ink); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font: 700 0.85rem/1.2 'Plus Jakarta Sans', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--ink); color: #fdf8ee; flex: 1; }
+    .btn-gold { background: linear-gradient(135deg, #d7a648, #b78428); color: #1c1510; flex: 1; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-block { width: 100%; }
+    .status-banner {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status-pending { background: #fef6e4; color: #8c5a12; border: 1px solid rgba(201, 151, 59, 0.35); }
+    .status-paid { background: #ecfdf3; color: var(--green); border: 1px solid rgba(20, 115, 76, 0.25); }
+    .status-expired { background: #fef2f2; color: var(--danger); border: 1px solid rgba(180, 35, 24, 0.22); }
+    .proof-box {
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: grid;
+      gap: 0.6rem;
+    }
+    .proof-box label { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .proof-box input[type="file"] { font-size: 0.82rem; }
+    .hidden { display: none !important; }
+    .center-state {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      display: grid;
+      gap: 0.9rem;
+      justify-items: center;
+    }
+    .center-state h2 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+    }
+    .center-state p {
+      margin: 0;
+      max-width: 430px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fdf8ee;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="assets/brand/asakisah-logo-mark.png" alt="Asakisah.id" />
+        <span>Asakisah.id · Pembayaran</span>
+      </a>
+      <span class="secure-badge">Sesi Pembayaran Privat</span>
+    </header>
+
+    <main class="card">
+      <!-- State 1: Loading -->
+      <section id="state-loading" class="center-state">
+        <h2>Memuat Sesi Pembayaran QRIS…</h2>
+        <p>Mohon tunggu sebentar, kami sedang memverifikasi pesanan dan menyiapkan kode QRIS khusus transaksi Anda.</p>
+      </section>
+
+      <!-- State 2: Unauthorized / Missing Order (QRIS NEVER shown publicly!) -->
+      <section id="state-blocked" class="center-state hidden">
+        <h2>Halaman Pembayaran Privat</h2>
+        <p id="blocked-msg">QRIS tidak ditampilkan untuk umum. Silakan lakukan pemesanan atau login ke akun Anda terlebih dahulu untuk membuka sesi pembayaran khusus pesanan Anda.</p>
+        <div class="actions" style="justify-content:center;margin-top:.35rem">
+          <a class="btn btn-primary" href="index.html">Masuk Dashboard / Portal</a>
+          <a class="btn btn-outline" href="landing.html">Lihat Paket Langganan</a>
+        </div>
+      </section>
+
+      <!-- State 3: Active Payment Screen -->
+      <section id="state-pay" class="hidden">
+        <div class="card-hero">
+          <span id="pay-kicker" class="kicker">Pembayaran QRIS Dinamis</span>
+          <h1 id="pay-title">Selesaikan Pembayaran</h1>
+          <div class="ref-row">
+            <div>
+              <div class="ref-code" id="pay-ref">REF-000000</div>
+              <div class="amount-main" id="pay-amount">Rp 0</div>
+            </div>
+            <div class="timer-pill" id="pay-timer">Batas bayar: --:--:--</div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div id="pay-status-banner" class="status-banner status-pending">Menunggu pembayaran via QRIS…</div>
+
+          <!-- QRIS Box (Private to this transaction only) -->
+          <div id="qris-stage" class="qris-stage">
+            <div class="qris-header">Scan QRIS · Mendukung Semua Bank &amp; E-Wallet Indonesia</div>
+            <div id="qris-render-target" class="qris-box"></div>
+            <p id="qris-hint" class="qris-hint">Scan kode QRIS di atas memakai GoPay, OVO, DANA, ShopeePay, BCA Mobile, Livin' by Mandiri, BRImo, atau aplikasi mobile banking lainnya.</p>
+            <div class="actions" style="justify-content:center;margin-top:.95rem">
+              <button type="button" id="btn-download-qr" class="btn btn-outline hidden">Unduh Kode QRIS</button>
+              <button type="button" id="btn-copy-amount" class="btn btn-outline">Salin Nominal</button>
+              <button type="button" id="btn-copy-ref" class="btn btn-outline">Salin Referensi</button>
+            </div>
+          </div>
+
+          <!-- Notice when QRIS gateway endpoint or partner QRIS is pending setup -->
+          <div id="setup-notice" class="notice-box hidden"></div>
+
+          <!-- Optional external gateway hosted link -->
+          <a id="btn-gateway-url" class="btn btn-gold btn-block hidden" href="#" target="_blank" rel="noopener noreferrer">Buka Halaman Pembayaran Gateway →</a>
+
+          <!-- Order Details -->
+          <div id="pay-meta-list" class="meta-list"></div>
+
+          <!-- Bank Transfer Fallback + Proof Upload (Only for Client -> Seller orders if configured) -->
+          <div id="client-fallback-wrap" class="proof-box hidden">
+            <div id="bank-fallback-info" style="font-size:.84rem;color:var(--ink-soft)"></div>
+            <label for="proof-file-input">Sudah bayar manual? Unggah bukti bayar (JPG/PNG/WebP, maks. 2 MB):</label>
+            <input id="proof-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+            <div id="proof-status-msg" style="font-size:.82rem;font-weight:600;color:var(--green)"></div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="btn-check-status" class="btn btn-primary">Cek Status Pembayaran</button>
+            <a id="btn-back" class="btn btn-outline" href="index.html">Kembali</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- State 4: Paid Success -->
+      <section id="state-paid" class="center-state hidden">
+        <div style="width:64px;height:64px;border-radius:50%;background:#ecfdf3;color:var(--green);display:grid;place-items:center;font-size:2rem;font-weight:800">✓</div>
+        <h2>Pembayaran QRIS Berhasil!</h2>
+        <p id="paid-desc">Transaksi Anda telah terverifikasi lunas dan layanan langsung diaktifkan secara otomatis.</p>
+        <div id="paid-meta" class="meta-list" style="width:100%;text-align:left"></div>
+        <div class="actions" style="width:100%;margin-top:.35rem">
+          <a id="paid-primary-cta" class="btn btn-gold" href="index.html">Lanjutkan ke Dashboard →</a>
+          <a id="paid-secondary-cta" class="btn btn-outline hidden" href="index.html">Buka Client Portal</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="assets/qris-qr.js?v=20261221-01"></script>
+  <script>
+    (() => {
+      const isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      const API_ORIGIN = isLocal
+        ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`
+        : location.origin;
+
+      const $ = (s) => document.querySelector(s);
+      const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
+      const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
+
+      const params = new URLSearchParams(location.search);
+      const payType = (params.get('type') || '').trim().toLowerCase(); // seller_subscription | client_order
+      const payRef = (params.get('ref') || '').trim().toUpperCase();
+      const token = localStorage.getItem('admin_dashboard_token') || '';
+
+      let pollTimer = null;
+      let countdownTimer = null;
+      let lastSvgMarkup = '';
+      let currentAmount = 0;
+
+      function toast(msg) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function showState(id) {
+        ['#state-loading', '#state-blocked', '#state-pay', '#state-paid'].forEach((sel) => {
+          $(sel).classList.toggle('hidden', sel !== id);
+        });
+      }
+
+      async function apiFetch(path, options = {}) {
+        const headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(options.headers || {}) };
+        const res = await fetch(`${API_ORIGIN}${path}`, { ...options, headers });
+        const data = res.status === 204 ? null : await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err = new Error(data?.message || 'Gagal memuat sesi pembayaran.');
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      }
+
+      function startCountdown(expiresAt) {
+        clearInterval(countdownTimer);
+        const target = new Date(expiresAt).getTime();
+        const tick = () => {
+          const diff = Math.max(0, target - Date.now());
+          const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+          const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+          $('#pay-timer').textContent = diff > 0 ? `Batas bayar: ${h}:${m}:${s}` : 'Kedaluwarsa';
+        };
+        tick();
+        countdownTimer = setInterval(tick, 1000);
+      }
+
+      function renderQrisVisual({ qrisPayload, qrisImageUrl, checkoutUrl }) {
+        const stage = $('#qris-stage');
+        const target = $('#qris-render-target');
+        const dlBtn = $('#btn-download-qr');
+        const gwBtn = $('#btn-gateway-url');
+        target.innerHTML = '';
+        lastSvgMarkup = '';
+        dlBtn.classList.add('hidden');
+
+        if (checkoutUrl && /^https?:\/\//i.test(checkoutUrl)) {
+          gwBtn.href = checkoutUrl;
+          gwBtn.classList.remove('hidden');
+        } else {
+          gwBtn.classList.add('hidden');
+        }
+
+        if (qrisPayload && window.AsakisahQR) {
+          try {
+            const svg = window.AsakisahQR.renderQrSvg(qrisPayload, { sizePx: 250, quietZone: 4 });
+            lastSvgMarkup = svg;
+            target.innerHTML = svg;
+            dlBtn.classList.remove('hidden');
+            stage.classList.remove('hidden');
+            return true;
+          } catch {
+            // fallback to image URL if SVG fails
+          }
+        }
+        if (qrisImageUrl && /^https?:\/\//i.test(qrisImageUrl)) {
+          const img = document.createElement('img');
+          img.src = qrisImageUrl;
+          img.alt = 'Kode QRIS Pembayaran';
+          img.referrerPolicy = 'no-referrer';
+          target.appendChild(img);
+          stage.classList.remove('hidden');
+          return true;
+        }
+        stage.classList.add('hidden');
+        return false;
+      }
+
+      function renderMetaRows(container, rows) {
+        container.innerHTML = rows.filter(Boolean).map(([k, v]) => `
+          <div class="meta-line"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>
+        `).join('');
+      }
+
+      function renderSellerSubscription(payment) {
+        currentAmount = Number(payment.amount || 0);
+        if (payment.status === 'paid') {
+          clearInterval(pollTimer);
+          clearInterval(countdownTimer);
+          $('#paid-desc').textContent = `Langganan ${payment.plan_name} untuk ${payment.seller_name} berhasil dibayar via QRIS dan langsung aktif!`;
+          renderMetaRows($('#paid-meta'), [
+            ['Referensi', payment.payment_ref],
+            ['Paket', payment.plan_name],
+            ['Total Dibayar', money(payment.amount)],
+            ['Masa Aktif Hingga', payment.current_expiry_date ? String(payment.current_expiry_date).slice(0, 10) : 'Aktif']
+          ]);
+          $('#paid-primary-cta').href = 'index.html';
+          $('#paid-primary-cta').textContent = 'Masuk Dashboard Seller →';
+          $('#paid-secondary-cta').classList.add('hidden');
+          showState('#state-paid');
+          return;
+        }
+
+        $('#pay-kicker').textContent = 'Langganan Partner Seller · QRIS Asakisah.id';
+        $('#pay-title').textContent = `Bayar ${payment.plan_name || 'Langganan Seller'}`;
+        $('#pay-ref').textContent = payment.payment_ref;
+        $('#pay-amount').textContent = money(payment.amount);
+        $('#btn-back').href = 'index.html';
+        startCountdown(payment.expires_at);
+
+        const banner = $('#pay-status-banner');
+        if (payment.status === 'expired' || payment.status === 'cancelled' || payment.status === 'failed') {
+          clearInterval(pollTimer);
+          banner.className = 'status-banner status-expired';
+          banner.textContent = payment.status === 'expired'
+            ? 'Sesi pembayaran QRIS telah kedaluwarsa. Buat transaksi baru dari Dashboard Seller.'
+            : 'Transaksi pembayaran dibatalkan atau gagal.';
+        } else {
+          banner.className = 'status-banner status-pending';
+          banner.textContent = 'Menunggu pembayaran QRIS — status diperbarui otomatis setelah Anda membayar.';
+        }
+
+        const hasQr = renderQrisVisual({
+          qrisPayload: payment.qris_payload,
+          qrisImageUrl: payment.qris_image_url,
+          checkoutUrl: payment.gateway_checkout_url
+        });
+
+        const notice = $('#setup-notice');
+        if (!hasQr && !payment.gateway_checkout_url) {
+          notice.innerHTML = '<strong>Endpoint QRIS Gateway sedang disiapkan.</strong> Pesanan langganan Anda sudah tercatat dengan referensi <code>'
+            + esc(payment.payment_ref)
+            + '</code>. Begitu administrator menghubungkan <code>QRIS_CREATE_ENDPOINT</code> (atau mengonfirmasi pembayaran), akun seller Anda akan otomatis aktif.';
+          notice.classList.remove('hidden');
+        } else {
+          notice.classList.add('hidden');
+        }
+
+        $('#client-fallback-wrap').classList.add('hidden');
+        renderMetaRows($('#pay-meta-list'), [
+          ['Nama Usaha / Seller', payment.seller_name],
+          ['Domain Etalase', payment.seller_domain],
+          ['Paket Langganan', payment.plan_name],
+          ['Metode Pembayaran', 'QRIS Dinamis'],
+          ['Total Tagihan', money(payment.amount)]
+        ]);
+        showState('#state-pay');
+      }
+
+      function renderClientOrder(tx) {
+        currentAmount = Number(tx.total_amount || 0);
+        const ins = tx.payment_instructions || {};
+
+        if (tx.status === 'paid') {
+          clearInterval(pollTimer);
+          clearInterval(countdownTimer);
+          const allowEdit = Boolean(tx.allow_client_edit);
+          $('#paid-desc').textContent = allowEdit
+            ? 'Pembayaran lunas! Paket Bebas Edit Sendiri Anda langsung aktif — Anda bisa langsung mengedit undangan di Design Studio.'
+            : 'Pembayaran lunas! Paket Terima Beres Anda aktif — tim mitra mulai menyiapkan desain sementara Anda dapat mengelola daftar tamu di Client Portal.';
+          renderMetaRows($('#paid-meta'), [
+            ['Referensi Order', tx.order_ref],
+            ['Template', tx.template_name],
+            ['Mempelai / Acara', tx.couple_names],
+            ['Total Dibayar', money(tx.total_amount)]
+          ]);
+          if (allowEdit && tx.template_slug && tx.created_client_id) {
+            $('#paid-primary-cta').href = `templates/${encodeURIComponent(tx.template_slug)}/index.html?edit=1&clientId=${tx.created_client_id}&portal=client`;
+            $('#paid-primary-cta').textContent = 'Buka Design Studio →';
+            $('#paid-secondary-cta').href = 'index.html';
+            $('#paid-secondary-cta').textContent = 'Buka Client Portal';
+            $('#paid-secondary-cta').classList.remove('hidden');
+          } else {
+            $('#paid-primary-cta').href = 'index.html';
+            $('#paid-primary-cta').textContent = 'Buka Client Portal →';
+            $('#paid-secondary-cta').classList.add('hidden');
+          }
+          showState('#state-paid');
+          return;
+        }
+
+        $('#pay-kicker').textContent = `Pembayaran Pesanan · ${ins.seller_name || 'Mitra Asakisah.id'}`;
+        $('#pay-title').textContent = tx.template_name || 'Pembayaran Undangan Digital';
+        $('#pay-ref').textContent = tx.order_ref;
+        $('#pay-amount').textContent = money(tx.total_amount);
+        $('#btn-back').href = ins.seller_domain ? `storefront.html?seller=${encodeURIComponent(ins.seller_domain)}` : 'index.html';
+        startCountdown(tx.expires_at);
+
+        const banner = $('#pay-status-banner');
+        if (tx.status === 'expired' || tx.status === 'cancelled') {
+          clearInterval(pollTimer);
+          banner.className = 'status-banner status-expired';
+          banner.textContent = tx.status === 'expired' ? 'Transaksi kedaluwarsa.' : 'Transaksi dibatalkan.';
+        } else if (tx.status === 'awaiting_verification') {
+          banner.className = 'status-banner status-pending';
+          banner.textContent = 'Bukti pembayaran diterima — menunggu verifikasi dari mitra seller.';
+        } else {
+          banner.className = 'status-banner status-pending';
+          banner.textContent = 'Selesaikan pembayaran khusus pesanan ini agar undangan segera aktif.';
+        }
+
+        const hasQr = renderQrisVisual({
+          qrisPayload: ins.qris_payload,
+          qrisImageUrl: ins.qris_image_url,
+          checkoutUrl: ins.gateway_checkout_url
+        });
+
+        const notice = $('#setup-notice');
+        if (!hasQr && !ins.gateway_checkout_url) {
+          const waBtn = ins.seller_whatsapp
+            ? `<div style="margin-top:.65rem"><a class="btn btn-gold" href="https://wa.me/${encodeURIComponent(ins.seller_whatsapp)}?text=${encodeURIComponent(`Halo ${ins.seller_name}, saya ingin menyelesaikan pembayaran untuk order ${tx.order_ref} senilai ${money(tx.total_amount)}.`)}" target="_blank" rel="noopener noreferrer">Konfirmasi Pembayaran via WhatsApp Mitra →</a></div>`
+            : '';
+          notice.innerHTML = `<strong>QRIS otomatis mitra ini sedang dalam tahap konfigurasi.</strong> Pesanan Anda sudah tercatat dengan kode <code>${esc(tx.order_ref)}</code>. Anda dapat melakukan transfer sesuai instruksi mitra di bawah atau konfirmasi langsung ke WhatsApp mitra.${waBtn}`;
+          notice.classList.remove('hidden');
+        } else {
+          notice.classList.add('hidden');
+        }
+
+        // Show private bank transfer fallback + proof upload ONLY on this authenticated payment page
+        const fallbackWrap = $('#client-fallback-wrap');
+        if (ins.bank_account_no || !hasQr) {
+          const bankHtml = ins.bank_account_no
+            ? `<div><strong>${esc(ins.bank_name || 'Transfer Bank')}</strong> · a.n. ${esc(ins.bank_account_name || ins.seller_name)}<br/><code style="font-family:'DM Mono',monospace;font-size:.96rem;font-weight:700">${esc(ins.bank_account_no)}</code></div>`
+            : `<div>${esc(ins.payment_note || 'Unggah bukti pembayaran Anda di sini untuk verifikasi cepat oleh mitra.')}</div>`;
+          $('#bank-fallback-info').innerHTML = bankHtml;
+          fallbackWrap.classList.remove('hidden');
+        } else {
+          fallbackWrap.classList.add('hidden');
+        }
+
+        renderMetaRows($('#pay-meta-list'), [
+          ['Mitra / Studio', ins.seller_name || '-'],
+          ['Template', tx.template_name],
+          ['Paket Layanan', tx.package_tier === 'self_edit' ? 'Bebas Edit Sendiri (Studio)' : 'Terima Beres'],
+          ['Mempelai / Acara', tx.couple_names],
+          tx.unique_code ? ['Kode Unik', `+${tx.unique_code}`] : null,
+          ['Total Pembayaran', money(tx.total_amount)]
+        ]);
+        showState('#state-pay');
+      }
+
+      async function loadPaymentSession({ silent = false } = {}) {
+        if (!token || !payRef || !['seller_subscription', 'client_order'].includes(payType)) {
+          $('#blocked-msg').textContent = !token
+            ? 'Anda harus login terlebih dahulu untuk membuka halaman pembayaran QRIS privat ini. Kode QRIS tidak pernah dipajang untuk umum.'
+            : 'Referensi pesanan tidak ditemukan. Silakan buat pesanan dari etalase atau menu langganan terlebih dahulu.';
+          showState('#state-blocked');
+          return;
+        }
+        try {
+          if (payType === 'seller_subscription') {
+            const data = await apiFetch(`/api/seller/subscription/payments/${encodeURIComponent(payRef)}`);
+            renderSellerSubscription(data.payment);
+          } else {
+            const data = await apiFetch(`/api/public/checkout/${encodeURIComponent(payRef)}`);
+            renderClientOrder(data.transaction);
+          }
+        } catch (err) {
+          if (!silent) {
+            $('#blocked-msg').textContent = err.status === 401
+              ? 'Sesi login Anda berakhir. Silakan login kembali untuk membuka pembayaran ini.'
+              : err.message;
+            showState('#state-blocked');
+          }
+        }
+      }
+
+      $('#btn-copy-amount').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(String(Math.round(currentAmount))).catch(() => {});
+        toast(`Nominal ${money(currentAmount)} disalin!`);
+      });
+
+      $('#btn-copy-ref').addEventListener('click', async () => {
+        await navigator.clipboard.writeText(payRef).catch(() => {});
+        toast(`Referensi ${payRef} disalin!`);
+      });
+
+      $('#btn-download-qr').addEventListener('click', () => {
+        if (!lastSvgMarkup) return;
+        const blob = new Blob([lastSvgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `QRIS-${payRef}.svg`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      $('#btn-check-status').addEventListener('click', async () => {
+        $('#btn-check-status').disabled = true;
+        try {
+          await loadPaymentSession({ silent: false });
+          toast('Status pembayaran diperbarui.');
+        } finally {
+          $('#btn-check-status').disabled = false;
+        }
+      });
+
+      $('#proof-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || payType !== 'client_order') return;
+        if (file.size > 2 * 1024 * 1024) return toast('Ukuran gambar maksimal 2 MB.');
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => reject(new Error('Gagal membaca file.'));
+            reader.readAsDataURL(file);
+          });
+          const res = await apiFetch(`/api/public/checkout/${encodeURIComponent(payRef)}/proof`, {
+            method: 'POST',
+            body: JSON.stringify({ fileName: file.name, proofBase64: base64 })
+          });
+          $('#proof-status-msg').textContent = res.message;
+          toast('Bukti pembayaran berhasil diunggah.');
+          await loadPaymentSession({ silent: true });
+        } catch (err) {
+          toast(err.message);
+        }
+      });
+
+      loadPaymentSession().then(() => {
+        pollTimer = setInterval(() => loadPaymentSession({ silent: true }), 5000);
+      });
+    })();
+  </script>
+</body>
+</html>

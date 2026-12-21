@@ -278,6 +278,7 @@ function showView(view) {
   if (view === 'users' || view === 'roles' || view === 'sellers' || view === 'templates' || view === 'master-leads' || view === 'master-assets') loadMasterData().catch(showError);
   if (view === 'clients' || view === 'seller-overview') loadSellerData().catch(showError);
   if (view === 'landingpages') loadSellerCatalog().catch(showError);
+  if (view === 'seller-subscription') loadSellerSubscription().catch(showError);
   if (view === 'invoice-design') loadInvoiceDesign().catch(showError);
   if (view === 'workspace') loadClientWorkspace().catch(showError);
   if (view === 'client-overview' || view === 'client-orders') loadClientPortal().catch(showError);
@@ -882,7 +883,66 @@ function ensureSellerRevenueUI() {
 
 function ensureSellerLockUI() {
   if ($('#seller-locked-view')) return;
-  $('#seller-overview-view').insertAdjacentHTML('afterend', '<section id="seller-locked-view" class="view-section hidden"><article class="seller-lock-panel"><p class="eyebrow">Akses sementara dinonaktifkan</p><h2>Perpanjangan layanan diperlukan</h2><p id="seller-lock-expiry" class="seller-lock-expiry"></p><p id="seller-lock-message" class="muted"></p><div class="seller-lock-note">Pengelolaan klien, katalog template, workspace, dan invoice akan tersedia kembali setelah status seller diubah menjadi <strong>Active</strong> oleh administrator.</div></article></section>');
+  $('#seller-overview-view').insertAdjacentHTML('afterend', `
+    <section id="seller-locked-view" class="view-section hidden">
+      <article class="seller-lock-panel">
+        <p class="eyebrow">Akses sementara dinonaktifkan</p>
+        <h2>Perpanjangan layanan via QRIS</h2>
+        <p id="seller-lock-expiry" class="seller-lock-expiry"></p>
+        <p id="seller-lock-message" class="muted"></p>
+        <div style="display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;margin:1.1rem 0">
+          <button type="button" class="accent-button" data-pay-seller-sub="monthly">Perpanjang Bulanan (Rp150.000 · QRIS) →</button>
+          <button type="button" class="secondary-button" data-pay-seller-sub="yearly">Perpanjang Tahunan (Rp1.440.000 · QRIS) →</button>
+        </div>
+        <div class="seller-lock-note">Setelah pembayaran QRIS Anda terverifikasi lunas, seluruh fitur seller (klien, etalase, workspace, dan invoice) otomatis aktif kembali.</div>
+      </article>
+    </section>
+  `);
+}
+
+function ensureMasterSubPaymentsUI() {
+  if ($('#master-sub-payments-panel')) return;
+  $('#sellers-view')?.insertAdjacentHTML('beforeend', `
+    <article id="master-sub-payments-panel" class="panel table-panel" style="margin-top:1.25rem">
+      <div class="panel-title">
+        <div>
+          <h2>Pembayaran Langganan Seller via QRIS</h2>
+          <span id="master-qris-status-note">Memuat status konfigurasi QRIS Gateway…</span>
+        </div>
+        <span id="master-sub-payments-total">— transaksi</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Referensi</th><th>Seller</th><th>Paket</th><th>Nominal</th><th>Status</th><th></th></tr></thead>
+          <tbody id="master-sub-payments-table"></tbody>
+        </table>
+      </div>
+    </article>
+  `);
+}
+
+function renderMasterSubscriptionPayments(data) {
+  ensureMasterSubPaymentsUI();
+  const list = data?.payments || [];
+  const cfg = data?.qris_config_status || {};
+  $('#master-sub-payments-total').textContent = `${list.length} transaksi`;
+  $('#master-qris-status-note').textContent = cfg.create_endpoint_configured
+    ? `QRIS Gateway aktif (${cfg.provider}) · Webhook Secret: ${cfg.webhook_secret_configured ? 'Terpasang' : 'Belum diatur'}`
+    : cfg.static_fallback_configured
+      ? 'Mode Fallback QRIS Statis Dinamis aktif — ganti QRIS_CREATE_ENDPOINT di backend/.env saat gateway siap.'
+      : 'QRIS_CREATE_ENDPOINT belum diisi di backend/.env (transaksi tercatat & bisa dikonfirmasi manual di sini).';
+  $('#master-sub-payments-table').innerHTML = list.length ? list.map((p) => `
+    <tr>
+      <td><strong>${escapeHtml(p.payment_ref)}</strong><small>${dateText(p.created_at, true)}</small></td>
+      <td><strong>${escapeHtml(p.seller_name)}</strong><small>${escapeHtml(p.seller_code)} · ${escapeHtml(p.seller_domain)}</small></td>
+      <td>${p.plan_code === 'yearly' ? 'Partner Tahunan' : 'Starter Bulanan'}</td>
+      <td>${money(p.amount, p.currency)}</td>
+      <td><span class="status-pill ${p.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(p.status)}</span></td>
+      <td>
+        ${p.status === 'pending' && can('seller_invoices.manage') ? `<button type="button" class="table-action lime-action" data-confirm-sub-payment="${p.id}">Konfirmasi Lunas</button>` : ''}
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="6" class="muted">Belum ada transaksi langganan QRIS seller.</td></tr>';
 }
 
 function showSellerDashboard(data) {
@@ -1104,7 +1164,13 @@ async function loadMasterData() {
       if ($('#role-editor-panel')) renderCustomPermissions();
     }));
   }
-  if (can('sellers.view')) requests.push(api('/sellers').then((data) => { state.sellers = data.sellers; renderSellers(); }));
+  if (can('sellers.view')) {
+    requests.push(api('/sellers').then((data) => { state.sellers = data.sellers; renderSellers(); }));
+    requests.push(api('/master/subscription-payments').then((data) => {
+      state.masterSubPayments = data;
+      renderMasterSubscriptionPayments(data);
+    }).catch(() => {}));
+  }
   if (can('templates.view')) {
     requests.push(api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }));
     requests.push(api('/master/template-assets-audit').then((data) => {
@@ -1221,6 +1287,7 @@ function ensureSellerWorkspaceUI() {
   if ($('#workspace-view')) return;
   $('#seller-nav').insertAdjacentHTML('beforeend', `
     <a href="#landingpages" data-view="landingpages" data-permission="clients.view">Katalog &amp; Etalase</a>
+    <a href="#seller-subscription" data-view="seller-subscription" data-permission="clients.view">Langganan QRIS</a>
     <a href="#workspace" data-view="workspace" data-workspace-toggle data-permission="clients.view" aria-expanded="false">Workspace Undangan <span class="workspace-nav-caret" aria-hidden="true">›</span></a>
     <div id="workspace-subnav" class="workspace-subnav hidden">
       <button type="button" class="workspace-subnav-parent" data-workspace-upload-toggle aria-expanded="false">Upload file <span aria-hidden="true">›</span></button>
@@ -1232,6 +1299,42 @@ function ensureSellerWorkspaceUI() {
   `);
 
   $('#invoice-design-view').insertAdjacentHTML('afterend', `
+    <section id="seller-subscription-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Seller dashboard · Pembayaran QRIS</p>
+          <h2>Langganan Partner Seller</h2>
+          <p class="muted">Perpanjang atau upgrade paket langganan Asakisah.id Anda langsung via QRIS pada halaman pembayaran privat.</p>
+        </div>
+      </div>
+      <div class="stats" id="seller-sub-stats">
+        <article><p>Status Langganan</p><strong id="sub-status-text">—</strong><span id="sub-cycle-text">Memuat paket…</span></article>
+        <article><p>Masa Aktif Hingga</p><strong id="sub-expiry-text">—</strong><span id="sub-days-text">—</span></article>
+        <article><p>Metode Pembayaran</p><strong>QRIS Dinamis</strong><span>Dialihkan ke halaman pembayaran privat</span></article>
+      </div>
+      <div class="panels" style="margin-bottom:1.25rem">
+        <article class="panel">
+          <div class="panel-title"><div><h2>Starter Bulanan</h2><span>Rp 150.000 / 30 hari · Subdomain gratis</span></div></div>
+          <p class="muted" style="margin:.75rem 0 1rem">Akses seluruh katalog template, Design Studio, etalase white-label, dan unlimited klien.</p>
+          <button type="button" class="accent-button" data-pay-seller-sub="monthly">Bayar Bulanan via QRIS →</button>
+        </article>
+        <article class="panel">
+          <div class="panel-title"><div><h2>Partner Tahunan (Hemat 20%)</h2><span>Rp 1.440.000 / 365 hari · Custom Domain Ready</span></div></div>
+          <p class="muted" style="margin:.75rem 0 1rem">Hemat Rp 360.000/tahun + dukungan setup custom domain dan pembayaran QRIS mitra.</p>
+          <button type="button" class="accent-button" data-pay-seller-sub="yearly">Bayar Tahunan via QRIS →</button>
+        </article>
+      </div>
+      <article class="panel table-panel">
+        <div class="panel-title"><div><h2>Riwayat Pembayaran Langganan QRIS</h2><span>Klik Bayar QRIS untuk melanjutkan transaksi pending</span></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Referensi</th><th>Paket</th><th>Nominal</th><th>Status</th><th>Tanggal</th><th></th></tr></thead>
+            <tbody id="seller-sub-history-table"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
     <section id="landingpages-view" class="view-section hidden">
       <div class="section-heading">
         <div>
@@ -1245,22 +1348,37 @@ function ensureSellerWorkspaceUI() {
         </div>
       </div>
       <article class="panel" style="min-height:0;margin-bottom:1.25rem">
-        <div class="panel-title"><div><h2>Company Profile, Harga Paket &amp; Pembayaran Etalase</h2><span id="storefront-domain-label">Domain seller</span></div></div>
+        <div class="panel-title"><div><h2>Company Profile, Harga Paket &amp; Setup Pembayaran QRIS Mitra</h2><span id="storefront-domain-label">Domain seller</span></div></div>
         <form id="storefront-profile-form" class="user-form" style="margin-top:1rem;margin-bottom:0">
           <label>Judul Hero Landing Page<input id="sf-hero-title" maxlength="200" placeholder="Wujudkan Undangan Digital Impian Anda" /></label>
           <label>Tagline Singkat<input id="sf-tagline" maxlength="240" placeholder="Koleksi undangan digital elegan &amp; siap custom" /></label>
           <label>Nomor WhatsApp Bisnis<input id="sf-whatsapp" type="tel" placeholder="6281234567890" /></label>
           <label>Instagram (tanpa @)<input id="sf-instagram" maxlength="80" placeholder="undangan.nusantara" /></label>
           <label>Alamat Studio / Kota<input id="sf-address" maxlength="240" placeholder="Jakarta Selatan, Indonesia" /></label>
-          <label>URL Logo Studio (opsional)<input id="sf-logo-url" maxlength="600" placeholder="https://..." /></label>
+          <label>URL Logo Studio (HTTPS, opsional)<input id="sf-logo-url" maxlength="600" placeholder="https://..." /></label>
           <label>Warna Utama Brand<input id="sf-brand-color" type="color" value="#1c1917" /></label>
           <label>Warna Aksen Brand<input id="sf-accent-color" type="color" value="#d4a84f" /></label>
           <label style="grid-column:1/-1">Tentang Studio / Company Profile<textarea id="sf-about" rows="3" maxlength="1200" placeholder="Ceritakan keunggulan dan gaya desain studio undangan Anda..."></textarea></label>
           <label>Selisih Harga Paket "Bebas Edit Sendiri" (IDR)<input id="sf-selfedit-delta" type="number" step="5000" value="50000" /><small>Contoh: 50000 (+Rp50rb untuk akses edit studio mandiri) atau -25000 (lebih hemat).</small></label>
-          <label>Nama Bank Pembayaran<input id="sf-bank-name" maxlength="80" placeholder="Bank BCA / Mandiri / BRI" /></label>
-          <label>Nomor Rekening<input id="sf-bank-no" maxlength="60" placeholder="1234567890" /></label>
+          <label>Mode QRIS Client → Mitra (Setup Bareng Mitra)
+            <select id="sf-qris-mode">
+              <option value="pending_setup">Belum Diatur (Setup bersama Tim Asakisah.id nanti)</option>
+              <option value="partner_gateway">Payment Gateway QRIS Dinamis Mitra (API Endpoint)</option>
+              <option value="partner_qris_static">QRIS Statis Mitra (Hanya muncul di halaman bayar privat)</option>
+            </select>
+            <small>QRIS tidak pernah dipajang di halaman etalase umum; hanya muncul di halaman pembayaran privat setelah klien order.</small>
+          </label>
+          <label>Provider QRIS Mitra<input id="sf-qris-provider" maxlength="40" placeholder="custom_qris / midtrans_qris / tripay / xendit" /></label>
+          <label>Merchant ID QRIS Mitra<input id="sf-qris-merchant-id" maxlength="120" placeholder="Opsional sesuai provider" /></label>
+          <label style="grid-column:1/-1">Endpoint API Create QRIS Mitra (HTTPS)<input id="sf-qris-create-ep" maxlength="500" placeholder="https://api-qris-mitra.example.com/v1/qris/create" /></label>
+          <label style="grid-column:1/-1">Endpoint API Status QRIS Mitra (HTTPS, gunakan {reference})<input id="sf-qris-status-ep" maxlength="500" placeholder="https://api-qris-mitra.example.com/v1/qris/status/{reference}" /></label>
+          <label>API Key QRIS Mitra (kosongkan jika tidak mengubah)<input id="sf-qris-api-key" type="password" autocomplete="off" maxlength="400" placeholder="Disimpan terenkripsi/tersembunyi di server" /><small id="sf-qris-api-key-hint"></small></label>
+          <label>Webhook Secret QRIS Mitra (kosongkan jika tidak mengubah)<input id="sf-qris-webhook-secret" type="password" autocomplete="off" maxlength="400" placeholder="Secret HMAC-SHA256 webhook mitra" /><small id="sf-qris-webhook-hint"></small></label>
+          <label style="grid-column:1/-1">String EMVCo QRIS Statis Mitra (opsional, mulai "000201...", kosongkan jika tidak diubah)<input id="sf-qris-static-payload" maxlength="1200" placeholder="000201010211..." /><small id="sf-qris-static-hint"></small></label>
+          <label>Nama Bank Fallback (opsional)<input id="sf-bank-name" maxlength="80" placeholder="Bank BCA / Mandiri / BRI" /></label>
+          <label>Nomor Rekening Fallback (hanya tampil di halaman bayar privat)<input id="sf-bank-no" maxlength="60" placeholder="1234567890" /></label>
           <label>Atas Nama Rekening<input id="sf-bank-owner" maxlength="120" placeholder="Nama pemilik rekening" /></label>
-          <label style="grid-column:1/-1">URL Gambar QRIS (opsional — kosongkan untuk QR otomatis)<input id="sf-qris-url" maxlength="600" placeholder="https://.../qris.png" /></label>
+          <label>URL Gambar QRIS Statis Mitra (HTTPS, opsional)<input id="sf-qris-url" maxlength="600" placeholder="https://.../qris.png" /></label>
           <div class="form-actions"><button type="submit">Simpan Landing Page &amp; Pembayaran <span>→</span></button></div>
         </form>
         <p id="sf-profile-status" class="form-error" style="margin-top:.65rem;color:#14734c"></p>
@@ -1389,6 +1507,45 @@ async function loadSellerCatalog() {
   renderSellerClientReviews();
 }
 
+async function loadSellerSubscription() {
+  const data = await api('/seller/subscription');
+  const s = data.seller || {};
+  $('#sub-status-text').textContent = statusText(s.status || 'active');
+  $('#sub-cycle-text').textContent = s.billing_cycle === 'yearly' ? 'Paket Partner Tahunan' : 'Paket Starter Bulanan';
+  $('#sub-expiry-text').textContent = dateText(s.expiry_date);
+  const days = Number(s.days_remaining);
+  $('#sub-days-text').textContent = Number.isFinite(days)
+    ? (days >= 0 ? `Tersisa ${days} hari` : `Lewat ${Math.abs(days)} hari`)
+    : 'Belum diatur';
+  const rows = data.payments || [];
+  $('#seller-sub-history-table').innerHTML = rows.length ? rows.map((p) => `
+    <tr>
+      <td><strong>${escapeHtml(p.payment_ref)}</strong></td>
+      <td>${p.plan_code === 'yearly' ? 'Partner Tahunan' : 'Starter Bulanan'}</td>
+      <td>${money(p.amount, p.currency)}</td>
+      <td><span class="status-pill ${p.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(p.status)}</span></td>
+      <td>${dateText(p.paid_at || p.created_at, true)}</td>
+      <td>
+        ${p.status === 'pending' ? `<a class="table-action lime-action" href="payment.html?type=seller_subscription&ref=${encodeURIComponent(p.payment_ref)}">Bayar QRIS →</a>` : ''}
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="6" class="muted">Belum ada riwayat pembayaran langganan QRIS.</td></tr>';
+}
+
+async function startSellerSubscriptionQris(planCode) {
+  try {
+    const res = await api('/seller/subscription/checkout-qris', {
+      method: 'POST',
+      body: JSON.stringify({ planCode })
+    });
+    if (res?.paymentPageUrl) {
+      location.href = res.paymentPageUrl;
+    }
+  } catch (error) {
+    showError(error);
+  }
+}
+
 function renderSellerCatalog() {
   const sf = state.sellerStorefront || {};
   const pay = sf.payment_config || {};
@@ -1404,6 +1561,19 @@ function renderSellerCatalog() {
   $('#sf-accent-color').value = sf.accent_color || '#d4a84f';
   $('#sf-about').value = sf.about_text || '';
   $('#sf-selfedit-delta').value = Number(sf.self_edit_price_delta ?? 50000);
+  $('#sf-qris-mode').value = pay.qris_mode || 'pending_setup';
+  $('#sf-qris-provider').value = pay.qris_provider || 'custom_qris';
+  $('#sf-qris-merchant-id').value = pay.qris_merchant_id || '';
+  $('#sf-qris-create-ep').value = pay.qris_create_endpoint || '';
+  $('#sf-qris-status-ep').value = pay.qris_status_endpoint || '';
+  $('#sf-qris-api-key').value = '';
+  $('#sf-qris-api-key-hint').textContent = pay.has_qris_api_key ? `Terpasang (${pay.qris_api_key_masked})` : 'Belum diatur';
+  $('#sf-qris-webhook-secret').value = '';
+  $('#sf-qris-webhook-hint').textContent = pay.has_qris_webhook_secret
+    ? `Terpasang (${pay.qris_webhook_secret_masked}) · Webhook: /api/payments/webhook/qris/partner/${sf.seller_id || 'SELLER_ID'}`
+    : `Webhook mitra: /api/payments/webhook/qris/partner/${sf.seller_id || 'SELLER_ID'}`;
+  $('#sf-qris-static-payload').value = '';
+  $('#sf-qris-static-hint').textContent = pay.has_qris_static_payload ? 'String EMVCo QRIS statis sudah tersimpan di server.' : 'Opsional jika memakai QRIS statis mitra.';
   $('#sf-bank-name').value = pay.bank_name || '';
   $('#sf-bank-no').value = pay.bank_account_no || '';
   $('#sf-bank-owner').value = pay.bank_account_name || '';
@@ -2541,6 +2711,10 @@ $('#change-password-form')?.addEventListener('submit', async (event) => {
       method: 'POST',
       body: JSON.stringify({ currentPassword: $('#cpw-current').value, newPassword: nextPw })
     });
+    if (res?.token) {
+      state.token = res.token;
+      localStorage.setItem('admin_dashboard_token', res.token);
+    }
     statusEl.style.color = '#14734c';
     statusEl.textContent = res.message || 'Password berhasil diperbarui.';
     setTimeout(closeChangePasswordModal, 1200);
@@ -2882,10 +3056,18 @@ $('#seller-checkout-tx-list')?.addEventListener('click', async (event) => {
   try {
     if (proofId) {
       const data = await api(`/seller/checkout-transactions/${proofId}/proof`);
-      const win = window.open('', '_blank', 'noopener');
-      if (win) {
-        win.document.write(`<!doctype html><title>${escapeHtml(data.name || 'Bukti Transfer')}</title><body style="margin:0;display:grid;place-items:center;min-height:100vh;background:#0f172a"><img src="${data.proof}" style="max-width:95vw;max-height:95vh;border-radius:12px" /></body>`);
+      const proof = String(data.proof || '').trim();
+      const match = proof.match(/^data:(image\/(?:jpeg|jpg|png|webp|gif));base64,([A-Za-z0-9+/=\s]+)$/i);
+      if (!match) {
+        return showError(new Error('Format bukti pembayaran tidak valid atau bukan gambar yang diizinkan.'));
       }
+      const mime = match[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : match[1].toLowerCase();
+      const binary = atob(match[2].replace(/\s+/g, ''));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+      window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
     }
     if (confirmId && confirm('Konfirmasi pembayaran ini LUNAS? Undangan & akses klien akan langsung aktif.')) {
       const res = await api(`/seller/checkout-transactions/${confirmId}/confirm`, { method: 'POST' });
@@ -2965,6 +3147,24 @@ $('#copy-storefront-link').addEventListener('click', () => {
 $('#storefront-profile-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   try {
+    const paymentConfig = {
+      qris_mode: $('#sf-qris-mode')?.value || 'pending_setup',
+      qris_provider: $('#sf-qris-provider')?.value || 'custom_qris',
+      qris_merchant_id: $('#sf-qris-merchant-id')?.value || '',
+      qris_create_endpoint: $('#sf-qris-create-ep')?.value || '',
+      qris_status_endpoint: $('#sf-qris-status-ep')?.value || '',
+      qris_image_url: $('#sf-qris-url').value,
+      bank_name: $('#sf-bank-name').value,
+      bank_account_no: $('#sf-bank-no').value,
+      bank_account_name: $('#sf-bank-owner').value
+    };
+    const apiKeyInput = ($('#sf-qris-api-key')?.value || '').trim();
+    const webhookSecretInput = ($('#sf-qris-webhook-secret')?.value || '').trim();
+    const staticPayloadInput = ($('#sf-qris-static-payload')?.value || '').trim();
+    if (apiKeyInput) paymentConfig.qris_api_key = apiKeyInput;
+    if (webhookSecretInput) paymentConfig.qris_webhook_secret = webhookSecretInput;
+    if (staticPayloadInput) paymentConfig.qris_static_payload = staticPayloadInput;
+
     const data = await api('/seller/storefront-profile', {
       method: 'PATCH',
       body: JSON.stringify({
@@ -2978,17 +3178,13 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
         accentColor: $('#sf-accent-color').value,
         aboutText: $('#sf-about').value,
         selfEditPriceDelta: Number($('#sf-selfedit-delta').value || 0),
-        paymentConfig: {
-          bank_name: $('#sf-bank-name').value,
-          bank_account_no: $('#sf-bank-no').value,
-          bank_account_name: $('#sf-bank-owner').value,
-          qris_image_url: $('#sf-qris-url').value
-        }
+        paymentConfig
       })
     });
     state.sellerStorefront = data.storefront;
-    $('#sf-profile-status').textContent = 'Company profile, harga paket, dan pengaturan pembayaran berhasil disimpan!';
-    setTimeout(() => { $('#sf-profile-status').textContent = ''; }, 3000);
+    renderSellerCatalog();
+    $('#sf-profile-status').textContent = 'Company profile, harga paket, dan setup pembayaran QRIS mitra berhasil disimpan!';
+    setTimeout(() => { $('#sf-profile-status').textContent = ''; }, 3500);
   } catch (error) { showError(error); }
 });
 
@@ -3518,8 +3714,36 @@ function bindBulkAndCsvControls(prefix, mode) {
 bindBulkAndCsvControls('seller', 'seller');
 bindBulkAndCsvControls('client', 'client');
 
-// Roles & Permissions
+// Roles, Permissions & QRIS Subscription Actions
 document.addEventListener('click', async (event) => {
+  const paySubBtn = event.target.closest('[data-pay-seller-sub]');
+  if (paySubBtn) {
+    const planCode = paySubBtn.dataset.paySellerSub;
+    const origText = paySubBtn.textContent;
+    paySubBtn.disabled = true;
+    paySubBtn.textContent = 'Menyiapkan halaman pembayaran QRIS...';
+    try {
+      await startSellerSubscriptionQris(planCode);
+    } finally {
+      paySubBtn.disabled = false;
+      paySubBtn.textContent = origText;
+    }
+    return;
+  }
+
+  const confirmSubBtn = event.target.closest('[data-confirm-sub-payment]');
+  if (confirmSubBtn) {
+    const paymentId = Number(confirmSubBtn.dataset.confirmSubPayment);
+    if (paymentId && confirm('Konfirmasi pembayaran langganan QRIS seller ini LUNAS? Paket seller akan langsung aktif/diperpanjang.')) {
+      try {
+        const res = await api(`/master/subscription-payments/${paymentId}/confirm`, { method: 'POST' });
+        await loadMasterData();
+        alert(res.message || 'Langganan seller berhasil diaktifkan.');
+      } catch (error) { showError(error); }
+    }
+    return;
+  }
+
   const roleId = Number(event.target.dataset.manageRole);
   const permissionId = Number(event.target.dataset.deletePermission);
   const editPermissionId = Number(event.target.dataset.editPermission);

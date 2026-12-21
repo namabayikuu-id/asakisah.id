@@ -351,6 +351,50 @@
     };
   }
 
+  const ALLOWED_INLINE_TAGS = new Set(['B', 'I', 'U', 'EM', 'STRONG', 'BR', 'SPAN', 'P', 'SMALL', 'SUB', 'SUP']);
+
+  function sanitizeSafeUrl(raw, { allowDataImage = false, allowGoogleMaps = false } = {}) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    if (/^(javascript|vbscript|file):/i.test(val)) return '';
+    if (/^data:/i.test(val)) {
+      if (allowDataImage && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(val)) return val;
+      return '';
+    }
+    if (/^(#|\/|\.\.?\/|assets\/|templates\/)/i.test(val)) return val;
+    try {
+      const u = new URL(val);
+      if (!['http:', 'https:'].includes(u.protocol)) return '';
+      if (allowGoogleMaps && !/(^|\.)google\.(com|co\.id)$/i.test(u.hostname)) return '';
+      return u.toString();
+    } catch {
+      return '';
+    }
+  }
+
+  function sanitizeRichHtml(rawHtml) {
+    const template = document.createElement('template');
+    template.innerHTML = String(rawHtml ?? '');
+    const cleanNode = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.nodeValue || '');
+      if (node.nodeType !== Node.ELEMENT_NODE) return document.createTextNode('');
+      const tag = node.tagName.toUpperCase();
+      if (!ALLOWED_INLINE_TAGS.has(tag)) {
+        const frag = document.createDocumentFragment();
+        if (!['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG'].includes(tag)) {
+          node.childNodes.forEach((child) => frag.appendChild(cleanNode(child)));
+        }
+        return frag;
+      }
+      const el = document.createElement(tag.toLowerCase());
+      node.childNodes.forEach((child) => el.appendChild(cleanNode(child)));
+      return el;
+    };
+    const out = document.createElement('div');
+    template.content.childNodes.forEach((child) => out.appendChild(cleanNode(child)));
+    return out.innerHTML;
+  }
+
   function applySnapshot(design) {
     if (!design || typeof design !== 'object') return;
     if (Array.isArray(design.elements)) {
@@ -358,23 +402,29 @@
         const el = state.elements[idx];
         if (!el || !item) return;
         const kind = el.dataset.csKind;
-        if (kind === 'text' && typeof item.html === 'string') el.innerHTML = item.html;
+        if (kind === 'text' && typeof item.html === 'string') el.innerHTML = sanitizeRichHtml(item.html);
         if ((kind === 'image' || kind === 'gallery' || kind === 'map') && typeof item.src === 'string' && item.src) {
-          el.setAttribute('src', item.src);
+          const safeSrc = sanitizeSafeUrl(item.src, { allowDataImage: kind !== 'map', allowGoogleMaps: kind === 'map' });
+          if (safeSrc) el.setAttribute('src', safeSrc);
         }
         if (kind === 'whatsapp' || kind === 'map-link') {
-          if (typeof item.href === 'string') el.setAttribute('href', item.href);
+          if (typeof item.href === 'string') {
+            const safeHref = sanitizeSafeUrl(item.href);
+            if (safeHref) el.setAttribute('href', safeHref);
+          }
           if (typeof item.text === 'string' && item.text.trim()) {
             const hasIcon = el.querySelector('svg, img, i');
             if (!hasIcon) el.textContent = item.text;
           }
         }
         if (kind === 'background' && typeof item.background === 'string') {
-          el.style.backgroundImage = item.background;
+          if (!/(javascript:|expression\(|@import)/i.test(item.background)) {
+            el.style.backgroundImage = item.background;
+          }
         }
         if (kind === 'map' || kind === 'map-link') {
           if (typeof item.mapQuery === 'string') el.dataset.mapQuery = item.mapQuery;
-          if (typeof item.mapOpenUrl === 'string') el.dataset.mapOpenUrl = item.mapOpenUrl;
+          if (typeof item.mapOpenUrl === 'string') el.dataset.mapOpenUrl = sanitizeSafeUrl(item.mapOpenUrl);
         }
         if (item.hidden) el.dataset.csHidden = 'true';
         else el.removeAttribute('data-cs-hidden');
@@ -482,23 +532,23 @@
 
     if (item.type === 'image') {
       const img = document.createElement('img');
-      img.src = item.src || '';
+      img.src = sanitizeSafeUrl(item.src || '', { allowDataImage: true });
       img.alt = 'Elemen foto';
       inner.appendChild(img);
     } else if (item.type === 'button') {
       const a = document.createElement('a');
       a.className = 'cs-custom-btn';
-      a.href = item.href || '#';
+      a.href = sanitizeSafeUrl(item.href || '#') || '#';
       a.target = '_blank';
-      a.rel = 'noopener';
-      a.innerHTML = item.html || 'Buka Tautan';
+      a.rel = 'noopener noreferrer';
+      a.innerHTML = sanitizeRichHtml(item.html || 'Buka Tautan');
       Object.assign(a.style, item.style || {});
       inner.appendChild(a);
     } else if (item.type === 'divider') {
       inner.className += ' cs-custom-divider';
-      inner.innerHTML = item.html || '— • —';
+      inner.innerHTML = sanitizeRichHtml(item.html || '— • —');
     } else {
-      inner.innerHTML = item.html || 'Teks Baru';
+      inner.innerHTML = sanitizeRichHtml(item.html || 'Teks Baru');
     }
 
     el.appendChild(inner);

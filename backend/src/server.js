@@ -21,6 +21,20 @@ import {
   syncTemplatesFromDisk,
   updateTemplateAssetMark
 } from './templateSync.js';
+import {
+  SELLER_SUBSCRIPTION_PLANS,
+  checkPartnerQrisStatus,
+  checkPlatformQrisStatus,
+  constantTimeEqualHex,
+  createPartnerQrisCharge,
+  createPlatformQrisCharge,
+  extractQrisWebhookEvent,
+  isConfiguredEndpoint,
+  isValidExternalHttpsUrl,
+  resolvePartnerQrisConfig,
+  sanitizePartnerPaymentConfigForDashboard,
+  verifyQrisWebhookSignature
+} from './qrisGateway.js';
 
 validateConfig();
 
@@ -50,15 +64,125 @@ function slugifyText(value, fallback = 'undangan') {
 }
 
 const app = express();
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || origin === 'null' || config.frontendOrigins.includes(origin) || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error('Origin is not allowed by CORS'));
+app.disable('x-powered-by');
+if (config.trustProxy) {
+  app.set('trust proxy', config.trustProxy);
+}
+
+// Baseline HTTP security headers
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (req.path.startsWith('/api/')) {
+    res.setHeader('X-Frame-Options', 'DENY');
   }
+  if (config.isProduction) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  next();
+});
+
+// Lightweight sliding-window IP rate limiter (zero external dependencies)
+function createRateLimiter({ windowMs, max, message }) {
+  const buckets = new Map();
+  const cleanupTimer = setInterval(() => {
+    const now = Date.now();
+    for (const [key, entry] of buckets.entries()) {
+      if (now > entry.resetAt) buckets.delete(key);
+    }
+  }, Math.min(windowMs, 60_000));
+  cleanupTimer.unref?.();
+
+  return (req, res, next) => {
+    const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
+    const now = Date.now();
+    let entry = buckets.get(ip);
+    if (!entry || now > entry.resetAt) {
+      entry = { count: 0, resetAt: now + windowMs };
+      buckets.set(ip, entry);
+    }
+    entry.count += 1;
+    if (entry.count > max) {
+      const retrySec = Math.max(1, Math.ceil((entry.resetAt - now) / 1000));
+      res.setHeader('Retry-After', String(retrySec));
+      return res.status(429).json({ message: message || 'Terlalu banyak permintaan. Coba lagi beberapa saat lagi.' });
+    }
+    return next();
+  };
+}
+
+const authRateLimit = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Terlalu banyak percobaan autentikasi. Mohon tunggu beberapa menit.'
+});
+const publicWriteRateLimit = createRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  max: 30,
+  message: 'Terlalu banyak pengiriman dari IP Anda. Mohon tunggu sebentar.'
+});
+const webhookRateLimit = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 120,
+  message: 'Webhook rate limit exceeded.'
+});
+
+function isAllowedOrigin(origin, req) {
+  if (!origin) return true;
+  const normalizedOrigin = origin.replace(/\/+$/, '');
+  if (config.frontendOrigins.includes(normalizedOrigin)) return true;
+
+  // Same-origin requests (including seller custom domains & subdomains proxied by Nginx)
+  const reqHost = String(req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim().toLowerCase();
+  if (reqHost) {
+    try {
+      const originUrl = new URL(normalizedOrigin);
+      if (originUrl.host.toLowerCase() === reqHost && (!config.isProduction || originUrl.protocol === 'https:')) {
+        return true;
+      }
+    } catch { /* ignore malformed origin */ }
+  }
+
+  // Allow HTTPS subdomains of any configured frontend origin (e.g. *.asakisah.id)
+  try {
+    const originUrl = new URL(normalizedOrigin);
+    if (originUrl.protocol === 'https:') {
+      const originHost = originUrl.hostname.toLowerCase();
+      for (const allowed of config.frontendOrigins) {
+        try {
+          const allowedHost = new URL(allowed).hostname.toLowerCase().replace(/^www\./, '');
+          if (allowedHost && (originHost === allowedHost || originHost.endsWith(`.${allowedHost}`))) {
+            return true;
+          }
+        } catch { /* ignore */ }
+      }
+    }
+  } catch { /* ignore */ }
+
+  // Only allow localhost/null origins outside production
+  if (!config.isProduction && (origin === 'null' || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin))) {
+    return true;
+  }
+  return false;
+}
+
+app.use(cors((req, callback) => {
+  const origin = req.header('Origin');
+  if (isAllowedOrigin(origin, req)) {
+    return callback(null, { origin: true });
+  }
+  return callback(new Error('Origin is not allowed by CORS'));
 }));
-const defaultJsonParser = express.json({ limit: '6mb' });
+
+const defaultJsonParser = express.json({
+  limit: '6mb',
+  verify(req, _res, buf) {
+    if (req.originalUrl?.startsWith('/api/payments/webhook/')) {
+      req.rawBody = buf;
+    }
+  }
+});
 app.use((req, res, next) => {
   if (req.path === '/api/invitation-templates/import-bundle') return next();
   if (/^\/api\/master\/template-assets\/[^/]+\/upload$/i.test(req.path)) return next();
@@ -135,17 +259,29 @@ app.post('/api/utils/resolve-map-link', requireAuth, async (req, res) => {
     return res.status(400).json({ message: 'Gunakan tautan resmi Google Maps (google.com/maps atau maps.app.goo.gl).' });
   }
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    const response = await fetch(input, {
-      method: 'GET',
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; InvitationStudio/1.0)' }
-    });
-    clearTimeout(timer);
-    const finalUrl = response.url || input;
-    const info = extractMapInfoFromUrl(finalUrl);
+    let currentUrl = input;
+    for (let hop = 0; hop < 5; hop += 1) {
+      const hopParsed = new URL(currentUrl);
+      if (!['http:', 'https:'].includes(hopParsed.protocol) || !ALLOWED_MAP_HOSTS.has(hopParsed.hostname.toLowerCase())) {
+        return res.status(400).json({ message: 'Tautan redirect keluar dari domain resmi Google Maps.' });
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 5000);
+      const response = await fetch(currentUrl, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: controller.signal,
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; InvitationStudio/1.0)' }
+      });
+      clearTimeout(timer);
+      const locationHeader = response.headers.get('location');
+      if (response.status >= 300 && response.status < 400 && locationHeader) {
+        currentUrl = new URL(locationHeader, currentUrl).toString();
+        continue;
+      }
+      break;
+    }
+    const info = extractMapInfoFromUrl(currentUrl);
     info.openUrl = input;
     return res.json(info);
   } catch {
@@ -157,7 +293,7 @@ app.post('/api/utils/resolve-map-link', requireAuth, async (req, res) => {
 // =============================================================================
 // AUTHENTICATION
 // =============================================================================
-app.post('/api/auth/login', async (req, res, next) => {
+app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
@@ -203,6 +339,7 @@ app.get('/api/auth/me', requireAuth, async (req, res, next) => {
 
 app.post('/api/auth/logout', requireAuth, async (req, res, next) => {
   try {
+    await pool.query('UPDATE admins SET token_version = token_version + 1 WHERE id = $1', [req.admin.id]);
     await writeAuditLog(req.admin.sub, 'logout');
     res.status(204).end();
   } catch (error) {
@@ -222,15 +359,17 @@ app.post('/api/auth/change-password', requireAuth, async (req, res, next) => {
       return res.status(400).json({ message: 'Password saat ini tidak sesuai.' });
     }
     const nextHash = await bcrypt.hash(newPassword, 12);
-    await pool.query('UPDATE admins SET password_hash = $1 WHERE id = $2', [nextHash, req.admin.id]);
+    await pool.query('UPDATE admins SET password_hash = $1, token_version = token_version + 1 WHERE id = $2', [nextHash, req.admin.id]);
     await writeAuditLog(req.admin.id, 'password_changed');
-    res.json({ message: 'Password berhasil diperbarui.' });
+    const access = await getAdminAccess(req.admin.id);
+    const freshToken = createToken(access);
+    res.json({ message: 'Password berhasil diperbarui.', token: freshToken });
   } catch (error) {
     next(error);
   }
 });
 
-app.post('/api/auth/register-seller', async (req, res, next) => {
+app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
   const client = await pool.connect();
   try {
     const sellerName = String(req.body?.sellerName || '').trim().slice(0, 160);
@@ -324,13 +463,15 @@ function escapeHtmlAttr(value) {
 }
 
 function resolveFrontendBaseUrl(req) {
-  const queryOrigin = String(req.query?.app || '').trim();
+  const queryOrigin = String(req.query?.app || '').trim().replace(/\/+$/, '');
   if (queryOrigin && /^https?:\/\/[^/\s]+$/i.test(queryOrigin)) {
-    return queryOrigin.replace(/\/+$/, '');
+    const isAllowed = config.frontendOrigins.includes(queryOrigin)
+      || (!config.isProduction && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(queryOrigin));
+    if (isAllowed) return queryOrigin;
   }
   const configured = config.frontendOrigins[0];
   if (configured) return configured.replace(/\/+$/, '');
-  return `${req.protocol}://${req.hostname}:5500`;
+  return config.isProduction ? `${req.protocol}://${req.get('host')}` : `${req.protocol}://${req.hostname}:5500`;
 }
 
 async function handlePublicInvitationSharePage(req, res, next) {
@@ -415,7 +556,7 @@ async function handlePublicInvitationSharePage(req, res, next) {
     <p style="opacity:.82;margin:0 0 1.2rem">Membuka undangan digital Anda…</p>
     <a href="${escapeHtmlAttr(redirectHref)}" style="display:inline-block;padding:.75rem 1.25rem;border-radius:999px;background:linear-gradient(135deg,#f6dca0,#d4a24c);color:#1c1510;font-weight:700;text-decoration:none">Buka Undangan</a>
   </div>
-  <script>window.location.replace(${JSON.stringify(redirectHref)});</script>
+  <script>window.location.replace(${JSON.stringify(redirectHref).replace(/</g, '\\u003c')});</script>
 </body>
 </html>`);
   } catch (error) {
@@ -524,6 +665,8 @@ app.get('/api/public/invitations/:publicSlug/assets/:uploadId', async (req, res,
     const upload = rows[0];
     if (!upload) return res.status(404).json({ message: 'Aset tidak ditemukan.' });
     res.setHeader('Content-Type', upload.mime_type);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.send(upload.file_data);
   } catch (error) {
@@ -560,7 +703,7 @@ app.get('/api/public/invitations/:publicSlug/rsvps', async (req, res, next) => {
   }
 });
 
-app.post('/api/public/invitations/:publicSlug/rsvps', async (req, res, next) => {
+app.post('/api/public/invitations/:publicSlug/rsvps', publicWriteRateLimit, async (req, res, next) => {
   try {
     const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
     const guestName = String(req.body?.guestName || '').trim();
@@ -660,8 +803,11 @@ async function buildStorefrontPayload(seller) {
     : 5.0;
 
   const delta = Number(seller.self_edit_price_delta ?? 50000);
-  const paymentCfg = seller.payment_config || {};
+  const partnerPay = resolvePartnerQrisConfig(seller);
   const isMidtrans = config.paymentGateway === 'midtrans' && Boolean(config.midtransServerKey);
+  const partnerQrisReady = partnerPay.qris_mode === 'partner_gateway'
+    ? isConfiguredEndpoint(partnerPay.createEndpoint)
+    : partnerPay.qris_mode === 'partner_qris_static' && Boolean(partnerPay.staticPayload || partnerPay.qrisImageUrl);
 
   return {
     seller: {
@@ -678,12 +824,13 @@ async function buildStorefrontPayload(seller) {
       office_address: seller.office_address || '',
       logo_url: seller.logo_url || '',
       self_edit_price_delta: delta,
-      payment_config: {
-        bank_name: paymentCfg.bank_name || 'Bank BCA',
-        bank_account_no: paymentCfg.bank_account_no || 'Belum diatur (hubungi seller)',
-        bank_account_name: paymentCfg.bank_account_name || seller.seller_name,
-        qris_image_url: paymentCfg.qris_image_url || '',
-        payment_note: paymentCfg.payment_note || 'Transfer sesuai nominal persis termasuk 3 digit kode unik agar verifikasi lebih cepat.'
+      // SECURITY: QRIS & rekening pembayaran TIDAK PERNAH dikirim ke endpoint etalase publik.
+      // Instruksi pembayaran & QRIS hanya tersedia pada halaman pembayaran privat setelah checkout.
+      payment_capabilities: {
+        qris_available: true,
+        partner_qris_ready: partnerQrisReady,
+        partner_qris_mode: partnerPay.qris_mode,
+        bank_transfer_available: Boolean(partnerPay.bankAccountNo)
       },
       stats: {
         template_count: templatesRes.rows.length,
@@ -692,12 +839,9 @@ async function buildStorefrontPayload(seller) {
       }
     },
     payment_gateway: {
-      mode: isMidtrans ? 'midtrans' : 'direct_pro',
-      sandbox_instant_enabled: !isMidtrans || !config.midtransIsProduction,
-      midtrans_client_key: isMidtrans ? config.midtransClientKey : null,
-      midtrans_snap_url: isMidtrans
-        ? (config.midtransIsProduction ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js')
-        : null
+      mode: isMidtrans ? 'midtrans' : 'qris',
+      sandbox_instant_enabled: config.enablePaymentSimulation,
+      dedicated_payment_page: 'payment.html'
     },
     templates: templatesRes.rows.map((t) => {
       const managedPrice = Number(t.selling_price || 0);
@@ -745,7 +889,7 @@ app.get('/api/public/storefront/:identifier', async (req, res, next) => {
 });
 
 // Client Registration & Login Directly on Seller's Storefront
-app.post('/api/public/storefront/:identifier/auth/register', async (req, res, next) => {
+app.post('/api/public/storefront/:identifier/auth/register', authRateLimit, async (req, res, next) => {
   const connection = await pool.connect();
   try {
     const seller = await resolveActiveSeller(req, req.params.identifier);
@@ -785,7 +929,7 @@ app.post('/api/public/storefront/:identifier/auth/register', async (req, res, ne
   }
 });
 
-app.post('/api/public/storefront/:identifier/auth/login', async (req, res, next) => {
+app.post('/api/public/storefront/:identifier/auth/login', authRateLimit, async (req, res, next) => {
   try {
     const seller = await resolveActiveSeller(req, req.params.identifier);
     if (!seller) return res.status(404).json({ message: 'Etalase seller tidak ditemukan.' });
@@ -909,6 +1053,43 @@ async function fulfillPaidTransaction(connection, txRow) {
   };
 }
 
+function detectImageMagicMime(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 12) return null;
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return 'image/jpeg';
+  if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) return 'image/png';
+  if (buffer[0] === 0x47 && buffer[1] === 0x49 && buffer[2] === 0x46 && buffer[3] === 0x38) return 'image/gif';
+  if (buffer.subarray(0, 4).toString('ascii') === 'RIFF' && buffer.subarray(8, 12).toString('ascii') === 'WEBP') return 'image/webp';
+  return null;
+}
+
+function detectAudioMagicMime(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 12) return null;
+  const head4 = buffer.subarray(0, 4).toString('ascii');
+  if (head4 === 'RIFF' && buffer.subarray(8, 12).toString('ascii') === 'WAVE') return 'audio/wav';
+  if (head4 === 'OggS') return 'audio/ogg';
+  if (buffer.subarray(0, 3).toString('ascii') === 'ID3' || (buffer[0] === 0xff && (buffer[1] & 0xe0) === 0xe0)) return 'audio/mpeg';
+  if (buffer.subarray(4, 8).toString('ascii') === 'ftyp') return 'audio/mp4';
+  return null;
+}
+
+function buildPrivateClientPaymentInstructions(tx, sellerRow) {
+  const partnerCfg = resolvePartnerQrisConfig(sellerRow);
+  return {
+    qris_mode: partnerCfg.qris_mode,
+    qris_payload: tx.qris_payload || null,
+    qris_image_url: tx.qris_image_url || null,
+    gateway_checkout_url: tx.gateway_redirect_url || null,
+    partner_pending_setup: partnerCfg.qris_mode === 'pending_setup' && !tx.qris_payload && !tx.qris_image_url,
+    bank_name: partnerCfg.bankName || null,
+    bank_account_no: partnerCfg.bankAccountNo || null,
+    bank_account_name: partnerCfg.bankAccountName || sellerRow?.seller_name || null,
+    payment_note: partnerCfg.paymentNote || 'Selesaikan pembayaran QRIS sesuai nominal sebelum batas waktu berakhir.',
+    seller_name: sellerRow?.seller_name || 'Mitra Asakisah.id',
+    seller_domain: sellerRow?.seller_domain || '',
+    seller_whatsapp: sellerRow?.whatsapp_number || ''
+  };
+}
+
 app.post('/api/public/storefront/:identifier/checkout', requireAuth, async (req, res, next) => {
   try {
     const seller = await resolveActiveSeller(req, req.params.identifier);
@@ -946,62 +1127,51 @@ app.post('/api/public/storefront/:identifier/checkout', requireAuth, async (req,
       : Math.max(0, baseAmount + Number(seller.self_edit_price_delta ?? 50000));
     const tierAdjustment = packageTier === 'self_edit' ? (computedSelfEdit - baseAmount) : 0;
     const subtotal = Math.max(0, baseAmount + tierAdjustment);
-    const isMidtrans = config.paymentGateway === 'midtrans' && Boolean(config.midtransServerKey);
-    const uniqueCode = isMidtrans ? 0 : (111 + crypto.randomInt(788));
+    const partnerCfg = resolvePartnerQrisConfig(seller);
+    const isPartnerLiveGateway = partnerCfg.qris_mode === 'partner_gateway' && isConfiguredEndpoint(partnerCfg.createEndpoint);
+    const uniqueCode = isPartnerLiveGateway ? 0 : (111 + crypto.randomInt(788));
     const totalAmount = subtotal + uniqueCode;
     const orderRef = `PAY-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
-    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
 
-    let snapToken = null;
-    let redirectUrl = null;
-    let gatewayProvider = isMidtrans ? 'midtrans' : 'direct_pro';
-
-    if (isMidtrans) {
-      try {
-        const snapBase = config.midtransIsProduction
-          ? 'https://app.midtrans.com/snap/v1/transactions'
-          : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
-        const authHeader = `Basic ${Buffer.from(`${config.midtransServerKey}:`).toString('base64')}`;
-        const snapRes = await fetch(snapBase, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: authHeader },
-          body: JSON.stringify({
-            transaction_details: { order_id: orderRef, gross_amount: Math.round(totalAmount) },
-            item_details: [{ id: tpl.slug, price: Math.round(totalAmount), quantity: 1, name: `${tpl.name} (${packageTier === 'self_edit' ? 'Self-Edit' : 'Terima Beres'})`.slice(0, 50) }],
-            customer_details: { first_name: buyerName, email: req.admin.email, phone: buyerPhone }
-          })
-        });
-        const snapData = await snapRes.json().catch(() => ({}));
-        if (snapRes.ok && snapData.token) {
-          snapToken = snapData.token;
-          redirectUrl = snapData.redirect_url || null;
-        } else {
-          gatewayProvider = 'direct_pro';
-        }
-      } catch {
-        gatewayProvider = 'direct_pro';
-      }
-    }
+    const qrisCharge = await createPartnerQrisCharge(seller, {
+      orderRef,
+      amount: totalAmount,
+      currency: 'IDR',
+      description: `${tpl.name} (${packageTier === 'self_edit' ? 'Self-Edit' : 'Terima Beres'}) — ${coupleNames}`,
+      customerName: buyerName,
+      customerEmail: req.admin.email,
+      customerPhone: buyerPhone
+    });
 
     const { rows } = await pool.query(`
       INSERT INTO payment_transactions (
         order_ref, seller_id, client_admin_id, template_id, package_tier, couple_names,
         buyer_name, buyer_phone, event_date, notes, base_amount, tier_adjustment,
         unique_code, total_amount, payment_method, gateway_provider,
-        gateway_snap_token, gateway_redirect_url, expires_at
+        gateway_reference, gateway_redirect_url, qris_payload, qris_image_url,
+        gateway_raw_response, expires_at
       )
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::jsonb,$22)
       RETURNING *
     `, [
       orderRef, seller.admin_id, req.admin.id, tpl.id, packageTier, coupleNames,
       buyerName, buyerPhone, eventDate, notes, baseAmount, tierAdjustment,
-      uniqueCode, totalAmount, paymentMethod, gatewayProvider,
-      snapToken, redirectUrl, expiresAt
+      uniqueCode, totalAmount, paymentMethod, qrisCharge.provider,
+      qrisCharge.gatewayReference, qrisCharge.checkoutUrl, qrisCharge.qrisPayload, qrisCharge.qrisImageUrl,
+      JSON.stringify(qrisCharge.rawResponse || {}), qrisCharge.expiresAt
     ]);
 
     await writeAuditLog(req.admin.id, 'checkout_transaction_created', { orderRef, sellerId: seller.seller_id, packageTier, totalAmount });
+    const txOut = {
+      ...rows[0],
+      gateway_raw_response: undefined,
+      template_name: tpl.name,
+      template_slug: tpl.slug,
+      payment_instructions: buildPrivateClientPaymentInstructions(rows[0], seller)
+    };
     res.status(201).json({
-      transaction: { ...rows[0], template_name: tpl.name, template_slug: tpl.slug }
+      transaction: txOut,
+      paymentPageUrl: `payment.html?type=client_order&ref=${encodeURIComponent(orderRef)}`
     });
   } catch (error) { next(error); }
 });
@@ -1011,25 +1181,77 @@ app.get('/api/public/checkout/:orderRef', requireAuth, async (req, res, next) =>
     const orderRef = String(req.params.orderRef || '').trim().toUpperCase();
     const { rows } = await pool.query(`
       SELECT pt.*, t.name AS template_name, t.slug AS template_slug,
-        w.public_slug, COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit
+        w.public_slug, COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit,
+        s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.whatsapp_number,
+        COALESCE(s.payment_config, '{}'::jsonb) AS seller_payment_config
       FROM payment_transactions pt
       JOIN invitation_templates t ON t.id = pt.template_id
+      LEFT JOIN sellers s ON s.admin_id = pt.seller_id
       LEFT JOIN client_template_workspaces w ON w.client_id = pt.created_client_id
       WHERE pt.order_ref = $1 AND pt.client_admin_id = $2
     `, [orderRef, req.admin.id]);
-    if (!rows[0]) return res.status(404).json({ message: 'Transaksi tidak ditemukan.' });
-    res.json({ transaction: rows[0] });
+    const row = rows[0];
+    if (!row) return res.status(404).json({ message: 'Transaksi tidak ditemukan.' });
+
+    const sellerForGateway = {
+      seller_id: row.seller_code,
+      seller_name: row.seller_name,
+      seller_domain: row.seller_domain,
+      whatsapp_number: row.whatsapp_number,
+      payment_config: row.seller_payment_config
+    };
+
+    // Optional live gateway status poll for partner QRIS when pending
+    if (row.status === 'pending' && row.gateway_reference) {
+      const liveStatus = await checkPartnerQrisStatus(sellerForGateway, row.gateway_reference);
+      if (liveStatus?.status === 'paid' && (!liveStatus.paidAmount || liveStatus.paidAmount + 1 >= Number(row.total_amount))) {
+        const connection = await pool.connect();
+        try {
+          await connection.query('BEGIN');
+          const locked = await connection.query('SELECT * FROM payment_transactions WHERE id = $1 FOR UPDATE', [row.id]);
+          if (locked.rows[0] && locked.rows[0].status !== 'paid') {
+            const fulfilled = await fulfillPaidTransaction(connection, locked.rows[0]);
+            row.status = 'paid';
+            row.paid_at = new Date().toISOString();
+            row.created_client_id = fulfilled.client_id;
+            row.public_slug = fulfilled.public_slug;
+            row.allow_client_edit = fulfilled.allow_client_edit;
+          }
+          await connection.query('COMMIT');
+        } catch {
+          await connection.query('ROLLBACK').catch(() => {});
+        } finally {
+          connection.release();
+        }
+      }
+    }
+
+    const { seller_payment_config: _hiddenCfg, gateway_raw_response: _hiddenRaw, ...safeRow } = row;
+    res.json({
+      transaction: {
+        ...safeRow,
+        payment_instructions: buildPrivateClientPaymentInstructions(row, sellerForGateway)
+      }
+    });
   } catch (error) { next(error); }
 });
 
 app.post('/api/public/checkout/:orderRef/proof', requireAuth, async (req, res, next) => {
   try {
     const orderRef = String(req.params.orderRef || '').trim().toUpperCase();
-    const fileName = String(req.body?.fileName || 'bukti-transfer.jpg').trim().slice(0, 255);
+    const fileName = String(req.body?.fileName || 'bukti-transfer.jpg').trim().replace(/[\r\n\\/]/g, '_').slice(0, 255);
     const proofBase64 = String(req.body?.proofBase64 || '').trim();
-    if (!proofBase64 || proofBase64.length > 3_200_000) {
-      return res.status(400).json({ message: 'Upload gambar bukti transfer maksimal 2 MB.' });
+    const match = proofBase64.match(/^data:image\/(jpeg|jpg|png|webp|gif);base64,([A-Za-z0-9+/=\s]+)$/i);
+    if (!match || proofBase64.length > 3_200_000) {
+      return res.status(400).json({ message: 'Format bukti transfer harus gambar JPG, PNG, WebP, atau GIF maksimal 2 MB.' });
     }
+    const decoded = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+    const detectedMime = detectImageMagicMime(decoded);
+    if (!detectedMime || decoded.length > 2 * 1024 * 1024) {
+      return res.status(400).json({ message: 'File bukti transfer tidak valid atau bukan gambar asli (maks. 2 MB).' });
+    }
+    const normalizedProof = `data:${detectedMime};base64,${decoded.toString('base64')}`;
+
     const { rows } = await pool.query(`
       UPDATE payment_transactions
       SET payment_proof_base64 = $1, payment_proof_name = $2,
@@ -1037,15 +1259,16 @@ app.post('/api/public/checkout/:orderRef/proof', requireAuth, async (req, res, n
           updated_at = NOW()
       WHERE order_ref = $3 AND client_admin_id = $4 AND status IN ('pending', 'awaiting_verification')
       RETURNING id, order_ref, status, payment_proof_name
-    `, [proofBase64, fileName, orderRef, req.admin.id]);
+    `, [normalizedProof, fileName, orderRef, req.admin.id]);
     if (!rows[0]) return res.status(404).json({ message: 'Transaksi tidak ditemukan atau sudah diproses.' });
     res.json({ transaction: rows[0], message: 'Bukti transfer diterima! Seller akan segera memverifikasi pembayaran Anda.' });
   } catch (error) { next(error); }
 });
 
 app.post('/api/public/checkout/:orderRef/simulate-paid', requireAuth, async (req, res, next) => {
-  if (config.paymentGateway === 'midtrans' && config.midtransIsProduction) {
-    return res.status(403).json({ message: 'Simulasi pembayaran tidak tersedia di mode produksi Midtrans.' });
+  // SECURITY: Strictly disabled by default & NEVER allowed in production.
+  if (!config.enablePaymentSimulation) {
+    return res.status(403).json({ message: 'Simulasi pembayaran dinonaktifkan demi keamanan. Selesaikan pembayaran QRIS yang sah.' });
   }
   const connection = await pool.connect();
   try {
@@ -1073,7 +1296,395 @@ app.post('/api/public/checkout/:orderRef/simulate-paid', requireAuth, async (req
   }
 });
 
-app.post('/api/payments/webhook/midtrans', async (req, res, next) => {
+// =============================================================================
+// SELLER SUBSCRIPTION PAYMENT BY QRIS (SELLER -> ASAKISAH.ID)
+// =============================================================================
+async function fulfillSellerSubscriptionPayment(connection, subPaymentRow, gatewayRef = null) {
+  if (subPaymentRow.status === 'paid') {
+    const existingSeller = await connection.query('SELECT id, seller_id, seller_name, expiry_date, status, billing_cycle FROM sellers WHERE id = $1', [subPaymentRow.seller_row_id]);
+    return { payment: subPaymentRow, seller: existingSeller.rows[0] || null };
+  }
+
+  const intervalSql = subPaymentRow.plan_code === 'yearly' ? "INTERVAL '1 year'" : "INTERVAL '1 month'";
+  const sellerUpdate = await connection.query(`
+    UPDATE sellers
+    SET expiry_date = (GREATEST(COALESCE(expiry_date, CURRENT_DATE), CURRENT_DATE) + ${intervalSql})::date,
+        billing_cycle = $1,
+        billing_amount = $2,
+        status = 'active',
+        access_override = FALSE,
+        access_reactivated_at = NOW(),
+        updated_at = NOW()
+    WHERE id = $3
+    RETURNING id, seller_id, seller_name, seller_domain, expiry_date, status, billing_cycle, billing_amount
+  `, [subPaymentRow.plan_code, subPaymentRow.amount, subPaymentRow.seller_row_id]);
+
+  if (subPaymentRow.seller_invoice_id) {
+    await connection.query(
+      "UPDATE seller_invoices SET status = 'paid', paid_at = NOW() WHERE id = $1 AND status <> 'paid'",
+      [subPaymentRow.seller_invoice_id]
+    );
+  }
+
+  const paidPayment = await connection.query(`
+    UPDATE seller_subscription_payments
+    SET status = 'paid',
+        paid_at = NOW(),
+        gateway_reference = COALESCE($1, gateway_reference),
+        updated_at = NOW()
+    WHERE id = $2
+    RETURNING *
+  `, [gatewayRef || null, subPaymentRow.id]);
+
+  return { payment: paidPayment.rows[0], seller: sellerUpdate.rows[0] || null };
+}
+
+// Accessible even when seller is expired/locked so sellers can always pay QRIS renewal!
+app.get('/api/seller/subscription', requireAuth, async (req, res, next) => {
+  try {
+    const sellerRes = await pool.query(`
+      SELECT id, admin_id, seller_id, seller_name, seller_email, seller_domain,
+        expiry_date, billing_amount::float AS billing_amount, billing_cycle, billing_currency, status,
+        (expiry_date - CURRENT_DATE)::int AS days_remaining
+      FROM sellers
+      WHERE admin_id = $1
+    `, [req.admin.id]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Profil langganan seller tidak ditemukan.' });
+
+    const [paymentsRes, openInvoicesRes] = await Promise.all([
+      pool.query(`
+        SELECT id, payment_ref, plan_code, amount::float AS amount, currency, payment_method,
+          gateway_provider, status, expires_at, paid_at, created_at
+        FROM seller_subscription_payments
+        WHERE seller_row_id = $1
+        ORDER BY created_at DESC
+        LIMIT 20
+      `, [seller.id]),
+      pool.query(`
+        SELECT id, invoice_number, amount::float AS amount, currency, billing_cycle, due_date, status
+        FROM seller_invoices
+        WHERE seller_row_id = $1 AND status IN ('draft', 'sent', 'overdue')
+        ORDER BY issued_at DESC
+        LIMIT 5
+      `, [seller.id])
+    ]);
+
+    res.json({
+      seller,
+      plans: Object.values(SELLER_SUBSCRIPTION_PLANS),
+      qris_gateway_configured: isConfiguredEndpoint(config.qris.createEndpoint) || Boolean(config.qris.staticPayload),
+      open_invoices: openInvoicesRes.rows,
+      payments: paymentsRes.rows
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/seller/subscription/checkout-qris', requireAuth, async (req, res, next) => {
+  try {
+    const sellerRes = await pool.query('SELECT * FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Akun seller tidak ditemukan.' });
+    if (seller.status === 'suspended') {
+      return res.status(403).json({ message: 'Akun seller sedang ditangguhkan oleh administrator. Hubungi tim Asakisah.id.' });
+    }
+
+    const rawPlan = String(req.body?.planCode || seller.billing_cycle || 'monthly').trim().toLowerCase();
+    const plan = SELLER_SUBSCRIPTION_PLANS[rawPlan] || SELLER_SUBSCRIPTION_PLANS.monthly;
+    const invoiceId = req.body?.sellerInvoiceId ? Number(req.body.sellerInvoiceId) : null;
+
+    let linkedInvoice = null;
+    if (invoiceId !== null) {
+      if (!Number.isInteger(invoiceId)) return res.status(400).json({ message: 'ID invoice tidak valid.' });
+      const invRes = await pool.query(
+        "SELECT * FROM seller_invoices WHERE id = $1 AND seller_row_id = $2 AND status IN ('draft', 'sent', 'overdue')",
+        [invoiceId, seller.id]
+      );
+      linkedInvoice = invRes.rows[0] || null;
+      if (!linkedInvoice) return res.status(404).json({ message: 'Invoice langganan tidak ditemukan atau sudah lunas.' });
+    }
+
+    const planCode = linkedInvoice?.billing_cycle === 'yearly' ? 'yearly' : plan.code;
+    const amount = linkedInvoice ? Number(linkedInvoice.amount) : Number(plan.amount);
+    const paymentRef = `SUB-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+
+    const charge = await createPlatformQrisCharge({
+      orderRef: paymentRef,
+      amount,
+      currency: 'IDR',
+      description: linkedInvoice
+        ? `Pembayaran Invoice ${linkedInvoice.invoice_number} (${seller.seller_name})`
+        : `${SELLER_SUBSCRIPTION_PLANS[planCode].description} — ${seller.seller_name}`,
+      customerName: seller.seller_name,
+      customerEmail: seller.seller_email,
+      customerPhone: seller.whatsapp_number
+    });
+
+    const { rows } = await pool.query(`
+      INSERT INTO seller_subscription_payments (
+        payment_ref, seller_row_id, seller_admin_id, seller_invoice_id,
+        plan_code, amount, currency, payment_method, gateway_provider,
+        gateway_reference, qris_payload, qris_image_url, gateway_checkout_url,
+        gateway_raw_response, status, expires_at
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,'IDR','qris',$7,$8,$9,$10,$11,$12::jsonb,'pending',$13)
+      RETURNING *
+    `, [
+      paymentRef, seller.id, req.admin.id, linkedInvoice?.id || null,
+      planCode, amount, charge.provider, charge.gatewayReference,
+      charge.qrisPayload, charge.qrisImageUrl, charge.checkoutUrl,
+      JSON.stringify(charge.rawResponse || {}), charge.expiresAt
+    ]);
+
+    await writeAuditLog(req.admin.id, 'seller_subscription_qris_created', {
+      paymentRef, sellerId: seller.seller_id, planCode, amount, mode: charge.mode
+    });
+
+    const { gateway_raw_response: _hidden, ...safePayment } = rows[0];
+    res.status(201).json({
+      payment: {
+        ...safePayment,
+        plan_name: SELLER_SUBSCRIPTION_PLANS[planCode].name,
+        seller_name: seller.seller_name,
+        seller_domain: seller.seller_domain,
+        gateway_mode: charge.mode
+      },
+      paymentPageUrl: `payment.html?type=seller_subscription&ref=${encodeURIComponent(paymentRef)}`
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/subscription/payments/:paymentRef', requireAuth, async (req, res, next) => {
+  try {
+    const paymentRef = String(req.params.paymentRef || '').trim().toUpperCase();
+    const isMaster = req.admin.permissions?.includes('sellers.view');
+    const { rows } = await pool.query(`
+      SELECT p.*, s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.expiry_date AS current_expiry_date
+      FROM seller_subscription_payments p
+      JOIN sellers s ON s.id = p.seller_row_id
+      WHERE p.payment_ref = $1 AND ($2::boolean OR p.seller_admin_id = $3)
+    `, [paymentRef, Boolean(isMaster), req.admin.id]);
+    const row = rows[0];
+    if (!row) return res.status(404).json({ message: 'Transaksi langganan QRIS tidak ditemukan.' });
+
+    // Auto-expire if past expires_at
+    if (row.status === 'pending' && new Date(row.expires_at).getTime() < Date.now()) {
+      await pool.query("UPDATE seller_subscription_payments SET status = 'expired', updated_at = NOW() WHERE id = $1 AND status = 'pending'", [row.id]);
+      row.status = 'expired';
+    }
+
+    // Optional live gateway status poll while pending
+    if (row.status === 'pending' && row.gateway_reference) {
+      const liveStatus = await checkPlatformQrisStatus(row.gateway_reference);
+      if (liveStatus?.status === 'paid' && (!liveStatus.paidAmount || liveStatus.paidAmount + 1 >= Number(row.amount))) {
+        const connection = await pool.connect();
+        try {
+          await connection.query('BEGIN');
+          const locked = await connection.query('SELECT * FROM seller_subscription_payments WHERE id = $1 FOR UPDATE', [row.id]);
+          if (locked.rows[0] && locked.rows[0].status !== 'paid') {
+            const done = await fulfillSellerSubscriptionPayment(connection, locked.rows[0], row.gateway_reference);
+            row.status = 'paid';
+            row.paid_at = done.payment.paid_at;
+            if (done.seller?.expiry_date) row.current_expiry_date = done.seller.expiry_date;
+          }
+          await connection.query('COMMIT');
+        } catch {
+          await connection.query('ROLLBACK').catch(() => {});
+        } finally {
+          connection.release();
+        }
+      }
+    }
+
+    const { gateway_raw_response: _hidden, ...safeRow } = row;
+    res.json({
+      payment: {
+        ...safeRow,
+        plan_name: SELLER_SUBSCRIPTION_PLANS[row.plan_code]?.name || row.plan_code,
+        qris_gateway_configured: isConfiguredEndpoint(config.qris.createEndpoint) || Boolean(config.qris.staticPayload)
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/master/subscription-payments', requireAuth, requirePermission('sellers.view'), async (_req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT p.id, p.payment_ref, p.plan_code, p.amount::float AS amount, p.currency,
+        p.payment_method, p.gateway_provider, p.gateway_reference, p.status,
+        p.expires_at, p.paid_at, p.created_at,
+        s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.expiry_date
+      FROM seller_subscription_payments p
+      JOIN sellers s ON s.id = p.seller_row_id
+      ORDER BY (p.status = 'pending') DESC, p.created_at DESC
+      LIMIT 60
+    `);
+    res.json({
+      payments: rows,
+      qris_config_status: {
+        provider: config.qris.provider,
+        create_endpoint_configured: isConfiguredEndpoint(config.qris.createEndpoint),
+        status_endpoint_configured: isConfiguredEndpoint(config.qris.statusEndpoint),
+        webhook_secret_configured: Boolean(config.qris.webhookSecret),
+        static_fallback_configured: Boolean(config.qris.staticPayload)
+      }
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/master/subscription-payments/:id/confirm', requireAuth, requirePermission('seller_invoices.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID pembayaran tidak valid.' });
+    await connection.query('BEGIN');
+    const payRes = await connection.query('SELECT * FROM seller_subscription_payments WHERE id = $1 FOR UPDATE', [id]);
+    const payment = payRes.rows[0];
+    if (!payment) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Transaksi langganan tidak ditemukan.' }); }
+    if (payment.status === 'paid') { await connection.query('ROLLBACK'); return res.status(409).json({ message: 'Transaksi ini sudah berstatus lunas.' }); }
+    const result = await fulfillSellerSubscriptionPayment(connection, payment, `MANUAL-${req.admin.id}`);
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'master_confirmed_seller_qris_subscription', {
+      paymentRef: payment.payment_ref, sellerRowId: payment.seller_row_id, planCode: payment.plan_code, amount: payment.amount
+    });
+    res.json({
+      message: `Pembayaran QRIS ${payment.payment_ref} dikonfirmasi lunas! Masa aktif seller diperpanjang.`,
+      payment: result.payment,
+      seller: result.seller
+    });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+// =============================================================================
+// QRIS WEBHOOKS (PLATFORM SUBSCRIPTIONS + PER-PARTNER CLIENT ORDERS)
+// =============================================================================
+app.post('/api/payments/webhook/qris', webhookRateLimit, async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    if (!config.qris.webhookSecret) {
+      return res.status(503).json({ message: 'QRIS_WEBHOOK_SECRET belum dikonfigurasi di server.' });
+    }
+    const sigHeaderName = config.qris.webhookSignatureHeader || 'x-qris-signature';
+    const signature = req.headers[sigHeaderName] || req.headers['x-callback-signature'] || req.headers['x-signature'];
+    const rawBody = req.rawBody || Buffer.from(JSON.stringify(req.body || {}), 'utf8');
+    if (!verifyQrisWebhookSignature(rawBody, signature, config.qris.webhookSecret)) {
+      return res.status(403).json({ message: 'Invalid webhook signature.' });
+    }
+
+    const event = extractQrisWebhookEvent(req.body || {});
+    if (!event.orderRef) return res.status(400).json({ message: 'Missing order reference.' });
+
+    await connection.query('BEGIN');
+    // 1. Seller subscription payment (SUB-...)
+    if (event.orderRef.startsWith('SUB-')) {
+      const subRes = await connection.query(
+        'SELECT * FROM seller_subscription_payments WHERE payment_ref = $1 FOR UPDATE',
+        [event.orderRef]
+      );
+      const subPay = subRes.rows[0];
+      if (!subPay) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Subscription payment not found.' }); }
+
+      if (event.status === 'paid') {
+        if (event.amount > 0 && event.amount + 1 < Number(subPay.amount)) {
+          await connection.query('ROLLBACK');
+          return res.status(400).json({ message: 'Paid amount is lower than expected subscription amount.' });
+        }
+        await fulfillSellerSubscriptionPayment(connection, subPay, event.gatewayReference || null);
+      } else if (['expired', 'failed', 'cancelled'].includes(event.status) && subPay.status === 'pending') {
+        await connection.query(
+          'UPDATE seller_subscription_payments SET status = $1, updated_at = NOW() WHERE id = $2',
+          [event.status, subPay.id]
+        );
+      }
+      await connection.query('COMMIT');
+      return res.json({ received: true, scope: 'seller_subscription', status: event.status });
+    }
+
+    // 2. Client-to-seller order payment (PAY-...) routed through platform webhook
+    const txRes = await connection.query('SELECT * FROM payment_transactions WHERE order_ref = $1 FOR UPDATE', [event.orderRef]);
+    const tx = txRes.rows[0];
+    if (!tx) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Order not found.' }); }
+    if (event.status === 'paid') {
+      if (event.amount > 0 && event.amount + 1 < Number(tx.total_amount)) {
+        await connection.query('ROLLBACK');
+        return res.status(400).json({ message: 'Paid amount is lower than expected order total.' });
+      }
+      await fulfillPaidTransaction(connection, tx);
+    } else if (['expired', 'cancelled', 'failed'].includes(event.status) && tx.status === 'pending') {
+      await connection.query(
+        'UPDATE payment_transactions SET status = $1, updated_at = NOW() WHERE id = $2',
+        [event.status === 'expired' ? 'expired' : 'cancelled', tx.id]
+      );
+    }
+    await connection.query('COMMIT');
+    return res.json({ received: true, scope: 'client_order', status: event.status });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+// Dedicated per-partner QRIS webhook for Client -> Seller payments (setup bareng mitra)
+app.post('/api/payments/webhook/qris/partner/:sellerId', webhookRateLimit, async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const sellerCode = String(req.params.sellerId || '').trim().toUpperCase();
+    const sellerRes = await pool.query('SELECT id, admin_id, seller_id, payment_config FROM sellers WHERE UPPER(seller_id) = $1', [sellerCode]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Mitra seller tidak ditemukan.' });
+
+    const partnerCfg = resolvePartnerQrisConfig(seller);
+    if (!partnerCfg.webhookSecret) {
+      return res.status(503).json({ message: 'Webhook secret mitra belum dikonfigurasi.' });
+    }
+    const sigHeaderName = config.qris.webhookSignatureHeader || 'x-qris-signature';
+    const signature = req.headers[sigHeaderName] || req.headers['x-callback-signature'] || req.headers['x-signature'];
+    const rawBody = req.rawBody || Buffer.from(JSON.stringify(req.body || {}), 'utf8');
+    if (!verifyQrisWebhookSignature(rawBody, signature, partnerCfg.webhookSecret)) {
+      return res.status(403).json({ message: 'Invalid partner webhook signature.' });
+    }
+
+    const event = extractQrisWebhookEvent(req.body || {});
+    if (!event.orderRef) return res.status(400).json({ message: 'Missing order reference.' });
+
+    await connection.query('BEGIN');
+    const txRes = await connection.query(
+      'SELECT * FROM payment_transactions WHERE order_ref = $1 AND seller_id = $2 FOR UPDATE',
+      [event.orderRef, seller.admin_id]
+    );
+    const tx = txRes.rows[0];
+    if (!tx) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Order mitra tidak ditemukan.' }); }
+
+    if (event.status === 'paid') {
+      if (event.amount > 0 && event.amount + 1 < Number(tx.total_amount)) {
+        await connection.query('ROLLBACK');
+        return res.status(400).json({ message: 'Paid amount is lower than expected order total.' });
+      }
+      await fulfillPaidTransaction(connection, tx);
+    } else if (['expired', 'cancelled', 'failed'].includes(event.status) && tx.status === 'pending') {
+      await connection.query(
+        'UPDATE payment_transactions SET status = $1, updated_at = NOW() WHERE id = $2',
+        [event.status === 'expired' ? 'expired' : 'cancelled', tx.id]
+      );
+    }
+    await connection.query('COMMIT');
+    return res.json({ received: true, partner: seller.seller_id, status: event.status });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.post('/api/payments/webhook/midtrans', webhookRateLimit, async (req, res, next) => {
   const connection = await pool.connect();
   try {
     if (!config.midtransServerKey) return res.status(503).json({ message: 'Midtrans belum dikonfigurasi.' });
@@ -1082,18 +1693,43 @@ app.post('/api/payments/webhook/midtrans', async (req, res, next) => {
     const grossAmount = String(req.body?.gross_amount || '');
     const signatureKey = String(req.body?.signature_key || '');
     const expected = crypto.createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${config.midtransServerKey}`).digest('hex');
-    if (!signatureKey || signatureKey !== expected) {
+    if (!constantTimeEqualHex(signatureKey, expected)) {
       return res.status(403).json({ message: 'Invalid signature.' });
     }
     const txStatus = String(req.body?.transaction_status || '');
     const fraudStatus = String(req.body?.fraud_status || 'accept');
     const isSettled = txStatus === 'settlement' || (txStatus === 'capture' && fraudStatus === 'accept');
+    const numericGross = Number(grossAmount);
 
     await connection.query('BEGIN');
+    if (orderId.startsWith('SUB-')) {
+      const subRes = await connection.query('SELECT * FROM seller_subscription_payments WHERE payment_ref = $1 FOR UPDATE', [orderId]);
+      const subPay = subRes.rows[0];
+      if (!subPay) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Subscription order not found.' }); }
+      if (isSettled) {
+        if (!Number.isFinite(numericGross) || Math.abs(numericGross - Number(subPay.amount)) > 1) {
+          await connection.query('ROLLBACK');
+          return res.status(400).json({ message: 'Gross amount mismatch.' });
+        }
+        await fulfillSellerSubscriptionPayment(connection, subPay, String(req.body?.transaction_id || orderId));
+      } else if (['cancel', 'deny', 'expire'].includes(txStatus)) {
+        await connection.query(
+          'UPDATE seller_subscription_payments SET status = $1, updated_at = NOW() WHERE id = $2',
+          [txStatus === 'expire' ? 'expired' : 'cancelled', subPay.id]
+        );
+      }
+      await connection.query('COMMIT');
+      return res.json({ received: true });
+    }
+
     const txRes = await connection.query('SELECT * FROM payment_transactions WHERE order_ref = $1 FOR UPDATE', [orderId]);
     const tx = txRes.rows[0];
     if (!tx) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Order not found.' }); }
     if (isSettled) {
+      if (!Number.isFinite(numericGross) || Math.abs(numericGross - Number(tx.total_amount)) > 1) {
+        await connection.query('ROLLBACK');
+        return res.status(400).json({ message: 'Gross amount mismatch.' });
+      }
       await fulfillPaidTransaction(connection, tx);
     } else if (['cancel', 'deny', 'expire'].includes(txStatus)) {
       await connection.query(
@@ -1111,7 +1747,7 @@ app.post('/api/payments/webhook/midtrans', async (req, res, next) => {
   }
 });
 
-app.post('/api/public/storefront/:identifier/orders', async (req, res, next) => {
+app.post('/api/public/storefront/:identifier/orders', publicWriteRateLimit, async (req, res, next) => {
   try {
     const identifier = String(req.params.identifier || '').trim().toLowerCase();
     const templateId = Number(req.body?.templateId);
@@ -1484,7 +2120,7 @@ app.get('/api/public/catalog', async (req, res, next) => {
   }
 });
 
-app.post('/api/public/seller-leads', async (req, res, next) => {
+app.post('/api/public/seller-leads', publicWriteRateLimit, async (req, res, next) => {
   try {
     const fullName = String(req.body?.fullName || '').trim().slice(0, 160);
     const businessName = String(req.body?.businessName || '').trim().slice(0, 180);
@@ -1641,6 +2277,7 @@ app.post('/api/master/seller-leads/:id/convert', requireAuth, requirePermission(
 app.delete('/api/master/seller-leads/:id', requireAuth, requirePermission('sellers.manage'), async (req, res, next) => {
   try {
     const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID lead tidak valid.' });
     const { rows } = await pool.query('DELETE FROM seller_leads WHERE id = $1 RETURNING id', [id]);
     if (!rows[0]) return res.status(404).json({ message: 'Lead tidak ditemukan.' });
     res.status(204).end();
@@ -2077,6 +2714,8 @@ app.get('/api/client-portal/orders/:clientId/uploads/:uploadId/download', requir
     if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
     const filename = rows[0].original_name.replace(/[\r\n"]/g, '_');
     res.setHeader('Content-Type', rows[0].mime_type);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
     res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
     res.send(rows[0].file_data);
   } catch (error) { next(error); }
@@ -2210,7 +2849,7 @@ app.patch('/api/client-topups/:id', requireAuth, requireActiveSeller, requirePer
 // =============================================================================
 // MASTER OVERVIEW & FINANCE
 // =============================================================================
-app.get('/api/dashboard/overview', requireAuth, requirePermission('dashboard.view'), async (_req, res, next) => {
+app.get('/api/dashboard/overview', requireAuth, requirePermission('users.view'), async (_req, res, next) => {
   try {
     const [adminCount, activity, recentAdmins, platformStats] = await Promise.all([
       pool.query('SELECT COUNT(*)::int AS count FROM admins'),
@@ -2637,8 +3276,14 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requirePermissi
       `, [req.admin.id])
     ]);
     const delta = Number(sellerRow.rows[0]?.self_edit_price_delta ?? 50000);
+    const storefrontOut = sellerRow.rows[0]
+      ? {
+          ...sellerRow.rows[0],
+          payment_config: sanitizePartnerPaymentConfigForDashboard(sellerRow.rows[0].payment_config)
+        }
+      : null;
     res.json({
-      storefront: sellerRow.rows[0] || null,
+      storefront: storefrontOut,
       templates: templates.rows.map((t) => {
         const sellingPrice = Number(t.selling_price || 0);
         const selfEditPrice = t.custom_self_edit_price !== null && t.custom_self_edit_price !== undefined
@@ -2694,6 +3339,12 @@ app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, req
 
 app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
   try {
+    const existingRes = await pool.query('SELECT payment_config FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    if (!existingRes.rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+    const prevPay = existingRes.rows[0].payment_config && typeof existingRes.rows[0].payment_config === 'object'
+      ? existingRes.rows[0].payment_config
+      : {};
+
     const whatsappNumber = String(req.body?.whatsappNumber || '').replace(/\D/g, '').slice(0, 25);
     const normalizedWa = whatsappNumber.startsWith('0') ? `62${whatsappNumber.slice(1)}` : whatsappNumber;
     const brandTagline = String(req.body?.brandTagline || '').trim().slice(0, 240);
@@ -2703,16 +3354,56 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
     const aboutText = String(req.body?.aboutText || '').trim().slice(0, 1200);
     const instagramHandle = String(req.body?.instagramHandle || '').trim().replace(/^@+/, '').slice(0, 80);
     const officeAddress = String(req.body?.officeAddress || '').trim().slice(0, 240);
-    const logoUrl = String(req.body?.logoUrl || '').trim().slice(0, 600);
+    const rawLogoUrl = String(req.body?.logoUrl || '').trim().slice(0, 600);
+    if (rawLogoUrl && !isValidExternalHttpsUrl(rawLogoUrl)) {
+      return res.status(400).json({ message: 'URL logo studio harus menggunakan protokol HTTPS publik yang valid.' });
+    }
     const parsedDelta = Number(req.body?.selfEditPriceDelta ?? 50000);
     const selfEditPriceDelta = Number.isFinite(parsedDelta) ? Math.max(-500000, Math.min(5000000, parsedDelta)) : 50000;
+
     const rawPay = req.body?.paymentConfig && typeof req.body.paymentConfig === 'object' ? req.body.paymentConfig : {};
+    const qrisMode = ['pending_setup', 'partner_gateway', 'partner_qris_static'].includes(rawPay.qris_mode)
+      ? rawPay.qris_mode
+      : (prevPay.qris_mode || 'pending_setup');
+    const qrisProvider = String(rawPay.qris_provider ?? prevPay.qris_provider ?? 'custom_qris').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'custom_qris';
+    const qrisCreateEndpoint = String(rawPay.qris_create_endpoint ?? prevPay.qris_create_endpoint ?? '').trim().slice(0, 500);
+    const qrisStatusEndpoint = String(rawPay.qris_status_endpoint ?? prevPay.qris_status_endpoint ?? '').trim().slice(0, 500);
+    const qrisImageUrl = String(rawPay.qris_image_url ?? prevPay.qris_image_url ?? '').trim().slice(0, 600);
+    if (qrisCreateEndpoint && !isValidExternalHttpsUrl(qrisCreateEndpoint)) {
+      return res.status(400).json({ message: 'Endpoint QRIS Create harus berupa URL HTTPS publik yang valid.' });
+    }
+    if (qrisStatusEndpoint && !isValidExternalHttpsUrl(qrisStatusEndpoint.replace(/\{reference\}/gi, 'test'))) {
+      return res.status(400).json({ message: 'Endpoint QRIS Status harus berupa URL HTTPS publik yang valid.' });
+    }
+    if (qrisImageUrl && !isValidExternalHttpsUrl(qrisImageUrl)) {
+      return res.status(400).json({ message: 'URL gambar QRIS harus berupa URL HTTPS publik yang valid.' });
+    }
+
+    const qrisAuthScheme = ['bearer', 'x-api-key', 'basic'].includes(String(rawPay.qris_auth_scheme || '').toLowerCase())
+      ? String(rawPay.qris_auth_scheme).toLowerCase()
+      : (prevPay.qris_auth_scheme || 'bearer');
+    const nextApiKey = String(rawPay.qris_api_key || '').trim();
+    const nextWebhookSecret = String(rawPay.qris_webhook_secret || '').trim();
+    const nextStaticPayload = String(rawPay.qris_static_payload || '').trim();
+    if (nextStaticPayload && !nextStaticPayload.startsWith('000201')) {
+      return res.status(400).json({ message: 'String EMVCo QRIS statis harus dimulai dengan "000201".' });
+    }
+
     const paymentConfig = {
-      bank_name: String(rawPay.bank_name || '').trim().slice(0, 80),
-      bank_account_no: String(rawPay.bank_account_no || '').trim().slice(0, 60),
-      bank_account_name: String(rawPay.bank_account_name || '').trim().slice(0, 120),
-      qris_image_url: String(rawPay.qris_image_url || '').trim().slice(0, 600),
-      payment_note: String(rawPay.payment_note || '').trim().slice(0, 300)
+      qris_mode: qrisMode,
+      qris_provider: qrisProvider,
+      qris_create_endpoint: qrisCreateEndpoint,
+      qris_status_endpoint: qrisStatusEndpoint,
+      qris_merchant_id: String(rawPay.qris_merchant_id ?? prevPay.qris_merchant_id ?? '').trim().slice(0, 120),
+      qris_auth_scheme: qrisAuthScheme,
+      qris_api_key: nextApiKey ? nextApiKey.slice(0, 400) : (prevPay.qris_api_key || ''),
+      qris_webhook_secret: nextWebhookSecret ? nextWebhookSecret.slice(0, 400) : (prevPay.qris_webhook_secret || ''),
+      qris_static_payload: nextStaticPayload ? nextStaticPayload.slice(0, 1200) : (prevPay.qris_static_payload || ''),
+      qris_image_url: qrisImageUrl,
+      bank_name: String(rawPay.bank_name ?? prevPay.bank_name ?? '').trim().slice(0, 80),
+      bank_account_no: String(rawPay.bank_account_no ?? prevPay.bank_account_no ?? '').trim().slice(0, 60),
+      bank_account_name: String(rawPay.bank_account_name ?? prevPay.bank_account_name ?? '').trim().slice(0, 120),
+      payment_note: String(rawPay.payment_note ?? prevPay.payment_note ?? '').trim().slice(0, 300)
     };
 
     const { rows } = await pool.query(`
@@ -2727,11 +3418,16 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
     `, [
       normalizedWa || null, brandTagline || null, brandColor, accentColor,
       heroTitle || null, aboutText || null, instagramHandle || null, officeAddress || null,
-      logoUrl || null, selfEditPriceDelta, JSON.stringify(paymentConfig), req.admin.id
+      rawLogoUrl || null, selfEditPriceDelta, JSON.stringify(paymentConfig), req.admin.id
     ]);
     if (!rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
-    await writeAuditLog(req.admin.id, 'seller_storefront_updated');
-    res.json({ storefront: rows[0] });
+    await writeAuditLog(req.admin.id, 'seller_storefront_updated', { qrisMode });
+    res.json({
+      storefront: {
+        ...rows[0],
+        payment_config: sanitizePartnerPaymentConfigForDashboard(rows[0].payment_config)
+      }
+    });
   } catch (error) { next(error); }
 });
 
@@ -2758,6 +3454,7 @@ app.get('/api/seller/checkout-transactions', requireAuth, requireActiveSeller, r
 app.get('/api/seller/checkout-transactions/:id/proof', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
   try {
     const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID transaksi tidak valid.' });
     const { rows } = await pool.query(
       'SELECT payment_proof_base64, payment_proof_name FROM payment_transactions WHERE id = $1 AND seller_id = $2',
       [id, req.admin.id]
@@ -2794,6 +3491,7 @@ app.post('/api/seller/checkout-transactions/:id/confirm', requireAuth, requireAc
 app.post('/api/seller/checkout-transactions/:id/cancel', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
   try {
     const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID transaksi tidak valid.' });
     const { rows } = await pool.query(
       "UPDATE payment_transactions SET status = 'cancelled', updated_at = NOW() WHERE id = $1 AND seller_id = $2 AND status IN ('pending', 'awaiting_verification') RETURNING id, order_ref",
       [id, req.admin.id]
@@ -3383,6 +4081,13 @@ function parseWorkspaceUpload(input) {
   if (!Number.isInteger(clientId) || !workspaceUploadMimeTypes[fileType]?.has(mimeType) || !originalName || originalName.length > 255 || !validBase64) return null;
   const fileData = Buffer.from(base64, 'base64');
   if (!fileData.length || fileData.length > 3 * 1024 * 1024) return null;
+  if (fileType === 'image') {
+    const detected = detectImageMagicMime(fileData);
+    if (!detected) return null;
+    return { clientId, fileType, originalName, mimeType: detected, fileData };
+  }
+  const detectedAudio = detectAudioMagicMime(fileData);
+  if (!detectedAudio) return null;
   return { clientId, fileType, originalName, mimeType, fileData };
 }
 
@@ -3431,6 +4136,8 @@ app.get('/api/workspace-uploads/:id/download', requireAuth, requireActiveSeller,
     if (!upload) return res.status(404).json({ message: 'File tidak ditemukan di workspace Anda.' });
     const filename = upload.original_name.replace(/[\r\n"]/g, '_');
     res.setHeader('Content-Type', upload.mime_type);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
     res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
     res.send(upload.file_data);
   } catch (error) { next(error); }
@@ -3735,6 +4442,7 @@ app.post('/api/seller-invoices/:id/confirm-payment', requireAuth, requirePermiss
 app.get('/api/seller-invoices/:id/pdf', requireAuth, requirePermission('seller_invoices.manage'), async (req, res, next) => {
   try {
     const invoiceId = Number(req.params.id);
+    if (!Number.isInteger(invoiceId)) return res.status(400).json({ message: 'Invalid invoice id.' });
     const result = await pool.query(`
       SELECT i.*, s.seller_id, s.seller_name, s.seller_email, s.seller_domain
       FROM seller_invoices i JOIN sellers s ON s.id = i.seller_row_id WHERE i.id = $1
@@ -4224,8 +4932,15 @@ app.patch('/api/users/:id', requireAuth, requirePermission('users.manage'), asyn
     }
     await client.query('BEGIN');
     if (displayName !== null) await client.query('UPDATE admins SET display_name = $1 WHERE id = $2', [displayName, userId]);
-    if (isActive !== null) await client.query('UPDATE admins SET is_active = $1 WHERE id = $2', [isActive, userId]);
-    if (password !== null && password) await client.query('UPDATE admins SET password_hash = $1 WHERE id = $2', [await bcrypt.hash(password, 12), userId]);
+    if (isActive !== null) {
+      await client.query(
+        'UPDATE admins SET is_active = $1, token_version = CASE WHEN $1 = FALSE THEN token_version + 1 ELSE token_version END WHERE id = $2',
+        [isActive, userId]
+      );
+    }
+    if (password !== null && password) {
+      await client.query('UPDATE admins SET password_hash = $1, token_version = token_version + 1 WHERE id = $2', [await bcrypt.hash(password, 12), userId]);
+    }
     if (roleId !== null) {
       await client.query('DELETE FROM admin_roles WHERE admin_id = $1', [userId]);
       await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [userId, selectedRole.id]);

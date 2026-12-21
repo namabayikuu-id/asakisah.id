@@ -738,8 +738,7 @@
           <input type="file" id="pg-proof-file" accept="image/*" style="font-size:.8rem" />
           <p id="pg-proof-status" class="msg-ok"></p>
         </div>
-        <button type="button" id="pg-midtrans-btn" class="btn btn-primary btn-block hidden">Buka Payment Gateway Midtrans →</button>
-        <button type="button" id="pg-simulate-btn" class="btn btn-accent btn-block">Simulasikan Pembayaran Lunas (Mode Uji Coba)</button>
+        <button type="button" id="pg-midtrans-btn" class="btn btn-primary btn-block hidden">Buka Halaman Pembayaran →</button>
         <button type="button" id="pg-check-status" class="btn btn-outline btn-block">Cek Status Pembayaran</button>
       </div>
 
@@ -777,7 +776,10 @@
     (() => {
       const params = new URLSearchParams(location.search);
       const explicitSeller = (params.get('seller') || '').trim();
-      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : `${location.protocol}//${location.hostname}:4000`;
+      const isLocalHost = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      const apiOrigin = isLocalHost
+        ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`
+        : location.origin;
       const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
       const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
 
@@ -801,6 +803,10 @@
       function storefrontApiBase() {
         const id = app.seller?.seller_domain || explicitSeller || 'auto';
         return `${apiOrigin}/api/public/storefront/${encodeURIComponent(id)}`;
+      }
+
+      function goToPrivatePaymentPage(orderRef) {
+        location.href = `payment.html?type=client_order&ref=${encodeURIComponent(orderRef)}`;
       }
 
       async function apiFetch(url, options = {}) {
@@ -844,7 +850,8 @@
         document.title = `${s.seller_name} · Studio Undangan Digital`;
 
         const initials = (s.seller_name || 'S').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-        $('#nav-logo').innerHTML = s.logo_url ? `<img src="${esc(s.logo_url)}" alt="${esc(s.seller_name)}" />` : esc(initials);
+        const safeLogo = /^https?:\/\//i.test(String(s.logo_url || '')) ? s.logo_url : '';
+        $('#nav-logo').innerHTML = safeLogo ? `<img src="${esc(safeLogo)}" alt="${esc(s.seller_name)}" />` : esc(initials);
         $('#nav-brand-name').textContent = s.seller_name;
         $('#hero-domain').textContent = s.seller_domain;
         $('#hero-title').textContent = s.hero_title;
@@ -1004,71 +1011,12 @@
         $('#co-buyer-name').value = app.user.display_name || app.user.name || '';
         $('#co-error').textContent = '';
         $('#co-title').textContent = `Checkout · ${tpl.name}`;
-        $('#co-sub').textContent = `Pembeli: ${app.user.email}`;
+        $('#co-sub').textContent = `Pembeli: ${app.user.email} · Setelah lanjut, Anda diarahkan ke halaman pembayaran QRIS privat.`;
         $('#co-step-form').classList.remove('hidden');
         $('#co-step-pay').classList.add('hidden');
         $('#co-step-done').classList.add('hidden');
         updateCheckoutSummary();
         $('#checkout-modal').classList.remove('hidden');
-      }
-
-      function showPaymentScreen(tx) {
-        app.activeTx = tx;
-        $('#co-step-form').classList.add('hidden');
-        $('#co-step-pay').classList.remove('hidden');
-        $('#co-step-done').classList.add('hidden');
-        $('#pg-order-ref').textContent = `${tx.order_ref} · ${tx.payment_method.toUpperCase()}`;
-        $('#pg-total-amount').textContent = money(tx.total_amount);
-        $('#pg-proof-status').textContent = tx.status === 'awaiting_verification' ? 'Bukti transfer sudah diterima — menunggu verifikasi seller.' : '';
-
-        const payCfg = app.seller.payment_config || {};
-        const qrisWrap = $('#pg-qris-wrap');
-        if (tx.payment_method === 'qris' || tx.payment_method === 'ewallet') {
-          const qrSrc = payCfg.qris_image_url
-            || `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(`${tx.order_ref}|IDR|${tx.total_amount}|${app.seller.seller_name}`)}`;
-          qrisWrap.innerHTML = `<img src="${esc(qrSrc)}" alt="QRIS Pembayaran" />`;
-          qrisWrap.classList.remove('hidden');
-        } else {
-          qrisWrap.classList.add('hidden');
-        }
-
-        $('#pg-bank-info').innerHTML = `
-          <div><strong>${esc(payCfg.bank_name || 'Bank Transfer')}</strong> · a.n. ${esc(payCfg.bank_account_name || app.seller.seller_name)}</div>
-          <div style="font:700 1.05rem 'DM Mono',monospace;letter-spacing:.08em;color:#fff">${esc(payCfg.bank_account_no || 'Hubungi Seller via WA')}</div>
-          ${tx.unique_code ? `<small style="color:#cbd5e1">Termasuk kode unik <strong>+${tx.unique_code}</strong> untuk verifikasi otomatis</small>` : ''}
-        `;
-
-        $('#pg-midtrans-btn').classList.toggle('hidden', !(tx.gateway_snap_token || tx.gateway_redirect_url));
-        $('#pg-simulate-btn').classList.toggle('hidden', !app.gateway?.sandbox_instant_enabled);
-
-        clearInterval(app.countdownTimer);
-        const tick = () => {
-          const diff = Math.max(0, new Date(tx.expires_at).getTime() - Date.now());
-          const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
-          const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-          const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-          $('#pg-countdown').textContent = diff > 0 ? `Batas pembayaran: ${h}:${m}:${s}` : 'Transaksi kedaluwarsa';
-        };
-        tick();
-        app.countdownTimer = setInterval(tick, 1000);
-      }
-
-      function showPaidSuccess(fulfillment) {
-        clearInterval(app.countdownTimer);
-        $('#co-step-form').classList.add('hidden');
-        $('#co-step-pay').classList.add('hidden');
-        $('#co-step-done').classList.remove('hidden');
-        const allowEdit = Boolean(fulfillment?.allow_client_edit);
-        $('#co-done-desc').textContent = allowEdit
-          ? 'Paket Bebas Edit Sendiri Anda langsung aktif! Anda bisa langsung mengubah desain di Design Studio atau mengelola tamu di Client Portal.'
-          : 'Paket Terima Beres Anda aktif! Tim kami mulai menyiapkan desain, sementara Anda sudah bisa mengisi daftar tamu & personalisasi pesan di Client Portal.';
-        const studioBtn = $('#co-open-studio');
-        if (allowEdit && fulfillment?.template_slug && fulfillment?.client_id) {
-          studioBtn.href = `templates/${encodeURIComponent(fulfillment.template_slug)}/index.html?edit=1&clientId=${fulfillment.client_id}&portal=client`;
-          studioBtn.classList.remove('hidden');
-        } else {
-          studioBtn.classList.add('hidden');
-        }
       }
 
       async function openMyOrdersModal() {
@@ -1092,7 +1040,7 @@
                 </div>
                 <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
                   <span class="status-pill ${cls}">${label}</span>
-                  ${o.status === 'pending' || o.status === 'awaiting_verification' ? `<button type="button" class="btn btn-primary btn-sm" data-resume-tx="${esc(o.order_ref)}">Bayar</button>` : ''}
+                  ${o.status === 'pending' || o.status === 'awaiting_verification' ? `<button type="button" class="btn btn-primary btn-sm" data-resume-tx="${esc(o.order_ref)}">Bayar QRIS →</button>` : ''}
                   ${editHref ? `<a class="btn btn-accent btn-sm" href="${editHref}">Edit Desain</a>` : ''}
                 </div>
               </div>
@@ -1222,7 +1170,12 @@
               paymentMethod: app.selectedMethod
             })
           });
-          showPaymentScreen(data.transaction);
+          // Direct buyer to dedicated private QRIS payment page (never shown publicly!)
+          if (data.paymentPageUrl) {
+            location.href = data.paymentPageUrl;
+          } else {
+            goToPrivatePaymentPage(data.transaction.order_ref);
+          }
         } catch (err) {
           $('#co-error').textContent = err.message;
         } finally {
@@ -1230,89 +1183,10 @@
         }
       });
 
-      $('#pg-copy-amount').addEventListener('click', async () => {
-        if (!app.activeTx) return;
-        await navigator.clipboard.writeText(String(Math.round(app.activeTx.total_amount))).catch(() => {});
-        $('#pg-proof-status').textContent = `Nominal ${money(app.activeTx.total_amount)} disalin!`;
-      });
-
-      $('#pg-copy-account').addEventListener('click', async () => {
-        const acc = app.seller?.payment_config?.bank_account_no || '';
-        await navigator.clipboard.writeText(acc).catch(() => {});
-        $('#pg-proof-status').textContent = `Nomor rekening ${acc} disalin!`;
-      });
-
-      $('#pg-proof-file').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
-        if (!file || !app.activeTx) return;
-        if (file.size > 2 * 1024 * 1024) return alert('Ukuran gambar maksimal 2 MB.');
-        try {
-          const base64 = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result));
-            reader.onerror = () => reject(new Error('Gagal membaca file.'));
-            reader.readAsDataURL(file);
-          });
-          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(app.activeTx.order_ref)}/proof`, {
-            method: 'POST',
-            body: JSON.stringify({ fileName: file.name, proofBase64: base64 })
-          });
-          $('#pg-proof-status').textContent = res.message;
-        } catch (err) {
-          alert(err.message);
-        }
-      });
-
-      $('#pg-midtrans-btn').addEventListener('click', () => {
-        if (app.activeTx?.gateway_redirect_url) {
-          window.open(app.activeTx.gateway_redirect_url, '_blank', 'noopener');
-        }
-      });
-
-      $('#pg-simulate-btn').addEventListener('click', async () => {
-        if (!app.activeTx) return;
-        $('#pg-simulate-btn').disabled = true;
-        try {
-          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(app.activeTx.order_ref)}/simulate-paid`, { method: 'POST' });
-          showPaidSuccess(res.fulfillment);
-        } catch (err) {
-          alert(err.message);
-        } finally {
-          $('#pg-simulate-btn').disabled = false;
-        }
-      });
-
-      $('#pg-check-status').addEventListener('click', async () => {
-        if (!app.activeTx) return;
-        try {
-          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(app.activeTx.order_ref)}`);
-          if (res.transaction.status === 'paid') {
-            showPaidSuccess({
-              client_id: res.transaction.created_client_id,
-              template_slug: res.transaction.template_slug,
-              allow_client_edit: res.transaction.allow_client_edit
-            });
-          } else {
-            $('#pg-proof-status').textContent = res.transaction.status === 'awaiting_verification'
-              ? 'Status: Menunggu verifikasi pembayaran oleh seller.'
-              : 'Status: Masih menunggu pembayaran.';
-          }
-        } catch (err) {
-          alert(err.message);
-        }
-      });
-
-      $('#my-orders-list').addEventListener('click', async (e) => {
+      $('#my-orders-list').addEventListener('click', (e) => {
         const ref = e.target.dataset.resumeTx;
         if (!ref) return;
-        try {
-          const res = await apiFetch(`${apiOrigin}/api/public/checkout/${encodeURIComponent(ref)}`);
-          $('#orders-modal').classList.add('hidden');
-          $('#co-title').textContent = `Pembayaran · ${res.transaction.template_name}`;
-          $('#co-sub').textContent = `Paket: ${res.transaction.package_tier === 'self_edit' ? 'Bebas Edit Sendiri' : 'Terima Beres'}`;
-          $('#checkout-modal').classList.remove('hidden');
-          showPaymentScreen(res.transaction);
-        } catch (err) { alert(err.message); }
+        goToPrivatePaymentPage(ref);
       });
 
       async function boot() {

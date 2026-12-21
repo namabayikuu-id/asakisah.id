@@ -4,24 +4,35 @@ import { expireDueSellers, getAdminAccess, getSellerWorkspaceStatus } from './db
 
 export function createToken(admin) {
   return jwt.sign(
-    { sub: admin.id, email: admin.email, name: admin.display_name },
+    {
+      sub: admin.id,
+      email: admin.email,
+      name: admin.display_name,
+      tv: Number(admin.token_version || 1)
+    },
     config.jwtSecret,
-    { expiresIn: '8h' }
+    { expiresIn: '8h', algorithm: 'HS256' }
   );
 }
 
 export async function requireAuth(req, res, next) {
   const token = req.headers.authorization?.startsWith('Bearer ')
-    ? req.headers.authorization.slice(7)
+    ? req.headers.authorization.slice(7).trim()
     : null;
 
   if (!token) return res.status(401).json({ message: 'Authentication required.' });
 
   try {
-    const claims = jwt.verify(token, config.jwtSecret);
+    const claims = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'] });
     await expireDueSellers();
     const admin = await getAdminAccess(claims.sub);
     if (!admin || !admin.is_active) return res.status(401).json({ message: 'Your account is no longer active.' });
+    // Revoke tokens issued prior to logout, password change, or admin disable
+    const currentTv = Number(admin.token_version || 1);
+    const tokenTv = claims.tv === undefined ? 1 : Number(claims.tv);
+    if (tokenTv !== currentTv) {
+      return res.status(401).json({ message: 'Your session has been revoked. Please sign in again.' });
+    }
     req.admin = { ...claims, ...admin };
     req.sellerWorkspace = await getSellerWorkspaceStatus(admin.id);
     return next();
@@ -35,7 +46,7 @@ export function requireActiveSeller(req, res, next) {
   const seller = req.sellerWorkspace;
   const expiry = seller.expiry_date || 'masa aktif';
   return res.status(423).json({
-    message: `Akses seller dinonaktifkan. Masa aktif berakhir pada ${expiry}; selesaikan pembayaran untuk mengaktifkan kembali layanan.`,
+    message: `Akses seller dinonaktifkan. Masa aktif berakhir pada ${expiry}; selesaikan pembayaran langganan via QRIS untuk mengaktifkan kembali layanan.`,
     seller
   });
 }
@@ -48,4 +59,3 @@ export function requirePermission(permission) {
     return next();
   };
 }
-
