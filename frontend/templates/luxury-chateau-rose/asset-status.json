@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-21T04:02:32.934Z",
+  "assets": {
+    "groom.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/groom.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Luxury Chateau Rose\" (Istana klasik Prancis dengan taman mawar lembut dan aksen emas muda), palette #5c3641 with #f2d3cf gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "bride.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/bride.jpg",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Luxury Chateau Rose\" (Istana klasik Prancis dengan taman mawar lembut dan aksen emas muda), palette #5c3641 with #f2d3cf gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-1.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-1.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Luxury Chateau Rose\" (Istana klasik Prancis dengan taman mawar lembut dan aksen emas muda), couple standing gracefully in an ornate heritage venue with palette #5c3641 and #f2d3cf, cinematic warm lighting, NO text, NO watermark.",
+      "reason": null
+    },
+    "gallery-2.jpg": {
+      "status": "pack_reused",
+      "source_fallback": "floral-modern-luxury/gallery-2.jpg",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Luxury Chateau Rose\" featuring authentic Istana klasik Prancis dengan taman mawar lembut dan aksen emas muda, decor details in #5c3641 and #f2d3cf tones, warm romantic ambiance, NO text, NO watermark.",
+      "reason": null
+    },
+    "hero-bg.jpg": {
+      "status": "placeholder",
+      "source_fallback": "frontend/templates/sunda-priangan/assets/hero-bg.jpg",
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Luxury Chateau Rose\" (Luxury Indonesian heritage theme). Featuring authentic Istana klasik Prancis dengan taman mawar lembut dan aksen emas muda, rich color harmony of #5c3641 and warm #f2d3cf gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
+      "reason": "nano_banana_rate_limit"
+    }
+  }
+}

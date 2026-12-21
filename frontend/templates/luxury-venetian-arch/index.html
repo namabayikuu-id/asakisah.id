@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f2822" />
+  <meta name="description" content="Undangan pernikahan Luxury Venetian Arch bernuansa merah mahoni Venesia (#4f2822) dengan lengkungan istana tepi kanal, lentera senja keemasan (#e8c380), dan tipografi Cormorant Garamond romantis." />
+  <title>Luxury Venetian Arch · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-29" />
+</head>
+<body class="lva-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="lva-particles" class="lva-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lva-cover" class="lva-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lva-hangings" aria-hidden="true">
+      <div class="lva-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="74" stroke="#e8c380" stroke-width="1.3"/>
+      <path d="M36 74 Q44 64 52 74" stroke="#e8c380" stroke-width="1.2"/>
+      <path d="M26 96 Q44 72 62 96 L58 148 Q44 162 30 148 Z" fill="rgba(232,195,128,0.18)" stroke="#e8c380" stroke-width="1.35"/>
+      <path d="M33 102 Q44 86 55 102 L52 142 Q44 152 36 142 Z" fill="rgba(255,220,148,0.28)" stroke="#f3d79e" stroke-width="0.9"/>
+      <ellipse cx="44" cy="122" rx="6" ry="12" fill="rgba(255,244,210,0.62)"/>
+      <circle cx="44" cy="120" r="3" fill="#fff8e0"/>
+      <line x1="44" y1="158" x2="44" y2="188" stroke="#e8c380" stroke-width="1.25"/>
+      <circle cx="44" cy="192" r="3.2" fill="#e8c380"/>
+    </svg></div>
+      <div class="lva-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="74" stroke="#e8c380" stroke-width="1.3"/>
+      <path d="M36 74 Q44 64 52 74" stroke="#e8c380" stroke-width="1.2"/>
+      <path d="M26 96 Q44 72 62 96 L58 148 Q44 162 30 148 Z" fill="rgba(232,195,128,0.18)" stroke="#e8c380" stroke-width="1.35"/>
+      <path d="M33 102 Q44 86 55 102 L52 142 Q44 152 36 142 Z" fill="rgba(255,220,148,0.28)" stroke="#f3d79e" stroke-width="0.9"/>
+      <ellipse cx="44" cy="122" rx="6" ry="12" fill="rgba(255,244,210,0.62)"/>
+      <circle cx="44" cy="120" r="3" fill="#fff8e0"/>
+      <line x1="44" y1="158" x2="44" y2="188" stroke="#e8c380" stroke-width="1.25"/>
+      <circle cx="44" cy="192" r="3.2" fill="#e8c380"/>
+    </svg></div>
+    </div>
+    <div class="lva-cover-card">
+      <div class="lva-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="25" stroke="#e8c380" stroke-width="1.4"/>
+      <path d="M20 46 L20 30 Q20 18 32 14 Q44 18 44 30 L44 46 Z" stroke="#fdf0d5" stroke-width="1.35" fill="rgba(232,195,128,0.16)"/>
+      <path d="M25 46 L25 32 Q25 23 32 20 Q39 23 39 32 L39 46" stroke="#e8c380" stroke-width="1"/>
+      <circle cx="32" cy="28" r="2.6" fill="#fdf0d5"/>
+      <line x1="16" y1="46" x2="48" y2="46" stroke="#e8c380" stroke-width="1.3"/>
+    </svg></div>
+      <p class="lva-cover-sub">Palazzo Venezia · Golden Twilight</p>
+      <p class="lva-cover-kicker">Venetian Archway · Canal Lanterns · Warm Amber</p>
+      <h2 class="lva-cover-names">Darius &amp; Bianca</h2>
+      <p class="lva-cover-date">Minggu, 10 Februari 2030 · Nusa Dua, Bali</p>
+      <div class="lva-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lva-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lva-section lva-hero">
+      <div class="lva-hangings" aria-hidden="true">
+        <div class="lva-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="74" stroke="#e8c380" stroke-width="1.3"/>
+      <path d="M36 74 Q44 64 52 74" stroke="#e8c380" stroke-width="1.2"/>
+      <path d="M26 96 Q44 72 62 96 L58 148 Q44 162 30 148 Z" fill="rgba(232,195,128,0.18)" stroke="#e8c380" stroke-width="1.35"/>
+      <path d="M33 102 Q44 86 55 102 L52 142 Q44 152 36 142 Z" fill="rgba(255,220,148,0.28)" stroke="#f3d79e" stroke-width="0.9"/>
+      <ellipse cx="44" cy="122" rx="6" ry="12" fill="rgba(255,244,210,0.62)"/>
+      <circle cx="44" cy="120" r="3" fill="#fff8e0"/>
+      <line x1="44" y1="158" x2="44" y2="188" stroke="#e8c380" stroke-width="1.25"/>
+      <circle cx="44" cy="192" r="3.2" fill="#e8c380"/>
+    </svg></div>
+        <div class="lva-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="74" stroke="#e8c380" stroke-width="1.3"/>
+      <path d="M36 74 Q44 64 52 74" stroke="#e8c380" stroke-width="1.2"/>
+      <path d="M26 96 Q44 72 62 96 L58 148 Q44 162 30 148 Z" fill="rgba(232,195,128,0.18)" stroke="#e8c380" stroke-width="1.35"/>
+      <path d="M33 102 Q44 86 55 102 L52 142 Q44 152 36 142 Z" fill="rgba(255,220,148,0.28)" stroke="#f3d79e" stroke-width="0.9"/>
+      <ellipse cx="44" cy="122" rx="6" ry="12" fill="rgba(255,244,210,0.62)"/>
+      <circle cx="44" cy="120" r="3" fill="#fff8e0"/>
+      <line x1="44" y1="158" x2="44" y2="188" stroke="#e8c380" stroke-width="1.25"/>
+      <circle cx="44" cy="192" r="3.2" fill="#e8c380"/>
+    </svg></div>
+      </div>
+      <div class="lva-inner lva-hero-panel">
+        <div class="lva-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="30" x2="88" y2="30" stroke="#e8c380" stroke-width="1.15"/>
+      <line x1="152" y1="30" x2="228" y2="30" stroke="#e8c380" stroke-width="1.15"/>
+      <path d="M88 30 Q104 6 120 16 Q136 6 152 30" stroke="#f3d79e" stroke-width="1.3" fill="rgba(232,195,128,0.12)"/>
+      <path d="M104 30 Q120 10 136 30" stroke="#fdf0d5" stroke-width="1.15" fill="rgba(232,195,128,0.22)"/>
+      <circle cx="120" cy="22" r="2.8" fill="#fdf0d5"/>
+      <circle cx="88" cy="30" r="2.2" fill="#e8c380"/>
+      <circle cx="152" cy="30" r="2.2" fill="#e8c380"/>
+    </svg></div>
+        <div class="lva-hero-crest editable">Istana Venesia · Lampu Senja Keemasan</div>
+        <p class="lva-hero-eyebrow editable">The Venetian Wedding Celebration</p>
+        <h1 class="editable">Darius &amp; Bianca</h1>
+        <p class="lva-hero-intro editable">Terinspirasi keanggunan lengkungan istana Venesia di tepi kanal saat senja, kami mengundang Bapak/Ibu/Saudara/i untuk turut merayakan penyatuan kasih kami di Nusa Dua, Bali.</p>
+        <p class="lva-hero-greet" id="lva-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lva-hero-date editable">Minggu, 10 Februari 2030 · Nusa Dua, Bali</div>
+
+        <div class="lva-countdown" data-countdown-date="2030-02-10T17:30:00+08:00" aria-label="Hitung mundur hari bahagia Darius &amp; Bianca">
+          <div class="lva-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lva-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lva-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lva-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lva-section is-alt">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-card lva-quote-box">
+          <p class="lva-quote-motif editable">Romansa Senja · Kasih Tak Berujung</p>
+          <p class="lva-quote-extra editable">Untaian Doa</p>
+          <p class="lva-quote-text editable">“Seperti cahaya lentera emas yang memantul tenang di permukaan air saat senja, semoga cinta kami selalu meneduhkan dan menerangi setiap langkah bersama.”</p>
+          <p class="lva-quote-source editable">Darius &amp; Bianca · Bali 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lva-section">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Darius &amp; Bianca</h2>
+          <p class="editable">Dengan syukur yang mendalam dan menghormati restu kedua orang tua tercinta, kami mengundang Anda merayakan hari istimewa ini.</p>
+        </div>
+
+        <div class="lva-couple-grid">
+          <article class="lva-card lva-profile">
+            <div class="lva-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Venetian Arch" loading="lazy" decoding="async" />
+            </div>
+            <p class="lva-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Darius Mahendra, M.Arch.</h3>
+            <p class="editable">Putra pertama dari Bpk. Suryo Mahendra &amp; Ibu Ratna Kusuma</p>
+            <p class="lva-profile-origin editable">Pondok Indah · Jakarta Selatan</p>
+          </article>
+
+          <article class="lva-card lva-profile">
+            <div class="lva-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Venetian Arch" loading="lazy" decoding="async" />
+            </div>
+            <p class="lva-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Bianca Gunawan, S.Sn.</h3>
+            <p class="editable">Putri kedua dari Bpk. Stefanus Gunawan &amp; Ibu Veronika Lim</p>
+            <p class="lva-profile-origin editable">Kemang · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lva-section is-alt">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Rangkaian Acara · Nusa Dua</p>
+          <h2 class="editable">Pemberkatan &amp; Jamuan Senja</h2>
+          <p class="editable">Dress code: Formal Evening — Burgundy gelap, terracotta hangat, atau champagne keemasan.</p>
+        </div>
+
+        <div class="lva-events-grid">
+          <article class="lva-card lva-event-card">
+            <span class="lva-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Pemberkatan Pernikahan</h3>
+            <p class="lva-event-date editable">Minggu, 10 Februari 2030</p>
+            <p class="editable">15.00 – 16.30 WITA</p>
+            <p class="editable lva-muted">Sunset Loggia Chapel · Nusa Dua</p>
+          </article>
+          <article class="lva-card lva-event-card">
+            <span class="lva-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Canal Aperitivo</h3>
+            <p class="lva-event-date editable">Minggu, 10 Februari 2030</p>
+            <p class="editable">17.00 – 18.15 WITA</p>
+            <p class="editable lva-muted">Waterfront Terrace</p>
+          </article>
+          <article class="lva-card lva-event-card">
+            <span class="lva-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Venetian Gala Dinner</h3>
+            <p class="lva-event-date editable">Minggu, 10 Februari 2030</p>
+            <p class="editable">18.30 – 22.00 WITA</p>
+            <p class="editable lva-muted">Palazzo Courtyard · Nusa Dua</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lva-section">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Lokasi Acara · Nusa Dua Bali</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">The Arch Palazzo Courtyard · Nusa Dua</p>
+        </div>
+
+        <div class="lva-card lva-map-card">
+          <div class="lva-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Venetian Arch"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.8035,115.2286&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lva-map-address editable">Kawasan ITDC Lot S-5, Benoa, Kec. Kuta Selatan, Kab. Badung, Bali 80363</p>
+          <a
+            class="lva-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.8035,115.2286"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lva-section is-alt">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Jejak Cerita · Senja &amp; Kanal</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Setiap lengkungan jalan mempertemukan dua kisah yang akhirnya menyatu dalam satu janji.</p>
+        </div>
+
+        <div class="lva-timeline">
+          <article class="lva-card lva-story-item">
+            <div class="lva-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Bertemu di Bienal Desain</h3>
+              <p class="editable">Berawal dari diskusi panjang tentang arsitektur klasik Eropa di sebuah forum seni di Jakarta.</p>
+            </div>
+          </article>
+          <article class="lva-card lva-story-item">
+            <div class="lva-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Janji di Tepi Senja</h3>
+              <p class="editable">Makan malam intim bermandikan cahaya lilin saat Darius meminang Bianca di Uluwatu.</p>
+            </div>
+          </article>
+          <article class="lva-card lva-story-item">
+            <div class="lva-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Perayaan Venetian Arch</h3>
+              <p class="editable">Menyatukan kedua keluarga besar dalam malam penuh kehangatan di tepi samudra Nusa Dua.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lva-section">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Nuansa Senja Venesia</h2>
+          <p class="editable">Kumpulan potret penuh rasa syukur yang mengantar kami menuju altar suci.</p>
+        </div>
+
+        <div class="lva-gallery-grid">
+          <div class="lva-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Venetian Arch 1" loading="lazy" decoding="async" /></div>
+          <div class="lva-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Venetian Arch 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lva-section is-alt">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lva-gift-grid">
+          <article class="lva-gift-card">
+            <div class="lva-gift-seal" aria-hidden="true"><span>DM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7610 2284 9103</code>
+            <p class="editable lva-muted">a.n. Darius Mahendra</p>
+            <button type="button" class="lva-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lva-gift-card">
+            <div class="lva-gift-seal" aria-hidden="true"><span>BG</span></div>
+            <h3 class="editable">Bank BNI Emerald</h3>
+            <code class="editable" data-copy-target>0841 9920 331</code>
+            <p class="editable lva-muted">a.n. Bianca Gunawan</p>
+            <button type="button" class="lva-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lva-section">
+      <div class="lva-inner lva-reveal">
+        <div class="lva-heading">
+          <p class="lva-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lva-card lva-rsvp-wrap">
+          <div class="lva-rsvp-summary" id="lva-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lva-rsvp-form" class="lva-rsvp-form" novalidate>
+            <div class="lva-field">
+              <label for="lva-guest-input">Nama Lengkap</label>
+              <input id="lva-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lva-field-row">
+              <div class="lva-field">
+                <label for="lva-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lva-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lva-field">
+                <label for="lva-count-input">Jumlah Tamu</label>
+                <input id="lva-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lva-field">
+              <label for="lva-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lva-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Darius &amp; Bianca..." required></textarea>
+            </div>
+            <button type="submit" class="lva-btn-primary lva-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lva-rsvp-list" class="lva-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lva-section lva-footer is-alt">
+      <div class="lva-inner lva-reveal">
+        <p class="lva-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lva-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lva-btn-primary"
+          href="https://wa.me/6281294203319?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Darius%20%26%20Bianca."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lva-footer-names editable">Darius &amp; Bianca</strong>
+        <p class="lva-footer-families editable">Keluarga Bpk. Suryo Mahendra &amp; Keluarga Bpk. Stefanus Gunawan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lva-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Senja Venesia">
+    <span class="lva-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lva-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lva-lightbox" class="lva-lightbox">
+    <button type="button" id="lva-lightbox-close" class="lva-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lva-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lva-toast" class="lva-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-29"></script>
+  <script src="editor.js?v=20261221-29"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

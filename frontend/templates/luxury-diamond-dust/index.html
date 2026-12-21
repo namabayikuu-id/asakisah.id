@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d222e" />
+  <meta name="description" content="Undangan pernikahan Luxury Diamond Dust bernuansa biru malam celestial (#1d222e) dengan taburan kilau berlian platinum (#e3e8f2), garis arsitektural tipis, dan tipografi modern mewah Cinzel." />
+  <title>Luxury Diamond Dust · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-29" />
+</head>
+<body class="ldd-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="ldd-particles" class="ldd-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ldd-cover" class="ldd-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ldd-hangings" aria-hidden="true">
+      <div class="ldd-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e3e8f2" stroke-width="1"/>
+      <line x1="28" y1="0" x2="28" y2="128" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <line x1="60" y1="0" x2="60" y2="118" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <polygon points="44,96 58,118 44,152 30,118" fill="rgba(227,232,242,0.22)" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="30,118 44,124 58,118" stroke="#e3e8f2" stroke-width="0.95"/>
+      <line x1="44" y1="96" x2="44" y2="152" stroke="#e3e8f2" stroke-width="0.8" opacity="0.72"/>
+      <polygon points="28,128 34,140 28,154 22,140" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <polygon points="60,118 66,130 60,144 54,130" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <circle cx="44" cy="176" r="2.2" fill="#ffffff"/>
+      <circle cx="28" cy="164" r="1.6" fill="#e3e8f2"/>
+      <circle cx="60" cy="154" r="1.6" fill="#e3e8f2"/>
+    </svg></div>
+      <div class="ldd-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e3e8f2" stroke-width="1"/>
+      <line x1="28" y1="0" x2="28" y2="128" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <line x1="60" y1="0" x2="60" y2="118" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <polygon points="44,96 58,118 44,152 30,118" fill="rgba(227,232,242,0.22)" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="30,118 44,124 58,118" stroke="#e3e8f2" stroke-width="0.95"/>
+      <line x1="44" y1="96" x2="44" y2="152" stroke="#e3e8f2" stroke-width="0.8" opacity="0.72"/>
+      <polygon points="28,128 34,140 28,154 22,140" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <polygon points="60,118 66,130 60,144 54,130" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <circle cx="44" cy="176" r="2.2" fill="#ffffff"/>
+      <circle cx="28" cy="164" r="1.6" fill="#e3e8f2"/>
+      <circle cx="60" cy="154" r="1.6" fill="#e3e8f2"/>
+    </svg></div>
+    </div>
+    <div class="ldd-cover-card">
+      <div class="ldd-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#e3e8f2" stroke-width="1.25"/>
+      <polygon points="22,22 42,22 48,30 32,48 16,30" fill="rgba(227,232,242,0.18)" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+      <line x1="16" y1="30" x2="48" y2="30" stroke="#e3e8f2" stroke-width="1"/>
+      <polyline points="22,22 27,30 32,22 37,30 42,22" stroke="#e3e8f2" stroke-width="0.95"/>
+      <line x1="27" y1="30" x2="32" y2="48" stroke="#e3e8f2" stroke-width="0.85" opacity="0.72"/>
+      <line x1="37" y1="30" x2="32" y2="48" stroke="#e3e8f2" stroke-width="0.85" opacity="0.72"/>
+    </svg></div>
+      <p class="ldd-cover-sub">Celestial Platinum Evening</p>
+      <p class="ldd-cover-kicker">Diamond Dust · Midnight Sky · Modern Luxury</p>
+      <h2 class="ldd-cover-names">Vincent &amp; Serena</h2>
+      <p class="ldd-cover-date">Sabtu, 18 Mei 2030 · Tunjungan, Surabaya</p>
+      <div class="ldd-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ldd-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ldd-section ldd-hero">
+      <div class="ldd-hangings" aria-hidden="true">
+        <div class="ldd-hanging"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e3e8f2" stroke-width="1"/>
+      <line x1="28" y1="0" x2="28" y2="128" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <line x1="60" y1="0" x2="60" y2="118" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <polygon points="44,96 58,118 44,152 30,118" fill="rgba(227,232,242,0.22)" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="30,118 44,124 58,118" stroke="#e3e8f2" stroke-width="0.95"/>
+      <line x1="44" y1="96" x2="44" y2="152" stroke="#e3e8f2" stroke-width="0.8" opacity="0.72"/>
+      <polygon points="28,128 34,140 28,154 22,140" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <polygon points="60,118 66,130 60,144 54,130" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <circle cx="44" cy="176" r="2.2" fill="#ffffff"/>
+      <circle cx="28" cy="164" r="1.6" fill="#e3e8f2"/>
+      <circle cx="60" cy="154" r="1.6" fill="#e3e8f2"/>
+    </svg></div>
+        <div class="ldd-hanging is-right"><svg viewBox="0 0 88 206" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="96" stroke="#e3e8f2" stroke-width="1"/>
+      <line x1="28" y1="0" x2="28" y2="128" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <line x1="60" y1="0" x2="60" y2="118" stroke="#e3e8f2" stroke-width="0.75" opacity="0.62"/>
+      <polygon points="44,96 58,118 44,152 30,118" fill="rgba(227,232,242,0.22)" stroke="#ffffff" stroke-width="1.2"/>
+      <polyline points="30,118 44,124 58,118" stroke="#e3e8f2" stroke-width="0.95"/>
+      <line x1="44" y1="96" x2="44" y2="152" stroke="#e3e8f2" stroke-width="0.8" opacity="0.72"/>
+      <polygon points="28,128 34,140 28,154 22,140" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <polygon points="60,118 66,130 60,144 54,130" fill="rgba(255,255,255,0.18)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <circle cx="44" cy="176" r="2.2" fill="#ffffff"/>
+      <circle cx="28" cy="164" r="1.6" fill="#e3e8f2"/>
+      <circle cx="60" cy="154" r="1.6" fill="#e3e8f2"/>
+    </svg></div>
+      </div>
+      <div class="ldd-inner ldd-hero-panel">
+        <div class="ldd-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="23" x2="90" y2="23" stroke="#e3e8f2" stroke-width="1"/>
+      <line x1="150" y1="23" x2="224" y2="23" stroke="#e3e8f2" stroke-width="1"/>
+      <polygon points="102,23 111,16 120,23 111,30" fill="rgba(227,232,242,0.16)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <polygon points="120,23 129,16 138,23 129,30" fill="rgba(227,232,242,0.16)" stroke="#e3e8f2" stroke-width="0.9"/>
+      <polygon points="120,8 130,23 120,38 110,23" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.15"/>
+      <circle cx="90" cy="23" r="1.8" fill="#ffffff"/>
+      <circle cx="150" cy="23" r="1.8" fill="#ffffff"/>
+    </svg></div>
+        <div class="ldd-hero-crest editable">Kilau Berlian · Langit Malam Biru Gelap</div>
+        <p class="ldd-hero-eyebrow editable">An Evening Under Diamond Skies</p>
+        <h1 class="editable">Vincent &amp; Serena</h1>
+        <p class="ldd-hero-intro editable">Di bawah gemerlap kilau berlian dan langit malam Kota Surabaya, kami mengundang Bapak/Ibu/Saudara/i untuk merayakan malam penyatuan suci kami di The Diamond Sky Ballroom.</p>
+        <p class="ldd-hero-greet" id="ldd-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ldd-hero-date editable">Sabtu, 18 Mei 2030 · Tunjungan, Surabaya</div>
+
+        <div class="ldd-countdown" data-countdown-date="2030-05-18T18:30:00+07:00" aria-label="Hitung mundur hari bahagia Vincent &amp; Serena">
+          <div class="ldd-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ldd-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ldd-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ldd-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ldd-section is-alt">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-card ldd-quote-box">
+          <p class="ldd-quote-motif editable">Kemurnian Berlian · Cahaya Malam</p>
+          <p class="ldd-quote-extra editable">Untaian Doa</p>
+          <p class="ldd-quote-text editable">“Bagaikan berlian yang ditempa waktu agar bersinar jernih selamanya, semoga rumah tangga kami selalu kuat, setia, dan memantulkan terang kasih di setiap musim.”</p>
+          <p class="ldd-quote-source editable">Vincent &amp; Serena · Surabaya 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="ldd-section">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Vincent &amp; Serena</h2>
+          <p class="editable">Dengan syukur dan hormat kepada restu kedua keluarga tercinta, kami mengundang kehadiran dan doa restu Anda.</p>
+        </div>
+
+        <div class="ldd-couple-grid">
+          <article class="ldd-card ldd-profile">
+            <div class="ldd-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Diamond Dust" loading="lazy" decoding="async" />
+            </div>
+            <p class="ldd-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Vincent Chandra, M.Eng.</h3>
+            <p class="editable">Putra pertama dari Bpk. Edwin Chandra &amp; Ibu Sylvia Halim</p>
+            <p class="ldd-profile-origin editable">Ciputra World · Surabaya</p>
+          </article>
+
+          <article class="ldd-card ldd-profile">
+            <div class="ldd-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Diamond Dust" loading="lazy" decoding="async" />
+            </div>
+            <p class="ldd-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Serena Tanuwijaya, S.Kom.</h3>
+            <p class="editable">Putri kedua dari Bpk. Budi Tanuwijaya &amp; Ibu Ratih Pranoto</p>
+            <p class="ldd-profile-origin editable">Pakuwon Indah · Surabaya</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ldd-section is-alt">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Rangkaian Acara · Sky Ballroom</p>
+          <h2 class="editable">Pemberkatan &amp; Starlight Gala</h2>
+          <p class="editable">Dress code: Modern Black Tie — Midnight navy, hitam klasik, platinum silver, atau abu mutiara.</p>
+        </div>
+
+        <div class="ldd-events-grid">
+          <article class="ldd-card ldd-event-card">
+            <span class="ldd-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Holy Matrimony</h3>
+            <p class="ldd-event-date editable">Sabtu, 18 Mei 2030</p>
+            <p class="editable">15.00 – 16.30 WIB</p>
+            <p class="editable ldd-muted">Sky Chapel · Lantai 21</p>
+          </article>
+          <article class="ldd-card ldd-event-card">
+            <span class="ldd-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Platinum Cocktail</h3>
+            <p class="ldd-event-date editable">Sabtu, 18 Mei 2030</p>
+            <p class="editable">17.30 – 18.30 WIB</p>
+            <p class="editable ldd-muted">Celestial Foyer</p>
+          </article>
+          <article class="ldd-card ldd-event-card">
+            <span class="ldd-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Starlight Reception</h3>
+            <p class="ldd-event-date editable">Sabtu, 18 Mei 2030</p>
+            <p class="editable">18.30 – 22.00 WIB</p>
+            <p class="editable ldd-muted">The Diamond Sky Ballroom · Surabaya</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ldd-section">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Lokasi Acara · Tunjungan Surabaya</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">The Diamond Sky Ballroom · Tunjungan</p>
+        </div>
+
+        <div class="ldd-card ldd-map-card">
+          <div class="ldd-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Diamond Dust"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-7.2623,112.7385&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ldd-map-address editable">Jl. Embong Malang No. 85–89, Kedungdoro, Kec. Tegalsari, Surabaya 60261</p>
+          <a
+            class="ldd-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-7.2623,112.7385"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="ldd-section is-alt">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Jejak Cerita · Celestial Light</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari layar kota yang berkilau hingga janji suci di atas ketinggian Surabaya.</p>
+        </div>
+
+        <div class="ldd-timeline">
+          <article class="ldd-card ldd-story-item">
+            <div class="ldd-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Bertemu dalam sebuah konferensi teknologi dan desain di pusat kota Surabaya.</p>
+            </div>
+          </article>
+          <article class="ldd-card ldd-story-item">
+            <div class="ldd-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Cincin Berlian di Bawah Langit Malam</h3>
+              <p class="editable">Sebuah janji tulus yang diucapkan di rooftop dengan latar gemerlap lampu kota.</p>
+            </div>
+          </article>
+          <article class="ldd-card ldd-story-item">
+            <div class="ldd-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Diamond Sky Celebration</h3>
+              <p class="editable">Merayakan cinta bersama seluruh keluarga besar dan sahabat terbaik di The Diamond Sky Ballroom.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ldd-section">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Kilau Malam &amp; Kebersamaan</h2>
+          <p class="editable">Potret perjalanan kami menuju malam yang paling bermakna.</p>
+        </div>
+
+        <div class="ldd-gallery-grid">
+          <div class="ldd-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Diamond Dust 1" loading="lazy" decoding="async" /></div>
+          <div class="ldd-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Diamond Dust 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ldd-section is-alt">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="ldd-gift-grid">
+          <article class="ldd-gift-card">
+            <div class="ldd-gift-seal" aria-hidden="true"><span>VC</span></div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>0881 7390 4421</code>
+            <p class="editable ldd-muted">a.n. Vincent Chandra</p>
+            <button type="button" class="ldd-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ldd-gift-card">
+            <div class="ldd-gift-seal" aria-hidden="true"><span>ST</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1410 0892 7731 0</code>
+            <p class="editable ldd-muted">a.n. Serena Tanuwijaya</p>
+            <button type="button" class="ldd-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ldd-section">
+      <div class="ldd-inner ldd-reveal">
+        <div class="ldd-heading">
+          <p class="ldd-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ldd-card ldd-rsvp-wrap">
+          <div class="ldd-rsvp-summary" id="ldd-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ldd-rsvp-form" class="ldd-rsvp-form" novalidate>
+            <div class="ldd-field">
+              <label for="ldd-guest-input">Nama Lengkap</label>
+              <input id="ldd-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ldd-field-row">
+              <div class="ldd-field">
+                <label for="ldd-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ldd-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ldd-field">
+                <label for="ldd-count-input">Jumlah Tamu</label>
+                <input id="ldd-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ldd-field">
+              <label for="ldd-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ldd-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Vincent &amp; Serena..." required></textarea>
+            </div>
+            <button type="submit" class="ldd-btn-primary ldd-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ldd-rsvp-list" class="ldd-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ldd-section ldd-footer is-alt">
+      <div class="ldd-inner ldd-reveal">
+        <p class="ldd-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="ldd-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="ldd-btn-primary"
+          href="https://wa.me/6281294509924?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Vincent%20%26%20Serena."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ldd-footer-names editable">Vincent &amp; Serena</strong>
+        <p class="ldd-footer-families editable">Keluarga Bpk. Edwin Chandra &amp; Keluarga Bpk. Budi Tanuwijaya</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ldd-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Starlight Platinum">
+    <span class="ldd-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ldd-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ldd-lightbox" class="ldd-lightbox">
+    <button type="button" id="ldd-lightbox-close" class="ldd-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ldd-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ldd-toast" class="ldd-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-29"></script>
+  <script src="editor.js?v=20261221-29"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
