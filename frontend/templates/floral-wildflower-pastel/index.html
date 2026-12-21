@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#475242" />
+  <meta name="description" content="Undangan pernikahan Floral Wildflower Pastel bernuansa hijau padang rumput lembut (#475242) dan cat air pastel merah muda (#e8c5d0) dengan aksen bunga liar dan kupu-kupu halus." />
+  <title>Floral Wildflower Pastel · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-26" />
+</head>
+<body class="fwp-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="fwp-particles" class="fwp-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="fwp-cover" class="fwp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="fwp-hangings" aria-hidden="true">
+      <div class="fwp-hanging"><svg viewBox="0 0 88 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 44 36 86 28 150" stroke="#475242" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 26 C56 54 62 94 58 144" stroke="#6e7e66" stroke-width="1.1" opacity="0.82"/>
+      <circle cx="32" cy="78" r="7" fill="#e8c5d0" stroke="#8f5469" stroke-width="0.9"/>
+      <circle cx="32" cy="78" r="2.6" fill="#fff5d4"/>
+      <circle cx="58" cy="108" r="6" fill="#efe2b6" stroke="#8c7a42" stroke-width="0.9"/>
+      <circle cx="58" cy="108" r="2.2" fill="#ffffff"/>
+      <path d="M22 126 C14 118 22 112 28 122 C34 112 42 118 34 126 C29 130 27 130 22 126 Z" fill="rgba(232,197,208,0.85)" stroke="#475242" stroke-width="0.9"/>
+      <circle cx="28" cy="148" r="4.5" fill="#d8c8ea" stroke="#475242" stroke-width="0.9"/>
+    </svg></div>
+      <div class="fwp-hanging is-right"><svg viewBox="0 0 88 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 44 36 86 28 150" stroke="#475242" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 26 C56 54 62 94 58 144" stroke="#6e7e66" stroke-width="1.1" opacity="0.82"/>
+      <circle cx="32" cy="78" r="7" fill="#e8c5d0" stroke="#8f5469" stroke-width="0.9"/>
+      <circle cx="32" cy="78" r="2.6" fill="#fff5d4"/>
+      <circle cx="58" cy="108" r="6" fill="#efe2b6" stroke="#8c7a42" stroke-width="0.9"/>
+      <circle cx="58" cy="108" r="2.2" fill="#ffffff"/>
+      <path d="M22 126 C14 118 22 112 28 122 C34 112 42 118 34 126 C29 130 27 130 22 126 Z" fill="rgba(232,197,208,0.85)" stroke="#475242" stroke-width="0.9"/>
+      <circle cx="28" cy="148" r="4.5" fill="#d8c8ea" stroke="#475242" stroke-width="0.9"/>
+    </svg></div>
+    </div>
+    <div class="fwp-cover-card">
+      <div class="fwp-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#475242" stroke-width="1.1" fill="rgba(232,197,208,0.38)"/>
+      <path d="M20 26 C14 18 26 14 32 26 C38 14 50 18 44 26 C40 31 35 30 32 30 C29 30 24 31 20 26 Z" fill="#e8c5d0" stroke="#475242" stroke-width="1"/>
+      <path d="M23 32 C19 37 26 42 32 32 C38 42 45 37 41 32" fill="rgba(239,226,182,0.72)" stroke="#475242" stroke-width="0.9"/>
+      <line x1="32" y1="22" x2="32" y2="44" stroke="#475242" stroke-width="1.1"/>
+    </svg></div>
+      <p class="fwp-cover-sub">Pastel Meadow Garden Picnic</p>
+      <p class="fwp-cover-kicker">The Romantic Wedding · Wildflower Pastel</p>
+      <h2 class="fwp-cover-names">Dika &amp; Nadine</h2>
+      <p class="fwp-cover-date">Minggu, 19 Agustus 2029 · Cisarua, Puncak</p>
+      <div class="fwp-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="fwp-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="fwp-section fwp-hero">
+      <div class="fwp-hangings" aria-hidden="true">
+        <div class="fwp-hanging"><svg viewBox="0 0 88 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 44 36 86 28 150" stroke="#475242" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 26 C56 54 62 94 58 144" stroke="#6e7e66" stroke-width="1.1" opacity="0.82"/>
+      <circle cx="32" cy="78" r="7" fill="#e8c5d0" stroke="#8f5469" stroke-width="0.9"/>
+      <circle cx="32" cy="78" r="2.6" fill="#fff5d4"/>
+      <circle cx="58" cy="108" r="6" fill="#efe2b6" stroke="#8c7a42" stroke-width="0.9"/>
+      <circle cx="58" cy="108" r="2.2" fill="#ffffff"/>
+      <path d="M22 126 C14 118 22 112 28 122 C34 112 42 118 34 126 C29 130 27 130 22 126 Z" fill="rgba(232,197,208,0.85)" stroke="#475242" stroke-width="0.9"/>
+      <circle cx="28" cy="148" r="4.5" fill="#d8c8ea" stroke="#475242" stroke-width="0.9"/>
+    </svg></div>
+        <div class="fwp-hanging is-right"><svg viewBox="0 0 88 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 C40 44 36 86 28 150" stroke="#475242" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 26 C56 54 62 94 58 144" stroke="#6e7e66" stroke-width="1.1" opacity="0.82"/>
+      <circle cx="32" cy="78" r="7" fill="#e8c5d0" stroke="#8f5469" stroke-width="0.9"/>
+      <circle cx="32" cy="78" r="2.6" fill="#fff5d4"/>
+      <circle cx="58" cy="108" r="6" fill="#efe2b6" stroke="#8c7a42" stroke-width="0.9"/>
+      <circle cx="58" cy="108" r="2.2" fill="#ffffff"/>
+      <path d="M22 126 C14 118 22 112 28 122 C34 112 42 118 34 126 C29 130 27 130 22 126 Z" fill="rgba(232,197,208,0.85)" stroke="#475242" stroke-width="0.9"/>
+      <circle cx="28" cy="148" r="4.5" fill="#d8c8ea" stroke="#475242" stroke-width="0.9"/>
+    </svg></div>
+      </div>
+      <div class="fwp-inner fwp-hero-panel">
+        <div class="fwp-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="16" y1="24" x2="88" y2="24" stroke="#b997a3" stroke-width="1.1"/>
+      <line x1="152" y1="24" x2="224" y2="24" stroke="#b997a3" stroke-width="1.1"/>
+      <circle cx="106" cy="24" r="5" fill="#efe2b6" stroke="#475242" stroke-width="0.9"/>
+      <circle cx="134" cy="24" r="5" fill="#d8c8ea" stroke="#475242" stroke-width="0.9"/>
+      <circle cx="120" cy="22" r="7" fill="#e8c5d0" stroke="#475242" stroke-width="1"/>
+      <circle cx="120" cy="22" r="2.6" fill="#fff7da"/>
+      <circle cx="88" cy="24" r="2.1" fill="#475242"/>
+      <circle cx="152" cy="24" r="2.1" fill="#475242"/>
+    </svg></div>
+        <div class="fwp-hero-crest editable">Bunga Liar Pastel · Kupu-Kupu · Padang Rumput</div>
+        <p class="fwp-hero-eyebrow editable">Undangan Pernikahan Taman</p>
+        <h1 class="editable">Dika &amp; Nadine</h1>
+        <p class="fwp-hero-intro editable">Dengan penuh keceriaan dan syukur, kami mengundang Bapak/Ibu/Saudara/i merayakan hari bahagia kami di hamparan rumput hijau yang dipenuhi bunga liar bermekaran.</p>
+        <p class="fwp-hero-greet" id="fwp-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="fwp-hero-date editable">Minggu, 19 Agustus 2029 · Cisarua, Puncak</div>
+
+        <div class="fwp-countdown" data-countdown-date="2029-08-19T09:00:00+07:00" aria-label="Hitung mundur hari bahagia Dika &amp; Nadine">
+          <div class="fwp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="fwp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="fwp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="fwp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="fwp-section is-alt">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-card fwp-quote-box">
+          <p class="fwp-quote-motif editable">Lembut Pastel · Bahagia Sederhana</p>
+          <p class="fwp-quote-extra editable">Untaian Doa</p>
+          <p class="fwp-quote-text editable">“Seperti bunga liar yang bebas mekar bersama cahaya pagi di padang rumput, semoga perjalanan kami selalu dipenuhi tawa tulus, kelapangan hati, dan cinta yang ringan.”</p>
+          <p class="fwp-quote-source editable">Dika &amp; Nadine · Puncak 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="fwp-section">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Dika &amp; Nadine</h2>
+          <p class="editable">Dengan restu kedua orang tua, kami melangkah ringan menyambut babak baru sebagai teman hidup selamanya.</p>
+        </div>
+
+        <div class="fwp-couple-grid">
+          <article class="fwp-card fwp-profile">
+            <div class="fwp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Floral Wildflower Pastel" loading="lazy" decoding="async" />
+            </div>
+            <p class="fwp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Andika Pratama Putra, S.Kom.</h3>
+            <p class="editable">Putra pertama dari Bpk. Teguh Pratama &amp; Ibu Lina Marlina</p>
+            <p class="fwp-profile-origin editable">Cibubur · Jakarta Timur</p>
+          </article>
+
+          <article class="fwp-card fwp-profile">
+            <div class="fwp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Floral Wildflower Pastel" loading="lazy" decoding="async" />
+            </div>
+            <p class="fwp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadine Aurelia Tan, S.Ked.</h3>
+            <p class="editable">Putri kedua dari Bpk. Hendri Tan &amp; Ibu Melani Kusuma</p>
+            <p class="fwp-profile-origin editable">Bogor Nirwana · Kota Bogor</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="fwp-section is-alt">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Rangkaian Acara · Meadow Picnic</p>
+          <h2 class="editable">Pemberkatan &amp; Piknik Taman</h2>
+          <p class="editable">Dress code: Warna pastel lembut (blush pink, dusty sage, buttercream, atau lilac muda).</p>
+        </div>
+
+        <div class="fwp-events-grid">
+          <article class="fwp-card fwp-event-card">
+            <span class="fwp-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Garden Vows Ceremony</h3>
+            <p class="fwp-event-date editable">Minggu, 19 Agustus 2029</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="editable fwp-muted">Gazebo Bunga, Meadow Picnic Lawn Cisarua</p>
+          </article>
+          <article class="fwp-card fwp-event-card">
+            <span class="fwp-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Pastel Picnic Brunch</h3>
+            <p class="fwp-event-date editable">Minggu, 19 Agustus 2029</p>
+            <p class="editable">11.00 – 13.00 WIB</p>
+            <p class="editable fwp-muted">Hamparan Rumput Atas · Cisarua</p>
+          </article>
+          <article class="fwp-card fwp-event-card">
+            <span class="fwp-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Acoustic Afternoon Tea</h3>
+            <p class="fwp-event-date editable">Minggu, 19 Agustus 2029</p>
+            <p class="editable">13.30 – 15.30 WIB</p>
+            <p class="editable fwp-muted">Veranda Kayu · Cisarua</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="fwp-section">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Lokasi Acara · Cisarua</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Meadow Picnic Lawn · Cisarua, Puncak</p>
+        </div>
+
+        <div class="fwp-card fwp-map-card">
+          <div class="fwp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Floral Wildflower Pastel"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.7016%2C106.9531&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="fwp-map-address editable">Jl. Raya Puncak Km. 81, Tugu Utara, Kec. Cisarua, Kabupaten Bogor 16750</p>
+          <a
+            class="fwp-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.7016%2C106.9531"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="fwp-section is-alt">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Jejak Cinta · Padang Bunga</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dimulai dari obrolan santai saat kegiatan relawan di pegunungan hingga menjadi partner seumur hidup.</p>
+        </div>
+
+        <div class="fwp-timeline">
+          <article class="fwp-card fwp-story-item">
+            <div class="fwp-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Saling bertukar senyum saat sarapan pagi bersama di kebun teh kawasan Puncak.</p>
+            </div>
+          </article>
+          <article class="fwp-card fwp-story-item">
+            <div class="fwp-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Taman</h3>
+              <p class="editable">Merayakan hari pertunangan penuh kehangatan di halaman rumah bernuansa piknik bunga liar.</p>
+            </div>
+          </article>
+          <article class="fwp-card fwp-story-item">
+            <div class="fwp-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Menyatukan janji cinta di bawah langit biru sejuk dikelilingi sahabat dan keluarga tercinta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="fwp-section">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Bunga Liar &amp; Cat Air Pastel</h2>
+          <p class="editable">Nuansa romantis lembut bagaikan lukisan cat air musim semi di tengah padang rumput hijau.</p>
+        </div>
+
+        <div class="fwp-gallery-grid">
+          <div class="fwp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Floral Wildflower Pastel 1" loading="lazy" decoding="async" /></div>
+          <div class="fwp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Floral Wildflower Pastel 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="fwp-section is-alt">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="fwp-gift-grid">
+          <article class="fwp-gift-card">
+            <div class="fwp-gift-seal" aria-hidden="true"><span>AP</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5770 8324 1905</code>
+            <p class="editable fwp-muted">a.n. Andika Pratama Putra</p>
+            <button type="button" class="fwp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="fwp-gift-card">
+            <div class="fwp-gift-seal" aria-hidden="true"><span>NT</span></div>
+            <h3 class="editable">Bank Permata</h3>
+            <code class="editable" data-copy-target>4128 0094 6732</code>
+            <p class="editable fwp-muted">a.n. Nadine Aurelia Tan</p>
+            <button type="button" class="fwp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="fwp-section">
+      <div class="fwp-inner fwp-reveal">
+        <div class="fwp-heading">
+          <p class="fwp-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="fwp-card fwp-rsvp-wrap">
+          <div class="fwp-rsvp-summary" id="fwp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="fwp-rsvp-form" class="fwp-rsvp-form" novalidate>
+            <div class="fwp-field">
+              <label for="fwp-guest-input">Nama Lengkap</label>
+              <input id="fwp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="fwp-field-row">
+              <div class="fwp-field">
+                <label for="fwp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="fwp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="fwp-field">
+                <label for="fwp-count-input">Jumlah Tamu</label>
+                <input id="fwp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="fwp-field">
+              <label for="fwp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="fwp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Dika &amp; Nadine..." required></textarea>
+            </div>
+            <button type="submit" class="fwp-btn-primary fwp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="fwp-rsvp-list" class="fwp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="fwp-section fwp-footer is-alt">
+      <div class="fwp-inner fwp-reveal">
+        <p class="fwp-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="fwp-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari istimewa kami.</p>
+        <a
+          class="fwp-btn-primary"
+          href="https://wa.me/6281277002155?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Dika%20%26%20Nadine."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="fwp-footer-names editable">Dika &amp; Nadine</strong>
+        <p class="fwp-footer-families editable">Keluarga Bpk. Teguh Pratama &amp; Keluarga Bpk. Hendri Tan</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="fwp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Padang Bunga">
+    <span class="fwp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fwp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="fwp-lightbox" class="fwp-lightbox">
+    <button type="button" id="fwp-lightbox-close" class="fwp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="fwp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="fwp-toast" class="fwp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-26"></script>
+  <script src="editor.js?v=20261221-26"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
