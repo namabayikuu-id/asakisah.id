@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8f4" />
+  <meta name="description" content="Undangan pernikahan Modern Magazine Editorial bergaya sampul majalah mode high-fashion dengan grid editorial tegas dan ruang putih lega." />
+  <title>Modern Magazine Editorial · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-30" />
+</head>
+<body class="mme-locked" data-theme-mode="light">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="mme-cover" class="mme-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mme-cover-card">
+      <div class="mme-masthead-bar">
+        <span>Vol. 30</span>
+        <span>The Wedding Issue</span>
+        <span>2030</span>
+      </div>
+      <p class="mme-cover-sub">Special Bridal Edition</p>
+      <h2 class="mme-cover-names">Gavin <em>&amp;</em> Aurel</h2>
+      <p class="mme-cover-date">Sabtu, 11 Mei 2030 · Dharmawangsa, Jakarta</p>
+      <div class="mme-guest-box">
+        <small>Exclusive Invitation For</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mme-btn-primary btn-open-invitation" data-open-invitation>
+        Open Issue <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="mme-section mme-hero">
+      <div class="mme-inner mme-hero-panel">
+        <div class="mme-hero-topmeta">
+          <span class="editable">Edition No. 05</span>
+          <span class="editable">Jakarta · Indonesia</span>
+          <span class="editable">May 2030</span>
+        </div>
+        <h1 class="editable">Gavin <em>&amp;</em> Aurel</h1>
+        <p class="mme-hero-intro editable">Sebuah perayaan intim tentang cinta, kesederhanaan, dan keanggunan abadi. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam babak terindah kisah kami.</p>
+        <p class="mme-hero-greet">Kepada yang terhormat <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mme-hero-date editable">Sabtu, 11 Mei 2030 · The Dharmawangsa</div>
+
+        <div class="mme-countdown" data-countdown-date="2030-05-11T16:00:00+07:00" aria-label="Hitung mundur hari bahagia Gavin dan Aurel">
+          <div class="mme-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mme-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mme-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mme-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="mme-section is-alt">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-quote-box">
+          <p class="mme-quote-text editable">“Elegansi sejati lahir dari ketulusan hati; dan rumah terindah adalah tempat dua jiwa saling memilih setiap hari.”</p>
+          <p class="mme-quote-source editable">Editorial Note · Gavin &amp; Aurel</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mme-section">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">The Couple Profile</p>
+          <h2 class="editable">Gavin &amp; Aurel</h2>
+          <p class="editable">Dengan penuh rasa syukur dan restu kedua keluarga besar, izinkan kami memperkenalkan kedua mempelai.</p>
+        </div>
+        <div class="mme-couple-grid">
+          <article class="mme-card mme-profile">
+            <div class="mme-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Magazine Editorial" loading="lazy" decoding="async" />
+            </div>
+            <p class="mme-profile-role editable">The Groom</p>
+            <h3 class="editable">Gavin Wiratama, M.Arch.</h3>
+            <p class="editable">Putra pertama dari Bpk. Wijaya Wiratama &amp; Ibu Ingrid Gunawan</p>
+            <p class="mme-profile-origin editable">Senopati · Jakarta Selatan</p>
+          </article>
+          <article class="mme-card mme-profile">
+            <div class="mme-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Magazine Editorial" loading="lazy" decoding="async" />
+            </div>
+            <p class="mme-profile-role editable">The Bride</p>
+            <h3 class="editable">Aurelia Santika, B.A.</h3>
+            <p class="editable">Putri tunggal dari Bpk. Haris Santika &amp; Ibu Melani Kusnadi</p>
+            <p class="mme-profile-origin editable">Pondok Indah · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mme-section is-alt">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">Schedule of Events</p>
+          <h2 class="editable">Rangkaian Acara</h2>
+          <p class="editable">Dress code: Formal Editorial — Hitam, gading, champagne taupe, atau krem klasik.</p>
+        </div>
+        <div class="mme-events-grid">
+          <article class="mme-card mme-event-card">
+            <span class="mme-event-badge editable">Chapter 01</span>
+            <h3 class="editable">Akad &amp; Janji Suci</h3>
+            <p class="mme-event-date editable">Sabtu, 11 Mei 2030</p>
+            <p class="editable">14.00 – 15.30 WIB</p>
+            <p class="editable mme-muted">Nusantara Pavilion</p>
+          </article>
+          <article class="mme-card mme-event-card">
+            <span class="mme-event-badge editable">Chapter 02</span>
+            <h3 class="editable">Champagne Courtyard</h3>
+            <p class="mme-event-date editable">Sabtu, 11 Mei 2030</p>
+            <p class="editable">16.00 – 17.30 WIB</p>
+            <p class="editable mme-muted">Garden Terrace · Dharmawangsa</p>
+          </article>
+          <article class="mme-card mme-event-card">
+            <span class="mme-event-badge editable">Chapter 03</span>
+            <h3 class="editable">Black-Tie Dinner</h3>
+            <p class="mme-event-date editable">Sabtu, 11 Mei 2030</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable mme-muted">Grand Courtyard · Kebayoran Baru</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mme-section">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">Location Guide</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">The Dharmawangsa Grand Courtyard</p>
+        </div>
+        <div class="mme-card mme-map-card">
+          <div class="mme-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Magazine Editorial"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2563,106.8037&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mme-map-address editable">Jl. Brawijaya Raya No. 26, Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a class="mme-btn-primary btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2563,106.8037" target="_blank" rel="noopener noreferrer">
+            Petunjuk Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH -->
+    <section id="kisah" class="mme-section is-alt">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">Feature Story</p>
+          <h2 class="editable">Kisah Kami</h2>
+          <p class="editable">Catatan perjalanan yang disusun dari pertemuan pertama hingga hari ini.</p>
+        </div>
+        <div class="mme-timeline">
+          <article class="mme-story-item">
+            <div class="mme-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Pameran Arsitektur Senayan</h3>
+              <p class="editable">Bertemu di ruang galeri monokrom saat mendiskusikan pencahayaan dan desain ruang klasik.</p>
+            </div>
+          </article>
+          <article class="mme-story-item">
+            <div class="mme-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Intim Keluarga</h3>
+              <p class="editable">Merayakan komitmen bersama keluarga inti dalam jamuan makan malam hangat di Pondok Indah.</p>
+            </div>
+          </article>
+          <article class="mme-story-item">
+            <div class="mme-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Edisi Pernikahan</h3>
+              <p class="editable">Menapaki halaman baru sebagai pasangan hidup dengan syukur dan restu orang-orang terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mme-section">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">Lookbook Gallery</p>
+          <h2 class="editable">Galeri Editorial</h2>
+          <p class="editable">Ketuk foto untuk melihat dalam layar penuh.</p>
+        </div>
+        <div class="mme-gallery-grid">
+          <div class="mme-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Modern Magazine Editorial 1" loading="lazy" decoding="async" /></div>
+          <div class="mme-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Modern Magazine Editorial 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="mme-section is-alt">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">Wedding Gift</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa Anda merupakan kehormatan terbesar bagi kami.</p>
+        </div>
+        <div class="mme-gift-grid">
+          <article class="mme-gift-card">
+            <div class="mme-gift-seal" aria-hidden="true"><span>GW</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6040 8821 4419</code>
+            <p class="editable mme-muted">a.n. Gavin Wiratama</p>
+            <button type="button" class="mme-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mme-gift-card">
+            <div class="mme-gift-seal" aria-hidden="true"><span>AS</span></div>
+            <h3 class="editable">Bank Permata</h3>
+            <code class="editable" data-copy-target>4120 9837 1102</code>
+            <p class="editable mme-muted">a.n. Aurelia Santika</p>
+            <button type="button" class="mme-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="mme-section">
+      <div class="mme-inner mme-reveal">
+        <div class="mme-heading">
+          <p class="mme-eyebrow editable">RSVP &amp; Wishes</p>
+          <h2 class="editable">Konfirmasi &amp; Doa Restu</h2>
+          <p class="editable">Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
+        </div>
+        <div class="mme-card mme-rsvp-wrap">
+          <div class="mme-rsvp-summary" id="mme-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="mme-rsvp-form" class="mme-rsvp-form" novalidate>
+            <div class="mme-field">
+              <label for="mme-guest-input">Nama Lengkap</label>
+              <input id="mme-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mme-field-row">
+              <div class="mme-field">
+                <label for="mme-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mme-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mme-field">
+                <label for="mme-count-input">Jumlah Tamu</label>
+                <input id="mme-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mme-field">
+              <label for="mme-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mme-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan ucapan terbaik untuk Gavin &amp; Aurel..." required></textarea>
+            </div>
+            <button type="submit" class="mme-btn-primary mme-submit-btn">Kirim RSVP</button>
+          </form>
+          <div id="mme-rsvp-list" class="mme-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="mme-section mme-footer is-alt">
+      <div class="mme-inner mme-reveal">
+        <p class="mme-footer-title editable">With Love &amp; Gratitude</p>
+        <p class="mme-footer-text editable">Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang sebesar-besarnya.</p>
+        <a class="mme-btn-primary" href="https://wa.me/6281294102288?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Gavin%20%26%20Aurel." target="_blank" rel="noopener noreferrer">
+          Konfirmasi WhatsApp
+        </a>
+        <strong class="mme-footer-names editable">Gavin &amp; Aurel</strong>
+        <p class="mme-footer-families editable">Keluarga Bpk. Wijaya Wiratama &amp; Keluarga Bpk. Haris Santika</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="mme-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="mme-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="mme-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="mme-lightbox" class="mme-lightbox">
+    <button type="button" id="mme-lightbox-close" class="mme-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mme-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mme-toast" class="mme-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-30"></script>
+  <script src="editor.js?v=20261221-30"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

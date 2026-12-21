@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1c1d22" />
+  <meta name="description" content="Undangan pernikahan Modern Vinyl Romance bernuansa hitam arang matte dan kuningan hangat terinspirasi dari estetika piringan hitam dan musik modern." />
+  <title>Modern Vinyl Romance · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-30" />
+</head>
+<body class="mvp-locked" data-theme-mode="dark">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="mvp-cover" class="mvp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mvp-cover-card">
+      <div class="mvp-vinyl-disc" aria-hidden="true">
+        <div class="mvp-vinyl-label">LP·30</div>
+      </div>
+      <p class="mvp-cover-sub">Side A · Wedding Edition</p>
+      <p class="mvp-cover-kicker">Matte Charcoal · Turntable Brass</p>
+      <h2 class="mvp-cover-names">Damar &amp; Tessa</h2>
+      <p class="mvp-cover-date">Sabtu, 13 April 2030 · Melawai, Jakarta</p>
+      <div class="mvp-guest-box">
+        <small>Special Guest Listener</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mvp-btn-primary btn-open-invitation" data-open-invitation>
+        Play Invitation <span aria-hidden="true">▶</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="mvp-section mvp-hero">
+      <div class="mvp-inner mvp-hero-panel">
+        <div class="mvp-vinyl-disc" aria-hidden="true">
+          <div class="mvp-vinyl-label">D&amp;T</div>
+        </div>
+        <div class="mvp-now-playing editable">
+          <span class="mvp-eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          Now Playing · Forever With You
+        </div>
+        <h1 class="editable">Damar &amp; Tessa</h1>
+        <p class="mvp-hero-intro editable">Seperti lagu favorit yang tak pernah bosan diputar ulang, kami mengundang Bapak/Ibu/Saudara/i merayakan babak baru kisah kami dalam malam penuh melodi dan kehangatan.</p>
+        <p class="mvp-hero-greet">Khusus untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mvp-hero-date editable">Sabtu, 13 April 2030 · M Bloc Space, Jakarta</div>
+
+        <div class="mvp-countdown" data-countdown-date="2030-04-13T17:00:00+07:00" aria-label="Hitung mundur hari bahagia Damar dan Tessa">
+          <div class="mvp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mvp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mvp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mvp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="mvp-section is-alt">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-card mvp-quote-box">
+          <p class="mvp-quote-text editable">“Dua ritme berbeda yang menemukan satu harmoni yang sama — semoga kasih kami senantiasa mengalun tenang di sepanjang waktu.”</p>
+          <p class="mvp-quote-source editable">Liner Notes · Damar &amp; Tessa · 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mvp-section">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Featured Artists</p>
+          <h2 class="editable">Damar &amp; Tessa</h2>
+          <p class="editable">Dengan restu kedua keluarga besar, izinkan kami memperkenalkan kedua mempelai.</p>
+        </div>
+        <div class="mvp-couple-grid">
+          <article class="mvp-card mvp-profile">
+            <div class="mvp-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Vinyl Romance" loading="lazy" decoding="async" />
+            </div>
+            <p class="mvp-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Damar Prakoso, S.Ds.</h3>
+            <p class="editable">Putra bungsu dari Bpk. Bambang Prakoso &amp; Ibu Endah Rahayu</p>
+            <p class="mvp-profile-origin editable">Bintaro · Tangerang Selatan</p>
+          </article>
+          <article class="mvp-card mvp-profile">
+            <div class="mvp-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Vinyl Romance" loading="lazy" decoding="async" />
+            </div>
+            <p class="mvp-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Tessa Alverina, S.I.Kom.</h3>
+            <p class="editable">Putri pertama dari Bpk. Antonius Wibowo &amp; Ibu Maya Setiawan</p>
+            <p class="mvp-profile-origin editable">Kebon Jeruk · Jakarta Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mvp-section is-alt">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Event Tracklist</p>
+          <h2 class="editable">Susunan Acara</h2>
+          <p class="editable">Dress code: Smart Monochrome — Hitam, charcoal, ivory, atau aksen kuningan hangat.</p>
+        </div>
+        <div class="mvp-events-grid">
+          <article class="mvp-card mvp-event-card">
+            <span class="mvp-event-badge editable">Track 01</span>
+            <h3 class="editable">Pemberkatan</h3>
+            <p class="mvp-event-date editable">Sabtu, 13 April 2030</p>
+            <p class="editable">15.00 – 16.15 WIB</p>
+            <p class="editable mvp-muted">Intimate Hall · Melawai</p>
+          </article>
+          <article class="mvp-card mvp-event-card">
+            <span class="mvp-event-badge editable">Track 02</span>
+            <h3 class="editable">Listening Hour</h3>
+            <p class="mvp-event-date editable">Sabtu, 13 April 2030</p>
+            <p class="editable">17.00 – 18.15 WIB</p>
+            <p class="editable mvp-muted">Vinyl Lounge &amp; Bar</p>
+          </article>
+          <article class="mvp-card mvp-event-card">
+            <span class="mvp-event-badge editable">Track 03</span>
+            <h3 class="editable">Evening Reception</h3>
+            <p class="mvp-event-date editable">Sabtu, 13 April 2030</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable mvp-muted">M Bloc Live House · Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mvp-section">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Venue · Jakarta Selatan</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">M Bloc Space · Live House &amp; Courtyard</p>
+        </div>
+        <div class="mvp-card mvp-map-card">
+          <div class="mvp-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Vinyl Romance"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2421,106.7982&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mvp-map-address editable">Jl. Panglima Polim No. 37, Melawai, Kec. Kebayoran Baru, Jakarta Selatan 12160</p>
+          <a class="mvp-btn-primary btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2421,106.7982" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH -->
+    <section id="kisah" class="mvp-section is-alt">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Side B · Our Story</p>
+          <h2 class="editable">Jejak Playlist Kami</h2>
+          <p class="editable">Tiga babak penting dalam album perjalanan cinta Damar dan Tessa.</p>
+        </div>
+        <div class="mvp-timeline">
+          <article class="mvp-card mvp-story-item">
+            <div class="mvp-story-year editable">01 · 2024</div>
+            <div>
+              <h3 class="editable">Toko Piringan Hitam</h3>
+              <p class="editable">Berebut satu salinan terakhir album jazz klasik di sudut Blok M yang berujung obrolan panjang.</p>
+            </div>
+          </article>
+          <article class="mvp-card mvp-story-item">
+            <div class="mvp-story-year editable">02 · 2027</div>
+            <div>
+              <h3 class="editable">Sesi Lamaran Hangat</h3>
+              <p class="editable">Mengikat janji pertunangan ditemani alunan piringan hitam kesayangan dan restu kedua keluarga.</p>
+            </div>
+          </article>
+          <article class="mvp-card mvp-story-item">
+            <div class="mvp-story-year editable">03 · 2030</div>
+            <div>
+              <h3 class="editable">Album Pernikahan</h3>
+              <p class="editable">Merilis babak baru kehidupan bersama sahabat dan keluarga tercinta di Jakarta Selatan.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mvp-section">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Album Artwork</p>
+          <h2 class="editable">Galeri Momen</h2>
+          <p class="editable">Rangkuman potret manis menuju malam perayaan kami.</p>
+        </div>
+        <div class="mvp-gallery-grid">
+          <div class="mvp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Modern Vinyl Romance 1" loading="lazy" decoding="async" /></div>
+          <div class="mvp-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Modern Vinyl Romance 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="mvp-section is-alt">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran Anda sudah lebih dari cukup. Bila berkenan memberikan tanda kasih:</p>
+        </div>
+        <div class="mvp-gift-grid">
+          <article class="mvp-gift-card">
+            <div class="mvp-gift-seal" aria-hidden="true"><span>DP</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1640 0921 5580 1</code>
+            <p class="editable mvp-muted">a.n. Damar Prakoso</p>
+            <button type="button" class="mvp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="mvp-gift-card">
+            <div class="mvp-gift-seal" aria-hidden="true"><span>TA</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>2840 7731 9920</code>
+            <p class="editable mvp-muted">a.n. Tessa Alverina</p>
+            <button type="button" class="mvp-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="mvp-section">
+      <div class="mvp-inner mvp-reveal">
+        <div class="mvp-heading">
+          <p class="mvp-eyebrow editable">Guestbook &amp; RSVP</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Konfirmasikan kehadiran dan tuliskan doa terbaik Anda untuk Damar &amp; Tessa.</p>
+        </div>
+        <div class="mvp-card mvp-rsvp-wrap">
+          <div class="mvp-rsvp-summary" id="mvp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="mvp-rsvp-form" class="mvp-rsvp-form" novalidate>
+            <div class="mvp-field">
+              <label for="mvp-guest-input">Nama Lengkap</label>
+              <input id="mvp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mvp-field-row">
+              <div class="mvp-field">
+                <label for="mvp-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="mvp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mvp-field">
+                <label for="mvp-count-input">Jumlah Tamu</label>
+                <input id="mvp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mvp-field">
+              <label for="mvp-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="mvp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan pesan untuk Damar &amp; Tessa..." required></textarea>
+            </div>
+            <button type="submit" class="mvp-btn-primary mvp-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+          <div id="mvp-rsvp-list" class="mvp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="mvp-section mvp-footer is-alt">
+      <div class="mvp-inner mvp-reveal">
+        <p class="mvp-footer-title editable">Thank You for Listening</p>
+        <p class="mvp-footer-text editable">Merupakan kebahagiaan besar apabila Bapak/Ibu/Saudara/i hadir merayakan malam ini bersama kami.</p>
+        <a class="mvp-btn-primary" href="https://wa.me/6281294102288?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Damar%20%26%20Tessa." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mvp-footer-names editable">Damar &amp; Tessa</strong>
+        <p class="mvp-footer-families editable">Keluarga Bpk. Bambang Prakoso &amp; Keluarga Bpk. Antonius Wibowo</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="mvp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="mvp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="mvp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="mvp-lightbox" class="mvp-lightbox">
+    <button type="button" id="mvp-lightbox-close" class="mvp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mvp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mvp-toast" class="mvp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-30"></script>
+  <script src="editor.js?v=20261221-30"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

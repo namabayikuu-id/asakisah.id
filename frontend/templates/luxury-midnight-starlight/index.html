@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101830" />
+  <meta name="description" content="Undangan pernikahan Luxury Midnight Starlight bernuansa biru malam beludru bertabur bintang dan garis konstelasi emas lembut." />
+  <title>Luxury Midnight Starlight · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-30" />
+</head>
+<body class="lms-locked" data-theme-mode="dark">
+  <div id="lms-particles" class="lms-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lms-cover" class="lms-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lms-constellation-band" aria-hidden="true">
+      <div class="lms-constellation-corner">
+        <svg viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="12,18 48,34 74,22 108,58 134,42" stroke="#ebd18a" stroke-width="0.9" opacity="0.62"/>
+          <polyline points="48,34 38,76 82,92" stroke="#ebd18a" stroke-width="0.7" opacity="0.46"/>
+          <circle cx="12" cy="18" r="2.4" fill="#fff5d9"/>
+          <circle cx="48" cy="34" r="3" fill="#ebd18a"/>
+          <circle cx="74" cy="22" r="2" fill="#fff5d9"/>
+          <circle cx="108" cy="58" r="2.6" fill="#ebd18a"/>
+          <circle cx="134" cy="42" r="1.8" fill="#fff5d9"/>
+          <circle cx="38" cy="76" r="2.2" fill="#fff5d9"/>
+          <circle cx="82" cy="92" r="1.8" fill="#ebd18a"/>
+        </svg>
+      </div>
+      <div class="lms-constellation-corner is-right">
+        <svg viewBox="0 0 150 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="12,18 48,34 74,22 108,58 134,42" stroke="#ebd18a" stroke-width="0.9" opacity="0.62"/>
+          <polyline points="48,34 38,76 82,92" stroke="#ebd18a" stroke-width="0.7" opacity="0.46"/>
+          <circle cx="12" cy="18" r="2.4" fill="#fff5d9"/>
+          <circle cx="48" cy="34" r="3" fill="#ebd18a"/>
+          <circle cx="74" cy="22" r="2" fill="#fff5d9"/>
+          <circle cx="108" cy="58" r="2.6" fill="#ebd18a"/>
+          <circle cx="134" cy="42" r="1.8" fill="#fff5d9"/>
+          <circle cx="38" cy="76" r="2.2" fill="#fff5d9"/>
+          <circle cx="82" cy="92" r="1.8" fill="#ebd18a"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="lms-cover-card">
+      <div class="lms-seal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="24" stroke="#ebd18a" stroke-width="1.2" opacity="0.7"/>
+          <path d="M36 14 A18 18 0 1 0 49 41 A14 14 0 1 1 36 14 Z" fill="rgba(235,209,138,0.22)" stroke="#fff5d9" stroke-width="1.2"/>
+          <circle cx="42" cy="22" r="2.2" fill="#fff5d9"/>
+          <circle cx="48" cy="29" r="1.3" fill="#ebd18a"/>
+          <circle cx="35" cy="29" r="1.1" fill="#ebd18a"/>
+        </svg>
+      </div>
+      <p class="lms-cover-sub">Written in the Stars</p>
+      <p class="lms-cover-kicker">Midnight Velvet · Celestial Gold</p>
+      <h2 class="lms-cover-names">Arjun &amp; Nadine</h2>
+      <p class="lms-cover-date">Sabtu, 16 Februari 2030 · Senayan, Jakarta</p>
+      <div class="lms-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lms-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="lms-section lms-hero">
+      <div class="lms-inner lms-hero-panel">
+        <div class="lms-hero-ornament" aria-hidden="true">
+          <svg viewBox="0 0 240 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="12" y1="22" x2="88" y2="22" stroke="#ebd18a" stroke-width="1"/>
+            <line x1="152" y1="22" x2="228" y2="22" stroke="#ebd18a" stroke-width="1"/>
+            <circle cx="120" cy="22" r="13" stroke="#ebd18a" stroke-width="1.1" fill="rgba(235,209,138,0.10)"/>
+            <path d="M122 12 A10 10 0 1 0 129 27 A8 8 0 1 1 122 12 Z" fill="#fff5d9"/>
+            <circle cx="96" cy="22" r="2" fill="#ebd18a"/>
+            <circle cx="144" cy="22" r="2" fill="#ebd18a"/>
+          </svg>
+        </div>
+        <div class="lms-hero-crest editable">Midnight Navy · Starlight Constellation</div>
+        <p class="lms-hero-eyebrow editable">The Celestial Wedding Evening</p>
+        <h1 class="editable">Arjun &amp; Nadine</h1>
+        <p class="lms-hero-intro editable">Di bawah hamparan langit malam yang tenang dan gemerlap bintang keemasan, kami dengan penuh syukur mengundang Bapak/Ibu/Saudara/i untuk menyaksikan ikrar suci pernikahan kami.</p>
+        <p class="lms-hero-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lms-hero-date editable">Sabtu, 16 Februari 2030 · Senayan, Jakarta</div>
+
+        <div class="lms-countdown" data-countdown-date="2030-02-16T18:30:00+07:00" aria-label="Hitung mundur hari bahagia Arjun dan Nadine">
+          <div class="lms-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lms-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lms-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lms-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="lms-section is-alt">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-card lms-quote-box">
+          <p class="lms-quote-motif editable">Cahaya di Antara Rasi Bintang</p>
+          <p class="lms-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram di sampingnya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+          <p class="lms-quote-source editable">QS. Ar-Rum · Ayat 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="lms-section">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Arjun &amp; Nadine</h2>
+          <p class="editable">Dengan restu kedua orang tua dan keluarga besar, kami memohon doa terbaik untuk langkah baru kehidupan kami.</p>
+        </div>
+        <div class="lms-couple-grid">
+          <article class="lms-card lms-profile">
+            <div class="lms-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Midnight Starlight" loading="lazy" decoding="async" />
+            </div>
+            <p class="lms-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Arjun Danendra, S.T.</h3>
+            <p class="editable">Putra kedua dari Bpk. Bramantyo Danendra &amp; Ibu Larasati Kusuma</p>
+            <p class="lms-profile-origin editable">Kemang · Jakarta Selatan</p>
+          </article>
+          <article class="lms-card lms-profile">
+            <div class="lms-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Midnight Starlight" loading="lazy" decoding="async" />
+            </div>
+            <p class="lms-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadine Aurelia, B.Des.</h3>
+            <p class="editable">Putri pertama dari Bpk. Darmawan Putra &amp; Ibu Ratna Pratiwi</p>
+            <p class="lms-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="lms-section is-alt">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Rangkaian Acara · Starlight Evening</p>
+          <h2 class="editable">Akad &amp; Resepsi Malam</h2>
+          <p class="editable">Dress code: Midnight Formal — Biru dongker, hitam elegan, atau aksen emas sampanye.</p>
+        </div>
+        <div class="lms-events-grid">
+          <article class="lms-card lms-event-card">
+            <span class="lms-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="lms-event-date editable">Sabtu, 16 Februari 2030</p>
+            <p class="editable">15.00 – 16.30 WIB</p>
+            <p class="editable lms-muted">Glasshouse Chapel · Senayan</p>
+          </article>
+          <article class="lms-card lms-event-card">
+            <span class="lms-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Twilight Reception</h3>
+            <p class="lms-event-date editable">Sabtu, 16 Februari 2030</p>
+            <p class="editable">17.30 – 18.30 WIB</p>
+            <p class="editable lms-muted">Starlight Garden Terrace</p>
+          </article>
+          <article class="lms-card lms-event-card">
+            <span class="lms-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Gala Under The Stars</h3>
+            <p class="lms-event-date editable">Sabtu, 16 Februari 2030</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable lms-muted">Hutan Kota Pavilion · Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="lms-section">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Lokasi Acara · Senayan Jakarta</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Hutan Kota by Plataran · Pavilion Senayan</p>
+        </div>
+        <div class="lms-card lms-map-card">
+          <div class="lms-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Midnight Starlight"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2244,106.8035&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lms-map-address editable">Jl. Jenderal Sudirman Kav. 54–55, Gelora, Tanah Abang, Jakarta Pusat 10270</p>
+          <a class="lms-btn-primary btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2244,106.8035" target="_blank" rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH -->
+    <section id="kisah" class="lms-section is-alt">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Konstelasi Cerita</p>
+          <h2 class="editable">Kisah Perjalanan Kami</h2>
+          <p class="editable">Tiga titik bintang yang saling bertemu dan menyusun arah menuju rumah yang sama.</p>
+        </div>
+        <div class="lms-timeline">
+          <article class="lms-card lms-story-item">
+            <div class="lms-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Pertemuan Pertama</h3>
+              <p class="editable">Berjumpa saat lokakarya astronomi dan desain pencahayaan di Jakarta Selatan.</p>
+            </div>
+          </article>
+          <article class="lms-card lms-story-item">
+            <div class="lms-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Malam Pertunangan</h3>
+              <p class="editable">Mengucap komitmen keluarga di bawah cahaya lampu taman yang hangat di Menteng.</p>
+            </div>
+          </article>
+          <article class="lms-card lms-story-item">
+            <div class="lms-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Babak Baru Dimulai</h3>
+              <p class="editable">Mengikat janji sehidup semati di bawah langit malam Senayan bersama orang terkasih.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="lms-section">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Kenangan Di Bawah Bintang</h2>
+          <p class="editable">Potret hangat yang menemani perjalanan cinta Arjun dan Nadine.</p>
+        </div>
+        <div class="lms-gallery-grid">
+          <div class="lms-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Midnight Starlight 1" loading="lazy" decoding="async" /></div>
+          <div class="lms-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Midnight Starlight 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP DIGITAL -->
+    <section id="angpao" class="lms-section is-alt">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa restu Anda merupakan karunia terindah. Jika berkenan mengirimkan tanda kasih:</p>
+        </div>
+        <div class="lms-gift-grid">
+          <article class="lms-gift-card">
+            <div class="lms-gift-seal" aria-hidden="true"><span>AD</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7310 4928 1105</code>
+            <p class="editable lms-muted">a.n. Arjun Danendra</p>
+            <button type="button" class="lms-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lms-gift-card">
+            <div class="lms-gift-seal" aria-hidden="true"><span>NA</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1260 0891 4402 3</code>
+            <p class="editable lms-muted">a.n. Nadine Aurelia</p>
+            <button type="button" class="lms-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="lms-section">
+      <div class="lms-inner lms-reveal">
+        <div class="lms-heading">
+          <p class="lms-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Silakan konfirmasi kehadiran serta titipkan doa terbaik untuk Arjun &amp; Nadine.</p>
+        </div>
+        <div class="lms-card lms-rsvp-wrap">
+          <div class="lms-rsvp-summary" id="lms-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="lms-rsvp-form" class="lms-rsvp-form" novalidate>
+            <div class="lms-field">
+              <label for="lms-guest-input">Nama Lengkap</label>
+              <input id="lms-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lms-field-row">
+              <div class="lms-field">
+                <label for="lms-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lms-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lms-field">
+                <label for="lms-count-input">Jumlah Tamu</label>
+                <input id="lms-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lms-field">
+              <label for="lms-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lms-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa terbaik untuk Arjun &amp; Nadine..." required></textarea>
+            </div>
+            <button type="submit" class="lms-btn-primary lms-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+          <div id="lms-rsvp-list" class="lms-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="lms-section lms-footer is-alt">
+      <div class="lms-inner lms-reveal">
+        <p class="lms-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lms-footer-text editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi cahaya terindah pada malam bersejarah kami.</p>
+        <a class="lms-btn-primary" href="https://wa.me/6281294102288?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Arjun%20%26%20Nadine." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lms-footer-names editable">Arjun &amp; Nadine</strong>
+        <p class="lms-footer-families editable">Keluarga Bpk. Bramantyo Danendra &amp; Keluarga Bpk. Darmawan Putra</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="lms-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Malam">
+    <span class="lms-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="lms-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="lms-lightbox" class="lms-lightbox">
+    <button type="button" id="lms-lightbox-close" class="lms-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lms-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lms-toast" class="lms-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-30"></script>
+  <script src="editor.js?v=20261221-30"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
