@@ -1,0 +1,41 @@
+name: Docker CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application images
+        run: |
+          docker build -t asakisah-api .
+          docker build -f deploy/Dockerfile.web -t asakisah-web .
+      - name: Validate Caddy configuration
+        run: docker run --rm asakisah-web caddy validate --config /etc/caddy/Caddyfile
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DOCKER_DEPLOY_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: docker-production-deploy
+      cancel-in-progress: false
+    steps:
+      - name: Deploy tested revision over SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DOCKER_DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DOCKER_DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DOCKER_DEPLOY_KEY }}
+          DEPLOY_HOST_KEY: ${{ secrets.DOCKER_DEPLOY_HOST_KEY }}
+          REVISION: ${{ github.sha }}
+        run: |
+          set -eu
+          test -n "$DEPLOY_HOST" && test -n "$DEPLOY_USER" && test -n "$DEPLOY_KEY" && test -n "$DEPLOY_HOST_KEY"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "bash /root/asakisah.id/deploy/deploy.sh $REVISION"
