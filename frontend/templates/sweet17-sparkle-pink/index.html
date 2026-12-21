@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#692145" />
+  <meta name="description" content="Undangan Sweet Seventeen Sparkle bernuansa kilau glitter pink elegan, balon satin pastel, cahaya pesta glamour, galeri, peta lokasi, dan RSVP." />
+  <title>Sweet Seventeen Sparkle · Kiara Aurelia</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-33" />
+</head>
+<body class="s17-locked" data-theme-mode="light">
+  <div id="s17-particles" class="s17-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="s17-cover" class="s17-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="s17-cover-card">
+      <div class="s17-crest" aria-hidden="true">
+        <svg viewBox="0 0 92 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="22" rx="10" ry="12" fill="#f7c5df" stroke="#692145" stroke-width="1"/>
+          <path d="M26 34 C24 40 28 44 26 48" stroke="#c07399" stroke-width="1" fill="none"/>
+          <ellipse cx="66" cy="22" rx="10" ry="12" fill="#f2a7cf" stroke="#692145" stroke-width="1"/>
+          <path d="M66 34 C68 40 64 44 66 48" stroke="#c07399" stroke-width="1" fill="none"/>
+          <path d="M36 27 L39 14 L46 21 L53 14 L56 27 Z" fill="#f7c5df" stroke="#692145" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="39" cy="13" r="1.8" fill="#692145"/>
+          <circle cx="46" cy="19" r="1.6" fill="#d972a6"/>
+          <circle cx="53" cy="13" r="1.8" fill="#692145"/>
+        </svg>
+      </div>
+      <p class="s17-cover-eyebrow">You Are Invited To The 17th</p>
+      <h2 class="s17-cover-names">Kiara Aurelia</h2>
+      <p class="s17-cover-date">Sabtu, 28 Desember 2030 · Senopati, Jakarta</p>
+      <div class="s17-guest-box">
+        <small>Special Invitation For</small>
+        <strong id="guestNameSlot" data-guest-name>Sahabat Spesial Kiara</strong>
+      </div>
+      <button type="button" id="open-invitation" class="s17-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="s17-section s17-hero">
+      <div class="s17-sparkle-glow" aria-hidden="true"></div>
+      <div class="s17-inner s17-hero-card">
+        <span class="s17-pill editable">Sweet Seventeen · Sparkle Night</span>
+        <p class="s17-eyebrow editable">Celebrating Seventeen Years Of Glow</p>
+        <h1 class="editable">Kiara Aurelia Wijaya</h1>
+        <p class="s17-hero-lead editable">Mari rayakan malam penuh tawa, kilau lampu pesta, dan kenangan tak terlupakan bersama sahabat serta keluarga tercinta di perayaan ulang tahun ke-17 Kiara!</p>
+        <p class="s17-hero-greet">Khusus mengundang <strong data-guest-name>Sahabat Spesial Kiara</strong></p>
+        <div class="s17-hero-date editable">Sabtu, 28 Desember 2030 · Lumiere Sky Lounge</div>
+
+        <div class="s17-countdown" data-countdown-date="2030-12-28T18:30:00+07:00" aria-label="Hitung mundur Sweet Seventeen Kiara">
+          <div class="s17-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="s17-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="s17-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="s17-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KUTIPAN -->
+    <section id="ayat" class="s17-section is-pink">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-card s17-quote-card">
+          <span class="s17-ribbon-bar" aria-hidden="true"></span>
+          <p class="s17-quote-kicker editable">Chapter Seventeen</p>
+          <p class="s17-quote-text editable">“Tujuh belas bukan hanya tentang angka baru, melainkan tentang mimpi yang makin berani, persahabatan yang hangat, dan kilau masa muda yang layak dirayakan.”</p>
+          <p class="s17-quote-ref editable">Kiara Aurelia · Jakarta 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL -->
+    <section id="mempelai" class="s17-section">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Birthday Girl &amp; Family</p>
+          <h2 class="editable">Tuan Rumah Perayaan</h2>
+          <p class="editable">Dipersembahkan penuh cinta oleh keluarga besar untuk malam spesial Kiara.</p>
+        </div>
+        <div class="s17-couple-grid">
+          <article class="s17-card s17-person">
+            <div class="s17-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Kiara Aurelia Sweet Seventeen Sparkle" loading="lazy" decoding="async" />
+            </div>
+            <p class="s17-role editable">The Birthday Girl</p>
+            <h3 class="editable">Kiara Aurelia Wijaya</h3>
+            <p class="editable">Lahir 28 Desember 2013 · Pecinta musik, fotografi, dan seni fashion</p>
+            <p class="s17-origin editable">Sweet 17th Chapter</p>
+          </article>
+          <article class="s17-card s17-person">
+            <div class="s17-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Keluarga Host Sweet Seventeen Sparkle" loading="lazy" decoding="async" />
+            </div>
+            <p class="s17-role editable">Host &amp; Parents</p>
+            <h3 class="editable">Bpk. Kevin &amp; Ibu Tessa</h3>
+            <p class="editable">Keluarga besar Kevin Wijaya &amp; Tessa Maharani</p>
+            <p class="s17-origin editable">Senopati · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="s17-section is-pink">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Party Schedule</p>
+          <h2 class="editable">Malam Perayaan &amp; Dress Code</h2>
+          <p class="editable">Dress code glamour: pastel pink, berry wine, champagne, atau satin shimmering silver.</p>
+        </div>
+        <div class="s17-events-grid">
+          <article class="s17-card s17-event">
+            <span class="s17-tag editable">Open Gate</span>
+            <h3 class="editable">Welcome Drink &amp; Photobooth</h3>
+            <p class="s17-event-date editable">Sabtu, 28 Desember 2030</p>
+            <p class="editable">18.30 – 19.30 WIB</p>
+            <p class="s17-muted editable">Sky Terrace · Lumiere Sky Lounge Senopati</p>
+          </article>
+          <article class="s17-card s17-event">
+            <span class="s17-tag editable">Main Party</span>
+            <h3 class="editable">Candle Blowing, Dinner &amp; DJ</h3>
+            <p class="s17-event-date editable">Sabtu, 28 Desember 2030</p>
+            <p class="editable">19.30 – 22.30 WIB</p>
+            <p class="s17-muted editable">Main Glass Hall · Lumiere Sky Lounge</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="s17-section">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Venue</p>
+          <h2 class="editable">Lumiere Sky Lounge</h2>
+          <p class="editable">Jl. Suryo No. 28, Senopati, Kebayoran Baru, Jakarta Selatan</p>
+        </div>
+        <div class="s17-card s17-map-card">
+          <div class="s17-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Sweet Seventeen Sparkle"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2319,106.8117&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="s17-map-address editable">Jl. Suryo No. 28 Lantai Rooftop, Rawa Barat, Kebayoran Baru, Jakarta Selatan 12180</p>
+          <a class="s17-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2319,106.8117" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MOMEN -->
+    <section id="kisah" class="s17-section is-pink">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Highlight Nights</p>
+          <h2 class="editable">Rundown Seru Sweet 17th</h2>
+          <p class="editable">Jangan lewatkan setiap momen seru yang sudah disiapkan untuk kamu.</p>
+        </div>
+        <div class="s17-story-grid">
+          <article class="s17-card s17-story-card">
+            <span class="s17-story-year editable">18.30</span>
+            <h3 class="editable">Pink Carpet Arrival</h3>
+            <p class="editable">Abadikan gaya terbaikmu di pink carpet photobooth dan tulis harapan di memory wall.</p>
+          </article>
+          <article class="s17-card s17-story-card">
+            <span class="s17-story-year editable">20.00</span>
+            <h3 class="editable">Toast &amp; Tiup Lilin</h3>
+            <p class="editable">Momen puncak sambutan keluarga, pemotongan kue 17 tahun, serta games hadiah menarik.</p>
+          </article>
+          <article class="s17-card s17-story-card">
+            <span class="s17-story-year editable">21.00</span>
+            <h3 class="editable">Sparkle Dance Floor</h3>
+            <p class="editable">Bernyanyi dan menari bersama di bawah lampu disco lembut sampai malam selesai.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="s17-section">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Lookbook</p>
+          <h2 class="editable">Galeri Kiara</h2>
+          <p class="editable">Ketuk foto untuk memperbesar tampilan layar penuh.</p>
+        </div>
+        <div class="s17-gallery-grid">
+          <div class="s17-card s17-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Sweet Seventeen Sparkle 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="s17-card s17-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Sweet Seventeen Sparkle 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KADO DIGITAL -->
+    <section id="angpao" class="s17-section is-pink">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Birthday Gift</p>
+          <h2 class="editable">Kado &amp; Wishlist Digital</h2>
+          <p class="editable">Kehadiranmu adalah hadiah paling berharga. Jika berkenan mengirimkan kado digital:</p>
+        </div>
+        <div class="s17-gift-grid">
+          <article class="s17-card s17-gift-card">
+            <div class="s17-gift-monogram" aria-hidden="true">KA</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6041 9920 1717</code>
+            <p class="s17-muted editable">a.n. Kiara Aurelia Wijaya</p>
+            <button type="button" class="s17-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="s17-card s17-gift-card">
+            <div class="s17-gift-monogram" aria-hidden="true">EW</div>
+            <h3 class="editable">GoPay / OVO</h3>
+            <code class="editable" data-copy-target>0812 8810 1717</code>
+            <p class="s17-muted editable">a.n. Tessa Maharani</p>
+            <button type="button" class="s17-copy-btn" data-copy-account>Salin Nomor</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="s17-section">
+      <div class="s17-inner s17-reveal">
+        <div class="s17-heading">
+          <p class="s17-eyebrow editable">Guest Book</p>
+          <h2 class="editable">Ucapan &amp; RSVP</h2>
+          <p class="editable">Pastikan namamu masuk ke daftar tamu malam spesial ini!</p>
+        </div>
+        <div class="s17-card s17-rsvp-card">
+          <div class="s17-rsvp-summary" id="s17-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Absen</span></div>
+          </div>
+          <form id="s17-rsvp-form" class="s17-rsvp-form" novalidate>
+            <div class="s17-field">
+              <label for="s17-guest-input">Nama Lengkap</label>
+              <input id="s17-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama kamu" required />
+            </div>
+            <div class="s17-field-row">
+              <div class="s17-field">
+                <label for="s17-attendance-input">Kehadiran</label>
+                <select id="s17-attendance-input" name="attendance">
+                  <option value="hadir">Siap Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="s17-field">
+                <label for="s17-count-input">Jumlah Tamu</label>
+                <input id="s17-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="s17-field">
+              <label for="s17-message-input">Ucapan &amp; Harapan</label>
+              <textarea id="s17-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis ucapan manis untuk Kiara..." required></textarea>
+            </div>
+            <button type="submit" class="s17-btn s17-submit">Kirim Konfirmasi</button>
+          </form>
+          <div id="s17-rsvp-list" class="s17-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="s17-section s17-footer is-pink">
+      <div class="s17-inner s17-reveal">
+        <p class="s17-footer-kicker editable">See You On The Dance Floor!</p>
+        <p class="s17-footer-copy editable">Terima kasih sudah menjadi bagian dari perjalanan manis menuju usia tujuh belas tahun Kiara.</p>
+        <a class="s17-btn" href="https://wa.me/6281288103304?text=Hi%20Kiara%2C%20aku%20konfirmasi%20hadir%20di%20Sweet%2017th%20Party!" target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="s17-footer-names editable">Kiara Aurelia</strong>
+        <p class="s17-footer-families editable">Sweet Seventeen Sparkle · 2030</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="s17-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="s17-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="s17-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Profil</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kado</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="s17-lightbox" class="s17-lightbox">
+    <button type="button" id="s17-lightbox-close" class="s17-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="s17-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="s17-toast" class="s17-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-33"></script>
+  <script src="editor.js?v=20261221-33"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

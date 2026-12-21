@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T07:00:32.445Z",
-    "last_batch_completed_at": "2026-12-21T07:06:33.485Z",
-    "next_eligible_at": "2026-12-21T13:00:32.445Z"
+    "last_batch_started_at": "2026-12-21T08:04:42.560Z",
+    "last_batch_completed_at": "2026-12-21T08:10:14.738Z",
+    "next_eligible_at": "2026-12-21T14:04:42.560Z"
   },
   "items": [
     {
@@ -2724,8 +2724,8 @@
       "font_pair": "Cormorant Garamond + Amiri + Plus Jakarta Sans",
       "base_price": 150000,
       "motifs": "Daun zaitun lembut, lengkungan kubah krem bersih, tipografi doa aqiqah",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T08:10:14.665Z"
     },
     {
       "index": 195,
@@ -2738,8 +2738,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Cincin pertunangan, daun sage hijau lembut, bingkai oval emas elegan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T08:10:14.665Z"
     },
     {
       "index": 196,
@@ -2752,8 +2752,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Bunga mawar lembut, mutiara putih, nuansa hangat acara lamaran keluarga",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T08:10:14.665Z"
     },
     {
       "index": 197,
@@ -2766,8 +2766,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 160000,
       "motifs": "Kilau glitter pink elegan, balon satin pastel, cahaya pesta glamour",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T08:10:14.665Z"
     },
     {
       "index": 198,
@@ -2780,8 +2780,8 @@
       "font_pair": "Plus Jakarta Sans + Fredoka",
       "base_price": 150000,
       "motifs": "Taman safari tropis ceria, daun monstera, warna hijau dan kuning hangat",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T08:10:14.665Z"
     },
     {
       "index": 199,
@@ -2794,8 +2794,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Tema pesta ulang tahun dewasa hitam emas, bokeh champagne elegan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T08:10:14.665Z"
     },
     {
       "index": 200,
