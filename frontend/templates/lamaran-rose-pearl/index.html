@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6b3a47" />
+  <meta name="description" content="Undangan Lamaran Rose Pearl bernuansa bunga mawar lembut, mutiara putih, kehangatan keluarga, galeri foto, peta lokasi, dan RSVP." />
+  <title>Lamaran Rose Pearl · Bagas &amp; Clara</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-33" />
+</head>
+<body class="lrp-locked" data-theme-mode="light">
+  <div id="lrp-particles" class="lrp-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="lrp-cover" class="lrp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lrp-cover-card">
+      <div class="lrp-crest" aria-hidden="true">
+        <svg viewBox="0 0 96 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="24" r="3.2" fill="#ffffff" stroke="#c7a5a7" stroke-width="0.9"/>
+          <circle cx="27" cy="24" r="2.6" fill="#f3d8d6"/>
+          <circle cx="48" cy="24" r="9.5" fill="#f3d8d6" stroke="#6b3a47" stroke-width="0.9"/>
+          <circle cx="48" cy="24" r="5.5" fill="#dcaeb1"/>
+          <circle cx="48" cy="24" r="2.4" fill="#6b3a47"/>
+          <circle cx="69" cy="24" r="2.6" fill="#f3d8d6"/>
+          <circle cx="78" cy="24" r="3.2" fill="#ffffff" stroke="#c7a5a7" stroke-width="0.9"/>
+          <path d="M35 28 C30 22 28 18 32 14 C36 16 39 20 40 25 Z" fill="#8b626c" opacity="0.5"/>
+          <path d="M61 28 C66 22 68 18 64 14 C60 16 57 20 56 25 Z" fill="#8b626c" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="lrp-cover-eyebrow">Acara Lamaran Keluarga</p>
+      <h2 class="lrp-cover-names">Bagas &amp; Clara</h2>
+      <p class="lrp-cover-date">Minggu, 15 Desember 2030 · Dago, Bandung</p>
+      <div class="lrp-guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lrp-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="lrp-section lrp-hero">
+      <div class="lrp-rose-wash" aria-hidden="true"></div>
+      <div class="lrp-inner lrp-hero-card">
+        <span class="lrp-pill editable">Rose &amp; Pearl Engagement</span>
+        <p class="lrp-eyebrow editable">Dalam Hangatnya Doa Keluarga</p>
+        <h1 class="editable">Bagas Mahendra &amp; Clara Puspita</h1>
+        <p class="lrp-hero-lead editable">Dengan penuh cinta dan rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri momen bahagia pertunangan dan silaturahmi keluarga besar kami.</p>
+        <p class="lrp-hero-greet">Dengan hormat mengundang <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lrp-hero-date editable">Minggu, 15 Desember 2030 · Rumah Kaca Cempaka, Bandung</div>
+
+        <div class="lrp-countdown" data-countdown-date="2030-12-15T09:30:00+07:00" aria-label="Hitung mundur Lamaran Bagas dan Clara">
+          <div class="lrp-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lrp-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lrp-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lrp-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KUTIPAN -->
+    <section id="ayat" class="lrp-section is-blush">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-card lrp-quote-card">
+          <div class="lrp-pearl-row" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="lrp-quote-kicker editable">Makna Pertemuan</p>
+          <p class="lrp-quote-text editable">“Sebuah ikatan yang indah selalu bertumbuh dari kesabaran, ketulusan keluarga, dan doa hangat yang tak pernah putus sepanjang masa.”</p>
+          <p class="lrp-quote-ref editable">Bagas &amp; Clara · Dago, Bandung</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL PASANGAN -->
+    <section id="mempelai" class="lrp-section">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Calon Mempelai</p>
+          <h2 class="editable">Bagas &amp; Clara</h2>
+          <p class="editable">Memohon restu dari kedua orang tua dan keluarga untuk melangkah menuju pernikahan.</p>
+        </div>
+        <div class="lrp-couple-grid">
+          <article class="lrp-card lrp-person">
+            <div class="lrp-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Bagas Mahendra Lamaran Rose Pearl" loading="lazy" decoding="async" />
+            </div>
+            <p class="lrp-role editable">Calon Mempelai Pria</p>
+            <h3 class="editable">Bagas Mahendra, S.Kom.</h3>
+            <p class="editable">Putra dari Bpk. Agus Mahendra &amp; Ibu Sri Mulyani</p>
+            <p class="lrp-origin editable">Ciumbuleuit · Bandung</p>
+          </article>
+          <article class="lrp-card lrp-person">
+            <div class="lrp-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Clara Puspita Lamaran Rose Pearl" loading="lazy" decoding="async" />
+            </div>
+            <p class="lrp-role editable">Calon Mempelai Wanita</p>
+            <h3 class="editable">Clara Puspita, S.Sn.</h3>
+            <p class="editable">Putri dari Bpk. Ir. Bambang Puspito &amp; Ibu Kartika Sari</p>
+            <p class="lrp-origin editable">Dago Pakar · Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="lrp-section is-blush">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Rangkaian Acara</p>
+          <h2 class="editable">Pertunangan &amp; Jamuan</h2>
+          <p class="editable">Dress code santun bernuansa rosewood, blush pink, mutiara putih, atau dusty mauve.</p>
+        </div>
+        <div class="lrp-events-grid">
+          <article class="lrp-card lrp-event">
+            <span class="lrp-tag editable">Lamaran</span>
+            <h3 class="editable">Pertemuan Dua Keluarga</h3>
+            <p class="lrp-event-date editable">Minggu, 15 Desember 2030</p>
+            <p class="editable">09.30 – 11.00 WIB</p>
+            <p class="lrp-muted editable">Ruang Mawar · Rumah Kaca Cempaka</p>
+          </article>
+          <article class="lrp-card lrp-event">
+            <span class="lrp-tag editable">Santap Siang</span>
+            <h3 class="editable">Tukar Cincin &amp; Foto Keluarga</h3>
+            <p class="lrp-event-date editable">Minggu, 15 Desember 2030</p>
+            <p class="editable">11.00 – 13.30 WIB</p>
+            <p class="lrp-muted editable">Teras Taman Cempaka, Dago Atas, Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="lrp-section">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Lokasi Acara</p>
+          <h2 class="editable">Rumah Kaca Cempaka</h2>
+          <p class="editable">Jl. Pakar Barat No. 14, Dago, Bandung</p>
+        </div>
+        <div class="lrp-card lrp-map-card">
+          <div class="lrp-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Lamaran Rose Pearl"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8632,107.6285&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lrp-map-address editable">Jl. Pakar Barat No. 14, Ciburial, Kec. Cimenyan, Bandung 40198</p>
+          <a class="lrp-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.8632,107.6285" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH -->
+    <section id="kisah" class="lrp-section is-blush">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Cerita Kami</p>
+          <h2 class="editable">Dari Sahabat Menjadi Janji</h2>
+          <p class="editable">Momen lembut yang dirajut bersama sepanjang perjalanan.</p>
+        </div>
+        <div class="lrp-story-grid">
+          <article class="lrp-card lrp-story-card">
+            <span class="lrp-story-year editable">2026</span>
+            <h3 class="editable">Kopi di Bandung</h3>
+            <p class="editable">Berawal dari obrolan santai saat pameran seni di Braga hingga menjadi teman bercerita setiap hari.</p>
+          </article>
+          <article class="lrp-card lrp-story-card">
+            <span class="lrp-story-year editable">2028</span>
+            <h3 class="editable">Restu Keluarga</h3>
+            <p class="editable">Perkenalan hangat kedua keluarga dalam makan malam akhir tahun penuh tawa dan keharuan.</p>
+          </article>
+          <article class="lrp-card lrp-story-card">
+            <span class="lrp-story-year editable">2030</span>
+            <h3 class="editable">Momen Lamaran</h3>
+            <p class="editable">Menyatukan dua keluarga dalam ikatan pertunangan sebelum menyambut hari pernikahan suci.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="lrp-section">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Galeri Kenangan</p>
+          <h2 class="editable">Potret Mawar &amp; Mutiara</h2>
+          <p class="editable">Ketuk foto untuk melihat tampilan layar penuh.</p>
+        </div>
+        <div class="lrp-gallery-grid">
+          <div class="lrp-card lrp-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Lamaran Rose Pearl 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="lrp-card lrp-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Potret Lamaran Rose Pearl 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="lrp-section is-blush">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Kado &amp; Amplop Digital</h2>
+          <p class="editable">Kehadiran Anda menjadi kado terindah bagi kami. Jika berkenan berbagi tanda kasih:</p>
+        </div>
+        <div class="lrp-gift-grid">
+          <article class="lrp-card lrp-gift-card">
+            <div class="lrp-gift-monogram" aria-hidden="true">BM</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>2820 4419 7702</code>
+            <p class="lrp-muted editable">a.n. Bagas Mahendra</p>
+            <button type="button" class="lrp-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="lrp-card lrp-gift-card">
+            <div class="lrp-gift-monogram" aria-hidden="true">CP</div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0441 8823 9910</code>
+            <p class="lrp-muted editable">a.n. Clara Puspita</p>
+            <button type="button" class="lrp-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="lrp-section">
+      <div class="lrp-inner lrp-reveal">
+        <div class="lrp-heading">
+          <p class="lrp-eyebrow editable">Buku Tamu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi</h2>
+          <p class="editable">Sampaikan doa terbaik serta konfirmasi kehadiran Anda.</p>
+        </div>
+        <div class="lrp-card lrp-rsvp-card">
+          <div class="lrp-rsvp-summary" id="lrp-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="lrp-rsvp-form" class="lrp-rsvp-form" novalidate>
+            <div class="lrp-field">
+              <label for="lrp-guest-input">Nama Lengkap</label>
+              <input id="lrp-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lrp-field-row">
+              <div class="lrp-field">
+                <label for="lrp-attendance-input">Kehadiran</label>
+                <select id="lrp-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lrp-field">
+                <label for="lrp-count-input">Jumlah Tamu</label>
+                <input id="lrp-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lrp-field">
+              <label for="lrp-message-input">Ucapan &amp; Doa</label>
+              <textarea id="lrp-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa manis untuk Bagas & Clara..." required></textarea>
+            </div>
+            <button type="submit" class="lrp-btn lrp-submit">Kirim Konfirmasi</button>
+          </form>
+          <div id="lrp-rsvp-list" class="lrp-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="lrp-section lrp-footer is-blush">
+      <div class="lrp-inner lrp-reveal">
+        <p class="lrp-footer-kicker editable">Terima Kasih Atas Doa &amp; Kehadiran</p>
+        <p class="lrp-footer-copy editable">Merupakan kebahagiaan besar bagi kami menyambut keluarga dan sahabat di acara lamaran hangat ini.</p>
+        <a class="lrp-btn" href="https://wa.me/6281288103303?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20Lamaran%20Bagas%20dan%20Clara." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lrp-footer-names editable">Bagas &amp; Clara</strong>
+        <p class="lrp-footer-families editable">Keluarga Agus Mahendra &amp; Bambang Puspito</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="lrp-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="lrp-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="lrp-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Pasangan</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="lrp-lightbox" class="lrp-lightbox">
+    <button type="button" id="lrp-lightbox-close" class="lrp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lrp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lrp-toast" class="lrp-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-33"></script>
+  <script src="editor.js?v=20261221-33"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

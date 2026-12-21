@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2d4739" />
+  <meta name="description" content="Undangan Pertunangan dan Lamaran Sage & Gold bernuansa hijau sage lembut, cincin pertunangan, bingkai oval emas elegan, galeri, peta lokasi, dan RSVP." />
+  <title>Lamaran Sage &amp; Gold · Raka &amp; Nadya</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-33" />
+</head>
+<body class="lsg-locked" data-theme-mode="light">
+  <div id="lsg-particles" class="lsg-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="lsg-cover" class="lsg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lsg-cover-oval">
+      <div class="lsg-crest" aria-hidden="true">
+        <svg viewBox="0 0 92 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="38" cy="24" r="11" stroke="#b99646" stroke-width="1.8"/>
+          <circle cx="54" cy="24" r="11" stroke="#2d4739" stroke-width="1.6"/>
+          <path d="M54 9 L57 13 L54 17 L51 13 Z" fill="#e3c782" stroke="#b99646" stroke-width="0.9"/>
+          <path d="M10 26 C16 20 22 20 26 24" stroke="#4f6d5d" stroke-width="1.1" stroke-linecap="round"/>
+          <ellipse cx="16" cy="20" rx="4" ry="2" transform="rotate(-22 16 20)" fill="#6a8876"/>
+          <path d="M82 26 C76 20 70 20 66 24" stroke="#4f6d5d" stroke-width="1.1" stroke-linecap="round"/>
+          <ellipse cx="76" cy="20" rx="4" ry="2" transform="rotate(22 76 20)" fill="#6a8876"/>
+        </svg>
+      </div>
+      <p class="lsg-cover-eyebrow">The Engagement Of</p>
+      <h2 class="lsg-cover-names">Raka &amp; Nadya</h2>
+      <p class="lsg-cover-date">Sabtu, 07 Desember 2030 · Botanical Pavilion, Jakarta</p>
+      <div class="lsg-guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lsg-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="lsg-section lsg-hero">
+      <div class="lsg-hero-glow" aria-hidden="true"></div>
+      <div class="lsg-inner lsg-hero-oval">
+        <span class="lsg-pill editable">Acara Lamaran · Sage &amp; Gold</span>
+        <p class="lsg-eyebrow editable">Mengikat Janji Dua Keluarga</p>
+        <h1 class="editable">Raka Pratama<span class="lsg-amp">&amp;</span>Nadya Larasati</h1>
+        <p class="lsg-hero-lead editable">Dengan penuh rasa syukur dan kebahagiaan, kami bermaksud mengundang keluarga serta sahabat terkasih untuk hadir pada acara pertunangan dan silaturahmi kedua keluarga besar kami.</p>
+        <p class="lsg-hero-greet">Turut mengundang <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lsg-hero-date editable">Sabtu, 07 Desember 2030 · Kemang, Jakarta Selatan</div>
+
+        <div class="lsg-countdown" data-countdown-date="2030-12-07T10:00:00+07:00" aria-label="Hitung mundur Lamaran Raka dan Nadya">
+          <div class="lsg-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lsg-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lsg-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lsg-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KUTIPAN -->
+    <section id="ayat" class="lsg-section is-sage">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-card lsg-quote-card">
+          <span class="lsg-gold-line" aria-hidden="true"></span>
+          <p class="lsg-quote-kicker editable">Untaian Doa Pertunangan</p>
+          <p class="lsg-quote-text editable">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan untukmu agar kamu cenderung dan merasa tenteram kepadanya, serta menjadikan rasa kasih dan sayang di antara kamu.”</p>
+          <p class="lsg-quote-ref editable">QS. Ar-Rum · Ayat 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL PASANGAN -->
+    <section id="mempelai" class="lsg-section">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Calon Mempelai</p>
+          <h2 class="editable">Dua Hati Bersatu</h2>
+          <p class="editable">Langkah awal penuh harap menuju hari pernikahan yang diberkahi.</p>
+        </div>
+        <div class="lsg-couple-grid">
+          <article class="lsg-card lsg-person">
+            <div class="lsg-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Raka Pratama Lamaran Sage & Gold" loading="lazy" decoding="async" />
+            </div>
+            <p class="lsg-role editable">Calon Mempelai Pria</p>
+            <h3 class="editable">Raka Pratama, S.T.</h3>
+            <p class="editable">Putra pertama dari Bpk. Hendro Pratama &amp; Ibu Ratna Dewi</p>
+            <p class="lsg-origin editable">Cilandak · Jakarta Selatan</p>
+          </article>
+          <article class="lsg-card lsg-person">
+            <div class="lsg-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Nadya Larasati Lamaran Sage & Gold" loading="lazy" decoding="async" />
+            </div>
+            <p class="lsg-role editable">Calon Mempelai Wanita</p>
+            <h3 class="editable">Nadya Larasati, S.Ars.</h3>
+            <p class="editable">Putri kedua dari Bpk. Drs. Surya Darma &amp; Ibu Endang Lestari</p>
+            <p class="lsg-origin editable">Bintaro · Tangerang Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="lsg-section is-sage">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Jadwal Acara</p>
+          <h2 class="editable">Prosesi Lamaran</h2>
+          <p class="editable">Busana rekomendasi: sage green, champagne gold, ivory, atau olive lembut.</p>
+        </div>
+        <div class="lsg-events-grid">
+          <article class="lsg-card lsg-event">
+            <span class="lsg-tag editable">Silaturahmi</span>
+            <h3 class="editable">Penyambutan &amp; Khitbah</h3>
+            <p class="lsg-event-date editable">Sabtu, 07 Desember 2030</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="lsg-muted editable">Glasshouse Utama · Botanical Pavilion Kemang</p>
+          </article>
+          <article class="lsg-card lsg-event">
+            <span class="lsg-tag editable">Ramah Tamah</span>
+            <h3 class="editable">Semat Cincin &amp; Jamuan</h3>
+            <p class="lsg-event-date editable">Sabtu, 07 Desember 2030</p>
+            <p class="editable">11.30 – 14.00 WIB</p>
+            <p class="lsg-muted editable">Teras Taman Sage · Botanical Pavilion Kemang</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="lsg-section">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Peta Lokasi</p>
+          <h2 class="editable">Botanical Pavilion Kemang</h2>
+          <p class="editable">Jl. Kemang Selatan Raya No. 45, Jakarta Selatan</p>
+        </div>
+        <div class="lsg-card lsg-map-card">
+          <div class="lsg-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Lamaran Sage & Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2738,106.8152&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lsg-map-address editable">Jl. Kemang Selatan Raya No. 45, Cilandak Timur, Jakarta Selatan 12560</p>
+          <a class="lsg-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2738,106.8152" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="lsg-section is-sage">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Kisah Kami</p>
+          <h2 class="editable">Menuju Satu Atap</h2>
+          <p class="editable">Setiap langkah kecil yang membawa kami pada janji suci ini.</p>
+        </div>
+        <div class="lsg-story-grid">
+          <article class="lsg-card lsg-story-card">
+            <span class="lsg-story-year editable">2027</span>
+            <h3 class="editable">Awal Pertemuan</h3>
+            <p class="editable">Berkenalan dalam sebuah proyek arsitektur dan lanskap taman kota di kawasan Jakarta Selatan.</p>
+          </article>
+          <article class="lsg-card lsg-story-card">
+            <span class="lsg-story-year editable">2029</span>
+            <h3 class="editable">Satu Visi</h3>
+            <p class="editable">Saling menguatkan mimpi dan mulai memperkenalkan kedua keluarga besar dalam suasana hangat.</p>
+          </article>
+          <article class="lsg-card lsg-story-card">
+            <span class="lsg-story-year editable">2030</span>
+            <h3 class="editable">Hari Lamaran</h3>
+            <p class="editable">Mengikat komitmen secara resmi di depan keluarga tercinta sembari menanti hari akad nikah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="lsg-section">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Momen Hangat Kami</h2>
+          <p class="editable">Ketuk salah satu foto untuk membuka pratinjau penuh.</p>
+        </div>
+        <div class="lsg-gallery-grid">
+          <div class="lsg-card lsg-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Lamaran Sage & Gold 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="lsg-card lsg-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Potret Lamaran Sage & Gold 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="lsg-section is-sage">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop &amp; Hantaran Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah anugerah terindah. Bila berkenan mengirimkan tanda kasih:</p>
+        </div>
+        <div class="lsg-gift-grid">
+          <article class="lsg-card lsg-gift-card">
+            <div class="lsg-gift-monogram" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5270 8841 2903</code>
+            <p class="lsg-muted editable">a.n. Raka Pratama</p>
+            <button type="button" class="lsg-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="lsg-card lsg-gift-card">
+            <div class="lsg-gift-monogram" aria-hidden="true">NL</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1270 0194 6630 8</code>
+            <p class="lsg-muted editable">a.n. Nadya Larasati</p>
+            <button type="button" class="lsg-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="lsg-section">
+      <div class="lsg-inner lsg-reveal">
+        <div class="lsg-heading">
+          <p class="lsg-eyebrow editable">Buku Tamu &amp; RSVP</p>
+          <h2 class="editable">Doa &amp; Konfirmasi</h2>
+          <p class="editable">Tinggalkan ucapan manis dan konfirmasi kehadiran Anda.</p>
+        </div>
+        <div class="lsg-card lsg-rsvp-card">
+          <div class="lsg-rsvp-summary" id="lsg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="lsg-rsvp-form" class="lsg-rsvp-form" novalidate>
+            <div class="lsg-field">
+              <label for="lsg-guest-input">Nama Lengkap</label>
+              <input id="lsg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lsg-field-row">
+              <div class="lsg-field">
+                <label for="lsg-attendance-input">Kehadiran</label>
+                <select id="lsg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lsg-field">
+                <label for="lsg-count-input">Jumlah Tamu</label>
+                <input id="lsg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lsg-field">
+              <label for="lsg-message-input">Ucapan &amp; Doa</label>
+              <textarea id="lsg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa untuk Raka & Nadya..." required></textarea>
+            </div>
+            <button type="submit" class="lsg-btn lsg-submit">Kirim Konfirmasi</button>
+          </form>
+          <div id="lsg-rsvp-list" class="lsg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="lsg-section lsg-footer is-sage">
+      <div class="lsg-inner lsg-reveal">
+        <p class="lsg-footer-kicker editable">Terima Kasih Atas Doa Restu Anda</p>
+        <p class="lsg-footer-copy editable">Merupakan suatu kehormatan bagi kedua keluarga apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan langkah awal kami.</p>
+        <a class="lsg-btn" href="https://wa.me/6281288103302?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20Lamaran%20Raka%20dan%20Nadya." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lsg-footer-names editable">Raka &amp; Nadya</strong>
+        <p class="lsg-footer-families editable">Keluarga Hendro Pratama &amp; Surya Darma</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="lsg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="lsg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="lsg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Pasangan</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="lsg-lightbox" class="lsg-lightbox">
+    <button type="button" id="lsg-lightbox-close" class="lsg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lsg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lsg-toast" class="lsg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-33"></script>
+  <script src="editor.js?v=20261221-33"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

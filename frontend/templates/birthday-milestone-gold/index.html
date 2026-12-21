@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a1b24" />
+  <meta name="description" content="Undangan pesta ulang tahun dewasa Birthday Milestone Gold bernuansa hitam emas, bokeh champagne elegan, gala malam, galeri, peta lokasi, dan RSVP." />
+  <title>Birthday Milestone Gold · 40th Gala Celebration</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-33" />
+</head>
+<body class="bmg-locked" data-theme-mode="dark">
+  <div id="bmg-particles" class="bmg-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="bmg-cover" class="bmg-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="bmg-cover-card">
+      <div class="bmg-crest" aria-hidden="true">
+        <svg viewBox="0 0 96 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 24 H34" stroke="#ecc862" stroke-width="1"/>
+          <path d="M62 24 H84" stroke="#ecc862" stroke-width="1"/>
+          <polygon points="48,8 60,24 48,40 36,24" fill="none" stroke="#ecc862" stroke-width="1.5"/>
+          <polygon points="48,14 54,24 48,34 42,24" fill="#ecc862" opacity="0.25"/>
+          <circle cx="48" cy="24" r="3" fill="#ecc862"/>
+        </svg>
+      </div>
+      <p class="bmg-cover-eyebrow">The Golden Milestone · 40th Gala</p>
+      <h2 class="bmg-cover-names">Hendra Gunawan</h2>
+      <p class="bmg-cover-date">Sabtu, 25 Januari 2031 · Menteng, Jakarta</p>
+      <div class="bmg-guest-box">
+        <small>Kepada Yth. Tamu Kehormatan</small>
+        <strong id="guestNameSlot" data-guest-name>Bapak/Ibu Sahabat Terkasih</strong>
+      </div>
+      <button type="button" id="open-invitation" class="bmg-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 1. HERO -->
+    <section id="sampul" class="bmg-section bmg-hero">
+      <div class="bmg-hero-glow" aria-hidden="true"></div>
+      <div class="bmg-inner bmg-hero-card">
+        <span class="bmg-pill editable">Black &amp; Gold · 40th Milestone</span>
+        <p class="bmg-eyebrow editable">An Evening Of Gratitude &amp; Champagne</p>
+        <h1 class="editable">Hendra Gunawan</h1>
+        <p class="bmg-hero-lead editable">Merayakan empat dekade perjalanan hidup, persahabatan sejati, dan pencapaian penuh syukur dalam jamuan malam eksklusif bersama keluarga dan kolega terdekat.</p>
+        <p class="bmg-hero-greet">Merupakan kehormatan mengundang <strong data-guest-name>Bapak/Ibu Sahabat Terkasih</strong></p>
+        <div class="bmg-hero-date editable">Sabtu, 25 Januari 2031 · Grand Meridian Ballroom</div>
+
+        <div class="bmg-countdown" data-countdown-date="2031-01-25T19:00:00+07:00" aria-label="Hitung mundur 40th Milestone Hendra Gunawan">
+          <div class="bmg-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="bmg-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="bmg-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="bmg-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KUTIPAN -->
+    <section id="ayat" class="bmg-section is-alt">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-card bmg-quote-card">
+          <span class="bmg-gold-bar" aria-hidden="true"></span>
+          <p class="bmg-quote-kicker editable">Refleksi Empat Dekade</p>
+          <p class="bmg-quote-text editable">“Usia bukan sekadar hitungan tahun yang berlalu, melainkan himpunan rasa syukur, tawa bersama orang terkasih, serta warisan kebaikan untuk masa mendatang.”</p>
+          <p class="bmg-quote-ref editable">Hendra Gunawan · Menteng 2031</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL -->
+    <section id="mempelai" class="bmg-section">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Host Of The Evening</p>
+          <h2 class="editable">Keluarga &amp; Tuan Rumah</h2>
+          <p class="editable">Menyambut hangat kehadiran sahabat, mitra, dan keluarga dalam gala malam emas.</p>
+        </div>
+        <div class="bmg-couple-grid">
+          <article class="bmg-card bmg-person">
+            <div class="bmg-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Hendra Gunawan Birthday Milestone Gold" loading="lazy" decoding="async" />
+            </div>
+            <p class="bmg-role editable">The Honoree</p>
+            <h3 class="editable">Hendra Gunawan</h3>
+            <p class="editable">Merayakan 40 tahun penuh dedikasi, karya, dan persahabatan</p>
+            <p class="bmg-origin editable">Golden Milestone</p>
+          </article>
+          <article class="bmg-card bmg-person">
+            <div class="bmg-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Pendamping Host Birthday Milestone Gold" loading="lazy" decoding="async" />
+            </div>
+            <p class="bmg-role editable">Co-Host</p>
+            <h3 class="editable">Melisa Hartanto</h3>
+            <p class="editable">Bersama keluarga besar Gunawan &amp; Hartanto</p>
+            <p class="bmg-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="bmg-section is-alt">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Evening Itinerary</p>
+          <h2 class="editable">Gala Dinner &amp; Dress Code</h2>
+          <p class="editable">Dress code formal: black tie, charcoal obsidian, ivory, atau sentuhan champagne gold.</p>
+        </div>
+        <div class="bmg-events-grid">
+          <article class="bmg-card bmg-event">
+            <span class="bmg-tag editable">Cocktail Hour</span>
+            <h3 class="editable">Welcoming &amp; String Quartet</h3>
+            <p class="bmg-event-date editable">Sabtu, 25 Januari 2031</p>
+            <p class="editable">19.00 – 20.00 WIB</p>
+            <p class="bmg-muted editable">Foyer Emas · The Grand Meridian Ballroom</p>
+          </article>
+          <article class="bmg-card bmg-event">
+            <span class="bmg-tag editable">Gala Dinner</span>
+            <h3 class="editable">Toast, Tribute &amp; Live Jazz</h3>
+            <p class="bmg-event-date editable">Sabtu, 25 Januari 2031</p>
+            <p class="editable">20.00 – 23.00 WIB</p>
+            <p class="bmg-muted editable">Grand Ballroom · The Grand Meridian Menteng</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="bmg-section">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Venue</p>
+          <h2 class="editable">The Grand Meridian Ballroom</h2>
+          <p class="editable">Jl. Teuku Umar No. 12, Menteng, Jakarta Pusat</p>
+        </div>
+        <div class="bmg-card bmg-map-card">
+          <div class="bmg-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Birthday Milestone Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1916,106.8321&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="bmg-map-address editable">Jl. Teuku Umar No. 12, Gondangdia, Menteng, Jakarta Pusat 10350</p>
+          <a class="bmg-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.1916,106.8321" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MILESTONE -->
+    <section id="kisah" class="bmg-section is-alt">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Decades In Motion</p>
+          <h2 class="editable">Jejak Perjalanan</h2>
+          <p class="editable">Tiga babak utama yang membentuk cerita dan pencapaian hingga hari ini.</p>
+        </div>
+        <div class="bmg-story-grid">
+          <article class="bmg-card bmg-story-card">
+            <span class="bmg-story-year editable">1991 – 2010</span>
+            <h3 class="editable">Fondasi &amp; Mimpi</h3>
+            <p class="editable">Masa tumbuh bersama keluarga hangat, pendidikan, serta persahabatan awal yang bertahan hingga kini.</p>
+          </article>
+          <article class="bmg-card bmg-story-card">
+            <span class="bmg-story-year editable">2011 – 2025</span>
+            <h3 class="editable">Karya &amp; Keluarga</h3>
+            <p class="editable">Membangun karier, mendirikan keluarga kecil tercinta, dan memperluas kolaborasi bermakna.</p>
+          </article>
+          <article class="bmg-card bmg-story-card">
+            <span class="bmg-story-year editable">2031</span>
+            <h3 class="editable">Babak Keemasan</h3>
+            <p class="editable">Menyambut dekade keempat dengan ketenangan, rasa syukur, dan semangat berbagi inspirasi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="bmg-section">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Private Archive</p>
+          <h2 class="editable">Galeri Kenangan</h2>
+          <p class="editable">Ketuk foto untuk membuka pratinjau layar penuh.</p>
+        </div>
+        <div class="bmg-gallery-grid">
+          <div class="bmg-card bmg-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Birthday Milestone Gold 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="bmg-card bmg-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Birthday Milestone Gold 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KADO / CHARITY -->
+    <section id="angpao" class="bmg-section is-alt">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Appreciation &amp; Gift</p>
+          <h2 class="editable">Tanda Kasih &amp; Donasi</h2>
+          <p class="editable">Kehadiran Anda merupakan kehormatan tertinggi. Bila berkenan mengirimkan tanda kasih atau apresiasi digital:</p>
+        </div>
+        <div class="bmg-gift-grid">
+          <article class="bmg-card bmg-gift-card">
+            <div class="bmg-gift-monogram" aria-hidden="true">HG</div>
+            <h3 class="editable">Bank BCA Prioritas</h3>
+            <code class="editable" data-copy-target>0354 8810 4040</code>
+            <p class="bmg-muted editable">a.n. Hendra Gunawan</p>
+            <button type="button" class="bmg-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="bmg-card bmg-gift-card">
+            <div class="bmg-gift-monogram" aria-hidden="true">MH</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1020 0074 8840 1</code>
+            <p class="bmg-muted editable">a.n. Melisa Hartanto</p>
+            <button type="button" class="bmg-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="bmg-section">
+      <div class="bmg-inner bmg-reveal">
+        <div class="bmg-heading">
+          <p class="bmg-eyebrow editable">Guest Registry</p>
+          <h2 class="editable">Ucapan &amp; RSVP</h2>
+          <p class="editable">Mohon konfirmasi kehadiran Anda paling lambat 18 Januari 2031.</p>
+        </div>
+        <div class="bmg-card bmg-rsvp-card">
+          <div class="bmg-rsvp-summary" id="bmg-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Absen</span></div>
+          </div>
+          <form id="bmg-rsvp-form" class="bmg-rsvp-form" novalidate>
+            <div class="bmg-field">
+              <label for="bmg-guest-input">Nama Lengkap</label>
+              <input id="bmg-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="bmg-field-row">
+              <div class="bmg-field">
+                <label for="bmg-attendance-input">Kehadiran</label>
+                <select id="bmg-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="bmg-field">
+                <label for="bmg-count-input">Jumlah Tamu</label>
+                <input id="bmg-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="bmg-field">
+              <label for="bmg-message-input">Ucapan &amp; Doa</label>
+              <textarea id="bmg-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis ucapan hangat untuk Hendra..." required></textarea>
+            </div>
+            <button type="submit" class="bmg-btn bmg-submit">Kirim Konfirmasi</button>
+          </form>
+          <div id="bmg-rsvp-list" class="bmg-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="bmg-section bmg-footer is-alt">
+      <div class="bmg-inner bmg-reveal">
+        <p class="bmg-footer-kicker editable">Cheers To Forty Years</p>
+        <p class="bmg-footer-copy editable">Terima kasih atas kehadiran, doa, dan persahabatan yang selalu menyertai setiap langkah kami.</p>
+        <a class="bmg-btn" href="https://wa.me/6281288103306?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%2040th%20Milestone%20Gala%20Hendra%20Gunawan." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="bmg-footer-names editable">Hendra Gunawan</strong>
+        <p class="bmg-footer-families editable">The Golden Milestone · 2031</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="bmg-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="bmg-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="bmg-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Host</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="bmg-lightbox" class="bmg-lightbox">
+    <button type="button" id="bmg-lightbox-close" class="bmg-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="bmg-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="bmg-toast" class="bmg-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-33"></script>
+  <script src="editor.js?v=20261221-33"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
