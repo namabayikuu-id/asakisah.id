@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3338" />
+  <meta name="description" content="Undangan pernikahan Modern Glassmorphism Floral dengan panel kaca buram di atas taman botani lembut, kilau pastel mint, hitung mundur, peta lokasi, amplop digital, dan RSVP." />
+  <title>Modern Glassmorphism Floral · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-32" />
+</head>
+<body class="mgb-locked" data-theme-mode="dark">
+  <div id="mgb-particles" class="mgb-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="mgb-cover" class="mgb-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mgb-cover-orbs" aria-hidden="true"></div>
+    <div class="mgb-cover-card">
+      <div class="mgb-pill-badge">Botanical Glasshouse Edition</div>
+      <div class="mgb-floral-crest" aria-hidden="true">
+        <svg viewBox="0 0 96 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 20 H34" stroke="#bfe0dc" stroke-opacity="0.65" stroke-width="1"/>
+          <path d="M62 20 H90" stroke="#bfe0dc" stroke-opacity="0.65" stroke-width="1"/>
+          <path d="M48 6 C53 14 57 17 57 22 C57 27 53 31 48 31 C43 31 39 27 39 22 C39 17 43 14 48 6 Z" stroke="#bfe0dc" stroke-width="1.2" fill="rgba(191,224,220,0.18)"/>
+          <path d="M48 31 C43 27 36 27 32 30 C35 22 41 19 48 21" stroke="#bfe0dc" stroke-width="1" stroke-opacity="0.75"/>
+          <path d="M48 31 C53 27 60 27 64 30 C61 22 55 19 48 21" stroke="#bfe0dc" stroke-width="1" stroke-opacity="0.75"/>
+        </svg>
+      </div>
+      <p class="mgb-cover-eyebrow">The Wedding Of</p>
+      <h2 class="mgb-cover-names">Raka <span>&amp;</span> Alisa</h2>
+      <p class="mgb-cover-date">Sabtu, 20 Juli 2030 · Glasshouse Menteng Park</p>
+      <div class="mgb-guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mgb-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <div class="mgb-ambient-glow" aria-hidden="true"></div>
+
+    <!-- 1. HERO -->
+    <section id="sampul" class="mgb-section mgb-hero">
+      <div class="mgb-inner mgb-glass mgb-hero-pane">
+        <div class="mgb-hero-top">
+          <span class="editable">20 . 07 . 2030</span>
+          <span class="editable">Jakarta Pusat</span>
+        </div>
+        <p class="mgb-eyebrow editable">Walimatul Ursy · Garden Conservatory</p>
+        <h1 class="editable">Raka <em>&amp;</em> Alisa</h1>
+        <p class="mgb-hero-lead editable">Di balik cahaya kaca dan keharuman taman bunga putih, kami mengundang Anda merayakan ikatan suci dalam kehangatan dan doa restu.</p>
+        <p class="mgb-hero-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mgb-hero-date editable">Sabtu, 20 Juli 2030 · Glasshouse Menteng Park</div>
+
+        <div class="mgb-countdown" data-countdown-date="2030-07-20T09:00:00+07:00" aria-label="Hitung mundur pernikahan Raka dan Alisa">
+          <div class="mgb-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mgb-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mgb-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mgb-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-glass mgb-quote-card">
+          <p class="mgb-quote-kicker editable">Kutipan Kasih</p>
+          <p class="mgb-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya.”</p>
+          <p class="mgb-quote-ref editable">QS. Ar-Rum : 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Kedua Mempelai</p>
+          <h2 class="editable">Raka &amp; Alisa</h2>
+          <p class="editable">Dengan penuh rasa syukur kami memperkenalkan putra dan putri yang akan mengikat janji suci.</p>
+        </div>
+        <div class="mgb-couple-grid">
+          <article class="mgb-glass mgb-person">
+            <div class="mgb-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Glassmorphism Floral" loading="lazy" decoding="async" />
+            </div>
+            <p class="mgb-role editable">Mempelai Pria</p>
+            <h3 class="editable">Raka Pradipta, S.T.</h3>
+            <p class="editable">Putra pertama dari Bpk. Wirawan Pradipta &amp; Ibu Ratna Sari</p>
+            <p class="mgb-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+          <article class="mgb-glass mgb-person">
+            <div class="mgb-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Glassmorphism Floral" loading="lazy" decoding="async" />
+            </div>
+            <p class="mgb-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Alisa Maharani, S.Ds.</h3>
+            <p class="editable">Putri kedua dari Bpk. Dharma Kusuma &amp; Ibu Lestari Wulandari</p>
+            <p class="mgb-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Rangkaian Hari Bahagia</p>
+          <h2 class="editable">Akad &amp; Resepsi</h2>
+          <p class="editable">Dress code yang disarankan: Sage lembut, mint pastel, ivory mutiara, atau slate gelap.</p>
+        </div>
+        <div class="mgb-events-grid">
+          <article class="mgb-glass mgb-event">
+            <span class="mgb-tag editable">Sesi 01</span>
+            <h3 class="editable">Akad Nikah</h3>
+            <p class="mgb-event-date editable">Sabtu, 20 Juli 2030</p>
+            <p class="editable">09.00 – 10.30 WIB</p>
+            <p class="mgb-muted editable">Orchid Glass Pavilion · Menteng Park</p>
+          </article>
+          <article class="mgb-glass mgb-event">
+            <span class="mgb-tag editable">Sesi 02</span>
+            <h3 class="editable">Resepsi Taman Kaca</h3>
+            <p class="mgb-event-date editable">Sabtu, 20 Juli 2030</p>
+            <p class="editable">11.30 – 14.30 WIB</p>
+            <p class="mgb-muted editable">Main Conservatory Hall · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Lokasi Acara</p>
+          <h2 class="editable">Peta Glasshouse Menteng Park</h2>
+          <p class="editable">Temukan rute tercepat menuju ruang kaca dan taman bunga kami.</p>
+        </div>
+        <div class="mgb-glass mgb-map-card">
+          <div class="mgb-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Glassmorphism Floral"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1972,106.8358&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mgb-map-address editable">Jl. Teuku Umar No. 18, Gondangdia, Kec. Menteng, Jakarta Pusat 10350</p>
+          <a class="mgb-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.1972,106.8358" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Kisah Kami</p>
+          <h2 class="editable">Jejak Pertemuan</h2>
+          <p class="editable">Momen-momen tenang yang menumbuhkan kepercayaan hingga menuju pelaminan.</p>
+        </div>
+        <div class="mgb-story-grid">
+          <article class="mgb-glass mgb-story-card">
+            <span class="mgb-story-year editable">2026</span>
+            <h3 class="editable">Pameran Botani Kota</h3>
+            <p class="editable">Pertemuan pertama di sudut instalasi kaca botani Jakarta yang membuka obrolan tentang alam dan desain.</p>
+          </article>
+          <article class="mgb-glass mgb-story-card">
+            <span class="mgb-story-year editable">2028</span>
+            <h3 class="editable">Pertemuan Keluarga</h3>
+            <p class="editable">Menyatukan doa restu kedua orang tua dalam malam silaturahmi hangat berhias bunga putih.</p>
+          </article>
+          <article class="mgb-glass mgb-story-card">
+            <span class="mgb-story-year editable">2030</span>
+            <h3 class="editable">Menuju Rumah Kaca</h3>
+            <p class="editable">Memulai lembaran baru sebagai suami istri dengan niat saling meneduhkan dan bertumbuh bersama.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Bingkai Kenangan</h2>
+          <p class="editable">Ketuk foto untuk membuka tampilan layar penuh.</p>
+        </div>
+        <div class="mgb-gallery-grid">
+          <div class="mgb-glass mgb-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Prewedding Modern Glassmorphism Floral 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="mgb-glass mgb-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Prewedding Modern Glassmorphism Floral 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP DIGITAL -->
+    <section id="angpao" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa restu Anda adalah kado terindah. Bila berkenan berbagi tanda kasih secara digital:</p>
+        </div>
+        <div class="mgb-gift-grid">
+          <article class="mgb-glass mgb-gift-card">
+            <div class="mgb-gift-monogram" aria-hidden="true">RP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7340 8812 9402</code>
+            <p class="mgb-muted editable">a.n. Raka Pradipta</p>
+            <button type="button" class="mgb-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="mgb-glass mgb-gift-card">
+            <div class="mgb-gift-monogram" aria-hidden="true">AM</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1240 0065 2189 4</code>
+            <p class="mgb-muted editable">a.n. Alisa Maharani</p>
+            <button type="button" class="mgb-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="mgb-section">
+      <div class="mgb-inner mgb-reveal">
+        <div class="mgb-heading">
+          <p class="mgb-eyebrow editable">Buku Tamu</p>
+          <h2 class="editable">Konfirmasi &amp; Doa Restu</h2>
+          <p class="editable">Tinggalkan ucapan dan konfirmasi kehadiran Anda di bawah ini.</p>
+        </div>
+        <div class="mgb-glass mgb-rsvp-card">
+          <div class="mgb-rsvp-summary" id="mgb-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="mgb-rsvp-form" class="mgb-rsvp-form" novalidate>
+            <div class="mgb-field">
+              <label for="mgb-guest-input">Nama Lengkap</label>
+              <input id="mgb-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mgb-field-row">
+              <div class="mgb-field">
+                <label for="mgb-attendance-input">Kehadiran</label>
+                <select id="mgb-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mgb-field">
+                <label for="mgb-count-input">Jumlah Tamu</label>
+                <input id="mgb-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mgb-field">
+              <label for="mgb-message-input">Ucapan &amp; Doa</label>
+              <textarea id="mgb-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Raka &amp; Alisa..." required></textarea>
+            </div>
+            <button type="submit" class="mgb-btn mgb-submit">Kirim Konfirmasi</button>
+          </form>
+          <div id="mgb-rsvp-list" class="mgb-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="mgb-section mgb-footer">
+      <div class="mgb-inner mgb-glass mgb-footer-pane mgb-reveal">
+        <p class="mgb-footer-kicker editable">Terima Kasih Atas Kehadiran Anda</p>
+        <p class="mgb-footer-copy editable">Merupakan kehormatan dan kebahagiaan besar bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan melimpahkan doa terbaik.</p>
+        <a class="mgb-btn" href="https://wa.me/6281288103201?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Raka%20%26%20Alisa." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="mgb-footer-names editable">Raka &amp; Alisa</strong>
+        <p class="mgb-footer-families editable">Keluarga Bpk. Wirawan Pradipta &amp; Keluarga Bpk. Dharma Kusuma</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="mgb-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="mgb-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="mgb-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="mgb-lightbox" class="mgb-lightbox">
+    <button type="button" id="mgb-lightbox-close" class="mgb-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mgb-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mgb-toast" class="mgb-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-32"></script>
+  <script src="editor.js?v=20261221-32"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

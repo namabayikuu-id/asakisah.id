@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#144535" />
+  <meta name="description" content="Undangan Walimatul Khitan Khitanan Putra Saleh Emerald bernuansa hijau zamrud dan emas hangat dengan kubah masjid, lentera islami, galeri keluarga, peta lokasi, amplop digital, dan RSVP." />
+  <title>Khitanan Putra Saleh Emerald · Undangan Walimatul Khitan</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-32" />
+</head>
+<body class="kpe-locked" data-theme-mode="dark">
+  <div id="kpe-particles" class="kpe-particles" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="none" src="../../assets/music/islami-oud.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="kpe-cover" class="kpe-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="kpe-lantern-row" aria-hidden="true">
+      <svg class="kpe-lantern" viewBox="0 0 60 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="0" x2="30" y2="28" stroke="#ebd071" stroke-width="1.4"/>
+        <path d="M22 28 H38 L42 36 H18 Z" fill="#ebd071"/>
+        <path d="M18 36 Q30 31 42 36 L39 72 Q30 82 21 72 Z" fill="rgba(235,208,113,0.22)" stroke="#ebd071" stroke-width="1.4"/>
+        <circle cx="30" cy="54" r="6" fill="#fff0b5"/>
+        <path d="M22 73 H38 L30 88 Z" fill="#ebd071"/>
+      </svg>
+      <svg class="kpe-lantern is-right" viewBox="0 0 60 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="0" x2="30" y2="34" stroke="#ebd071" stroke-width="1.4"/>
+        <path d="M22 34 H38 L42 42 H18 Z" fill="#ebd071"/>
+        <path d="M18 42 Q30 37 42 42 L39 78 Q30 88 21 78 Z" fill="rgba(235,208,113,0.22)" stroke="#ebd071" stroke-width="1.4"/>
+        <circle cx="30" cy="60" r="6" fill="#fff0b5"/>
+        <path d="M22 79 H38 L30 94 Z" fill="#ebd071"/>
+      </svg>
+    </div>
+    <div class="kpe-cover-card">
+      <div class="kpe-dome-seal" aria-hidden="true">
+        <svg viewBox="0 0 72 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 44 V32 Q12 18 36 8 Q60 18 60 32 V44 Z" fill="rgba(235,208,113,0.16)" stroke="#ebd071" stroke-width="1.5"/>
+          <path d="M36 2 V8" stroke="#ebd071" stroke-width="1.5"/>
+          <circle cx="36" cy="2" r="2" fill="#ebd071"/>
+          <polygon points="36,20 38.5,26.5 45,26.5 39.8,30.5 41.8,37 36,33 30.2,37 32.2,30.5 27,26.5 33.5,26.5" fill="#ebd071"/>
+        </svg>
+      </div>
+      <p class="kpe-cover-eyebrow">Walimatul Khitan</p>
+      <h2 class="kpe-cover-names">Zayn Ibrahim Hakim</h2>
+      <p class="kpe-cover-date">Sabtu, 17 Agustus 2030 · Graha Darussalam, Jakarta</p>
+      <div class="kpe-guest-box">
+        <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="kpe-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <div class="kpe-pattern-layer" aria-hidden="true"></div>
+
+    <!-- 1. HERO -->
+    <section id="sampul" class="kpe-section kpe-hero">
+      <div class="kpe-inner kpe-hero-arch">
+        <p class="kpe-bismillah editable">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+        <div class="kpe-crest-pill editable">Walimatul Khitan · Putra Saleh</div>
+        <h1 class="editable">Zayn Ibrahim Hakim</h1>
+        <p class="kpe-hero-lead editable">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i menghadiri tasyakuran Walimatul Khitan putra tercinta kami.</p>
+        <p class="kpe-hero-greet">Teruntuk <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="kpe-hero-date editable">Sabtu, 17 Agustus 2030 · Graha Darussalam, Jakarta Selatan</div>
+
+        <div class="kpe-countdown" data-countdown-date="2030-08-17T08:30:00+07:00" aria-label="Hitung mundur Walimatul Khitan Zayn Ibrahim Hakim">
+          <div class="kpe-cd-cell"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="kpe-cd-cell"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="kpe-cd-cell"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="kpe-cd-cell"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DOA & KUTIPAN -->
+    <section id="doa" class="kpe-section is-alt">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-card kpe-quote-card">
+          <p class="kpe-arabic editable">رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ</p>
+          <p class="kpe-quote-text editable">“Ya Tuhanku, anugerahkanlah kepadaku (seorang anak) yang termasuk orang-orang yang saleh. Semoga Zayn tumbuh sehat, cerdas, amanah, dan menjadi kebanggaan keluarga serta umat.”</p>
+          <p class="kpe-quote-ref editable">QS. As-Saffat : 100</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ORANG TUA ANANDA -->
+    <section id="mempelai" class="kpe-section">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Keluarga Yang Mengundang</p>
+          <h2 class="editable">Orang Tua Ananda Zayn</h2>
+          <p class="editable">Putra kedua tercinta: Zayn Ibrahim Hakim (9 tahun). Bersama keluarga besar kami memohon kehadiran serta doa restu terbaik.</p>
+        </div>
+        <div class="kpe-couple-grid">
+          <article class="kpe-card kpe-person">
+            <div class="kpe-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Ayahanda Khitanan Putra Saleh Emerald" loading="lazy" decoding="async" />
+            </div>
+            <p class="kpe-role editable">Ayahanda</p>
+            <h3 class="editable">H. Farhan Hakim, S.E.</h3>
+            <p class="editable">Putra dari Bpk. H. Abdullah Hakim &amp; Ibu Hj. Halimah</p>
+            <p class="kpe-origin editable">Cilandak · Jakarta Selatan</p>
+          </article>
+          <article class="kpe-card kpe-person">
+            <div class="kpe-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Ibunda Khitanan Putra Saleh Emerald" loading="lazy" decoding="async" />
+            </div>
+            <p class="kpe-role editable">Ibunda</p>
+            <h3 class="editable">Hj. Nadia Rahma, S.Pd.</h3>
+            <p class="editable">Putri dari Bpk. H. Yusuf Maulana &amp; Ibu Hj. Salma</p>
+            <p class="kpe-origin editable">Bintaro · Tangerang Selatan</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="kpe-section is-alt">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Jadwal Acara</p>
+          <h2 class="editable">Rangkaian Walimatul Khitan</h2>
+          <p class="editable">Busana sopan muslim/muslimah bernuansa hijau zamrud, putih gading, atau aksen emas lembut.</p>
+        </div>
+        <div class="kpe-events-grid">
+          <article class="kpe-card kpe-event">
+            <span class="kpe-tag editable">Sesi 01</span>
+            <h3 class="editable">Pengajian &amp; Doa</h3>
+            <p class="kpe-event-date editable">Sabtu, 17 Agustus 2030</p>
+            <p class="editable">08.30 – 09.30 WIB</p>
+            <p class="kpe-muted editable">Ruang Mihrab Utama · Graha Darussalam</p>
+          </article>
+          <article class="kpe-card kpe-event">
+            <span class="kpe-tag editable">Sesi 02</span>
+            <h3 class="editable">Prosesi Sungkeman</h3>
+            <p class="kpe-event-date editable">Sabtu, 17 Agustus 2030</p>
+            <p class="editable">09.30 – 10.30 WIB</p>
+            <p class="kpe-muted editable">Panggung Keluarga · Graha Darussalam</p>
+          </article>
+          <article class="kpe-card kpe-event">
+            <span class="kpe-tag editable">Sesi 03</span>
+            <h3 class="editable">Tasyakuran &amp; Ramah Tamah</h3>
+            <p class="kpe-event-date editable">Sabtu, 17 Agustus 2030</p>
+            <p class="editable">10.30 – 14.00 WIB</p>
+            <p class="kpe-muted editable">Hall Zamrud · Graha Darussalam, Jakarta</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="kpe-section">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Peta Lokasi</p>
+          <h2 class="editable">Graha Darussalam Jakarta</h2>
+          <p class="editable">Jl. TB Simatupang Kav. 22, Cilandak, Jakarta Selatan</p>
+        </div>
+        <div class="kpe-card kpe-map-card">
+          <div class="kpe-map-frame">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Khitanan Putra Saleh Emerald"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.2925,106.7985&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="kpe-map-address editable">Jl. TB Simatupang Kav. 22, Cilandak Barat, Jakarta Selatan 12430</p>
+          <a class="kpe-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.2925,106.7985" target="_blank" rel="noopener noreferrer">
+            Petunjuk Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. JEJAK LANGKAH -->
+    <section id="kisah" class="kpe-section is-alt">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Tumbuh Kembang</p>
+          <h2 class="editable">Jejak Langkah Zayn</h2>
+          <p class="editable">Rasa syukur atas setiap tahap pertumbuhan ananda menuju usia yang semakin matang.</p>
+        </div>
+        <div class="kpe-story-list">
+          <article class="kpe-card kpe-story-row">
+            <div class="kpe-story-year editable">2021</div>
+            <div>
+              <h3 class="editable">Kelahiran Penuh Syukur</h3>
+              <p class="editable">Zayn Ibrahim Hakim lahir sehat di Jakarta Selatan menjadi pelita baru dalam rumah kami.</p>
+            </div>
+          </article>
+          <article class="kpe-card kpe-story-row">
+            <div class="kpe-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Rajin Mengaji &amp; Belajar</h3>
+              <p class="editable">Mulai masuk sekolah dasar, gemar sepak bola, sains, dan menghafal surat-surat pendek.</p>
+            </div>
+          </article>
+          <article class="kpe-card kpe-story-row">
+            <div class="kpe-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Walimatul Khitan</h3>
+              <p class="editable">Melangkah dengan keberanian menjalankan sunnah Nabi dan memohon doa restu seluruh kerabat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="kpe-section">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Galeri Keluarga</p>
+          <h2 class="editable">Potret Kebahagiaan</h2>
+          <p class="editable">Ketuk foto untuk memperbesar kenangan hangat keluarga kami.</p>
+        </div>
+        <div class="kpe-gallery-grid">
+          <div class="kpe-card kpe-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Keluarga Khitanan Putra Saleh Emerald 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="kpe-card kpe-gallery-item image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Suasana Tasyakuran Khitanan Putra Saleh Emerald 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH -->
+    <section id="angpao" class="kpe-section is-alt">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa tulus Anda sangat berarti. Bagi yang berkenan mengirimkan hadiah untuk ananda Zayn:</p>
+        </div>
+        <div class="kpe-gift-grid">
+          <article class="kpe-card kpe-gift-card">
+            <div class="kpe-gift-monogram" aria-hidden="true">FH</div>
+            <h3 class="editable">Bank BSI</h3>
+            <code class="editable" data-copy-target>7201 5548 9910</code>
+            <p class="kpe-muted editable">a.n. Farhan Hakim</p>
+            <button type="button" class="kpe-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="kpe-card kpe-gift-card">
+            <div class="kpe-gift-monogram" aria-hidden="true">NR</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1270 0081 4432 9</code>
+            <p class="kpe-muted editable">a.n. Nadia Rahma</p>
+            <button type="button" class="kpe-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="kpe-section">
+      <div class="kpe-inner kpe-reveal">
+        <div class="kpe-heading">
+          <p class="kpe-eyebrow editable">Buku Tamu &amp; Doa</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Tuliskan doa terbaik untuk ananda Zayn Ibrahim Hakim.</p>
+        </div>
+        <div class="kpe-card kpe-rsvp-card">
+          <div class="kpe-rsvp-summary" id="kpe-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="kpe-rsvp-form" class="kpe-rsvp-form" novalidate>
+            <div class="kpe-field">
+              <label for="kpe-guest-input">Nama Lengkap</label>
+              <input id="kpe-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="kpe-field-row">
+              <div class="kpe-field">
+                <label for="kpe-attendance-input">Kehadiran</label>
+                <select id="kpe-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="kpe-field">
+                <label for="kpe-count-input">Jumlah Tamu</label>
+                <input id="kpe-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="kpe-field">
+              <label for="kpe-message-input">Doa &amp; Ucapan</label>
+              <textarea id="kpe-message-input" name="message" rows="3" maxlength="1000" placeholder="Tulis doa untuk ananda Zayn..." required></textarea>
+            </div>
+            <button type="submit" class="kpe-btn kpe-submit">Kirim Ucapan &amp; RSVP</button>
+          </form>
+          <div id="kpe-rsvp-list" class="kpe-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="kpe-section kpe-footer is-alt">
+      <div class="kpe-inner kpe-reveal">
+        <p class="kpe-footer-kicker editable">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="kpe-footer-copy editable">Merupakan kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu untuk ananda Zayn.</p>
+        <a class="kpe-btn" href="https://wa.me/6281288103202?text=Assalamu%27alaikum%2C%20saya%20konfirmasi%20kehadiran%20di%20Walimatul%20Khitan%20Zayn%20Ibrahim%20Hakim." target="_blank" rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="kpe-footer-names editable">Zayn Ibrahim Hakim</strong>
+        <p class="kpe-footer-families editable">Keluarga H. Farhan Hakim &amp; Hj. Nadia Rahma</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="kpe-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Oud Islami">
+    <span class="kpe-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="kpe-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Ortu</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="kpe-lightbox" class="kpe-lightbox">
+    <button type="button" id="kpe-lightbox-close" class="kpe-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="kpe-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="kpe-toast" class="kpe-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-32"></script>
+  <script src="editor.js?v=20261221-32"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T06:03:28.456Z",
-    "last_batch_completed_at": "2026-12-21T06:09:52.727Z",
-    "next_eligible_at": "2026-12-21T12:03:28.456Z"
+    "last_batch_started_at": "2026-12-21T07:00:32.445Z",
+    "last_batch_completed_at": "2026-12-21T07:06:33.485Z",
+    "next_eligible_at": "2026-12-21T13:00:32.445Z"
   },
   "items": [
     {
@@ -2640,8 +2640,8 @@
       "font_pair": "Plus Jakarta Sans + Playfair Display",
       "base_price": 170000,
       "motifs": "Panel kaca buram modern di atas taman bunga lembut, kilau pastel bersih",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T07:06:33.414Z"
     },
     {
       "index": 189,
@@ -2654,8 +2654,8 @@
       "font_pair": "Cinzel + Amiri + Plus Jakarta Sans",
       "base_price": 155000,
       "motifs": "Kubah masjid hijau zamrud, lentera islami hangat, bingkai bintang emas ceria",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T07:06:33.414Z"
     },
     {
       "index": 190,
@@ -2668,8 +2668,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 150000,
       "motifs": "Langit biru cerah, ilustrasi masjid megah, awan lembut dan aksen emas",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T07:06:33.414Z"
     },
     {
       "index": 191,
@@ -2682,8 +2682,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 155000,
       "motifs": "Motif batik parang klasik hangat, gunungan, nuansa syukuran keluarga Jawa",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T07:06:33.414Z"
     },
     {
       "index": 192,
@@ -2696,8 +2696,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 150000,
       "motifs": "Awan pastel biru lembut, bulan sabit emas, bintang gantung bayi islami",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T07:06:33.414Z"
     },
     {
       "index": 193,
@@ -2710,8 +2710,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 150000,
       "motifs": "Bunga pastel peach lembut, bulan sabit emas, ornamen bayi muslimah manis",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T07:06:33.414Z"
     },
     {
       "index": 194,
