@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T05:03:41.613Z",
-    "last_batch_completed_at": "2026-12-21T05:09:34.283Z",
-    "next_eligible_at": "2026-12-21T11:03:41.613Z"
+    "last_batch_started_at": "2026-12-21T06:03:28.456Z",
+    "last_batch_completed_at": "2026-12-21T06:09:52.727Z",
+    "next_eligible_at": "2026-12-21T12:03:28.456Z"
   },
   "items": [
     {
@@ -2556,8 +2556,8 @@
       "font_pair": "Cormorant Garamond + Manrope",
       "base_price": 165000,
       "motifs": "Gaya majalah Kinfolk tenang, tekstur linen oatmeal, bayangan jendela alami",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T06:09:52.686Z"
     },
     {
       "index": 183,
@@ -2570,8 +2570,8 @@
       "font_pair": "Noto Serif + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Minimalisme Wabi-Sabi Jepang, kertas washi, ranting bambu dan batu taman",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T06:09:52.686Z"
     },
     {
       "index": 184,
@@ -2584,8 +2584,8 @@
       "font_pair": "Plus Jakarta Sans + Cormorant Garamond",
       "base_price": 165000,
       "motifs": "Interior kayu ek Skandinavia hangat, cahaya alami, palet netral bersih",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T06:09:52.686Z"
     },
     {
       "index": 185,
@@ -2598,8 +2598,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 170000,
       "motifs": "Pita satin merah muda estetik, renda tipis lembut, nuansa romantis gen-Z",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T06:09:52.686Z"
     },
     {
       "index": 186,
@@ -2612,8 +2612,8 @@
       "font_pair": "Space Grotesk + Cormorant Garamond",
       "base_price": 170000,
       "motifs": "Bingkai rol film analog 35mm hangat, efek grain sinematik, gaya dokumenter",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T06:09:52.686Z"
     },
     {
       "index": 187,
@@ -2626,8 +2626,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 165000,
       "motifs": "Lengkungan dinding plaster tanah liat estetik, bayangan matahari sore",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T06:09:52.686Z"
     },
     {
       "index": 188,
