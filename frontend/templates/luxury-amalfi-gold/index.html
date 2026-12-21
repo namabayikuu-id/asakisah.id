@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b4063" />
+  <meta name="description" content="Undangan pernikahan Luxury Amalfi Coast Gold memadukan keramik majolica biru laut Italia (#1b4063), motif lemon emas Mediterania (#f2cf66), dan kehangatan pesisir matahari terbenam." />
+  <title>Luxury Amalfi Coast Gold · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-28" />
+</head>
+<body class="lag-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="lag-particles" class="lag-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lag-cover" class="lag-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lag-hangings" aria-hidden="true">
+      <div class="lag-hanging"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1b4063" stroke-width="1.25"/>
+      <polygon points="44,76 62,98 44,120 26,98" fill="#ffffff" stroke="#1b4063" stroke-width="1.3"/>
+      <polygon points="44,84 54,98 44,112 34,98" fill="rgba(242,207,102,0.48)" stroke="#1b4063" stroke-width="0.9"/>
+      <ellipse cx="44" cy="144" rx="14" ry="18" fill="#f2cf66" stroke="#b38818" stroke-width="1.2"/>
+      <path d="M44 126 C35 120 26 122 28 131 C34 134 41 130 44 126 Z" fill="#326b51"/>
+      <path d="M44 126 C53 120 62 122 60 131 C54 134 47 130 44 126 Z" fill="#326b51"/>
+      <circle cx="44" cy="168" r="3" fill="#1b4063"/>
+    </svg></div>
+      <div class="lag-hanging is-right"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1b4063" stroke-width="1.25"/>
+      <polygon points="44,76 62,98 44,120 26,98" fill="#ffffff" stroke="#1b4063" stroke-width="1.3"/>
+      <polygon points="44,84 54,98 44,112 34,98" fill="rgba(242,207,102,0.48)" stroke="#1b4063" stroke-width="0.9"/>
+      <ellipse cx="44" cy="144" rx="14" ry="18" fill="#f2cf66" stroke="#b38818" stroke-width="1.2"/>
+      <path d="M44 126 C35 120 26 122 28 131 C34 134 41 130 44 126 Z" fill="#326b51"/>
+      <path d="M44 126 C53 120 62 122 60 131 C54 134 47 130 44 126 Z" fill="#326b51"/>
+      <circle cx="44" cy="168" r="3" fill="#1b4063"/>
+    </svg></div>
+    </div>
+    <div class="lag-cover-card">
+      <div class="lag-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#1b4063" stroke-width="1.5"/>
+      <polygon points="32,12 52,32 32,52 12,32" fill="rgba(27,64,99,0.08)" stroke="#1b4063" stroke-width="1.2"/>
+      <ellipse cx="32" cy="34" rx="9" ry="11" fill="#f2cf66" stroke="#9e7610" stroke-width="1.2"/>
+      <path d="M32 23 C25 18 19 20 21 26 C26 28 30 25 32 23 Z" fill="#326b51"/>
+      <path d="M32 23 C39 18 45 20 43 26 C38 28 34 25 32 23 Z" fill="#326b51"/>
+    </svg></div>
+      <p class="lag-cover-sub">Sole &amp; Mare di Amalfi</p>
+      <p class="lag-cover-kicker">Majolica Tile · Golden Lemon · Mediterranean Blue</p>
+      <h2 class="lag-cover-names">Darren &amp; Giovanna</h2>
+      <p class="lag-cover-date">Sabtu, 16 Juni 2029 · Uluwatu, Bali</p>
+      <div class="lag-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lag-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lag-section lag-hero">
+      <div class="lag-hangings" aria-hidden="true">
+        <div class="lag-hanging"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1b4063" stroke-width="1.25"/>
+      <polygon points="44,76 62,98 44,120 26,98" fill="#ffffff" stroke="#1b4063" stroke-width="1.3"/>
+      <polygon points="44,84 54,98 44,112 34,98" fill="rgba(242,207,102,0.48)" stroke="#1b4063" stroke-width="0.9"/>
+      <ellipse cx="44" cy="144" rx="14" ry="18" fill="#f2cf66" stroke="#b38818" stroke-width="1.2"/>
+      <path d="M44 126 C35 120 26 122 28 131 C34 134 41 130 44 126 Z" fill="#326b51"/>
+      <path d="M44 126 C53 120 62 122 60 131 C54 134 47 130 44 126 Z" fill="#326b51"/>
+      <circle cx="44" cy="168" r="3" fill="#1b4063"/>
+    </svg></div>
+        <div class="lag-hanging is-right"><svg viewBox="0 0 88 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1b4063" stroke-width="1.25"/>
+      <polygon points="44,76 62,98 44,120 26,98" fill="#ffffff" stroke="#1b4063" stroke-width="1.3"/>
+      <polygon points="44,84 54,98 44,112 34,98" fill="rgba(242,207,102,0.48)" stroke="#1b4063" stroke-width="0.9"/>
+      <ellipse cx="44" cy="144" rx="14" ry="18" fill="#f2cf66" stroke="#b38818" stroke-width="1.2"/>
+      <path d="M44 126 C35 120 26 122 28 131 C34 134 41 130 44 126 Z" fill="#326b51"/>
+      <path d="M44 126 C53 120 62 122 60 131 C54 134 47 130 44 126 Z" fill="#326b51"/>
+      <circle cx="44" cy="168" r="3" fill="#1b4063"/>
+    </svg></div>
+      </div>
+      <div class="lag-inner lag-hero-panel">
+        <div class="lag-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="23" x2="88" y2="23" stroke="#1b4063" stroke-width="1.1"/>
+      <line x1="152" y1="23" x2="228" y2="23" stroke="#1b4063" stroke-width="1.1"/>
+      <polygon points="104,23 114,13 124,23 114,33" fill="rgba(27,64,99,0.14)" stroke="#1b4063" stroke-width="1.1"/>
+      <polygon points="116,23 126,13 136,23 126,33" fill="rgba(242,207,102,0.52)" stroke="#1b4063" stroke-width="1.1"/>
+      <circle cx="88" cy="23" r="2.6" fill="#f2cf66" stroke="#1b4063" stroke-width="1"/>
+      <circle cx="152" cy="23" r="2.6" fill="#f2cf66" stroke="#1b4063" stroke-width="1"/>
+    </svg></div>
+        <div class="lag-hero-crest editable">Keramik Majolica · Lemon Emas · Laut Italia</div>
+        <p class="lag-hero-eyebrow editable">Mediterranean Destination Wedding</p>
+        <h1 class="editable">Darren &amp; Giovanna</h1>
+        <p class="lag-hero-intro editable">Dengan sinar kehangatan dan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk merayakan ikrar suci kami di tepian tebing Uluwatu bernuansa pesisir Amalfi.</p>
+        <p class="lag-hero-greet" id="lag-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lag-hero-date editable">Sabtu, 16 Juni 2029 · Uluwatu, Bali</div>
+
+        <div class="lag-countdown" data-countdown-date="2029-06-16T16:30:00+08:00" aria-label="Hitung mundur hari bahagia Darren &amp; Giovanna">
+          <div class="lag-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lag-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lag-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lag-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lag-section is-alt">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-card lag-quote-box">
+          <p class="lag-quote-motif editable">Cahaya Pesisir · Cinta Hangat</p>
+          <p class="lag-quote-extra editable">Untaian Doa</p>
+          <p class="lag-quote-text editable">“Bagaikan mentari keemasan yang menyapa biru laut Mediterania, semoga setiap langkah perjalanan kami selalu dilimpahi tawa, ketulusan, dan kesetiaan.”</p>
+          <p class="lag-quote-source editable">Darren &amp; Giovanna · Uluwatu 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lag-section">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Darren &amp; Giovanna</h2>
+          <p class="editable">Dikelilingi doa terbaik dari kedua keluarga dan desir angin laut selatan, kami mengundang Anda menjadi saksi hari terindah kami.</p>
+        </div>
+
+        <div class="lag-couple-grid">
+          <article class="lag-card lag-profile">
+            <div class="lag-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Amalfi Coast Gold" loading="lazy" decoding="async" />
+            </div>
+            <p class="lag-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Darren Mahendra, S.E.</h3>
+            <p class="editable">Putra pertama dari Bpk. Hartanto Mahendra &amp; Ibu Lidya Tan</p>
+            <p class="lag-profile-origin editable">Sanur · Denpasar, Bali</p>
+          </article>
+
+          <article class="lag-card lag-profile">
+            <div class="lag-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Amalfi Coast Gold" loading="lazy" decoding="async" />
+            </div>
+            <p class="lag-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Giovanna Salim, S.I.Kom.</h3>
+            <p class="editable">Putri kedua dari Bpk. Victor Salim &amp; Ibu Patricia Gunawan</p>
+            <p class="lag-profile-origin editable">Seminyak · Badung, Bali</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lag-section is-alt">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Rangkaian Acara · Cliffside Villa</p>
+          <h2 class="editable">Pemberkatan &amp; Jamuan Pesisir</h2>
+          <p class="editable">Dress code: Amalfi Summer Formal — Biru laut, lemon pastel, linen putih, atau sand gold.</p>
+        </div>
+
+        <div class="lag-events-grid">
+          <article class="lag-card lag-event-card">
+            <span class="lag-event-badge editable">Senja</span>
+            <h3 class="editable">Sunset Vow Ceremony</h3>
+            <p class="lag-event-date editable">Sabtu, 16 Juni 2029</p>
+            <p class="editable">16.30 – 17.30 WITA</p>
+            <p class="editable lag-muted">Sunset Ocean Lawn · Uluwatu</p>
+          </article>
+          <article class="lag-card lag-event-card">
+            <span class="lag-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Limoncello Aperitivo</h3>
+            <p class="lag-event-date editable">Sabtu, 16 Juni 2029</p>
+            <p class="editable">17.30 – 18.30 WITA</p>
+            <p class="editable lag-muted">Majolica Terrace · Cliffside</p>
+          </article>
+          <article class="lag-card lag-event-card">
+            <span class="lag-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Amalfi Courtyard Feast</h3>
+            <p class="lag-event-date editable">Sabtu, 16 Juni 2029</p>
+            <p class="editable">18.30 – 22.00 WITA</p>
+            <p class="editable lag-muted">Amalfi Courtyard Villa · Bali</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lag-section">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Lokasi Acara · Uluwatu Bali</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Cliffside Villa Pecatu · Uluwatu, Bali</p>
+        </div>
+
+        <div class="lag-card lag-map-card">
+          <div class="lag-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Amalfi Coast Gold"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-8.8291,115.0849&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lag-map-address editable">Jl. Pantai Labuansait, Pecatu, Kec. Kuta Selatan, Kabupaten Badung, Bali 80361</p>
+          <a
+            class="lag-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-8.8291,115.0849"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lag-section is-alt">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Jejak Cerita · Amalfi Gold</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari perjalanan musim panas di tepi pantai hingga janji abadi di atas tebing Uluwatu.</p>
+        </div>
+
+        <div class="lag-timeline">
+          <article class="lag-card lag-story-item">
+            <div class="lag-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Liburan Musim Panas</h3>
+              <p class="editable">Berkenalan di sebuah kafe pesisir berhiaskan keramik biru-kuning saat matahari terbenam.</p>
+            </div>
+          </article>
+          <article class="lag-card lag-story-item">
+            <div class="lag-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran Tepi Tebing</h3>
+              <p class="editable">Berjanji bersama di bawah langit senja Bali yang hangat ditemani alunan gitar akustik.</p>
+            </div>
+          </article>
+          <article class="lag-card lag-story-item">
+            <div class="lag-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Perayaan Amalfi Bali</h3>
+              <p class="editable">Mengajak orang-orang tersayang merayakan cinta di bawah naungan ranting lemon dan bintang.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lag-section">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Biru Laut &amp; Mentari Emas</h2>
+          <p class="editable">Sentuhan segar musim panas Mediterania dalam setiap momen hangat kami berdua.</p>
+        </div>
+
+        <div class="lag-gallery-grid">
+          <div class="lag-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Amalfi Coast Gold 1" loading="lazy" decoding="async" /></div>
+          <div class="lag-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Amalfi Coast Gold 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lag-section is-alt">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lag-gift-grid">
+          <article class="lag-gift-card">
+            <div class="lag-gift-seal" aria-hidden="true"><span>DM</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>6040 3198 4427</code>
+            <p class="editable lag-muted">a.n. Darren Mahendra</p>
+            <button type="button" class="lag-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lag-gift-card">
+            <div class="lag-gift-seal" aria-hidden="true"><span>GS</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1450 0772 9103 8</code>
+            <p class="editable lag-muted">a.n. Giovanna Salim</p>
+            <button type="button" class="lag-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lag-section">
+      <div class="lag-inner lag-reveal">
+        <div class="lag-heading">
+          <p class="lag-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lag-card lag-rsvp-wrap">
+          <div class="lag-rsvp-summary" id="lag-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lag-rsvp-form" class="lag-rsvp-form" novalidate>
+            <div class="lag-field">
+              <label for="lag-guest-input">Nama Lengkap</label>
+              <input id="lag-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lag-field-row">
+              <div class="lag-field">
+                <label for="lag-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lag-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lag-field">
+                <label for="lag-count-input">Jumlah Tamu</label>
+                <input id="lag-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lag-field">
+              <label for="lag-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lag-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Darren &amp; Giovanna..." required></textarea>
+            </div>
+            <button type="submit" class="lag-btn-primary lag-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lag-rsvp-list" class="lag-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lag-section lag-footer is-alt">
+      <div class="lag-inner lag-reveal">
+        <p class="lag-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lag-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lag-btn-primary"
+          href="https://wa.me/6281236908844?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Darren%20%26%20Giovanna."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lag-footer-names editable">Darren &amp; Giovanna</strong>
+        <p class="lag-footer-families editable">Keluarga Bpk. Hartanto Mahendra &amp; Keluarga Bpk. Victor Salim</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lag-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Musim Panas Amalfi">
+    <span class="lag-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lag-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lag-lightbox" class="lag-lightbox">
+    <button type="button" id="lag-lightbox-close" class="lag-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lag-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lag-toast" class="lag-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-28"></script>
+  <script src="editor.js?v=20261221-28"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

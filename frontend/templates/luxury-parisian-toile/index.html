@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3552" />
+  <meta name="description" content="Undangan pernikahan Luxury Parisian Toile terinspirasi ilustrasi klasik Toile de Jouy biru porselen Prancis (#1e3552) di atas kertas gading halus dengan bingkai emas antik (#d9c59e)." />
+  <title>Luxury Parisian Toile · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-28" />
+</head>
+<body class="lpt-locked" data-theme-mode="light">
+  <!-- Floating Ambient Particles -->
+  <div id="lpt-particles" class="lpt-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="lpt-cover" class="lpt-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="lpt-hangings" aria-hidden="true">
+      <div class="lpt-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1e3552" stroke-width="1.2" opacity="0.72"/>
+      <path d="M28 50 Q44 38 60 50 Q44 62 28 50 Z" fill="rgba(217,197,158,0.38)" stroke="#1e3552" stroke-width="1.1"/>
+      <ellipse cx="44" cy="118" rx="22" ry="30" fill="rgba(255,255,255,0.72)" stroke="#1e3552" stroke-width="1.35"/>
+      <ellipse cx="44" cy="118" rx="16" ry="23" stroke="#b39560" stroke-width="1" stroke-dasharray="3 2"/>
+      <path d="M44 102 C36 108 36 126 44 134 C52 126 52 108 44 102 Z" fill="rgba(30,53,82,0.18)" stroke="#1e3552" stroke-width="1.1"/>
+      <line x1="44" y1="148" x2="44" y2="178" stroke="#b39560" stroke-width="1.3"/>
+      <circle cx="44" cy="182" r="3.5" fill="#1e3552"/>
+    </svg></div>
+      <div class="lpt-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1e3552" stroke-width="1.2" opacity="0.72"/>
+      <path d="M28 50 Q44 38 60 50 Q44 62 28 50 Z" fill="rgba(217,197,158,0.38)" stroke="#1e3552" stroke-width="1.1"/>
+      <ellipse cx="44" cy="118" rx="22" ry="30" fill="rgba(255,255,255,0.72)" stroke="#1e3552" stroke-width="1.35"/>
+      <ellipse cx="44" cy="118" rx="16" ry="23" stroke="#b39560" stroke-width="1" stroke-dasharray="3 2"/>
+      <path d="M44 102 C36 108 36 126 44 134 C52 126 52 108 44 102 Z" fill="rgba(30,53,82,0.18)" stroke="#1e3552" stroke-width="1.1"/>
+      <line x1="44" y1="148" x2="44" y2="178" stroke="#b39560" stroke-width="1.3"/>
+      <circle cx="44" cy="182" r="3.5" fill="#1e3552"/>
+    </svg></div>
+    </div>
+    <div class="lpt-cover-card">
+      <div class="lpt-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="32" rx="22" ry="26" stroke="#1e3552" stroke-width="1.5"/>
+      <ellipse cx="32" cy="32" rx="17" ry="21" stroke="#b39560" stroke-width="1" stroke-dasharray="3 2"/>
+      <path d="M32 18 C25 25 22 33 32 45 C42 33 39 25 32 18 Z" fill="rgba(30,53,82,0.14)" stroke="#1e3552" stroke-width="1.2"/>
+      <path d="M24 34 Q32 28 40 34" stroke="#b39560" stroke-width="1.2"/>
+      <circle cx="32" cy="30" r="2.2" fill="#1e3552"/>
+    </svg></div>
+      <p class="lpt-cover-sub">Édition Classique de Paris</p>
+      <p class="lpt-cover-kicker">Toile de Jouy · Porcelain Blue · Gilded Frame</p>
+      <h2 class="lpt-cover-names">Sebastian &amp; Camille</h2>
+      <p class="lpt-cover-date">Minggu, 21 Oktober 2029 · Menteng, Jakarta</p>
+      <div class="lpt-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="lpt-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="lpt-section lpt-hero">
+      <div class="lpt-hangings" aria-hidden="true">
+        <div class="lpt-hanging"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1e3552" stroke-width="1.2" opacity="0.72"/>
+      <path d="M28 50 Q44 38 60 50 Q44 62 28 50 Z" fill="rgba(217,197,158,0.38)" stroke="#1e3552" stroke-width="1.1"/>
+      <ellipse cx="44" cy="118" rx="22" ry="30" fill="rgba(255,255,255,0.72)" stroke="#1e3552" stroke-width="1.35"/>
+      <ellipse cx="44" cy="118" rx="16" ry="23" stroke="#b39560" stroke-width="1" stroke-dasharray="3 2"/>
+      <path d="M44 102 C36 108 36 126 44 134 C52 126 52 108 44 102 Z" fill="rgba(30,53,82,0.18)" stroke="#1e3552" stroke-width="1.1"/>
+      <line x1="44" y1="148" x2="44" y2="178" stroke="#b39560" stroke-width="1.3"/>
+      <circle cx="44" cy="182" r="3.5" fill="#1e3552"/>
+    </svg></div>
+        <div class="lpt-hanging is-right"><svg viewBox="0 0 88 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="44" y1="0" x2="44" y2="86" stroke="#1e3552" stroke-width="1.2" opacity="0.72"/>
+      <path d="M28 50 Q44 38 60 50 Q44 62 28 50 Z" fill="rgba(217,197,158,0.38)" stroke="#1e3552" stroke-width="1.1"/>
+      <ellipse cx="44" cy="118" rx="22" ry="30" fill="rgba(255,255,255,0.72)" stroke="#1e3552" stroke-width="1.35"/>
+      <ellipse cx="44" cy="118" rx="16" ry="23" stroke="#b39560" stroke-width="1" stroke-dasharray="3 2"/>
+      <path d="M44 102 C36 108 36 126 44 134 C52 126 52 108 44 102 Z" fill="rgba(30,53,82,0.18)" stroke="#1e3552" stroke-width="1.1"/>
+      <line x1="44" y1="148" x2="44" y2="178" stroke="#b39560" stroke-width="1.3"/>
+      <circle cx="44" cy="182" r="3.5" fill="#1e3552"/>
+    </svg></div>
+      </div>
+      <div class="lpt-inner lpt-hero-panel">
+        <div class="lpt-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="12" y1="23" x2="86" y2="23" stroke="#b39560" stroke-width="1.15"/>
+      <line x1="154" y1="23" x2="228" y2="23" stroke="#b39560" stroke-width="1.15"/>
+      <path d="M88 23 Q104 9 120 23 Q136 9 152 23 Q136 37 120 23 Q104 37 88 23 Z" fill="rgba(30,53,82,0.08)" stroke="#1e3552" stroke-width="1.15"/>
+      <circle cx="120" cy="23" r="4.5" fill="#d9c59e" stroke="#1e3552" stroke-width="1.1"/>
+      <circle cx="86" cy="23" r="2.2" fill="#1e3552"/>
+      <circle cx="154" cy="23" r="2.2" fill="#1e3552"/>
+    </svg></div>
+        <div class="lpt-hero-crest editable">Porselen Biru Prancis · Bingkai Emas</div>
+        <p class="lpt-hero-eyebrow editable">Invitation de Mariage</p>
+        <h1 class="editable">Sebastian &amp; Camille</h1>
+        <p class="lpt-hero-intro editable">Dengan kehangatan dan penuh syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan pernikahan bernuansa klasik Prancis di jantung Menteng, Jakarta.</p>
+        <p class="lpt-hero-greet" id="lpt-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="lpt-hero-date editable">Minggu, 21 Oktober 2029 · Menteng, Jakarta</div>
+
+        <div class="lpt-countdown" data-countdown-date="2029-10-21T16:00:00+07:00" aria-label="Hitung mundur hari bahagia Sebastian &amp; Camille">
+          <div class="lpt-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="lpt-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="lpt-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="lpt-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="lpt-section is-alt">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-card lpt-quote-box">
+          <p class="lpt-quote-motif editable">Keindahan Klasik · Kasih Yang Halus</p>
+          <p class="lpt-quote-extra editable">Untaian Doa</p>
+          <p class="lpt-quote-text editable">“Seperti lukisan porselen biru yang bertahan melintasi generasi, biarlah setiap detik cinta kami terukir lembut dalam kesetiaan dan rasa syukur.”</p>
+          <p class="lpt-quote-source editable">Sebastian &amp; Camille · Menteng 2029</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="lpt-section">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Sebastian &amp; Camille</h2>
+          <p class="editable">Menjaga tradisi penuh keanggunan dari kedua keluarga, kami menyambut hari bahagia untuk mengikat janji suci sehidup semati.</p>
+        </div>
+
+        <div class="lpt-couple-grid">
+          <article class="lpt-card lpt-profile">
+            <div class="lpt-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Parisian Toile" loading="lazy" decoding="async" />
+            </div>
+            <p class="lpt-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Sebastian Pratama, B.Arch.</h3>
+            <p class="editable">Putra pertama dari Bpk. Andreas Pratama &amp; Ibu Margaret Wijaya</p>
+            <p class="lpt-profile-origin editable">Kebayoran Baru · Jakarta Selatan</p>
+          </article>
+
+          <article class="lpt-card lpt-profile">
+            <div class="lpt-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Parisian Toile" loading="lazy" decoding="async" />
+            </div>
+            <p class="lpt-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Camille Halim, S.Sn.</h3>
+            <p class="editable">Putri sulung dari Bpk. Surya Halim &amp; Ibu Yvonne Tanoto</p>
+            <p class="lpt-profile-origin editable">Menteng · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="lpt-section is-alt">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Rangkaian Acara · Heritage Villa</p>
+          <h2 class="editable">Upacara &amp; Dîner de Gala</h2>
+          <p class="editable">Dress code: Parisian Classic — Biru porselen, gading, atau champagne lembut.</p>
+        </div>
+
+        <div class="lpt-events-grid">
+          <article class="lpt-card lpt-event-card">
+            <span class="lpt-event-badge editable">Pagi</span>
+            <h3 class="editable">Tea Ceremony &amp; Welcome</h3>
+            <p class="lpt-event-date editable">Minggu, 21 Oktober 2029</p>
+            <p class="editable">09.30 – 11.00 WIB</p>
+            <p class="editable lpt-muted">Salon Bleu · Menteng Heritage</p>
+          </article>
+          <article class="lpt-card lpt-event-card">
+            <span class="lpt-event-badge editable">Sore</span>
+            <h3 class="editable">Pemberkatan Taman</h3>
+            <p class="lpt-event-date editable">Minggu, 21 Oktober 2029</p>
+            <p class="editable">15.00 – 16.00 WIB</p>
+            <p class="editable lpt-muted">Courtyard Paviliun · Jakarta Pusat</p>
+          </article>
+          <article class="lpt-card lpt-event-card">
+            <span class="lpt-event-badge editable">Malam</span>
+            <h3 class="editable">Dîner de Gala</h3>
+            <p class="lpt-event-date editable">Minggu, 21 Oktober 2029</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable lpt-muted">Salle de Réception · Menteng</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="lpt-section">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Lokasi Acara · Menteng</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Menteng Heritage Villa · Jakarta Pusat</p>
+        </div>
+
+        <div class="lpt-card lpt-map-card">
+          <div class="lpt-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Parisian Toile"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1973,106.8325&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="lpt-map-address editable">Jl. Diponegoro No. 28, Menteng, Kec. Menteng, Kota Jakarta Pusat 10310</p>
+          <a
+            class="lpt-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.1973,106.8325"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="lpt-section is-alt">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Jejak Cerita · Toile de Jouy</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Sebuah kisah romantis yang bermula dari galeri seni dan berkembang menjadi rumah untuk selamanya.</p>
+        </div>
+
+        <div class="lpt-timeline">
+          <article class="lpt-card lpt-story-item">
+            <div class="lpt-story-year editable">2023</div>
+            <div>
+              <h3 class="editable">Galeri Seni &amp; Kopi</h3>
+              <p class="editable">Dipertemukan dalam pameran ilustrasi klasik dan buku arsitektur Eropa di kawasan Menteng.</p>
+            </div>
+          </article>
+          <article class="lpt-card lpt-story-item">
+            <div class="lpt-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Musim Gugur Berjanji</h3>
+              <p class="editable">Momen lamaran sederhana di taman berarsitektur kolonial dengan rangkaian bunga putih.</p>
+            </div>
+          </article>
+          <article class="lpt-card lpt-story-item">
+            <div class="lpt-story-year editable">2029</div>
+            <div>
+              <h3 class="editable">Hari Bahagia</h3>
+              <p class="editable">Merayakan janji pernikahan bersama keluarga tercinta dalam jamuan makan malam intim.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="lpt-section">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Porselen Biru &amp; Momen Kasih</h2>
+          <p class="editable">Kelembutan cahaya sore dan pesona klasik Prancis dalam setiap bingkai kenangan.</p>
+        </div>
+
+        <div class="lpt-gallery-grid">
+          <div class="lpt-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Parisian Toile 1" loading="lazy" decoding="async" /></div>
+          <div class="lpt-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Parisian Toile 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="lpt-section is-alt">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="lpt-gift-grid">
+          <article class="lpt-gift-card">
+            <div class="lpt-gift-seal" aria-hidden="true"><span>SP</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>5420 8871 3309</code>
+            <p class="editable lpt-muted">a.n. Sebastian Pratama</p>
+            <button type="button" class="lpt-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="lpt-gift-card">
+            <div class="lpt-gift-seal" aria-hidden="true"><span>CH</span></div>
+            <h3 class="editable">Bank Permata</h3>
+            <code class="editable" data-copy-target>4110 9203 7741</code>
+            <p class="editable lpt-muted">a.n. Camille Halim</p>
+            <button type="button" class="lpt-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="lpt-section">
+      <div class="lpt-inner lpt-reveal">
+        <div class="lpt-heading">
+          <p class="lpt-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="lpt-card lpt-rsvp-wrap">
+          <div class="lpt-rsvp-summary" id="lpt-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="lpt-rsvp-form" class="lpt-rsvp-form" novalidate>
+            <div class="lpt-field">
+              <label for="lpt-guest-input">Nama Lengkap</label>
+              <input id="lpt-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="lpt-field-row">
+              <div class="lpt-field">
+                <label for="lpt-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="lpt-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="lpt-field">
+                <label for="lpt-count-input">Jumlah Tamu</label>
+                <input id="lpt-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="lpt-field">
+              <label for="lpt-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="lpt-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Sebastian &amp; Camille..." required></textarea>
+            </div>
+            <button type="submit" class="lpt-btn-primary lpt-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="lpt-rsvp-list" class="lpt-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="lpt-section lpt-footer is-alt">
+      <div class="lpt-inner lpt-reveal">
+        <p class="lpt-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="lpt-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="lpt-btn-primary"
+          href="https://wa.me/6281288332190?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Sebastian%20%26%20Camille."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="lpt-footer-names editable">Sebastian &amp; Camille</strong>
+        <p class="lpt-footer-families editable">Keluarga Bpk. Andreas Pratama &amp; Keluarga Bpk. Surya Halim</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="lpt-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Klasik Paris">
+    <span class="lpt-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="lpt-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="lpt-lightbox" class="lpt-lightbox">
+    <button type="button" id="lpt-lightbox-close" class="lpt-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="lpt-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="lpt-toast" class="lpt-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-28"></script>
+  <script src="editor.js?v=20261221-28"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
