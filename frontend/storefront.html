@@ -777,7 +777,7 @@
     (() => {
       const params = new URLSearchParams(location.search);
       const explicitSeller = (params.get('seller') || '').trim();
-      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : `${location.protocol}//${location.hostname}:4000`;
+      const apiOrigin = location.protocol === 'file:' ? 'http://localhost:4000' : (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname) ? `${location.protocol}//${location.hostname}:4000` : location.origin);
       const esc = (v) => String(v ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[c]);
       const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
 
