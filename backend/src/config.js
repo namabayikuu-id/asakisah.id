@@ -71,6 +71,10 @@ export const config = {
   midtransServerKey: String(process.env.MIDTRANS_SERVER_KEY || '').trim(),
   midtransClientKey: String(process.env.MIDTRANS_CLIENT_KEY || '').trim(),
   midtransIsProduction: process.env.MIDTRANS_IS_PRODUCTION === 'true',
+  platformWhatsapp: (() => {
+    const raw = String(process.env.PLATFORM_WHATSAPP || '').replace(/\D/g, '').slice(0, 25);
+    return raw.startsWith('0') ? `62${raw.slice(1)}` : raw;
+  })(),
   frontendOrigins: (process.env.FRONTEND_ORIGINS || '')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

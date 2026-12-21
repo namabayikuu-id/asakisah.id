@@ -892,7 +892,7 @@ function ensureSellerLockUI() {
         <p id="seller-lock-message" class="muted"></p>
         <div style="display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;margin:1.1rem 0">
           <button type="button" class="accent-button" data-pay-seller-sub="monthly">Perpanjang Bulanan (Rp150.000 · QRIS) →</button>
-          <button type="button" class="secondary-button" data-pay-seller-sub="yearly">Perpanjang Tahunan (Rp1.440.000 · QRIS) →</button>
+          <button type="button" class="secondary-button" data-pay-seller-sub="yearly">Perpanjang Tahunan (Rp1.200.000 · QRIS) →</button>
         </div>
         <div class="seller-lock-note">Setelah pembayaran QRIS Anda terverifikasi lunas, seluruh fitur seller (klien, etalase, workspace, dan invoice) otomatis aktif kembali.</div>
       </article>
@@ -1319,8 +1319,8 @@ function ensureSellerWorkspaceUI() {
           <button type="button" class="accent-button" data-pay-seller-sub="monthly">Bayar Bulanan via QRIS →</button>
         </article>
         <article class="panel">
-          <div class="panel-title"><div><h2>Partner Tahunan (Hemat 20%)</h2><span>Rp 1.440.000 / 365 hari · Custom Domain Ready</span></div></div>
-          <p class="muted" style="margin:.75rem 0 1rem">Hemat Rp 360.000/tahun + dukungan setup custom domain dan pembayaran QRIS mitra.</p>
+          <div class="panel-title"><div><h2>Partner Tahunan (Hemat 33%)</h2><span>Rp 1.200.000 / 365 hari · Custom Domain Ready</span></div></div>
+          <p class="muted" style="margin:.75rem 0 1rem">Hemat Rp 600.000/tahun (setara Rp 100.000/bulan) + dukungan setup custom domain dan pembayaran QRIS mitra.</p>
           <button type="button" class="accent-button" data-pay-seller-sub="yearly">Bayar Tahunan via QRIS →</button>
         </article>
       </div>

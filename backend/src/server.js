@@ -1870,9 +1870,12 @@ app.get('/api/public/platform-landing', async (_req, res, next) => {
       },
       plans: [
         { id: 'monthly', name: 'Starter Bulanan', price: 150000, cycle: 'bulan', badge: 'Fleksibel', trial_days: 14 },
-        { id: 'yearly', name: 'Partner Tahunan', price: 1440000, cycle: 'tahun', badge: 'Hemat 20% · Populer', trial_days: 14 },
-        { id: 'enterprise', name: 'Agency & WO', price: 0, cycle: 'custom', badge: 'Skala Besar', trial_days: 14 }
+        { id: 'yearly', name: 'Partner Tahunan', price: 1200000, cycle: 'tahun', badge: 'Hemat 33% · Populer', trial_days: 14 },
+        { id: 'enterprise', name: 'Event / Wedding Organizer', price: 0, price_min: 1000000, price_max: 3000000, cycle: 'tahun', badge: 'EO & WO · Negotiable', trial_days: 14 }
       ],
+      contact: {
+        whatsapp: config.platformWhatsapp || ''
+      },
       showcase: allTemplates.slice(0, 9),
       reviews: platformReviews,
       review_summary: {
@@ -2222,7 +2225,7 @@ app.post('/api/master/seller-leads/:id/convert', requireAuth, requirePermission(
     const tempPassword = String(req.body?.password || '').trim() || `Seller#${crypto.randomBytes(3).toString('hex')}`;
     const sellerDomain = slugifyText(req.body?.sellerDomain || lead.business_name, `seller-${lead.id}`).slice(0, 80);
     const billingCycle = lead.plan_interest === 'yearly' ? 'yearly' : 'monthly';
-    const billingAmount = billingCycle === 'yearly' ? 1440000 : 150000;
+    const billingAmount = billingCycle === 'yearly' ? 1200000 : 150000;
     const expiryDays = billingCycle === 'yearly' ? 365 : 30;
     const expiryDate = new Date(Date.now() + expiryDays * 86400000).toISOString().slice(0, 10);
 
