@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f0e7" />
+  <meta name="description" content="Undangan pernikahan Modern Japanese Zen bernuansa Wabi-Sabi Jepang dengan kertas washi, bayangan bambu, dan harmoni batu taman." />
+  <title>Modern Japanese Zen · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-31" />
+</head>
+<body class="mjz-locked" data-theme-mode="light">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="mjz-cover" class="mjz-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mjz-bamboo-lines" aria-hidden="true"></div>
+    <div class="mjz-cover-card">
+      <div class="mjz-enso" aria-hidden="true"></div>
+      <p class="mjz-cover-kicker">Wabi-Sabi Celebration</p>
+      <h2 class="mjz-cover-names">Kenji <em>&amp;</em> Nadira</h2>
+      <p class="mjz-cover-date">Sabtu, 22 Juni 2030 · Ciumbuleuit, Bandung</p>
+      <div class="mjz-guest-box">
+        <small>Kepada Yth.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mjz-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <div class="mjz-leaf-layer" aria-hidden="true">
+      <span class="mjz-speck s1"></span>
+      <span class="mjz-speck s2"></span>
+      <span class="mjz-speck s3"></span>
+      <span class="mjz-speck s4"></span>
+      <span class="mjz-speck s5"></span>
+    </div>
+
+    <!-- 1. HERO -->
+    <section id="sampul" class="mjz-section mjz-hero">
+      <div class="mjz-vertical-note editable" aria-hidden="true">harmoni &amp; ketenangan</div>
+      <div class="mjz-inner mjz-hero-panel">
+        <div class="mjz-enso mjz-hero-enso" aria-hidden="true"></div>
+        <p class="mjz-eyebrow editable">Undangan Pernikahan</p>
+        <h1 class="editable">Kenji <em>&amp;</em> Nadira</h1>
+        <p class="mjz-hero-lead editable">Seperti ranting bambu yang lentur diterpa angin dan batu taman yang tenang oleh waktu, kami mengundang Anda menyaksikan ikrar suci kami dalam suasana yang damai.</p>
+        <p class="mjz-hero-greet">Hormat kami kepada <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mjz-hero-date editable">Sabtu, 22 Juni 2030 · Rumah Taman Zen</div>
+
+        <div class="mjz-countdown" data-countdown-date="2030-06-22T09:30:00+07:00" aria-label="Hitung mundur pernikahan Kenji dan Nadira">
+          <div class="mjz-stone"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mjz-stone"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mjz-stone"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mjz-stone"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="mjz-section is-washi">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-quote">
+          <p class="mjz-quote-mark" aria-hidden="true">―</p>
+          <p class="mjz-quote-text editable">“Keindahan sejati bersemayam dalam kesederhanaan, ketulusan hati, dan setiap momen yang kita jalani dengan penuh kesadaran bersama orang yang kita cintai.”</p>
+          <p class="mjz-quote-src editable">Filosofi Wabi-Sabi · Kenji &amp; Nadira</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mjz-section">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Profil Mempelai</p>
+          <h2 class="editable">Dua Langkah Seirama</h2>
+          <p class="editable">Dengan penuh hormat dan restu keluarga, kami mempersembahkan kebahagiaan ini kepada Anda.</p>
+        </div>
+        <div class="mjz-couple-grid">
+          <article class="mjz-card mjz-profile">
+            <div class="mjz-portrait image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Japanese Zen" loading="lazy" decoding="async" />
+            </div>
+            <p class="mjz-role editable">Mempelai Pria</p>
+            <h3 class="editable">Kenji Mahendra, M.T.</h3>
+            <p class="editable">Putra pertama dari Bpk. Hiroshi Mahendra &amp; Ibu Ratna Sari</p>
+            <p class="mjz-origin editable">Dago · Bandung</p>
+          </article>
+          <article class="mjz-card mjz-profile">
+            <div class="mjz-portrait image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Japanese Zen" loading="lazy" decoding="async" />
+            </div>
+            <p class="mjz-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Nadira Kusuma, S.Psi.</h3>
+            <p class="editable">Putri kedua dari Bpk. Darmawan Kusuma &amp; Ibu Lilis Suryani</p>
+            <p class="mjz-origin editable">Setiabudi · Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mjz-section is-washi">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Jadwal Perayaan</p>
+          <h2 class="editable">Rangkaian Acara</h2>
+          <p class="editable">Dress code: Minimalis Bumi — Hijau lumut, krem washi, batu abu hangat, atau cokelat cedar.</p>
+        </div>
+        <div class="mjz-events-grid">
+          <article class="mjz-card mjz-event">
+            <span class="mjz-pill editable">Sesi Pertama</span>
+            <h3 class="editable">Akad &amp; Upacara Teh</h3>
+            <p class="mjz-event-date editable">Sabtu, 22 Juni 2030</p>
+            <p class="editable">09.30 – 11.00 WIB</p>
+            <p class="mjz-muted editable">Paviliun Bambu · Rumah Taman Zen</p>
+          </article>
+          <article class="mjz-card mjz-event">
+            <span class="mjz-pill editable">Sesi Kedua</span>
+            <h3 class="editable">Jamuan Taman Batu</h3>
+            <p class="mjz-event-date editable">Sabtu, 22 Juni 2030</p>
+            <p class="editable">12.00 – 15.00 WIB</p>
+            <p class="mjz-muted editable">Pelataran Taman Lumut · Ciumbuleuit</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mjz-section">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Petunjuk Arah</p>
+          <h2 class="editable">Lokasi Acara</h2>
+          <p class="editable">Rumah Taman Zen, Ciumbuleuit, Bandung</p>
+        </div>
+        <div class="mjz-card mjz-map-card">
+          <div class="mjz-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Japanese Zen"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8749,107.6041&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mjz-map-address editable">Jl. Ciumbuleuit No. 112, Hegarmanah, Cidadap, Kota Bandung, Jawa Barat 40141</p>
+          <a class="mjz-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.8749,107.6041" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="mjz-section is-washi">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Jejak Cerita</p>
+          <h2 class="editable">Kisah Kami</h2>
+          <p class="editable">Langkah kecil yang tersusun perlahan dalam ketenangan dan rasa syukur.</p>
+        </div>
+        <div class="mjz-timeline">
+          <article class="mjz-story">
+            <div class="mjz-story-no editable">01 · 2024</div>
+            <div>
+              <h3 class="editable">Secangkir Matcha di Musim Hujan</h3>
+              <p class="editable">Bertemu di kedai teh tenang Bandung Utara, berbincang santai hingga gerimis reda di balik jendela kayu.</p>
+            </div>
+          </article>
+          <article class="mjz-story">
+            <div class="mjz-story-no editable">02 · 2027</div>
+            <div>
+              <h3 class="editable">Perjalanan Taman Kyoto</h3>
+              <p class="editable">Menyusuri jalan setapak berbatu di bawah bayangan bambu sambil saling berjanji menjaga kehangatan satu sama lain.</p>
+            </div>
+          </article>
+          <article class="mjz-story">
+            <div class="mjz-story-no editable">03 · 2030</div>
+            <div>
+              <h3 class="editable">Ikatan Abadi</h3>
+              <p class="editable">Menyatukan dua keluarga di bawah atap damai untuk memulai babak baru sebagai pasangan hidup.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mjz-section">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Dokumentasi</p>
+          <h2 class="editable">Galeri Momen</h2>
+          <p class="editable">Ketuk foto untuk memperbesar tampilan.</p>
+        </div>
+        <div class="mjz-gallery">
+          <div class="mjz-gallery-frame image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Prewedding Modern Japanese Zen 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="mjz-gallery-frame image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Prewedding Modern Japanese Zen 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="mjz-section is-washi">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Doa dan kehadiran Anda adalah anugerah terindah bagi kami.</p>
+        </div>
+        <div class="mjz-gift-grid">
+          <article class="mjz-gift-card">
+            <div class="mjz-seal" aria-hidden="true">KM</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>7750 1428 9063</code>
+            <p class="mjz-muted editable">a.n. Kenji Mahendra</p>
+            <button type="button" class="mjz-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="mjz-gift-card">
+            <div class="mjz-seal" aria-hidden="true">NK</div>
+            <h3 class="editable">Bank BNI</h3>
+            <code class="editable" data-copy-target>0882 3145 7790</code>
+            <p class="mjz-muted editable">a.n. Nadira Kusuma</p>
+            <button type="button" class="mjz-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="mjz-section">
+      <div class="mjz-inner mjz-reveal">
+        <div class="mjz-heading">
+          <p class="mjz-eyebrow editable">Buku Tamu</p>
+          <h2 class="editable">Konfirmasi &amp; Doa Restu</h2>
+          <p class="editable">Mohon kesediaan Anda mengonfirmasi kehadiran dan menuliskan doa terbaik.</p>
+        </div>
+        <div class="mjz-card mjz-rsvp-wrap">
+          <div class="mjz-rsvp-summary" id="mjz-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="mjz-rsvp-form" class="mjz-rsvp-form" novalidate>
+            <div class="mjz-field">
+              <label for="mjz-guest-input">Nama Lengkap</label>
+              <input id="mjz-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mjz-field-row">
+              <div class="mjz-field">
+                <label for="mjz-attendance-input">Kehadiran</label>
+                <select id="mjz-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mjz-field">
+                <label for="mjz-count-input">Jumlah Tamu</label>
+                <input id="mjz-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mjz-field">
+              <label for="mjz-message-input">Ucapan &amp; Doa</label>
+              <textarea id="mjz-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan ucapan hangat untuk Kenji &amp; Nadira..." required></textarea>
+            </div>
+            <button type="submit" class="mjz-btn mjz-submit">Kirim Ucapan</button>
+          </form>
+          <div id="mjz-rsvp-list" class="mjz-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="mjz-section mjz-footer is-washi">
+      <div class="mjz-inner mjz-reveal">
+        <p class="mjz-footer-title editable">Arigatou · Terima Kasih</p>
+        <p class="mjz-footer-copy editable">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a class="mjz-btn" href="https://wa.me/6281288103102?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Kenji%20%26%20Nadira." target="_blank" rel="noopener noreferrer">
+          Konfirmasi WhatsApp
+        </a>
+        <strong class="mjz-footer-names editable">Kenji &amp; Nadira</strong>
+        <p class="mjz-footer-families editable">Keluarga Bpk. Hiroshi Mahendra &amp; Keluarga Bpk. Darmawan Kusuma</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="mjz-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="mjz-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="mjz-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="mjz-lightbox" class="mjz-lightbox">
+    <button type="button" id="mjz-lightbox-close" class="mjz-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mjz-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mjz-toast" class="mjz-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-31"></script>
+  <script src="editor.js?v=20261221-31"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

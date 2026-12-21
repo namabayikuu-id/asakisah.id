@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#211f1d" />
+  <meta name="description" content="Undangan pernikahan Modern 35mm Film Strip bergaya rol film analog hangat dengan grain sinematik dan tata letak dokumenter." />
+  <title>Modern 35mm Film Strip · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-31" />
+</head>
+<body class="mfm-locked" data-theme-mode="dark">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="mfm-cover" class="mfm-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="mfm-cover-card">
+      <div class="mfm-strip-code">
+        <span>35MM · COLOR 400</span>
+        <span>FRAME 00A</span>
+      </div>
+      <p class="mfm-cover-kicker">Documentary Wedding Reel</p>
+      <h2 class="mfm-cover-names">Bima <em>&amp;</em> Tara</h2>
+      <p class="mfm-cover-date">Sabtu, 24 Agustus 2030 · Cikini, Jakarta Pusat</p>
+      <div class="mfm-guest-box">
+        <small>Special Screening Pass For</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="mfm-btn btn-open-invitation" data-open-invitation>
+        Putar Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <div class="mfm-grain" aria-hidden="true"></div>
+    <div class="mfm-sprockets is-left" aria-hidden="true"></div>
+    <div class="mfm-sprockets is-right" aria-hidden="true"></div>
+
+    <!-- 1. HERO -->
+    <section id="sampul" class="mfm-section mfm-hero">
+      <div class="mfm-inner mfm-hero-frame">
+        <div class="mfm-reel-bar">
+          <span class="editable">EXP 01A / 36</span>
+          <span class="editable">ISO 400 · 1/125</span>
+          <span class="editable">24 . 08 . 2030</span>
+        </div>
+        <h1 class="editable">Bima <em>&amp;</em> Tara</h1>
+        <p class="mfm-hero-lead editable">Tiga puluh enam bingkai analog tidak akan pernah cukup merekam tawa, perjalanan, dan doa yang mempertemukan kami. Mari saksikan babak pertama film panjang hidup kami bersama.</p>
+        <p class="mfm-hero-greet">Tiket Kehormatan · <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="mfm-hero-date editable">Sabtu, 24 Agustus 2030 · Galeri Taman Ismail Marzuki</div>
+
+        <div class="mfm-countdown" data-countdown-date="2030-08-24T16:00:00+07:00" aria-label="Hitung mundur pernikahan Bima dan Tara">
+          <div class="mfm-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="mfm-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="mfm-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="mfm-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="mfm-section is-alt">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-quote-box">
+          <span class="mfm-frame-idx">FRAME 04A</span>
+          <p class="mfm-quote-text editable">“Hal terbaik dari sebuah kenangan analog adalah ketidaksempurnaannya yang jujur — sama seperti cinta kami yang hangat, apa adanya, dan abadi.”</p>
+          <p class="mfm-quote-src editable">Director’s Note · Bima &amp; Tara</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="mfm-section">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Cast &amp; Leads · Frame 08A</p>
+          <h2 class="editable">Dua Pemeran Utama</h2>
+          <p class="editable">Dengan penuh syukur dan restu kedua keluarga besar, izinkan kami memperkenalkan kedua mempelai.</p>
+        </div>
+        <div class="mfm-couple-grid">
+          <article class="mfm-card mfm-person">
+            <div class="mfm-film-photo image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern 35mm Film Strip" loading="lazy" decoding="async" />
+              <span class="mfm-photo-stamp">09A</span>
+            </div>
+            <p class="mfm-role editable">Mempelai Pria</p>
+            <h3 class="editable">Bima Pradipta, S.Sn.</h3>
+            <p class="editable">Putra kedua dari Bpk. Agus Pradipta &amp; Ibu Endah Lestari</p>
+            <p class="mfm-origin editable">Tebet · Jakarta Selatan</p>
+          </article>
+          <article class="mfm-card mfm-person">
+            <div class="mfm-film-photo image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern 35mm Film Strip" loading="lazy" decoding="async" />
+              <span class="mfm-photo-stamp">10A</span>
+            </div>
+            <p class="mfm-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Tara Widya, S.I.Kom.</h3>
+            <p class="editable">Putri pertama dari Bpk. Nugroho Widya &amp; Ibu Dewi Puspita</p>
+            <p class="mfm-origin editable">Cikini · Jakarta Pusat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="mfm-section is-alt">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Call Sheet · Frame 14A</p>
+          <h2 class="editable">Jadwal Acara</h2>
+          <p class="editable">Dress code: Vintage Cinema — Hitam arang, krem sepia, cokelat kopi, atau emas tembaga.</p>
+        </div>
+        <div class="mfm-events-grid">
+          <article class="mfm-card mfm-event">
+            <span class="mfm-stamp editable">SCENE 01</span>
+            <h3 class="editable">Akad &amp; Janji Suci</h3>
+            <p class="mfm-event-date editable">Sabtu, 24 Agustus 2030</p>
+            <p class="editable">16.00 – 17.30 WIB</p>
+            <p class="mfm-muted editable">Ruang Galeri Timur · Cikini</p>
+          </article>
+          <article class="mfm-card mfm-event">
+            <span class="mfm-stamp editable">SCENE 02</span>
+            <h3 class="editable">Intimate Dinner &amp; Reel</h3>
+            <p class="mfm-event-date editable">Sabtu, 24 Agustus 2030</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="mfm-muted editable">Plaza Utama · Taman Ismail Marzuki</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="mfm-section">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Set Location · Frame 18A</p>
+          <h2 class="editable">Peta Lokasi</h2>
+          <p class="editable">Galeri Taman Ismail Marzuki, Cikini, Jakarta Pusat</p>
+        </div>
+        <div class="mfm-card mfm-map-card">
+          <div class="mfm-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern 35mm Film Strip"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.1904,106.8396&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="mfm-map-addr editable">Jl. Cikini Raya No. 73, Cikini, Kec. Menteng, Kota Jakarta Pusat 10330</p>
+          <a class="mfm-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.1904,106.8396" target="_blank" rel="noopener noreferrer">
+            Buka Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="mfm-section is-alt">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Contact Sheet · Frame 22A</p>
+          <h2 class="editable">Kisah Kami</h2>
+          <p class="editable">Cuplikan adegan favorit dari rol film perjalanan Bima &amp; Tara.</p>
+        </div>
+        <div class="mfm-timeline">
+          <article class="mfm-story">
+            <div class="mfm-story-idx editable">EXP 07 · 2024</div>
+            <div>
+              <h3 class="editable">Laboratorium Cuci Cetak Film</h3>
+              <p class="editable">Tak sengaja tertukar amplop foto 35mm di sebuah lab analog Cikini dan berujung obrolan sore panjang.</p>
+            </div>
+          </article>
+          <article class="mfm-story">
+            <div class="mfm-story-idx editable">EXP 19 · 2027</div>
+            <div>
+              <h3 class="editable">Road Trip Pesisir Selatan</h3>
+              <p class="editable">Menghabiskan empat rol film mengabadikan senja hangat sambil menyusun rencana hidup bersama.</p>
+            </div>
+          </article>
+          <article class="mfm-story">
+            <div class="mfm-story-idx editable">EXP 36 · 2030</div>
+            <div>
+              <h3 class="editable">Pemutaran Perdana Pernikahan</h3>
+              <p class="editable">Babak baru dimulai dengan penuh syukur, doa keluarga, dan kehadiran para sahabat terdekat.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="mfm-section">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Film Stills · Frame 28A</p>
+          <h2 class="editable">Galeri Analog</h2>
+          <p class="editable">Ketuk bingkai foto untuk membuka tampilan layar penuh.</p>
+        </div>
+        <div class="mfm-gallery-grid">
+          <div class="mfm-contact-card image-editable">
+            <div class="mfm-contact-top"><span>ANALOG TONE 400</span><span>29A</span></div>
+            <div class="mfm-contact-img">
+              <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Prewedding Modern 35mm Film Strip 1" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="mfm-contact-card image-editable">
+            <div class="mfm-contact-top"><span>WARM GRAIN 400</span><span>30A</span></div>
+            <div class="mfm-contact-img">
+              <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Prewedding Modern 35mm Film Strip 2" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="mfm-section is-alt">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Gift Registry · Frame 32A</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran dan doa tulus Anda sudah sangat berarti bagi perjalanan baru kami.</p>
+        </div>
+        <div class="mfm-gift-grid">
+          <article class="mfm-card mfm-gift-card">
+            <div class="mfm-gift-code" aria-hidden="true">BP</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>2741 6609 3821</code>
+            <p class="mfm-muted editable">a.n. Bima Pradipta</p>
+            <button type="button" class="mfm-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+          <article class="mfm-card mfm-gift-card">
+            <div class="mfm-gift-code" aria-hidden="true">TW</div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1220 0081 4950 2</code>
+            <p class="mfm-muted editable">a.n. Tara Widya</p>
+            <button type="button" class="mfm-copy-btn" data-copy-account>Salin Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="mfm-section">
+      <div class="mfm-inner mfm-reveal">
+        <div class="mfm-heading">
+          <p class="mfm-eyebrow editable">Guestbook · Frame 34A</p>
+          <h2 class="editable">RSVP &amp; Ucapan</h2>
+          <p class="editable">Tinggalkan konfirmasi kehadiran dan pesan singkat di lembar buku tamu kami.</p>
+        </div>
+        <div class="mfm-card mfm-rsvp-wrap">
+          <div class="mfm-rsvp-summary" id="mfm-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="mfm-rsvp-form" class="mfm-rsvp-form" novalidate>
+            <div class="mfm-field">
+              <label for="mfm-guest-input">Nama Lengkap</label>
+              <input id="mfm-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="mfm-field-row">
+              <div class="mfm-field">
+                <label for="mfm-attendance-input">Kehadiran</label>
+                <select id="mfm-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="mfm-field">
+                <label for="mfm-count-input">Jumlah Tamu</label>
+                <input id="mfm-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="mfm-field">
+              <label for="mfm-message-input">Ucapan &amp; Doa</label>
+              <textarea id="mfm-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan pesan hangat untuk Bima &amp; Tara..." required></textarea>
+            </div>
+            <button type="submit" class="mfm-btn mfm-submit">Kirim RSVP</button>
+          </form>
+          <div id="mfm-rsvp-list" class="mfm-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="mfm-section mfm-footer is-alt">
+      <div class="mfm-inner mfm-reveal">
+        <p class="mfm-footer-kicker editable">End of Roll · Frame 36A</p>
+        <p class="mfm-footer-copy editable">Terima kasih sudah menjadi bagian penting dalam setiap bingkai cerita kami. Sampai bertemu di Galeri Taman Ismail Marzuki.</p>
+        <a class="mfm-btn" href="https://wa.me/6281288103105?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Bima%20%26%20Tara." target="_blank" rel="noopener noreferrer">
+          Konfirmasi WhatsApp
+        </a>
+        <strong class="mfm-footer-names editable">Bima <em>&amp;</em> Tara</strong>
+        <p class="mfm-footer-families editable">Keluarga Bpk. Agus Pradipta &amp; Keluarga Bpk. Nugroho Widya</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="mfm-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="mfm-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="mfm-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="mfm-lightbox" class="mfm-lightbox">
+    <button type="button" id="mfm-lightbox-close" class="mfm-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="mfm-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="mfm-toast" class="mfm-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-31"></script>
+  <script src="editor.js?v=20261221-31"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

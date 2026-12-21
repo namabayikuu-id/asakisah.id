@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf7f2" />
+  <meta name="description" content="Undangan pernikahan Modern Scandinavian Warm bergaya interior kayu ek hangat dengan cahaya alami dan palet netral bersih." />
+  <title>Modern Scandinavian Warm · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-31" />
+</head>
+<body class="msw-locked" data-theme-mode="light">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover -->
+  <div id="msw-cover" class="msw-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="msw-oak-slats" aria-hidden="true"></div>
+    <div class="msw-cover-card">
+      <span class="msw-badge-top">Nordic Hygge Wedding</span>
+      <h2 class="msw-cover-names">Dimas <em>&amp;</em> Freya</h2>
+      <p class="msw-cover-date">Minggu, 14 Juli 2030 · Lembang, Bandung Barat</p>
+      <div class="msw-guest-box">
+        <small>Undangan Hangat Untuk</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="msw-btn btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <main id="app">
+    <div class="msw-sun-motes" aria-hidden="true">
+      <span class="msw-mote m1"></span>
+      <span class="msw-mote m2"></span>
+      <span class="msw-mote m3"></span>
+      <span class="msw-mote m4"></span>
+    </div>
+
+    <!-- 1. HERO -->
+    <section id="sampul" class="msw-section msw-hero">
+      <div class="msw-slat-edge is-left" aria-hidden="true"></div>
+      <div class="msw-slat-edge is-right" aria-hidden="true"></div>
+      <div class="msw-inner msw-hero-card">
+        <p class="msw-eyebrow editable">The Wedding Celebration</p>
+        <h1 class="editable">Dimas <em>&amp;</em> Freya</h1>
+        <p class="msw-hero-lead editable">Hangat seperti rumah kayu ek yang diterpa cahaya pagi, kami mengundang Anda hadir dalam perayaan cinta yang sederhana, bersih, dan penuh kehangatan keluarga.</p>
+        <p class="msw-hero-greet">Kepada yang terkasih <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="msw-hero-date editable">Minggu, 14 Juli 2030 · The Lodge Kayu Putih</div>
+
+        <div class="msw-countdown" data-countdown-date="2030-07-14T10:00:00+07:00" aria-label="Hitung mundur pernikahan Dimas dan Freya">
+          <div class="msw-cd-item"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="msw-cd-item"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="msw-cd-item"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="msw-cd-item"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUOTE -->
+    <section id="doa" class="msw-section is-warm">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-quote-card">
+          <p class="msw-quote-text editable">“Rumah bukan sekadar dinding kayu dan atap yang teduh; rumah adalah saat tangan kita saling menggenggam dan tawa kita saling menemukan jalan pulang.”</p>
+          <p class="msw-quote-by editable">Hygge Note · Dimas &amp; Freya</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MEMPELAI -->
+    <section id="mempelai" class="msw-section">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">Mempelai</p>
+          <h2 class="editable">Kami yang <em>Berbahagia</em></h2>
+          <p class="editable">Dengan penuh rasa syukur, kami memperkenalkan putra dan putri yang akan mengikat janji suci.</p>
+        </div>
+        <div class="msw-couple-grid">
+          <article class="msw-card msw-person">
+            <div class="msw-portrait image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Modern Scandinavian Warm" loading="lazy" decoding="async" />
+            </div>
+            <p class="msw-role editable">Mempelai Pria</p>
+            <h3 class="editable">Dimas Arya Putra, S.T.</h3>
+            <p class="editable">Putra sulung dari Bpk. Teguh Santoso &amp; Ibu Indri Lestari</p>
+            <p class="msw-city editable">Cimahi · Bandung</p>
+          </article>
+          <article class="msw-card msw-person">
+            <div class="msw-portrait image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Modern Scandinavian Warm" loading="lazy" decoding="async" />
+            </div>
+            <p class="msw-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Freya Amanda Putri, S.E.</h3>
+            <p class="editable">Putri bungsu dari Bpk. Wahyu Hidayat &amp; Ibu Maya Kartika</p>
+            <p class="msw-city editable">Lembang · Bandung Barat</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACARA -->
+    <section id="acara" class="msw-section is-warm">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">Waktu &amp; Suasana</p>
+          <h2 class="editable">Rangkaian <em>Acara</em></h2>
+          <p class="editable">Dress code: Warm Nordic — Putih tulang, kayu ek muda, taupe hangat, atau krem lembut.</p>
+        </div>
+        <div class="msw-events-grid">
+          <article class="msw-card msw-event">
+            <span class="msw-chip editable">Sesi 01</span>
+            <h3 class="editable">Pemberkatan &amp; Ikrar</h3>
+            <p class="msw-event-date editable">Minggu, 14 Juli 2030</p>
+            <p class="editable">10.00 – 11.30 WIB</p>
+            <p class="msw-muted editable">Timber Chapel · The Lodge Kayu Putih</p>
+          </article>
+          <article class="msw-card msw-event">
+            <span class="msw-chip editable">Sesi 02</span>
+            <h3 class="editable">Garden Brunch &amp; Toast</h3>
+            <p class="msw-event-date editable">Minggu, 14 Juli 2030</p>
+            <p class="editable">12.00 – 15.30 WIB</p>
+            <p class="msw-muted editable">Oak Terrace · Lembang Pine View</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOKASI -->
+    <section id="lokasi" class="msw-section">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">Lokasi</p>
+          <h2 class="editable">Peta <em>Perjalanan</em></h2>
+          <p class="editable">The Lodge Kayu Putih, Lembang, Bandung Barat</p>
+        </div>
+        <div class="msw-card msw-map-card">
+          <div class="msw-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Modern Scandinavian Warm"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8266,107.6873&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="msw-map-addr editable">Jl. Maribaya No. 149, Cibodas, Kec. Lembang, Kabupaten Bandung Barat, Jawa Barat 40391</p>
+          <a class="msw-btn btn-maps-link" href="https://www.google.com/maps/search/?api=1&amp;query=-6.8266,107.6873" target="_blank" rel="noopener noreferrer">
+            Petunjuk Google Maps <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH CINTA -->
+    <section id="kisah" class="msw-section is-warm">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">Perjalanan Cinta</p>
+          <h2 class="editable">Kisah <em>Kami</em></h2>
+          <p class="editable">Bab demi bab yang membawa kami ke bawah atap pinus Lembang hari ini.</p>
+        </div>
+        <div class="msw-story-grid">
+          <article class="msw-card msw-story-card">
+            <span class="msw-story-year editable">2025</span>
+            <h3 class="editable">Workshop Furnitur Kayu</h3>
+            <p class="editable">Berkenalan di kelas pertukangan akhir pekan ketika sama-sama membuat meja kopi minimalis pertama.</p>
+          </article>
+          <article class="msw-card msw-story-card">
+            <span class="msw-story-year editable">2028</span>
+            <h3 class="editable">Lamaran di Tengah Hutan Pinus</h3>
+            <p class="editable">Momen sederhana penuh tawa di beranda kabin kayu saat matahari pagi mulai menghangatkan udara.</p>
+          </article>
+          <article class="msw-card msw-story-card">
+            <span class="msw-story-year editable">2030</span>
+            <h3 class="editable">Membangun Rumah Bersama</h3>
+            <p class="editable">Mengikat janji seumur hidup di hadapan keluarga dan sahabat yang selalu mendukung langkah kami.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="msw-section">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">Galeri Foto</p>
+          <h2 class="editable">Potret <em>Hangat</em></h2>
+          <p class="editable">Ketuk foto untuk melihat detail dalam layar penuh.</p>
+        </div>
+        <div class="msw-gallery-grid">
+          <div class="msw-gallery-card image-editable">
+            <img class="lightbox" src="assets/gallery-1.jpg" alt="Galeri Prewedding Modern Scandinavian Warm 1" loading="lazy" decoding="async" />
+          </div>
+          <div class="msw-gallery-card image-editable">
+            <img class="lightbox" src="assets/gallery-2.jpg" alt="Galeri Prewedding Modern Scandinavian Warm 2" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. AMPLOP -->
+    <section id="angpao" class="msw-section is-warm">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop <em>Digital</em></h2>
+          <p class="editable">Kehadiran dan doa tulus Anda adalah kado terindah bagi kehidupan baru kami.</p>
+        </div>
+        <div class="msw-gift-grid">
+          <article class="msw-card msw-gift-card">
+            <div class="msw-gift-icon" aria-hidden="true">DP</div>
+            <h3 class="editable">Bank BRI</h3>
+            <code class="editable" data-copy-target>0341 0100 8827 503</code>
+            <p class="msw-muted editable">a.n. Dimas Arya Putra</p>
+            <button type="button" class="msw-copy-btn" data-copy-account>Salin Nomor</button>
+          </article>
+          <article class="msw-card msw-gift-card">
+            <div class="msw-gift-icon" aria-hidden="true">FA</div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4370 9125 6604</code>
+            <p class="msw-muted editable">a.n. Freya Amanda Putri</p>
+            <button type="button" class="msw-copy-btn" data-copy-account>Salin Nomor</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="msw-section">
+      <div class="msw-inner msw-reveal">
+        <div class="msw-heading">
+          <p class="msw-eyebrow editable">RSVP &amp; Ucapan</p>
+          <h2 class="editable">Konfirmasi <em>Kehadiran</em></h2>
+          <p class="editable">Silakan isi form di bawah ini untuk mengonfirmasi kehadiran Anda.</p>
+        </div>
+        <div class="msw-card msw-rsvp-wrap">
+          <div class="msw-rsvp-summary" id="msw-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+          <form id="msw-rsvp-form" class="msw-rsvp-form" novalidate>
+            <div class="msw-field">
+              <label for="msw-guest-input">Nama Lengkap</label>
+              <input id="msw-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="msw-field-row">
+              <div class="msw-field">
+                <label for="msw-attendance-input">Kehadiran</label>
+                <select id="msw-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="msw-field">
+                <label for="msw-count-input">Jumlah Tamu</label>
+                <input id="msw-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="msw-field">
+              <label for="msw-message-input">Ucapan &amp; Doa</label>
+              <textarea id="msw-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa hangat untuk Dimas &amp; Freya..." required></textarea>
+            </div>
+            <button type="submit" class="msw-btn msw-submit">Kirim RSVP</button>
+          </form>
+          <div id="msw-rsvp-list" class="msw-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PENUTUP -->
+    <section id="konfirmasi" class="msw-section msw-footer is-warm">
+      <div class="msw-inner msw-reveal">
+        <p class="msw-footer-lead editable">Terima Kasih Atas Doa Restu</p>
+        <p class="msw-footer-copy editable">Merupakan kebahagiaan besar bagi kami dapat berbagi hari istimewa ini bersama Anda.</p>
+        <a class="msw-btn" href="https://wa.me/6281288103103?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Dimas%20%26%20Freya." target="_blank" rel="noopener noreferrer">
+          Konfirmasi WhatsApp
+        </a>
+        <strong class="msw-footer-names editable">Dimas <em>&amp;</em> Freya</strong>
+        <p class="msw-footer-families editable">Keluarga Bpk. Teguh Santoso &amp; Keluarga Bpk. Wahyu Hidayat</p>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="music-toggle" class="msw-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Putar Musik Latar">
+    <span class="msw-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <nav class="msw-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <dialog id="msw-lightbox" class="msw-lightbox">
+    <button type="button" id="msw-lightbox-close" class="msw-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="msw-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="msw-toast" class="msw-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-31"></script>
+  <script src="editor.js?v=20261221-31"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
