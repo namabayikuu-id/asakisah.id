@@ -6,9 +6,9 @@
   "schedule_state": {
     "cooldown_hours": 6,
     "status": "idle",
-    "last_batch_started_at": "2026-12-21T03:01:36.892Z",
-    "last_batch_completed_at": "2026-12-21T03:05:32.388Z",
-    "next_eligible_at": "2026-12-21T09:01:36.892Z"
+    "last_batch_started_at": "2026-12-21T04:01:26.108Z",
+    "last_batch_completed_at": "2026-12-21T04:04:41.601Z",
+    "next_eligible_at": "2026-12-21T10:01:26.108Z"
   },
   "items": [
     {
@@ -2388,8 +2388,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Geometri Art Deco 1920-an berkilau emas di atas latar hitam elegan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T04:04:41.517Z"
     },
     {
       "index": 171,
@@ -2402,8 +2402,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Lengkungan istana Venesia tepi kanal, lampu senja keemasan",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T04:04:41.517Z"
     },
     {
       "index": 172,
@@ -2416,8 +2416,8 @@
       "font_pair": "Playfair Display + Plus Jakarta Sans",
       "base_price": 180000,
       "motifs": "Vila batu klasik Tuscany, pohon cemara, kebun anggur sore hari",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T04:04:41.517Z"
     },
     {
       "index": 173,
@@ -2430,8 +2430,8 @@
       "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
       "base_price": 185000,
       "motifs": "Istana klasik Prancis dengan taman mawar lembut dan aksen emas muda",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T04:04:41.517Z"
     },
     {
       "index": 174,
@@ -2444,8 +2444,8 @@
       "font_pair": "Cinzel + Plus Jakarta Sans",
       "base_price": 190000,
       "motifs": "Kilau berlian halus di langit malam biru gelap, tipografi modern mewah",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T04:04:41.517Z"
     },
     {
       "index": 175,
@@ -2458,8 +2458,8 @@
       "font_pair": "Cormorant Garamond + Manrope",
       "base_price": 180000,
       "motifs": "Kain satin cokelat moka hangat, pita sutra krem, pencahayaan studio mewah",
-      "status": "pending",
-      "completed_at": null
+      "status": "done",
+      "completed_at": "2026-12-21T04:04:41.517Z"
     },
     {
       "index": 176,

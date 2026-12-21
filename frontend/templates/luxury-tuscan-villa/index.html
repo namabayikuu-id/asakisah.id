@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#474232" />
+  <meta name="description" content="Undangan pernikahan Luxury Tuscan Villa bernuansa batu zaitun klasik Tuscany (#474232) dengan sentuhan pohon cemara, kebun anggur sore hari, dan aksen madu keemasan (#dfbe7e) berfont Playfair Display." />
+  <title>Luxury Tuscan Villa · Undangan Pernikahan Digital</title>
+  <link rel="stylesheet" href="styles.css?v=20261221-29" />
+</head>
+<body class="ltv-locked" data-theme-mode="dark">
+  <!-- Floating Ambient Particles -->
+  <div id="ltv-particles" class="ltv-particles" aria-hidden="true"></div>
+
+  <!-- Optional Background Music -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate -->
+  <div id="ltv-cover" class="ltv-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+    <div class="ltv-hangings" aria-hidden="true">
+      <div class="ltv-hanging"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 Q38 42 48 84 Q56 124 44 176" stroke="#dfbe7e" stroke-width="1.25"/>
+      <ellipse cx="32" cy="44" rx="10" ry="4.5" transform="rotate(-32 32 44)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="56" cy="64" rx="10" ry="4.5" transform="rotate(28 56 64)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="34" cy="96" rx="11" ry="4.8" transform="rotate(-26 34 96)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <ellipse cx="60" cy="118" rx="10" ry="4.5" transform="rotate(24 60 118)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="36" cy="144" rx="9" ry="4" transform="rotate(-22 36 144)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <circle cx="48" cy="154" r="3" fill="#dfbe7e"/>
+      <circle cx="44" cy="182" r="3.2" fill="#fbf0d8"/>
+    </svg></div>
+      <div class="ltv-hanging is-right"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 Q38 42 48 84 Q56 124 44 176" stroke="#dfbe7e" stroke-width="1.25"/>
+      <ellipse cx="32" cy="44" rx="10" ry="4.5" transform="rotate(-32 32 44)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="56" cy="64" rx="10" ry="4.5" transform="rotate(28 56 64)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="34" cy="96" rx="11" ry="4.8" transform="rotate(-26 34 96)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <ellipse cx="60" cy="118" rx="10" ry="4.5" transform="rotate(24 60 118)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="36" cy="144" rx="9" ry="4" transform="rotate(-22 36 144)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <circle cx="48" cy="154" r="3" fill="#dfbe7e"/>
+      <circle cx="44" cy="182" r="3.2" fill="#fbf0d8"/>
+    </svg></div>
+    </div>
+    <div class="ltv-cover-card">
+      <div class="ltv-seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="24" stroke="#dfbe7e" stroke-width="1.35"/>
+      <path d="M32 48 L32 22" stroke="#ecd19c" stroke-width="1.3"/>
+      <ellipse cx="25" cy="36" rx="7" ry="3.2" transform="rotate(-28 25 36)" stroke="#fbf0d8" stroke-width="1.1" fill="rgba(223,190,126,0.2)"/>
+      <ellipse cx="39" cy="36" rx="7" ry="3.2" transform="rotate(28 39 36)" stroke="#fbf0d8" stroke-width="1.1" fill="rgba(223,190,126,0.2)"/>
+      <ellipse cx="26" cy="27" rx="6" ry="2.8" transform="rotate(-32 26 27)" stroke="#dfbe7e" stroke-width="1" fill="rgba(223,190,126,0.2)"/>
+      <ellipse cx="38" cy="27" rx="6" ry="2.8" transform="rotate(32 38 27)" stroke="#dfbe7e" stroke-width="1" fill="rgba(223,190,126,0.2)"/>
+      <circle cx="32" cy="19" r="2.6" fill="#fbf0d8"/>
+    </svg></div>
+      <p class="ltv-cover-sub">La Dolce Vita · Villa Toscana</p>
+      <p class="ltv-cover-kicker">Stone Villa · Cypress Garden · Golden Vineyard</p>
+      <h2 class="ltv-cover-names">Marco &amp; Elena</h2>
+      <p class="ltv-cover-date">Sabtu, 23 Maret 2030 · Dago Pakar, Bandung</p>
+      <div class="ltv-guest-box">
+        <small>Kepada Yth. Bapak / Ibu / Saudara / i</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+      <button type="button" id="open-invitation" class="ltv-btn-primary btn-open-invitation" data-open-invitation>
+        Buka Undangan <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Content -->
+  <main id="app">
+    <!-- 1. HERO SECTION -->
+    <section id="sampul" class="ltv-section ltv-hero">
+      <div class="ltv-hangings" aria-hidden="true">
+        <div class="ltv-hanging"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 Q38 42 48 84 Q56 124 44 176" stroke="#dfbe7e" stroke-width="1.25"/>
+      <ellipse cx="32" cy="44" rx="10" ry="4.5" transform="rotate(-32 32 44)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="56" cy="64" rx="10" ry="4.5" transform="rotate(28 56 64)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="34" cy="96" rx="11" ry="4.8" transform="rotate(-26 34 96)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <ellipse cx="60" cy="118" rx="10" ry="4.5" transform="rotate(24 60 118)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="36" cy="144" rx="9" ry="4" transform="rotate(-22 36 144)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <circle cx="48" cy="154" r="3" fill="#dfbe7e"/>
+      <circle cx="44" cy="182" r="3.2" fill="#fbf0d8"/>
+    </svg></div>
+        <div class="ltv-hanging is-right"><svg viewBox="0 0 88 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 0 Q38 42 48 84 Q56 124 44 176" stroke="#dfbe7e" stroke-width="1.25"/>
+      <ellipse cx="32" cy="44" rx="10" ry="4.5" transform="rotate(-32 32 44)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="56" cy="64" rx="10" ry="4.5" transform="rotate(28 56 64)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="34" cy="96" rx="11" ry="4.8" transform="rotate(-26 34 96)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <ellipse cx="60" cy="118" rx="10" ry="4.5" transform="rotate(24 60 118)" fill="rgba(223,190,126,0.22)" stroke="#dfbe7e" stroke-width="1"/>
+      <ellipse cx="36" cy="144" rx="9" ry="4" transform="rotate(-22 36 144)" fill="rgba(223,190,126,0.25)" stroke="#ecd19c" stroke-width="1"/>
+      <circle cx="48" cy="154" r="3" fill="#dfbe7e"/>
+      <circle cx="44" cy="182" r="3.2" fill="#fbf0d8"/>
+    </svg></div>
+      </div>
+      <div class="ltv-inner ltv-hero-panel">
+        <div class="ltv-hero-ornament" aria-hidden="true"><svg viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 24 Q64 16 106 24" stroke="#dfbe7e" stroke-width="1.1"/>
+      <path d="M224 24 Q176 16 134 24" stroke="#dfbe7e" stroke-width="1.1"/>
+      <ellipse cx="78" cy="19" rx="7" ry="3" transform="rotate(-18 78 19)" fill="rgba(223,190,126,0.24)" stroke="#dfbe7e" stroke-width="0.9"/>
+      <ellipse cx="162" cy="19" rx="7" ry="3" transform="rotate(18 162 19)" fill="rgba(223,190,126,0.24)" stroke="#dfbe7e" stroke-width="0.9"/>
+      <path d="M108 32 Q120 10 132 32 Z" fill="rgba(223,190,126,0.20)" stroke="#fbf0d8" stroke-width="1.2"/>
+      <circle cx="120" cy="12" r="2.4" fill="#fbf0d8"/>
+    </svg></div>
+        <div class="ltv-hero-crest editable">Vila Batu Tuscany · Cemara &amp; Kebun Anggur</div>
+        <p class="ltv-hero-eyebrow editable">An Intimate Estate Wedding</p>
+        <h1 class="editable">Marco &amp; Elena</h1>
+        <p class="ltv-hero-intro editable">Di bawah sejuknya perbukitan Dago Pakar dan hangatnya cahaya sore ala vila batu Tuscany, kami mengundang Bapak/Ibu/Saudara/i untuk hadir merestui langkah baru kami.</p>
+        <p class="ltv-hero-greet" id="ltv-personal-greet">Menantikan kehadiran <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+        <div class="ltv-hero-date editable">Sabtu, 23 Maret 2030 · Dago Pakar, Bandung</div>
+
+        <div class="ltv-countdown" data-countdown-date="2030-03-23T16:00:00+07:00" aria-label="Hitung mundur hari bahagia Marco &amp; Elena">
+          <div class="ltv-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+          <div class="ltv-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+          <div class="ltv-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+          <div class="ltv-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BLESSING QUOTE SECTION -->
+    <section id="doa" class="ltv-section is-alt">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-card ltv-quote-box">
+          <p class="ltv-quote-motif editable">Hangat Alam · Kesetiaan Klasik</p>
+          <p class="ltv-quote-extra editable">Untaian Doa</p>
+          <p class="ltv-quote-text editable">“Bagai pohon cemara yang tetap teduh di segala musim dan anggur yang kian matang seiring waktu, semoga cinta kami tumbuh makin kuat dan penuh syukur.”</p>
+          <p class="ltv-quote-source editable">Marco &amp; Elena · Bandung 2030</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROFIL / MEMPELAI SECTION -->
+    <section id="mempelai" class="ltv-section">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Mempelai Berbahagia</p>
+          <h2 class="editable">Marco &amp; Elena</h2>
+          <p class="editable">Dengan penuh kebahagiaan dan restu kedua keluarga besar, kami mempersembahkan undangan pernikahan kami.</p>
+        </div>
+
+        <div class="ltv-couple-grid">
+          <article class="ltv-card ltv-profile">
+            <div class="ltv-portrait-frame image-editable">
+              <img src="assets/groom.jpg" alt="Potret Mempelai Pria Luxury Tuscan Villa" loading="lazy" decoding="async" />
+            </div>
+            <p class="ltv-profile-role editable">Mempelai Pria</p>
+            <h3 class="editable">Marco Santoso, S.E.</h3>
+            <p class="editable">Putra kedua dari Bpk. Widjaja Santoso &amp; Ibu Dewi Lestari</p>
+            <p class="ltv-profile-origin editable">Ciumbuleuit · Bandung</p>
+          </article>
+
+          <article class="ltv-card ltv-profile">
+            <div class="ltv-portrait-frame image-editable">
+              <img src="assets/bride.jpg" alt="Potret Mempelai Wanita Luxury Tuscan Villa" loading="lazy" decoding="async" />
+            </div>
+            <p class="ltv-profile-role editable">Mempelai Wanita</p>
+            <h3 class="editable">Elena Hartono, M.M.</h3>
+            <p class="editable">Putri pertama dari Bpk. Agus Hartono &amp; Ibu Linda Kurniawan</p>
+            <p class="ltv-profile-origin editable">Dago Pakar · Bandung</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RANGKAIAN ACARA SECTION -->
+    <section id="acara" class="ltv-section is-alt">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Rangkaian Acara · Estate Garden</p>
+          <h2 class="editable">Upacara Janji &amp; Jamuan Vila</h2>
+          <p class="editable">Dress code: Garden Formal — Olive stone, warm beige, terracotta lembut, atau krem emas.</p>
+        </div>
+
+        <div class="ltv-events-grid">
+          <article class="ltv-card ltv-event-card">
+            <span class="ltv-event-badge editable">Ikrar Suci</span>
+            <h3 class="editable">Vow Ceremony</h3>
+            <p class="ltv-event-date editable">Sabtu, 23 Maret 2030</p>
+            <p class="editable">15.30 – 16.45 WIB</p>
+            <p class="editable ltv-muted">Cypress Garden Lawn</p>
+          </article>
+          <article class="ltv-card ltv-event-card">
+            <span class="ltv-event-badge editable">Sesi 1</span>
+            <h3 class="editable">Vineyard Sunset Hour</h3>
+            <p class="ltv-event-date editable">Sabtu, 23 Maret 2030</p>
+            <p class="editable">17.00 – 18.15 WIB</p>
+            <p class="editable ltv-muted">Limestone Terrace</p>
+          </article>
+          <article class="ltv-card ltv-event-card">
+            <span class="ltv-event-badge editable">Sesi 2</span>
+            <h3 class="editable">Alfresco Villa Dinner</h3>
+            <p class="ltv-event-date editable">Sabtu, 23 Maret 2030</p>
+            <p class="editable">18.30 – 21.30 WIB</p>
+            <p class="editable ltv-muted">Grand Stone Courtyard · Dago Pakar</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PETA LOKASI SECTION -->
+    <section id="lokasi" class="ltv-section">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Lokasi Acara · Dago Pakar Bandung</p>
+          <h2 class="editable">Peta &amp; Petunjuk Lokasi</h2>
+          <p class="editable">Villa Cemara Stone Estate · Dago Pakar</p>
+        </div>
+
+        <div class="ltv-card ltv-map-card">
+          <div class="ltv-map-box">
+            <iframe
+              class="maps-embed"
+              title="Peta Lokasi Luxury Tuscan Villa"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=-6.8606,107.6305&amp;output=embed">
+            </iframe>
+          </div>
+          <p class="ltv-map-address editable">Jl. Bukit Pakar Timur No. 28, Ciburial, Kec. Cimenyan, Bandung 40198</p>
+          <a
+            class="ltv-btn-primary btn-maps-link"
+            href="https://www.google.com/maps/search/?api=1&amp;query=-6.8606,107.6305"
+            target="_blank"
+            rel="noopener noreferrer">
+            Petunjuk Ke Lokasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KISAH / TIMELINE SECTION -->
+    <section id="kisah" class="ltv-section is-alt">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Jejak Cerita · Perbukitan Senja</p>
+          <h2 class="editable">Kisah Kami Berdua</h2>
+          <p class="editable">Dari secangkir kopi sore di Bandung utara hingga meja makan panjang penuh tawa keluarga.</p>
+        </div>
+
+        <div class="ltv-timeline">
+          <article class="ltv-card ltv-story-item">
+            <div class="ltv-story-year editable">2024</div>
+            <div>
+              <h3 class="editable">Obrolan Sore di Ciumbuleuit</h3>
+              <p class="editable">Dikenalkan oleh sahabat lama saat menikmati senja berkabut dan secangkir espresso hangat.</p>
+            </div>
+          </article>
+          <article class="ltv-card ltv-story-item">
+            <div class="ltv-story-year editable">2027</div>
+            <div>
+              <h3 class="editable">Lamaran di Taman Cemara</h3>
+              <p class="editable">Mengucap janji sederhana di bawah pepohonan cemara dengan restu penuh kedua keluarga.</p>
+            </div>
+          </article>
+          <article class="ltv-card ltv-story-item">
+            <div class="ltv-story-year editable">2030</div>
+            <div>
+              <h3 class="editable">Perayaan di Vila Batu</h3>
+              <p class="editable">Mengundang kerabat terkasih menikmati makan malam panjang bertema vila klasik Tuscany.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GALERI MOMEN SECTION -->
+    <section id="galeri" class="ltv-section">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Galeri Momen</p>
+          <h2 class="editable">Pesona Sore Villa Toscana</h2>
+          <p class="editable">Momen-momen tulus yang terekam hangat menjelang hari bahagia kami.</p>
+        </div>
+
+        <div class="ltv-gallery-grid">
+          <div class="ltv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Prewedding Luxury Tuscan Villa 1" loading="lazy" decoding="async" /></div>
+          <div class="ltv-gallery-item image-editable"><img class="lightbox" src="assets/gallery-2.jpg" alt="Momen Bahagia Luxury Tuscan Villa 2" loading="lazy" decoding="async" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TANDA KASIH DIGITAL SECTION -->
+    <section id="angpao" class="ltv-section is-alt">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Tanda Kasih</p>
+          <h2 class="editable">Amplop Digital</h2>
+          <p class="editable">Kehadiran serta doa terbaik Anda sungguh sangat berharga. Bila berkenan menyampaikan tanda kasih:</p>
+        </div>
+
+        <div class="ltv-gift-grid">
+          <article class="ltv-gift-card">
+            <div class="ltv-gift-seal" aria-hidden="true"><span>MS</span></div>
+            <h3 class="editable">Bank BCA</h3>
+            <code class="editable" data-copy-target>4370 5581 2094</code>
+            <p class="editable ltv-muted">a.n. Marco Santoso</p>
+            <button type="button" class="ltv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+          <article class="ltv-gift-card">
+            <div class="ltv-gift-seal" aria-hidden="true"><span>EH</span></div>
+            <h3 class="editable">Bank Mandiri</h3>
+            <code class="editable" data-copy-target>1310 0984 2210 5</code>
+            <p class="editable ltv-muted">a.n. Elena Hartono</p>
+            <button type="button" class="ltv-copy-btn" data-copy-account>Salin Nomor Rekening</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BUKU TAMU & RSVP SECTION -->
+    <section id="rsvp" class="ltv-section">
+      <div class="ltv-inner ltv-reveal">
+        <div class="ltv-heading">
+          <p class="ltv-eyebrow editable">Buku Tamu &amp; Doa Restu</p>
+          <h2 class="editable">Ucapan &amp; Konfirmasi Hadir</h2>
+          <p class="editable">Mohon konfirmasi kehadiran serta tuliskan doa restu terbaik untuk kedua mempelai.</p>
+        </div>
+
+        <div class="ltv-card ltv-rsvp-wrap">
+          <div class="ltv-rsvp-summary" id="ltv-rsvp-summary" aria-live="polite">
+            <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+            <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+            <div><strong data-summary="declined">0</strong><span>Berhalangan</span></div>
+          </div>
+
+          <form id="ltv-rsvp-form" class="ltv-rsvp-form" novalidate>
+            <div class="ltv-field">
+              <label for="ltv-guest-input">Nama Lengkap</label>
+              <input id="ltv-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+            </div>
+            <div class="ltv-field-row">
+              <div class="ltv-field">
+                <label for="ltv-attendance-input">Konfirmasi Kehadiran</label>
+                <select id="ltv-attendance-input" name="attendance">
+                  <option value="hadir">Hadir</option>
+                  <option value="ragu">Masih Ragu</option>
+                  <option value="tidak_hadir">Berhalangan</option>
+                </select>
+              </div>
+              <div class="ltv-field">
+                <label for="ltv-count-input">Jumlah Tamu</label>
+                <input id="ltv-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+              </div>
+            </div>
+            <div class="ltv-field">
+              <label for="ltv-message-input">Ucapan &amp; Doa Restu</label>
+              <textarea id="ltv-message-input" name="message" rows="3" maxlength="1000" placeholder="Tuliskan doa restu untuk Marco &amp; Elena..." required></textarea>
+            </div>
+            <button type="submit" class="ltv-btn-primary ltv-submit-btn">Kirim Ucapan &amp; RSVP</button>
+          </form>
+
+          <div id="ltv-rsvp-list" class="ltv-rsvp-list" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. KONFIRMASI WHATSAPP & PENUTUP -->
+    <section id="konfirmasi" class="ltv-section ltv-footer is-alt">
+      <div class="ltv-inner ltv-reveal">
+        <p class="ltv-footer-title editable">Terima Kasih &amp; Sampai Jumpa</p>
+        <p class="ltv-footer-text editable">Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+        <a
+          class="ltv-btn-primary"
+          href="https://wa.me/6281294305512?text=Halo%2C%20saya%20ingin%20konfirmasi%20kehadiran%20di%20pernikahan%20Marco%20%26%20Elena."
+          target="_blank"
+          rel="noopener noreferrer">
+          Konfirmasi via WhatsApp
+        </a>
+        <strong class="ltv-footer-names editable">Marco &amp; Elena</strong>
+        <p class="ltv-footer-families editable">Keluarga Bpk. Widjaja Santoso &amp; Keluarga Bpk. Agus Hartono</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Music Button -->
+  <button type="button" id="music-toggle" class="ltv-music-btn" aria-label="Putar atau jeda musik latar" aria-pressed="false" title="Alunan Piano Vila Tuscany">
+    <span class="ltv-music-icon" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="ltv-nav" aria-label="Navigasi Undangan">
+    <a href="#sampul">Sampul</a>
+    <a href="#mempelai">Mempelai</a>
+    <a href="#acara">Acara</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#angpao">Kasih</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="ltv-lightbox" class="ltv-lightbox">
+    <button type="button" id="ltv-lightbox-close" class="ltv-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="ltv-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="ltv-toast" class="ltv-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261221-29"></script>
+  <script src="editor.js?v=20261221-29"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
