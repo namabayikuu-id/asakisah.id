@@ -1,51 +1,56 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T01:06:47.837Z",
+  "updated_at": "2026-12-23T10:42:58.231Z",
   "assets": {
     "groom.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "floral-modern-luxury/groom.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Floral White Gardenia\" (Bunga kaca piring putih bersih dengan daun gelap kontras dan garis emas), palette #22332a with #e8e0cf gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:38:47.401Z"
     },
     "bride.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "floral-modern-luxury/bride.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Floral White Gardenia\" (Bunga kaca piring putih bersih dengan daun gelap kontras dan garis emas), palette #22332a with #e8e0cf gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:39:20.568Z"
     },
     "gallery-1.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "floral-modern-luxury/gallery-1.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Floral White Gardenia\" (Bunga kaca piring putih bersih dengan daun gelap kontras dan garis emas), couple standing gracefully in an ornate heritage venue with palette #22332a and #e8e0cf, cinematic warm lighting, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:40:17.653Z"
     },
     "gallery-2.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "floral-modern-luxury/gallery-2.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Floral White Gardenia\" featuring authentic Bunga kaca piring putih bersih dengan daun gelap kontras dan garis emas, decor details in #22332a and #e8e0cf tones, warm romantic ambiance, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:40:40.988Z"
     },
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/sunda-priangan/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Floral White Gardenia\" (Floral Indonesian heritage theme). Featuring authentic Bunga kaca piring putih bersih dengan daun gelap kontras dan garis emas, rich color harmony of #22332a and warm #e8e0cf gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:42:58.231Z"
     }
   }
 }

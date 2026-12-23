@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T04:02:59.392Z",
+  "updated_at": "2026-12-23T11:34:56.564Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/keraton-solo/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Kudus Gebyok Pesisir\" (Tradisional Indonesian heritage theme). Featuring authentic Menara Kudus & ukiran Gebyok Kudus, batik pesisir klasik, rich color harmony of #362112 and warm #dfba68 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:34:56.564Z"
     },
     "groom.jpg": {
       "status": "pack_reused",

@@ -93,6 +93,7 @@
     backsoundPreset: null,
     backsoundUrl: null,
     revisions: [],
+    gallery: null,
     theme: { primaryColor: '', accentColor: '', fontFamily: '' }
   };
 
@@ -119,7 +120,7 @@
       const link = document.createElement('link');
       link.id = 'canva-studio-css';
       link.rel = 'stylesheet';
-      link.href = '../canva-studio.css?v=20261204-01';
+      link.href = '../canva-studio.css?v=20261223-02';
       document.head.appendChild(link);
     }
     if (!document.querySelector('#canva-studio-fonts')) {
@@ -141,11 +142,11 @@
   }
 
   function showToast(message) {
-    let toast = document.querySelector('#cs-toast');
+    let toast = document.querySelector('#cs-studio-toast');
     if (!toast) {
       toast = document.createElement('div');
-      toast.id = 'cs-toast';
-      toast.className = 'cs-toast';
+      toast.id = 'cs-studio-toast';
+      toast.className = 'cs-studio-toast';
       document.body.appendChild(toast);
     }
     toast.textContent = message;
@@ -161,34 +162,102 @@
     el.className = `cs-save-pill ${type ? `is-${type}` : ''}`;
   }
 
-  function compressImageFile(file, maxDim = 1600, quality = 0.86) {
-    if (!file?.type?.startsWith('image/')) return Promise.reject(new Error('Pilih file gambar yang valid.'));
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      const objUrl = URL.createObjectURL(file);
-      img.onload = () => {
-        const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        URL.revokeObjectURL(objUrl);
-        const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-        canvas.toBlob((blob) => {
-          if (!blob) return reject(new Error('Gambar tidak dapat diproses.'));
-          const reader = new FileReader();
-          reader.onload = () => resolve({ dataUrl: String(reader.result), blob, mimeType: outMime });
-          reader.onerror = () => reject(new Error('Gambar tidak dapat dibaca.'));
-          reader.readAsDataURL(blob);
-        }, outMime, quality);
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(objUrl);
-        reject(new Error('File gambar tidak dapat dibuka.'));
-      };
-      img.src = objUrl;
+  function formatBytesShort(bytes) {
+    const n = Number(bytes || 0);
+    if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+    if (n >= 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
+    return `${n} B`;
+  }
+
+  function canvasToBlobAsync(canvas, mime, quality) {
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => resolve(blob || null), mime, quality);
     });
+  }
+
+  function replaceFileExt(name, mime) {
+    const ext = mime === 'image/webp' ? '.webp' : mime === 'image/png' ? '.png' : '.jpg';
+    const base = String(name || 'photo').replace(/\.[^.]+$/, '');
+    return `${base}${ext}`;
+  }
+
+  async function compressImageFile(file, options = {}) {
+    if (!file?.type?.startsWith('image/')) throw new Error('Pilih file gambar yang valid.');
+    if (file.size > 25 * 1024 * 1024) throw new Error('Ukuran file foto asli terlalu besar (maks 25 MB).');
+
+    // Support legacy positional args (file, maxDim, quality) as well as options object
+    const opts = typeof options === 'number'
+      ? { maxDim: options, quality: arguments[2] ?? 0.82 }
+      : (options || {});
+    const preset = opts.preset || 'photo';
+    const presets = {
+      gallery: { maxDim: 1200, quality: 0.78, targetMaxBytes: 170 * 1024 },
+      background: { maxDim: 1600, quality: 0.80, targetMaxBytes: 320 * 1024 },
+      photo: { maxDim: 1400, quality: 0.82, targetMaxBytes: 260 * 1024 }
+    };
+    const baseCfg = presets[preset] || presets.photo;
+    let maxDim = opts.maxDim || baseCfg.maxDim;
+    const startQuality = opts.quality || baseCfg.quality;
+    const targetMaxBytes = opts.targetMaxBytes || baseCfg.targetMaxBytes;
+
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      const objUrl = URL.createObjectURL(file);
+      el.onload = () => { URL.revokeObjectURL(objUrl); resolve(el); };
+      el.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('File gambar tidak dapat dibuka.')); };
+      el.src = objUrl;
+    });
+
+    const renderToCanvas = (limit) => {
+      const scale = Math.min(1, limit / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas;
+    };
+
+    const encodeBest = async (canvas, q) => {
+      // Prefer WebP (supports transparency + 60-85% smaller than PNG/JPEG), fallback to JPEG
+      const webpBlob = await canvasToBlobAsync(canvas, 'image/webp', q);
+      if (webpBlob && webpBlob.type === 'image/webp') {
+        return { blob: webpBlob, mimeType: 'image/webp' };
+      }
+      const fallbackMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+      const fallbackBlob = await canvasToBlobAsync(canvas, fallbackMime, q);
+      if (!fallbackBlob) throw new Error('Gambar tidak dapat diproses.');
+      return { blob: fallbackBlob, mimeType: fallbackBlob.type || fallbackMime };
+    };
+
+    let canvas = renderToCanvas(maxDim);
+    const qualities = [startQuality, 0.72, 0.64, 0.56];
+    let result = await encodeBest(canvas, qualities[0]);
+
+    for (let i = 1; i < qualities.length && result.blob.size > targetMaxBytes; i += 1) {
+      result = await encodeBest(canvas, qualities[i]);
+    }
+
+    // One extra gentle downscale pass if still over target size
+    if (result.blob.size > targetMaxBytes && maxDim > 900) {
+      maxDim = Math.round(maxDim * 0.78);
+      canvas = renderToCanvas(maxDim);
+      result = await encodeBest(canvas, 0.68);
+    }
+
+    const dataUrl = await blobToDataUrl(result.blob);
+    return {
+      dataUrl,
+      blob: result.blob,
+      mimeType: result.mimeType,
+      originalName: replaceFileExt(file.name, result.mimeType),
+      originalBytes: file.size,
+      compressedBytes: result.blob.size,
+      width: canvas.width,
+      height: canvas.height
+    };
   }
 
   function fileToBase64(fileOrBlob) {
@@ -295,6 +364,562 @@
     });
   }
 
+  // ===========================================================================
+  // COMPACT STICKER FLOATING BOTTOM NAVBAR (ALL TEMPLATES)
+  // ===========================================================================
+  const NAV_STICKER_SVGS = {
+    sampul: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 10.5L12 4.5L20 10.5V18.5C20 19.6 19.1 20.5 18 20.5H6C4.9 20.5 4 19.6 4 18.5V10.5Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 15.6C12 15.6 9.3 13.9 9.3 12.1C9.3 11.2 10 10.5 10.9 10.5C11.4 10.5 11.8 10.8 12 11.2C12.2 10.8 12.6 10.5 13.1 10.5C14 10.5 14.7 11.2 14.7 12.1C14.7 13.9 12 15.6 12 15.6Z" fill="currentColor"/></svg>',
+    mempelai: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9.2" cy="13.2" r="4.6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/><circle cx="14.8" cy="13.2" r="4.6" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/><path d="M12 8.2L10.3 6.5C9.6 5.8 9.7 4.7 10.5 4.2C11.1 3.8 11.7 4.1 12 4.6C12.3 4.1 12.9 3.8 13.5 4.2C14.3 4.7 14.4 5.8 13.7 6.5L12 8.2Z" fill="currentColor"/></svg>',
+    acara: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5.5" width="17" height="15" rx="3.5" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/><path d="M3.5 10H20.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.5V6.8M16 3.5V6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17.3C12 17.3 9.4 15.7 9.4 14C9.4 13.2 10 12.6 10.8 12.6C11.3 12.6 11.7 12.9 12 13.3C12.3 12.9 12.7 12.6 13.2 12.6C14 12.6 14.6 13.2 14.6 14C14.6 15.7 12 17.3 12 17.3Z" fill="currentColor"/></svg>',
+    lokasi: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 18.2 15.4 18.2 10.2C18.2 6.8 15.4 4 12 4C8.6 4 5.8 6.8 5.8 10.2C5.8 15.4 12 21 12 21Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>',
+    kisah: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H10.5C11.3 4.5 12 5.2 12 6V19.5C12 18.7 11.3 18 10.5 18H5.5C4.9 18 4.5 17.6 4.5 17V6.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M19.5 6.5C19.5 5.4 18.6 4.5 17.5 4.5H13.5C12.7 4.5 12 5.2 12 6V19.5C12 18.7 12.7 18 13.5 18H18.5C19.1 18 19.5 17.6 19.5 17V6.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><circle cx="16" cy="9.5" r="1.3" fill="currentColor"/></svg>',
+    galeri: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="4.5" width="17" height="15" rx="3.2" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/><circle cx="9" cy="9.5" r="1.6" fill="currentColor"/><path d="M4.5 16.8L9.2 12.4C9.7 11.9 10.5 11.9 11 12.4L13.4 14.7L15.3 13C15.8 12.5 16.6 12.5 17.1 13L19.8 15.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    doa: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.4 4.2C14.7 4.07 14 4 13.3 4C8.9 4 5.4 7.5 5.4 11.9C5.4 16.3 8.9 19.8 13.3 19.8C15.8 19.8 18 18.6 19.4 16.8C18.5 17.1 17.5 17.2 16.5 17.1C12.8 16.6 10.2 13.2 10.7 9.5C11.1 7.1 12.9 5.1 15.4 4.2Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17.5 7L18.1 8.6L19.7 9.2L18.1 9.8L17.5 11.4L16.9 9.8L15.3 9.2L16.9 8.6L17.5 7Z" fill="currentColor"/></svg>',
+    angpao: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="16" height="10" rx="2.4" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/><rect x="3" y="7" width="18" height="3.5" rx="1.4" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.65"/><path d="M12 7V20" stroke="currentColor" stroke-width="1.7"/><path d="M12 7C12 7 8.5 6.8 8.3 4.8C8.1 3.6 9.4 3 10.5 3.9C11.3 4.5 12 7 12 7ZM12 7C12 7 15.5 6.8 15.7 4.8C15.9 3.6 14.6 3 13.5 3.9C12.7 4.5 12 7 12 7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    rsvp: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5.5" width="17" height="13" rx="3" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/><path d="M4.5 7.5L11.1 12.4C11.6 12.8 12.4 12.8 12.9 12.4L19.5 7.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.8 15.5L16.2 16.9L19 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  function resolveNavStickerKey(href, labelText) {
+    const h = String(href || '').toLowerCase();
+    const t = String(labelText || '').toLowerCase();
+    if (t.includes('doa')) return 'doa';
+    if (h.includes('sampul') || h.includes('home') || h.includes('cover') || t.includes('sampul') || t.includes('beranda')) return 'sampul';
+    if (h.includes('mempelai') || h.includes('couple') || t.includes('mempelai') || t.includes('pasangan') || t.includes('profil') || t.includes('ortu') || t.includes('host') || t.includes('keluarga')) return 'mempelai';
+    if (h.includes('acara') || h.includes('event') || h.includes('jadwal') || t.includes('acara') || t.includes('jadwal')) return 'acara';
+    if (h.includes('lokasi') || h.includes('map') || h.includes('peta') || t.includes('lokasi') || t.includes('peta')) return 'lokasi';
+    if (h.includes('kisah') || h.includes('story') || t.includes('kisah')) return 'kisah';
+    if (h.includes('galeri') || h.includes('gallery') || t.includes('galeri') || t.includes('foto') || t.includes('ilustrasi')) return 'galeri';
+    if (h.includes('angpao') || h.includes('hadiah') || h.includes('gift') || t.includes('angpao') || t.includes('hadiah') || t.includes('kado') || t.includes('kasih')) return 'angpao';
+    if (h.includes('rsvp') || h.includes('konfirmasi') || h.includes('ucapan') || t.includes('rsvp') || t.includes('ucapan')) return 'rsvp';
+    return 'sampul';
+  }
+
+  function enhanceBottomNavbars() {
+    const candidates = [...document.querySelectorAll('nav')].filter((nav) => {
+      if (nav.closest('#canva-studio-root, header, .site-header')) return false;
+      if (nav.classList.contains('desktop-nav')) return false;
+      const links = nav.querySelectorAll('a[href^="#"]');
+      if (links.length < 3) return false;
+      const cls = nav.className || '';
+      const cs = getComputedStyle(nav);
+      return cls.includes('-nav') || nav.classList.contains('mobile-nav') || cs.position === 'fixed';
+    });
+
+    if (!candidates.length) return;
+
+    candidates.forEach((nav) => {
+      if (nav.dataset.csStickerNav === 'true') return;
+      const links = [...nav.querySelectorAll('a[href^="#"]')];
+      const navStyle = getComputedStyle(nav);
+      const firstLink = links[0];
+      const linkStyle = firstLink ? getComputedStyle(firstLink) : null;
+
+      // Preserve template palette while refining into frosted glass sticker dock
+      const rawBg = navStyle.backgroundColor;
+      const rawBorder = navStyle.borderTopColor || navStyle.borderColor;
+      const rawInk = linkStyle?.color || '#f8e9c0';
+
+      if (rawBg && rawBg !== 'rgba(0, 0, 0, 0)' && rawBg !== 'transparent') {
+        const rgb = rawBg.match(/\d+/g);
+        if (rgb && rgb.length >= 3) {
+          nav.style.setProperty('--cs-dock-bg', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.9)`);
+        }
+      }
+      if (rawBorder && rawBorder !== 'rgba(0, 0, 0, 0)' && rawBorder !== 'transparent') {
+        nav.style.setProperty('--cs-dock-border', rawBorder);
+      }
+      if (rawInk) {
+        nav.style.setProperty('--cs-dock-ink', rawInk);
+        const inkRgb = rawInk.match(/\d+/g);
+        if (inkRgb && inkRgb.length >= 3) {
+          nav.style.setProperty('--cs-dock-hover-bg', `rgba(${inkRgb[0]}, ${inkRgb[1]}, ${inkRgb[2]}, 0.14)`);
+          nav.style.setProperty('--cs-dock-active-bg', `rgba(${inkRgb[0]}, ${inkRgb[1]}, ${inkRgb[2]}, 0.22)`);
+          nav.style.setProperty('--cs-dock-active-ring', `rgba(${inkRgb[0]}, ${inkRgb[1]}, ${inkRgb[2]}, 0.42)`);
+        }
+      }
+
+      links.forEach((a, idx) => {
+        const label = a.textContent.replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || `Bagian ${idx + 1}`;
+        const href = a.getAttribute('href') || '#';
+        const iconKey = resolveNavStickerKey(href, label);
+        const svg = NAV_STICKER_SVGS[iconKey] || NAV_STICKER_SVGS.sampul;
+        a.dataset.label = label;
+        a.setAttribute('aria-label', label);
+        a.setAttribute('title', label);
+        a.innerHTML = `<span class="cs-nav-sticker" aria-hidden="true">${svg}</span><span class="cs-nav-sr">${escapeHtml(label)}</span>`;
+        if (idx === 0) a.classList.add('is-active');
+
+        a.addEventListener('click', (e) => {
+          const targetId = href.startsWith('#') ? href.slice(1) : '';
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (!targetEl) return;
+          e.preventDefault();
+          links.forEach((l) => l.classList.toggle('is-active', l === a));
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      nav.classList.add('cs-sticker-nav');
+      nav.dataset.csStickerNav = 'true';
+      document.body.classList.add('cs-has-sticker-nav');
+
+      // ScrollSpy to highlight active section sticker smoothly
+      const targets = links
+        .map((a) => {
+          const href = a.getAttribute('href') || '';
+          const id = href.startsWith('#') ? href.slice(1) : '';
+          const sec = id ? document.getElementById(id) : null;
+          return sec ? { link: a, sec } : null;
+        })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && targets.length) {
+        const io = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (!visible.length) return;
+          const activeSec = visible[0].target;
+          const match = targets.find((t) => t.sec === activeSec);
+          if (match) {
+            links.forEach((l) => l.classList.toggle('is-active', l === match.link));
+          }
+        }, { rootMargin: '-28% 0px -48% 0px', threshold: [0.08, 0.25, 0.5] });
+        targets.forEach((t) => io.observe(t.sec));
+      }
+    });
+  }
+
+  // ===========================================================================
+  // DYNAMIC MULTI-PHOTO GRID GALLERY + OPERATOR GRID CONTROLS
+  // ===========================================================================
+  function discoverTemplateImagePool(initialGallerySrcs) {
+    const pool = [];
+    const pushUnique = (src) => {
+      const clean = String(src || '').trim();
+      if (!clean || clean.startsWith('data:') || clean.includes('ornament.svg')) return;
+      if (!pool.includes(clean)) pool.push(clean);
+    };
+
+    initialGallerySrcs.forEach(pushUnique);
+
+    // Inspect existing portrait/content images already on the template
+    document.querySelectorAll('main img, section img').forEach((img) => {
+      if (img.closest('#canva-studio-root, dialog, .frame')) return;
+      const src = img.getAttribute('src') || '';
+      if (/frame-|logo-|wayang|bunga-|gerbang-/i.test(src)) return;
+      pushUnique(src);
+    });
+
+    // Extract hero background URL if it references a local template asset
+    const heroEl = document.querySelector('#sampul, .hero, [class*="-hero"], [class*="-cover"]');
+    if (heroEl) {
+      const bg = getComputedStyle(heroEl).backgroundImage || '';
+      const matches = [...bg.matchAll(/url\(["']?([^"')]+)["']?\)/gi)];
+      matches.forEach((m) => {
+        const raw = m[1];
+        if (!raw) return;
+        const assetMatch = raw.match(/(assets\/[^"'?#]+)$/i);
+        if (assetMatch) pushUnique(assetMatch[1]);
+      });
+    }
+
+    if (!pool.length) initialGallerySrcs.forEach((s) => s && pool.push(s));
+    return pool;
+  }
+
+  function findGalleryContainer() {
+    const galSection = document.querySelector('section#galeri, section#gallery, section[id*="galeri"], section[id*="gallery"]');
+    if (galSection) {
+      const grid = galSection.querySelector('[class*="gallery-grid"], [class*="galeri-grid"], #gallery, .gallery');
+      if (grid && grid.querySelectorAll('img').length > 0) return grid;
+    }
+    // Satumomen template gallery grid fallback
+    const satumomenGrids = [...document.querySelectorAll('li.satumomen_slide [style*="grid-template-columns"]')];
+    for (const g of satumomenGrids) {
+      if (g.querySelectorAll('img.lightbox').length >= 2) return g;
+    }
+    return null;
+  }
+
+  function initGalleryGrid() {
+    const container = findGalleryContainer();
+    if (!container) return;
+
+    const existingImgs = [...container.querySelectorAll('img')];
+    if (!existingImgs.length) return;
+
+    // Detect original item wrapper class so border/background matches template theme
+    const firstChild = container.firstElementChild;
+    const itemClass = firstChild && firstChild.tagName !== 'IMG'
+      ? [...firstChild.classList].filter((c) => !c.startsWith('cs-') && !c.startsWith('animate__')).join(' ')
+      : '';
+
+    const originalItems = existingImgs.map((img, i) => ({
+      src: img.getAttribute('src') || '',
+      alt: img.getAttribute('alt') || `Galeri ${i + 1}`,
+      objectFit: img.style.objectFit || 'cover',
+      objectPosition: img.style.objectPosition || 'center',
+      filter: img.style.filter || ''
+    }));
+
+    const defaultPool = discoverTemplateImagePool(originalItems.map((it) => it.src));
+    const isSatumomen = Boolean(container.closest('li.satumomen_slide'));
+
+    // Upgrade 2-photo galleries to a balanced 6-photo responsive grid by default!
+    const items = originalItems.map((it) => ({ ...it }));
+    const targetInitialCount = items.length < 4 ? 6 : items.length;
+    while (items.length < targetInitialCount && defaultPool.length > 0) {
+      const idx = items.length;
+      const src = defaultPool[idx % defaultPool.length];
+      items.push({
+        src,
+        alt: `Galeri Momen ${idx + 1}`,
+        objectFit: 'cover',
+        objectPosition: idx >= defaultPool.length ? 'center 25%' : 'center',
+        filter: ''
+      });
+    }
+
+    state.gallery = {
+      container,
+      itemClass,
+      isSatumomen,
+      defaultPool,
+      layout: items.length >= 6 ? 'grid-3' : 'grid-2',
+      ratio: isSatumomen ? '1 / 1' : '4 / 5',
+      gap: isSatumomen ? 6 : 10,
+      radius: isSatumomen ? 8 : 12,
+      items
+    };
+
+    container.dataset.csGalleryContainer = 'true';
+    renderGalleryGrid();
+    if (!editMode) setupGalleryLightbox();
+  }
+
+  function captureGalleryState() {
+    if (!state.gallery) return undefined;
+    return {
+      layout: state.gallery.layout,
+      ratio: state.gallery.ratio,
+      gap: state.gallery.gap,
+      radius: state.gallery.radius,
+      items: state.gallery.items.map((it) => ({
+        src: it.src,
+        alt: it.alt,
+        objectFit: it.objectFit || 'cover',
+        objectPosition: it.objectPosition || 'center',
+        filter: it.filter || ''
+      }))
+    };
+  }
+
+  function applyGalleryState(savedGallery) {
+    if (!state.gallery || !savedGallery || typeof savedGallery !== 'object') return;
+    if (typeof savedGallery.layout === 'string') state.gallery.layout = savedGallery.layout;
+    if (typeof savedGallery.ratio === 'string') state.gallery.ratio = savedGallery.ratio;
+    if (Number.isFinite(Number(savedGallery.gap))) state.gallery.gap = Math.max(0, Math.min(28, Number(savedGallery.gap)));
+    if (Number.isFinite(Number(savedGallery.radius))) state.gallery.radius = Math.max(0, Math.min(32, Number(savedGallery.radius)));
+    if (Array.isArray(savedGallery.items) && savedGallery.items.length > 0) {
+      state.gallery.items = savedGallery.items.slice(0, 16).map((it, idx) => {
+        const safeSrc = sanitizeSafeUrl(it?.src, { allowDataImage: true })
+          || state.gallery.defaultPool[idx % Math.max(1, state.gallery.defaultPool.length)]
+          || '';
+        return {
+          src: safeSrc,
+          alt: String(it?.alt || `Galeri ${idx + 1}`).slice(0, 120),
+          objectFit: ['cover', 'contain', 'fill'].includes(it?.objectFit) ? it.objectFit : 'cover',
+          objectPosition: typeof it?.objectPosition === 'string' ? it.objectPosition : 'center',
+          filter: typeof it?.filter === 'string' && !/(url\(|expression)/i.test(it.filter) ? it.filter : ''
+        };
+      });
+    }
+    renderGalleryGrid();
+  }
+
+  function renderGalleryToolbar() {
+    if (!editMode || !state.gallery) return;
+    const { container, items, layout } = state.gallery;
+    let bar = container.previousElementSibling;
+    if (!bar || !bar.classList.contains('cs-gallery-toolbar')) {
+      bar = document.createElement('div');
+      bar.className = 'cs-gallery-toolbar';
+      container.parentElement?.insertBefore(bar, container);
+    }
+
+    const layoutLabels = {
+      'grid-1': '1 Kolom',
+      'grid-2': '2 Kolom',
+      'grid-3': '3 Kolom',
+      'grid-4': '4 Kolom',
+      bento: 'Kolase Bento',
+      masonry: 'Editorial'
+    };
+    const presets = [2, 4, 6, 8, 9, 12];
+
+    bar.innerHTML = `
+      <div class="cs-gal-tb-group">
+        <span class="cs-gal-tb-label">🖼 Grid Galeri (${items.length} Foto · ${layoutLabels[layout] || 'Grid'})</span>
+        ${presets.map((n) => `<button type="button" class="cs-gal-tb-btn ${items.length === n ? 'is-active' : ''}" data-cs-gal-count="${n}" title="Ubah menjadi ${n} foto">${n}</button>`).join('')}
+      </div>
+      <div class="cs-gal-tb-group">
+        <button type="button" class="cs-gal-tb-btn" data-cs-gal-add title="Tambah 1 slot foto">＋ Foto</button>
+        <label class="cs-gal-tb-btn is-lime" style="margin:0;cursor:pointer" title="Unggah beberapa foto sekaligus untuk mengisi grid">
+          📤 Upload Banyak
+          <input type="file" accept="image/*" multiple data-cs-gal-multi-upload style="display:none" />
+        </label>
+        <button type="button" class="cs-gal-tb-btn" data-cs-gal-config title="Buka pengaturan grid lengkap">⚙ Atur Grid</button>
+      </div>
+    `;
+  }
+
+  function renderGalleryGrid(preserveSelectionIndex = null) {
+    if (!state.gallery) return;
+    const { container, itemClass, layout, ratio, gap, radius, items } = state.gallery;
+
+    container.classList.add('cs-gallery-grid-enhanced');
+    container.dataset.csGalleryLayout = layout;
+    container.style.setProperty('--cs-gal-gap', `${gap}px`);
+    container.style.setProperty('--cs-gal-radius', `${radius}px`);
+    container.style.setProperty('--cs-gal-ratio', ratio);
+    if (state.gallery.isSatumomen) {
+      container.style.height = 'auto';
+    }
+
+    container.innerHTML = '';
+    items.forEach((item, idx) => {
+      const tile = document.createElement('div');
+      tile.className = `${itemClass ? `${itemClass} ` : ''}cs-gallery-tile`;
+      tile.dataset.csGalleryTile = String(idx);
+
+      const img = document.createElement('img');
+      img.className = 'lightbox';
+      img.src = item.src;
+      img.alt = item.alt || `Galeri ${idx + 1}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.dataset.csEditable = 'true';
+      img.dataset.csKind = 'gallery';
+      img.dataset.csGalleryIndex = String(idx);
+      img.style.objectFit = item.objectFit || 'cover';
+      if (item.objectPosition) img.style.objectPosition = item.objectPosition;
+      if (item.filter) img.style.filter = item.filter;
+      tile.appendChild(img);
+
+      if (editMode) {
+        const badge = document.createElement('span');
+        badge.className = 'cs-tile-badge';
+        badge.textContent = `#${idx + 1}`;
+        tile.appendChild(badge);
+
+        const acts = document.createElement('div');
+        acts.className = 'cs-tile-actions';
+        acts.innerHTML = `
+          ${idx > 0 ? `<button type="button" class="cs-tile-act-btn" data-cs-gal-move="${idx}:-1" title="Geser ke kiri">◀</button>` : ''}
+          ${idx < items.length - 1 ? `<button type="button" class="cs-tile-act-btn" data-cs-gal-move="${idx}:1" title="Geser ke kanan">▶</button>` : ''}
+          ${items.length > 1 ? `<button type="button" class="cs-tile-act-btn is-danger" data-cs-gal-remove="${idx}" title="Hapus slot foto ini">×</button>` : ''}
+        `;
+        tile.appendChild(acts);
+      }
+
+      container.appendChild(tile);
+    });
+
+    renderGalleryToolbar();
+
+    if (preserveSelectionIndex !== null && editMode) {
+      const nextImg = container.querySelector(`img[data-cs-gallery-index="${preserveSelectionIndex}"]`);
+      if (nextImg) selectElement(nextImg);
+    }
+  }
+
+  function setGalleryCount(nextCount) {
+    if (!state.gallery) return;
+    const count = Math.max(1, Math.min(16, Number(nextCount) || 1));
+    const { items, defaultPool } = state.gallery;
+    if (count > items.length) {
+      while (items.length < count) {
+        const idx = items.length;
+        const src = defaultPool.length ? defaultPool[idx % defaultPool.length] : (items[0]?.src || '');
+        items.push({
+          src,
+          alt: `Galeri Momen ${idx + 1}`,
+          objectFit: 'cover',
+          objectPosition: 'center',
+          filter: ''
+        });
+      }
+    } else if (count < items.length) {
+      items.length = count;
+    }
+
+    // Auto-select balanced columns if user switches to 2 photos from 3+ columns
+    if (count === 2 && state.gallery.layout === 'grid-3') {
+      state.gallery.layout = 'grid-2';
+    } else if (count >= 6 && state.gallery.layout === 'grid-2') {
+      // keep user choice unless untouched; let user toggle freely
+    }
+
+    const selIdx = state.selected?.dataset?.csGalleryIndex !== undefined
+      ? Math.min(count - 1, Number(state.selected.dataset.csGalleryIndex))
+      : null;
+    renderGalleryGrid(selIdx);
+    syncInspectorFromSelection();
+    pushHistory();
+    showToast(`Galeri diubah menjadi ${count} foto`);
+  }
+
+  function setGalleryLayout(layout) {
+    if (!state.gallery) return;
+    state.gallery.layout = layout;
+    const selIdx = state.selected?.dataset?.csGalleryIndex !== undefined
+      ? Number(state.selected.dataset.csGalleryIndex)
+      : null;
+    renderGalleryGrid(selIdx);
+    syncInspectorFromSelection();
+    pushHistory();
+  }
+
+  function moveGalleryItem(index, delta) {
+    if (!state.gallery) return;
+    const target = index + delta;
+    if (index < 0 || target < 0 || target >= state.gallery.items.length) return;
+    const [moved] = state.gallery.items.splice(index, 1);
+    state.gallery.items.splice(target, 0, moved);
+    renderGalleryGrid(target);
+    syncInspectorFromSelection();
+    pushHistory();
+  }
+
+  function removeGalleryItem(index) {
+    if (!state.gallery || state.gallery.items.length <= 1) return;
+    state.gallery.items.splice(index, 1);
+    const nextIdx = Math.min(index, state.gallery.items.length - 1);
+    renderGalleryGrid(nextIdx);
+    syncInspectorFromSelection();
+    pushHistory();
+    showToast(`Foto #${index + 1} dihapus (${state.gallery.items.length} foto tersisa)`);
+  }
+
+  function appendGalleryImage(dataUrl, label = '') {
+    if (!state.gallery) return;
+    if (state.gallery.items.length >= 16) {
+      showToast('Maksimal 16 foto per galeri');
+      return;
+    }
+    const idx = state.gallery.items.length;
+    state.gallery.items.push({
+      src: dataUrl,
+      alt: label || `Galeri Momen ${idx + 1}`,
+      objectFit: 'cover',
+      objectPosition: 'center',
+      filter: ''
+    });
+    renderGalleryGrid(idx);
+    syncInspectorFromSelection();
+    pushHistory();
+    showToast(`Foto ditambahkan ke galeri (${state.gallery.items.length} foto)`);
+  }
+
+  async function handleGalleryMultiUpload(fileList) {
+    if (!state.gallery || !fileList?.length) return;
+    const files = [...fileList].filter((f) => f.type?.startsWith('image/')).slice(0, 16);
+    if (!files.length) return showToast('Pilih file gambar yang valid.');
+
+    showToast(`Mengompresi ${files.length} foto galeri…`);
+    const uploadedDataUrls = [];
+    let totalOrig = 0;
+    let totalComp = 0;
+    for (const file of files) {
+      try {
+        const res = await uploadMediaFile('image', file, { preset: 'gallery' });
+        if (res?.dataUrl) {
+          totalOrig += res.originalBytes || file.size || 0;
+          totalComp += res.compressedBytes || 0;
+          uploadedDataUrls.push({ src: res.dataUrl, name: file.name.replace(/\.[^.]+$/, '') });
+        }
+      } catch { /* skip failed file */ }
+    }
+    if (!uploadedDataUrls.length) return showToast('Gagal memproses foto yang dipilih.');
+
+    // Replace gallery items directly with uploaded set (adjusts grid count automatically!)
+    state.gallery.items = uploadedDataUrls.map((u, idx) => ({
+      src: u.src,
+      alt: u.name || `Galeri ${idx + 1}`,
+      objectFit: 'cover',
+      objectPosition: 'center',
+      filter: ''
+    }));
+    if (uploadedDataUrls.length === 2 || uploadedDataUrls.length === 4) {
+      state.gallery.layout = 'grid-2';
+    } else if (uploadedDataUrls.length >= 3) {
+      state.gallery.layout = 'grid-3';
+    }
+    renderGalleryGrid(0);
+    syncInspectorFromSelection();
+    pushHistory();
+    const savingsText = totalComp > 0 ? ` (${formatBytesShort(totalOrig)} → ${formatBytesShort(totalComp)})` : '';
+    showToast(`${uploadedDataUrls.length} foto dikompresi${savingsText} & diterapkan ke grid galeri!`);
+  }
+
+  function setupGalleryLightbox() {
+    if (!state.gallery || document.querySelector('#cs-gallery-lightbox')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'cs-gallery-lightbox';
+    overlay.className = 'cs-lightbox-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Pratinjau Galeri Foto');
+    overlay.innerHTML = `
+      <button type="button" class="cs-lightbox-close-btn" id="cs-lb-close" aria-label="Tutup">×</button>
+      <button type="button" class="cs-lightbox-nav cs-lightbox-prev" id="cs-lb-prev" aria-label="Foto sebelumnya">‹</button>
+      <div class="cs-lightbox-stage">
+        <img id="cs-lb-img" alt="Pratinjau galeri" />
+        <div class="cs-lightbox-meta">
+          <span id="cs-lb-counter">1 / 1</span>
+          <span id="cs-lb-caption"></span>
+        </div>
+      </div>
+      <button type="button" class="cs-lightbox-nav cs-lightbox-next" id="cs-lb-next" aria-label="Foto berikutnya">›</button>
+    `;
+    document.body.appendChild(overlay);
+
+    let currentIdx = 0;
+    const showIndex = (idx) => {
+      const items = state.gallery?.items || [];
+      if (!items.length) return;
+      currentIdx = (idx + items.length) % items.length;
+      const item = items[currentIdx];
+      document.querySelector('#cs-lb-img').src = item.src;
+      document.querySelector('#cs-lb-counter').textContent = `${currentIdx + 1} / ${items.length}`;
+      document.querySelector('#cs-lb-caption').textContent = item.alt || '';
+      document.querySelector('#cs-lb-prev').style.display = items.length > 1 ? '' : 'none';
+      document.querySelector('#cs-lb-next').style.display = items.length > 1 ? '' : 'none';
+      overlay.classList.add('is-open');
+    };
+    const closeLb = () => overlay.classList.remove('is-open');
+
+    state.gallery.container.addEventListener('click', (e) => {
+      const img = e.target.closest('img[data-cs-gallery-index]');
+      if (!img) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showIndex(Number(img.dataset.csGalleryIndex) || 0);
+    }, true);
+
+    document.querySelector('#cs-lb-close').addEventListener('click', closeLb);
+    document.querySelector('#cs-lb-prev').addEventListener('click', () => showIndex(currentIdx - 1));
+    document.querySelector('#cs-lb-next').addEventListener('click', () => showIndex(currentIdx + 1));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeLb(); });
+    document.addEventListener('keydown', (e) => {
+      if (!overlay.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') showIndex(currentIdx - 1);
+      if (e.key === 'ArrowRight') showIndex(currentIdx + 1);
+    });
+  }
+
   function getSectionTitle(sec, idx) {
     const heading = sec.querySelector('h1, h2, h3, .font-latin, .editable');
     const raw = (heading?.textContent || '').replace(/\s+/g, ' ').trim();
@@ -347,6 +972,7 @@
         background: sec.dataset.csCustomBg || undefined,
         backgroundColor: sec.dataset.csCustomBgColor || undefined
       })),
+      gallery: captureGalleryState(),
       customElements: state.customElements.map((item) => ({ ...item, style: { ...(item.style || {}) } }))
     };
   }
@@ -457,6 +1083,26 @@
 
     if (design.theme && typeof design.theme === 'object') {
       state.theme = { ...state.theme, ...design.theme };
+    }
+
+    if (design.gallery && typeof design.gallery === 'object') {
+      applyGalleryState(design.gallery);
+    } else if (state.gallery && Array.isArray(design.elements)) {
+      // Backward compatibility: sync legacy saved gallery-1/gallery-2 image edits
+      let changed = false;
+      let gIdx = 0;
+      design.elements.forEach((item, idx) => {
+        const el = state.elements[idx];
+        if (el?.dataset?.csKind === 'gallery' && item?.src && state.gallery.items[gIdx]) {
+          const safeSrc = sanitizeSafeUrl(item.src, { allowDataImage: true });
+          if (safeSrc && state.gallery.items[gIdx].src !== safeSrc) {
+            state.gallery.items[gIdx].src = safeSrc;
+            changed = true;
+          }
+          gIdx += 1;
+        }
+      });
+      if (changed) renderGalleryGrid();
     }
 
     // Rebuild custom Canva elements
@@ -991,10 +1637,13 @@
     }));
   }
 
-  async function uploadMediaFile(fileType, file) {
+  async function uploadMediaFile(fileType, file, imageOptions = {}) {
     if (!file) return null;
     if (fileType === 'image') {
-      const processed = await compressImageFile(file);
+      const processed = await compressImageFile(file, imageOptions);
+      if (processed.compressedBytes > 3 * 1024 * 1024) {
+        throw new Error('Ukuran foto setelah kompresi masih melebihi 3 MB.');
+      }
       if (clientId && token()) {
         const contentBase64 = await fileToBase64(processed.blob);
         const res = await apiRequest(uploadsPostPath, {
@@ -1002,15 +1651,25 @@
           body: JSON.stringify({
             clientId,
             fileType: 'image',
-            originalName: file.name,
+            originalName: processed.originalName,
             mimeType: processed.mimeType,
             contentBase64
           })
         });
         await loadWorkspaceUploads();
-        return { upload: res.upload, dataUrl: processed.dataUrl };
+        return {
+          upload: res.upload,
+          dataUrl: processed.dataUrl,
+          originalBytes: processed.originalBytes,
+          compressedBytes: processed.compressedBytes
+        };
       }
-      return { upload: null, dataUrl: processed.dataUrl };
+      return {
+        upload: null,
+        dataUrl: processed.dataUrl,
+        originalBytes: processed.originalBytes,
+        compressedBytes: processed.compressedBytes
+      };
     }
 
     // Music upload (requires clientId workspace)
@@ -1048,8 +1707,14 @@
     const kind = state.selected.dataset.csKind;
     if (kind === 'image' || kind === 'gallery') {
       state.selected.setAttribute('src', dataUrl);
+      if (kind === 'gallery' && state.gallery && state.selected.dataset.csGalleryIndex !== undefined) {
+        const gIdx = Number(state.selected.dataset.csGalleryIndex);
+        if (state.gallery.items[gIdx]) state.gallery.items[gIdx].src = dataUrl;
+      }
       pushHistory();
       showToast('Foto berhasil diganti');
+    } else if (kind === 'gallery-grid' && state.gallery) {
+      appendGalleryImage(dataUrl);
     } else if (kind === 'background') {
       state.selected.style.backgroundImage = `url("${dataUrl}")`;
       state.selected.style.backgroundSize = 'cover';
@@ -1328,6 +1993,68 @@
                 <span class="cs-field-label">Jarak Huruf <output id="cs-p-ls-val">0px</output></span>
                 <input id="cs-p-ls" class="cs-range" type="range" min="-2" max="12" step="0.5" value="0" />
               </label>
+            </div>
+          </div>
+
+          <div id="cs-insp-gallery-grid" style="display:none">
+            <div class="cs-section">
+              <h4 class="cs-section-title">Pengaturan Grid Galeri</h4>
+              <div class="cs-field">
+                <span class="cs-field-label">Jumlah Foto Galeri <output id="cs-p-gal-count-val">6 Foto</output></span>
+                <div class="cs-preset-row">
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="2">2</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="3">3</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="4">4</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="6">6</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="8">8</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="9">9</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="12">12</button>
+                  <button type="button" class="cs-btn" data-cs-insp-gal-count="16">16</button>
+                </div>
+                <div class="cs-stepper">
+                  <button type="button" id="cs-p-gal-dec" class="cs-btn">−</button>
+                  <input id="cs-p-gal-count" class="cs-input" type="number" min="1" max="16" value="6" />
+                  <button type="button" id="cs-p-gal-inc" class="cs-btn">＋</button>
+                </div>
+              </div>
+              <label class="cs-field">
+                <span class="cs-field-label">Tata Letak Grid</span>
+                <select id="cs-p-gal-layout" class="cs-select">
+                  <option value="grid-2">Grid 2 Kolom (2×N)</option>
+                  <option value="grid-3">Grid 3 Kolom (3×N)</option>
+                  <option value="grid-4">Grid 4 Kolom (4×N)</option>
+                  <option value="bento">Kolase Bento (Featured)</option>
+                  <option value="masonry">Editorial Dinamis</option>
+                  <option value="grid-1">1 Kolom Penuh</option>
+                </select>
+              </label>
+              <label class="cs-field">
+                <span class="cs-field-label">Rasio Bingkai Foto</span>
+                <select id="cs-p-gal-ratio" class="cs-select">
+                  <option value="4 / 5">Potret (4:5)</option>
+                  <option value="1 / 1">Persegi (1:1)</option>
+                  <option value="4 / 3">Lanskap (4:3)</option>
+                  <option value="3 / 4">Tinggi (3:4)</option>
+                </select>
+              </label>
+              <label class="cs-field">
+                <span class="cs-field-label">Jarak Antar Foto <output id="cs-p-gal-gap-val">10px</output></span>
+                <input id="cs-p-gal-gap" class="cs-range" type="range" min="2" max="24" value="10" />
+              </label>
+              <label class="cs-field">
+                <span class="cs-field-label">Sudut Bingkai Grid <output id="cs-p-gal-radius-val">12px</output></span>
+                <input id="cs-p-gal-radius" class="cs-range" type="range" min="0" max="28" value="12" />
+              </label>
+              <label class="cs-upload-drop" style="padding:10px;margin-bottom:8px">
+                <strong>📤 Unggah Banyak Foto Sekaligus</strong>
+                <small style="color:var(--cs-muted);display:block;margin-top:3px">Pilih beberapa foto untuk langsung mengisi grid</small>
+                <input id="cs-p-gal-multi-file" type="file" accept="image/*" multiple style="display:none" />
+              </label>
+              <div id="cs-p-gal-slot-actions" class="cs-grid-3" style="display:none">
+                <button type="button" id="cs-p-gal-move-prev" class="cs-btn">◀ Kiri</button>
+                <button type="button" id="cs-p-gal-move-next" class="cs-btn">Kanan ▶</button>
+                <button type="button" id="cs-p-gal-del-slot" class="cs-btn cs-btn-danger">🗑 Hapus</button>
+              </div>
             </div>
           </div>
 
@@ -1646,7 +2373,14 @@
     const query = (state.elementSearch || '').trim().toLowerCase();
 
     const groups = new Map();
-    state.elements.forEach((el, idx) => {
+    const liveElements = state.elements.filter((el) => document.body.contains(el));
+    if (state.gallery?.container) {
+      state.gallery.container.querySelectorAll('img[data-cs-kind="gallery"]').forEach((img) => {
+        if (!liveElements.includes(img)) liveElements.push(img);
+      });
+    }
+
+    liveElements.forEach((el, idx) => {
       const kind = el.dataset.csKind;
       if (filter === 'text' && kind !== 'text') return;
       if (filter === 'image' && kind !== 'image' && kind !== 'gallery') return;
@@ -1662,6 +2396,7 @@
       if (!groups.has(secIdx)) groups.set(secIdx, []);
       groups.get(secIdx).push({ el, idx, info });
     });
+    state._liveNavElements = liveElements;
 
     const chips = [
       { id: 'all', label: 'Semua' },
@@ -1798,6 +2533,7 @@
             <img class="cs-media-thumb" src="${state.uploadUrls.get(item.id) || ''}" alt="${escapeHtml(item.original_name)}" data-cs-use-img="${item.id}" />
             <div class="cs-media-actions">
               <button type="button" data-cs-use-img="${item.id}">Pakai</button>
+              ${state.gallery ? `<button type="button" data-cs-add-gal-img="${item.id}">+ Galeri</button>` : ''}
               <button type="button" data-cs-drop-img="${item.id}">+ Kanvas</button>
             </div>
           </div>
@@ -1885,6 +2621,7 @@
   function syncInspectorFromSelection() {
     const empty = document.querySelector('#cs-insp-empty');
     const textBox = document.querySelector('#cs-insp-text');
+    const galGridBox = document.querySelector('#cs-insp-gallery-grid');
     const imgBox = document.querySelector('#cs-insp-image');
     const waBox = document.querySelector('#cs-insp-whatsapp');
     const mapBox = document.querySelector('#cs-insp-map');
@@ -1893,7 +2630,7 @@
     const titleEl = document.querySelector('#cs-inspector-title');
     if (!empty) return;
 
-    [textBox, imgBox, waBox, mapBox, customBox, commonBox].forEach((b) => { b.style.display = 'none'; });
+    [textBox, galGridBox, imgBox, waBox, mapBox, customBox, commonBox].forEach((b) => { if (b) b.style.display = 'none'; });
     if (!state.selected) {
       empty.style.display = 'block';
       titleEl.textContent = 'Properti Elemen';
@@ -1901,8 +2638,8 @@
     }
 
     empty.style.display = 'none';
-    commonBox.style.display = 'block';
     const kind = state.selected.dataset.csKind;
+    if (kind !== 'gallery-grid') commonBox.style.display = 'block';
     const customData = getSelectedCustomData();
     const target = getStyleTarget();
     const cs = getComputedStyle(target);
@@ -1913,7 +2650,8 @@
     const titleMap = {
       text: 'Properti Teks',
       image: 'Properti Foto',
-      gallery: 'Properti Galeri Foto',
+      gallery: 'Galeri Grid & Foto',
+      'gallery-grid': 'Pengaturan Grid Galeri',
       background: 'Properti Background',
       whatsapp: 'Properti WhatsApp',
       map: 'Properti Peta & Lokasi',
@@ -1921,6 +2659,26 @@
       custom: 'Properti Elemen Bebas'
     };
     titleEl.textContent = titleMap[kind] || 'Properti Elemen';
+
+    if ((kind === 'gallery' || kind === 'gallery-grid') && state.gallery && galGridBox) {
+      galGridBox.style.display = 'block';
+      const cnt = state.gallery.items.length;
+      document.querySelector('#cs-p-gal-count').value = cnt;
+      document.querySelector('#cs-p-gal-count-val').textContent = `${cnt} Foto`;
+      document.querySelector('#cs-p-gal-layout').value = state.gallery.layout;
+      document.querySelector('#cs-p-gal-ratio').value = state.gallery.ratio;
+      document.querySelector('#cs-p-gal-gap').value = state.gallery.gap;
+      document.querySelector('#cs-p-gal-gap-val').textContent = `${state.gallery.gap}px`;
+      document.querySelector('#cs-p-gal-radius').value = state.gallery.radius;
+      document.querySelector('#cs-p-gal-radius-val').textContent = `${state.gallery.radius}px`;
+      document.querySelectorAll('[data-cs-insp-gal-count]').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.csInspGalCount) === cnt);
+      });
+      const slotActions = document.querySelector('#cs-p-gal-slot-actions');
+      if (slotActions) {
+        slotActions.style.display = kind === 'gallery' ? 'grid' : 'none';
+      }
+    }
 
     if (isText) {
       textBox.style.display = 'block';
@@ -1998,6 +2756,12 @@
     if (customData) {
       customData.style = customData.style || {};
       customData.style[prop] = val;
+    }
+    if (state.selected?.dataset?.csKind === 'gallery' && state.gallery && state.selected.dataset.csGalleryIndex !== undefined) {
+      const gItem = state.gallery.items[Number(state.selected.dataset.csGalleryIndex)];
+      if (gItem && ['objectFit', 'objectPosition', 'filter'].includes(prop)) {
+        gItem[prop] = val;
+      }
     }
     scheduleHistoryPush();
   }
@@ -2094,7 +2858,8 @@
 
       const gotoEl = event.target.closest('[data-cs-goto-el]');
       if (gotoEl) {
-        const el = state.elements[Number(gotoEl.dataset.csGotoEl)];
+        const list = state._liveNavElements || state.elements;
+        const el = list[Number(gotoEl.dataset.csGotoEl)];
         if (el) navigateToElement(el);
         return;
       }
@@ -2158,6 +2923,17 @@
         try { await applyUploadImageToSelection(Number(useImg.dataset.csUseImg)); } catch (e) { showToast(e.message); }
         return;
       }
+      const addGalImg = event.target.closest('[data-cs-add-gal-img]');
+      if (addGalImg) {
+        try {
+          const res = await fetch(uploadDownloadUrl(Number(addGalImg.dataset.csAddGalImg)), {
+            headers: { Authorization: `Bearer ${token()}` }
+          });
+          if (!res.ok) throw new Error('Gagal memuat gambar.');
+          appendGalleryImage(await blobToDataUrl(await res.blob()));
+        } catch (e) { showToast(e.message); }
+        return;
+      }
       const dropImg = event.target.closest('[data-cs-drop-img]');
       if (dropImg) {
         try {
@@ -2217,8 +2993,14 @@
         if (!file) return;
         showToast('Mengunggah & mengompresi foto…');
         try {
-          const res = await uploadMediaFile('image', file);
-          if (res?.dataUrl) applyImageDataUrl(res.dataUrl);
+          const isGal = state.selected?.dataset?.csKind === 'gallery';
+          const res = await uploadMediaFile('image', file, { preset: isGal ? 'gallery' : 'photo' });
+          if (res?.dataUrl) {
+            applyImageDataUrl(res.dataUrl);
+            if (res.compressedBytes) {
+              showToast(`Foto dikompresi: ${formatBytesShort(res.originalBytes)} → ${formatBytesShort(res.compressedBytes)}`);
+            }
+          }
         } catch (e) { showToast(e.message); }
         event.target.value = '';
       }
@@ -2237,13 +3019,13 @@
         const sec = state.sections[state.activeSectionIndex];
         if (!file || !sec) return;
         try {
-          const { dataUrl } = await compressImageFile(file);
-          sec.style.backgroundImage = `url("${dataUrl}")`;
+          const processed = await compressImageFile(file, { preset: 'background' });
+          sec.style.backgroundImage = `url("${processed.dataUrl}")`;
           sec.style.backgroundSize = 'cover';
           sec.style.backgroundPosition = 'center';
-          sec.dataset.csCustomBg = `url("${dataUrl}")`;
+          sec.dataset.csCustomBg = `url("${processed.dataUrl}")`;
           pushHistory();
-          showToast('Background halaman diperbarui');
+          showToast(`Background dikompresi (${formatBytesShort(processed.originalBytes)} → ${formatBytesShort(processed.compressedBytes)})`);
         } catch (e) { showToast(e.message); }
         event.target.value = '';
       }
@@ -2304,10 +3086,16 @@
     document.querySelector('#cs-p-img-file').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      showToast('Memproses foto…');
+      showToast('Mengompresi & memproses foto…');
       try {
-        const res = await uploadMediaFile('image', file);
-        if (res?.dataUrl) applyImageDataUrl(res.dataUrl);
+        const isGal = state.selected?.dataset?.csKind === 'gallery';
+        const res = await uploadMediaFile('image', file, { preset: isGal ? 'gallery' : 'photo' });
+        if (res?.dataUrl) {
+          applyImageDataUrl(res.dataUrl);
+          if (res.compressedBytes) {
+            showToast(`Foto dikompresi: ${formatBytesShort(res.originalBytes)} → ${formatBytesShort(res.compressedBytes)}`);
+          }
+        }
       } catch (err) { showToast(err.message); }
       e.target.value = '';
     });
@@ -2487,9 +3275,113 @@
       } catch (e) { showToast(e.message); }
     });
 
+    // Gallery Grid properties (Right Inspector)
+    document.querySelectorAll('[data-cs-insp-gal-count]').forEach((btn) => {
+      btn.addEventListener('click', () => setGalleryCount(Number(btn.dataset.csInspGalCount)));
+    });
+    document.querySelector('#cs-p-gal-dec')?.addEventListener('click', () => {
+      if (state.gallery) setGalleryCount(state.gallery.items.length - 1);
+    });
+    document.querySelector('#cs-p-gal-inc')?.addEventListener('click', () => {
+      if (state.gallery) setGalleryCount(state.gallery.items.length + 1);
+    });
+    document.querySelector('#cs-p-gal-count')?.addEventListener('change', (e) => {
+      setGalleryCount(Number(e.target.value));
+    });
+    document.querySelector('#cs-p-gal-layout')?.addEventListener('change', (e) => {
+      setGalleryLayout(e.target.value);
+    });
+    document.querySelector('#cs-p-gal-ratio')?.addEventListener('change', (e) => {
+      if (!state.gallery) return;
+      state.gallery.ratio = e.target.value;
+      const selIdx = state.selected?.dataset?.csGalleryIndex !== undefined ? Number(state.selected.dataset.csGalleryIndex) : null;
+      renderGalleryGrid(selIdx);
+      pushHistory();
+    });
+    document.querySelector('#cs-p-gal-gap')?.addEventListener('input', (e) => {
+      if (!state.gallery) return;
+      state.gallery.gap = Number(e.target.value);
+      document.querySelector('#cs-p-gal-gap-val').textContent = `${state.gallery.gap}px`;
+      state.gallery.container.style.setProperty('--cs-gal-gap', `${state.gallery.gap}px`);
+      scheduleHistoryPush();
+    });
+    document.querySelector('#cs-p-gal-radius')?.addEventListener('input', (e) => {
+      if (!state.gallery) return;
+      state.gallery.radius = Number(e.target.value);
+      document.querySelector('#cs-p-gal-radius-val').textContent = `${state.gallery.radius}px`;
+      state.gallery.container.style.setProperty('--cs-gal-radius', `${state.gallery.radius}px`);
+      scheduleHistoryPush();
+    });
+    document.querySelector('#cs-p-gal-multi-file')?.addEventListener('change', async (e) => {
+      await handleGalleryMultiUpload(e.target.files);
+      e.target.value = '';
+    });
+    document.querySelector('#cs-p-gal-move-prev')?.addEventListener('click', () => {
+      if (state.selected?.dataset?.csGalleryIndex !== undefined) {
+        moveGalleryItem(Number(state.selected.dataset.csGalleryIndex), -1);
+      }
+    });
+    document.querySelector('#cs-p-gal-move-next')?.addEventListener('click', () => {
+      if (state.selected?.dataset?.csGalleryIndex !== undefined) {
+        moveGalleryItem(Number(state.selected.dataset.csGalleryIndex), 1);
+      }
+    });
+    document.querySelector('#cs-p-gal-del-slot')?.addEventListener('click', () => {
+      if (state.selected?.dataset?.csGalleryIndex !== undefined) {
+        removeGalleryItem(Number(state.selected.dataset.csGalleryIndex));
+      }
+    });
+
+    // On-canvas gallery toolbar & per-tile quick actions (delegated)
+    document.addEventListener('click', (event) => {
+      const cntBtn = event.target.closest('[data-cs-gal-count]');
+      if (cntBtn) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setGalleryCount(Number(cntBtn.dataset.csGalCount));
+        return;
+      }
+      if (event.target.closest('[data-cs-gal-add]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (state.gallery) setGalleryCount(state.gallery.items.length + 1);
+        return;
+      }
+      if (event.target.closest('[data-cs-gal-config]')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (state.gallery?.container) {
+          state.gallery.container.dataset.csKind = 'gallery-grid';
+          selectElement(state.gallery.container);
+        }
+        return;
+      }
+      const moveBtn = event.target.closest('[data-cs-gal-move]');
+      if (moveBtn) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const [idxStr, deltaStr] = moveBtn.dataset.csGalMove.split(':');
+        moveGalleryItem(Number(idxStr), Number(deltaStr));
+        return;
+      }
+      const remBtn = event.target.closest('[data-cs-gal-remove]');
+      if (remBtn) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        removeGalleryItem(Number(remBtn.dataset.csGalRemove));
+      }
+    }, true);
+
+    document.addEventListener('change', async (event) => {
+      if (event.target.matches('[data-cs-gal-multi-upload]')) {
+        await handleGalleryMultiUpload(event.target.files);
+        event.target.value = '';
+      }
+    });
+
     // Canvas click / focus selection
     document.addEventListener('click', (event) => {
-      if (event.target.closest('#canva-studio-root')) return;
+      if (event.target.closest('#canva-studio-root, .cs-gallery-toolbar, .cs-tile-actions, .cs-sticker-nav')) return;
       const customEl = event.target.closest('.cs-custom-el');
       if (customEl) {
         selectElement(customEl);
@@ -2645,23 +3537,23 @@
             <h3>Konfirmasi Kehadiran &amp; Ucapan</h3>
             <button type="button" id="cs-rsvp-close" style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
           </div>
-          <p class="cs-rsvp-sub" id="cs-rsvp-summary">Kirimkan doa terbaik dan konfirmasi kehadiran Anda.</p>
-          <form id="cs-rsvp-form">
-            <label>Nama Anda <input id="cs-rsvp-name" required maxlength="160" value="${escapeHtml(guestParam)}" placeholder="Nama lengkap" /></label>
+          <p class="cs-rsvp-sub" id="cs-pub-rsvp-summary">Kirimkan doa terbaik dan konfirmasi kehadiran Anda.</p>
+          <form id="cs-pub-rsvp-form">
+            <label>Nama Anda <input id="cs-pub-rsvp-name" required maxlength="160" value="${escapeHtml(guestParam)}" placeholder="Nama lengkap" /></label>
             <div style="display:grid;grid-template-columns:1fr 110px;gap:8px">
               <label>Kehadiran
-                <select id="cs-rsvp-att">
+                <select id="cs-pub-rsvp-att">
                   <option value="hadir">Hadir</option>
                   <option value="ragu">Masih Ragu</option>
                   <option value="tidak_hadir">Tidak Hadir</option>
                 </select>
               </label>
-              <label>Jumlah Tamu <input id="cs-rsvp-pax" type="number" min="1" max="20" value="1" /></label>
+              <label>Jumlah Tamu <input id="cs-pub-rsvp-pax" type="number" min="1" max="20" value="1" /></label>
             </div>
-            <label>Ucapan &amp; Doa <textarea id="cs-rsvp-msg" rows="3" maxlength="1000" placeholder="Tuliskan doa dan ucapan hangat untuk mempelai..."></textarea></label>
+            <label>Ucapan &amp; Doa <textarea id="cs-pub-rsvp-msg" rows="3" maxlength="1000" placeholder="Tuliskan doa dan ucapan hangat untuk mempelai..."></textarea></label>
             <button type="submit" style="width:100%;padding:11px;border:0;border-radius:10px;background:#111827;color:#e6ff66;font-weight:700;cursor:pointer">Kirim Konfirmasi</button>
           </form>
-          <div id="cs-rsvp-list" class="cs-rsvp-list"></div>
+          <div id="cs-pub-rsvp-list" class="cs-rsvp-list"></div>
         </div>
       `;
       document.body.appendChild(drawer);
@@ -2670,9 +3562,9 @@
         try {
           const data = await apiRequest(`/public/invitations/${encodeURIComponent(publicSlug)}/rsvps`, {}, false);
           const s = data.summary || {};
-          document.querySelector('#cs-rsvp-summary').textContent = `${s.attending || 0} tamu hadir (${s.total_pax || 0} orang) · ${s.total || 0} ucapan`;
+          document.querySelector('#cs-pub-rsvp-summary').textContent = `${s.attending || 0} tamu hadir (${s.total_pax || 0} orang) · ${s.total || 0} ucapan`;
           const labels = { hadir: 'Hadir', tidak_hadir: 'Tidak Hadir', ragu: 'Ragu' };
-          document.querySelector('#cs-rsvp-list').innerHTML = (data.rsvps || []).length
+          document.querySelector('#cs-pub-rsvp-list').innerHTML = (data.rsvps || []).length
             ? data.rsvps.map((r) => `
               <div class="cs-rsvp-item">
                 <strong>${escapeHtml(r.guest_name)} <span class="cs-rsvp-badge ${r.attendance === 'tidak_hadir' ? 'is-no' : r.attendance === 'ragu' ? 'is-maybe' : ''}">${labels[r.attendance] || r.attendance}</span></strong>
@@ -2688,19 +3580,19 @@
         loadRsvps();
       });
       document.querySelector('#cs-rsvp-close').addEventListener('click', () => drawer.classList.add('is-hidden'));
-      document.querySelector('#cs-rsvp-form').addEventListener('submit', async (e) => {
+      document.querySelector('#cs-pub-rsvp-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         try {
           await apiRequest(`/public/invitations/${encodeURIComponent(publicSlug)}/rsvps`, {
             method: 'POST',
             body: JSON.stringify({
-              guestName: document.querySelector('#cs-rsvp-name').value,
-              attendance: document.querySelector('#cs-rsvp-att').value,
-              guestCount: Number(document.querySelector('#cs-rsvp-pax').value || 1),
-              message: document.querySelector('#cs-rsvp-msg').value
+              guestName: document.querySelector('#cs-pub-rsvp-name').value,
+              attendance: document.querySelector('#cs-pub-rsvp-att').value,
+              guestCount: Number(document.querySelector('#cs-pub-rsvp-pax').value || 1),
+              message: document.querySelector('#cs-pub-rsvp-msg').value
             })
           }, false);
-          document.querySelector('#cs-rsvp-msg').value = '';
+          document.querySelector('#cs-pub-rsvp-msg').value = '';
           showToast('Terima kasih! Konfirmasi & ucapan Anda terkirim.');
           await loadRsvps();
         } catch (err) {
@@ -2755,7 +3647,9 @@
 
   async function boot() {
     injectAssets();
+    enhanceBottomNavbars();
     discoverStageAndElements();
+    initGalleryGrid();
     state.originalSnapshot = captureSnapshot();
 
     if (publicSlug) {

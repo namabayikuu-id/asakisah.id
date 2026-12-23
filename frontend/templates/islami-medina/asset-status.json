@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T06:03:56.121Z",
+  "updated_at": "2026-12-23T11:02:05.943Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
+      "status": "custom_ready",
       "source_fallback": "frontend/templates/islami-andalusia/assets/hero-bg.jpg",
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Medina Emerald Gold\" (Tradisional Indonesian heritage theme). Featuring authentic Kubah hijau lembut, kaligrafi Bismillah, cahaya lentera hangat, rich color harmony of #0f3b2c and warm #ebd082 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "updated_at": "2026-12-23T11:02:05.943Z"
     },
     "groom.jpg": {
       "status": "pack_reused",

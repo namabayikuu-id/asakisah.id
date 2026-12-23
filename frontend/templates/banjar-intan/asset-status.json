@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T16:01:34.136Z",
+  "updated_at": "2026-12-23T10:03:36.497Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/minang-bundo/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Banjar Intan Kuning\" (Tradisional Indonesian heritage theme). Featuring authentic Baamar Galung Pancar Matahari, kain Sasirangan, Rumah Bubungan Tinggi, rich color harmony of #2d2013 and warm #f0c44d gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:03:36.496Z"
     },
     "groom.jpg": {
       "status": "pack_reused",

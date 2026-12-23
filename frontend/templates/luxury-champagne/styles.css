@@ -5,24 +5,24 @@
   --cs-main: #f7efe3;
   --cs-mid: #fffaf3;
   --cs-accent: #b58938;
-  --cs-accent-strong: #8d651f;
-  --cs-accent-soft: #3d2c12;
-  --cs-text: #382a1a;
-  --cs-muted: #6c5941;
-  --cs-card-bg: linear-gradient(155deg, rgba(255, 252, 246, 0.94), rgba(247, 239, 227, 0.96));
-  --cs-alt-bg: rgba(235, 224, 207, 0.62);
-  --cs-surface: rgba(181, 137, 56, 0.08);
-  --cs-border: rgba(181, 137, 56, 0.48);
-  --cs-border-soft: rgba(181, 137, 56, 0.22);
+  --cs-accent-strong: #7b5514;
+  --cs-accent-soft: #2e1f0d;
+  --cs-text: #2c2013;
+  --cs-muted: #594732;
+  --cs-card-bg: linear-gradient(155deg, rgba(255, 253, 248, 0.96), rgba(248, 240, 228, 0.98));
+  --cs-alt-bg: rgba(235, 224, 207, 0.66);
+  --cs-surface: rgba(181, 137, 56, 0.10);
+  --cs-border: rgba(155, 114, 40, 0.45);
+  --cs-border-soft: rgba(155, 114, 40, 0.24);
   --cs-shadow: 0 20px 50px rgba(96, 69, 24, 0.11);
-  --cs-btn-bg: linear-gradient(135deg, #c99d4a 0%, #b58938 56%, #8f6820 100%);
-  --cs-btn-text: #fffcf5;
+  --cs-btn-bg: linear-gradient(135deg, #be903b 0%, #9b7021 56%, #795312 100%);
+  --cs-btn-text: #fffdf7;
   --cs-btn-border: rgba(255, 246, 226, 0.85);
-  --cs-input-bg: rgba(255, 252, 247, 0.96);
-  --cs-nav-bg: rgba(255, 250, 242, 0.95);
-  --cs-cover-scrim: linear-gradient(180deg, rgba(247, 239, 227, 0.72) 0%, rgba(247, 239, 227, 0.78) 54%, rgba(235, 224, 207, 0.90) 100%);
-  --cs-hero-scrim: linear-gradient(180deg, rgba(247, 239, 227, 0.68) 0%, rgba(247, 239, 227, 0.76) 54%, rgba(235, 224, 207, 0.90) 100%);
-  --cs-hero-panel-bg: rgba(255, 251, 244, 0.88);
+  --cs-input-bg: rgba(255, 253, 249, 0.98);
+  --cs-nav-bg: rgba(255, 250, 242, 0.96);
+  --cs-cover-scrim: linear-gradient(180deg, rgba(247, 239, 227, 0.74) 0%, rgba(247, 239, 227, 0.80) 54%, rgba(235, 224, 207, 0.92) 100%);
+  --cs-hero-scrim: linear-gradient(180deg, rgba(247, 239, 227, 0.70) 0%, rgba(247, 239, 227, 0.78) 54%, rgba(235, 224, 207, 0.92) 100%);
+  --cs-hero-panel-bg: rgba(255, 252, 246, 0.93);
   --cs-card-radius: 28px;
   --cs-portrait-radius: 50%;
   --cs-portrait-img-radius: 50%;
@@ -1031,7 +1031,8 @@ main#app {
   transition: opacity 0.62s ease, transform 0.62s ease;
 }
 
-.cs-reveal.is-visible {
+.cs-reveal.is-visible,
+body.canva-studio-active .cs-reveal {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1097,8 +1098,8 @@ main#app {
 }
 
 @keyframes csSilkGlow {
-  0%, 100% { transform: translateX(-30%) skewX(-18deg); opacity: 0.25; }
-  50% { transform: translateX(30%) skewX(-18deg); opacity: 0.55; }
+  0%, 100% { transform: translateX(-30%) skewX(-18deg); opacity: 0.12; }
+  50% { transform: translateX(30%) skewX(-18deg); opacity: 0.26; }
 }
 .cs-cover-names, .cs-hero h1 {
   font-family: var(--cs-font-accent);

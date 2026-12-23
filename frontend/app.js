@@ -3350,6 +3350,69 @@ $('#workspace-file-input').addEventListener('change', (event) => {
   $('#workspace-upload-error').textContent = file && !validType ? 'Jenis file tidak sesuai dengan pilihan upload.' : '';
 });
 
+function formatUploadBytes(bytes) {
+  const n = Number(bytes || 0);
+  if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+  if (n >= 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
+  return `${n} B`;
+}
+
+async function compressDashboardImageFile(file) {
+  if (!file?.type?.startsWith('image/')) throw new Error('Pilih file gambar yang valid.');
+  if (file.size > 25 * 1024 * 1024) throw new Error('Ukuran file foto asli terlalu besar (maks 25 MB).');
+
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    const objUrl = URL.createObjectURL(file);
+    el.onload = () => { URL.revokeObjectURL(objUrl); resolve(el); };
+    el.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('File gambar tidak dapat dibaca.')); };
+    el.src = objUrl;
+  });
+
+  const targetMaxBytes = 260 * 1024;
+  let maxDim = 1400;
+  const toBlob = (canvas, mime, q) => new Promise((resolve) => canvas.toBlob((b) => resolve(b || null), mime, q));
+  const render = (limit) => {
+    const scale = Math.min(1, limit / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  };
+  const encode = async (canvas, q) => {
+    const webp = await toBlob(canvas, 'image/webp', q);
+    if (webp && webp.type === 'image/webp') return { blob: webp, mimeType: 'image/webp' };
+    const fallbackMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+    const fb = await toBlob(canvas, fallbackMime, q);
+    if (!fb) throw new Error('Gambar tidak dapat dikompresi.');
+    return { blob: fb, mimeType: fb.type || fallbackMime };
+  };
+
+  let canvas = render(maxDim);
+  const qualities = [0.82, 0.72, 0.64, 0.56];
+  let out = await encode(canvas, qualities[0]);
+  for (let i = 1; i < qualities.length && out.blob.size > targetMaxBytes; i += 1) {
+    out = await encode(canvas, qualities[i]);
+  }
+  if (out.blob.size > targetMaxBytes) {
+    canvas = render(1080);
+    out = await encode(canvas, 0.68);
+  }
+  const ext = out.mimeType === 'image/webp' ? '.webp' : out.mimeType === 'image/png' ? '.png' : '.jpg';
+  const originalName = `${String(file.name || 'photo').replace(/\.[^.]+$/, '')}${ext}`;
+  return {
+    blob: out.blob,
+    mimeType: out.mimeType,
+    originalName,
+    originalBytes: file.size,
+    compressedBytes: out.blob.size
+  };
+}
+
 $('#workspace-upload-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const file = $('#workspace-file-input').files?.[0];
@@ -3357,26 +3420,45 @@ $('#workspace-upload-form').addEventListener('submit', async (event) => {
   const button = $('#workspace-upload-submit');
   try {
     if (!workspaceUploadType || !file || !isCorrectType) throw new Error('Pilih file dengan jenis yang sesuai.');
-    if (file.size > 3 * 1024 * 1024) throw new Error('Ukuran file maksimum adalah 3 MB.');
     button.disabled = true;
+
+    let uploadBlob = file;
+    let uploadName = file.name;
+    let uploadMime = file.type;
+    let statusSummary = 'File berhasil diunggah.';
+
+    if (workspaceUploadType === 'image') {
+      $('#workspace-file-status').textContent = 'Mengompresi foto otomatis…';
+      const compressed = await compressDashboardImageFile(file);
+      if (compressed.compressedBytes > 3 * 1024 * 1024) {
+        throw new Error('Ukuran foto setelah kompresi masih melebihi 3 MB.');
+      }
+      uploadBlob = compressed.blob;
+      uploadName = compressed.originalName;
+      uploadMime = compressed.mimeType;
+      statusSummary = `Foto dikompresi otomatis (${formatUploadBytes(compressed.originalBytes)} → ${formatUploadBytes(compressed.compressedBytes)}) dan berhasil diunggah.`;
+    } else if (file.size > 3 * 1024 * 1024) {
+      throw new Error('Ukuran file musik maksimum adalah 3 MB.');
+    }
+
     const contentBase64 = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(String(reader.result).split(',')[1]);
       reader.onerror = () => reject(new Error('File tidak dapat dibaca.'));
-      reader.readAsDataURL(file);
+      reader.readAsDataURL(uploadBlob);
     });
     await api('/workspace-uploads', {
       method: 'POST',
       body: JSON.stringify({
         clientId: Number($('#workspace-upload-client').value),
         fileType: workspaceUploadType,
-        originalName: file.name,
-        mimeType: file.type,
+        originalName: uploadName,
+        mimeType: uploadMime,
         contentBase64
       })
     });
     event.target.reset();
-    $('#workspace-file-status').textContent = 'File berhasil diunggah.';
+    $('#workspace-file-status').textContent = statusSummary;
     await loadWorkspaceUploads();
   } catch (error) { $('#workspace-upload-error').textContent = error.message; } finally { button.disabled = false; }
 });

@@ -176,7 +176,7 @@ app.use(cors((req, callback) => {
 }));
 
 const defaultJsonParser = express.json({
-  limit: '6mb',
+  limit: '12mb',
   verify(req, _res, buf) {
     if (req.originalUrl?.startsWith('/api/payments/webhook/')) {
       req.rawBody = buf;

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-23T11:09:06.485Z",
+  "assets": {
+    "bride.jpg": {
+      "status": "custom_ready",
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Jade Dynasty Emerald\" (Giok Zamrud, bambu bergoyang, stempel giok, gerbang bulan), harmonious palette of #0f3d33 and #e2c16b gold accents, graceful radiant expression, soft cinematic golden hour lighting, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
+      "source_fallback": null,
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:07:05.579Z"
+    },
+    "gallery-2.jpg": {
+      "status": "custom_ready",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Jade Dynasty Emerald\" featuring authentic Giok Zamrud, bambu bergoyang, stempel giok, gerbang bulan, floral & cultural decor details in #0f3d33 and #e2c16b tones, soft candlelight bokeh, warm romantic ambiance, ultra-detailed photography, NO text, NO watermark.",
+      "source_fallback": null,
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:07:25.910Z"
+    },
+    "gallery-1.jpg": {
+      "status": "custom_ready",
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Jade Dynasty Emerald\" (Giok Zamrud, bambu bergoyang, stempel giok, gerbang bulan), couple standing gracefully in an ornate heritage venue with palette #0f3d33 and #e2c16b, cinematic warm lighting, magazine-grade composition, sharp focus, NO text, NO watermark.",
+      "source_fallback": null,
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:09:06.485Z"
+    }
+  }
+}

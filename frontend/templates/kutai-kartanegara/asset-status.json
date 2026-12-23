@@ -1,42 +1,46 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T05:03:38.476Z",
+  "updated_at": "2026-12-23T10:10:18.836Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/minang-bundo/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Kutai Kartanegara Royal\" (Tradisional Indonesian heritage theme). Featuring authentic Busana Kustin Kutai beludru hitam & sulaman pasmen emas kerajaan, rich color harmony of #1e1812 and warm #f0c954 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:10:18.836Z"
     },
     "groom.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "sumatra-melayu/groom.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Kutai Kartanegara Royal\" (Busana Kustin Kutai beludru hitam & sulaman pasmen emas kerajaan), palette #1e1812 with #f0c954 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:08:46.447Z"
     },
     "bride.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "sumatra-melayu/bride.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Kutai Kartanegara Royal\" (Busana Kustin Kutai beludru hitam & sulaman pasmen emas kerajaan), palette #1e1812 with #f0c954 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:08:26.520Z"
     },
     "gallery-1.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "sumatra-melayu/gallery-1.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Kutai Kartanegara Royal\" (Busana Kustin Kutai beludru hitam & sulaman pasmen emas kerajaan), couple standing gracefully in an ornate heritage venue with palette #1e1812 and #f0c954, cinematic warm lighting, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:08:14.524Z"
     },
     "gallery-2.jpg": {
       "status": "pack_reused",

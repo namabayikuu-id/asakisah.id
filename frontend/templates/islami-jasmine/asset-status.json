@@ -1,42 +1,46 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T07:09:45.013Z",
+  "updated_at": "2026-12-23T10:37:26.960Z",
   "assets": {
     "groom.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/groom.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Jasmine Syari White\" (Nuansa putih melati syari, kelopak jatuh lembut, arch minimalis), palette #faf8f3 with #4e6b54 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:35:13.332Z"
     },
     "bride.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/bride.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Jasmine Syari White\" (Nuansa putih melati syari, kelopak jatuh lembut, arch minimalis), palette #faf8f3 with #4e6b54 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:35:32.062Z"
     },
     "gallery-1.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/gallery-1.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Jasmine Syari White\" (Nuansa putih melati syari, kelopak jatuh lembut, arch minimalis), couple standing gracefully in an ornate heritage venue with palette #faf8f3 and #4e6b54, cinematic warm lighting, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:35:56.118Z"
     },
     "gallery-2.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/gallery-2.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Jasmine Syari White\" featuring authentic Nuansa putih melati syari, kelopak jatuh lembut, arch minimalis, decor details in #faf8f3 and #4e6b54 tones, warm romantic ambiance, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:37:26.960Z"
     },
     "hero-bg.jpg": {
       "status": "custom_ready",

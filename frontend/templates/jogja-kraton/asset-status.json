@@ -1,51 +1,57 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19T16:01:33.741Z",
+  "updated_at": "2026-12-23T11:04:00.498Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/keraton-solo/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Jogja Kraton Emerald\" (Tradisional Indonesian heritage theme). Featuring authentic Paes Ageng Yogyakarta, batik Kawung hijau zamrud, pendopo keraton, rich color harmony of #163628 and warm #dfc068 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:01:46.390Z"
     },
     "groom.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "jawa-keraton/groom.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Jogja Kraton Emerald\" (Paes Ageng Yogyakarta, batik Kawung hijau zamrud, pendopo keraton), palette #163628 with #dfc068 gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "updated_at": "2026-12-23T10:03:13.502Z",
+      "uploaded_at": "2026-12-23T11:01:29.073Z"
     },
     "bride.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "jawa-keraton/bride.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Jogja Kraton Emerald\" (Paes Ageng Yogyakarta, batik Kawung hijau zamrud, pendopo keraton), palette #163628 with #dfc068 gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:03:03.335Z"
     },
     "gallery-1.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "jawa-keraton/gallery-1.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Jogja Kraton Emerald\" (Paes Ageng Yogyakarta, batik Kawung hijau zamrud, pendopo keraton), couple standing gracefully in an ornate heritage venue with palette #163628 and #dfc068, cinematic warm lighting, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:03:07.807Z"
     },
     "gallery-2.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "jawa-keraton/gallery-2.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) intimate luxury editorial wedding celebration scene for \"Jogja Kraton Emerald\" featuring authentic Paes Ageng Yogyakarta, batik Kawung hijau zamrud, pendopo keraton, decor details in #163628 and #dfc068 tones, warm romantic ambiance, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:04:00.498Z"
     }
   }
 }

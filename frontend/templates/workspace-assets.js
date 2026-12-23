@@ -73,15 +73,50 @@
     render();
   }
 
+  async function compressImageBlob(file) {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      const objUrl = URL.createObjectURL(file);
+      el.onload = () => { URL.revokeObjectURL(objUrl); resolve(el); };
+      el.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('File gambar tidak dapat dibaca.')); };
+      el.src = objUrl;
+    });
+    const scale = Math.min(1, 1400 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    const toBlob = (mime, q) => new Promise((resolve) => canvas.toBlob((b) => resolve(b || null), mime, q));
+    let blob = await toBlob('image/webp', 0.8);
+    let mimeType = 'image/webp';
+    if (!blob || blob.type !== 'image/webp') {
+      mimeType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+      blob = await toBlob(mimeType, 0.8);
+    }
+    if (!blob) throw new Error('Gambar tidak dapat dikompresi.');
+    const ext = mimeType === 'image/webp' ? '.webp' : mimeType === 'image/png' ? '.png' : '.jpg';
+    const originalName = `${String(file.name || 'photo').replace(/\.[^.]+$/, '')}${ext}`;
+    return { blob, mimeType, originalName };
+  }
+
   async function upload(fileType, file) {
     if (!file) throw new Error('Pilih file terlebih dahulu.');
     const isImage = fileType === 'image';
     if (isImage ? !file.type.startsWith('image/') : !file.type.startsWith('audio/')) throw new Error(`Pilih file ${isImage ? 'gambar' : 'musik'} yang valid.`);
-    if (file.size > 3 * 1024 * 1024) throw new Error('Ukuran file maksimum adalah 3 MB.');
-    const contentBase64 = await fileAsBase64(file);
+    let targetBlob = file;
+    let originalName = file.name;
+    let mimeType = file.type;
+    if (isImage) {
+      const compressed = await compressImageBlob(file);
+      targetBlob = compressed.blob;
+      originalName = compressed.originalName;
+      mimeType = compressed.mimeType;
+    }
+    if (targetBlob.size > 3 * 1024 * 1024) throw new Error('Ukuran file maksimum adalah 3 MB.');
+    const contentBase64 = await fileAsBase64(targetBlob);
     const result = await request('/workspace-uploads', {
       method: 'POST',
-      body: JSON.stringify({ clientId, fileType, originalName: file.name, mimeType: file.type, contentBase64 })
+      body: JSON.stringify({ clientId, fileType, originalName, mimeType, contentBase64 })
     });
     await refresh();
     return result.upload;

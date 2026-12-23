@@ -1,42 +1,46 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T06:03:56.864Z",
+  "updated_at": "2026-12-23T10:15:04.551Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/islami-andalusia/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Ottoman Tulip Navy\" (Luxury Indonesian heritage theme). Featuring authentic Motif Tulip Utsmaniyah, bingkai kaligrafi emas, bintang berkilau, rich color harmony of #152542 and warm #e6c36c gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:15:04.551Z"
     },
     "groom.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/groom.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian groom wearing authentic traditional attire inspired by \"Ottoman Tulip Navy\" (Motif Tulip Utsmaniyah, bingkai kaligrafi emas, bintang berkilau), palette #152542 with #e6c36c gold details, dignified warm smile, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:14:11.356Z"
     },
     "bride.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/bride.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 900,
       "target_height": 1200,
       "aspect_ratio": "3:4",
       "prompt": "Vertical 3:4 (900x1200px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by \"Ottoman Tulip Navy\" (Motif Tulip Utsmaniyah, bingkai kaligrafi emas, bintang berkilau), palette #152542 with #e6c36c gold accents, graceful radiant expression, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:13:58.691Z"
     },
     "gallery-1.jpg": {
-      "status": "pack_reused",
-      "source_fallback": "islami-elegan/gallery-1.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1200,
       "target_height": 900,
       "aspect_ratio": "4:3",
       "prompt": "Horizontal 4:3 (1200x900px) romantic luxury Indonesian prewedding photograph styled for \"Ottoman Tulip Navy\" (Motif Tulip Utsmaniyah, bingkai kaligrafi emas, bintang berkilau), couple standing gracefully in an ornate heritage venue with palette #152542 and #e6c36c, cinematic warm lighting, NO text, NO watermark.",
-      "reason": null
+      "reason": null,
+      "uploaded_at": "2026-12-23T10:14:56.291Z"
     },
     "gallery-2.jpg": {
       "status": "pack_reused",

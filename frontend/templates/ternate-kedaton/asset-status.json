@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "updated_at": "2026-12-20T04:02:58.123Z",
+  "updated_at": "2026-12-23T11:21:02.937Z",
   "assets": {
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/bali-agung/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
       "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Ternate Kedaton Sultan\" (Tradisional Indonesian heritage theme). Featuring authentic Kedaton Kesultanan Ternate, motif rempah & brokat biru-emas, rich color harmony of #1a2b45 and warm #e8c468 gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "reason": null,
+      "uploaded_at": "2026-12-23T11:21:02.936Z"
     },
     "groom.jpg": {
       "status": "pack_reused",
