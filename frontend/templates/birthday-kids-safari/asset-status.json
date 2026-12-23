@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T08:05:28.483Z",
+  "updated_at": "2026-12-23T02:22:45.633Z",
   "assets": {
     "groom.jpg": {
       "status": "pack_reused",
@@ -39,13 +39,13 @@
       "reason": null
     },
     "hero-bg.jpg": {
-      "status": "placeholder",
-      "source_fallback": "frontend/templates/sunda-priangan/assets/hero-bg.jpg",
+      "status": "custom_ready",
+      "source_fallback": null,
       "target_width": 1080,
       "target_height": 1920,
       "aspect_ratio": "9:16",
-      "prompt": "Vertical 9:16 (1080x1920px) luxury wedding invitation cover background for \"Birthday Kids Safari Joy\" (Ulang Tahun Indonesian heritage theme). Featuring authentic Taman safari tropis ceria, daun monstera, warna hijau dan kuning hangat, rich color harmony of #2d5233 and warm #f2c94c gold accents, refined architectural framing with subtle atmospheric lighting and clean center negative space for elegant typography overlay. High-end editorial photography and fine art finish, NO text, NO letters, NO watermark.",
-      "reason": "nano_banana_rate_limit"
+      "prompt": "Vertical 9:16 (1080x1920px) cheerful tropical safari kids birthday party invitation cover background for \"Birthday Kids Safari Joy\". Featuring authentic Taman safari tropis ceria, daun monstera, warna hijau dan kuning hangat, cohesive color harmony of #2d5233 and #f2c94c accents, lush tropical monstera and palm leaves framing the border, warm sunny golden-hour glow, charming storybook watercolor and editorial illustration finish, with generous clean unobstructed center negative space for elegant typography overlay. STRICTLY NO text, NO letters, NO words, NO calligraphy, NO numbers, NO people, NO faces, NO watermark, NO logos.",
+      "reason": null
     }
   }
 }
