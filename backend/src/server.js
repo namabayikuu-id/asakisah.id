@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import dns from 'node:dns/promises';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -375,8 +376,9 @@ app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
     const sellerName = String(req.body?.sellerName || '').trim().slice(0, 160);
     const email = String(req.body?.email || '').trim().toLowerCase();
     const password = String(req.body?.password || '');
-    const rawDomain = String(req.body?.sellerDomain || '').trim().toLowerCase();
-    const sellerDomain = slugifyText(rawDomain || sellerName, 'seller').slice(0, 80);
+    const rawDomain = normalizeDomainHost(req.body?.sellerDomain);
+    const strippedSubdomain = rawDomain.replace(/\.asakisah\.id$/i, '');
+    const sellerDomain = slugifyText(strippedSubdomain || sellerName, 'seller').slice(0, 80);
     const whatsappNumber = normalizePhoneDigits(req.body?.whatsappNumber);
 
     if (!sellerName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8 || !sellerDomain) {
@@ -736,6 +738,7 @@ app.post('/api/public/invitations/:publicSlug/rsvps', publicWriteRateLimit, asyn
 
 function normalizeDomainHost(rawHost) {
   return String(rawHost || '')
+    .split(',')[0]
     .trim()
     .toLowerCase()
     .replace(/^https?:\/\//, '')
@@ -744,14 +747,186 @@ function normalizeDomainHost(rawHost) {
     .replace(/^www\./, '');
 }
 
+function getPlatformBaseDomains() {
+  const domains = new Set(['asakisah.id']);
+  for (const origin of config.frontendOrigins || []) {
+    try {
+      const host = new URL(origin).hostname.toLowerCase().replace(/^www\./, '');
+      if (host && !['localhost', '127.0.0.1'].includes(host) && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+        domains.add(host);
+      }
+    } catch { /* ignore */ }
+  }
+  return [...domains];
+}
+
+function getPrimaryPlatformDomain() {
+  return getPlatformBaseDomains()[0] || 'asakisah.id';
+}
+
+function isPlatformRootHost(host) {
+  const clean = normalizeDomainHost(host);
+  if (!clean) return true;
+  if (['localhost', '127.0.0.1', 'asakisah-web'].includes(clean)) return true;
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(clean)) return true;
+  return getPlatformBaseDomains().includes(clean);
+}
+
+function getCanonicalSellerHost(sellerDomain) {
+  const clean = normalizeDomainHost(sellerDomain);
+  if (!clean) return '';
+  if (clean.includes('.')) return clean;
+  return `${clean}.${getPrimaryPlatformDomain()}`;
+}
+
+function expandSellerDomainCandidates(rawValue, { allowPlatformRoot = false } = {}) {
+  const clean = normalizeDomainHost(rawValue);
+  if (!clean) return [];
+  if (!allowPlatformRoot && isPlatformRootHost(clean)) return [];
+
+  const out = new Set([clean]);
+  for (const baseDomain of getPlatformBaseDomains()) {
+    const suffix = `.${baseDomain}`;
+    if (clean.endsWith(suffix)) {
+      const sub = clean.slice(0, -suffix.length);
+      if (sub && !sub.includes('.')) out.add(sub);
+    } else if (!clean.includes('.')) {
+      out.add(`${clean}${suffix}`);
+    }
+  }
+  return [...out];
+}
+
+function isPrivateIpAddress(ip) {
+  const s = String(ip || '').trim().toLowerCase();
+  if (!s) return true;
+  if (s === '::1' || s.startsWith('fc') || s.startsWith('fd') || s.startsWith('fe80:')) return true;
+  const parts = s.split('.').map(Number);
+  if (parts.length !== 4 || parts.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return false;
+  if (parts[0] === 10 || parts[0] === 127 || parts[0] === 0) return true;
+  if (parts[0] === 169 && parts[1] === 254) return true;
+  if (parts[0] === 192 && parts[1] === 168) return true;
+  if (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return true;
+  return false;
+}
+
+const subdomainProbeCache = new Map();
+
+async function checkSellerSubdomainStatus(seller, { forceRefresh = false } = {}) {
+  const primaryDomain = getPrimaryPlatformDomain();
+  const targetHost = getCanonicalSellerHost(seller.seller_domain);
+  const subdomainUrl = targetHost ? `https://${targetHost}` : '';
+  const queryUrl = `https://${primaryDomain}/storefront.html?seller=${encodeURIComponent(seller.seller_domain)}`;
+
+  if (!targetHost || isPlatformRootHost(targetHost) || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(targetHost)) {
+    return {
+      seller_id: seller.seller_id,
+      seller_domain: seller.seller_domain,
+      target_host: targetHost,
+      subdomain_ready: false,
+      dns_resolved: false,
+      reason: 'invalid_host',
+      subdomain_url: subdomainUrl,
+      query_url: queryUrl,
+      recommended_url: queryUrl
+    };
+  }
+
+  const cacheKey = `${seller.seller_id}:${targetHost}`;
+  const cached = subdomainProbeCache.get(cacheKey);
+  if (!forceRefresh && cached && cached.expiresAt > Date.now()) {
+    return cached.result;
+  }
+
+  let dnsResolved = false;
+  let result;
+  try {
+    const records = await dns.lookup(targetHost, { all: true });
+    if (!records.length || records.some((r) => isPrivateIpAddress(r.address))) {
+      result = {
+        seller_id: seller.seller_id,
+        seller_domain: seller.seller_domain,
+        target_host: targetHost,
+        subdomain_ready: false,
+        dns_resolved: false,
+        reason: 'dns_not_public',
+        subdomain_url: subdomainUrl,
+        query_url: queryUrl,
+        recommended_url: queryUrl
+      };
+    } else {
+      dnsResolved = true;
+      const probeUrl = `https://${targetHost}/api/public/storefront/resolve?host=${encodeURIComponent(targetHost)}`;
+      const res = await fetch(probeUrl, {
+        method: 'GET',
+        redirect: 'manual',
+        headers: { Accept: 'application/json' },
+        signal: AbortSignal.timeout(3000)
+      });
+      const data = res.ok ? await res.json().catch(() => null) : null;
+      const matched = Boolean(res.ok && data?.seller?.seller_id === seller.seller_id);
+      result = {
+        seller_id: seller.seller_id,
+        seller_domain: seller.seller_domain,
+        target_host: targetHost,
+        subdomain_ready: matched,
+        dns_resolved: true,
+        reason: matched ? 'ok' : `http_${res.status}`,
+        subdomain_url: subdomainUrl,
+        query_url: queryUrl,
+        recommended_url: matched ? subdomainUrl : queryUrl
+      };
+    }
+  } catch (error) {
+    const code = error?.code || error?.cause?.code || '';
+    const isDnsMiss = ['ENOTFOUND', 'EAI_AGAIN', 'ENODATA', 'ESERVFAIL'].includes(code);
+    result = {
+      seller_id: seller.seller_id,
+      seller_domain: seller.seller_domain,
+      target_host: targetHost,
+      subdomain_ready: false,
+      dns_resolved: dnsResolved && !isDnsMiss,
+      reason: isDnsMiss ? 'dns_not_found' : 'https_unreachable',
+      subdomain_url: subdomainUrl,
+      query_url: queryUrl,
+      recommended_url: queryUrl
+    };
+  }
+
+  const ttlMs = result.subdomain_ready ? 60_000 : 15_000;
+  subdomainProbeCache.set(cacheKey, { result, expiresAt: Date.now() + ttlMs });
+  if (subdomainProbeCache.size > 500) {
+    const oldestKey = subdomainProbeCache.keys().next().value;
+    if (oldestKey) subdomainProbeCache.delete(oldestKey);
+  }
+  return result;
+}
+
 async function resolveActiveSeller(req, explicitIdentifier = '') {
   const cleanId = String(explicitIdentifier || '').trim().toLowerCase();
   const candidates = [];
-  if (cleanId && cleanId !== 'auto') candidates.push(cleanId);
-  const queryHost = normalizeDomainHost(req.query?.host);
-  if (queryHost) candidates.push(queryHost);
-  const headerHost = normalizeDomainHost(req.headers['x-forwarded-host'] || req.headers.origin || req.headers.host);
-  if (headerHost && !['localhost', '127.0.0.1'].includes(headerHost)) candidates.push(headerHost);
+  const pushCandidate = (value) => {
+    if (value && !candidates.includes(value)) candidates.push(value);
+  };
+
+  if (cleanId && cleanId !== 'auto') {
+    pushCandidate(cleanId);
+    for (const item of expandSellerDomainCandidates(cleanId, { allowPlatformRoot: true })) {
+      pushCandidate(item);
+    }
+  }
+
+  const hostSources = [
+    req.query?.host,
+    req.headers['x-forwarded-host'],
+    req.headers.host,
+    req.headers.origin
+  ];
+  for (const source of hostSources) {
+    for (const item of expandSellerDomainCandidates(source, { allowPlatformRoot: false })) {
+      pushCandidate(item);
+    }
+  }
 
   for (const candidate of candidates) {
     const res = await pool.query(`
@@ -814,6 +989,7 @@ async function buildStorefrontPayload(seller) {
       seller_id: seller.seller_id,
       seller_name: seller.seller_name,
       seller_domain: seller.seller_domain,
+      public_host: getCanonicalSellerHost(seller.seller_domain),
       whatsapp_number: seller.whatsapp_number,
       brand_tagline: seller.brand_tagline || 'Koleksi undangan digital elegan & siap custom untuk hari spesial Anda.',
       brand_color: seller.brand_color || '#1c1917',
@@ -871,6 +1047,39 @@ app.get('/api/public/storefront/resolve', async (req, res, next) => {
       return res.status(404).json({ message: 'Etalase seller tidak ditemukan untuk domain ini.' });
     }
     res.json(await buildStorefrontPayload(seller));
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/public/storefront/domain-status', async (req, res, next) => {
+  try {
+    const seller = await resolveActiveSeller(req, req.query?.seller || '');
+    if (!seller) {
+      return res.status(404).json({ message: 'Etalase seller tidak ditemukan.' });
+    }
+    const status = await checkSellerSubdomainStatus(seller, {
+      forceRefresh: req.query?.refresh === '1'
+    });
+    res.json(status);
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/public/tls-ask', async (req, res, next) => {
+  try {
+    const domain = normalizeDomainHost(req.query?.domain);
+    if (!domain) return res.status(400).send('missing domain');
+    if (getPlatformBaseDomains().includes(domain)) return res.status(200).send('ok');
+    const candidates = expandSellerDomainCandidates(domain, { allowPlatformRoot: false });
+    if (!candidates.length) return res.status(403).send('forbidden');
+    const check = await pool.query(
+      "SELECT 1 FROM sellers WHERE LOWER(seller_domain) = ANY($1::text[]) AND status = 'active' LIMIT 1",
+      [candidates]
+    );
+    if (check.rowCount > 0) return res.status(200).send('ok');
+    return res.status(403).send('forbidden');
   } catch (error) {
     next(error);
   }
@@ -1763,13 +1972,7 @@ app.post('/api/public/storefront/:identifier/orders', publicWriteRateLimit, asyn
       return res.status(400).json({ message: 'Lengkapi nama pemesan, nama mempelai/acara, nomor WhatsApp, dan template pilihan.' });
     }
 
-    const sellerRes = await pool.query(`
-      SELECT id, admin_id, seller_name, whatsapp_number
-      FROM sellers
-      WHERE (LOWER(seller_domain) = $1 OR LOWER(seller_id) = $1) AND status = 'active'
-      LIMIT 1
-    `, [identifier]);
-    const seller = sellerRes.rows[0];
+    const seller = await resolveActiveSeller(req, identifier);
     if (!seller || !seller.admin_id) {
       return res.status(404).json({ message: 'Etalase seller tidak ditemukan atau sedang nonaktif.' });
     }

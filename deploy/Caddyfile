@@ -11,8 +11,16 @@
     }
     handle {
         root * /srv
-        @home path /
-        redir @home /catalog.html 302
+        @platform_home {
+            path /
+            host asakisah.id www.asakisah.id localhost 127.0.0.1 asakisah-web
+        }
+        @seller_home {
+            path /
+            not host asakisah.id www.asakisah.id localhost 127.0.0.1 asakisah-web
+        }
+        redir @platform_home /catalog.html 302
+        rewrite @seller_home /storefront.html
         rewrite /catalog /catalog.html
         rewrite /landing /landing.html
         rewrite /storefront /storefront.html

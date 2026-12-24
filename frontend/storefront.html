@@ -776,7 +776,10 @@
     (() => {
       const params = new URLSearchParams(location.search);
       const explicitSeller = (params.get('seller') || '').trim();
-      const isLocalHost = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      const hostName = location.hostname.toLowerCase().replace(/^www\./, '');
+      const isLocalHost = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(hostName);
+      const isPlatformRootHost = isLocalHost || /^(asakisah\.id|\d+\.\d+\.\d+\.\d+)$/i.test(hostName);
+      const isSellerHost = !isPlatformRootHost;
       const apiOrigin = isLocalHost
         ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`
         : location.origin;
@@ -852,8 +855,9 @@
         const initials = (s.seller_name || 'S').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
         const safeLogo = /^https?:\/\//i.test(String(s.logo_url || '')) ? s.logo_url : '';
         $('#nav-logo').innerHTML = safeLogo ? `<img src="${esc(safeLogo)}" alt="${esc(s.seller_name)}" />` : esc(initials);
+        const displayDomain = isSellerHost ? location.hostname : (s.public_host || s.seller_domain);
         $('#nav-brand-name').textContent = s.seller_name;
-        $('#hero-domain').textContent = s.seller_domain;
+        $('#hero-domain').textContent = displayDomain;
         $('#hero-title').textContent = s.hero_title;
         $('#hero-tagline').textContent = s.brand_tagline;
         $('#stat-templates').textContent = `${s.stats?.template_count || app.templates.length}+`;
@@ -879,7 +883,7 @@
         if (s.office_address) metaLines.push(`📍 ${esc(s.office_address)}`);
         if (s.whatsapp_number) metaLines.push(`💬 WhatsApp: +${esc(s.whatsapp_number)}`);
         if (s.instagram_handle) metaLines.push(`📷 Instagram: @${esc(s.instagram_handle)}`);
-        metaLines.push(`🌐 Domain Resmi: ${esc(s.seller_domain)}`);
+        metaLines.push(`🌐 Domain Resmi: ${esc(displayDomain)}`);
         $('#profile-meta').innerHTML = metaLines.map((l) => `<div>${l}</div>`).join('');
 
         const delta = Number(s.self_edit_price_delta ?? 50000);
@@ -893,7 +897,7 @@
         $('#footer-brand').textContent = s.seller_name;
         $('#footer-address').textContent = s.office_address || s.brand_tagline;
         $('#footer-copy').textContent = `© ${new Date().getFullYear()} ${s.seller_name}. Seluruh hak cipta dilindungi.`;
-        $('#footer-domain-note').textContent = `Etalase Resmi · ${s.seller_domain}`;
+        $('#footer-domain-note').textContent = `Etalase Resmi · ${displayDomain}`;
 
         // Render 3 featured cards in Hero Deck
         const deckItems = app.templates.filter((t) => t.thumbnail_url).slice(0, 3);
@@ -1192,15 +1196,24 @@
       async function boot() {
         await syncCurrentUser();
         try {
-          const url = explicitSeller
-            ? `${apiOrigin}/api/public/storefront/${encodeURIComponent(explicitSeller)}`
-            : `${apiOrigin}/api/public/storefront/resolve?host=${encodeURIComponent(location.hostname)}`;
+          const url = isSellerHost
+            ? `${apiOrigin}/api/public/storefront/resolve?host=${encodeURIComponent(location.hostname)}`
+            : (explicitSeller
+              ? `${apiOrigin}/api/public/storefront/${encodeURIComponent(explicitSeller)}`
+              : `${apiOrigin}/api/public/storefront/resolve?host=${encodeURIComponent(location.hostname)}`);
           const data = await apiFetch(url);
           app.seller = data.seller;
           app.gateway = data.payment_gateway;
           app.templates = data.templates || [];
           app.reviews = data.reviews || [];
           app.reviewSummary = data.review_summary || {};
+          if (isSellerHost && (location.pathname === '/storefront.html' || location.pathname === '/storefront')) {
+            const cleanedParams = new URLSearchParams(location.search);
+            cleanedParams.delete('seller');
+            const qs = cleanedParams.toString();
+            const cleanPath = qs ? `/?${qs}` : '/';
+            history.replaceState(null, '', `${cleanPath}${location.hash || ''}`);
+          }
           applyBranding();
           const cats = ['', ...new Set(app.templates.map((t) => t.category).filter(Boolean))];
           $('#sf-cat-pills').innerHTML = cats.map((c) => `<button type="button" class="cat-btn ${c === '' ? 'active' : ''}" data-cat="${esc(c)}">${esc(c || 'Semua Tema')}</button>`).join('');

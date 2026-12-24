@@ -193,10 +193,140 @@ function downloadCsvFile(filename, headers, rows) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const storefrontDomainCache = new Map();
+
+function isLocalFrontendHost() {
+  return location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+}
+
+function getPlatformRootHost() {
+  const host = location.hostname.toLowerCase().replace(/^www\./, '');
+  if (!host || isLocalFrontendHost() || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return host || 'localhost';
+  if (host === 'asakisah.id' || host.endsWith('.asakisah.id')) return 'asakisah.id';
+  return 'asakisah.id';
+}
+
+function getCanonicalSellerHost(identifier) {
+  const clean = String(identifier || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .split('/')[0]
+    .split(':')[0]
+    .replace(/^www\./, '');
+  if (!clean) return '';
+  if (clean.includes('.')) return clean;
+  return `${clean}.${getPlatformRootHost()}`;
+}
+
+function buildQueryStorefrontUrl(identifier) {
+  if (isLocalFrontendHost()) {
+    const base = new URL('storefront.html', location.href);
+    base.searchParams.set('seller', identifier);
+    return base.toString();
+  }
+  const rootHost = getPlatformRootHost();
+  return `https://${rootHost}/storefront.html?seller=${encodeURIComponent(identifier)}`;
+}
+
 function buildStorefrontUrl(identifier) {
-  const base = new URL('storefront.html', location.href);
-  base.searchParams.set('seller', identifier);
-  return base.toString();
+  if (!identifier) return '#';
+  if (isLocalFrontendHost()) return buildQueryStorefrontUrl(identifier);
+  const key = String(identifier).trim().toLowerCase();
+  const cached = storefrontDomainCache.get(key);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.info.recommended_url;
+  }
+  const currentHost = location.hostname.toLowerCase().replace(/^www\./, '');
+  const targetHost = getCanonicalSellerHost(identifier);
+  if (targetHost && currentHost === targetHost) {
+    return `${location.protocol}//${location.hostname}`;
+  }
+  return buildQueryStorefrontUrl(identifier);
+}
+
+async function resolveStorefrontLink(identifier, { forceRefresh = false } = {}) {
+  const cleanId = String(identifier || '').trim();
+  const key = cleanId.toLowerCase();
+  const queryUrl = buildQueryStorefrontUrl(cleanId);
+  const targetHost = getCanonicalSellerHost(cleanId);
+  const subdomainUrl = targetHost ? `https://${targetHost}` : '';
+
+  if (!cleanId || isLocalFrontendHost()) {
+    return {
+      subdomain_ready: false,
+      dns_resolved: false,
+      reason: 'local_dev',
+      target_host: targetHost,
+      subdomain_url: subdomainUrl,
+      query_url: queryUrl,
+      recommended_url: queryUrl
+    };
+  }
+
+  const currentHost = location.hostname.toLowerCase().replace(/^www\./, '');
+  if (targetHost && currentHost === targetHost) {
+    const info = {
+      subdomain_ready: true,
+      dns_resolved: true,
+      reason: 'current_host',
+      target_host: targetHost,
+      subdomain_url: `${location.protocol}//${location.hostname}`,
+      query_url: queryUrl,
+      recommended_url: `${location.protocol}//${location.hostname}`
+    };
+    storefrontDomainCache.set(key, { info, expiresAt: Date.now() + 60_000 });
+    return info;
+  }
+
+  const cached = storefrontDomainCache.get(key);
+  if (!forceRefresh && cached && cached.expiresAt > Date.now()) {
+    return cached.info;
+  }
+
+  let info = {
+    subdomain_ready: false,
+    dns_resolved: false,
+    reason: 'check_failed',
+    target_host: targetHost,
+    subdomain_url: subdomainUrl,
+    query_url: queryUrl,
+    recommended_url: queryUrl
+  };
+
+  try {
+    const qs = new URLSearchParams({ seller: cleanId });
+    if (forceRefresh) qs.set('refresh', '1');
+    const res = await fetch(`${API_URL}/public/storefront/domain-status?${qs.toString()}`);
+    if (res.ok) {
+      const data = await res.json();
+      info = { ...info, ...data };
+      // Fallback browser-side check if DNS exists but server container cannot hairpin to its own public IP
+      if (!info.subdomain_ready && info.dns_resolved && info.reason === 'https_unreachable' && info.subdomain_url && info.target_host) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3000);
+          const probe = await fetch(
+            `${info.subdomain_url}/api/public/storefront/resolve?host=${encodeURIComponent(info.target_host)}`,
+            { signal: controller.signal }
+          );
+          clearTimeout(timer);
+          if (probe.ok) {
+            const probeData = await probe.json().catch(() => null);
+            if (probeData?.seller?.seller_id && (!info.seller_id || probeData.seller.seller_id === info.seller_id)) {
+              info.subdomain_ready = true;
+              info.reason = 'ok_browser';
+              info.recommended_url = info.subdomain_url;
+            }
+          }
+        } catch { /* keep query fallback */ }
+      }
+    }
+  } catch { /* keep query fallback */ }
+
+  const ttlMs = info.subdomain_ready ? 60_000 : 15_000;
+  storefrontDomainCache.set(key, { info, expiresAt: Date.now() + ttlMs });
+  return info;
 }
 
 async function api(path, options = {}) {
@@ -974,12 +1104,26 @@ function renderSellers() {
       <td><span class="status-pill ${seller.effective_status === 'active' ? 'active' : 'disabled'}">${escapeHtml(statusText(seller.effective_status))}</span></td>
       <td>
         <button class="table-action" data-open-seller="${seller.id}">Buka Seller</button>
-        <a class="table-action template-preview-link" href="${escapeHtml(buildStorefrontUrl(seller.seller_domain))}" target="_blank" rel="noopener">Etalase ↗</a>
+        <a class="table-action template-preview-link" data-storefront-seller="${escapeHtml(seller.seller_domain)}" href="${escapeHtml(buildStorefrontUrl(seller.seller_domain))}" target="_blank" rel="noopener">Etalase ↗</a>
         ${can('seller_invoices.manage') ? ` <button class="table-action" data-generate-seller-invoice="${seller.id}">Invoice</button>${seller.effective_status === 'expired' && seller.open_invoice_id ? ` <button class="table-action lime-action" data-confirm-seller-payment="${seller.open_invoice_id}">Konfirmasi bayar</button>` : ''}` : ''}
         ${can('sellers.manage') ? ` <button class="table-action" data-edit-seller="${seller.id}">Edit</button> <button class="table-action danger-action" data-delete-seller="${seller.id}">Hapus</button>` : ''}
       </td>
     </tr>
   `).join('') || '<tr><td colspan="6" class="muted">Belum ada seller.</td></tr>';
+
+  if (!isLocalFrontendHost()) {
+    $('#sellers-table').querySelectorAll('a[data-storefront-seller]').forEach((link) => {
+      const domain = link.dataset.storefrontSeller;
+      if (!domain) return;
+      resolveStorefrontLink(domain).then((info) => {
+        if (!link.isConnected) return;
+        link.href = info.recommended_url;
+        link.title = info.subdomain_ready
+          ? `Subdomain aktif: ${info.subdomain_url}`
+          : `Subdomain belum aktif · Fallback URL query: ${info.query_url}`;
+      }).catch(() => {});
+    });
+  }
 }
 
 function openSellerForm(seller = null) {
@@ -1550,7 +1694,10 @@ function renderSellerCatalog() {
   const sf = state.sellerStorefront || {};
   const pay = sf.payment_config || {};
   const identifier = sf.seller_domain || sf.seller_id || '';
-  $('#storefront-domain-label').textContent = identifier ? `Domain / Etalase publik: ${identifier}` : 'Etalase publik seller';
+  const targetHost = getCanonicalSellerHost(identifier);
+  $('#storefront-domain-label').textContent = identifier
+    ? (isLocalFrontendHost() ? `Domain / Etalase publik: ${identifier}` : `Memeriksa subdomain ${targetHost || identifier}...`)
+    : 'Etalase publik seller';
   $('#sf-hero-title').value = sf.hero_title || '';
   $('#sf-tagline').value = sf.brand_tagline || '';
   $('#sf-whatsapp').value = sf.whatsapp_number || '';
@@ -1580,6 +1727,16 @@ function renderSellerCatalog() {
   $('#sf-qris-url').value = pay.qris_image_url || '';
   if (identifier) {
     $('#open-storefront-link').href = buildStorefrontUrl(identifier);
+    resolveStorefrontLink(identifier).then((info) => {
+      const currentId = state.sellerStorefront?.seller_domain || state.sellerStorefront?.seller_id || '';
+      if (currentId !== identifier) return;
+      $('#open-storefront-link').href = info.recommended_url;
+      $('#storefront-domain-label').textContent = info.subdomain_ready
+        ? `Subdomain aktif: ${info.subdomain_url}`
+        : (isLocalFrontendHost()
+          ? `Mode lokal · Link etalase: ${info.query_url}`
+          : `Subdomain ${info.target_host || identifier} belum aktif · Fallback URL query aktif`);
+    }).catch(() => {});
   }
   $('#seller-catalog-grid').innerHTML = state.sellerCatalog.map((t) => `
     <article class="catalog-card ${t.is_enabled ? '' : 'is-disabled'}" data-catalog-template="${t.id}">
@@ -3138,10 +3295,15 @@ $('#invoice-form').addEventListener('submit', async (event) => {
 });
 
 // Seller: Catalog & Storefront
-$('#copy-storefront-link').addEventListener('click', () => {
+$('#copy-storefront-link').addEventListener('click', async () => {
   const id = state.sellerStorefront?.seller_domain || state.sellerStorefront?.seller_id;
   if (!id) return alert('Domain seller belum tersedia.');
-  copyText(buildStorefrontUrl(id), null, 'Link etalase seller berhasil disalin!');
+  const info = await resolveStorefrontLink(id);
+  $('#open-storefront-link').href = info.recommended_url;
+  const msg = info.subdomain_ready
+    ? `Link subdomain etalase berhasil disalin: ${info.recommended_url}`
+    : `Subdomain belum aktif — link etalase (URL query) disalin: ${info.recommended_url}`;
+  copyText(info.recommended_url, null, msg);
 });
 
 $('#storefront-profile-form').addEventListener('submit', async (event) => {

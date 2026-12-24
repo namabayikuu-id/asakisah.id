@@ -593,7 +593,11 @@
         $('#pay-title').textContent = tx.template_name || 'Pembayaran Undangan Digital';
         $('#pay-ref').textContent = tx.order_ref;
         $('#pay-amount').textContent = money(tx.total_amount);
-        $('#btn-back').href = ins.seller_domain ? `storefront.html?seller=${encodeURIComponent(ins.seller_domain)}` : 'index.html';
+        const curHost = location.hostname.toLowerCase().replace(/^www\./, '');
+        const onSellerHost = location.protocol !== 'file:' && !/^(localhost|127\.0\.0\.1|asakisah\.id|\d+\.\d+\.\d+\.\d+)$/i.test(curHost);
+        $('#btn-back').href = onSellerHost
+          ? '/'
+          : (ins.seller_domain ? `storefront.html?seller=${encodeURIComponent(ins.seller_domain)}` : 'index.html');
         startCountdown(tx.expires_at);
 
         const banner = $('#pay-status-banner');
