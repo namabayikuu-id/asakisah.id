@@ -1,0 +1,22 @@
+:80 {
+    encode zstd gzip
+    handle /api/* {
+        reverse_proxy api:4000
+    }
+    handle /u/* {
+        reverse_proxy api:4000
+    }
+    handle /invite/* {
+        reverse_proxy api:4000
+    }
+    handle {
+        root * /srv
+        @home path /
+        redir @home /catalog.html 302
+        rewrite /catalog /catalog.html
+        rewrite /landing /landing.html
+        rewrite /storefront /storefront.html
+        rewrite /admin /index.html
+        file_server
+    }
+}

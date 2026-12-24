@@ -1,0 +1,9 @@
+FROM node:22-alpine AS catalog
+WORKDIR /app
+COPY frontend/ ./frontend/
+COPY automation/build-static-catalog.mjs ./automation/build-static-catalog.mjs
+RUN node automation/build-static-catalog.mjs
+
+FROM caddy:2-alpine
+COPY --from=catalog /app/frontend/ /srv/
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
