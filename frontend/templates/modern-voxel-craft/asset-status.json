@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T23:16:00.000Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 blocky voxel pixel art wedding world inspired by Minecraft, square sun, oak cube tree, quartz chapel, diamond ore underground, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "groom.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 blocky voxel groom portrait wearing navy tuxedo with cyan diamond bowtie against voxel sky and oak tree, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "bride.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 blocky voxel bride portrait wearing white bridal gown with gold and diamond tiara against voxel sky, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "gallery-1.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 sunset voxel valley scene of blocky wedding couple beside oak tree and diamond ore blocks, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "gallery-2.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 starry night voxel quartz wedding chapel with glowing beacon beam, lanterns, fireworks and blocky couple, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    }
+  }
+}

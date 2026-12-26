@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3c7a2c" />
+  <meta name="description" content="Undangan pernikahan interaktif bergaya dunia blok voxel ala Minecraft. Gerakkan karakter kotak untuk menelusuri seluruh babak undangan hingga kapel kuarsa." />
+  <title>Voxel Craft Wedding · Undangan Pernikahan Dunia Blok</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23866043'/%3E%3Crect width='16' height='5' fill='%235d9b3b'/%3E%3Crect x='4' y='7' width='8' height='6' fill='%233ce6e0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261226-01" />
+</head>
+<body class="vc-locked" data-theme-mode="voxel">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate: Voxel World Title Screen -->
+  <div id="vc-cover" class="vc-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Voxel Craft">
+    <div class="vc-cover-scrim" aria-hidden="true"></div>
+    <div class="vc-cover-card">
+      <div class="vc-cover-top-bar" aria-hidden="true">
+        <span>SURVIVAL LOVE</span>
+        <span>SEED: 2030</span>
+        <span>CO-OP 2P</span>
+      </div>
+      <div class="vc-title-plaque">
+        <p class="vc-cover-kicker">VOXEL CRAFT · WEDDING EDITION</p>
+        <h2 class="vc-cover-names">Dimas &amp; Hana</h2>
+        <p class="vc-cover-date">Minggu, 14 Juli 2030 · Quartz Garden Hall, Yogyakarta</p>
+      </div>
+
+      <div class="vc-guest-box">
+        <small>JOINED THE SERVER · KEPADA YTH.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+
+      <p class="vc-cover-hint">Gerakkan karakter blok dengan tombol <strong>◀ ▶</strong> atau <strong>← → / A D</strong>, dan tekan <strong>▲ LOMPAT</strong> untuk memecah blok bonus!</p>
+
+      <button type="button" id="open-invitation" class="vc-btn-primary btn-open-invitation" data-open-invitation>
+        <span aria-hidden="true">▶</span> JOIN WORLD · BUKA UNDANGAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Minecraft-Inspired HUD -->
+  <header class="vc-hud" aria-label="Status Permainan Voxel">
+    <div class="vc-hud-item">
+      <span class="vc-hud-label">XP</span>
+      <strong id="hud-score" class="vc-hud-val is-xp">000000</strong>
+    </div>
+    <div class="vc-hud-item">
+      <span class="vc-hud-label">DIAMOND</span>
+      <strong id="hud-gems" class="vc-hud-val"><span class="vc-gem-dot" aria-hidden="true"></span>×00</strong>
+    </div>
+    <div class="vc-hud-item vc-hud-biome">
+      <span class="vc-hud-label">BIOME</span>
+      <strong id="hud-biome" class="vc-hud-val">SPAWN</strong>
+    </div>
+    <div class="vc-hud-xpbar" aria-label="Progres perjalanan level">
+      <span class="vc-hud-label">LVL <span id="hud-level">1</span> · <span id="hud-percent">0%</span></span>
+      <div class="vc-xp-track">
+        <div id="hud-progress-fill" class="vc-xp-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="vc-hud-actions">
+      <button type="button" id="char-toggle" class="vc-hud-btn" title="Ganti Karakter (P1 Pengantin Pria / P2 Pengantin Wanita)" aria-label="Ganti karakter">
+        <span id="char-toggle-label">P1</span>
+      </button>
+      <button type="button" id="music-toggle" class="vc-hud-btn vc-music-btn" aria-label="Putar atau jeda audio voxel" aria-pressed="false" title="Musik &amp; Efek Suara Voxel">
+        <span class="vc-music-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Playable Voxel World Container -->
+  <div id="vc-world-viewport" class="vc-world-viewport">
+    <canvas id="vc-sky-canvas" class="vc-sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Synchronized Horizontal Invitation Track -->
+    <main id="app" class="vc-stage-track">
+
+      <!-- STAGE 1: SPAWN BIOME & COUNTDOWN -->
+      <section id="sampul" class="vc-section vc-stage-hero" data-biome="SPAWN" data-stage-title="Spawn">
+        <div class="vc-stage-card">
+          <div class="vc-stage-tag editable">BIOME 01 · SPAWN POINT</div>
+          <p class="vc-eyebrow editable">Crafting Forever Together</p>
+          <h1 class="editable">Dimas &amp; Hana</h1>
+          <p class="vc-lead editable">Satu dunia baru resmi kami bangun bersama, blok demi blok penuh cinta. Jalan ke kanan bersama karakter kami untuk menjelajahi seluruh isi undangan ini!</p>
+          <p class="vc-greet">Selamat datang di server bahagia, <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
+          <div class="vc-date-pill editable">Minggu, 14 Juli 2030 · Quartz Garden Hall, Yogyakarta</div>
+
+          <div class="vc-countdown" data-countdown-date="2030-07-14T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+            <div class="vc-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="vc-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="vc-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="vc-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+
+          <div class="vc-walk-prompt" aria-hidden="true">
+            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk mulai menjelajah!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: ENCHANTED BOOK / DOA -->
+      <section id="doa" class="vc-section" data-biome="PLAINS" data-stage-title="Doa">
+        <div class="vc-stage-card vc-quote-card">
+          <div class="vc-stage-tag editable">BIOME 02 · ENCHANTED BOOK</div>
+          <p class="vc-eyebrow editable">Doa &amp; Harapan</p>
+          <h2 class="editable">Membangun Rumah Tangga</h2>
+          <blockquote class="vc-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</blockquote>
+          <p class="vc-quote-source editable">QS. Ar-Rum : 21</p>
+          <p class="vc-muted editable">Semoga fondasi cinta yang kami bangun selalu kokoh seperti bedrock dan hangat seperti lentera malam.</p>
+        </div>
+      </section>
+
+      <!-- STAGE 3: MEMPELAI / PLAYER SKINS -->
+      <section id="mempelai" class="vc-section" data-biome="OAK WOODS" data-stage-title="Mempelai">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 03 · PLAYER PROFILES</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Mempelai Berbahagia</p>
+            <h2 class="editable">Dimas &amp; Hana</h2>
+            <p class="editable">Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami mengundang Anda merayakan ikatan suci kami:</p>
+          </div>
+
+          <div class="vc-couple-grid">
+            <article class="vc-profile-box">
+              <div class="vc-portrait-frame image-editable">
+                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Voxel Craft" loading="lazy" decoding="async" />
+              </div>
+              <span class="vc-player-badge editable">PLAYER 1 · GROOM</span>
+              <h3 class="editable">Dimas Aditya, S.Ars.</h3>
+              <p class="editable">Putra dari Bapak Agus Wijaya &amp; Ibu Ratna Sari</p>
+              <p class="vc-origin editable">Sleman · Yogyakarta</p>
+            </article>
+
+            <article class="vc-profile-box">
+              <div class="vc-portrait-frame image-editable">
+                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Voxel Craft" loading="lazy" decoding="async" />
+              </div>
+              <span class="vc-player-badge is-p2 editable">PLAYER 2 · BRIDE</span>
+              <h3 class="editable">Hana Puspita, S.Kom.</h3>
+              <p class="editable">Putri dari Bapak Bambang Sutrisno &amp; Ibu Endah Lestari</p>
+              <p class="vc-origin editable">Kota Baru · Yogyakarta</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: RANGKAIAN ACARA -->
+      <section id="acara" class="vc-section" data-biome="VILLAGE" data-stage-title="Acara">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 04 · EVENT SCHEDULE</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Rangkaian Acara</p>
+            <h2 class="editable">Akad Nikah &amp; Resepsi</h2>
+            <p class="editable">Pastikan hadir tepat waktu untuk merayakan momen paling berharga kami.</p>
+          </div>
+
+          <div class="vc-events-grid">
+            <article class="vc-event-box">
+              <span class="vc-event-badge editable">DAYLIGHT · AKAD</span>
+              <h3 class="editable">Akad Nikah</h3>
+              <p class="vc-event-date editable">Minggu, 14 Juli 2030</p>
+              <p class="vc-event-time editable">08.30 – 10.00 WIB</p>
+              <p class="vc-muted editable">Pendopo Utama, Quartz Garden Hall Yogyakarta</p>
+            </article>
+
+            <article class="vc-event-box">
+              <span class="vc-event-badge is-diamond editable">FEAST · RESEPSI</span>
+              <h3 class="editable">Resepsi Pernikahan</h3>
+              <p class="vc-event-date editable">Minggu, 14 Juli 2030</p>
+              <p class="vc-event-time editable">11.00 – 14.30 WIB</p>
+              <p class="vc-muted editable">Grand Garden Hall, Quartz Garden Yogyakarta</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: PETA LOKASI -->
+      <section id="lokasi" class="vc-section" data-biome="COORDS" data-stage-title="Lokasi">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 05 · WORLD COORDINATES</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Lokasi Acara · X:-7.78 Z:110.37</p>
+            <h2 class="editable">Peta Menuju Venue</h2>
+            <p class="editable">Quartz Garden Hall, Yogyakarta</p>
+          </div>
+
+          <div class="vc-map-wrap">
+            <div class="vc-map-box">
+              <iframe
+                class="maps-embed"
+                title="Peta Lokasi Quartz Garden Hall Yogyakarta"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=-7.7829,110.3671&amp;output=embed">
+              </iframe>
+            </div>
+            <p class="vc-map-address editable">Jl. Kaliurang Km. 7,5 No. 42, Depok, Sleman, DI Yogyakarta 55281</p>
+            <a
+              class="vc-btn-primary btn-maps-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=-7.7829,110.3671"
+              target="_blank"
+              rel="noopener noreferrer">
+              Buka Google Maps <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 6: KISAH CINTA / ADVANCEMENTS -->
+      <section id="kisah" class="vc-section" data-biome="SUNSET" data-stage-title="Kisah">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 06 · ADVANCEMENT LOG</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Kisah Cinta</p>
+            <h2 class="editable">Blok Demi Blok Cerita</h2>
+            <p class="editable">Pencapaian kecil yang membentuk dunia besar milik kami berdua.</p>
+          </div>
+
+          <div class="vc-timeline">
+            <article class="vc-story-item">
+              <div class="vc-story-badge editable">2024</div>
+              <div>
+                <h3 class="editable">First World Created</h3>
+                <p class="editable">Berawal dari mabar membangun rumah kayu virtual di kampus hingga jadi teman cerita paling setia di dunia nyata.</p>
+              </div>
+            </article>
+            <article class="vc-story-item">
+              <div class="vc-story-badge editable">2028</div>
+              <div>
+                <h3 class="editable">Diamonds To You!</h3>
+                <p class="editable">Di bawah langit senja Yogyakarta, kami berjanji membangun masa depan bersama untuk selamanya.</p>
+              </div>
+            </article>
+            <article class="vc-story-item">
+              <div class="vc-story-badge editable">2030</div>
+              <div>
+                <h3 class="editable">Forever Base Unlocked</h3>
+                <p class="editable">Babak terindah dimulai — membangun keluarga sakinah bersama doa restu seluruh orang tercinta.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 7: GALERI ITEM FRAMES -->
+      <section id="galeri" class="vc-section" data-biome="GALLERY" data-stage-title="Galeri">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 07 · ITEM FRAMES</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Galeri Foto</p>
+            <h2 class="editable">Bingkai Kenangan Kami</h2>
+            <p class="editable">Ketuk foto untuk memperbesar tampilan galeri.</p>
+          </div>
+
+          <div class="vc-gallery-grid">
+            <div class="vc-gallery-item image-editable">
+              <img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Senja Voxel Dimas dan Hana" loading="lazy" decoding="async" />
+            </div>
+            <div class="vc-gallery-item image-editable">
+              <img class="lightbox" src="assets/gallery-2.jpg" alt="Kapel Kuarsa Malam Berbintang Dimas dan Hana" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 8: AMPLOP DIGITAL / ENDER CHEST -->
+      <section id="angpao" class="vc-section" data-biome="CHEST" data-stage-title="Kasih">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 08 · TREASURE CHEST</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Tanda Kasih</p>
+            <h2 class="editable">Amplop Digital</h2>
+            <p class="editable">Kehadiran dan doa restu Anda adalah berlian terindah bagi kami. Bagi yang ingin mengirim tanda kasih digital:</p>
+          </div>
+
+          <div class="vc-gift-grid">
+            <article class="vc-gift-card">
+              <div class="vc-gift-badge" aria-hidden="true">DIAMOND BANK</div>
+              <h3 class="editable">Bank BCA</h3>
+              <code class="editable" data-copy-target>5120 8842 9910</code>
+              <p class="vc-muted editable">a.n. Dimas Aditya</p>
+              <button type="button" class="vc-copy-btn" data-copy-account>Salin Rekening</button>
+            </article>
+
+            <article class="vc-gift-card">
+              <div class="vc-gift-badge is-p2" aria-hidden="true">DIAMOND BANK</div>
+              <h3 class="editable">Bank BRI</h3>
+              <code class="editable" data-copy-target>0245 0100 8874 503</code>
+              <p class="vc-muted editable">a.n. Hana Puspita</p>
+              <button type="button" class="vc-copy-btn" data-copy-account>Salin Rekening</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 9: BUKU TAMU & RSVP -->
+      <section id="rsvp" class="vc-section" data-biome="BOOK" data-stage-title="RSVP">
+        <div class="vc-stage-card vc-wide-card">
+          <div class="vc-stage-tag editable">BIOME 09 · BOOK &amp; QUILL RSVP</div>
+          <div class="vc-heading">
+            <p class="vc-eyebrow editable">Buku Tamu</p>
+            <h2 class="editable">Konfirmasi &amp; Doa Restu</h2>
+            <p class="editable">Tuliskan kehadiran dan doa restu terbaikmu di buku tamu kami.</p>
+          </div>
+
+          <div class="vc-rsvp-wrap">
+            <div class="vc-rsvp-summary" id="vc-rsvp-summary" aria-live="polite">
+              <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+              <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+              <div><strong data-summary="declined">0</strong><span>Absen</span></div>
+            </div>
+
+            <form id="vc-rsvp-form" class="vc-rsvp-form" novalidate>
+              <div class="vc-field">
+                <label for="vc-guest-input">Nama Player / Tamu</label>
+                <input id="vc-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+              </div>
+              <div class="vc-field-row">
+                <div class="vc-field">
+                  <label for="vc-attendance-input">Kehadiran</label>
+                  <select id="vc-attendance-input" name="attendance">
+                    <option value="hadir">Hadir</option>
+                    <option value="ragu">Masih Ragu</option>
+                    <option value="tidak_hadir">Berhalangan</option>
+                  </select>
+                </div>
+                <div class="vc-field">
+                  <label for="vc-count-input">Jumlah Tamu</label>
+                  <input id="vc-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+                </div>
+              </div>
+              <div class="vc-field">
+                <label for="vc-message-input">Ucapan &amp; Doa Restu</label>
+                <textarea id="vc-message-input" name="message" rows="2" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik..." required></textarea>
+              </div>
+              <button type="submit" class="vc-btn-primary vc-submit-btn">Kirim Ucapan &amp; Simpan</button>
+            </form>
+
+            <div id="vc-rsvp-list" class="vc-rsvp-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 10: QUARTZ CHAPEL & BEACON FINALE -->
+      <section id="konfirmasi" class="vc-section vc-stage-finale" data-biome="CHAPEL" data-stage-title="Kapel">
+        <div class="vc-stage-card vc-finale-card">
+          <div class="vc-stage-tag is-clear editable">BIOME 10 · ADVANCEMENT MADE!</div>
+          <p class="vc-eyebrow editable">Terima Kasih Telah Menjelajah</p>
+          <h2 class="editable">Sampai Jumpa di Kapel Kuarsa!</h2>
+          <p class="vc-lead editable">Kehadiran dan doa restu Bapak/Ibu/Saudara/i menjadi cahaya beacon terindah di hari pernikahan kami.</p>
+
+          <div class="vc-finale-stats">
+            <div><strong id="finale-gems">0</strong><span>Diamond Terkumpul</span></div>
+            <div><strong id="finale-score">0</strong><span>Total XP</span></div>
+          </div>
+
+          <div class="vc-finale-actions">
+            <a
+              class="vc-btn-primary"
+              href="https://wa.me/6281288990044?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Dimas%20%26%20Hana"
+              target="_blank"
+              rel="noopener noreferrer">
+              Konfirmasi WhatsApp
+            </a>
+            <button type="button" id="vc-replay-btn" class="vc-btn-secondary">↺ Spawn Ulang</button>
+          </div>
+
+          <strong class="vc-footer-names editable">Dimas &amp; Hana</strong>
+          <p class="vc-footer-families editable">Keluarga Besar Agus Wijaya &amp; Keluarga Besar Bambang Sutrisno</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Playable Voxel Platformer Canvas -->
+    <canvas id="vc-game-canvas" class="vc-game-canvas" aria-label="Panggung dunia blok interaktif"></canvas>
+  </div>
+
+  <!-- Biome Quick-Jump Drawer -->
+  <div id="vc-nav" class="vc-map-drawer" role="navigation" aria-label="Navigasi Biome Undangan">
+    <button type="button" class="vc-map-item" data-stage-index="0">1 Spawn</button>
+    <button type="button" class="vc-map-item" data-stage-index="1">2 Doa</button>
+    <button type="button" class="vc-map-item" data-stage-index="2">3 Mempelai</button>
+    <button type="button" class="vc-map-item" data-stage-index="3">4 Acara</button>
+    <button type="button" class="vc-map-item" data-stage-index="4">5 Lokasi</button>
+    <button type="button" class="vc-map-item" data-stage-index="5">6 Kisah</button>
+    <button type="button" class="vc-map-item" data-stage-index="6">7 Galeri</button>
+    <button type="button" class="vc-map-item" data-stage-index="7">8 Kasih</button>
+    <button type="button" class="vc-map-item" data-stage-index="8">9 RSVP</button>
+    <button type="button" class="vc-map-item" data-stage-index="9">10 Kapel</button>
+  </div>
+
+  <!-- Bottom Minecraft Hotbar Gamepad -->
+  <div id="vc-controls" class="vc-controls" role="region" aria-label="Kontrol Karakter Voxel">
+    <div class="vc-dpad">
+      <button type="button" id="ctrl-left" class="vc-slot-btn" aria-label="Jalan ke kiri">◀</button>
+      <button type="button" id="ctrl-right" class="vc-slot-btn is-forward" aria-label="Jalan ke kanan">▶</button>
+    </div>
+
+    <div class="vc-center-controls">
+      <button type="button" id="ctrl-auto" class="vc-pill-btn" aria-pressed="false" title="Jalan otomatis sampai akhir">
+        <span id="ctrl-auto-label">AUTO ▶</span>
+      </button>
+      <button type="button" id="ctrl-map" class="vc-pill-btn" aria-expanded="false" aria-controls="vc-nav" title="Buka peta biome">
+        MAP
+      </button>
+    </div>
+
+    <div class="vc-action-pad">
+      <button type="button" id="ctrl-jump" class="vc-jump-btn" aria-label="Lompat">▲<span>LOMPAT</span></button>
+    </div>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="vc-lightbox" class="vc-lightbox">
+    <button type="button" id="vc-lightbox-close" class="vc-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="vc-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <!-- Dismissible Advancement / Bonus Block Notification with X Button -->
+  <div id="vc-toast" class="vc-toast" role="status" aria-live="polite">
+    <span id="vc-toast-text" class="vc-toast-text"></span>
+    <button type="button" id="vc-toast-close" class="vc-toast-close" aria-label="Tutup notifikasi">×</button>
+  </div>
+
+  <script src="app.js?v=20261226-01"></script>
+  <script src="editor.js?v=20261226-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

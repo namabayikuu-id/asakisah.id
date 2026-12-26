@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T23:16:00.000Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 Indonesian pixel life-sim town street wedding cover inspired by Citampi Stories, terracotta roof house, striped warung stall, palm tree, orange cat, yellow janur wedding arch, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "groom.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 charming Indonesian life-sim pixel RPG groom portrait in sogan batik beskap against tropical town sky, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "bride.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 charming Indonesian life-sim pixel RPG bride portrait in pastel modern kebaya with jasmine melati hairpiece against tropical town sky, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "gallery-1.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 warm sunset Indonesian pixel town scene with couple strolling past house, street warung, and orange cat, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    },
+    "gallery-2.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 starry night Indonesian pixel town wedding celebration under glowing yellow janur arch with string lights, orange cat, and fireworks, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T23:16:00.000Z"
+    }
+  }
+}
