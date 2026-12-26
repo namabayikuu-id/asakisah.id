@@ -321,6 +321,40 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   return encodeRelPath(slug, candidates[0].rel, path.join(templateDir, candidates[0].rel));
 }
 
+export function seedMissingTemplatesFromDir(seedDir, targetDir) {
+  const seededSlugs = [];
+  const seededFiles = [];
+  if (!seedDir || !targetDir) return { seededSlugs, seededFiles };
+
+  const resolvedSeed = path.resolve(seedDir);
+  const resolvedTarget = path.resolve(targetDir);
+  if (resolvedSeed === resolvedTarget || !fs.existsSync(resolvedSeed)) {
+    return { seededSlugs, seededFiles };
+  }
+
+  fs.mkdirSync(resolvedTarget, { recursive: true });
+  const entries = fs.readdirSync(resolvedSeed, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name.startsWith('.')) continue;
+    const srcPath = path.join(resolvedSeed, entry.name);
+    const dstPath = path.join(resolvedTarget, entry.name);
+
+    if (entry.isDirectory()) {
+      if (!SLUG_REGEX.test(entry.name)) continue;
+      if (!fs.existsSync(path.join(srcPath, 'index.html'))) continue;
+      if (fs.existsSync(path.join(dstPath, 'index.html'))) continue;
+      fs.cpSync(srcPath, dstPath, { recursive: true, force: false, errorOnExist: false });
+      seededSlugs.push(entry.name);
+    } else if (entry.isFile()) {
+      if (fs.existsSync(dstPath)) continue;
+      fs.copyFileSync(srcPath, dstPath);
+      seededFiles.push(entry.name);
+    }
+  }
+
+  return { seededSlugs, seededFiles };
+}
+
 export async function syncTemplatesFromDisk(templatesDir, { force = false, minIntervalMs = 3000 } = {}) {
   const now = Date.now();
   if (!force && now - lastSyncAt < minIntervalMs) {
