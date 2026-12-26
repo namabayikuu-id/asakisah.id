@@ -321,6 +321,8 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   return encodeRelPath(slug, candidates[0].rel, path.join(templateDir, candidates[0].rel));
 }
 
+const SYNCABLE_CODE_FILES = ['index.html', 'styles.css', 'app.js', 'template.json'];
+
 export function seedMissingTemplatesFromDir(seedDir, targetDir) {
   const seededSlugs = [];
   const seededFiles = [];
@@ -333,6 +335,20 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
   }
 
   fs.mkdirSync(resolvedTarget, { recursive: true });
+  const manifestPath = path.join(resolvedTarget, '.seed-manifest.json');
+  let manifest = {};
+  if (fs.existsSync(manifestPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        manifest = parsed;
+      }
+    } catch {
+      manifest = {};
+    }
+  }
+  let manifestDirty = false;
+
   const entries = fs.readdirSync(resolvedSeed, { withFileTypes: true });
   for (const entry of entries) {
     if (entry.name.startsWith('.')) continue;
@@ -342,13 +358,66 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
     if (entry.isDirectory()) {
       if (!SLUG_REGEX.test(entry.name)) continue;
       if (!fs.existsSync(path.join(srcPath, 'index.html'))) continue;
-      if (fs.existsSync(path.join(dstPath, 'index.html'))) continue;
-      fs.cpSync(srcPath, dstPath, { recursive: true, force: false, errorOnExist: false });
-      seededSlugs.push(entry.name);
+
+      if (!fs.existsSync(path.join(dstPath, 'index.html'))) {
+        fs.cpSync(srcPath, dstPath, { recursive: true, force: false, errorOnExist: false });
+        seededSlugs.push(entry.name);
+        for (const codeFile of SYNCABLE_CODE_FILES) {
+          const sf = path.join(srcPath, codeFile);
+          if (fs.existsSync(sf)) {
+            manifest[`${entry.name}/${codeFile}`] = sha256File(sf);
+            manifestDirty = true;
+          }
+        }
+        continue;
+      }
+
+      // Safely update unmodified code files without ever touching assets/ or user uploads
+      for (const codeFile of SYNCABLE_CODE_FILES) {
+        const sf = path.join(srcPath, codeFile);
+        const df = path.join(dstPath, codeFile);
+        if (!fs.existsSync(sf)) continue;
+
+        const relKey = `${entry.name}/${codeFile}`;
+        const srcHash = sha256File(sf);
+        if (!fs.existsSync(df)) {
+          fs.copyFileSync(sf, df);
+          manifest[relKey] = srcHash;
+          manifestDirty = true;
+          seededFiles.push(relKey);
+          continue;
+        }
+
+        const dstHash = sha256File(df);
+        const prevHash = manifest[relKey];
+        if (dstHash === srcHash) {
+          if (prevHash !== srcHash) {
+            manifest[relKey] = srcHash;
+            manifestDirty = true;
+          }
+          continue;
+        }
+
+        const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && entry.name === 'modern-pixel-quest');
+        if (canSafeUpdate) {
+          fs.copyFileSync(sf, df);
+          manifest[relKey] = srcHash;
+          manifestDirty = true;
+          seededFiles.push(relKey);
+        }
+      }
     } else if (entry.isFile()) {
       if (fs.existsSync(dstPath)) continue;
       fs.copyFileSync(srcPath, dstPath);
       seededFiles.push(entry.name);
+    }
+  }
+
+  if (manifestDirty) {
+    try {
+      fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
+    } catch {
+      // non-fatal if manifest cannot be written
     }
   }
 
