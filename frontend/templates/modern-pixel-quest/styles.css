@@ -1272,15 +1272,19 @@ textarea {
 
 .pq-toast {
   position: fixed;
-  bottom: calc(var(--ctrl-h) + 14px);
+  bottom: calc(var(--ctrl-h) + 12px);
   left: 50%;
   z-index: 450;
-  max-width: min(92vw, 460px);
-  padding: 9px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: min(92vw, 480px);
+  padding: 8px 10px 8px 14px;
   font-family: var(--font-pixel);
   font-size: 8.5px;
   line-height: 1.55;
-  text-align: center;
+  text-align: left;
   color: #14182b;
   background: #ffd447;
   border: 3px solid #14182b;
@@ -1296,6 +1300,36 @@ textarea {
   opacity: 1;
   transform: translate(-50%, 0);
   visibility: visible;
+  pointer-events: auto;
+}
+
+.pq-toast-text {
+  flex: 1 1 auto;
+}
+
+.pq-toast-close {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffd447;
+  background: #14182b;
+  border: 2px solid #14182b;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.pq-toast-close:hover,
+.pq-toast-close:active {
+  background: #e94560;
+  color: #ffffff;
 }
 
 /* =========================================================

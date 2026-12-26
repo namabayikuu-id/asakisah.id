@@ -7,6 +7,8 @@
   const cover = document.querySelector('#pq-cover');
   const openBtn = document.querySelector('#open-invitation');
   const toastEl = document.querySelector('#pq-toast');
+  const toastTextEl = document.querySelector('#pq-toast-text');
+  const toastCloseBtn = document.querySelector('#pq-toast-close');
   const audioEl = document.querySelector('#bg-music');
   const musicBtn = document.querySelector('#music-toggle');
   const charToggleBtn = document.querySelector('#char-toggle');
@@ -46,13 +48,28 @@
     })[ch]);
   }
 
+  function hideToast() {
+    if (!toastEl) return;
+    clearTimeout(toastEl._timer);
+    toastEl.classList.remove('is-show');
+  }
+
   function showToast(msg, duration = 2600) {
     if (!toastEl) return;
-    toastEl.textContent = msg;
+    if (toastTextEl) {
+      toastTextEl.textContent = msg;
+    } else {
+      toastEl.textContent = msg;
+    }
     toastEl.classList.add('is-show');
     clearTimeout(toastEl._timer);
-    toastEl._timer = setTimeout(() => toastEl.classList.remove('is-show'), duration);
+    toastEl._timer = setTimeout(hideToast, duration);
   }
+
+  toastCloseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hideToast();
+  });
 
   // Personalize guest name from ?to= / ?guest= / ?nama=
   const rawGuest = (params.get('to') || params.get('guest') || params.get('nama') || '').trim();
