@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#cc5233" />
+  <meta name="description" content="Undangan pernikahan interaktif bergaya game life-sim RPG pixel khas kota Indonesia ala Citampi Stories. Jalan menyusuri kota hangat sampai pelaminan janur kuning." />
+  <title>Kisah Citampi Pixel · Undangan Pernikahan Life-Sim RPG</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff3d6'/%3E%3Crect x='2' y='4' width='4' height='4' fill='%23e84a70'/%3E%3Crect x='10' y='4' width='4' height='4' fill='%23e84a70'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23e84a70'/%3E%3Crect x='4' y='10' width='8' height='2' fill='%23e84a70'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23e84a70'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261226-01" />
+</head>
+<body class="cs-locked" data-theme-mode="citampi">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate: Cozy Citampi Life-Sim Title Screen -->
+  <div id="cs-cover" class="cs-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Kisah Citampi">
+    <div class="cs-cover-scrim" aria-hidden="true"></div>
+    <div class="cs-cover-card">
+      <div class="cs-cover-top-bar" aria-hidden="true">
+        <span>HARI BAHAGIA</span>
+        <span>KOTA KENANGAN</span>
+        <span>♥ LVL MAX</span>
+      </div>
+      <div class="cs-title-sign">
+        <p class="cs-cover-kicker">KISAH CITAMPI · PIXEL LOVE STORY</p>
+        <h2 class="cs-cover-names">Bagas &amp; Citra</h2>
+        <p class="cs-cover-date">Sabtu, 24 Agustus 2030 · Bale Kenangan, Bogor</p>
+      </div>
+
+      <div class="cs-guest-box">
+        <small>UNDANGAN KHUSUS · KEPADA YTH.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+
+      <p class="cs-cover-hint">Jalan menyusuri kota hangat dengan tombol <strong>◀ ▶</strong> atau <strong>← → / A D</strong>, dan tekan <strong>▲ SAPA</strong> saat melewati balon <strong>!</strong> untuk dialog warga!</p>
+
+      <button type="button" id="open-invitation" class="cs-btn-primary btn-open-invitation" data-open-invitation>
+        <span aria-hidden="true">♥</span> MULAI KISAH · BUKA UNDANGAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Cozy Life-Sim Status Bar -->
+  <header class="cs-hud" aria-label="Status Cerita Undangan">
+    <div class="cs-hud-item">
+      <span class="cs-hud-label">POIN</span>
+      <strong id="hud-score" class="cs-hud-val">000000</strong>
+    </div>
+    <div class="cs-hud-item">
+      <span class="cs-hud-label">HATI</span>
+      <strong id="hud-hearts" class="cs-hud-val is-heart">♥×00</strong>
+    </div>
+    <div class="cs-hud-item cs-hud-time">
+      <span class="cs-hud-label">WAKTU</span>
+      <strong id="hud-time" class="cs-hud-val">PAGI</strong>
+    </div>
+    <div class="cs-hud-progress" aria-label="Progres perjalanan kisah">
+      <span class="cs-hud-label">BAB <span id="hud-chapter">1</span>/10 · <span id="hud-percent">0%</span></span>
+      <div class="cs-progress-bar">
+        <div id="hud-progress-fill" class="cs-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="cs-hud-actions">
+      <button type="button" id="char-toggle" class="cs-hud-btn" title="Ganti Karakter (P1 Pengantin Pria / P2 Pengantin Wanita)" aria-label="Ganti karakter">
+        <span id="char-toggle-label">P1</span>
+      </button>
+      <button type="button" id="music-toggle" class="cs-hud-btn cs-music-btn" aria-label="Putar atau jeda musik kota pixel" aria-pressed="false" title="Musik &amp; Efek Suara Kota">
+        <span class="cs-music-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Playable Indonesian Pixel Town Container -->
+  <div id="cs-world-viewport" class="cs-world-viewport">
+    <canvas id="cs-sky-canvas" class="cs-sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Synchronized Horizontal Invitation Track -->
+    <main id="app" class="cs-stage-track">
+
+      <!-- BAB 1: BERANDA KOTA & COUNTDOWN -->
+      <section id="sampul" class="cs-section cs-stage-hero" data-time="PAGI" data-stage-title="Beranda">
+        <div class="cs-stage-card">
+          <div class="cs-stage-tag editable">BAB 01 · PAGI DI KOTA KENANGAN</div>
+          <p class="cs-eyebrow editable">Kisah Cinta Sederhana &amp; Hangat</p>
+          <h1 class="editable">Bagas &amp; Citra</h1>
+          <p class="cs-lead editable">Dari sudut kota kecil yang penuh cerita, langkah kami akhirnya bermuara di pelaminan. Ajak karakter kami berjalan menyusuri jalanan kota hingga gerbang janur kuning!</p>
+          <p class="cs-greet">Halo hangat untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
+          <div class="cs-date-pill editable">Sabtu, 24 Agustus 2030 · Bale Kenangan, Bogor</div>
+
+          <div class="cs-countdown" data-countdown-date="2030-08-24T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+            <div class="cs-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="cs-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="cs-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="cs-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+
+          <div class="cs-walk-prompt" aria-hidden="true">
+            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk mulai menyusuri kota!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 2: DOA & RESTU -->
+      <section id="doa" class="cs-section" data-time="PAGI" data-stage-title="Doa">
+        <div class="cs-stage-card cs-quote-card">
+          <div class="cs-stage-tag editable">BAB 02 · PESAN HATI</div>
+          <p class="cs-eyebrow editable">Doa &amp; Harapan</p>
+          <h2 class="editable">Menua Bersama di Satu Rumah</h2>
+          <blockquote class="cs-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</blockquote>
+          <p class="cs-quote-source editable">QS. Ar-Rum : 21</p>
+          <p class="cs-muted editable">Semoga rumah kecil yang kami bangun kelak selalu dipenuhi senyum, tawa, dan kehangatan seperti pagi di kota ini.</p>
+        </div>
+      </section>
+
+      <!-- BAB 3: PROFIL MEMPELAI -->
+      <section id="mempelai" class="cs-section" data-time="SIANG" data-stage-title="Mempelai">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 03 · PROFIL KARAKTER</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Mempelai Berbahagia</p>
+            <h2 class="editable">Bagas &amp; Citra</h2>
+            <p class="editable">Dengan memohon rahmat Tuhan Yang Maha Esa, izinkan kami memperkenalkan kedua pemeran utama kisah ini:</p>
+          </div>
+
+          <div class="cs-couple-grid">
+            <article class="cs-profile-box">
+              <div class="cs-portrait-frame image-editable">
+                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Kisah Citampi" loading="lazy" decoding="async" />
+              </div>
+              <span class="cs-player-badge editable">MEMPELAI PRIA</span>
+              <h3 class="editable">Bagas Mahendra, S.T.</h3>
+              <p class="editable">Putra dari Bapak Suryo Mahendra &amp; Ibu Endang Pertiwi</p>
+              <p class="cs-origin editable">Pajajaran · Bogor</p>
+            </article>
+
+            <article class="cs-profile-box">
+              <div class="cs-portrait-frame image-editable">
+                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Kisah Citampi" loading="lazy" decoding="async" />
+              </div>
+              <span class="cs-player-badge is-p2 editable">MEMPELAI WANITA</span>
+              <h3 class="editable">Citra Ayu Wulandari, S.Pd.</h3>
+              <p class="editable">Putri dari Bapak Darmawan Putra &amp; Ibu Nining Kusuma</p>
+              <p class="cs-origin editable">Bogor Tengah · Jawa Barat</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 4: RANGKAIAN ACARA -->
+      <section id="acara" class="cs-section" data-time="SIANG" data-stage-title="Acara">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 04 · KALENDER ACARA</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Jadwal Hari Bahagia</p>
+            <h2 class="editable">Akad Nikah &amp; Resepsi</h2>
+            <p class="editable">Tandai kalendermu agar bisa ikut berbagi tawa dan doa bersama kami.</p>
+          </div>
+
+          <div class="cs-events-grid">
+            <article class="cs-event-box">
+              <span class="cs-event-badge editable">PAGI · AKAD</span>
+              <h3 class="editable">Akad Nikah</h3>
+              <p class="cs-event-date editable">Sabtu, 24 Agustus 2030</p>
+              <p class="cs-event-time editable">08.30 – 10.00 WIB</p>
+              <p class="cs-muted editable">Pendopo Melati, Bale Kenangan Bogor</p>
+            </article>
+
+            <article class="cs-event-box">
+              <span class="cs-event-badge is-warm editable">SIANG · RESEPSI</span>
+              <h3 class="editable">Resepsi &amp; Ramah Tamah</h3>
+              <p class="cs-event-date editable">Sabtu, 24 Agustus 2030</p>
+              <p class="cs-event-time editable">11.00 – 14.30 WIB</p>
+              <p class="cs-muted editable">Taman Utama, Bale Kenangan Bogor</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 5: PETA KOTA / LOKASI -->
+      <section id="lokasi" class="cs-section" data-time="SORE" data-stage-title="Lokasi">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 05 · PETA KOTA</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Lokasi Acara · Bogor</p>
+            <h2 class="editable">Petunjuk Arah Lokasi</h2>
+            <p class="editable">Bale Kenangan, Kota Bogor</p>
+          </div>
+
+          <div class="cs-map-wrap">
+            <div class="cs-map-box">
+              <iframe
+                class="maps-embed"
+                title="Peta Lokasi Bale Kenangan Bogor"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=-6.5971,106.8060&amp;output=embed">
+              </iframe>
+            </div>
+            <p class="cs-map-address editable">Jl. Pajajaran Indah No. 27, Baranangsiang, Bogor Timur, Kota Bogor 16143</p>
+            <a
+              class="cs-btn-primary btn-maps-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=-6.5971,106.8060"
+              target="_blank"
+              rel="noopener noreferrer">
+              Buka Google Maps <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 6: KISAH CINTA / HEART EVENTS -->
+      <section id="kisah" class="cs-section" data-time="SORE" data-stage-title="Kisah">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 06 · HEART EVENTS</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Kisah Cinta</p>
+            <h2 class="editable">Cerita Hangat di Sudut Kota</h2>
+            <p class="editable">Setiap pertemuan sederhana membawa kami selangkah lebih dekat menuju hari ini.</p>
+          </div>
+
+          <div class="cs-timeline">
+            <article class="cs-story-item">
+              <div class="cs-story-heart editable">♥ 1</div>
+              <div>
+                <h3 class="editable">2024 · Berteduh di Warung Kopi</h3>
+                <p class="editable">Hujan sore di Bogor mempertemukan kami di warung kopi kecil — percakapan hangat ditemani gorengan dan kucing oren.</p>
+              </div>
+            </article>
+            <article class="cs-story-item">
+              <div class="cs-story-heart editable">♥ 3</div>
+              <div>
+                <h3 class="editable">2028 · Janji di Bawah Senja</h3>
+                <p class="editable">Saling menemani merintis cita-cita dari nol hingga akhirnya mantap melangkah bersama menuju keluarga.</p>
+              </div>
+            </article>
+            <article class="cs-story-item">
+              <div class="cs-story-heart editable">♥ 5</div>
+              <div>
+                <h3 class="editable">2030 · Janur Kuning Melengkung</h3>
+                <p class="editable">Babak paling bahagia dimulai — merayakan ikatan suci bersama keluarga besar dan para sahabat tercinta.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 7: GALERI ALBUM -->
+      <section id="galeri" class="cs-section" data-time="SENJA" data-stage-title="Galeri">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 07 · ALBUM KENANGAN</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Galeri Foto</p>
+            <h2 class="editable">Potret Manis Bagas &amp; Citra</h2>
+            <p class="editable">Ketuk foto untuk melihat tampilan layar penuh.</p>
+          </div>
+
+          <div class="cs-gallery-grid">
+            <div class="cs-gallery-item image-editable">
+              <img class="lightbox" src="assets/gallery-1.jpg" alt="Jalan Sore Kota Pixel Bagas dan Citra" loading="lazy" decoding="async" />
+            </div>
+            <div class="cs-gallery-item image-editable">
+              <img class="lightbox" src="assets/gallery-2.jpg" alt="Pelaminan Janur Kuning Malam Bagas dan Citra" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 8: AMPLOP DIGITAL / KADO -->
+      <section id="angpao" class="cs-section" data-time="MALAM" data-stage-title="Kasih">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 08 · KOTAK KADO</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Tanda Kasih</p>
+            <h2 class="editable">Amplop Digital</h2>
+            <p class="editable">Kehadiran serta doa restu Anda adalah hadiah paling berharga. Bagi yang ingin mengirimkan tanda kasih secara digital:</p>
+          </div>
+
+          <div class="cs-gift-grid">
+            <article class="cs-gift-card">
+              <div class="cs-gift-badge" aria-hidden="true">TANDA KASIH</div>
+              <h3 class="editable">Bank BCA</h3>
+              <code class="editable" data-copy-target>6230 9184 7721</code>
+              <p class="cs-muted editable">a.n. Bagas Mahendra</p>
+              <button type="button" class="cs-copy-btn" data-copy-account>Salin Rekening</button>
+            </article>
+
+            <article class="cs-gift-card">
+              <div class="cs-gift-badge is-p2" aria-hidden="true">TANDA KASIH</div>
+              <h3 class="editable">Bank Mandiri</h3>
+              <code class="editable" data-copy-target>1330 0148 9205 6</code>
+              <p class="cs-muted editable">a.n. Citra Ayu Wulandari</p>
+              <button type="button" class="cs-copy-btn" data-copy-account>Salin Rekening</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 9: BUKU TAMU & RSVP -->
+      <section id="rsvp" class="cs-section" data-time="MALAM" data-stage-title="RSVP">
+        <div class="cs-stage-card cs-wide-card">
+          <div class="cs-stage-tag editable">BAB 09 · BUKU TAMU &amp; RSVP</div>
+          <div class="cs-heading">
+            <p class="cs-eyebrow editable">Ucapan Warga &amp; Sahabat</p>
+            <h2 class="editable">Konfirmasi &amp; Doa Restu</h2>
+            <p class="editable">Konfirmasikan kehadiranmu dan titipkan doa hangat di buku tamu kami.</p>
+          </div>
+
+          <div class="cs-rsvp-wrap">
+            <div class="cs-rsvp-summary" id="cs-rsvp-summary" aria-live="polite">
+              <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+              <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+              <div><strong data-summary="declined">0</strong><span>Absen</span></div>
+            </div>
+
+            <form id="cs-rsvp-form" class="cs-rsvp-form" novalidate>
+              <div class="cs-field">
+                <label for="cs-guest-input">Nama Lengkap</label>
+                <input id="cs-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+              </div>
+              <div class="cs-field-row">
+                <div class="cs-field">
+                  <label for="cs-attendance-input">Kehadiran</label>
+                  <select id="cs-attendance-input" name="attendance">
+                    <option value="hadir">Hadir</option>
+                    <option value="ragu">Masih Ragu</option>
+                    <option value="tidak_hadir">Berhalangan</option>
+                  </select>
+                </div>
+                <div class="cs-field">
+                  <label for="cs-count-input">Jumlah Tamu</label>
+                  <input id="cs-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+                </div>
+              </div>
+              <div class="cs-field">
+                <label for="cs-message-input">Ucapan &amp; Doa Restu</label>
+                <textarea id="cs-message-input" name="message" rows="2" maxlength="1000" placeholder="Tulis doa hangat untuk Bagas &amp; Citra..." required></textarea>
+              </div>
+              <button type="submit" class="cs-btn-primary cs-submit-btn">Kirim Ucapan &amp; RSVP</button>
+            </form>
+
+            <div id="cs-rsvp-list" class="cs-rsvp-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 10: PELAMINAN JANUR KUNING & PENUTUP -->
+      <section id="konfirmasi" class="cs-section cs-stage-finale" data-time="MALAM" data-stage-title="Pelaminan">
+        <div class="cs-stage-card cs-finale-card">
+          <div class="cs-stage-tag is-clear editable">BAB 10 · HAPPY ENDING ♥</div>
+          <p class="cs-eyebrow editable">Terima Kasih Telah Menemani</p>
+          <h2 class="editable">Sampai Jumpa di Pelaminan!</h2>
+          <p class="cs-lead editable">Merupakan kebahagiaan besar bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir merayakan hari bahagia kami.</p>
+
+          <div class="cs-finale-stats">
+            <div><strong id="finale-hearts">0</strong><span>Hati Terkumpul</span></div>
+            <div><strong id="finale-score">0</strong><span>Total Poin</span></div>
+          </div>
+
+          <div class="cs-finale-actions">
+            <a
+              class="cs-btn-primary"
+              href="https://wa.me/6281288990044?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Bagas%20%26%20Citra"
+              target="_blank"
+              rel="noopener noreferrer">
+              Konfirmasi WhatsApp
+            </a>
+            <button type="button" id="cs-replay-btn" class="cs-btn-secondary">↺ Jalan Ulang dari Pagi</button>
+          </div>
+
+          <strong class="cs-footer-names editable">Bagas &amp; Citra</strong>
+          <p class="cs-footer-families editable">Keluarga Besar Suryo Mahendra &amp; Keluarga Besar Darmawan Putra</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Playable Indonesian Pixel Town Street Canvas -->
+    <canvas id="cs-game-canvas" class="cs-game-canvas" aria-label="Jalanan kota pixel interaktif"></canvas>
+  </div>
+
+  <!-- Town Map Quick-Jump Drawer -->
+  <div id="cs-nav" class="cs-map-drawer" role="navigation" aria-label="Navigasi Bab Undangan">
+    <button type="button" class="cs-map-item" data-stage-index="0">1 Beranda</button>
+    <button type="button" class="cs-map-item" data-stage-index="1">2 Doa</button>
+    <button type="button" class="cs-map-item" data-stage-index="2">3 Mempelai</button>
+    <button type="button" class="cs-map-item" data-stage-index="3">4 Acara</button>
+    <button type="button" class="cs-map-item" data-stage-index="4">5 Lokasi</button>
+    <button type="button" class="cs-map-item" data-stage-index="5">6 Kisah</button>
+    <button type="button" class="cs-map-item" data-stage-index="6">7 Galeri</button>
+    <button type="button" class="cs-map-item" data-stage-index="7">8 Kasih</button>
+    <button type="button" class="cs-map-item" data-stage-index="8">9 RSVP</button>
+    <button type="button" class="cs-map-item" data-stage-index="9">10 Pelaminan</button>
+  </div>
+
+  <!-- Bottom Cozy Handheld Gamepad -->
+  <div id="cs-controls" class="cs-controls" role="region" aria-label="Kontrol Karakter Kota">
+    <div class="cs-dpad">
+      <button type="button" id="ctrl-left" class="cs-pad-btn" aria-label="Jalan ke kiri">◀</button>
+      <button type="button" id="ctrl-right" class="cs-pad-btn is-forward" aria-label="Jalan ke kanan">▶</button>
+    </div>
+
+    <div class="cs-center-controls">
+      <button type="button" id="ctrl-auto" class="cs-pill-btn" aria-pressed="false" title="Jalan santai otomatis sampai akhir">
+        <span id="ctrl-auto-label">AUTO ▶</span>
+      </button>
+      <button type="button" id="ctrl-map" class="cs-pill-btn" aria-expanded="false" aria-controls="cs-nav" title="Buka peta kota">
+        MAP
+      </button>
+    </div>
+
+    <div class="cs-action-pad">
+      <button type="button" id="ctrl-jump" class="cs-jump-btn" aria-label="Lompat dan sapa warga">♥<span>SAPA</span></button>
+    </div>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="cs-lightbox" class="cs-lightbox">
+    <button type="button" id="cs-lightbox-close" class="cs-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="cs-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <!-- Cozy Citampi RPG Dialogue Notification with X Close Button -->
+  <div id="cs-toast" class="cs-toast" role="status" aria-live="polite">
+    <span id="cs-toast-text" class="cs-toast-text"></span>
+    <button type="button" id="cs-toast-close" class="cs-toast-close" aria-label="Tutup dialog">×</button>
+  </div>
+
+  <script src="app.js?v=20261226-01"></script>
+  <script src="editor.js?v=20261226-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
