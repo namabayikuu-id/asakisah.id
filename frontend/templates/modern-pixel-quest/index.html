@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2659d9" />
+  <meta name="description" content="Undangan pernikahan interaktif bergaya game retro 8-bit ala Mario Bros. Gerakkan karakter pixel untuk menelusuri seluruh babak undangan sampai kastil akhir." />
+  <title>Pixel Quest 8-Bit · Undangan Pernikahan Interaktif</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='4' width='4' height='4' fill='%23ff4d7d'/%3E%3Crect x='10' y='4' width='4' height='4' fill='%23ff4d7d'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23ff4d7d'/%3E%3Crect x='4' y='10' width='8' height='2' fill='%23ff4d7d'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23ff4d7d'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261226-01" />
+</head>
+<body class="pq-locked" data-theme-mode="game">
+  <!-- Optional Background Music (Standard Audio Element + Built-in 8-bit Chiptune Synth) -->
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate: Classic 8-Bit Title Screen -->
+  <div id="pq-cover" class="pq-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Game">
+    <div class="pq-cover-scrim" aria-hidden="true"></div>
+    <div class="pq-cover-card">
+      <div class="pq-cover-top-bar" aria-hidden="true">
+        <span>1P · RAKA</span>
+        <span>WORLD 1-1</span>
+        <span>2P · NADYA</span>
+      </div>
+      <div class="pq-title-marquee">
+        <p class="pq-cover-kicker">SUPER LOVE WORLD · 8-BIT EDITION</p>
+        <h2 class="pq-cover-names">Raka &amp; Nadya</h2>
+        <p class="pq-cover-date">Sabtu, 18 Mei 2030 · Grand Pixel Hall, Bandung</p>
+      </div>
+
+      <div class="pq-guest-box">
+        <small>PLAYER INVITED · KEPADA YTH.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+
+      <p class="pq-cover-hint">Gerakkan karakter dengan tombol <strong>◀ ▶</strong> atau keyboard <strong>← → / A D</strong> untuk menjelajahi undangan sampai kastil akhir!</p>
+
+      <button type="button" id="open-invitation" class="pq-btn-primary btn-open-invitation" data-open-invitation>
+        <span class="pq-blink-arrow" aria-hidden="true">▶</span> START GAME · BUKA UNDANGAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Retro Arcade Top HUD -->
+  <header class="pq-hud" aria-label="Status Permainan Undangan">
+    <div class="pq-hud-item">
+      <span class="pq-hud-label">SCORE</span>
+      <strong id="hud-score" class="pq-hud-val">000000</strong>
+    </div>
+    <div class="pq-hud-item">
+      <span class="pq-hud-label">COINS</span>
+      <strong id="hud-coins" class="pq-hud-val"><span class="pq-coin-dot" aria-hidden="true"></span>×00</strong>
+    </div>
+    <div class="pq-hud-item pq-hud-world">
+      <span class="pq-hud-label">WORLD</span>
+      <strong id="hud-world" class="pq-hud-val">1-1</strong>
+    </div>
+    <div class="pq-hud-progress" aria-label="Progres perjalanan undangan">
+      <span class="pq-hud-label">STAGE <span id="hud-percent">0%</span></span>
+      <div class="pq-progress-bar">
+        <div id="hud-progress-fill" class="pq-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="pq-hud-actions">
+      <button type="button" id="char-toggle" class="pq-hud-btn" title="Ganti Karakter (P1 Pengantin Pria / P2 Pengantin Wanita)" aria-label="Ganti karakter pemain">
+        <span id="char-toggle-label">P1</span>
+      </button>
+      <button type="button" id="music-toggle" class="pq-hud-btn pq-music-btn" aria-label="Putar atau jeda musik 8-bit" aria-pressed="false" title="Musik &amp; Efek Suara 8-Bit">
+        <span class="pq-music-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Playable World Container -->
+  <div id="pq-world-viewport" class="pq-world-viewport">
+    <!-- Dynamic Parallax Sky, Clouds, Stars, Hills & Fireworks Canvas -->
+    <canvas id="pq-sky-canvas" class="pq-sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Horizontal Side-Scrolling Invitation Track (Moves Synchronously With Character!) -->
+    <main id="app" class="pq-stage-track">
+
+      <!-- STAGE 1-1: HERO & COUNTDOWN -->
+      <section id="sampul" class="pq-section pq-stage-hero" data-world="1-1" data-stage-title="Start">
+        <div class="pq-stage-card">
+          <div class="pq-stage-tag editable">WORLD 1-1 · NEW ADVENTURE BEGINS</div>
+          <p class="pq-eyebrow editable">The Wedding Quest of</p>
+          <h1 class="editable">Raka &amp; Nadya</h1>
+          <p class="pq-lead editable">Petualangan terbesar kami resmi dimulai! Jalan terus ke kanan bersama karakter kami untuk membuka seluruh kisah dan detail hari bahagia ini.</p>
+          <p class="pq-greet">Selamat datang, <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
+          <div class="pq-date-pill editable">Sabtu, 18 Mei 2030 · Grand Pixel Hall, Bandung</div>
+
+          <div class="pq-countdown" data-countdown-date="2030-05-18T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+            <div class="pq-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="pq-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="pq-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="pq-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+
+          <div class="pq-walk-prompt" aria-hidden="true">
+            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk mulai berjalan!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-2: AYAT / QUOTE -->
+      <section id="doa" class="pq-section" data-world="1-2" data-stage-title="Doa">
+        <div class="pq-stage-card pq-quote-card">
+          <div class="pq-stage-tag editable">WORLD 1-2 · BLESSING SCROLL</div>
+          <p class="pq-eyebrow editable">Doa &amp; Harapan</p>
+          <h2 class="editable">Player 1 &amp; Player 2 Co-Op</h2>
+          <blockquote class="pq-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</blockquote>
+          <p class="pq-quote-source editable">QS. Ar-Rum : 21</p>
+          <p class="pq-muted editable">Semoga setiap langkah dalam perjalanan baru kami selalu dipenuhi keberkahan, tawa, dan kebahagiaan.</p>
+        </div>
+      </section>
+
+      <!-- STAGE 1-3: PROFIL MEMPELAI -->
+      <section id="mempelai" class="pq-section" data-world="1-3" data-stage-title="Mempelai">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-3 · SELECT CHARACTER</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Mempelai Berbahagia</p>
+            <h2 class="editable">Raka &amp; Nadya</h2>
+            <p class="editable">Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan pernikahan kami:</p>
+          </div>
+
+          <div class="pq-couple-grid">
+            <article class="pq-profile-box">
+              <div class="pq-portrait-frame image-editable">
+                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Pixel Quest" loading="lazy" decoding="async" />
+              </div>
+              <span class="pq-player-badge editable">PLAYER 1 · GROOM</span>
+              <h3 class="editable">Raka Pratama, S.Kom.</h3>
+              <p class="editable">Putra pertama dari Bapak Hendra Pratama &amp; Ibu Sari Wulandari</p>
+              <p class="pq-origin editable">Dago · Bandung</p>
+            </article>
+
+            <article class="pq-profile-box">
+              <div class="pq-portrait-frame image-editable">
+                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Pixel Quest" loading="lazy" decoding="async" />
+              </div>
+              <span class="pq-player-badge is-p2 editable">PLAYER 2 · BRIDE</span>
+              <h3 class="editable">Nadya Kirani, S.Ds.</h3>
+              <p class="editable">Putri kedua dari Bapak Budi Santoso &amp; Ibu Lestari Dewi</p>
+              <p class="pq-origin editable">Cihampelas · Bandung</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-4: RANGKAIAN ACARA -->
+      <section id="acara" class="pq-section" data-world="1-4" data-stage-title="Acara">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-4 · QUEST SCHEDULE</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Rangkaian Acara</p>
+            <h2 class="editable">Akad Nikah &amp; Resepsi</h2>
+            <p class="editable">Catat jadwal quest utama agar tidak melewatkan momen spesial kami.</p>
+          </div>
+
+          <div class="pq-events-grid">
+            <article class="pq-event-box">
+              <span class="pq-event-badge editable">STAGE A · AKAD</span>
+              <h3 class="editable">Akad Nikah</h3>
+              <p class="pq-event-date editable">Sabtu, 18 Mei 2030</p>
+              <p class="pq-event-time editable">08.30 – 10.00 WIB</p>
+              <p class="pq-muted editable">Paviliun Utama, Grand Pixel Hall Bandung</p>
+            </article>
+
+            <article class="pq-event-box">
+              <span class="pq-event-badge is-gold editable">STAGE B · RESEPSI</span>
+              <h3 class="editable">Resepsi Pernikahan</h3>
+              <p class="pq-event-date editable">Sabtu, 18 Mei 2030</p>
+              <p class="pq-event-time editable">11.00 – 14.30 WIB</p>
+              <p class="pq-muted editable">Grand Ballroom, Grand Pixel Hall Bandung</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-5: PETA LOKASI -->
+      <section id="lokasi" class="pq-section" data-world="1-5" data-stage-title="Lokasi">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-5 · WORLD MAP</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Lokasi Acara</p>
+            <h2 class="editable">Peta Menuju Kastil</h2>
+            <p class="editable">Grand Pixel Hall, Bandung</p>
+          </div>
+
+          <div class="pq-map-wrap">
+            <div class="pq-map-box">
+              <iframe
+                class="maps-embed"
+                title="Peta Lokasi Grand Pixel Hall Bandung"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=-6.8915,107.6107&amp;output=embed">
+              </iframe>
+            </div>
+            <p class="pq-map-address editable">Jl. Ir. H. Juanda No. 88, Dago, Coblong, Kota Bandung, Jawa Barat 40132</p>
+            <a
+              class="pq-btn-primary btn-maps-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=-6.8915,107.6107"
+              target="_blank"
+              rel="noopener noreferrer">
+              Buka Google Maps <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-6: KISAH CINTA -->
+      <section id="kisah" class="pq-section" data-world="1-6" data-stage-title="Kisah">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-6 · ADVENTURE LOG</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Kisah Cinta</p>
+            <h2 class="editable">Level Demi Level Bersama</h2>
+            <p class="editable">Setiap rintangan menjadi cerita manis yang membawa kami ke level tertinggi.</p>
+          </div>
+
+          <div class="pq-timeline">
+            <article class="pq-story-item">
+              <div class="pq-story-lv editable">LV. 01</div>
+              <div>
+                <h3 class="editable">2023 · First Spawn di Kampus</h3>
+                <p class="editable">Bertemu pertama kali di komunitas game indie kampus. Obrolan tentang desain pixel berubah jadi obrolan harian.</p>
+              </div>
+            </article>
+            <article class="pq-story-item">
+              <div class="pq-story-lv editable">LV. 02</div>
+              <div>
+                <h3 class="editable">2027 · Co-Op Mode Unlocked</h3>
+                <p class="editable">Saling mendukung melewati berbagai proyek, tantangan hidup, dan perjalanan ke kota impian bersama.</p>
+              </div>
+            </article>
+            <article class="pq-story-item">
+              <div class="pq-story-lv editable">LV. 99</div>
+              <div>
+                <h3 class="editable">2030 · Forever Party</h3>
+                <p class="editable">Siap memulai ekspansi terindah seumur hidup sebagai suami dan istri dengan doa restu keluarga.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-7: GALERI MOMEN -->
+      <section id="galeri" class="pq-section" data-world="1-7" data-stage-title="Galeri">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-7 · BONUS GALLERY</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Galeri Foto</p>
+            <h2 class="editable">Screenshot Kenangan Kami</h2>
+            <p class="editable">Ketuk foto untuk melihat tampilan layar penuh.</p>
+          </div>
+
+          <div class="pq-gallery-grid">
+            <div class="pq-gallery-item image-editable">
+              <img class="lightbox" src="assets/gallery-1.jpg" alt="Potret Petualangan Senja Raka dan Nadya" loading="lazy" decoding="async" />
+            </div>
+            <div class="pq-gallery-item image-editable">
+              <img class="lightbox" src="assets/gallery-2.jpg" alt="Perayaan Kastil Kembang Api Raka dan Nadya" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-8: AMPLOP DIGITAL / TREASURE CHEST -->
+      <section id="angpao" class="pq-section" data-world="1-8" data-stage-title="Kasih">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-8 · TREASURE CHEST</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Tanda Kasih</p>
+            <h2 class="editable">Amplop Digital</h2>
+            <p class="editable">Doa restu dan kehadiran Anda sudah menjadi hadiah terbaik. Jika ingin mengirimkan tanda kasih secara digital:</p>
+          </div>
+
+          <div class="pq-gift-grid">
+            <article class="pq-gift-card">
+              <div class="pq-gift-badge" aria-hidden="true">COIN BANK</div>
+              <h3 class="editable">Bank BCA</h3>
+              <code class="editable" data-copy-target>7741 8820 5519</code>
+              <p class="pq-muted editable">a.n. Raka Pratama</p>
+              <button type="button" class="pq-copy-btn" data-copy-account>Salin Rekening</button>
+            </article>
+
+            <article class="pq-gift-card">
+              <div class="pq-gift-badge is-p2" aria-hidden="true">COIN BANK</div>
+              <h3 class="editable">Bank Mandiri</h3>
+              <code class="editable" data-copy-target>1310 0094 2218 7</code>
+              <p class="pq-muted editable">a.n. Nadya Kirani</p>
+              <button type="button" class="pq-copy-btn" data-copy-account>Salin Rekening</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-9: BUKU TAMU & RSVP -->
+      <section id="rsvp" class="pq-section" data-world="1-9" data-stage-title="RSVP">
+        <div class="pq-stage-card pq-wide-card">
+          <div class="pq-stage-tag editable">WORLD 1-9 · SAVE POINT &amp; RSVP</div>
+          <div class="pq-heading">
+            <p class="pq-eyebrow editable">Buku Tamu</p>
+            <h2 class="editable">Konfirmasi &amp; Doa Restu</h2>
+            <p class="editable">Simpan kehadiranmu di save point dan tulis ucapan terbaik untuk kedua mempelai.</p>
+          </div>
+
+          <div class="pq-rsvp-wrap">
+            <div class="pq-rsvp-summary" id="pq-rsvp-summary" aria-live="polite">
+              <div><strong data-summary="attending">0</strong><span>Hadir</span></div>
+              <div><strong data-summary="maybe">0</strong><span>Ragu</span></div>
+              <div><strong data-summary="declined">0</strong><span>Absen</span></div>
+            </div>
+
+            <form id="pq-rsvp-form" class="pq-rsvp-form" novalidate>
+              <div class="pq-field">
+                <label for="pq-guest-input">Nama Player / Tamu</label>
+                <input id="pq-guest-input" name="guestName" type="text" maxlength="160" placeholder="Tuliskan nama Anda" required />
+              </div>
+              <div class="pq-field-row">
+                <div class="pq-field">
+                  <label for="pq-attendance-input">Kehadiran</label>
+                  <select id="pq-attendance-input" name="attendance">
+                    <option value="hadir">Hadir</option>
+                    <option value="ragu">Masih Ragu</option>
+                    <option value="tidak_hadir">Berhalangan</option>
+                  </select>
+                </div>
+                <div class="pq-field">
+                  <label for="pq-count-input">Jumlah Tamu</label>
+                  <input id="pq-count-input" name="guestCount" type="number" min="1" max="10" value="1" />
+                </div>
+              </div>
+              <div class="pq-field">
+                <label for="pq-message-input">Ucapan &amp; Doa Restu</label>
+                <textarea id="pq-message-input" name="message" rows="2" maxlength="1000" placeholder="Tulis doa dan ucapan terbaik..." required></textarea>
+              </div>
+              <button type="submit" class="pq-btn-primary pq-submit-btn">Kirim Ucapan &amp; Simpan</button>
+            </form>
+
+            <div id="pq-rsvp-list" class="pq-rsvp-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 1-10: FINAL CASTLE & PENUTUP -->
+      <section id="konfirmasi" class="pq-section pq-stage-finale" data-world="1-10" data-stage-title="Kastil">
+        <div class="pq-stage-card pq-finale-card">
+          <div class="pq-stage-tag is-clear editable">WORLD 1-10 · COURSE CLEAR!</div>
+          <p class="pq-eyebrow editable">Terima Kasih Telah Menjelajah</p>
+          <h2 class="editable">Sampai Bertemu di Kastil Bahagia!</h2>
+          <p class="pq-lead editable">Merupakan kehormatan dan kebahagiaan besar bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu.</p>
+
+          <div class="pq-finale-stats" id="pq-finale-stats">
+            <div><strong id="finale-coins">0</strong><span>Koin Terkumpul</span></div>
+            <div><strong id="finale-score">0</strong><span>Total Skor</span></div>
+          </div>
+
+          <div class="pq-finale-actions">
+            <a
+              class="pq-btn-primary"
+              href="https://wa.me/6281288990044?text=Halo%2C%20saya%20konfirmasi%20kehadiran%20di%20pernikahan%20Raka%20%26%20Nadya"
+              target="_blank"
+              rel="noopener noreferrer">
+              Konfirmasi WhatsApp
+            </a>
+            <button type="button" id="pq-replay-btn" class="pq-btn-secondary">↺ Main Lagi dari Awal</button>
+          </div>
+
+          <strong class="pq-footer-names editable">Raka &amp; Nadya</strong>
+          <p class="pq-footer-families editable">Keluarga Besar Hendra Pratama &amp; Keluarga Besar Budi Santoso</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Playable Pixel Platformer Stage Canvas (Ground, Bricks, Coins, ? Blocks, Pipes, Player NPC, Partner NPC, Castle) -->
+    <canvas id="pq-game-canvas" class="pq-game-canvas" aria-label="Panggung game pixel interaktif"></canvas>
+  </div>
+
+  <!-- Stage Quick-Jump Drawer (Accessible via MAP button) -->
+  <div id="pq-nav" class="pq-map-drawer" role="navigation" aria-label="Navigasi Babak Undangan">
+    <button type="button" class="pq-map-item" data-stage-index="0">1-1 Start</button>
+    <button type="button" class="pq-map-item" data-stage-index="1">1-2 Doa</button>
+    <button type="button" class="pq-map-item" data-stage-index="2">1-3 Mempelai</button>
+    <button type="button" class="pq-map-item" data-stage-index="3">1-4 Acara</button>
+    <button type="button" class="pq-map-item" data-stage-index="4">1-5 Lokasi</button>
+    <button type="button" class="pq-map-item" data-stage-index="5">1-6 Kisah</button>
+    <button type="button" class="pq-map-item" data-stage-index="6">1-7 Galeri</button>
+    <button type="button" class="pq-map-item" data-stage-index="7">1-8 Kasih</button>
+    <button type="button" class="pq-map-item" data-stage-index="8">1-9 RSVP</button>
+    <button type="button" class="pq-map-item" data-stage-index="9">1-10 Kastil</button>
+  </div>
+
+  <!-- Retro Gamepad Controller Bar (Mobile + Desktop) -->
+  <div id="pq-controls" class="pq-controls" role="region" aria-label="Kontrol Karakter Game">
+    <div class="pq-dpad">
+      <button type="button" id="ctrl-left" class="pq-pad-btn" aria-label="Jalan ke kiri">◀</button>
+      <button type="button" id="ctrl-right" class="pq-pad-btn is-forward" aria-label="Jalan ke kanan">▶</button>
+    </div>
+
+    <div class="pq-center-controls">
+      <button type="button" id="ctrl-auto" class="pq-pill-btn" aria-pressed="false" title="Jalan otomatis sampai akhir">
+        <span id="ctrl-auto-label">AUTO ▶</span>
+      </button>
+      <button type="button" id="ctrl-map" class="pq-pill-btn" aria-expanded="false" aria-controls="pq-nav" title="Buka peta babak undangan">
+        MAP
+      </button>
+    </div>
+
+    <div class="pq-action-pad">
+      <button type="button" id="ctrl-jump" class="pq-jump-btn" aria-label="Lompat">▲<span>LOMPAT</span></button>
+    </div>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="pq-lightbox" class="pq-lightbox">
+    <button type="button" id="pq-lightbox-close" class="pq-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="pq-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <div id="pq-toast" class="pq-toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=20261226-01"></script>
+  <script src="editor.js?v=20261226-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

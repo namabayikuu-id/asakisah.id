@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-26T01:23:00.000Z",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1080,
+      "target_height": 1920,
+      "aspect_ratio": "9:16",
+      "prompt": "Vertical 9:16 high-craft 16-bit retro pixel art landscape for a romantic wedding adventure game cover inspired by classic Super Mario Bros, sky blue gradient, fluffy clouds, green hills, wedding castle, brick path, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T01:23:00.000Z"
+    },
+    "groom.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 charming 16-bit retro pixel art portrait of an Indonesian groom in navy tuxedo and gold bowtie against sunny pixel clouds and hills, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T01:23:00.000Z"
+    },
+    "bride.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 900,
+      "target_height": 1200,
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical 3:4 charming 16-bit retro pixel art portrait of an Indonesian bride in white bridal gown with golden tiara and bouquet against sunny pixel clouds and hills, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T01:23:00.000Z"
+    },
+    "gallery-1.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 romantic 16-bit retro pixel art scene of wedding couple strolling along a sunset hillside path with golden coins and castle horizon, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T01:23:00.000Z"
+    },
+    "gallery-2.jpg": {
+      "status": "custom_ready",
+      "source_fallback": null,
+      "target_width": 1200,
+      "target_height": 900,
+      "aspect_ratio": "4:3",
+      "prompt": "Horizontal 4:3 magical 16-bit retro pixel art wedding finale scene in front of a starry castle with colorful pixel fireworks and heart flagpole, NO text, NO watermark.",
+      "reason": null,
+      "uploaded_at": "2026-12-26T01:23:00.000Z"
+    }
+  }
+}
