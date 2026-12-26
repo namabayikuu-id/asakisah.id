@@ -4,6 +4,7 @@ COPY backend/package*.json ./
 RUN npm ci --omit=dev
 COPY backend/ ./
 COPY frontend/ /app/frontend/
+COPY frontend/templates/ /app/templates-seed/
 COPY automation/ /app/automation/
 ENV NODE_ENV=production
 EXPOSE 4000

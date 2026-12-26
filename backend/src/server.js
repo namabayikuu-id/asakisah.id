@@ -18,6 +18,7 @@ import {
   importTemplateBundle,
   listTemplateSlugsOnDisk,
   saveTemplateAssetUpload,
+  seedMissingTemplatesFromDir,
   startTemplateFolderWatcher,
   syncTemplatesFromDisk,
   updateTemplateAssetMark
@@ -42,6 +43,7 @@ validateConfig();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const FRONTEND_TEMPLATES_DIR = path.resolve(__dirname, '../../frontend/templates');
+const TEMPLATES_SEED_DIR = path.resolve(__dirname, '../../templates-seed');
 const AUTOMATION_DIR = path.resolve(__dirname, '../../automation');
 
 function templateHasFiles(slug) {
@@ -5176,6 +5178,12 @@ app.use((error, _req, res, _next) => {
 
 initializeDatabase()
   .then(async () => {
+    const seedInfo = seedMissingTemplatesFromDir(TEMPLATES_SEED_DIR, FRONTEND_TEMPLATES_DIR);
+    if (seedInfo.seededSlugs.length > 0 || seedInfo.seededFiles.length > 0) {
+      console.log(
+        `[TemplateSeed] Seeded ${seedInfo.seededSlugs.length} new template(s) and ${seedInfo.seededFiles.length} shared file(s) into templates volume`
+      );
+    }
     const syncInfo = await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR, { force: true });
     startTemplateFolderWatcher(FRONTEND_TEMPLATES_DIR);
     console.log(
