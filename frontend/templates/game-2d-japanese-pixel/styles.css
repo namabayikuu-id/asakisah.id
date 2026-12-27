@@ -1,0 +1,1280 @@
+/* =========================================================
+   Sakura Kyoto Pixel — 16-Bit Japanese Shrine Wedding Theme
+   Orvia Invitation · Warm Shoji Panels + Kyoto Sakura Street
+   ========================================================= */
+
+:root {
+  --primary: #c9382b;
+  --accent: #f9b7cc;
+  --wood-dark: #361c19;
+  --wood-mid: #5e2c26;
+  --wood-light: #a6574c;
+  --sakura: #f4729f;
+  --gold: #f5c856;
+  --matcha: #3b7d50;
+  --ink: #2b1817;
+  --ink-soft: #644745;
+  --paper: #fff8f4;
+  --paper-alt: #f8ebe6;
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --hud-h: 56px;
+  --ctrl-h: 66px;
+  --game-h: 136px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #2b223d;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body:not(.jp-edit-mode) {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+body.jp-locked {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* =========================================================
+   OPENING COVER GATE (KYOTO TORII & SAKURA TITLE SCREEN)
+   ========================================================= */
+
+.jp-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  background: #2b223d url('assets/hero-bg.jpg?v=20261227-01') center center / cover no-repeat;
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
+}
+
+.jp-cover.is-opened {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.jp-cover-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(32, 18, 34, 0.72) 0%,
+    rgba(48, 22, 26, 0.55) 48%,
+    rgba(28, 14, 18, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.jp-cover-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  padding: 22px 20px 24px;
+  background: rgba(46, 22, 24, 0.94);
+  color: #fff6f2;
+  text-align: center;
+  border: 4px solid var(--accent);
+  box-shadow:
+    0 0 0 4px #240f11,
+    0 14px 36px rgba(0, 0, 0, 0.52),
+    inset 0 0 0 3px rgba(249, 183, 204, 0.16);
+}
+
+.jp-cover-top-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed rgba(249, 183, 204, 0.34);
+}
+
+.jp-title-sign {
+  padding: 15px 12px;
+  margin-bottom: 14px;
+  background: linear-gradient(180deg, #b83025 0%, #8c2019 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 5px 0 #240f11;
+}
+
+.jp-cover-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.53rem;
+  letter-spacing: 0.06em;
+  color: #ffe8ef;
+}
+
+.jp-cover-names {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.1rem, 4.6vw, 1.5rem);
+  line-height: 1.45;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #361c19;
+}
+
+.jp-cover-date {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffe3eb;
+}
+
+.jp-guest-box {
+  padding: 11px 12px;
+  margin-bottom: 12px;
+  background: rgba(255, 248, 244, 0.1);
+  border: 2px solid rgba(249, 183, 204, 0.5);
+}
+
+.jp-guest-box small {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.jp-guest-box strong {
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.jp-cover-hint {
+  margin: 0 0 16px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #ffeef3;
+}
+
+/* =========================================================
+   PIXEL BUTTONS
+   ========================================================= */
+
+.jp-btn-primary,
+.jp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-family: var(--font-pixel);
+  font-size: 0.63rem;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  border: 3px solid var(--wood-dark);
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.jp-btn-primary {
+  background: linear-gradient(180deg, #e04638 0%, #b52b20 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--wood-dark), inset 0 2px 0 rgba(255, 232, 224, 0.4);
+}
+
+.jp-btn-primary:hover {
+  filter: brightness(1.07);
+}
+
+.jp-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--wood-dark);
+}
+
+.jp-btn-secondary {
+  background: #fff4ef;
+  color: var(--wood-dark);
+  box-shadow: 0 3px 0 var(--wood-dark);
+}
+
+.jp-btn-secondary:hover {
+  background: #ffe3ec;
+}
+
+.jp-btn-secondary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--wood-dark);
+}
+
+.jp-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* =========================================================
+   TOP JAPANESE PIXEL RPG HUD
+   ========================================================= */
+
+.jp-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--hud-h);
+  z-index: 420;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  background: rgba(44, 21, 24, 0.94);
+  color: #fff6f2;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 3px 0 #1f0d0f;
+}
+
+.jp-hud-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 60px;
+}
+
+.jp-hud-label {
+  font-family: var(--font-pixel);
+  font-size: 0.44rem;
+  color: #ffd6e3;
+  letter-spacing: 0.04em;
+}
+
+.jp-hud-val {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  color: #ffffff;
+}
+
+.jp-hud-val.is-sakura {
+  color: #ff9ec0;
+}
+
+.jp-hud-progress {
+  flex: 1;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.jp-progress-bar {
+  width: 100%;
+  height: 11px;
+  background: #241013;
+  border: 2px solid var(--accent);
+  overflow: hidden;
+}
+
+.jp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c9382b, #f4729f, #f5c856);
+  transition: width 0.14s linear;
+}
+
+.jp-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jp-hud-btn {
+  min-width: 38px;
+  height: 36px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 0.56rem;
+  color: #ffffff;
+  background: #6e2824;
+  border: 2px solid var(--gold);
+  box-shadow: 0 2px 0 #1f0d0f;
+  cursor: pointer;
+}
+
+.jp-hud-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.jp-music-btn.is-playing {
+  background: var(--matcha);
+  color: #ffffff;
+}
+
+/* =========================================================
+   WORLD VIEWPORT & HORIZONTAL STAGE TRACK
+   ========================================================= */
+
+.jp-world-viewport {
+  position: fixed;
+  inset: var(--hud-h) 0 var(--ctrl-h) 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.jp-sky-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.jp-stage-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: var(--game-h);
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  will-change: transform;
+}
+
+.jp-section {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  padding: 12px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jp-stage-card {
+  width: 100%;
+  max-width: 650px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 18px 20px 20px;
+  background: rgba(255, 248, 244, 0.94);
+  color: var(--ink);
+  border: 4px solid var(--wood-dark);
+  box-shadow:
+    0 6px 0 rgba(44, 21, 24, 0.52),
+    inset 0 0 0 3px #f4c6d5;
+  text-align: center;
+  user-select: text;
+  -webkit-overflow-scrolling: touch;
+}
+
+.jp-wide-card {
+  max-width: 820px;
+}
+
+.jp-stage-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  background: var(--wood-dark);
+  color: var(--gold);
+  border: 2px solid var(--primary);
+}
+
+.jp-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.jp-stage-card h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.18rem, 3.8vw, 1.85rem);
+  line-height: 1.45;
+  color: var(--wood-dark);
+  text-shadow: 2px 2px 0 var(--accent);
+}
+
+.jp-stage-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.84rem, 2.5vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--wood-dark);
+}
+
+.jp-stage-card h3 {
+  margin: 6px 0 4px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--wood-dark);
+}
+
+.jp-lead {
+  margin: 0 auto 10px;
+  max-width: 560px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.jp-greet {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.jp-muted {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.jp-date-pill {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--primary);
+  border: 3px solid var(--wood-dark);
+  box-shadow: 0 3px 0 var(--wood-dark);
+}
+
+.jp-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 92px));
+  justify-content: center;
+  gap: 8px;
+  margin: 10px auto 12px;
+}
+
+.jp-cd-box {
+  padding: 8px 6px;
+  background: var(--wood-dark);
+  color: #ffffff;
+  border: 3px solid var(--accent);
+  box-shadow: 0 3px 0 #1f0d0f;
+}
+
+.jp-cd-box strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.92rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.jp-cd-box span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffe2eb;
+}
+
+.jp-walk-prompt {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--wood-dark);
+  background: #ffe3ec;
+  border: 2px dashed var(--primary);
+}
+
+.jp-quote-text {
+  margin: 12px auto;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.65;
+  background: var(--paper-alt);
+  border-left: 5px solid var(--primary);
+  border-right: 5px solid var(--sakura);
+  color: var(--ink);
+}
+
+.jp-quote-source {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.6rem;
+  color: var(--primary);
+}
+
+.jp-heading {
+  margin-bottom: 12px;
+}
+
+.jp-heading p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.jp-couple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.jp-profile-box {
+  padding: 12px;
+  background: #ffffff;
+  border: 3px solid var(--wood-dark);
+  box-shadow: 0 4px 0 rgba(54, 28, 25, 0.25);
+}
+
+.jp-portrait-frame {
+  width: 112px;
+  height: 132px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border: 3px solid var(--wood-dark);
+  background: #2b1817;
+  box-shadow: 0 3px 0 var(--accent);
+}
+
+.jp-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.jp-player-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-bottom: 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.jp-player-badge.is-p2 {
+  background: #d94c7f;
+}
+
+.jp-profile-box p {
+  margin: 3px 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.jp-origin {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.jp-event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jp-event-box {
+  padding: 14px 12px;
+  background: #ffffff;
+  border: 3px solid var(--wood-dark);
+  box-shadow: 0 4px 0 rgba(54, 28, 25, 0.24);
+}
+
+.jp-event-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.45rem;
+  color: #ffffff;
+  background: var(--primary);
+}
+
+.jp-event-badge.is-alt {
+  background: var(--matcha);
+}
+
+.jp-event-date,
+.jp-event-time {
+  margin: 4px 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.jp-event-place {
+  margin: 6px 0 12px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.jp-location-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #ffffff;
+  border: 3px solid var(--wood-dark);
+}
+
+.jp-location-icon {
+  flex: 0 0 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  background: #ffe3ec;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.jp-location-info strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 3px;
+}
+
+.jp-location-info p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.jp-story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+
+.jp-story-item {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #ffffff;
+  border: 3px solid var(--wood-dark);
+}
+
+.jp-story-year {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 4px 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 2px solid var(--wood-dark);
+}
+
+.jp-story-item h3 {
+  margin: 0 0 3px;
+  font-size: 0.86rem;
+}
+
+.jp-story-item p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.jp-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jp-gallery-item {
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--wood-dark);
+  background: #2b1817;
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+}
+
+.jp-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  transition: transform 0.25s ease;
+}
+
+.jp-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.jp-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.jp-gift-card {
+  padding: 14px 12px;
+  background: #ffffff;
+  border: 3px solid var(--wood-dark);
+}
+
+.jp-gift-bank {
+  display: inline-block;
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 0.46rem;
+  background: var(--wood-dark);
+  color: var(--gold);
+}
+
+.jp-gift-number {
+  display: block;
+  margin: 10px 0 4px;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  color: var(--primary);
+}
+
+.jp-gift-owner {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.jp-gift-address {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--paper-alt);
+  border: 2px dashed var(--primary);
+  font-size: 0.8rem;
+}
+
+.jp-gift-address p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+}
+
+.jp-rsvp-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 14px;
+  text-align: left;
+}
+
+.jp-rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jp-field-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 8px;
+}
+
+.jp-field label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--wood-dark);
+}
+
+.jp-field input,
+.jp-field select,
+.jp-field textarea {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  border: 2px solid var(--wood-dark);
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.jp-wishes-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 180px;
+  max-height: 250px;
+}
+
+.jp-rsvp-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--wood-dark);
+  color: #fff6f2;
+}
+
+.jp-rsvp-summary strong {
+  color: var(--gold);
+}
+
+.jp-wishes-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.jp-wish-item {
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 2px solid var(--wood-dark);
+}
+
+.jp-wish-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.jp-wish-head strong {
+  font-size: 0.8rem;
+}
+
+.jp-wish-badge {
+  padding: 2px 6px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--matcha);
+}
+
+.jp-wish-badge.is-ragu {
+  background: #c47a16;
+}
+
+.jp-wish-badge.is-tidak_hadir {
+  background: #7c4d4a;
+}
+
+.jp-wish-item p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.jp-finale-names {
+  margin: 12px 0 4px;
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.jp-finale-stats {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(110px, 140px));
+  gap: 10px;
+  margin: 12px auto 6px;
+}
+
+.jp-finale-stats > div {
+  padding: 10px 8px;
+  background: var(--wood-dark);
+  color: #fff6f2;
+  border: 3px solid var(--gold);
+}
+
+.jp-finale-stats span {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 0.44rem;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.jp-finale-stats strong {
+  font-family: var(--font-pixel);
+  font-size: 0.84rem;
+  color: var(--gold);
+}
+
+/* =========================================================
+   BOTTOM GAME STAGE & CONTROLS
+   ========================================================= */
+
+.jp-game-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--game-h);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.jp-game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.jp-map-drawer {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--ctrl-h) + 10px);
+  transform: translateX(-50%) translateY(14px);
+  z-index: 460;
+  width: min(94vw, 520px);
+  padding: 12px;
+  background: rgba(44, 21, 24, 0.96);
+  border: 3px solid var(--gold);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.jp-map-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.jp-map-title {
+  margin-bottom: 10px;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 0.52rem;
+  color: var(--gold);
+}
+
+.jp-map-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jp-map-item {
+  padding: 8px 10px;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  text-align: left;
+  color: #fff6f2;
+  background: #612624;
+  border: 2px solid #964943;
+  cursor: pointer;
+}
+
+.jp-map-item.is-current,
+.jp-map-item:hover {
+  background: var(--primary);
+  border-color: var(--gold);
+  color: #ffffff;
+}
+
+.jp-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ctrl-h);
+  z-index: 440;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(44, 21, 24, 0.96);
+  border-top: 3px solid var(--gold);
+}
+
+.jp-dpad,
+.jp-mid-actions,
+.jp-action-pad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-pad-btn {
+  width: 52px;
+  height: 44px;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  color: #ffffff;
+  background: #6e2824;
+  border: 3px solid var(--accent);
+  box-shadow: 0 3px 0 #1c0b0d;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.jp-pad-btn.is-active,
+.jp-pad-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+  background: var(--primary);
+}
+
+.jp-pill-btn {
+  height: 40px;
+  padding: 0 12px;
+  font-family: var(--font-pixel);
+  font-size: 0.54rem;
+  color: #fff6f2;
+  background: #4e2221;
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 0 #1c0b0d;
+  cursor: pointer;
+}
+
+.jp-pill-btn.is-active {
+  background: var(--matcha);
+  color: #ffffff;
+}
+
+.jp-jump-btn {
+  height: 46px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.58rem;
+  color: #ffffff;
+  background: linear-gradient(180deg, #e84b7a 0%, #c9382b 100%);
+  border: 3px solid var(--gold);
+  box-shadow: 0 3px 0 #1c0b0d;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.jp-jump-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* =========================================================
+   LIGHTBOX & DISMISSIBLE RPG DIALOGUE TOAST
+   ========================================================= */
+
+.jp-lightbox {
+  max-width: min(92vw, 900px);
+  max-height: 90vh;
+  padding: 10px;
+  background: #241013;
+  border: 4px solid var(--gold);
+}
+
+.jp-lightbox::backdrop {
+  background: rgba(16, 8, 12, 0.82);
+}
+
+.jp-lightbox img {
+  max-height: 78vh;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+.jp-lightbox-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--primary);
+  border: 2px solid var(--gold);
+  cursor: pointer;
+}
+
+.jp-toast {
+  position: fixed;
+  top: calc(var(--hud-h) + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 480;
+  max-width: min(92vw, 520px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #361c19;
+  background: #fff1c2;
+  border: 3px solid #361c19;
+  box-shadow: 0 4px 0 rgba(36, 15, 17, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.jp-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.jp-toast-close {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  background: var(--primary);
+  border: 2px solid #361c19;
+  cursor: pointer;
+}
+
+/* =========================================================
+   DESIGN STUDIO EDIT MODE (?edit=1) VERTICAL STACK
+   ========================================================= */
+
+body.jp-edit-mode {
+  overflow-y: auto !important;
+  background: #2b223d;
+}
+
+body.jp-edit-mode .jp-cover,
+body.jp-edit-mode .jp-hud,
+body.jp-edit-mode .jp-controls,
+body.jp-edit-mode .jp-map-drawer,
+body.jp-edit-mode .jp-game-stage,
+body.jp-edit-mode .jp-sky-canvas {
+  display: none !important;
+}
+
+body.jp-edit-mode .jp-world-viewport {
+  position: static;
+  overflow: visible;
+  height: auto;
+}
+
+body.jp-edit-mode .jp-stage-track {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 16px 80px;
+  transform: none !important;
+}
+
+body.jp-edit-mode .jp-section {
+  width: 100%;
+  height: auto;
+  flex: none;
+  padding: 0;
+}
+
+body.jp-edit-mode .jp-stage-card {
+  max-height: none;
+  overflow: visible;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 720px) {
+  :root {
+    --hud-h: 52px;
+    --ctrl-h: 62px;
+    --game-h: 122px;
+  }
+
+  .jp-hud-time {
+    display: none;
+  }
+
+  .jp-stage-card {
+    padding: 14px 14px 16px;
+  }
+
+  .jp-couple-grid,
+  .jp-event-grid,
+  .jp-story-list,
+  .jp-gift-grid,
+  .jp-rsvp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-countdown {
+    grid-template-columns: repeat(4, minmax(52px, 1fr));
+  }
+
+  .jp-pad-btn {
+    width: 46px;
+    height: 42px;
+  }
+
+  .jp-pill-btn {
+    padding: 0 9px;
+    font-size: 0.48rem;
+  }
+}

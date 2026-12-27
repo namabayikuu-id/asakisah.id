@@ -571,7 +571,7 @@ function ensureTemplateUI() {
         <input id="template-search" placeholder="Cari nama atau slug template" />
         <select id="template-category-filter">
           <option value="">Semua kategori</option>
-          <option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option>
+          <option>Game 2D</option><option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option><option>Islami</option><option>Khitanan</option><option>Ulang Tahun</option>
         </select>
         <select id="template-status-filter">
           <option value="">Semua status</option>
@@ -586,7 +586,7 @@ function ensureTemplateUI() {
           <label>Template key<input id="template-key" required placeholder="ETERNAL-BLOOM" /></label>
           <label>Nama template<input id="template-name" required placeholder="Eternal Bloom" /></label>
           <label>Slug URL<input id="template-slug" required placeholder="eternal-bloom" /></label>
-          <label>Kategori<select id="template-category"><option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option></select></label>
+          <label>Kategori<select id="template-category"><option>Game 2D</option><option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option><option>Islami</option><option>Khitanan</option><option>Ulang Tahun</option></select></label>
           <label>Harga rekomendasi dasar (IDR)<input id="template-base-price" type="number" min="0" value="150000" required /></label>
           <label>Pasangan font<input id="template-font-pair" required placeholder="Cormorant Garamond + Manrope" /></label>
           <label>Primary color<input id="template-primary" type="color" value="#40263b" /></label>

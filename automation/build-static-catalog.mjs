@@ -16,7 +16,8 @@ const ALLOWED_CATEGORIES = new Set([
   'Luxury',
   'Islami',
   'Khitanan',
-  'Ulang Tahun'
+  'Ulang Tahun',
+  'Game 2D'
 ]);
 
 function titleFromSlug(slug) {
@@ -38,6 +39,7 @@ function normalizeHexColor(value, fallback) {
 
 function inferCategory(text) {
   const hay = String(text || '').toLowerCase();
+  if (/(game-2d|game 2d|pixel-quest|voxel-craft|citampi|8-bit|16-bit)/.test(hay)) return 'Game 2D';
   if (/(khitan|sunat|aqiqah|akikah)/.test(hay)) return 'Khitanan';
   if (/(birthday|ulang tahun|sweet seventeen)/.test(hay)) return 'Ulang Tahun';
   if (/(islami|syar|maroko|arabesque|madinah|andalusia|ramadhan|hijau zamrud)/.test(hay)) return 'Islami';

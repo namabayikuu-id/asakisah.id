@@ -5,7 +5,7 @@ import { pool } from './db.js';
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const STUDIO_SCRIPT_VERSION = '20261208-01';
-const ALLOWED_CATEGORIES = new Set(['Tradisional', 'Modern', 'Floral', 'Luxury', 'Islami', 'Khitanan', 'Ulang Tahun']);
+const ALLOWED_CATEGORIES = new Set(['Tradisional', 'Modern', 'Floral', 'Luxury', 'Islami', 'Khitanan', 'Ulang Tahun', 'Game 2D']);
 const ALLOWED_BUNDLE_EXTS = new Set([
   '.html', '.css', '.js', '.json', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.woff', '.woff2', '.mp3', '.ogg'
 ]);
@@ -34,6 +34,7 @@ function normalizeHexColor(value, fallback) {
 
 function inferCategory(text) {
   const hay = String(text || '').toLowerCase();
+  if (/(game-2d|game 2d|pixel-quest|voxel-craft|citampi|8-bit|16-bit)/.test(hay)) return 'Game 2D';
   if (/(khitan|sunat|aqiqah|akikah)/.test(hay)) return 'Khitanan';
   if (/(birthday|ulang tahun|sweet seventeen)/.test(hay)) return 'Ulang Tahun';
   if (/(islami|syar|maroko|arabesque|madinah|andalusia|ramadhan|hijau zamrud)/.test(hay)) return 'Islami';
@@ -321,7 +322,7 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
   return encodeRelPath(slug, candidates[0].rel, path.join(templateDir, candidates[0].rel));
 }
 
-const SYNCABLE_CODE_FILES = ['index.html', 'styles.css', 'app.js', 'template.json'];
+const SYNCABLE_CODE_FILES = ['index.html', 'styles.css', 'app.js', 'template.json', 'editor.js'];
 
 export function seedMissingTemplatesFromDir(seedDir, targetDir) {
   const seededSlugs = [];
@@ -398,7 +399,11 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
           continue;
         }
 
-        const isGameSeedSlug = entry.name === 'modern-pixel-quest' || entry.name === 'modern-voxel-craft' || entry.name === 'modern-citampi-story';
+        const isGameSeedSlug = entry.name === 'modern-pixel-quest'
+          || entry.name === 'modern-voxel-craft'
+          || entry.name === 'modern-citampi-story'
+          || entry.name === 'game-2d-japanese-pixel'
+          || entry.name === 'game-2d-china-pixel';
         const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isGameSeedSlug);
         if (canSafeUpdate) {
           fs.copyFileSync(sf, df);
@@ -414,7 +419,10 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
       if (fs.existsSync(srcAssetsDir)) {
         fs.mkdirSync(dstAssetsDir, { recursive: true });
         const assetEntries = fs.readdirSync(srcAssetsDir, { withFileTypes: true });
-        const isUpgradedGameArt = entry.name === 'modern-voxel-craft' || entry.name === 'modern-citampi-story';
+        const isUpgradedGameArt = entry.name === 'modern-voxel-craft'
+          || entry.name === 'modern-citampi-story'
+          || entry.name === 'game-2d-japanese-pixel'
+          || entry.name === 'game-2d-china-pixel';
         for (const aEntry of assetEntries) {
           if (!aEntry.isFile() || aEntry.name.startsWith('.')) continue;
           const sf = path.join(srcAssetsDir, aEntry.name);
