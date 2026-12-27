@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#5e2c14" />
+  <meta name="description" content="Undangan pernikahan interaktif bergaya game 3D top-down pixel RPG ala Stardew Valley &amp; Guardian Tales bertema Keraton Budaya Jawa. Jelajahi bebas Pendopo Joglo, Candi Bentar, Bale Gamelan, hingga Pelaminan Agung." />
+  <title>Keraton Jawa 3D · Undangan Pernikahan Game 3D Top-Down RPG</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%235e2c14'/%3E%3Cpolygon points='8,2 14,9 2,9' fill='%23e8b642'/%3E%3Crect x='4' y='9' width='8' height='5' fill='%23c45a28'/%3E%3Crect x='7' y='11' width='2' height='3' fill='%23fff4d4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261227-01" />
+</head>
+<body class="kj-locked" data-theme-mode="keraton-jawa-3d">
+
+  <!-- Opening Cover Gate: Isometric Javanese Keraton Joglo Title Screen -->
+  <div id="kj-cover" class="kj-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Keraton Jawa 3D">
+    <div class="kj-cover-scrim" aria-hidden="true"></div>
+    <div class="kj-cover-card">
+      <div class="kj-cover-top-bar" aria-hidden="true">
+        <span>GAME 3D TOP-VIEW</span>
+        <span>KERATON JAWA</span>
+        <span>✿ RPG</span>
+      </div>
+      <div class="kj-title-sign">
+        <p class="kj-cover-kicker">KERATON JAWA 3D · PAWIWAHAN AGUNG</p>
+        <h2 class="kj-cover-names">Dimas &amp; Sekar</h2>
+        <p class="kj-cover-date">Sabtu, 14 September 2030 · Pendopo Agung, Yogyakarta</p>
+      </div>
+
+      <div class="kj-guest-box">
+        <small>SERAT ULEM · KEPADA YTH.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+
+      <p class="kj-cover-hint">Jelajahi kompleks Keraton Jawa secara bebas (<strong>4 arah</strong>) dengan <strong>D-Pad / WASD / Ketuk Peta</strong>! Kunjungi 10 pendopo budaya dari Gapura Candi Bentar hingga Pelaminan Agung!</p>
+
+      <button type="button" id="open-invitation" class="kj-btn-primary btn-open-invitation" data-open-invitation>
+        <span aria-hidden="true">▶</span> MULAI JELAJAH · BUKA UNDANGAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Javanese Carved-Wood RPG Status HUD -->
+  <header class="kj-hud" aria-label="Status Jelajah Keraton">
+    <div class="kj-hud-item">
+      <span class="kj-hud-label">LOKASI</span>
+      <strong id="hud-zone" class="kj-hud-val is-zone">GAPURA</strong>
+    </div>
+    <div class="kj-hud-item">
+      <span class="kj-hud-label">MELATI</span>
+      <strong id="hud-melati" class="kj-hud-val is-gold">✿×00</strong>
+    </div>
+    <div class="kj-hud-progress" aria-label="Progres kunjungan pendopo">
+      <span class="kj-hud-label">PENDOPO <span id="hud-visited">1</span>/10 · <span id="hud-percent">10%</span></span>
+      <div class="kj-progress-bar">
+        <div id="hud-progress-fill" class="kj-progress-fill" style="width: 10%;"></div>
+      </div>
+    </div>
+    <div class="kj-hud-actions">
+      <button type="button" id="char-toggle" class="kj-hud-btn" title="Ganti Karakter (P1 Beskap &amp; Blangkon / P2 Kebaya &amp; Paes)" aria-label="Ganti karakter">
+        <span id="char-toggle-label">P1</span>
+      </button>
+      <button type="button" id="music-toggle" class="kj-hud-btn kj-music-btn" aria-label="Putar atau jeda alunan gamelan Slendro" aria-pressed="false" title="Alunan Gamelan Jawa">
+        <span aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Playable 2.5D/3D Top-Down Keraton Jawa Village Canvas -->
+  <div id="kj-world-viewport" class="kj-world-viewport">
+    <canvas id="kj-world-canvas" class="kj-world-canvas" aria-label="Dunia 3D Top-Down Keraton Jawa"></canvas>
+
+    <!-- Live Top-Right Corner Mini-Map Radar -->
+    <div id="kj-minimap-wrap" class="kj-minimap-wrap" title="Ketuk untuk membuka daftar peta Keraton">
+      <canvas id="kj-minimap" class="kj-minimap" width="112" height="94" aria-hidden="true"></canvas>
+      <span class="kj-minimap-label">PETA KERATON</span>
+    </div>
+
+    <!-- Floating Context Prompt when near a Landmark or NPC -->
+    <button type="button" id="kj-interact-pill" class="kj-interact-pill" aria-live="polite">
+      <span class="kj-interact-dot" aria-hidden="true">!</span>
+      <span id="kj-interact-text">Ketuk BUKA untuk melihat Pendopo</span>
+    </button>
+
+    <!-- Non-Obstructive Javanese Scroll Invitation Overlay (All 10 Editable Chapters) -->
+    <div id="kj-story-overlay" class="kj-story-overlay" role="dialog" aria-modal="false" aria-label="Kartu Bab Undangan">
+      <div class="kj-story-shell">
+        <div class="kj-story-bar">
+          <span id="kj-story-step" class="kj-story-step">BAB 01 / 10</span>
+          <div class="kj-story-nav-btns">
+            <button type="button" id="kj-prev-chapter" class="kj-mini-btn" aria-label="Bab sebelumnya">◀</button>
+            <button type="button" id="kj-next-chapter" class="kj-mini-btn" aria-label="Bab berikutnya">▶</button>
+            <button type="button" id="kj-close-story" class="kj-close-btn" aria-label="Tutup kartu dan lanjut jalan">× JALAN</button>
+          </div>
+        </div>
+
+        <main id="app" class="kj-chapters-container">
+
+          <!-- BAB 1: GAPURA CANDI BENTAR (BERANDA & COUNTDOWN) -->
+          <section id="sampul" class="kj-section is-active" data-chapter="0" data-zone="Gapura Candi Bentar">
+            <div class="kj-stage-tag editable">BAB 01 · GAPURA CANDI BENTAR</div>
+            <p class="kj-eyebrow editable">Sugeng Rawuh ing Pawiwahan</p>
+            <h1 class="editable">Dimas &amp; Sekar</h1>
+            <p class="kj-lead editable">Selamat datang di halaman Keraton Budaya Jawa! Tutup kartu ini lalu gerakkan karakter secara bebas (atas, bawah, kiri, kanan, atau ketuk jalan) untuk mengunjungi 10 pendopo kisah kami.</p>
+            <p class="kj-greet">Salam hormat untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong></p>
+            <div class="kj-date-pill editable">Sabtu, 14 September 2030 · Pendopo Agung, Yogyakarta</div>
+
+            <div class="kj-countdown" data-countdown-date="2030-09-14T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+              <div class="kj-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+              <div class="kj-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+              <div class="kj-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+              <div class="kj-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+            </div>
+
+            <div class="kj-btn-row">
+              <button type="button" class="kj-btn-primary" data-resume-walk>Tutup &amp; Mulai Jelajah 3D</button>
+            </div>
+          </section>
+
+          <!-- BAB 2: TAMAN SARI (DOA & RESTU) -->
+          <section id="doa" class="kj-section" data-chapter="1" data-zone="Taman Sari & Kolam Koi">
+            <div class="kj-stage-tag editable">BAB 02 · TAMAN SARI &amp; KOLAM KOI</div>
+            <p class="kj-eyebrow editable">Pangestu &amp; Doa Suci</p>
+            <h2 class="editable">Mugi Tansah Rukun lan Rahayu</h2>
+            <blockquote class="kj-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</blockquote>
+            <p class="kj-quote-source editable">QS. Ar-Rum : 21</p>
+            <p class="kj-muted editable">Bagaikan air jernih Taman Sari yang meneduhkan, semoga bahtera rumah tangga kami senantiasa damai, penuh cinta kasih, dan diberkahi.</p>
+          </section>
+
+          <!-- BAB 3: NDALAM PENGANTIN JOGLO (PROFIL MEMPELAI) -->
+          <section id="mempelai" class="kj-section" data-chapter="2" data-zone="Ndalam Pengantin Joglo">
+            <div class="kj-stage-tag editable">BAB 03 · NDALAM PENGANTIN JOGLO</div>
+            <p class="kj-eyebrow editable">Mempelai Berbahagia</p>
+            <h2 class="editable">Raden Mas Dimas &amp; Sekar</h2>
+            <p class="kj-muted editable">Dengan memohon rahmat Tuhan Yang Maha Esa, perkenankan kami memperkenalkan kedua mempelai:</p>
+
+            <div class="kj-couple-grid">
+              <article class="kj-profile-box">
+                <div class="kj-portrait-frame image-editable">
+                  <img src="assets/groom.jpg" alt="Foto Mempelai Pria Keraton Jawa 3D" loading="lazy" decoding="async" />
+                </div>
+                <span class="kj-player-badge editable">MEMPELAI PRIA</span>
+                <h3 class="editable">Dimas Prawira Kusuma, S.Ars.</h3>
+                <p class="editable">Putra dari Bapak KRT. Hendro Kusuma &amp; Ibu Retno Wulandari</p>
+                <p class="kj-origin editable">Kraton · DI Yogyakarta</p>
+              </article>
+
+              <article class="kj-profile-box">
+                <div class="kj-portrait-frame image-editable">
+                  <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Keraton Jawa 3D" loading="lazy" decoding="async" />
+                </div>
+                <span class="kj-player-badge is-p2 editable">MEMPELAI WANITA</span>
+                <h3 class="editable">Sekar Arum Prameswari, S.Psi.</h3>
+                <p class="editable">Putri dari Bapak Bambang Suryono &amp; Ibu Sri Hartati</p>
+                <p class="kj-origin editable">Laweyan · Surakarta, Jawa Tengah</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- BAB 4: BALE GAMELAN (RANGKAIAN ACARA) -->
+          <section id="acara" class="kj-section" data-chapter="3" data-zone="Bale Gamelan">
+            <div class="kj-stage-tag editable">BAB 04 · BALE GAMELAN</div>
+            <p class="kj-eyebrow editable">Rangkaian Pawiwahan</p>
+            <h2 class="editable">Akad Nikah, Panggih &amp; Resepsi</h2>
+            <p class="kj-muted editable">Diiringi alunan gending ladrang gamelan Jawa, berikut jadwal hari bahagia kami:</p>
+
+            <div class="kj-event-grid">
+              <article class="kj-event-box">
+                <span class="kj-event-badge editable">SESI 01 · SAKRAL</span>
+                <h3 class="editable">Akad Nikah &amp; Upacara Panggih</h3>
+                <p class="kj-event-date editable">Sabtu, 14 September 2030</p>
+                <p class="kj-event-time editable">08.30 – 10.30 WIB</p>
+                <p class="kj-event-place editable">Pendopo Agung Ndalem Pujokusuman, Yogyakarta</p>
+                <a class="kj-btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Dimas+%26+Sekar&dates=20300914T013000Z/20300914T033000Z&location=Pendopo+Agung+Yogyakarta" target="_blank" rel="noopener">Simpan Kalender</a>
+              </article>
+
+              <article class="kj-event-box">
+                <span class="kj-event-badge is-alt editable">SESI 02 · PAWIWAHAN</span>
+                <h3 class="editable">Resepsi &amp; Jamuan Keraton</h3>
+                <p class="kj-event-date editable">Sabtu, 14 September 2030</p>
+                <p class="kj-event-time editable">11.00 – 14.30 WIB</p>
+                <p class="kj-event-place editable">Bangsal Utama Pendopo Agung, Yogyakarta</p>
+                <a class="kj-btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Dimas+%26+Sekar&dates=20300914T040000Z/20300914T073000Z&location=Pendopo+Agung+Yogyakarta" target="_blank" rel="noopener">Simpan Kalender</a>
+              </article>
+            </div>
+          </section>
+
+          <!-- BAB 5: ALUN-ALUN BERINGIN KEMBAR (LOKASI & PETA) -->
+          <section id="lokasi" class="kj-section" data-chapter="4" data-zone="Alun-Alun Beringin Kembar">
+            <div class="kj-stage-tag editable">BAB 05 · ALUN-ALUN BERINGIN KEMBAR</div>
+            <p class="kj-eyebrow editable">Petunjuk Arah</p>
+            <h2 class="editable">Pendopo Agung Keraton</h2>
+            <p class="kj-muted editable">Jl. Brigjen Katamso No. 45, Keparakan, Mergangsan, Kota Yogyakarta, DI Yogyakarta 55152</p>
+
+            <div class="kj-location-panel">
+              <div class="kj-location-icon" aria-hidden="true">🏛</div>
+              <div class="kj-location-info">
+                <strong class="editable">Ndalem Pendopo Agung · Yogyakarta</strong>
+                <p class="editable">Tersedia area parkir luas di sisi timur Alun-Alun. Busana disarankan: Batik Nusantara atau Kebaya/Formal.</p>
+              </div>
+            </div>
+
+            <div class="kj-btn-row">
+              <a class="kj-btn-primary" href="https://maps.google.com/?q=Keraton+Yogyakarta" target="_blank" rel="noopener">Buka Google Maps</a>
+              <button type="button" class="kj-btn-secondary" data-copy="Jl. Brigjen Katamso No. 45, Mergangsan, Yogyakarta 55152">Salin Alamat</button>
+            </div>
+          </section>
+
+          <!-- BAB 6: SANGGAR WAYANG & BATIK (KISAH CINTA) -->
+          <section id="kisah" class="kj-section" data-chapter="5" data-zone="Sanggar Wayang & Batik">
+            <div class="kj-stage-tag editable">BAB 06 · SANGGAR WAYANG &amp; BATIK</div>
+            <p class="kj-eyebrow editable">Lakon Tresna</p>
+            <h2 class="editable">Empat Babak Cerita Kami</h2>
+
+            <ol class="kj-story-list">
+              <li class="kj-story-item">
+                <span class="kj-story-year editable">2025</span>
+                <div>
+                  <h3 class="editable">Berjumpa di Pameran Batik</h3>
+                  <p class="editable">Sebuah perbincangan hangat tentang filosofi motif Parang dan Truntum di Yogyakarta menjadi awal kisah kami.</p>
+                </div>
+              </li>
+              <li class="kj-story-item">
+                <span class="kj-story-year editable">2027</span>
+                <div>
+                  <h3 class="editable">Menyusuri Solo &amp; Jogja</h3>
+                  <p class="editable">Menghabiskan akhir pekan di angkringan dan sanggar budaya, kami menyadari telah menemukan rumah pulang.</p>
+                </div>
+              </li>
+              <li class="kj-story-item">
+                <span class="kj-story-year editable">2029</span>
+                <div>
+                  <h3 class="editable">Serah-Serahan &amp; Lamaran</h3>
+                  <p class="editable">Dua keluarga besar dari Yogyakarta dan Surakarta bersatu dalam prosesi lamaran adat Jawa yang hangat.</p>
+                </div>
+              </li>
+              <li class="kj-story-item">
+                <span class="kj-story-year editable">2030</span>
+                <div>
+                  <h3 class="editable">Menuju Pendopo Pelaminan</h3>
+                  <p class="editable">Hari ini kami melangkah ke babak baru. Terima kasih telah hadir menyaksikan ikrar suci kami.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- BAB 7: GALERI KERATON (GALERI FOTO) -->
+          <section id="galeri" class="kj-section" data-chapter="6" data-zone="Galeri Keraton">
+            <div class="kj-stage-tag editable">BAB 07 · GALERI KERATON</div>
+            <p class="kj-eyebrow editable">Potret 16-Bit Adat Jawa</p>
+            <h2 class="editable">Momen Panggih &amp; Pendopo</h2>
+            <p class="kj-muted editable">Ketuk foto untuk memperbesar ilustrasi layar penuh.</p>
+
+            <div class="kj-gallery-grid">
+              <figure class="kj-gallery-item image-editable">
+                <img src="assets/gallery-1.jpg" alt="Mempelai Jawa di Pendopo Joglo dengan Wayang Gunungan" loading="lazy" decoding="async" data-lightbox />
+              </figure>
+              <figure class="kj-gallery-item image-editable">
+                <img src="assets/gallery-2.jpg" alt="Upacara Panggih dan Gamelan Jawa di Halaman Keraton" loading="lazy" decoding="async" data-lightbox />
+              </figure>
+            </div>
+          </section>
+
+          <!-- BAB 8: ANGKRINGAN & BALE KADO (TANDA KASIH) -->
+          <section id="hadiah" class="kj-section" data-chapter="7" data-zone="Angkringan & Bale Kado">
+            <div class="kj-stage-tag editable">BAB 08 · BALE TANDA KASIH</div>
+            <p class="kj-eyebrow editable">Tali Asih Digital</p>
+            <h2 class="editable">Kirim Doa &amp; Tanda Kasih</h2>
+            <p class="kj-muted editable">Kehadiran dan doa restu Anda adalah kehormatan terbesar bagi kami. Bila berkenan menyampaikan tanda kasih:</p>
+
+            <div class="kj-gift-grid">
+              <article class="kj-gift-card">
+                <span class="kj-gift-bank editable">BANK BCA</span>
+                <strong class="kj-gift-number editable" id="rek-bca">4560 7721 89</strong>
+                <p class="kj-gift-owner editable">a.n. Dimas Prawira Kusuma</p>
+                <button type="button" class="kj-btn-secondary" data-copy="4560772189">Salin Rekening</button>
+              </article>
+
+              <article class="kj-gift-card">
+                <span class="kj-gift-bank editable">BANK MANDIRI</span>
+                <strong class="kj-gift-number editable" id="rek-mandiri">1370 0194 5520</strong>
+                <p class="kj-gift-owner editable">a.n. Sekar Arum Prameswari</p>
+                <button type="button" class="kj-btn-secondary" data-copy="137001945520">Salin Rekening</button>
+              </article>
+            </div>
+
+            <div class="kj-gift-address">
+              <strong class="editable">Alamat Kirim Kado:</strong>
+              <p class="editable">Ndalem Kusuman No. 12, Kraton, Yogyakarta 55132</p>
+            </div>
+          </section>
+
+          <!-- BAB 9: PENDOPO TAMU (BUKU TAMU & RSVP) -->
+          <section id="rsvp" class="kj-section" data-chapter="8" data-zone="Pendopo Tamu & RSVP">
+            <div class="kj-stage-tag editable">BAB 09 · PENDOPO TAMU &amp; RSVP</div>
+            <p class="kj-eyebrow editable">Konfirmasi Kehadiran</p>
+            <h2 class="editable">Buku Tamu &amp; Pangestu</h2>
+
+            <div class="kj-rsvp-layout">
+              <form id="rsvp-form" class="kj-rsvp-form" novalidate>
+                <div class="kj-field">
+                  <label for="rsvp-name">Nama Tamu</label>
+                  <input id="rsvp-name" name="guest_name" type="text" required placeholder="Nama Anda atau keluarga" />
+                </div>
+
+                <div class="kj-field-row">
+                  <div class="kj-field">
+                    <label for="rsvp-attendance">Kehadiran</label>
+                    <select id="rsvp-attendance" name="attendance">
+                      <option value="hadir">InsyaAllah Hadir</option>
+                      <option value="ragu">Masih Menyesuaikan</option>
+                      <option value="tidak_hadir">Berhalangan Hadir</option>
+                    </select>
+                  </div>
+                  <div class="kj-field">
+                    <label for="rsvp-count">Jumlah Tamu</label>
+                    <input id="rsvp-count" name="guest_count" type="number" min="1" max="10" value="2" />
+                  </div>
+                </div>
+
+                <div class="kj-field">
+                  <label for="rsvp-message">Doa &amp; Ucapan</label>
+                  <textarea id="rsvp-message" name="message" rows="3" required placeholder="Tulis doa pangestu untuk Dimas &amp; Sekar..."></textarea>
+                </div>
+
+                <button type="submit" class="kj-btn-primary">Kirim Pangestu</button>
+              </form>
+
+              <div class="kj-wishes-panel">
+                <div class="kj-rsvp-summary" id="rsvp-summary">
+                  <span>Hadir: <strong data-summary="attending">0</strong></span>
+                  <span>Ragu: <strong data-summary="maybe">0</strong></span>
+                  <span>Absen: <strong data-summary="declined">0</strong></span>
+                </div>
+                <div id="rsvp-list" class="kj-wishes-list" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BAB 10: PENDOPO AGUNG PELAMINAN (PENUTUP & FINALE) -->
+          <section id="penutup" class="kj-section" data-chapter="9" data-zone="Pendopo Agung Pelaminan">
+            <div class="kj-stage-tag editable">BAB 10 · PENDOPO AGUNG PELAMINAN</div>
+            <p class="kj-eyebrow editable">Matur Nuwun Sanget</p>
+            <h2 class="editable">Sampai Jumpa di Pendopo Agung!</h2>
+            <p class="kj-lead editable">Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami sekeluarga menghaturkan terima kasih yang sebesar-besarnya.</p>
+            <p class="kj-finale-names editable">Dimas &amp; Sekar</p>
+            <p class="kj-muted editable">Keluarga Besar KRT. Hendro Kusuma &amp; Bapak Bambang Suryono</p>
+
+            <div class="kj-finale-stats">
+              <div><span>PENDOPO</span><strong id="final-visited">10/10</strong></div>
+              <div><span>MELATI</span><strong id="final-melati">00</strong></div>
+            </div>
+
+            <div class="kj-btn-row">
+              <button type="button" id="replay-quest" class="kj-btn-primary">Kembali ke Gapura Utama</button>
+              <button type="button" class="kj-btn-secondary" data-resume-walk>Jelajah Bebas</button>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keraton Map Quick-Travel Drawer (non-<nav> to prevent studio overlay collision) -->
+  <div id="kj-nav" class="kj-map-drawer" role="navigation" aria-label="Peta 10 Pendopo Keraton Jawa">
+    <div class="kj-map-title">PETA KERATON JAWA · JALAN KE PENDOPO</div>
+    <div class="kj-map-links">
+      <button type="button" class="kj-map-item" data-chapter="0">01 Gapura Candi Bentar</button>
+      <button type="button" class="kj-map-item" data-chapter="1">02 Taman Sari (Doa)</button>
+      <button type="button" class="kj-map-item" data-chapter="2">03 Ndalam Mempelai</button>
+      <button type="button" class="kj-map-item" data-chapter="3">04 Bale Gamelan (Acara)</button>
+      <button type="button" class="kj-map-item" data-chapter="4">05 Beringin Kembar (Lokasi)</button>
+      <button type="button" class="kj-map-item" data-chapter="5">06 Sanggar Wayang (Kisah)</button>
+      <button type="button" class="kj-map-item" data-chapter="6">07 Galeri Keraton</button>
+      <button type="button" class="kj-map-item" data-chapter="7">08 Bale Angkringan (Kado)</button>
+      <button type="button" class="kj-map-item" data-chapter="8">09 Pendopo Tamu (RSVP)</button>
+      <button type="button" class="kj-map-item" data-chapter="9">10 Pendopo Pelaminan</button>
+    </div>
+  </div>
+
+  <!-- Bottom 4-Way Top-Down RPG Controls (Bulletproof No-Select Mobile Hold!) -->
+  <div id="kj-controls" class="kj-controls" aria-label="Kontrol 4 Arah Keraton 3D">
+    <div class="kj-dpad-cross" aria-label="Arah gerak 4 penjuru">
+      <button type="button" id="ctrl-up" class="kj-pad-btn is-up" aria-label="Jalan ke utara">▲</button>
+      <button type="button" id="ctrl-left" class="kj-pad-btn is-left" aria-label="Jalan ke barat">◀</button>
+      <button type="button" id="ctrl-down" class="kj-pad-btn is-down" aria-label="Jalan ke selatan">▼</button>
+      <button type="button" id="ctrl-right" class="kj-pad-btn is-right" aria-label="Jalan ke timur">▶</button>
+    </div>
+
+    <div class="kj-mid-actions">
+      <button type="button" id="ctrl-auto" class="kj-pill-btn" aria-pressed="false" title="Tur otomatis mengunjungi seluruh 10 pendopo">
+        AUTO ▶
+      </button>
+      <button type="button" id="ctrl-map" class="kj-pill-btn" aria-expanded="false" aria-controls="kj-nav" title="Buka peta 10 pendopo Keraton">
+        PETA
+      </button>
+    </div>
+
+    <div class="kj-action-pad">
+      <button type="button" id="ctrl-action" class="kj-action-btn" aria-label="Sapa warga atau buka pendopo">
+        ✿<span>BUKA</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="kj-lightbox" class="kj-lightbox">
+    <button type="button" id="kj-lightbox-close" class="kj-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="kj-lightbox-img" alt="Pratinjau foto Keraton Jawa 3D" />
+  </dialog>
+
+  <!-- Bottom RPG Dialogue Toast with X Close Button (Never Obstructs Cards!) -->
+  <div id="kj-toast" class="kj-toast" role="status" aria-live="polite">
+    <span id="kj-toast-text" class="kj-toast-text"></span>
+    <button type="button" id="kj-toast-close" class="kj-toast-close" aria-label="Tutup dialog">×</button>
+  </div>
+
+  <script src="app.js?v=20261227-01"></script>
+  <script src="editor.js?v=20261227-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>
