@@ -372,7 +372,7 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
         continue;
       }
 
-      // Safely update unmodified code files without ever touching assets/ or user uploads
+      // Safely update unmodified code files without ever touching user uploads
       for (const codeFile of SYNCABLE_CODE_FILES) {
         const sf = path.join(srcPath, codeFile);
         const df = path.join(dstPath, codeFile);
@@ -398,12 +398,52 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
           continue;
         }
 
-        const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && entry.name === 'modern-pixel-quest');
+        const isGameSeedSlug = entry.name === 'modern-pixel-quest' || entry.name === 'modern-voxel-craft' || entry.name === 'modern-citampi-story';
+        const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isGameSeedSlug);
         if (canSafeUpdate) {
           fs.copyFileSync(sf, df);
           manifest[relKey] = srcHash;
           manifestDirty = true;
           seededFiles.push(relKey);
+        }
+      }
+
+      // Safely sync newly added or hash-tracked assets (e.g., world-bg.jpg & upgraded game artwork)
+      const srcAssetsDir = path.join(srcPath, 'assets');
+      const dstAssetsDir = path.join(dstPath, 'assets');
+      if (fs.existsSync(srcAssetsDir)) {
+        fs.mkdirSync(dstAssetsDir, { recursive: true });
+        const assetEntries = fs.readdirSync(srcAssetsDir, { withFileTypes: true });
+        const isUpgradedGameArt = entry.name === 'modern-voxel-craft' || entry.name === 'modern-citampi-story';
+        for (const aEntry of assetEntries) {
+          if (!aEntry.isFile() || aEntry.name.startsWith('.')) continue;
+          const sf = path.join(srcAssetsDir, aEntry.name);
+          const df = path.join(dstAssetsDir, aEntry.name);
+          const relKey = `${entry.name}/assets/${aEntry.name}`;
+          const srcHash = sha256File(sf);
+          if (!fs.existsSync(df)) {
+            fs.copyFileSync(sf, df);
+            manifest[relKey] = srcHash;
+            manifestDirty = true;
+            seededFiles.push(relKey);
+            continue;
+          }
+          const dstHash = sha256File(df);
+          const prevHash = manifest[relKey];
+          if (dstHash === srcHash) {
+            if (prevHash !== srcHash) {
+              manifest[relKey] = srcHash;
+              manifestDirty = true;
+            }
+            continue;
+          }
+          const canSafeAssetUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isUpgradedGameArt);
+          if (canSafeAssetUpdate) {
+            fs.copyFileSync(sf, df);
+            manifest[relKey] = srcHash;
+            manifestDirty = true;
+            seededFiles.push(relKey);
+          }
         }
       }
     } else if (entry.isFile()) {
