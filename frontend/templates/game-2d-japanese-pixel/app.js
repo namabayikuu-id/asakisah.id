@@ -589,7 +589,7 @@
     }
   }
 
-  // Controls
+  // Controls (bulletproof mobile long-press without text selection or context menu)
   function bindHoldButton(btn, key) {
     if (!btn) return;
     const start = (e) => {
@@ -599,15 +599,24 @@
       game.targetWorldX = null;
       game.input[key] = true;
       btn.classList.add('is-active');
+      if (e.pointerId !== undefined && typeof btn.setPointerCapture === 'function') {
+        try { btn.setPointerCapture(e.pointerId); } catch {}
+      }
     };
-    const end = () => {
+    const end = (e) => {
       game.input[key] = false;
       btn.classList.remove('is-active');
+      if (e?.pointerId !== undefined && typeof btn.releasePointerCapture === 'function') {
+        try { btn.releasePointerCapture(e.pointerId); } catch {}
+      }
     };
     btn.addEventListener('pointerdown', start);
     btn.addEventListener('pointerup', end);
-    btn.addEventListener('pointerleave', end);
     btn.addEventListener('pointercancel', end);
+    btn.addEventListener('lostpointercapture', end);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('selectstart', (e) => e.preventDefault());
+    btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   }
   bindHoldButton(ctrlLeft, 'left');
   bindHoldButton(ctrlRight, 'right');
@@ -616,6 +625,9 @@
     e.preventDefault();
     triggerJumpOrTalk();
   });
+  ctrlJump?.addEventListener('contextmenu', (e) => e.preventDefault());
+  ctrlJump?.addEventListener('selectstart', (e) => e.preventDefault());
+  ctrlJump?.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   ctrlAuto?.addEventListener('click', () => {
     if (!game.started) return;
     setAutoWalk(!game.autoWalk);
@@ -1094,7 +1106,7 @@
       const scrollX = game.player.worldX * 0.34;
       const startTile = Math.floor(scrollX / tileW) - 1;
       const count = Math.ceil(w / tileW) + 3;
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = true;
       for (let i = 0; i < count; i += 1) {
         const idx = startTile + i;
         const dx = Math.round(idx * tileW - scrollX);

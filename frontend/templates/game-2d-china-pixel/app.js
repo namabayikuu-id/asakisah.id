@@ -586,7 +586,7 @@
     }
   }
 
-  // Controls
+  // Controls (bulletproof mobile long-press without text selection or context menu)
   function bindHoldButton(btn, key) {
     if (!btn) return;
     const start = (e) => {
@@ -596,15 +596,24 @@
       game.targetWorldX = null;
       game.input[key] = true;
       btn.classList.add('is-active');
+      if (e.pointerId !== undefined && typeof btn.setPointerCapture === 'function') {
+        try { btn.setPointerCapture(e.pointerId); } catch {}
+      }
     };
-    const end = () => {
+    const end = (e) => {
       game.input[key] = false;
       btn.classList.remove('is-active');
+      if (e?.pointerId !== undefined && typeof btn.releasePointerCapture === 'function') {
+        try { btn.releasePointerCapture(e.pointerId); } catch {}
+      }
     };
     btn.addEventListener('pointerdown', start);
     btn.addEventListener('pointerup', end);
-    btn.addEventListener('pointerleave', end);
     btn.addEventListener('pointercancel', end);
+    btn.addEventListener('lostpointercapture', end);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('selectstart', (e) => e.preventDefault());
+    btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   }
   bindHoldButton(ctrlLeft, 'left');
   bindHoldButton(ctrlRight, 'right');
@@ -613,6 +622,9 @@
     e.preventDefault();
     triggerJumpOrTalk();
   });
+  ctrlJump?.addEventListener('contextmenu', (e) => e.preventDefault());
+  ctrlJump?.addEventListener('selectstart', (e) => e.preventDefault());
+  ctrlJump?.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   ctrlAuto?.addEventListener('click', () => {
     if (!game.started) return;
     setAutoWalk(!game.autoWalk);
@@ -750,7 +762,7 @@
   const palaceBgImg = new Image();
   let palaceBgReady = false;
   palaceBgImg.onload = () => { palaceBgReady = true; };
-  palaceBgImg.src = 'assets/world-bg.jpg?v=20261227-02';
+  palaceBgImg.src = 'assets/world-bg.jpg?v=20261227-03';
 
   function drawHanfuCharacter(ctx, cx, bottomY, isBride, swing, facing) {
     ctx.save();
@@ -1077,16 +1089,16 @@
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    // Radiant Imperial Twilight-to-Lantern Sky Backdrop (fills above panorama cleanly on tall phones!)
+    // Bright Sunlit Morning to Lantern Night Sky Backdrop
     const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
     if (progress <= 0.4) {
-      skyGrad.addColorStop(0, '#7888b0');
-      skyGrad.addColorStop(0.55, '#c48f82');
-      skyGrad.addColorStop(1, '#a66253');
+      skyGrad.addColorStop(0, '#8cc8de');
+      skyGrad.addColorStop(0.55, '#f6e4cc');
+      skyGrad.addColorStop(1, '#ecd0b0');
     } else if (progress <= 0.72) {
-      skyGrad.addColorStop(0, '#6e3456');
-      skyGrad.addColorStop(0.55, '#bd5946');
-      skyGrad.addColorStop(1, '#8c332d');
+      skyGrad.addColorStop(0, '#78446b');
+      skyGrad.addColorStop(0.55, '#d97654');
+      skyGrad.addColorStop(1, '#b5563e');
     } else {
       skyGrad.addColorStop(0, '#1e1438');
       skyGrad.addColorStop(0.55, '#471d36');
@@ -1095,7 +1107,7 @@
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // 1. Radiant HD-2D 16-bit Imperial Palace & Jiangnan Moon Gate Panorama — full-height edge-to-edge!
+    // 1. Crisp 16-bit Imperial Palace & Jiangnan Moon Gate Panorama — full-height edge-to-edge!
     if (palaceBgReady && palaceBgImg.naturalWidth > 0) {
       const scale = Math.max(h / palaceBgImg.naturalHeight, 0.9);
       const tileW = Math.ceil(palaceBgImg.naturalWidth * scale);
@@ -1104,7 +1116,7 @@
       const scrollX = game.player.worldX * 0.34;
       const startTile = Math.floor(scrollX / tileW) - 1;
       const count = Math.ceil(w / tileW) + 3;
-      ctx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = true;
       for (let i = 0; i < count; i += 1) {
         const idx = startTile + i;
         const dx = Math.round(idx * tileW - scrollX);
