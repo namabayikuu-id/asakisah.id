@@ -21,6 +21,7 @@
   const finalScoreEl = document.getElementById('final-score');
   const finalGoldEl = document.getElementById('final-gold');
 
+  const cardToggleBtn = document.getElementById('card-toggle');
   const charToggleBtn = document.getElementById('char-toggle');
   const charToggleLabel = document.getElementById('char-toggle-label');
   const musicBtn = document.getElementById('music-toggle');
@@ -494,19 +495,22 @@
   }
 
   function updateStageSizing() {
+    const prevProgress = worldMaxX > 0 ? game.player.worldX / worldMaxX : 0;
     viewW = window.innerWidth;
     stageStride = viewW;
     worldMaxX = Math.max(1, (stageCount - 1) * stageStride);
-    game.player.worldX = Math.max(0, Math.min(worldMaxX, game.player.worldX));
+    sections.forEach((sec) => { sec.style.width = `${stageStride}px`; });
+    game.player.worldX = Math.max(0, Math.min(worldMaxX, prevProgress * worldMaxX));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (skyCanvas && viewportEl) {
-      skyCanvas.width = Math.round(viewportEl.clientWidth * dpr);
-      skyCanvas.height = Math.round(viewportEl.clientHeight * dpr);
+      const rect = viewportEl.getBoundingClientRect();
+      skyCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      skyCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     }
     if (gameCanvas) {
-      const parent = gameCanvas.parentElement;
-      gameCanvas.width = Math.round((parent?.clientWidth || viewW) * dpr);
-      gameCanvas.height = Math.round((parent?.clientHeight || 136) * dpr);
+      const rect = gameCanvas.getBoundingClientRect();
+      gameCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      gameCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     }
   }
 
@@ -619,6 +623,12 @@
       const idx = Number(btn.getAttribute('data-stage') || 0);
       jumpToStage(idx);
     });
+  });
+
+  cardToggleBtn?.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('cn-hide-card');
+    cardToggleBtn.setAttribute('aria-pressed', String(hidden));
+    showToast(hidden ? 'Mode Pemandangan Istana Penuh Aktif (ketuk 👁 untuk tampilkan kartu)' : 'Kartu Undangan Ditampilkan');
   });
 
   charToggleBtn?.addEventListener('click', () => {
@@ -740,7 +750,7 @@
   const palaceBgImg = new Image();
   let palaceBgReady = false;
   palaceBgImg.onload = () => { palaceBgReady = true; };
-  palaceBgImg.src = 'assets/world-bg.jpg?v=20261227-01';
+  palaceBgImg.src = 'assets/world-bg.jpg?v=20261227-02';
 
   function drawHanfuCharacter(ctx, cx, bottomY, isBride, swing, facing) {
     ctx.save();
@@ -957,6 +967,105 @@
     ctx.fillText(npc.talked ? '囍' : '!', sx + 1, by + 13);
   }
 
+  function drawPlumWillowTree(ctx, sx, groundY, isWillow, swayPhase) {
+    const sway = Math.round(Math.sin(game.time * 1.8 + swayPhase) * 2);
+    ctx.fillStyle = '#331514';
+    ctx.fillRect(sx - 8, groundY - 94, 16, 94);
+    ctx.fillStyle = '#5e2c24';
+    ctx.fillRect(sx - 5, groundY - 92, 10, 92);
+    ctx.fillStyle = '#7d4034';
+    ctx.fillRect(sx - 3, groundY - 90, 3, 88);
+
+    if (isWillow) {
+      // Graceful Jiangnan Weeping Willow with swaying green curtains!
+      const puffs = [
+        [sx - 38 + sway, groundY - 122, 34, 24],
+        [sx + 6 + sway, groundY - 120, 36, 24],
+        [sx - 20 + sway, groundY - 140, 44, 24]
+      ];
+      puffs.forEach(([px, py, pw, ph]) => {
+        ctx.fillStyle = '#1d5438';
+        ctx.fillRect(px, py + 4, pw, ph);
+        ctx.fillStyle = '#2e7d4f';
+        ctx.fillRect(px + 2, py + 2, pw - 4, ph - 4);
+        ctx.fillStyle = '#5fb36a';
+        ctx.fillRect(px + 5, py, pw - 10, Math.max(6, ph - 10));
+      });
+      for (let dx = -34; dx <= 34; dx += 11) {
+        const len = 34 + ((Math.abs(dx) * 3) % 18);
+        ctx.fillStyle = '#3c8f58';
+        ctx.fillRect(sx + dx + sway, groundY - 102, 3, len);
+        ctx.fillStyle = '#7cd179';
+        ctx.fillRect(sx + dx + sway + 1, groundY - 96, 2, len - 10);
+      }
+    } else {
+      // Blooming Crimson & Pink Chinese Plum Blossom Tree (Meihua)!
+      ctx.fillStyle = '#47211d';
+      ctx.fillRect(sx - 28, groundY - 100, 24, 7);
+      ctx.fillRect(sx + 6, groundY - 96, 26, 7);
+      const puffs = [
+        [sx - 38 + sway, groundY - 122, 34, 24],
+        [sx + 8 + sway, groundY - 120, 36, 24],
+        [sx - 20 + sway, groundY - 142, 46, 26],
+        [sx - 46 + sway, groundY - 106, 22, 18],
+        [sx + 26 + sway, groundY - 104, 24, 18]
+      ];
+      puffs.forEach(([px, py, pw, ph]) => {
+        ctx.fillStyle = '#991b3b';
+        ctx.fillRect(px, py + 4, pw, ph);
+        ctx.fillStyle = '#e03e6b';
+        ctx.fillRect(px + 2, py + 2, pw - 4, ph - 4);
+        ctx.fillStyle = '#ff99ba';
+        ctx.fillRect(px + 5, py, pw - 10, Math.max(6, ph - 10));
+        ctx.fillStyle = '#ffe6ef';
+        ctx.fillRect(px + 9, py + 2, Math.max(6, pw - 20), 4);
+      });
+    }
+  }
+
+  function drawMidPaifang(ctx, sx, groundY) {
+    // Walk-through Carved Crimson & Gold Imperial Courtyard Arch!
+    ctx.fillStyle = '#dfd5c8';
+    ctx.fillRect(sx - 48, groundY - 14, 14, 14);
+    ctx.fillRect(sx + 34, groundY - 14, 14, 14);
+    ctx.fillStyle = '#99141b';
+    ctx.fillRect(sx - 46, groundY - 118, 10, 104);
+    ctx.fillRect(sx + 36, groundY - 118, 10, 104);
+    ctx.fillStyle = '#d92b33';
+    ctx.fillRect(sx - 44, groundY - 116, 3, 100);
+    ctx.fillRect(sx + 38, groundY - 116, 3, 100);
+    // Carved golden frieze beam
+    ctx.fillStyle = '#a8161d';
+    ctx.fillRect(sx - 56, groundY - 124, 112, 14);
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(sx - 54, groundY - 122, 108, 2);
+    ctx.fillRect(sx - 54, groundY - 112, 108, 2);
+    // Upturned Golden Imperial Pagoda Roof Eaves!
+    ctx.fillStyle = '#2c0b0e';
+    ctx.fillRect(sx - 64, groundY - 134, 128, 12);
+    ctx.fillStyle = '#e8b331';
+    ctx.fillRect(sx - 62, groundY - 132, 124, 8);
+    ctx.fillStyle = '#ffe27a';
+    ctx.fillRect(sx - 68, groundY - 137, 12, 6);
+    ctx.fillRect(sx + 56, groundY - 137, 12, 6);
+    // Swaying glowing Red Silk Lanterns under arch eaves!
+    const sway = Math.round(Math.sin(game.time * 2.3 + sx * 0.02) * 1.5);
+    [-26, 26].forEach((ox) => {
+      ctx.fillStyle = 'rgba(255, 168, 72, 0.25)';
+      ctx.fillRect(sx + ox - 12 + sway, groundY - 110, 24, 24);
+      ctx.fillStyle = '#e02828';
+      ctx.fillRect(sx + ox - 7 + sway, groundY - 108, 14, 13);
+      ctx.fillStyle = '#ffae42';
+      ctx.fillRect(sx + ox - 4 + sway, groundY - 106, 8, 9);
+      ctx.fillStyle = '#fff3b8';
+      ctx.fillRect(sx + ox - 2 + sway, groundY - 104, 4, 5);
+      ctx.fillStyle = '#f5c542';
+      ctx.fillRect(sx + ox - 5 + sway, groundY - 110, 10, 2);
+      ctx.fillRect(sx + ox - 5 + sway, groundY - 95, 10, 2);
+      ctx.fillRect(sx + ox - 1 + sway, groundY - 93, 2, 7);
+    });
+  }
+
   function drawSkyScene(progress) {
     if (!skyCanvas) return;
     const ctx = skyCanvas.getContext('2d');
@@ -968,11 +1077,30 @@
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    // 1. Authentic 16-bit Chinese Imperial Palace & Jiangnan Lantern Panorama (seamlessly mirrored-tiled!)
+    // Radiant Imperial Twilight-to-Lantern Sky Backdrop (fills above panorama cleanly on tall phones!)
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+    if (progress <= 0.4) {
+      skyGrad.addColorStop(0, '#7888b0');
+      skyGrad.addColorStop(0.55, '#c48f82');
+      skyGrad.addColorStop(1, '#a66253');
+    } else if (progress <= 0.72) {
+      skyGrad.addColorStop(0, '#6e3456');
+      skyGrad.addColorStop(0.55, '#bd5946');
+      skyGrad.addColorStop(1, '#8c332d');
+    } else {
+      skyGrad.addColorStop(0, '#1e1438');
+      skyGrad.addColorStop(0.55, '#471d36');
+      skyGrad.addColorStop(1, '#36121c');
+    }
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 1. Radiant HD-2D 16-bit Imperial Palace & Jiangnan Moon Gate Panorama — full-height edge-to-edge!
     if (palaceBgReady && palaceBgImg.naturalWidth > 0) {
-      const scale = Math.max(h / palaceBgImg.naturalHeight, 1);
+      const scale = Math.max(h / palaceBgImg.naturalHeight, 0.9);
       const tileW = Math.ceil(palaceBgImg.naturalWidth * scale);
       const tileH = Math.ceil(palaceBgImg.naturalHeight * scale);
+      const drawY = Math.round(h - tileH);
       const scrollX = game.player.worldX * 0.34;
       const startTile = Math.floor(scrollX / tileW) - 1;
       const count = Math.ceil(w / tileW) + 3;
@@ -982,45 +1110,39 @@
         const dx = Math.round(idx * tileW - scrollX);
         ctx.save();
         if (Math.abs(idx) % 2 === 1) {
-          ctx.translate(dx + tileW, 0);
+          ctx.translate(dx + tileW, drawY);
           ctx.scale(-1, 1);
           ctx.drawImage(palaceBgImg, 0, 0, tileW, tileH);
         } else {
-          ctx.drawImage(palaceBgImg, dx, 0, tileW, tileH);
+          ctx.drawImage(palaceBgImg, dx, drawY, tileW, tileH);
         }
         ctx.restore();
       }
 
-      // Imperial Time-of-Day Grading: Warm Golden Morning -> Crimson Dusk -> Glowing Lantern Night
-      if (progress <= 0.35) {
-        const dawnGrad = ctx.createLinearGradient(0, 0, 0, h);
-        dawnGrad.addColorStop(0, 'rgba(245, 197, 66, 0.14)');
-        dawnGrad.addColorStop(1, 'rgba(168, 22, 29, 0.08)');
-        ctx.fillStyle = dawnGrad;
-        ctx.fillRect(0, 0, w, h);
-      } else if (progress <= 0.7) {
-        const t = (progress - 0.35) / 0.35;
+      if (drawY > 4) {
+        const feather = ctx.createLinearGradient(0, drawY, 0, drawY + 44);
+        feather.addColorStop(0, progress > 0.72 ? 'rgba(30, 20, 56, 0.85)' : 'rgba(120, 136, 176, 0.78)');
+        feather.addColorStop(1, 'rgba(120, 136, 176, 0)');
+        ctx.fillStyle = feather;
+        ctx.fillRect(0, drawY, w, 44);
+      }
+
+      // Gentle Luminous Grading (ZERO dark mud so golden carvings, red lanterns & moon gate always pop!)
+      if (progress > 0.4 && progress <= 0.72) {
+        const t = (progress - 0.4) / 0.32;
         const duskGrad = ctx.createLinearGradient(0, 0, 0, h);
-        duskGrad.addColorStop(0, `rgba(140, 22, 34, ${(t * 0.28).toFixed(3)})`);
-        duskGrad.addColorStop(0.6, `rgba(214, 92, 38, ${(t * 0.24).toFixed(3)})`);
-        duskGrad.addColorStop(1, `rgba(44, 11, 14, ${(t * 0.22).toFixed(3)})`);
+        duskGrad.addColorStop(0, `rgba(176, 48, 36, ${(t * 0.16).toFixed(3)})`);
+        duskGrad.addColorStop(1, `rgba(245, 165, 58, ${(t * 0.1).toFixed(3)})`);
         ctx.fillStyle = duskGrad;
         ctx.fillRect(0, 0, w, h);
-      } else {
-        const t = Math.min(1, (progress - 0.7) / 0.22);
+      } else if (progress > 0.72) {
+        const t = Math.min(1, (progress - 0.72) / 0.22);
         const nightGrad = ctx.createLinearGradient(0, 0, 0, h);
-        nightGrad.addColorStop(0, `rgba(16, 8, 28, ${(0.34 + t * 0.38).toFixed(3)})`);
-        nightGrad.addColorStop(0.6, `rgba(42, 10, 18, ${(0.24 + t * 0.3).toFixed(3)})`);
-        nightGrad.addColorStop(1, `rgba(22, 6, 10, ${(0.22 + t * 0.28).toFixed(3)})`);
+        nightGrad.addColorStop(0, `rgba(22, 12, 46, ${(0.18 + t * 0.16).toFixed(3)})`);
+        nightGrad.addColorStop(1, `rgba(38, 10, 20, ${(0.12 + t * 0.12).toFixed(3)})`);
         ctx.fillStyle = nightGrad;
         ctx.fillRect(0, 0, w, h);
       }
-    } else {
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#3a1016');
-      grad.addColorStop(1, '#7d1b20');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
     }
 
     ctx.imageSmoothingEnabled = false;
@@ -1046,7 +1168,7 @@
       ctx.fillStyle = `rgba(255, 244, 198, ${alpha.toFixed(2)})`;
       for (let i = 0; i < 30; i += 1) {
         const sx = ((i * 149 - game.player.worldX * 0.04) % (w + 40) + (w + 40)) % (w + 40) - 20;
-        const sy = 14 + ((i * 59) % Math.max(70, Math.floor(h * 0.4)));
+        const sy = 14 + ((i * 59) % Math.max(70, Math.floor(h * 0.36)));
         ctx.fillRect(Math.round(sx), Math.round(sy), 3, 3);
       }
     }
@@ -1072,15 +1194,48 @@
     const groundY = h - 38;
     const playerScreenX = getPlayerScreenX();
     const camX = game.player.worldX - playerScreenX;
-    const isNight = progress > 0.68;
+    const isNight = progress > 0.7;
 
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
     ctx.imageSmoothingEnabled = false;
 
+    // 0. Lush Foreground Plum Blossom Trees, Weeping Willows & Walk-Through Crimson Paifang Arches!
+    const landmarkSpacing = 310;
+    const firstLandmark = Math.floor((camX - 120) / landmarkSpacing);
+    const lastLandmark = Math.ceil((camX + w + 120) / landmarkSpacing);
+    for (let idx = firstLandmark; idx <= lastLandmark; idx += 1) {
+      const lx = Math.round(idx * landmarkSpacing - camX);
+      const mod = ((idx % 3) + 3) % 3;
+      if (mod === 0) {
+        drawPlumWillowTree(ctx, lx, groundY, false, idx * 1.1);
+      } else if (mod === 1) {
+        drawMidPaifang(ctx, lx, groundY);
+      } else {
+        drawPlumWillowTree(ctx, lx, groundY, true, idx * 1.3);
+      }
+    }
+
+    // Carved Crimson & Gold Imperial Palace Balustrade Railing behind walkway
+    ctx.fillStyle = isNight ? '#7a161c' : '#a8161d';
+    ctx.fillRect(0, groundY - 22, w, 4);
+    ctx.fillStyle = '#f5c542';
+    ctx.fillRect(0, groundY - 23, w, 2);
+    ctx.fillStyle = isNight ? '#5c1015' : '#851218';
+    ctx.fillRect(0, groundY - 11, w, 3);
+    const railStep = 40;
+    const railStart = Math.floor(camX / railStep) - 1;
+    for (let i = 0; i < Math.ceil(w / railStep) + 3; i += 1) {
+      const rx = Math.round((railStart + i) * railStep - camX);
+      ctx.fillStyle = '#dfd5c8';
+      ctx.fillRect(rx, groundY - 26, 6, 26);
+      ctx.fillStyle = '#f5c542';
+      ctx.fillRect(rx - 1, groundY - 29, 8, 4);
+    }
+
     // 1. Imperial Stone Courtyard Tiles + Crimson & Gold Lacquer Trim + Swaying Silk Lantern Posts
-    ctx.fillStyle = isNight ? '#4f464d' : '#a89c94';
+    ctx.fillStyle = isNight ? '#594e56' : '#b8aca2';
     ctx.fillRect(0, groundY, w, 20);
     ctx.fillStyle = '#f5c542';
     ctx.fillRect(0, groundY, w, 2);
@@ -1096,7 +1251,6 @@
       const sx = Math.round(tIdx * tileW - camX);
       ctx.fillStyle = isNight ? '#382f36' : '#7d726b';
       ctx.fillRect(sx, groundY + 2, 2, 16);
-      // Crimson Lacquer Lantern Post with Glowing Red Silk Lantern & Gold Tassel!
       if (Math.abs(tIdx) % 8 === 4) {
         ctx.fillStyle = '#2c0b0e';
         ctx.fillRect(sx + 8, groundY - 68, 6, 68);
@@ -1105,7 +1259,6 @@
         ctx.fillStyle = '#f5c542';
         ctx.fillRect(sx + 7, groundY - 68, 18, 4);
         const sway = Math.round(Math.sin(game.time * 2.4 + tIdx) * 1.5);
-        // Round Red Silk Lantern
         ctx.fillStyle = 'rgba(255, 118, 52, 0.25)';
         ctx.fillRect(sx + 13 + sway, groundY - 62, 24, 22);
         ctx.fillStyle = '#d92626';
@@ -1114,7 +1267,6 @@
         ctx.fillRect(sx + 20 + sway, groundY - 58, 10, 10);
         ctx.fillStyle = '#fff0a8';
         ctx.fillRect(sx + 23 + sway, groundY - 56, 4, 6);
-        // Gold cap & swaying tassel
         ctx.fillStyle = '#f5c542';
         ctx.fillRect(sx + 20 + sway, groundY - 62, 10, 2);
         ctx.fillRect(sx + 20 + sway, groundY - 46, 10, 2);

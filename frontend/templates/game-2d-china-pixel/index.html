@@ -10,10 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261227-01" />
+  <link rel="stylesheet" href="styles.css?v=20261227-02" />
 </head>
 <body class="cn-locked" data-theme-mode="china-pixel">
-  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
 
   <!-- Opening Cover Gate: 16-Bit Imperial Palace & Lantern Title Screen -->
   <div id="cn-cover" class="cn-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Imperial Hanfu Pixel">
@@ -64,6 +63,9 @@
       </div>
     </div>
     <div class="cn-hud-actions">
+      <button type="button" id="card-toggle" class="cn-hud-btn" title="Sembunyikan atau tampilkan kartu undangan untuk melihat pemandangan istana penuh" aria-label="Tampilkan atau sembunyikan kartu" aria-pressed="false">
+        <span aria-hidden="true">👁</span>
+      </button>
       <button type="button" id="char-toggle" class="cn-hud-btn" title="Ganti Karakter (P1 Hanfu Pria / P2 Xiuhefu Wanita)" aria-label="Ganti karakter">
         <span id="char-toggle-label">P1</span>
       </button>
@@ -432,7 +434,7 @@
     <button type="button" id="cn-toast-close" class="cn-toast-close" aria-label="Tutup dialog">×</button>
   </div>
 
-  <script src="app.js?v=20261227-01"></script>
+  <script src="app.js?v=20261227-02"></script>
   <script src="editor.js?v=20261227-01"></script>
   <script src="../workspace-assets.js?v=20261202-01"></script>
 </body>
