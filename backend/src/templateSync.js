@@ -5,7 +5,7 @@ import { pool } from './db.js';
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const STUDIO_SCRIPT_VERSION = '20261208-01';
-const ALLOWED_CATEGORIES = new Set(['Tradisional', 'Modern', 'Floral', 'Luxury', 'Islami', 'Khitanan', 'Ulang Tahun', 'Game 2D']);
+const ALLOWED_CATEGORIES = new Set(['Tradisional', 'Modern', 'Floral', 'Luxury', 'Islami', 'Khitanan', 'Ulang Tahun', 'Game 2D', 'Game 3D']);
 const ALLOWED_BUNDLE_EXTS = new Set([
   '.html', '.css', '.js', '.json', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.woff', '.woff2', '.mp3', '.ogg'
 ]);
@@ -34,6 +34,7 @@ function normalizeHexColor(value, fallback) {
 
 function inferCategory(text) {
   const hay = String(text || '').toLowerCase();
+  if (/(game-3d|game 3d|keraton-jawa)/.test(hay)) return 'Game 3D';
   if (/(game-2d|game 2d|pixel-quest|voxel-craft|citampi|8-bit|16-bit)/.test(hay)) return 'Game 2D';
   if (/(khitan|sunat|aqiqah|akikah)/.test(hay)) return 'Khitanan';
   if (/(birthday|ulang tahun|sweet seventeen)/.test(hay)) return 'Ulang Tahun';
@@ -403,7 +404,8 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
           || entry.name === 'modern-voxel-craft'
           || entry.name === 'modern-citampi-story'
           || entry.name === 'game-2d-japanese-pixel'
-          || entry.name === 'game-2d-china-pixel';
+          || entry.name === 'game-2d-china-pixel'
+          || entry.name === 'game-3d-keraton-jawa';
         const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isGameSeedSlug);
         if (canSafeUpdate) {
           fs.copyFileSync(sf, df);
@@ -422,7 +424,8 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
         const isUpgradedGameArt = entry.name === 'modern-voxel-craft'
           || entry.name === 'modern-citampi-story'
           || entry.name === 'game-2d-japanese-pixel'
-          || entry.name === 'game-2d-china-pixel';
+          || entry.name === 'game-2d-china-pixel'
+          || entry.name === 'game-3d-keraton-jawa';
         for (const aEntry of assetEntries) {
           if (!aEntry.isFile() || aEntry.name.startsWith('.')) continue;
           const sf = path.join(srcAssetsDir, aEntry.name);

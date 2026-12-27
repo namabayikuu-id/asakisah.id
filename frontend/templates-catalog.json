@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T22:43:53.738Z",
-  "total": 219,
+  "generated_at": "2026-12-27T23:11:49.360Z",
+  "total": 220,
   "categories": [
     {
       "category": "Tradisional",
@@ -33,6 +33,10 @@
     {
       "category": "Ulang Tahun",
       "count": 4
+    },
+    {
+      "category": "Game 3D",
+      "count": 1
     }
   ],
   "templates": [
@@ -1138,7 +1142,7 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-2d-china-pixel/assets/thumb.jpg",
-      "updated_at": "2026-12-27T22:43:08.223Z"
+      "updated_at": "2026-12-27T22:49:02.037Z"
     },
     {
       "template_key": "GAME-2D-JAPANESE-PIXEL",
@@ -1154,7 +1158,23 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-2d-japanese-pixel/assets/thumb.jpg",
-      "updated_at": "2026-12-27T22:43:06.399Z"
+      "updated_at": "2026-12-27T22:49:02.037Z"
+    },
+    {
+      "template_key": "GAME-3D-KERATON-JAWA",
+      "slug": "game-3d-keraton-jawa",
+      "name": "Keraton Jawa 3D",
+      "category": "Game 3D",
+      "description": "Undangan pernikahan interaktif bergaya game RPG top-down 3D pixel ala Stardew Valley & Guardian Tales bertema Keraton Budaya Jawa. Jelajahi bebas 4 arah melewati Gapura Candi Bentar, Taman Sari, Bale Gamelan, Beringin Kembar, Sanggar Wayang, hingga Pendopo Agung Pelaminan.",
+      "primary_color": "#5e2c14",
+      "accent_color": "#e8b642",
+      "font_pair": "Press Start 2P + Plus Jakarta Sans",
+      "base_price": 225000,
+      "status": "published",
+      "is_featured": true,
+      "has_files": true,
+      "thumbnail_url": "templates/game-3d-keraton-jawa/assets/thumb.jpg",
+      "updated_at": "2026-12-27T23:05:50.746Z"
     },
     {
       "template_key": "GORONTALO-BILIU",
