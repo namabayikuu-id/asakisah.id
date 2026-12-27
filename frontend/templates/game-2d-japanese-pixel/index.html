@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#c9382b" />
+  <meta name="description" content="Undangan pernikahan interaktif bergaya game 2D pixel khas Jepang di jalanan Kyoto bermandikan bunga sakura. Jalan menyusuri gerbang torii dan lentera chochin sampai pelaminan." />
+  <title>Sakura Kyoto Pixel · Undangan Pernikahan Game 2D Jepang</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff4f7'/%3E%3Crect x='2' y='3' width='12' height='2' fill='%23c9382b'/%3E%3Crect x='3' y='6' width='10' height='2' fill='%23c9382b'/%3E%3Crect x='4' y='5' width='2' height='9' fill='%23c9382b'/%3E%3Crect x='10' y='5' width='2' height='9' fill='%23c9382b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261227-01" />
+</head>
+<body class="jp-locked" data-theme-mode="japanese-pixel">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate: 16-Bit Kyoto Sakura Title Screen -->
+  <div id="jp-cover" class="jp-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Sakura Kyoto Pixel">
+    <div class="jp-cover-scrim" aria-hidden="true"></div>
+    <div class="jp-cover-card">
+      <div class="jp-cover-top-bar" aria-hidden="true">
+        <span>MUSIM SAKURA</span>
+        <span>KYOTO SHRINE</span>
+        <span>✿ GAME 2D</span>
+      </div>
+      <div class="jp-title-sign">
+        <p class="jp-cover-kicker">SAKURA KYOTO · 16-BIT WEDDING QUEST</p>
+        <h2 class="jp-cover-names">Kenji &amp; Hana</h2>
+        <p class="jp-cover-date">Minggu, 12 Mei 2030 · Paviliun Sakura, Bandung</p>
+      </div>
+
+      <div class="jp-guest-box">
+        <small>UNDANGAN KHUSUS · KEPADA YTH.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+
+      <p class="jp-cover-hint">Jalan menyusuri jalanan sakura Kyoto dengan tombol <strong>◀ ▶</strong> atau <strong>← → / A D</strong>, dan tekan <strong>▲ SAPA</strong> saat melewati balon <strong>!</strong> untuk sapaan warga!</p>
+
+      <button type="button" id="open-invitation" class="jp-btn-primary btn-open-invitation" data-open-invitation>
+        <span aria-hidden="true">✿</span> MULAI KISAH · BUKA UNDANGAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Japanese Pixel RPG Status Bar -->
+  <header class="jp-hud" aria-label="Status Cerita Undangan">
+    <div class="jp-hud-item">
+      <span class="jp-hud-label">SKOR</span>
+      <strong id="hud-score" class="jp-hud-val">000000</strong>
+    </div>
+    <div class="jp-hud-item">
+      <span class="jp-hud-label">SAKURA</span>
+      <strong id="hud-sakura" class="jp-hud-val is-sakura">✿×00</strong>
+    </div>
+    <div class="jp-hud-item jp-hud-time">
+      <span class="jp-hud-label">SUASANA</span>
+      <strong id="hud-time" class="jp-hud-val">PAGI</strong>
+    </div>
+    <div class="jp-hud-progress" aria-label="Progres perjalanan kisah">
+      <span class="jp-hud-label">BAB <span id="hud-chapter">1</span>/10 · <span id="hud-percent">0%</span></span>
+      <div class="jp-progress-bar">
+        <div id="hud-progress-fill" class="jp-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="jp-hud-actions">
+      <button type="button" id="char-toggle" class="jp-hud-btn" title="Ganti Karakter (P1 Kimono Pria / P2 Kimono Wanita)" aria-label="Ganti karakter">
+        <span id="char-toggle-label">P1</span>
+      </button>
+      <button type="button" id="music-toggle" class="jp-hud-btn jp-music-btn" aria-label="Putar atau jeda musik koto pixel" aria-pressed="false" title="Musik &amp; Efek Suara Kyoto">
+        <span class="jp-music-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Playable 16-Bit Kyoto Street Container -->
+  <div id="jp-world-viewport" class="jp-world-viewport">
+    <canvas id="jp-sky-canvas" class="jp-sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Synchronized Horizontal Invitation Track -->
+    <main id="app" class="jp-stage-track">
+
+      <!-- BAB 1: BERANDA KYOTO & COUNTDOWN -->
+      <section id="sampul" class="jp-section jp-stage-hero" data-time="PAGI" data-stage-title="Beranda">
+        <div class="jp-stage-card">
+          <div class="jp-stage-tag editable">BAB 01 · PAGI DI JALANAN SAKURA</div>
+          <p class="jp-eyebrow editable">Kisah Cinta Bermekaran</p>
+          <h1 class="editable">Kenji &amp; Hana</h1>
+          <p class="jp-lead editable">Di bawah guguran kelopak sakura yang menari lembut, langkah kami akhirnya tiba di gerbang kebahagiaan. Ajak karakter kimono berjalan menyusuri jalanan Kyoto hingga gerbang torii pelaminan!</p>
+          <p class="jp-greet">Salam hangat untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
+          <div class="jp-date-pill editable">Minggu, 12 Mei 2030 · Paviliun Sakura, Bandung</div>
+
+          <div class="jp-countdown" data-countdown-date="2030-05-12T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+            <div class="jp-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="jp-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="jp-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="jp-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+
+          <div class="jp-walk-prompt" aria-hidden="true">
+            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk menyusuri jalanan Kyoto!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 2: DOA & RESTU -->
+      <section id="doa" class="jp-section" data-time="PAGI" data-stage-title="Doa">
+        <div class="jp-stage-card jp-quote-card">
+          <div class="jp-stage-tag editable">BAB 02 · DOA &amp; KETENTRAMAN</div>
+          <p class="jp-eyebrow editable">Janji Suci Bersama</p>
+          <h2 class="editable">Tenang Seperti Musim Semi</h2>
+          <blockquote class="jp-quote-text editable">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</blockquote>
+          <p class="jp-quote-source editable">QS. Ar-Rum : 21</p>
+          <p class="jp-muted editable">Semoga setiap langkah rumah tangga kami selalu dipenuhi keteduhan, kesetiaan, dan kasih yang terus mekar seperti sakura di musim semi.</p>
+        </div>
+      </section>
+
+      <!-- BAB 3: PROFIL MEMPELAI -->
+      <section id="mempelai" class="jp-section" data-time="SIANG" data-stage-title="Mempelai">
+        <div class="jp-stage-card jp-wide-card">
+          <div class="jp-stage-tag editable">BAB 03 · PROFIL KARAKTER</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Mempelai Berbahagia</p>
+            <h2 class="editable">Kenji &amp; Hana</h2>
+            <p class="editable">Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, perkenankan kami memperkenalkan kedua pemeran utama kisah ini:</p>
+          </div>
+
+          <div class="jp-couple-grid">
+            <article class="jp-profile-box">
+              <div class="jp-portrait-frame image-editable">
+                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Sakura Kyoto Pixel" loading="lazy" decoding="async" />
+              </div>
+              <span class="jp-player-badge editable">MEMPELAI PRIA</span>
+              <h3 class="editable">Kenji Pratama, S.Kom.</h3>
+              <p class="editable">Putra dari Bapak Hendra Wijaya &amp; Ibu Ratna Sari</p>
+              <p class="jp-origin editable">Dago · Bandung</p>
+            </article>
+
+            <article class="jp-profile-box">
+              <div class="jp-portrait-frame image-editable">
+                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Sakura Kyoto Pixel" loading="lazy" decoding="async" />
+              </div>
+              <span class="jp-player-badge is-p2 editable">MEMPELAI WANITA</span>
+              <h3 class="editable">Hana Aulia Putri, S.Ds.</h3>
+              <p class="editable">Putri dari Bapak Budi Santoso &amp; Ibu Melati Kusuma</p>
+              <p class="jp-origin editable">Lembang · Bandung Barat</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 4: RANGKAIAN ACARA -->
+      <section id="acara" class="jp-section" data-time="SIANG" data-stage-title="Acara">
+        <div class="jp-stage-card jp-wide-card">
+          <div class="jp-stage-tag editable">BAB 04 · KALENDER ACARA</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Jadwal Hari Bahagia</p>
+            <h2 class="editable">Akad Nikah &amp; Resepsi</h2>
+            <p class="editable">Tandai kalender Anda untuk hadir berbagi doa dan kebahagiaan bersama kami.</p>
+          </div>
+
+          <div class="jp-event-grid">
+            <article class="jp-event-box">
+              <span class="jp-event-badge editable">SESI 01 · SAKRAL</span>
+              <h3 class="editable">Akad Nikah</h3>
+              <p class="jp-event-date editable">Minggu, 12 Mei 2030</p>
+              <p class="jp-event-time editable">08.30 – 10.00 WIB</p>
+              <p class="jp-event-place editable">Paviliun Kayu Hinoki, Taman Sakura Lembang</p>
+              <a class="jp-btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Kenji+%26+Hana&dates=20300512T013000Z/20300512T030000Z&location=Paviliun+Sakura+Lembang" target="_blank" rel="noopener">Simpan Kalender</a>
+            </article>
+
+            <article class="jp-event-box">
+              <span class="jp-event-badge is-alt editable">SESI 02 · PERAYAAN</span>
+              <h3 class="editable">Resepsi &amp; Jamuan Teh</h3>
+              <p class="jp-event-date editable">Minggu, 12 Mei 2030</p>
+              <p class="jp-event-time editable">11.00 – 15.00 WIB</p>
+              <p class="jp-event-place editable">Taman Lentera &amp; Engawa Hall, Paviliun Sakura</p>
+              <a class="jp-btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Kenji+%26+Hana&dates=20300512T040000Z/20300512T080000Z&location=Paviliun+Sakura+Lembang" target="_blank" rel="noopener">Simpan Kalender</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 5: LOKASI & PETA -->
+      <section id="lokasi" class="jp-section" data-time="SORE" data-stage-title="Lokasi">
+        <div class="jp-stage-card">
+          <div class="jp-stage-tag editable">BAB 05 · PETA LOKASI</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Petunjuk Arah</p>
+            <h2 class="editable">Paviliun Sakura Garden</h2>
+            <p class="editable">Jl. Kolonel Masturi No. 88, Cikahuripan, Lembang, Bandung Barat, Jawa Barat</p>
+          </div>
+
+          <div class="jp-location-panel">
+            <div class="jp-location-icon" aria-hidden="true">⛩</div>
+            <div class="jp-location-info">
+              <strong class="editable">Taman Sakura &amp; Kolam Koi · Lembang</strong>
+              <p class="editable">Area parkir luas tersedia di gerbang utara. Ikuti deretan lentera merah menuju paviliun utama.</p>
+            </div>
+          </div>
+
+          <div class="jp-btn-row">
+            <a class="jp-btn-primary" href="https://maps.google.com/?q=Lembang+Bandung+Barat" target="_blank" rel="noopener">Buka Google Maps</a>
+            <button type="button" class="jp-btn-secondary" data-copy="Jl. Kolonel Masturi No. 88, Lembang, Bandung Barat">Salin Alamat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 6: PERJALANAN KISAH -->
+      <section id="kisah" class="jp-section" data-time="SORE" data-stage-title="Kisah">
+        <div class="jp-stage-card jp-wide-card">
+          <div class="jp-stage-tag editable">BAB 06 · CATATAN KENANGAN</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Jejak Musim</p>
+            <h2 class="editable">Empat Musim Menuju Pelaminan</h2>
+          </div>
+
+          <ol class="jp-story-list">
+            <li class="jp-story-item">
+              <span class="jp-story-year editable">2025</span>
+              <div>
+                <h3 class="editable">Pertemuan di Kedai Matcha</h3>
+                <p class="editable">Berawal dari berteduh bersama saat gerimis sore, obrolan hangat tentang buku dan ilustrasi membuka kisah kami.</p>
+              </div>
+            </li>
+            <li class="jp-story-item">
+              <span class="jp-story-year editable">2027</span>
+              <div>
+                <h3 class="editable">Musim Semi Pertama Bersama</h3>
+                <p class="editable">Menyusuri jalanan taman bunga di akhir pekan, kami menyadari bahwa pulang terbaik adalah saat bersama.</p>
+              </div>
+            </li>
+            <li class="jp-story-item">
+              <span class="jp-story-year editable">2029</span>
+              <div>
+                <h3 class="editable">Lamaran di Bawah Lentera</h3>
+                <p class="editable">Dihadiri kedua keluarga besar dalam jamuan hangat, sebuah cincin dan doa restu mengikat niat suci kami.</p>
+              </div>
+            </li>
+            <li class="jp-story-item">
+              <span class="jp-story-year editable">2030</span>
+              <div>
+                <h3 class="editable">Menapaki Gerbang Torii</h3>
+                <p class="editable">Hari ini babak baru dimulai. Terima kasih telah ikut melangkah menemani kebahagiaan kami.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- BAB 7: GALERI MOMEN -->
+      <section id="galeri" class="jp-section" data-time="SORE" data-stage-title="Galeri">
+        <div class="jp-stage-card jp-wide-card">
+          <div class="jp-stage-tag editable">BAB 07 · ALBUM KENANGAN</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Potret 16-Bit</p>
+            <h2 class="editable">Galeri Sakura Kyoto</h2>
+            <p class="editable">Ketuk foto untuk melihat ilustrasi ukuran penuh.</p>
+          </div>
+
+          <div class="jp-gallery-grid">
+            <figure class="jp-gallery-item image-editable">
+              <img src="assets/gallery-1.jpg" alt="Gerbang Torii dan Sakura Kyoto Pixel" loading="lazy" decoding="async" data-lightbox />
+            </figure>
+            <figure class="jp-gallery-item image-editable">
+              <img src="assets/gallery-2.jpg" alt="Upacara Teh Pernikahan Paviliun Kyoto Pixel" loading="lazy" decoding="async" data-lightbox />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 8: TANDA KASIH / HADIAH DIGITAL -->
+      <section id="hadiah" class="jp-section" data-time="MALAM" data-stage-title="Hadiah">
+        <div class="jp-stage-card jp-wide-card">
+          <div class="jp-stage-tag editable">BAB 08 · AMPLOP &amp; TANDA KASIH</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Goshugi Digital</p>
+            <h2 class="editable">Tanda Kasih &amp; Doa</h2>
+            <p class="editable">Kehadiran dan doa restu Anda adalah anugerah terindah. Bila berkenan menitipkan tanda kasih, berikut rekening kami:</p>
+          </div>
+
+          <div class="jp-gift-grid">
+            <article class="jp-gift-card">
+              <span class="jp-gift-bank editable">BANK BCA</span>
+              <strong class="jp-gift-number editable" id="rek-bca">7720 4418 90</strong>
+              <p class="jp-gift-owner editable">a.n. Kenji Pratama</p>
+              <button type="button" class="jp-btn-secondary" data-copy="7720441890">Salin Rekening</button>
+            </article>
+
+            <article class="jp-gift-card">
+              <span class="jp-gift-bank editable">BANK MANDIRI</span>
+              <strong class="jp-gift-number editable" id="rek-mandiri">1320 0884 5512</strong>
+              <p class="jp-gift-owner editable">a.n. Hana Aulia Putri</p>
+              <button type="button" class="jp-btn-secondary" data-copy="132008845512">Salin Rekening</button>
+            </article>
+          </div>
+
+          <div class="jp-gift-address">
+            <strong class="editable">Alamat Kirim Kado:</strong>
+            <p class="editable">Jl. Ir. H. Juanda No. 45, Dago, Coblong, Bandung 40135</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 9: BUKU TAMU & RSVP -->
+      <section id="rsvp" class="jp-section" data-time="MALAM" data-stage-title="RSVP">
+        <div class="jp-stage-card jp-wide-card">
+          <div class="jp-stage-tag editable">BAB 09 · PAPAN EMA &amp; RSVP</div>
+          <div class="jp-heading">
+            <p class="jp-eyebrow editable">Konfirmasi Kehadiran</p>
+            <h2 class="editable">Tulis Doa &amp; Ucapan</h2>
+          </div>
+
+          <div class="jp-rsvp-layout">
+            <form id="rsvp-form" class="jp-rsvp-form" novalidate>
+              <div class="jp-field">
+                <label for="rsvp-name">Nama Tamu</label>
+                <input id="rsvp-name" name="guest_name" type="text" required placeholder="Nama Anda atau keluarga" />
+              </div>
+
+              <div class="jp-field-row">
+                <div class="jp-field">
+                  <label for="rsvp-attendance">Kehadiran</label>
+                  <select id="rsvp-attendance" name="attendance">
+                    <option value="hadir">InsyaAllah Hadir</option>
+                    <option value="ragu">Masih Menyesuaikan</option>
+                    <option value="tidak_hadir">Berhalangan Hadir</option>
+                  </select>
+                </div>
+                <div class="jp-field">
+                  <label for="rsvp-count">Jumlah Tamu</label>
+                  <input id="rsvp-count" name="guest_count" type="number" min="1" max="10" value="2" />
+                </div>
+              </div>
+
+              <div class="jp-field">
+                <label for="rsvp-message">Doa &amp; Ucapan</label>
+                <textarea id="rsvp-message" name="message" rows="3" required placeholder="Tulis doa terbaik untuk Kenji &amp; Hana..."></textarea>
+              </div>
+
+              <button type="submit" class="jp-btn-primary">Kirim Doa Restu</button>
+            </form>
+
+            <div class="jp-wishes-panel">
+              <div class="jp-rsvp-summary" id="rsvp-summary">
+                <span>Hadir: <strong data-summary="attending">0</strong></span>
+                <span>Ragu: <strong data-summary="maybe">0</strong></span>
+                <span>Absen: <strong data-summary="declined">0</strong></span>
+              </div>
+              <div id="rsvp-list" class="jp-wishes-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 10: GERBANG TORII PELAMINAN -->
+      <section id="penutup" class="jp-section jp-stage-finale" data-time="MALAM" data-stage-title="Pelaminan">
+        <div class="jp-stage-card jp-finale-card">
+          <div class="jp-stage-tag editable">BAB 10 · GERBANG TORII PELAMINAN</div>
+          <p class="jp-eyebrow editable">Arigatou Gozaimasu · Terima Kasih</p>
+          <h2 class="editable">Sampai Jumpa di Hari Bahagia!</h2>
+          <p class="jp-lead editable">Merupakan kehormatan dan kebahagiaan mendalam bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+          <p class="jp-finale-names editable">Kenji &amp; Hana</p>
+          <p class="jp-muted editable">Keluarga Besar Bapak Hendra Wijaya &amp; Bapak Budi Santoso</p>
+
+          <div class="jp-finale-stats">
+            <div><span>SKOR AKHIR</span><strong id="final-score">000000</strong></div>
+            <div><span>SAKURA</span><strong id="final-sakura">00</strong></div>
+          </div>
+
+          <div class="jp-btn-row">
+            <button type="button" id="replay-quest" class="jp-btn-primary">Jalan Ulang dari Bab 1</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Interactive 16-Bit Kyoto Shrine Road Stage -->
+    <div class="jp-game-stage" aria-hidden="true">
+      <canvas id="jp-game-canvas" class="jp-game-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Quick Chapter Map Drawer (non-<nav> to prevent studio overlay collision) -->
+  <div id="jp-nav" class="jp-map-drawer" role="navigation" aria-label="Peta Bab Undangan">
+    <div class="jp-map-title">PETA KYOTO · LOMPAT KE BAB</div>
+    <div class="jp-map-links">
+      <button type="button" class="jp-map-item" data-stage="0">01 Beranda</button>
+      <button type="button" class="jp-map-item" data-stage="1">02 Doa</button>
+      <button type="button" class="jp-map-item" data-stage="2">03 Mempelai</button>
+      <button type="button" class="jp-map-item" data-stage="3">04 Acara</button>
+      <button type="button" class="jp-map-item" data-stage="4">05 Lokasi</button>
+      <button type="button" class="jp-map-item" data-stage="5">06 Kisah</button>
+      <button type="button" class="jp-map-item" data-stage="6">07 Galeri</button>
+      <button type="button" class="jp-map-item" data-stage="7">08 Hadiah</button>
+      <button type="button" class="jp-map-item" data-stage="8">09 RSVP</button>
+      <button type="button" class="jp-map-item" data-stage="9">10 Pelaminan</button>
+    </div>
+  </div>
+
+  <!-- Bottom On-Screen Controls -->
+  <div id="jp-controls" class="jp-controls" aria-label="Kontrol Karakter">
+    <div class="jp-dpad">
+      <button type="button" id="ctrl-left" class="jp-pad-btn" aria-label="Jalan ke kiri">◀</button>
+      <button type="button" id="ctrl-right" class="jp-pad-btn" aria-label="Jalan ke kanan">▶</button>
+    </div>
+
+    <div class="jp-mid-actions">
+      <button type="button" id="ctrl-auto" class="jp-pill-btn" aria-pressed="false" title="Jalan otomatis menyusuri seluruh undangan">
+        AUTO ▶
+      </button>
+      <button type="button" id="ctrl-map" class="jp-pill-btn" aria-expanded="false" aria-controls="jp-nav" title="Buka peta bab">
+        MAP
+      </button>
+    </div>
+
+    <div class="jp-action-pad">
+      <button type="button" id="ctrl-jump" class="jp-jump-btn" aria-label="Lompat dan sapa warga">✿<span>SAPA</span></button>
+    </div>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="jp-lightbox" class="jp-lightbox">
+    <button type="button" id="jp-lightbox-close" class="jp-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="jp-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <!-- Kyoto RPG Dialogue Notification with X Close Button -->
+  <div id="jp-toast" class="jp-toast" role="status" aria-live="polite">
+    <span id="jp-toast-text" class="jp-toast-text"></span>
+    <button type="button" id="jp-toast-close" class="jp-toast-close" aria-label="Tutup dialog">×</button>
+  </div>
+
+  <script src="app.js?v=20261227-01"></script>
+  <script src="editor.js?v=20261227-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

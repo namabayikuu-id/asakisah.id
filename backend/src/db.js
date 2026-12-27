@@ -874,6 +874,18 @@ export async function initializeDatabase() {
         status = 'published',
         updated_at = NOW()
     WHERE template_key = 'LAMPUNG-SIGER';
+
+    UPDATE invitation_templates
+    SET category = 'Game 2D',
+        updated_at = NOW()
+    WHERE slug IN ('modern-pixel-quest', 'modern-voxel-craft');
+
+    UPDATE invitation_templates
+    SET name = 'Adat Jawa Pixel',
+        category = 'Game 2D',
+        description = 'Undangan pernikahan interaktif bergaya game 2D pixel khas Adat Jawa yang mewakili pesona seluruh Pulau Jawa — dari pesisir hingga keraton & pendopo asri. Gerakkan karakter busana batik & kebaya menyusuri kampung Jawa, kumpulkan hati cinta, sapa warga, hingga pelaminan janur kuning.',
+        updated_at = NOW()
+    WHERE slug = 'modern-citampi-story';
   `);
 
   const existing = await pool.query('SELECT id FROM admins WHERE email = $1', [config.adminEmail]);

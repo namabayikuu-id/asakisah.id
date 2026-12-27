@@ -4,30 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#cc5233" />
-  <meta name="description" content="Undangan pernikahan interaktif bergaya game life-sim RPG pixel khas kota Indonesia ala Citampi Stories. Jalan menyusuri kota hangat sampai pelaminan janur kuning." />
-  <title>Kisah Citampi Pixel · Undangan Pernikahan Life-Sim RPG</title>
+  <meta name="description" content="Undangan pernikahan interaktif bergaya game 2D pixel khas Adat Jawa yang mewakili pesona seluruh Pulau Jawa. Jalan menyusuri kampung asri sampai pelaminan janur kuning." />
+  <title>Adat Jawa Pixel · Undangan Pernikahan Game 2D Adat Pulau Jawa</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff3d6'/%3E%3Crect x='2' y='4' width='4' height='4' fill='%23e84a70'/%3E%3Crect x='10' y='4' width='4' height='4' fill='%23e84a70'/%3E%3Crect x='2' y='6' width='12' height='4' fill='%23e84a70'/%3E%3Crect x='4' y='10' width='8' height='2' fill='%23e84a70'/%3E%3Crect x='6' y='12' width='4' height='2' fill='%23e84a70'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261226-02" />
+  <link rel="stylesheet" href="styles.css?v=20261227-01" />
 </head>
-<body class="cs-locked" data-theme-mode="citampi">
+<body class="cs-locked" data-theme-mode="adat-jawa">
   <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
 
-  <!-- Opening Cover Gate: Cozy Citampi Life-Sim Title Screen -->
-  <div id="cs-cover" class="cs-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Kisah Citampi">
+  <!-- Opening Cover Gate: Cozy Adat Jawa 2D Pixel Title Screen -->
+  <div id="cs-cover" class="cs-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Adat Jawa Pixel">
     <div class="cs-cover-scrim" aria-hidden="true"></div>
     <div class="cs-cover-card">
       <div class="cs-cover-top-bar" aria-hidden="true">
         <span>HARI BAHAGIA</span>
-        <span>KOTA KENANGAN</span>
-        <span>♥ LVL MAX</span>
+        <span>TANAH JAWA</span>
+        <span>♥ ADAT JAWA</span>
       </div>
       <div class="cs-title-sign">
-        <p class="cs-cover-kicker">KISAH CITAMPI · PIXEL LOVE STORY</p>
+        <p class="cs-cover-kicker">ADAT JAWA PIXEL · KISAH PULAU JAWA</p>
         <h2 class="cs-cover-names">Bagas &amp; Citra</h2>
-        <p class="cs-cover-date">Sabtu, 24 Agustus 2030 · Bale Kenangan, Bogor</p>
+        <p class="cs-cover-date">Sabtu, 24 Agustus 2030 · Pendopo Agung, Tanah Jawa</p>
       </div>
 
       <div class="cs-guest-box">
@@ -35,7 +35,7 @@
         <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
       </div>
 
-      <p class="cs-cover-hint">Jalan menyusuri kota hangat dengan tombol <strong>◀ ▶</strong> atau <strong>← → / A D</strong>, dan tekan <strong>▲ SAPA</strong> saat melewati balon <strong>!</strong> untuk dialog warga!</p>
+      <p class="cs-cover-hint">Jalan menyusuri kampung Adat Jawa dengan tombol <strong>◀ ▶</strong> atau <strong>← → / A D</strong>, dan tekan <strong>▲ SAPA</strong> saat melewati balon <strong>!</strong> untuk dialog warga!</p>
 
       <button type="button" id="open-invitation" class="cs-btn-primary btn-open-invitation" data-open-invitation>
         <span aria-hidden="true">♥</span> MULAI KISAH · BUKA UNDANGAN
@@ -43,7 +43,7 @@
     </div>
   </div>
 
-  <!-- Top Cozy Life-Sim Status Bar -->
+  <!-- Top Cozy Adat Jawa Status Bar -->
   <header class="cs-hud" aria-label="Status Cerita Undangan">
     <div class="cs-hud-item">
       <span class="cs-hud-label">POIN</span>
@@ -67,28 +67,28 @@
       <button type="button" id="char-toggle" class="cs-hud-btn" title="Ganti Karakter (P1 Pengantin Pria / P2 Pengantin Wanita)" aria-label="Ganti karakter">
         <span id="char-toggle-label">P1</span>
       </button>
-      <button type="button" id="music-toggle" class="cs-hud-btn cs-music-btn" aria-label="Putar atau jeda musik kota pixel" aria-pressed="false" title="Musik &amp; Efek Suara Kota">
+      <button type="button" id="music-toggle" class="cs-hud-btn cs-music-btn" aria-label="Putar atau jeda musik Adat Jawa pixel" aria-pressed="false" title="Musik &amp; Efek Suara Adat Jawa">
         <span class="cs-music-icon" aria-hidden="true">♪</span>
       </button>
     </div>
   </header>
 
-  <!-- Playable Indonesian Pixel Town Container -->
+  <!-- Playable Adat Jawa Pixel Town Container -->
   <div id="cs-world-viewport" class="cs-world-viewport">
     <canvas id="cs-sky-canvas" class="cs-sky-canvas" aria-hidden="true"></canvas>
 
     <!-- Synchronized Horizontal Invitation Track -->
     <main id="app" class="cs-stage-track">
 
-      <!-- BAB 1: BERANDA KOTA & COUNTDOWN -->
+      <!-- BAB 1: BERANDA TANAH JAWA & COUNTDOWN -->
       <section id="sampul" class="cs-section cs-stage-hero" data-time="PAGI" data-stage-title="Beranda">
         <div class="cs-stage-card">
-          <div class="cs-stage-tag editable">BAB 01 · PAGI DI KOTA KENANGAN</div>
-          <p class="cs-eyebrow editable">Kisah Cinta Sederhana &amp; Hangat</p>
+          <div class="cs-stage-tag editable">BAB 01 · PAGI DI TANAH JAWA</div>
+          <p class="cs-eyebrow editable">Kisah Cinta Adat Pulau Jawa</p>
           <h1 class="editable">Bagas &amp; Citra</h1>
-          <p class="cs-lead editable">Dari sudut kota kecil yang penuh cerita, langkah kami akhirnya bermuara di pelaminan. Ajak karakter kami berjalan menyusuri jalanan kota hingga gerbang janur kuning!</p>
-          <p class="cs-greet">Halo hangat untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
-          <div class="cs-date-pill editable">Sabtu, 24 Agustus 2030 · Bale Kenangan, Bogor</div>
+          <p class="cs-lead editable">Dari pesisir hingga pedalaman Tanah Jawa yang penuh cerita hangat, langkah kami akhirnya bermuara di pelaminan. Ajak karakter kami berjalan menyusuri kampung Jawa hingga gerbang janur kuning!</p>
+          <p class="cs-greet">Salam hangat untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
+          <div class="cs-date-pill editable">Sabtu, 24 Agustus 2030 · Pendopo Agung, Tanah Jawa</div>
 
           <div class="cs-countdown" data-countdown-date="2030-08-24T09:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
             <div class="cs-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
@@ -98,7 +98,7 @@
           </div>
 
           <div class="cs-walk-prompt" aria-hidden="true">
-            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk mulai menyusuri kota!</span>
+            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk mulai menyusuri kampung Jawa!</span>
           </div>
         </div>
       </section>
@@ -128,22 +128,22 @@
           <div class="cs-couple-grid">
             <article class="cs-profile-box">
               <div class="cs-portrait-frame image-editable">
-                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Kisah Citampi" loading="lazy" decoding="async" />
+                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Adat Jawa Pixel" loading="lazy" decoding="async" />
               </div>
               <span class="cs-player-badge editable">MEMPELAI PRIA</span>
               <h3 class="editable">Bagas Mahendra, S.T.</h3>
               <p class="editable">Putra dari Bapak Suryo Mahendra &amp; Ibu Endang Pertiwi</p>
-              <p class="cs-origin editable">Pajajaran · Bogor</p>
+              <p class="cs-origin editable">Surakarta · Jawa Tengah</p>
             </article>
 
             <article class="cs-profile-box">
               <div class="cs-portrait-frame image-editable">
-                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Kisah Citampi" loading="lazy" decoding="async" />
+                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Adat Jawa Pixel" loading="lazy" decoding="async" />
               </div>
               <span class="cs-player-badge is-p2 editable">MEMPELAI WANITA</span>
               <h3 class="editable">Citra Ayu Wulandari, S.Pd.</h3>
               <p class="editable">Putri dari Bapak Darmawan Putra &amp; Ibu Nining Kusuma</p>
-              <p class="cs-origin editable">Bogor Tengah · Jawa Barat</p>
+              <p class="cs-origin editable">Bogor · Jawa Barat</p>
             </article>
           </div>
         </div>
@@ -423,14 +423,14 @@
     <img id="cs-lightbox-img" alt="Pratinjau foto" />
   </dialog>
 
-  <!-- Cozy Citampi RPG Dialogue Notification with X Close Button -->
+  <!-- Cozy Adat Jawa RPG Dialogue Notification with X Close Button -->
   <div id="cs-toast" class="cs-toast" role="status" aria-live="polite">
     <span id="cs-toast-text" class="cs-toast-text"></span>
     <button type="button" id="cs-toast-close" class="cs-toast-close" aria-label="Tutup dialog">×</button>
   </div>
 
-  <script src="app.js?v=20261226-02"></script>
-  <script src="editor.js?v=20261226-01"></script>
+  <script src="app.js?v=20261227-01"></script>
+  <script src="editor.js?v=20261227-01"></script>
   <script src="../workspace-assets.js?v=20261202-01"></script>
 </body>
 </html>

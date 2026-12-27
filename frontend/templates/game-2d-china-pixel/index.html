@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#a8161d" />
+  <meta name="description" content="Undangan pernikahan interaktif bergaya game 2D pixel khas Tionghoa di pelataran istana dan kota lampion Jiangnan. Gerakkan karakter busana Hanfu sampai gerbang Paifang pelaminan." />
+  <title>Imperial Hanfu Pixel · Undangan Pernikahan Game 2D Tionghoa</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23a8161d'/%3E%3Crect x='3' y='2' width='10' height='2' fill='%23f5c542'/%3E%3Crect x='2' y='4' width='12' height='8' fill='%23d92626'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23f5c542'/%3E%3Crect x='6' y='12' width='4' height='3' fill='%23f5c542'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261227-01" />
+</head>
+<body class="cn-locked" data-theme-mode="china-pixel">
+  <audio id="bg-music" loop preload="none" src="../../assets/music/romantis-piano.wav"></audio>
+
+  <!-- Opening Cover Gate: 16-Bit Imperial Palace & Lantern Title Screen -->
+  <div id="cn-cover" class="cn-cover" role="dialog" aria-modal="true" aria-label="Sampul Undangan Imperial Hanfu Pixel">
+    <div class="cn-cover-scrim" aria-hidden="true"></div>
+    <div class="cn-cover-card">
+      <div class="cn-cover-top-bar" aria-hidden="true">
+        <span>囍 DOUBLE HAPPINESS</span>
+        <span>LAMPION EMAS</span>
+        <span>GAME 2D</span>
+      </div>
+      <div class="cn-title-sign">
+        <p class="cn-cover-kicker">IMPERIAL HANFU · 16-BIT LANTERN STORY</p>
+        <h2 class="cn-cover-names">Kevin &amp; Mei Ling</h2>
+        <p class="cn-cover-date">Sabtu, 18 Oktober 2030 · Paviliun Lampion Emas, Jakarta</p>
+      </div>
+
+      <div class="cn-guest-box">
+        <small>UNDANGAN KHUSUS · KEPADA YTH.</small>
+        <strong id="guestNameSlot" data-guest-name>Tamu Undangan Kehormatan</strong>
+      </div>
+
+      <p class="cn-cover-hint">Jalan menyusuri pelataran istana &amp; lampion dengan tombol <strong>◀ ▶</strong> atau <strong>← → / A D</strong>, dan tekan <strong>▲ SAPA</strong> saat melewati balon <strong>!</strong> untuk sapaan keluarga &amp; panda!</p>
+
+      <button type="button" id="open-invitation" class="cn-btn-primary btn-open-invitation" data-open-invitation>
+        <span aria-hidden="true">囍</span> MULAI KISAH · BUKA UNDANGAN
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Chinese Pixel RPG Status Bar -->
+  <header class="cn-hud" aria-label="Status Cerita Undangan">
+    <div class="cn-hud-item">
+      <span class="cn-hud-label">SKOR</span>
+      <strong id="hud-score" class="cn-hud-val">000000</strong>
+    </div>
+    <div class="cn-hud-item">
+      <span class="cn-hud-label">EMAS</span>
+      <strong id="hud-gold" class="cn-hud-val is-gold">元×00</strong>
+    </div>
+    <div class="cn-hud-item cn-hud-time">
+      <span class="cn-hud-label">WAKTU</span>
+      <strong id="hud-time" class="cn-hud-val">PAGI</strong>
+    </div>
+    <div class="cn-hud-progress" aria-label="Progres perjalanan kisah">
+      <span class="cn-hud-label">BAB <span id="hud-chapter">1</span>/10 · <span id="hud-percent">0%</span></span>
+      <div class="cn-progress-bar">
+        <div id="hud-progress-fill" class="cn-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="cn-hud-actions">
+      <button type="button" id="char-toggle" class="cn-hud-btn" title="Ganti Karakter (P1 Hanfu Pria / P2 Xiuhefu Wanita)" aria-label="Ganti karakter">
+        <span id="char-toggle-label">P1</span>
+      </button>
+      <button type="button" id="music-toggle" class="cn-hud-btn cn-music-btn" aria-label="Putar atau jeda musik guzheng pixel" aria-pressed="false" title="Musik &amp; Efek Suara Lampion">
+        <span class="cn-music-icon" aria-hidden="true">♪</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Playable 16-Bit Imperial Palace & Jiangnan Street Container -->
+  <div id="cn-world-viewport" class="cn-world-viewport">
+    <canvas id="cn-sky-canvas" class="cn-sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Synchronized Horizontal Invitation Track -->
+    <main id="app" class="cn-stage-track">
+
+      <!-- BAB 1: BERANDA PELATARAN LAMPION & COUNTDOWN -->
+      <section id="sampul" class="cn-section cn-stage-hero" data-time="PAGI" data-stage-title="Beranda">
+        <div class="cn-stage-card">
+          <div class="cn-stage-tag editable">BAB 01 · PELATARAN LAMPION EMAS</div>
+          <p class="cn-eyebrow editable">Perayaan Kebahagiaan Ganda · 囍</p>
+          <h1 class="editable">Kevin &amp; Mei Ling</h1>
+          <p class="cn-lead editable">Di bawah cahaya lampion merah keemasan dan kilau lentera langit, kami mengundang Anda melangkah bersama karakter Hanfu menyusuri kisah cinta kami hingga gerbang Paifang pelaminan!</p>
+          <p class="cn-greet">Salam hangat untuk <strong data-guest-name>Tamu Undangan Kehormatan</strong>!</p>
+          <div class="cn-date-pill editable">Sabtu, 18 Oktober 2030 · Paviliun Lampion Emas, Jakarta</div>
+
+          <div class="cn-countdown" data-countdown-date="2030-10-18T10:00:00+07:00" aria-label="Hitung mundur hari pernikahan">
+            <div class="cn-cd-box"><strong id="cd-days">00</strong><span>Hari</span></div>
+            <div class="cn-cd-box"><strong id="cd-hours">00</strong><span>Jam</span></div>
+            <div class="cn-cd-box"><strong id="cd-mins">00</strong><span>Menit</span></div>
+            <div class="cn-cd-box"><strong id="cd-secs">00</strong><span>Detik</span></div>
+          </div>
+
+          <div class="cn-walk-prompt" aria-hidden="true">
+            <span>Tahan <strong>▶</strong> atau tekan <strong>→</strong> untuk menyusuri pelataran lampion!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 2: UNGKAPAN SYUKUR & KEBAHAGIAAN GANDA -->
+      <section id="doa" class="cn-section" data-time="PAGI" data-stage-title="Doa">
+        <div class="cn-stage-card cn-quote-card">
+          <div class="cn-stage-tag editable">BAB 02 · IKATAN BENANG MERAH</div>
+          <p class="cn-eyebrow editable">Harmoni &amp; Kebahagiaan</p>
+          <h2 class="editable">Satu Hati Menuju Abadi</h2>
+          <blockquote class="cn-quote-text editable">“Dua hati yang dipersatukan dalam kasih yang tulus bagaikan sepasang burung phoenix dan naga yang terbang selaras, membawa keharmonisan, kelimpahan, dan sukacita bagi keluarga.”</blockquote>
+          <p class="cn-quote-source editable">Bainian Haohe · Harmoni Seratus Tahun</p>
+          <p class="cn-muted editable">Dengan penuh rasa syukur, kami memohon doa restu Bapak/Ibu/Saudara/i agar langkah baru kami senantiasa diberkati.</p>
+        </div>
+      </section>
+
+      <!-- BAB 3: PROFIL MEMPELAI -->
+      <section id="mempelai" class="cn-section" data-time="SIANG" data-stage-title="Mempelai">
+        <div class="cn-stage-card cn-wide-card">
+          <div class="cn-stage-tag editable">BAB 03 · PROFIL MEMPELAI</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Pasangan Berbahagia</p>
+            <h2 class="editable">Kevin &amp; Mei Ling</h2>
+            <p class="editable">Dengan sukacita mendalam, perkenankan kami memperkenalkan kedua pemeran utama perayaan ini:</p>
+          </div>
+
+          <div class="cn-couple-grid">
+            <article class="cn-profile-box">
+              <div class="cn-portrait-frame image-editable">
+                <img src="assets/groom.jpg" alt="Foto Mempelai Pria Imperial Hanfu Pixel" loading="lazy" decoding="async" />
+              </div>
+              <span class="cn-player-badge editable">MEMPELAI PRIA</span>
+              <h3 class="editable">Kevin Wijaya, B.Sc.</h3>
+              <p class="editable">Putra dari Bapak Gunawan Wijaya &amp; Ibu Lily Hartono</p>
+              <p class="cn-origin editable">Pantai Indah Kapuk · Jakarta Utara</p>
+            </article>
+
+            <article class="cn-profile-box">
+              <div class="cn-portrait-frame image-editable">
+                <img src="assets/bride.jpg" alt="Foto Mempelai Wanita Imperial Hanfu Pixel" loading="lazy" decoding="async" />
+              </div>
+              <span class="cn-player-badge is-p2 editable">MEMPELAI WANITA</span>
+              <h3 class="editable">Mei Ling Tanoto, S.E.</h3>
+              <p class="editable">Putri dari Bapak Hendry Tanoto &amp; Ibu Susanti Salim</p>
+              <p class="cn-origin editable">Kelapa Gading · Jakarta Utara</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 4: RANGKAIAN ACARA -->
+      <section id="acara" class="cn-section" data-time="SIANG" data-stage-title="Acara">
+        <div class="cn-stage-card cn-wide-card">
+          <div class="cn-stage-tag editable">BAB 04 · RANGKAIAN ACARA</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Jadwal Hari Bahagia</p>
+            <h2 class="editable">Tea Pai &amp; Resepsi Malam</h2>
+            <p class="editable">Simpan jadwal perayaan kami agar dapat hadir berbagi sukacita bersama keluarga besar.</p>
+          </div>
+
+          <div class="cn-event-grid">
+            <article class="cn-event-box">
+              <span class="cn-event-badge editable">SESI 01 · TRADISI</span>
+              <h3 class="editable">Pemberkatan &amp; Tea Pai</h3>
+              <p class="cn-event-date editable">Sabtu, 18 Oktober 2030</p>
+              <p class="cn-event-time editable">10.00 – 12.30 WIB</p>
+              <p class="cn-event-place editable">Jade Hall, Paviliun Lampion Emas, PIK Jakarta</p>
+              <a class="cn-btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Tea+Pai+Kevin+%26+Mei+Ling&dates=20301018T030000Z/20301018T053000Z&location=Paviliun+Lampion+Emas+Jakarta" target="_blank" rel="noopener">Simpan Kalender</a>
+            </article>
+
+            <article class="cn-event-box">
+              <span class="cn-event-badge is-alt editable">SESI 02 · JAMUAN</span>
+              <h3 class="editable">Imperial Banquet Dinner</h3>
+              <p class="cn-event-date editable">Sabtu, 18 Oktober 2030</p>
+              <p class="cn-event-time editable">18.30 – 21.30 WIB</p>
+              <p class="cn-event-place editable">Grand Ballroom Lampion Emas, PIK Jakarta Utara</p>
+              <a class="cn-btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Kevin+%26+Mei+Ling&dates=20301018T113000Z/20301018T143000Z&location=Paviliun+Lampion+Emas+Jakarta" target="_blank" rel="noopener">Simpan Kalender</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 5: LOKASI & PETA -->
+      <section id="lokasi" class="cn-section" data-time="SORE" data-stage-title="Lokasi">
+        <div class="cn-stage-card">
+          <div class="cn-stage-tag editable">BAB 05 · PETA LOKASI</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Petunjuk Arah</p>
+            <h2 class="editable">Paviliun Lampion Emas</h2>
+            <p class="editable">Jl. Pantai Indah Kapuk Boulevard No. 88, Kamal Muara, Penjaringan, Jakarta Utara</p>
+          </div>
+
+          <div class="cn-location-panel">
+            <div class="cn-location-icon" aria-hidden="true">🏮</div>
+            <div class="cn-location-info">
+              <strong class="editable">Grand Ballroom &amp; Taman Bulan · PIK</strong>
+              <p class="editable">Tersedia layanan valet parkir di lobi gerbang merah utama. Dresscode: Merah, Emas, atau Formal Elegan.</p>
+            </div>
+          </div>
+
+          <div class="cn-btn-row">
+            <a class="cn-btn-primary" href="https://maps.google.com/?q=Pantai+Indah+Kapuk+Jakarta" target="_blank" rel="noopener">Buka Google Maps</a>
+            <button type="button" class="cn-btn-secondary" data-copy="Jl. Pantai Indah Kapuk Boulevard No. 88, Jakarta Utara">Salin Alamat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 6: PERJALANAN KISAH -->
+      <section id="kisah" class="cn-section" data-time="SORE" data-stage-title="Kisah">
+        <div class="cn-stage-card cn-wide-card">
+          <div class="cn-stage-tag editable">BAB 06 · KISAH BENANG MERAH</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Jejak Kebersamaan</p>
+            <h2 class="editable">Dari Secangkir Teh ke Pelaminan</h2>
+          </div>
+
+          <ol class="cn-story-list">
+            <li class="cn-story-item">
+              <span class="cn-story-year editable">2025</span>
+              <div>
+                <h3 class="editable">Pertemuan Malam Festival Lampion</h3>
+                <p class="editable">Berkenalan saat pameran budaya dan festival lampion, tawa hangat membuat waktu terasa begitu cepat.</p>
+              </div>
+            </li>
+            <li class="cn-story-item">
+              <span class="cn-story-year editable">2027</span>
+              <div>
+                <h3 class="editable">Merajut Mimpi Bersama</h3>
+                <p class="editable">Melewati berbagai tantangan bersama, kami belajar saling menjaga dan selalu menjadi rumah terbaik.</p>
+              </div>
+            </li>
+            <li class="cn-story-item">
+              <span class="cn-story-year editable">2029</span>
+              <div>
+                <h3 class="editable">Prosesi Sangjit Penuh Berkah</h3>
+                <p class="editable">Kedua keluarga besar bersatu dalam upacara Sangjit yang meriah dengan hantaran merah keemasan.</p>
+              </div>
+            </li>
+            <li class="cn-story-item">
+              <span class="cn-story-year editable">2030</span>
+              <div>
+                <h3 class="editable">Menuju Gerbang Paifang</h3>
+                <p class="editable">Kini kami siap membuka lembaran baru. Terima kasih telah hadir merayakan kebahagiaan ganda kami.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- BAB 7: GALERI MOMEN -->
+      <section id="galeri" class="cn-section" data-time="SORE" data-stage-title="Galeri">
+        <div class="cn-stage-card cn-wide-card">
+          <div class="cn-stage-tag editable">BAB 07 · ALBUM IMPERIAL</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Potret 16-Bit</p>
+            <h2 class="editable">Galeri Hanfu &amp; Sangjit</h2>
+            <p class="editable">Ketuk foto untuk melihat ilustrasi ukuran penuh.</p>
+          </div>
+
+          <div class="cn-gallery-grid">
+            <figure class="cn-gallery-item image-editable">
+              <img src="assets/gallery-1.jpg" alt="Pasangan Hanfu di Gerbang Bulan Pixel" loading="lazy" decoding="async" data-lightbox />
+            </figure>
+            <figure class="cn-gallery-item image-editable">
+              <img src="assets/gallery-2.jpg" alt="Upacara Tea Pai dan Sangjit Pixel" loading="lazy" decoding="async" data-lightbox />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 8: ANGPAO DIGITAL -->
+      <section id="hadiah" class="cn-section" data-time="MALAM" data-stage-title="Angpao">
+        <div class="cn-stage-card cn-wide-card">
+          <div class="cn-stage-tag editable">BAB 08 · ANGPAO DIGITAL</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Tanda Kasih</p>
+            <h2 class="editable">Angpao &amp; Doa Restu</h2>
+            <p class="editable">Kehadiran dan doa restu Anda adalah kado terindah. Bila berkenan mengirimkan angpao digital, berikut rekening kami:</p>
+          </div>
+
+          <div class="cn-gift-grid">
+            <article class="cn-gift-card">
+              <span class="cn-gift-bank editable">BANK BCA</span>
+              <strong class="cn-gift-number editable" id="rek-bca">8880 5168 88</strong>
+              <p class="cn-gift-owner editable">a.n. Kevin Wijaya</p>
+              <button type="button" class="cn-btn-secondary" data-copy="8880516888">Salin Rekening</button>
+            </article>
+
+            <article class="cn-gift-card">
+              <span class="cn-gift-bank editable">BANK MANDIRI</span>
+              <strong class="cn-gift-number editable" id="rek-mandiri">1680 0928 8881</strong>
+              <p class="cn-gift-owner editable">a.n. Mei Ling Tanoto</p>
+              <button type="button" class="cn-btn-secondary" data-copy="168009288881">Salin Rekening</button>
+            </article>
+          </div>
+
+          <div class="cn-gift-address">
+            <strong class="editable">Alamat Kirim Kado:</strong>
+            <p class="editable">Cluster Gold Coast No. 18, Pantai Indah Kapuk, Jakarta Utara 14470</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 9: BUKU TAMU & RSVP -->
+      <section id="rsvp" class="cn-section" data-time="MALAM" data-stage-title="RSVP">
+        <div class="cn-stage-card cn-wide-card">
+          <div class="cn-stage-tag editable">BAB 09 · BUKU TAMU &amp; RSVP</div>
+          <div class="cn-heading">
+            <p class="cn-eyebrow editable">Konfirmasi Kehadiran</p>
+            <h2 class="editable">Kirim Ucapan &amp; Doa</h2>
+          </div>
+
+          <div class="cn-rsvp-layout">
+            <form id="rsvp-form" class="cn-rsvp-form" novalidate>
+              <div class="cn-field">
+                <label for="rsvp-name">Nama Tamu</label>
+                <input id="rsvp-name" name="guest_name" type="text" required placeholder="Nama Anda atau keluarga" />
+              </div>
+
+              <div class="cn-field-row">
+                <div class="cn-field">
+                  <label for="rsvp-attendance">Kehadiran</label>
+                  <select id="rsvp-attendance" name="attendance">
+                    <option value="hadir">Pasti Hadir</option>
+                    <option value="ragu">Masih Menyesuaikan</option>
+                    <option value="tidak_hadir">Berhalangan Hadir</option>
+                  </select>
+                </div>
+                <div class="cn-field">
+                  <label for="rsvp-count">Jumlah Tamu</label>
+                  <input id="rsvp-count" name="guest_count" type="number" min="1" max="10" value="2" />
+                </div>
+              </div>
+
+              <div class="cn-field">
+                <label for="rsvp-message">Doa &amp; Ucapan</label>
+                <textarea id="rsvp-message" name="message" rows="3" required placeholder="Tulis ucapan hangat untuk Kevin &amp; Mei Ling..."></textarea>
+              </div>
+
+              <button type="submit" class="cn-btn-primary">Kirim Ucapan</button>
+            </form>
+
+            <div class="cn-wishes-panel">
+              <div class="cn-rsvp-summary" id="rsvp-summary">
+                <span>Hadir: <strong data-summary="attending">0</strong></span>
+                <span>Ragu: <strong data-summary="maybe">0</strong></span>
+                <span>Absen: <strong data-summary="declined">0</strong></span>
+              </div>
+              <div id="rsvp-list" class="cn-wishes-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BAB 10: GERBANG PAIFANG PELAMINAN -->
+      <section id="penutup" class="cn-section cn-stage-finale" data-time="MALAM" data-stage-title="Pelaminan">
+        <div class="cn-stage-card cn-finale-card">
+          <div class="cn-stage-tag editable">BAB 10 · GERBANG PAIFANG PELAMINAN</div>
+          <p class="cn-eyebrow editable">Xie Xie · Terima Kasih</p>
+          <h2 class="editable">Sampai Jumpa di Jamuan Bahagia!</h2>
+          <p class="cn-lead editable">Merupakan kebahagiaan dan kehormatan besar bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan merestui perayaan pernikahan kami.</p>
+          <p class="cn-finale-names editable">Kevin &amp; Mei Ling</p>
+          <p class="cn-muted editable">Keluarga Besar Bapak Gunawan Wijaya &amp; Bapak Hendry Tanoto</p>
+
+          <div class="cn-finale-stats">
+            <div><span>SKOR AKHIR</span><strong id="final-score">000000</strong></div>
+            <div><span>YUANBAO</span><strong id="final-gold">00</strong></div>
+          </div>
+
+          <div class="cn-btn-row">
+            <button type="button" id="replay-quest" class="cn-btn-primary">Jalan Ulang dari Bab 1</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Interactive 16-Bit Imperial Courtyard Stage -->
+    <div class="cn-game-stage" aria-hidden="true">
+      <canvas id="cn-game-canvas" class="cn-game-canvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Quick Chapter Map Drawer (non-<nav> to prevent studio overlay collision) -->
+  <div id="cn-nav" class="cn-map-drawer" role="navigation" aria-label="Peta Bab Undangan">
+    <div class="cn-map-title">PETA ISTANA LAMPION · LOMPAT KE BAB</div>
+    <div class="cn-map-links">
+      <button type="button" class="cn-map-item" data-stage="0">01 Beranda</button>
+      <button type="button" class="cn-map-item" data-stage="1">02 Doa</button>
+      <button type="button" class="cn-map-item" data-stage="2">03 Mempelai</button>
+      <button type="button" class="cn-map-item" data-stage="3">04 Acara</button>
+      <button type="button" class="cn-map-item" data-stage="4">05 Lokasi</button>
+      <button type="button" class="cn-map-item" data-stage="5">06 Kisah</button>
+      <button type="button" class="cn-map-item" data-stage="6">07 Galeri</button>
+      <button type="button" class="cn-map-item" data-stage="7">08 Angpao</button>
+      <button type="button" class="cn-map-item" data-stage="8">09 RSVP</button>
+      <button type="button" class="cn-map-item" data-stage="9">10 Pelaminan</button>
+    </div>
+  </div>
+
+  <!-- Bottom On-Screen Controls -->
+  <div id="cn-controls" class="cn-controls" aria-label="Kontrol Karakter">
+    <div class="cn-dpad">
+      <button type="button" id="ctrl-left" class="cn-pad-btn" aria-label="Jalan ke kiri">◀</button>
+      <button type="button" id="ctrl-right" class="cn-pad-btn" aria-label="Jalan ke kanan">▶</button>
+    </div>
+
+    <div class="cn-mid-actions">
+      <button type="button" id="ctrl-auto" class="cn-pill-btn" aria-pressed="false" title="Jalan otomatis menyusuri seluruh undangan">
+        AUTO ▶
+      </button>
+      <button type="button" id="ctrl-map" class="cn-pill-btn" aria-expanded="false" aria-controls="cn-nav" title="Buka peta bab">
+        MAP
+      </button>
+    </div>
+
+    <div class="cn-action-pad">
+      <button type="button" id="ctrl-jump" class="cn-jump-btn" aria-label="Lompat dan sapa warga">囍<span>SAPA</span></button>
+    </div>
+  </div>
+
+  <!-- Lightbox Dialog -->
+  <dialog id="cn-lightbox" class="cn-lightbox">
+    <button type="button" id="cn-lightbox-close" class="cn-lightbox-close" aria-label="Tutup foto">×</button>
+    <img id="cn-lightbox-img" alt="Pratinjau foto" />
+  </dialog>
+
+  <!-- Imperial RPG Dialogue Notification with X Close Button -->
+  <div id="cn-toast" class="cn-toast" role="status" aria-live="polite">
+    <span id="cn-toast-text" class="cn-toast-text"></span>
+    <button type="button" id="cn-toast-close" class="cn-toast-close" aria-label="Tutup dialog">×</button>
+  </div>
+
+  <script src="app.js?v=20261227-01"></script>
+  <script src="editor.js?v=20261227-01"></script>
+  <script src="../workspace-assets.js?v=20261202-01"></script>
+</body>
+</html>

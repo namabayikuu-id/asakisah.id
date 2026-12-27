@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T00:18:35.695Z",
-  "total": 217,
+  "generated_at": "2026-12-27T03:03:36.253Z",
+  "total": 219,
   "categories": [
     {
       "category": "Tradisional",
@@ -16,7 +16,7 @@
     },
     {
       "category": "Modern",
-      "count": 27
+      "count": 24
     },
     {
       "category": "Islami",
@@ -25,6 +25,10 @@
     {
       "category": "Khitanan",
       "count": 8
+    },
+    {
+      "category": "Game 2D",
+      "count": 5
     },
     {
       "category": "Ulang Tahun",
@@ -1119,6 +1123,38 @@
       "has_files": true,
       "thumbnail_url": "templates/flores-manggarai/assets/thumb.jpg",
       "updated_at": "2026-12-26T01:19:46.295Z"
+    },
+    {
+      "template_key": "GAME-2D-CHINA-PIXEL",
+      "slug": "game-2d-china-pixel",
+      "name": "Imperial Hanfu Pixel",
+      "category": "Game 2D",
+      "description": "Undangan pernikahan interaktif bergaya game 2D pixel khas Tionghoa di pelataran istana & kota lampion Jiangnan. Gerakkan karakter busana Hanfu & Xiuhefu mengumpulkan koin yuanbao emas, menyapa warga & panda lucu hingga gerbang Paifang pelaminan.",
+      "primary_color": "#a8161d",
+      "accent_color": "#f5c542",
+      "font_pair": "Press Start 2P + Plus Jakarta Sans",
+      "base_price": 195000,
+      "status": "published",
+      "is_featured": true,
+      "has_files": true,
+      "thumbnail_url": "templates/game-2d-china-pixel/assets/thumb.jpg",
+      "updated_at": "2026-12-27T02:58:51.841Z"
+    },
+    {
+      "template_key": "GAME-2D-JAPANESE-PIXEL",
+      "slug": "game-2d-japanese-pixel",
+      "name": "Sakura Kyoto Pixel",
+      "category": "Game 2D",
+      "description": "Undangan pernikahan interaktif bergaya game 2D pixel khas Jepang di jalanan Kyoto bermandikan bunga sakura. Gerakkan karakter berbusana kimono melewati gerbang torii, lentera chochin, dan NPC hingga pelaminan.",
+      "primary_color": "#c9382b",
+      "accent_color": "#f9b7cc",
+      "font_pair": "Press Start 2P + Plus Jakarta Sans",
+      "base_price": 195000,
+      "status": "published",
+      "is_featured": true,
+      "has_files": true,
+      "thumbnail_url": "templates/game-2d-japanese-pixel/assets/thumb.jpg",
+      "updated_at": "2026-12-27T02:54:41.209Z"
     },
     {
       "template_key": "GORONTALO-BILIU",
@@ -2627,9 +2663,9 @@
     {
       "template_key": "MODERN-CITAMPI-STORY",
       "slug": "modern-citampi-story",
-      "name": "Kisah Citampi Pixel",
-      "category": "Modern",
-      "description": "Undangan pernikahan interaktif bergaya game life-sim RPG pixel khas kota Indonesia ala Citampi Stories. Gerakkan karakter menyusuri trotoar kota hangat, kumpulkan hati cinta, sapa NPC warga, hingga pelaminan janur kuning.",
+      "name": "Adat Jawa Pixel",
+      "category": "Game 2D",
+      "description": "Undangan pernikahan interaktif bergaya game 2D pixel khas Adat Jawa yang mewakili pesona seluruh Pulau Jawa — dari pesisir hingga keraton & pendopo asri. Gerakkan karakter busana batik & kebaya menyusuri kampung Jawa, kumpulkan hati cinta, sapa warga, hingga pelaminan janur kuning.",
       "primary_color": "#cc5233",
       "accent_color": "#ffd447",
       "font_pair": "Press Start 2P + Plus Jakarta Sans",
@@ -2638,7 +2674,7 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/modern-citampi-story/assets/thumb.jpg",
-      "updated_at": "2026-12-27T00:17:23.035Z"
+      "updated_at": "2026-12-27T02:52:36.483Z"
     },
     {
       "template_key": "MODERN-COASTAL",
@@ -2852,7 +2888,7 @@
       "template_key": "MODERN-PIXEL-QUEST",
       "slug": "modern-pixel-quest",
       "name": "Pixel Quest 8-Bit",
-      "category": "Modern",
+      "category": "Game 2D",
       "description": "Undangan pernikahan interaktif bergaya game retro 8-bit ala Mario Bros. Gerakkan karakter pixel berjalan dan melompat untuk menelusuri seluruh babak undangan, mengumpulkan koin, hingga mencapai kastil akhir.",
       "primary_color": "#2659d9",
       "accent_color": "#ffd447",
@@ -2862,7 +2898,7 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/modern-pixel-quest/assets/thumb.jpg",
-      "updated_at": "2026-12-27T00:10:34.817Z"
+      "updated_at": "2026-12-27T00:22:08.201Z"
     },
     {
       "template_key": "MODERN-POLAROID-STORY",
@@ -2964,7 +3000,7 @@
       "template_key": "MODERN-VOXEL-CRAFT",
       "slug": "modern-voxel-craft",
       "name": "Voxel Craft Wedding",
-      "category": "Modern",
+      "category": "Game 2D",
       "description": "Undangan pernikahan interaktif bergaya dunia blok voxel ala Minecraft. Gerakkan karakter kotak berjalan dan melompat untuk mengumpulkan diamond, membuka kotak bonus, dan menelusuri undangan hingga kapel kuarsa.",
       "primary_color": "#4f91ff",
       "accent_color": "#3ce6e0",
@@ -2974,7 +3010,7 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/modern-voxel-craft/assets/thumb.jpg",
-      "updated_at": "2026-12-27T00:15:09.020Z"
+      "updated_at": "2026-12-27T00:22:08.213Z"
     },
     {
       "template_key": "NIAS-HOMBO",

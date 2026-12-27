@@ -189,7 +189,7 @@
 
   musicBtn?.addEventListener('click', () => {
     setMusicState(!soundEnabled);
-    showToast(soundEnabled ? 'Musik Kota Citampi Aktif!' : 'Audio Dijeda');
+    showToast(soundEnabled ? 'Alunan Musik Adat Jawa Aktif!' : 'Audio Dijeda');
   });
 
   // Countdown
@@ -268,7 +268,7 @@
       guest_name: 'Nadia & Bayu',
       attendance: 'hadir',
       guest_count: 2,
-      message: 'Gemes banget tema kotanya mirip Citampi Stories! Sampai ketemu di pelaminan!'
+      message: 'Indah banget nuansa Adat Jawa pixel-nya! Dari batik, pendopo, sampai janur kuningnya terasa hangat!'
     }
   ];
 
@@ -309,7 +309,7 @@
     }
     if (!rsvpList) return;
     if (!list.length) {
-      rsvpList.innerHTML = '<p class="cs-muted">Belum ada ucapan. Jadilah warga pertama yang menulis doa restu!</p>';
+      rsvpList.innerHTML = '<p class="cs-muted">Belum ada ucapan. Jadilah tamu pertama yang menulis doa restu!</p>';
       return;
     }
     rsvpList.innerHTML = list.map((item) => {
@@ -349,18 +349,18 @@
   }
 
   // =========================================================
-  // CITAMPI TOWN LIFE-SIM ENGINE (NPCS, WARUNG, KUCING OREN)
+  // ADAT JAWA PIXEL TOWN ENGINE (SESEPUH, WARUNG, KUCING OREN)
   // =========================================================
   const NPC_DIALOGUES = [
-    'PAK RT: "Selamat ya Bagas & Citra! Jangan lupa undang satu kampung!"',
-    'KUCING OREN: "Meong~ ♥ (Semoga selalu bahagia dan banyak rezeki!)"',
-    'MANG KOPI: "Dulu ketemu pas hujan di warung sini, eh sekarang mau nikah!"',
-    'BU BUNGA: "Rangkaian melati dan janur kuningnya sudah siap di pelaminan!"',
-    'SAHABAT: "Jangan lupa isi buku tamu & RSVP di Bab 09 ya!"',
-    'TIPS KOTA: "Kamu bisa ganti karakter P1/P2 di tombol kanan atas!"',
-    'WARGA: "Seru banget lihat mereka berdua rintis kisah cinta dari nol!"',
-    'KUCING OREN: "Meong! Sebentar lagi sampai di gerbang janur kuning!"',
-    'MC ACARA: "Pelaminan malam sudah bercahaya! Ayo jalan ke Bab 10!"'
+    'PAK RT: "Sugeng rawuh! Selamat ya Bagas & Citra, mugi tansah rukun lan rahayu!"',
+    'KUCING OREN: "Meong~ ♥ (Semoga selalu bahagia dan banyak rezeki di Tanah Jawa!)"',
+    'MANG KOPI: "Dari Priangan sampai Solo dan Jawa Timur, semuanya ikut merestui!"',
+    'BU MELATI: "Rangkaian ronce melati dan janur kuning sudah terpasang di pendopo!"',
+    'SAHABAT: "Jangan lupa isi buku tamu & konfirmasi RSVP di Bab 09 ya!"',
+    'TIPS JAWA: "Kamu bisa ganti karakter P1 (Blangkon) / P2 (Kebaya) di kanan atas!"',
+    'SESEPUH: "Mugi dados keluarga sakinah mawaddah warahmah sampai kakek nenek!"',
+    'KUCING OREN: "Meong! Sebentar lagi sampai di gerbang janur kuning pendopo!"',
+    'MC ACARA: "Lampion pendopo malam sudah bercahaya! Ayo jalan ke Bab 10!"'
   ];
 
   const stageCount = sections.length;
