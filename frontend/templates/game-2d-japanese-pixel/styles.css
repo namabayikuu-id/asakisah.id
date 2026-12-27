@@ -21,7 +21,7 @@
 
   --hud-h: 56px;
   --ctrl-h: 66px;
-  --game-h: 136px;
+  --game-h: 220px;
 }
 
 *,
@@ -38,7 +38,7 @@ body {
   height: 100%;
   font-family: var(--font-body);
   color: var(--ink);
-  background: #2b223d;
+  background: #4e456e;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
 }
@@ -76,7 +76,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px 16px;
-  background: #2b223d url('assets/hero-bg.jpg?v=20261227-01') center center / cover no-repeat;
+  background: #4e456e url('assets/hero-bg.jpg?v=20261227-02') center center / cover no-repeat;
   transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
 }
 
@@ -92,9 +92,9 @@ textarea {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(32, 18, 34, 0.72) 0%,
-    rgba(48, 22, 26, 0.55) 48%,
-    rgba(28, 14, 18, 0.88) 100%
+    rgba(32, 18, 36, 0.34) 0%,
+    rgba(42, 22, 28, 0.24) 48%,
+    rgba(28, 14, 18, 0.58) 100%
   );
   pointer-events: none;
 }
@@ -103,9 +103,10 @@ textarea {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 440px;
-  padding: 22px 20px 24px;
-  background: rgba(46, 22, 24, 0.94);
+  max-width: 420px;
+  padding: 20px 18px 22px;
+  background: rgba(46, 22, 24, 0.86);
+  backdrop-filter: blur(4px);
   color: #fff6f2;
   text-align: center;
   border: 4px solid var(--accent);
@@ -374,31 +375,38 @@ textarea {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-  align-items: center;
+  align-items: flex-start;
   will-change: transform;
+  transition: opacity 0.25s ease, transform 0.2s ease;
+}
+
+body.jp-hide-card .jp-stage-track {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .jp-section {
   flex: 0 0 100vw;
   width: 100vw;
   height: 100%;
-  padding: 12px 16px 8px;
+  padding: 10px 14px 6px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
 }
 
 .jp-stage-card {
   width: 100%;
-  max-width: 650px;
+  max-width: 530px;
   max-height: 100%;
   overflow-y: auto;
-  padding: 18px 20px 20px;
-  background: rgba(255, 248, 244, 0.94);
+  padding: 14px 16px 15px;
+  background: rgba(255, 249, 244, 0.87);
+  backdrop-filter: blur(5px);
   color: var(--ink);
   border: 4px solid var(--wood-dark);
   box-shadow:
-    0 6px 0 rgba(44, 21, 24, 0.52),
+    0 6px 0 rgba(44, 21, 24, 0.45),
     inset 0 0 0 3px #f4c6d5;
   text-align: center;
   user-select: text;
@@ -406,7 +414,7 @@ textarea {
 }
 
 .jp-wide-card {
-  max-width: 820px;
+  max-width: 680px;
 }
 
 .jp-stage-tag {
@@ -1245,7 +1253,7 @@ body.jp-edit-mode .jp-stage-card {
   :root {
     --hud-h: 52px;
     --ctrl-h: 62px;
-    --game-h: 122px;
+    --game-h: 205px;
   }
 
   .jp-hud-time {

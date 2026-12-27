@@ -21,6 +21,7 @@
   const finalScoreEl = document.getElementById('final-score');
   const finalSakuraEl = document.getElementById('final-sakura');
 
+  const cardToggleBtn = document.getElementById('card-toggle');
   const charToggleBtn = document.getElementById('char-toggle');
   const charToggleLabel = document.getElementById('char-toggle-label');
   const musicBtn = document.getElementById('music-toggle');
@@ -496,19 +497,22 @@
   }
 
   function updateStageSizing() {
+    const prevProgress = worldMaxX > 0 ? game.player.worldX / worldMaxX : 0;
     viewW = window.innerWidth;
     stageStride = viewW;
     worldMaxX = Math.max(1, (stageCount - 1) * stageStride);
-    game.player.worldX = Math.max(0, Math.min(worldMaxX, game.player.worldX));
+    sections.forEach((sec) => { sec.style.width = `${stageStride}px`; });
+    game.player.worldX = Math.max(0, Math.min(worldMaxX, prevProgress * worldMaxX));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (skyCanvas && viewportEl) {
-      skyCanvas.width = Math.round(viewportEl.clientWidth * dpr);
-      skyCanvas.height = Math.round(viewportEl.clientHeight * dpr);
+      const rect = viewportEl.getBoundingClientRect();
+      skyCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      skyCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     }
     if (gameCanvas) {
-      const parent = gameCanvas.parentElement;
-      gameCanvas.width = Math.round((parent?.clientWidth || viewW) * dpr);
-      gameCanvas.height = Math.round((parent?.clientHeight || 136) * dpr);
+      const rect = gameCanvas.getBoundingClientRect();
+      gameCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      gameCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     }
   }
 
@@ -622,6 +626,12 @@
       const idx = Number(btn.getAttribute('data-stage') || 0);
       jumpToStage(idx);
     });
+  });
+
+  cardToggleBtn?.addEventListener('click', () => {
+    const hidden = document.body.classList.toggle('jp-hide-card');
+    cardToggleBtn.setAttribute('aria-pressed', String(hidden));
+    showToast(hidden ? 'Mode Pemandangan Kyoto Penuh Aktif (ketuk 👁 untuk tampilkan kartu)' : 'Kartu Undangan Ditampilkan');
   });
 
   charToggleBtn?.addEventListener('click', () => {
@@ -743,7 +753,7 @@
   const kyotoBgImg = new Image();
   let kyotoBgReady = false;
   kyotoBgImg.onload = () => { kyotoBgReady = true; };
-  kyotoBgImg.src = 'assets/world-bg.jpg?v=20261227-01';
+  kyotoBgImg.src = 'assets/world-bg.jpg?v=20261227-02';
 
   function drawKimonoCharacter(ctx, cx, bottomY, isBride, swing, facing) {
     ctx.save();
@@ -971,6 +981,81 @@
     ctx.fillText(npc.talked ? '✿' : '!', sx + 1, by + 13);
   }
 
+  function drawSakuraTree(ctx, sx, groundY, swayPhase) {
+    const sway = Math.round(Math.sin(game.time * 1.9 + swayPhase) * 2);
+    // Gnarled Kyoto cherry wood trunk & branches
+    ctx.fillStyle = '#361c19';
+    ctx.fillRect(sx - 9, groundY - 94, 18, 94);
+    ctx.fillStyle = '#5e3429';
+    ctx.fillRect(sx - 6, groundY - 92, 12, 92);
+    ctx.fillStyle = '#7d493a';
+    ctx.fillRect(sx - 4, groundY - 90, 4, 88);
+    // Spreading branches
+    ctx.fillStyle = '#47251d';
+    ctx.fillRect(sx - 30, groundY - 102, 26, 7);
+    ctx.fillRect(sx + 6, groundY - 98, 28, 7);
+    // Lush layered 16-bit weeping pink sakura blossom canopy
+    const puffs = [
+      [sx - 38 + sway, groundY - 122, 34, 24],
+      [sx + 8 + sway, groundY - 120, 36, 24],
+      [sx - 20 + sway, groundY - 142, 46, 26],
+      [sx - 48 + sway, groundY - 108, 22, 20],
+      [sx + 28 + sway, groundY - 106, 24, 20]
+    ];
+    puffs.forEach(([px, py, pw, ph]) => {
+      ctx.fillStyle = '#c9537b';
+      ctx.fillRect(px, py + 4, pw, ph);
+      ctx.fillStyle = '#f58db0';
+      ctx.fillRect(px + 2, py + 2, pw - 4, ph - 4);
+      ctx.fillStyle = '#ffd1e1';
+      ctx.fillRect(px + 5, py, pw - 10, Math.max(6, ph - 10));
+      ctx.fillStyle = '#fff3f7';
+      ctx.fillRect(px + 9, py + 2, Math.max(6, pw - 20), 4);
+    });
+    // Hanging weeping sakura blossom tendrils
+    ctx.fillStyle = '#ffb5cf';
+    ctx.fillRect(sx - 42 + sway, groundY - 90, 4, 16);
+    ctx.fillRect(sx - 24 + sway, groundY - 88, 4, 18);
+    ctx.fillRect(sx + 22 + sway, groundY - 88, 4, 18);
+    ctx.fillRect(sx + 40 + sway, groundY - 86, 4, 14);
+  }
+
+  function drawMidTorii(ctx, sx, groundY, isNight) {
+    // Walk-through Vermilion Shinto Torii Arch along the Kyoto avenue!
+    ctx.fillStyle = '#241416';
+    ctx.fillRect(sx - 46, groundY - 14, 14, 14);
+    ctx.fillRect(sx + 32, groundY - 14, 14, 14);
+    ctx.fillStyle = '#b82d23';
+    ctx.fillRect(sx - 44, groundY - 124, 10, 112);
+    ctx.fillRect(sx + 34, groundY - 124, 10, 112);
+    ctx.fillStyle = '#e64c3e';
+    ctx.fillRect(sx - 42, groundY - 122, 3, 108);
+    ctx.fillRect(sx + 36, groundY - 122, 3, 108);
+    // Lower beam & curved Kasagi lintel
+    ctx.fillStyle = '#c9382b';
+    ctx.fillRect(sx - 54, groundY - 110, 108, 9);
+    ctx.fillRect(sx - 60, groundY - 128, 120, 10);
+    ctx.fillStyle = '#241416';
+    ctx.fillRect(sx - 64, groundY - 134, 128, 6);
+    ctx.fillStyle = '#f5c856';
+    ctx.fillRect(sx - 7, groundY - 120, 14, 11);
+    // Glowing hanging Chochin lanterns under the Torii eaves!
+    const sway = Math.round(Math.sin(game.time * 2.2 + sx * 0.02) * 1.5);
+    [-26, 26].forEach((ox) => {
+      if (isNight) {
+        ctx.fillStyle = 'rgba(255, 168, 92, 0.25)';
+        ctx.fillRect(sx + ox - 11 + sway, groundY - 102, 22, 24);
+      }
+      ctx.fillStyle = '#d93226';
+      ctx.fillRect(sx + ox - 5 + sway, groundY - 100, 10, 15);
+      ctx.fillStyle = '#ffbf66';
+      ctx.fillRect(sx + ox - 3 + sway, groundY - 98, 6, 11);
+      ctx.fillStyle = '#241416';
+      ctx.fillRect(sx + ox - 4 + sway, groundY - 101, 8, 2);
+      ctx.fillRect(sx + ox - 4 + sway, groundY - 85, 8, 2);
+    });
+  }
+
   function drawSkyScene(progress) {
     if (!skyCanvas) return;
     const ctx = skyCanvas.getContext('2d');
@@ -982,53 +1067,75 @@
     ctx.save();
     ctx.scale(dpr, dpr);
 
-    // 1. Authentic 16-bit Kyoto Sakura Street Panorama (seamlessly mirrored-tiled!)
+    // Bright spring-to-evening sky backdrop behind panorama (fills extra height on tall phones!)
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
+    if (progress <= 0.4) {
+      skyGrad.addColorStop(0, '#8cc4e8');
+      skyGrad.addColorStop(0.55, '#f6dfd4');
+      skyGrad.addColorStop(1, '#e8d0b8');
+    } else if (progress <= 0.72) {
+      skyGrad.addColorStop(0, '#7c538c');
+      skyGrad.addColorStop(0.55, '#eb9982');
+      skyGrad.addColorStop(1, '#f5cfa4');
+    } else {
+      skyGrad.addColorStop(0, '#1e204a');
+      skyGrad.addColorStop(0.6, '#47305c');
+      skyGrad.addColorStop(1, '#3d2842');
+    }
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 1. Authentic 16-bit Kyoto Sakura Street Panorama — full-height edge-to-edge horizon-aligned!
     if (kyotoBgReady && kyotoBgImg.naturalWidth > 0) {
-      const scale = Math.max(h / kyotoBgImg.naturalHeight, 1);
+      const scale = Math.max(h / kyotoBgImg.naturalHeight, 0.9);
       const tileW = Math.ceil(kyotoBgImg.naturalWidth * scale);
       const tileH = Math.ceil(kyotoBgImg.naturalHeight * scale);
+      const drawY = Math.round(h - tileH);
       const scrollX = game.player.worldX * 0.34;
       const startTile = Math.floor(scrollX / tileW) - 1;
       const count = Math.ceil(w / tileW) + 3;
-      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingEnabled = false;
       for (let i = 0; i < count; i += 1) {
         const idx = startTile + i;
         const dx = Math.round(idx * tileW - scrollX);
         ctx.save();
         if (Math.abs(idx) % 2 === 1) {
-          ctx.translate(dx + tileW, 0);
+          ctx.translate(dx + tileW, drawY);
           ctx.scale(-1, 1);
           ctx.drawImage(kyotoBgImg, 0, 0, tileW, tileH);
         } else {
-          ctx.drawImage(kyotoBgImg, dx, 0, tileW, tileH);
+          ctx.drawImage(kyotoBgImg, dx, drawY, tileW, tileH);
         }
         ctx.restore();
       }
 
-      // Kyoto Time-of-Day: Spring Morning -> Golden Sakura Sunset -> Indigo Chochin Night!
-      if (progress > 0.35 && progress <= 0.7) {
-        const t = (progress - 0.35) / 0.35;
+      // Soft top feather so panorama merges invisibly into upper sky on tall mobile screens
+      if (drawY > 4) {
+        const feather = ctx.createLinearGradient(0, drawY, 0, drawY + 48);
+        feather.addColorStop(0, progress > 0.72 ? 'rgba(30, 32, 74, 0.9)' : 'rgba(246, 223, 212, 0.85)');
+        feather.addColorStop(1, 'rgba(246, 223, 212, 0)');
+        ctx.fillStyle = feather;
+        ctx.fillRect(0, drawY, w, 48);
+      }
+
+      // Gentle Time-of-Day atmosphere (never dark/muddy so Kyoto architecture ALWAYS pops!)
+      if (progress > 0.4 && progress <= 0.72) {
+        const t = (progress - 0.4) / 0.32;
         const duskGrad = ctx.createLinearGradient(0, 0, 0, h);
-        duskGrad.addColorStop(0, `rgba(122, 52, 98, ${(t * 0.36).toFixed(3)})`);
-        duskGrad.addColorStop(0.55, `rgba(235, 118, 92, ${(t * 0.38).toFixed(3)})`);
-        duskGrad.addColorStop(1, `rgba(255, 196, 152, ${(t * 0.22).toFixed(3)})`);
+        duskGrad.addColorStop(0, `rgba(148, 62, 110, ${(t * 0.24).toFixed(3)})`);
+        duskGrad.addColorStop(0.6, `rgba(242, 134, 96, ${(t * 0.22).toFixed(3)})`);
+        duskGrad.addColorStop(1, `rgba(255, 206, 152, ${(t * 0.12).toFixed(3)})`);
         ctx.fillStyle = duskGrad;
         ctx.fillRect(0, 0, w, h);
-      } else if (progress > 0.7) {
-        const t = Math.min(1, (progress - 0.7) / 0.22);
+      } else if (progress > 0.72) {
+        const t = Math.min(1, (progress - 0.72) / 0.22);
         const nightGrad = ctx.createLinearGradient(0, 0, 0, h);
-        nightGrad.addColorStop(0, `rgba(18, 16, 46, ${(0.42 + t * 0.44).toFixed(3)})`);
-        nightGrad.addColorStop(0.6, `rgba(38, 22, 56, ${(0.32 + t * 0.36).toFixed(3)})`);
-        nightGrad.addColorStop(1, `rgba(28, 16, 36, ${(0.24 + t * 0.32).toFixed(3)})`);
+        nightGrad.addColorStop(0, `rgba(22, 20, 58, ${(0.24 + t * 0.24).toFixed(3)})`);
+        nightGrad.addColorStop(0.65, `rgba(42, 26, 66, ${(0.18 + t * 0.18).toFixed(3)})`);
+        nightGrad.addColorStop(1, `rgba(34, 18, 46, ${(0.14 + t * 0.16).toFixed(3)})`);
         ctx.fillStyle = nightGrad;
         ctx.fillRect(0, 0, w, h);
       }
-    } else {
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#4d3b69');
-      grad.addColorStop(1, '#f7d6e0');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
     }
 
     ctx.imageSmoothingEnabled = false;
@@ -1042,13 +1149,13 @@
       ctx.fillRect(Math.round(px + 2), Math.round(py + 2), p.size - 1, Math.max(2, p.size - 2));
     });
 
-    // 3. Evening Stars & Warm Glowing Fireflies
+    // 3. Evening Stars
     if (progress > 0.65) {
       const alpha = Math.min(1, (progress - 0.65) / 0.25);
       ctx.fillStyle = `rgba(255, 245, 210, ${alpha.toFixed(2)})`;
       for (let i = 0; i < 32; i += 1) {
         const sx = ((i * 143 - game.player.worldX * 0.04) % (w + 40) + (w + 40)) % (w + 40) - 20;
-        const sy = 14 + ((i * 53) % Math.max(70, Math.floor(h * 0.42)));
+        const sy = 14 + ((i * 53) % Math.max(70, Math.floor(h * 0.36)));
         ctx.fillRect(Math.round(sx), Math.round(sy), 3, 3);
       }
     }
@@ -1074,14 +1181,41 @@
     const groundY = h - 38;
     const playerScreenX = getPlayerScreenX();
     const camX = game.player.worldX - playerScreenX;
-    const isNight = progress > 0.68;
+    const isNight = progress > 0.7;
 
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
     ctx.imageSmoothingEnabled = false;
 
-    // 1. Ishidatami Japanese Cobblestone Shrine Walkway + Mossy Border + Chochin Stone Lanterns
+    // 0. Lush Foreground Blooming Sakura Trees & Walk-Through Vermilion Torii Gates along the Kyoto street!
+    const landmarkSpacing = 310;
+    const firstLandmark = Math.floor((camX - 120) / landmarkSpacing);
+    const lastLandmark = Math.ceil((camX + w + 120) / landmarkSpacing);
+    for (let idx = firstLandmark; idx <= lastLandmark; idx += 1) {
+      const lx = Math.round(idx * landmarkSpacing - camX);
+      if (Math.abs(idx) % 2 === 0) {
+        drawSakuraTree(ctx, lx, groundY, idx * 1.1);
+      } else {
+        drawMidTorii(ctx, lx, groundY, isNight);
+      }
+    }
+
+    // Traditional Vermilion Wooden Shrine Fence Railings behind walkway
+    ctx.fillStyle = isNight ? '#7a2520' : '#b83227';
+    ctx.fillRect(0, groundY - 22, w, 4);
+    ctx.fillRect(0, groundY - 12, w, 3);
+    const fenceStep = 38;
+    const fenceStart = Math.floor(camX / fenceStep) - 1;
+    for (let i = 0; i < Math.ceil(w / fenceStep) + 3; i += 1) {
+      const fx = Math.round((fenceStart + i) * fenceStep - camX);
+      ctx.fillStyle = isNight ? '#5c1a17' : '#8f2219';
+      ctx.fillRect(fx, groundY - 26, 6, 26);
+      ctx.fillStyle = '#241416';
+      ctx.fillRect(fx - 1, groundY - 28, 8, 3);
+    }
+
+    // 1. Ishidatami Japanese Cobblestone Shrine Walkway + Mossy Border + Stone & Chochin Lanterns
     ctx.fillStyle = isNight ? '#585366' : '#cfc7b8';
     ctx.fillRect(0, groundY, w, 20);
     ctx.fillStyle = isNight ? '#726c82' : '#e6dfd1';
@@ -1099,43 +1233,23 @@
       ctx.fillStyle = isNight ? '#3e3a4a' : '#9e9688';
       ctx.fillRect(sx, groundY + 2, 2, 14);
       ctx.fillRect(sx + 18, groundY + 8, 2, 8);
-      // Fallen pink sakura petal specks on cobblestone
       if (Math.abs(tIdx) % 3 === 0) {
         ctx.fillStyle = '#f9b7cc';
         ctx.fillRect(sx + 8, groundY + 5, 4, 2);
         ctx.fillRect(sx + 24, groundY + 11, 3, 2);
       }
-      // Ishidoro Stone Lanterns & Hanging Red Chochin Posts along path!
       if (Math.abs(tIdx) % 9 === 4) {
-        // Stone pedestal + lantern box + curved stone roof
         ctx.fillStyle = '#47424a';
-        ctx.fillRect(sx + 6, groundY - 38, 16, 38);
+        ctx.fillRect(sx + 6, groundY - 40, 16, 40);
         ctx.fillStyle = isNight ? '#7c7685' : '#aba499';
-        ctx.fillRect(sx + 8, groundY - 36, 12, 36);
+        ctx.fillRect(sx + 8, groundY - 38, 12, 38);
         ctx.fillStyle = '#47424a';
-        ctx.fillRect(sx + 2, groundY - 46, 24, 9);
+        ctx.fillRect(sx + 2, groundY - 48, 24, 9);
         ctx.fillStyle = isNight ? '#ffdf6b' : '#ffeaa8';
-        ctx.fillRect(sx + 10, groundY - 34, 8, 9);
+        ctx.fillRect(sx + 10, groundY - 36, 8, 9);
         if (isNight) {
           ctx.fillStyle = 'rgba(255, 223, 107, 0.24)';
-          ctx.fillRect(sx + 1, groundY - 40, 26, 22);
-        }
-      } else if (Math.abs(tIdx) % 9 === 8) {
-        // Wooden post with glowing Red Chochin paper lantern!
-        ctx.fillStyle = '#361c19';
-        ctx.fillRect(sx + 10, groundY - 64, 4, 64);
-        ctx.fillRect(sx + 10, groundY - 64, 16, 4);
-        const sway = Math.round(Math.sin(game.time * 2.5 + tIdx) * 1.5);
-        ctx.fillStyle = '#c9382b';
-        ctx.fillRect(sx + 18 + sway, groundY - 58, 11, 15);
-        ctx.fillStyle = '#ff9d5c';
-        ctx.fillRect(sx + 20 + sway, groundY - 56, 7, 11);
-        ctx.fillStyle = '#361c19';
-        ctx.fillRect(sx + 19 + sway, groundY - 59, 9, 2);
-        ctx.fillRect(sx + 19 + sway, groundY - 43, 9, 2);
-        if (isNight) {
-          ctx.fillStyle = 'rgba(255, 130, 75, 0.22)';
-          ctx.fillRect(sx + 12 + sway, groundY - 62, 23, 23);
+          ctx.fillRect(sx + 1, groundY - 42, 26, 22);
         }
       }
     }
