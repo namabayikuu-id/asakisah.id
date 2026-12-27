@@ -813,52 +813,12 @@
   }, { passive: false });
 
   // =========================================================
-  // CITAMPI TOWN RENDERER (HOUSES, WARUNG, KUCING OREN, JANUR)
+  // AUTHENTIC 16-BIT CITAMPI STORIES TOWN RENDERER
   // =========================================================
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function lerpRgb(c1, c2, t) {
-    return `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
-  }
-
-  function getTimePalette(p) {
-    const mornTop = [45, 120, 201];
-    const mornBot = [181, 227, 255];
-    const aftTop = [92, 74, 152];
-    const aftBot = [245, 156, 98];
-    const nightTop = [16, 23, 54];
-    const nightBot = [45, 64, 124];
-
-    if (p < 0.42) {
-      return {
-        top: `rgb(${mornTop.join(',')})`,
-        bot: `rgb(${mornBot.join(',')})`,
-        hill: '#4ca66b',
-        cloud: '#ffffff',
-        starAlpha: 0,
-        night: false
-      };
-    }
-    if (p < 0.74) {
-      const t = (p - 0.42) / 0.32;
-      return {
-        top: lerpRgb(mornTop, aftTop, t),
-        bot: lerpRgb(mornBot, aftBot, t),
-        hill: lerpRgb([76, 166, 107], [48, 92, 68], t),
-        cloud: lerpRgb([255, 255, 255], [255, 214, 184], t),
-        starAlpha: Math.max(0, (t - 0.5) * 1.4),
-        night: t > 0.65
-      };
-    }
-    const t = Math.min(1, (p - 0.74) / 0.2);
-    return {
-      top: lerpRgb(aftTop, nightTop, t),
-      bot: lerpRgb(aftBot, nightBot, t),
-      hill: '#1e4238',
-      cloud: '#4b5785',
-      starAlpha: 1,
-      night: true
-    };
-  }
+  const townBgImg = new Image();
+  let townBgReady = false;
+  townBgImg.onload = () => { townBgReady = true; };
+  townBgImg.src = 'assets/world-bg.jpg?v=20261226-02';
 
   function drawChibiTownCharacter(ctx, cx, bottomY, isBride, swing, facing) {
     ctx.save();
@@ -866,106 +826,228 @@
     ctx.scale(facing, 1);
 
     const step = Math.sin(swing) * 4;
+    const arm = -Math.sin(swing) * 4;
+    const bob = Math.abs(Math.sin(swing)) * 1.5;
+    ctx.translate(0, -bob);
+
     if (!isBride) {
-      // Dark trousers + shoes
-      ctx.fillStyle = '#22293d';
-      ctx.fillRect(-6 - step * 0.5, -14, 5, 14);
-      ctx.fillRect(1 + step * 0.5, -14, 5, 14);
-      // Warm Indonesian Batik shirt
-      ctx.fillStyle = '#472514';
-      ctx.fillRect(-9, -31, 18, 18);
-      ctx.fillStyle = '#8a4b2a';
-      ctx.fillRect(-7, -29, 14, 15);
-      ctx.fillStyle = '#e8b04b';
-      ctx.fillRect(-5, -26, 3, 3);
-      ctx.fillRect(2, -22, 3, 3);
-      ctx.fillRect(-3, -18, 3, 2);
-      // Chibi rounded pixel head
-      ctx.fillStyle = '#2b1c17';
-      ctx.fillRect(-10, -49, 20, 19);
-      ctx.fillStyle = '#f7c89e';
-      ctx.fillRect(-8, -46, 16, 15);
-      ctx.fillStyle = '#2b1c17';
-      ctx.fillRect(-8, -48, 16, 6);
-      ctx.fillRect(2, -41, 3, 4);
+      // Soft dark-brown outline & shoes/trousers (warm Citampi chibi style)
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-7 - step * 0.45, -14, 6, 14);
+      ctx.fillRect(1 + step * 0.45, -14, 6, 14);
+      ctx.fillStyle = '#2d3448';
+      ctx.fillRect(-6 - step * 0.45, -13, 4, 10);
+      ctx.fillRect(2 + step * 0.45, -13, 4, 10);
+      ctx.fillStyle = '#5c331e';
+      ctx.fillRect(-6 - step * 0.45, -4, 5, 3);
+      ctx.fillRect(2 + step * 0.45, -4, 5, 3);
+
+      // Detailed Sogan Batik Beskap + White Jasmine Garland
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-10, -32, 20, 20);
+      ctx.fillStyle = '#7d4423';
+      ctx.fillRect(-8, -30, 16, 17);
+      ctx.fillStyle = '#a35d33';
+      ctx.fillRect(-8, -30, 5, 17);
+      // Golden Batik motif pixels
+      ctx.fillStyle = '#e8b34d';
+      ctx.fillRect(-6, -27, 2, 2);
+      ctx.fillRect(3, -25, 2, 2);
+      ctx.fillRect(-5, -20, 2, 2);
+      ctx.fillRect(4, -18, 2, 2);
+      // Jasmine garland (ronce melati)
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(2, -41, 1, 2);
+      ctx.fillRect(-3, -30, 2, 7);
+      ctx.fillRect(2, -30, 2, 7);
+      ctx.fillRect(-1, -24, 3, 5);
+      ctx.fillStyle = '#ffe57f';
+      ctx.fillRect(0, -25, 1, 2);
+      // Swinging arm
+      ctx.fillStyle = '#6b381c';
+      ctx.fillRect(-2 + arm * 0.5, -29, 5, 11);
+      ctx.fillStyle = '#f5c59b';
+      ctx.fillRect(-2 + arm * 0.5, -19, 4, 3);
+
+      // Rounded Citampi Chibi Head + Blangkon!
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-11, -52, 22, 21);
+      ctx.fillStyle = '#f7c9a0';
+      ctx.fillRect(-9, -49, 18, 17);
+      ctx.fillStyle = '#ffdfc2';
+      ctx.fillRect(-8, -48, 5, 14);
+      // Javanese Sogan Blangkon + bangs
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-11, -55, 22, 8);
+      ctx.fillStyle = '#8c4f28';
+      ctx.fillRect(-9, -54, 18, 6);
+      ctx.fillStyle = '#e8b34d';
+      ctx.fillRect(-7, -53, 14, 2);
+      ctx.fillRect(-5, -50, 10, 1);
+      ctx.fillStyle = '#2e1d17';
+      ctx.fillRect(-8, -48, 15, 3);
+      // Warm sparkling anime-pixel eye, blush & happy smile
+      ctx.fillStyle = '#2e1c16';
+      ctx.fillRect(2, -43, 4, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(2, -43, 2, 2);
       ctx.fillStyle = '#f799a8';
-      ctx.fillRect(0, -36, 4, 2);
+      ctx.fillRect(-1, -38, 4, 2);
+      ctx.fillStyle = '#b85c52';
+      ctx.fillRect(3, -36, 4, 2);
     } else {
-      // Batik kain skirt + Pastel Kebaya
+      // Batik Kain Skirt + Pastel Pink Kebaya Modern
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-9, -17, 18, 17);
+      ctx.fillStyle = '#8f4c24';
+      ctx.fillRect(-8, -16, 16, 15);
+      ctx.fillStyle = '#e8b34d';
+      ctx.fillRect(-6, -13, 3, 2);
+      ctx.fillRect(2, -10, 3, 2);
+      ctx.fillRect(-4, -6, 3, 2);
+      // Pink Kebaya bodice + golden brooch
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-10, -32, 20, 17);
+      ctx.fillStyle = '#ffe5ee';
+      ctx.fillRect(-8, -30, 16, 14);
+      ctx.fillStyle = '#f7c1d4';
+      ctx.fillRect(3, -30, 5, 14);
+      ctx.fillStyle = '#ffd447';
+      ctx.fillRect(-1, -27, 4, 4);
       ctx.fillStyle = '#a35629';
-      ctx.fillRect(-8, -16, 16, 16);
-      ctx.fillStyle = '#e8b04b';
-      ctx.fillRect(-6, -12, 4, 3);
-      ctx.fillRect(2, -7, 4, 3);
-      ctx.fillStyle = '#472514';
-      ctx.fillRect(-9, -31, 18, 16);
-      ctx.fillStyle = '#fff3f6';
-      ctx.fillRect(-7, -29, 14, 14);
-      ctx.fillStyle = '#ffd447';
-      ctx.fillRect(-2, -25, 4, 4);
-      // Chibi Head + Jasmine Melati hairpiece
-      ctx.fillStyle = '#2b1c17';
-      ctx.fillRect(-10, -49, 20, 20);
+      ctx.fillRect(-8, -28, 4, 11);
+      // Swinging arm
+      ctx.fillStyle = '#ffe5ee';
+      ctx.fillRect(-2 + arm * 0.45, -29, 5, 9);
       ctx.fillStyle = '#f9cfa6';
-      ctx.fillRect(-7, -46, 15, 15);
-      ctx.fillStyle = '#2b1c17';
-      ctx.fillRect(-8, -48, 16, 5);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-9, -47, 5, 5);
+      ctx.fillRect(-2 + arm * 0.45, -20, 4, 3);
+
+      // Rounded Citampi Chibi Head + Konde + Jasmine Melati Ornaments!
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(-12, -52, 23, 22);
+      ctx.fillStyle = '#2e1d17';
+      ctx.fillRect(-11, -51, 21, 18);
+      ctx.fillStyle = '#f9cfa6';
+      ctx.fillRect(-8, -49, 17, 17);
+      ctx.fillStyle = '#ffe6cc';
+      ctx.fillRect(-7, -48, 5, 14);
+      ctx.fillStyle = '#2e1d17';
+      ctx.fillRect(-9, -51, 18, 5);
+      // Golden Cunduk Mentul + Cascading White Jasmine Melati
       ctx.fillStyle = '#ffd447';
-      ctx.fillRect(-8, -46, 2, 2);
-      ctx.fillStyle = '#2b1c17';
-      ctx.fillRect(2, -41, 3, 4);
+      ctx.fillRect(-6, -56, 3, 4);
+      ctx.fillRect(0, -57, 3, 5);
+      ctx.fillRect(5, -55, 3, 3);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(2, -41, 1, 2);
-      ctx.fillStyle = '#f799a8';
-      ctx.fillRect(0, -36, 4, 2);
+      ctx.fillRect(-11, -48, 4, 15);
+      ctx.fillStyle = '#fff0a8';
+      ctx.fillRect(-10, -45, 2, 2);
+      ctx.fillRect(-10, -39, 2, 2);
+      // Sparkling chibi eyes, rosy cheeks & sweet smile
+      ctx.fillStyle = '#2e1c16';
+      ctx.fillRect(2, -43, 4, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(2, -43, 2, 2);
+      ctx.fillStyle = '#f799ad';
+      ctx.fillRect(-1, -38, 4, 2);
+      ctx.fillStyle = '#c45c6c';
+      ctx.fillRect(3, -36, 4, 2);
     }
     ctx.restore();
+  }
+
+  function drawOrangeCat(ctx, sx, groundY, bounce = 0) {
+    const y = Math.round(groundY - bounce);
+    const tailWag = Math.round(Math.sin(game.time * 4.5 + sx * 0.05) * 3);
+    const blink = Math.sin(game.time * 1.9 + sx) > 0.94;
+    // Soft shadow
+    ctx.fillStyle = 'rgba(59, 35, 24, 0.25)';
+    ctx.fillRect(sx - 11, groundY - 2, 22, 4);
+    // Swishing tabby tail
+    ctx.fillStyle = '#8f4410';
+    ctx.fillRect(sx + 8, y - 14 + tailWag, 5, 9);
+    ctx.fillStyle = '#f28c28';
+    ctx.fillRect(sx + 9, y - 13 + tailWag, 3, 7);
+    // Chubby tabby body with stripes
+    ctx.fillStyle = '#472514';
+    ctx.fillRect(sx - 10, y - 16, 20, 16);
+    ctx.fillStyle = '#f59836';
+    ctx.fillRect(sx - 8, y - 14, 16, 13);
+    ctx.fillStyle = '#d16b1b';
+    ctx.fillRect(sx - 8, y - 11, 4, 2);
+    ctx.fillRect(sx + 4, y - 11, 4, 2);
+    ctx.fillStyle = '#fff0cf';
+    ctx.fillRect(sx - 4, y - 9, 8, 8);
+    // Cute tabby head & pointed ears
+    ctx.fillStyle = '#472514';
+    ctx.fillRect(sx - 8, y - 26, 16, 13);
+    ctx.fillRect(sx - 8, y - 29, 5, 4);
+    ctx.fillRect(sx + 3, y - 29, 5, 4);
+    ctx.fillStyle = '#f59836';
+    ctx.fillRect(sx - 7, y - 25, 14, 11);
+    ctx.fillStyle = '#ffb5c2';
+    ctx.fillRect(sx - 6, y - 27, 2, 2);
+    ctx.fillRect(sx + 4, y - 27, 2, 2);
+    ctx.fillStyle = '#d16b1b';
+    ctx.fillRect(sx - 2, y - 25, 4, 2);
+    // Happy blinking eyes & pink nose
+    ctx.fillStyle = '#2e1c16';
+    if (blink) {
+      ctx.fillRect(sx - 5, y - 20, 3, 1);
+      ctx.fillRect(sx + 2, y - 20, 3, 1);
+    } else {
+      ctx.fillRect(sx - 5, y - 21, 3, 3);
+      ctx.fillRect(sx + 2, y - 21, 3, 3);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(sx - 5, y - 21, 1, 1);
+      ctx.fillRect(sx + 2, y - 21, 1, 1);
+    }
+    ctx.fillStyle = '#ff85a2';
+    ctx.fillRect(sx - 1, y - 18, 2, 2);
   }
 
   function drawTownNpc(ctx, sx, groundY, npc) {
     const bounce = Math.round(npc.bounce);
     if (npc.isCat) {
-      // Cute Citampi Kucing Oren!
-      const y = groundY - bounce;
-      ctx.fillStyle = '#a85314';
-      ctx.fillRect(sx - 9, y - 16, 18, 16);
-      ctx.fillStyle = '#f59331';
-      ctx.fillRect(sx - 7, y - 14, 14, 14);
-      ctx.fillRect(sx - 6, y - 22, 12, 10);
-      ctx.fillStyle = '#a85314';
-      ctx.fillRect(sx - 6, y - 25, 4, 4);
-      ctx.fillRect(sx + 2, y - 25, 4, 4);
-      ctx.fillStyle = '#1c1a24';
-      ctx.fillRect(sx - 4, y - 19, 2, 2);
-      ctx.fillRect(sx + 2, y - 19, 2, 2);
-      ctx.fillStyle = '#ffc77d';
-      ctx.fillRect(sx - 3, y - 10, 6, 5);
+      drawOrangeCat(ctx, sx, groundY, bounce);
     } else {
       const y = groundY - bounce;
-      ctx.fillStyle = '#2c2f3d';
-      ctx.fillRect(sx - 6, y - 14, 12, 14);
+      ctx.fillStyle = 'rgba(59, 35, 24, 0.24)';
+      ctx.fillRect(sx - 10, groundY - 2, 20, 4);
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(sx - 7, y - 15, 14, 15);
+      ctx.fillStyle = '#2f384d';
+      ctx.fillRect(sx - 6, y - 14, 12, 13);
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(sx - 9, y - 31, 18, 17);
       ctx.fillStyle = npc.shirt;
-      ctx.fillRect(sx - 8, y - 29, 16, 16);
-      ctx.fillStyle = '#f5c49a';
-      ctx.fillRect(sx - 7, y - 43, 14, 14);
-      ctx.fillStyle = '#2b1c17';
-      ctx.fillRect(sx - 8, y - 46, 16, 5);
-      ctx.fillRect(sx - 4, y - 38, 2, 3);
-      ctx.fillRect(sx + 2, y - 38, 2, 3);
+      ctx.fillRect(sx - 8, y - 30, 16, 15);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(sx - 8, y - 30, 5, 15);
+      ctx.fillStyle = '#3b2318';
+      ctx.fillRect(sx - 9, y - 48, 18, 18);
+      ctx.fillStyle = '#f5c59b';
+      ctx.fillRect(sx - 7, y - 46, 14, 15);
+      ctx.fillStyle = '#2e1d17';
+      ctx.fillRect(sx - 8, y - 48, 16, 6);
+      ctx.fillRect(sx - 5, y - 41, 3, 4);
+      ctx.fillRect(sx + 2, y - 41, 3, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(sx - 5, y - 41, 1, 2);
+      ctx.fillRect(sx + 2, y - 41, 1, 2);
+      ctx.fillStyle = '#f799a8';
+      ctx.fillRect(sx - 6, y - 36, 3, 2);
+      ctx.fillRect(sx + 3, y - 36, 3, 2);
     }
 
-    // Floating RPG "!" Speech Bubble
+    // Cozy RPG "!" Speech Bubble with pointer tail
     const bob = Math.sin(game.time * 5 + npc.u * 4) * 3;
-    const by = Math.round(groundY - (npc.isCat ? 48 : 68) - bounce + bob);
+    const by = Math.round(groundY - (npc.isCat ? 52 : 72) - bounce + bob);
     ctx.fillStyle = '#472514';
-    ctx.fillRect(sx - 11, by, 22, 18);
-    ctx.fillStyle = npc.talked ? '#e8f5e9' : '#ffd447';
-    ctx.fillRect(sx - 9, by + 2, 18, 14);
-    ctx.fillStyle = npc.talked ? '#2d9c54' : '#c92a4d';
+    ctx.fillRect(sx - 12, by, 24, 19);
+    ctx.fillRect(sx - 3, by + 19, 6, 4);
+    ctx.fillStyle = npc.talked ? '#e8f8ed' : '#fff2bd';
+    ctx.fillRect(sx - 10, by + 2, 20, 15);
+    ctx.fillStyle = npc.talked ? '#2d9c54' : '#e84a70';
     ctx.font = 'bold 10px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(npc.talked ? '♥' : '!', sx + 1, by + 13);
@@ -981,47 +1063,78 @@
 
     ctx.save();
     ctx.scale(dpr, dpr);
+
+    // 1. Authentic 16-bit Citampi Indonesian Neighborhood Panorama (seamlessly mirrored-tiled!)
+    if (townBgReady && townBgImg.naturalWidth > 0) {
+      const scale = Math.max(h / townBgImg.naturalHeight, 1);
+      const tileW = Math.ceil(townBgImg.naturalWidth * scale);
+      const tileH = Math.ceil(townBgImg.naturalHeight * scale);
+      const scrollX = game.player.worldX * 0.34;
+      const startTile = Math.floor(scrollX / tileW) - 1;
+      const count = Math.ceil(w / tileW) + 3;
+      ctx.imageSmoothingEnabled = true;
+      for (let i = 0; i < count; i += 1) {
+        const idx = startTile + i;
+        const dx = Math.round(idx * tileW - scrollX);
+        ctx.save();
+        if (Math.abs(idx) % 2 === 1) {
+          ctx.translate(dx + tileW, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(townBgImg, 0, 0, tileW, tileH);
+        } else {
+          ctx.drawImage(townBgImg, dx, 0, tileW, tileH);
+        }
+        ctx.restore();
+      }
+
+      // Cozy Citampi Time-of-Day Cycle: Morning -> Golden Sore -> Starry Lampion Malam!
+      if (progress > 0.35 && progress <= 0.7) {
+        const t = (progress - 0.35) / 0.35;
+        const soreGrad = ctx.createLinearGradient(0, 0, 0, h);
+        soreGrad.addColorStop(0, `rgba(110, 58, 128, ${(t * 0.36).toFixed(3)})`);
+        soreGrad.addColorStop(0.55, `rgba(242, 132, 68, ${(t * 0.44).toFixed(3)})`);
+        soreGrad.addColorStop(1, `rgba(255, 198, 108, ${(t * 0.25).toFixed(3)})`);
+        ctx.fillStyle = soreGrad;
+        ctx.fillRect(0, 0, w, h);
+      } else if (progress > 0.7) {
+        const t = Math.min(1, (progress - 0.7) / 0.22);
+        const nightGrad = ctx.createLinearGradient(0, 0, 0, h);
+        nightGrad.addColorStop(0, `rgba(12, 18, 48, ${(0.38 + t * 0.48).toFixed(3)})`);
+        nightGrad.addColorStop(0.6, `rgba(26, 36, 78, ${(0.3 + t * 0.4).toFixed(3)})`);
+        nightGrad.addColorStop(1, `rgba(20, 24, 52, ${(0.25 + t * 0.34).toFixed(3)})`);
+        ctx.fillStyle = nightGrad;
+        ctx.fillRect(0, 0, w, h);
+      }
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#3d85d6');
+      grad.addColorStop(1, '#fff3d6');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
     ctx.imageSmoothingEnabled = false;
 
-    const pal = getTimePalette(progress);
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, pal.top);
-    grad.addColorStop(1, pal.bot);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    if (pal.starAlpha > 0.02) {
-      ctx.fillStyle = `rgba(255, 248, 200, ${Math.min(1, pal.starAlpha)})`;
-      for (let i = 0; i < 38; i += 1) {
+    // 2. Twinkling Stars & Warm Golden Fireflies in Evening/Night!
+    if (progress > 0.62) {
+      const alpha = Math.min(1, (progress - 0.62) / 0.26);
+      ctx.fillStyle = `rgba(255, 248, 200, ${alpha.toFixed(2)})`;
+      for (let i = 0; i < 36; i += 1) {
         const sx = ((i * 137 - game.player.worldX * 0.04) % (w + 40) + (w + 40)) % (w + 40) - 20;
-        const sy = 14 + ((i * 57) % Math.max(80, Math.floor(h * 0.54)));
+        const sy = 14 + ((i * 57) % Math.max(80, Math.floor(h * 0.45)));
         ctx.fillRect(Math.round(sx), Math.round(sy), 3, 3);
+      }
+      // Warm drifting evening fireflies!
+      for (let i = 0; i < 14; i += 1) {
+        const fx = (((i * 123 + Math.sin(game.time * 1.2 + i) * 30 - game.player.worldX * 0.2) % (w + 40)) + (w + 40)) % (w + 40) - 20;
+        const fy = h * 0.42 + ((i * 41) % Math.max(60, Math.floor(h * 0.4))) + Math.cos(game.time * 2 + i) * 10;
+        const glow = (0.4 + 0.6 * Math.abs(Math.sin(game.time * 3 + i))) * alpha;
+        ctx.fillStyle = `rgba(255, 224, 102, ${glow.toFixed(2)})`;
+        ctx.fillRect(Math.round(fx), Math.round(fy), 4, 4);
       }
     }
 
-    // Soft pixel tropical clouds
-    const cloudShift = game.player.worldX * 0.12 + game.time * 6;
-    for (let i = 0; i < 5; i += 1) {
-      const span = w + 200;
-      const cx = (((i * 250 - cloudShift) % span) + span) % span - 100;
-      const cy = 24 + (i % 3) * 44;
-      ctx.fillStyle = pal.cloud;
-      ctx.fillRect(Math.round(cx), Math.round(cy + 8), 66, 12);
-      ctx.fillRect(Math.round(cx + 12), Math.round(cy), 42, 12);
-    }
-
-    // Tropical hills behind town
-    const horizonY = h - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--game-h')) + 46;
-    const shift = game.player.worldX * 0.2;
-    ctx.fillStyle = pal.hill;
-    for (let i = -1; i < Math.ceil(w / 240) + 2; i += 1) {
-      const hx = i * 240 - (shift % 240);
-      ctx.beginPath();
-      ctx.moveTo(hx, horizonY + 80);
-      ctx.quadraticCurveTo(hx + 120, horizonY - 82, hx + 240, horizonY + 80);
-      ctx.fill();
-    }
-
+    // 3. Festive Evening Fireworks
     for (let i = game.fireworks.length - 1; i >= 0; i -= 1) {
       const fw = game.fireworks[i];
       ctx.globalAlpha = Math.max(0, fw.life);
@@ -1039,7 +1152,7 @@
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = gameCanvas.width / dpr;
     const h = gameCanvas.height / dpr;
-    const groundY = h - 36;
+    const groundY = h - 38;
     const playerScreenX = getPlayerScreenX();
     const camX = game.player.worldX - playerScreenX;
     const isNight = progress > 0.68;
@@ -1049,84 +1162,68 @@
     ctx.clearRect(0, 0, w, h);
     ctx.imageSmoothingEnabled = false;
 
-    // 1. Indonesian Town Houses, Warung Stalls & Palm Trees behind sidewalk
-    game.buildingsList.forEach((bld) => {
-      const sx = Math.round(bld.u * stageStride - camX);
-      if (sx < -120 || sx > w + 120) return;
-      if (bld.kind === 'house') {
-        // Warm Indonesian home with terracotta tiled roof
-        ctx.fillStyle = '#472514';
-        ctx.fillRect(sx - 38, groundY - 56, 76, 56);
-        ctx.fillStyle = isNight ? '#d9cdb8' : '#fff3d9';
-        ctx.fillRect(sx - 36, groundY - 54, 72, 54);
-        // Roof
-        ctx.fillStyle = bld.roof;
-        ctx.fillRect(sx - 44, groundY - 70, 88, 18);
-        ctx.fillStyle = '#e87354';
-        ctx.fillRect(sx - 40, groundY - 66, 80, 4);
-        // Door & glowing windows
-        ctx.fillStyle = '#754126';
-        ctx.fillRect(sx - 9, groundY - 30, 18, 30);
-        ctx.fillStyle = isNight ? '#ffde70' : '#8fd6ff';
-        ctx.fillRect(sx - 28, groundY - 36, 13, 15);
-        ctx.fillRect(sx + 15, groundY - 36, 13, 15);
-      } else if (bld.kind === 'warung') {
-        // Cozy red-white striped street warung!
-        ctx.fillStyle = '#5c311b';
-        ctx.fillRect(sx - 32, groundY - 46, 64, 46);
-        ctx.fillStyle = isNight ? '#ffe3b3' : '#f7e4c3';
-        ctx.fillRect(sx - 29, groundY - 43, 58, 43);
-        ctx.fillStyle = '#8c542e';
-        ctx.fillRect(sx - 32, groundY - 18, 64, 18);
-        for (let k = 0; k < 8; k += 1) {
-          ctx.fillStyle = k % 2 === 0 ? '#e04848' : '#fffaf0';
-          ctx.fillRect(sx - 36 + k * 9, groundY - 54, 9, 12);
+    // 1. Cozy Indonesian Sidewalk Tiles, Curbs, Drainage Grates & Asphalt Road
+    ctx.fillStyle = isNight ? '#756f87' : '#e6dac4';
+    ctx.fillRect(0, groundY, w, 17);
+    ctx.fillStyle = isNight ? '#918aa6' : '#f7efe0';
+    ctx.fillRect(0, groundY, w, 3);
+    ctx.fillStyle = isNight ? '#4f4a61' : '#b3a186';
+    ctx.fillRect(0, groundY + 14, w, 3);
+    const tileW = 32;
+    const startTile = Math.floor(camX / tileW) - 1;
+    for (let i = 0; i < Math.ceil(w / tileW) + 3; i += 1) {
+      const tIdx = startTile + i;
+      const sx = Math.round(tIdx * tileW - camX);
+      ctx.fillStyle = isNight ? '#58536b' : '#c2b195';
+      ctx.fillRect(sx, groundY + 2, 2, 12);
+      // Occasional streetlamp & potted bougainvillea on sidewalk edge
+      if (Math.abs(tIdx) % 10 === 4) {
+        ctx.fillStyle = '#3b2318';
+        ctx.fillRect(sx + 10, groundY - 62, 4, 62);
+        ctx.fillStyle = '#2e2624';
+        ctx.fillRect(sx + 6, groundY - 72, 12, 12);
+        ctx.fillStyle = isNight ? '#ffe066' : '#f2ebd9';
+        ctx.fillRect(sx + 8, groundY - 70, 8, 8);
+        if (isNight) {
+          ctx.fillStyle = 'rgba(255, 224, 102, 0.22)';
+          ctx.fillRect(sx - 2, groundY - 78, 28, 26);
         }
-      } else {
-        // Tropical palm tree
-        ctx.fillStyle = '#7d5030';
-        ctx.fillRect(sx - 4, groundY - 64, 8, 64);
-        ctx.fillStyle = '#2d9c54';
-        ctx.fillRect(sx - 24, groundY - 72, 48, 12);
-        ctx.fillRect(sx - 16, groundY - 82, 32, 12);
       }
-    });
-
-    // 2. Cozy Sidewalk & Indonesian Asphalt Road
-    ctx.fillStyle = isNight ? '#827c96' : '#e8dcc5';
-    ctx.fillRect(0, groundY, w, 16);
-    ctx.fillStyle = isNight ? '#59546b' : '#b8a890';
-    ctx.fillRect(0, groundY, w, 2);
-    ctx.fillRect(0, groundY + 14, w, 2);
-    const tileW = 28;
-    const tileStart = -(Math.floor(camX) % tileW) - tileW;
-    for (let x = tileStart; x < w + tileW; x += tileW) {
-      ctx.fillRect(Math.round(x), groundY + 2, 2, 12);
+      if (Math.abs(tIdx) % 9 === 1) {
+        ctx.fillStyle = '#2d2f3a';
+        ctx.fillRect(sx + 6, groundY + 17, 18, 5);
+        ctx.fillStyle = '#606578';
+        ctx.fillRect(sx + 8, groundY + 18, 3, 3);
+        ctx.fillRect(sx + 13, groundY + 18, 3, 3);
+        ctx.fillRect(sx + 18, groundY + 18, 3, 3);
+      }
     }
 
-    ctx.fillStyle = isNight ? '#26293b' : '#4a4e61';
-    ctx.fillRect(0, groundY + 16, w, h - groundY - 16);
-    const dashW = 44;
+    ctx.fillStyle = isNight ? '#26293b' : '#525669';
+    ctx.fillRect(0, groundY + 17, w, h - groundY - 17);
+    const dashW = 48;
     const dashStart = -(Math.floor(camX) % dashW) - dashW;
     ctx.fillStyle = '#ffd447';
     for (let x = dashStart; x < w + dashW; x += dashW) {
-      ctx.fillRect(Math.round(x), groundY + 25, 22, 3);
+      ctx.fillRect(Math.round(x), groundY + 26, 24, 3);
     }
 
-    // 3. Town NPCs & Orange Cats
+    // 2. Town NPCs & Animated Tabby Orange Cats
     game.npcsList.forEach((npc) => {
       const sx = Math.round(npc.u * stageStride - camX);
       if (sx < -50 || sx > w + 50) return;
       drawTownNpc(ctx, sx, groundY, npc);
     });
 
-    // 4. Floating Pink Pixel Hearts
+    // 3. Floating Glowing Pink Pixel Hearts
     game.heartsList.forEach((ht) => {
       if (ht.collected) return;
       const sx = Math.round(ht.u * stageStride - camX);
       if (sx < -30 || sx > w + 30) return;
       const hy = Math.round(groundY - ht.height - Math.sin(game.time * 4.5 + ht.u * 4) * 4);
-      ctx.fillStyle = '#8f1d38';
+      ctx.fillStyle = 'rgba(255, 77, 125, 0.25)';
+      ctx.fillRect(sx - 10, hy - 8, 20, 16);
+      ctx.fillStyle = '#6e172e';
       ctx.fillRect(sx - 8, hy - 6, 16, 10);
       ctx.fillRect(sx - 5, hy + 4, 10, 4);
       ctx.fillStyle = '#ff4d7d';
@@ -1134,58 +1231,60 @@
       ctx.fillRect(sx + 1, hy - 5, 5, 5);
       ctx.fillRect(sx - 6, hy - 2, 12, 6);
       ctx.fillRect(sx - 3, hy + 4, 6, 3);
-      ctx.fillStyle = '#ffc2d4';
+      ctx.fillStyle = '#ffd1df';
       ctx.fillRect(sx - 5, hy - 4, 2, 2);
     });
 
-    // 5. Bab 10 Final Pelaminan Janur Kuning & Partner NPC!
+    // 4. Bab 10 Ornate Woven Janur Kuning Wedding Arch, Glowing Lanterns & Partner NPC!
     const finaleSx = Math.round((stageCount - 1) * stageStride - camX);
     if (finaleSx > -180 && finaleSx < w + 260) {
-      const ax = finaleSx + 74;
-      // Janur Kuning Wedding Arch
-      ctx.fillStyle = '#5c311b';
-      ctx.fillRect(ax - 44, groundY - 82, 9, 82);
-      ctx.fillRect(ax + 35, groundY - 82, 9, 82);
+      const ax = finaleSx + 76;
+      // Decorative Janur Kuning Pillars & Woven Arch
+      ctx.fillStyle = '#472514';
+      ctx.fillRect(ax - 46, groundY - 86, 12, 86);
+      ctx.fillRect(ax + 34, groundY - 86, 12, 86);
+      ctx.fillStyle = '#ffe052';
+      ctx.fillRect(ax - 44, groundY - 84, 8, 84);
+      ctx.fillRect(ax + 36, groundY - 84, 8, 84);
       ctx.fillStyle = '#2d9c54';
-      ctx.fillRect(ax - 48, groundY - 92, 96, 14);
-      ctx.fillStyle = '#ffe047';
-      ctx.fillRect(ax - 44, groundY - 90, 88, 10);
-      for (let fx = -38; fx <= 34; fx += 10) {
-        ctx.fillStyle = '#ffe047';
-        ctx.fillRect(ax + fx, groundY - 80, 4, 12);
+      ctx.fillRect(ax - 50, groundY - 96, 100, 16);
+      ctx.fillStyle = '#ffe86b';
+      ctx.fillRect(ax - 46, groundY - 94, 92, 11);
+      // Woven diagonal janur pattern + hanging jasmine ronce garlands
+      for (let fx = -40; fx <= 36; fx += 10) {
+        ctx.fillStyle = '#d4a619';
+        ctx.fillRect(ax + fx, groundY - 92, 4, 7);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(ax + fx + 2, groundY - 82, 3, 14 + (Math.abs(fx) < 15 ? 4 : 0));
       }
-      // Corner floral clusters + glowing bulbs
-      ctx.fillStyle = '#ff5c8a';
-      ctx.fillRect(ax - 48, groundY - 96, 14, 14);
-      ctx.fillRect(ax + 34, groundY - 96, 14, 14);
+      // Corner floral bouquets & warm wedding lanterns
+      ctx.fillStyle = '#ff6b98';
+      ctx.fillRect(ax - 50, groundY - 100, 14, 14);
+      ctx.fillRect(ax + 36, groundY - 100, 14, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(ax - 46, groundY - 96, 6, 6);
+      ctx.fillRect(ax + 40, groundY - 96, 6, 6);
       ctx.fillStyle = '#ffd447';
-      ctx.fillRect(ax - 8, groundY - 102, 16, 10);
+      ctx.fillRect(ax - 10, groundY - 106, 20, 12);
 
-      // Partner NPC + cheering Kucing Oren!
+      // Partner NPC + happy blinking Orange Cat!
       const partnerIsBride = game.player.character === 'groom';
       const hop = game.cleared ? Math.abs(Math.sin(game.time * 7)) * 10 : Math.abs(Math.sin(game.time * 2.2)) * 3;
       drawChibiTownCharacter(ctx, finaleSx + 36, groundY - hop, partnerIsBride, 0, -1);
-
-      // Happy Orange Cat beside arch
-      ctx.fillStyle = '#f59331';
-      ctx.fillRect(ax + 52, groundY - 14, 14, 14);
-      ctx.fillRect(ax + 53, groundY - 21, 11, 9);
-      ctx.fillStyle = '#1c1a24';
-      ctx.fillRect(ax + 55, groundY - 18, 2, 2);
-      ctx.fillRect(ax + 60, groundY - 18, 2, 2);
+      drawOrangeCat(ctx, ax + 58, groundY, game.cleared ? Math.abs(Math.sin(game.time * 6)) * 5 : 0);
 
       if (game.cleared) {
-        const hy = groundY - 62 - Math.sin(game.time * 5) * 5;
+        const hy = groundY - 68 - Math.sin(game.time * 5) * 5;
         ctx.fillStyle = '#ff4d7d';
         ctx.fillRect(Math.round(finaleSx + 14), Math.round(hy), 12, 8);
         ctx.fillRect(Math.round(finaleSx + 17), Math.round(hy + 8), 6, 3);
       }
     }
 
-    // 6. Playable Player Character
+    // 5. Playable Citampi Chibi Character
     const shadowScale = Math.max(0.45, 1 - game.player.y / 140);
     ctx.fillStyle = 'rgba(43, 20, 9, 0.28)';
-    ctx.fillRect(Math.round(playerScreenX - 12 * shadowScale), groundY - 2, Math.round(24 * shadowScale), 4);
+    ctx.fillRect(Math.round(playerScreenX - 13 * shadowScale), groundY - 2, Math.round(26 * shadowScale), 5);
 
     drawChibiTownCharacter(
       ctx,
@@ -1196,7 +1295,7 @@
       game.player.facing
     );
 
-    // 7. Particles & Popups
+    // 6. Particles & Popups
     for (let i = game.particles.length - 1; i >= 0; i -= 1) {
       const pt = game.particles[i];
       ctx.globalAlpha = Math.max(0, pt.life);

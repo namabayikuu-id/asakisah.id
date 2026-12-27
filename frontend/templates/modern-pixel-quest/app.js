@@ -739,11 +739,11 @@
   function triggerJump() {
     if (!game.started) return;
     if (game.player.grounded) {
-      game.player.vy = 430;
+      game.player.vy = 460;
       game.player.grounded = false;
       sfx.jump();
       const playerScreenX = getPlayerScreenX();
-      const groundScreenY = getGroundY();
+      const groundScreenY = getGroundY() - game.player.y;
       spawnParticles(playerScreenX, groundScreenY, '#fff3c4', 5, 'square');
     }
   }
@@ -1006,10 +1006,23 @@
     }
     if (touchDraggingHorizontal) {
       const deltaWorld = -dx * 1.15;
-      game.player.worldX = Math.max(0, Math.min(worldMaxX, game.player.worldX + deltaWorld));
-      if (Math.abs(deltaWorld) > 0.5) {
-        game.player.facing = deltaWorld > 0 ? 1 : -1;
-        game.player.walkCycle += Math.abs(deltaWorld) * 0.04;
+      const prevX = game.player.worldX;
+      let nextX = Math.max(0, Math.min(worldMaxX, prevX + deltaWorld));
+      for (const pipe of game.pipesList) {
+        const pipeLeft = pipe.u * stageStride;
+        const pipeRight = pipeLeft + 34;
+        if (game.player.y < pipe.h - 2) {
+          if (nextX > prevX && prevX + 14 <= pipeLeft + 6 && nextX + 14 > pipeLeft) {
+            nextX = pipeLeft - 14;
+          } else if (nextX < prevX && prevX - 14 >= pipeRight - 6 && nextX - 14 < pipeRight) {
+            nextX = pipeRight + 14;
+          }
+        }
+      }
+      game.player.worldX = nextX;
+      if (Math.abs(nextX - prevX) > 0.5) {
+        game.player.facing = nextX > prevX ? 1 : -1;
+        game.player.walkCycle += Math.abs(nextX - prevX) * 0.04;
       }
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
@@ -1537,8 +1550,44 @@
         }
       }
 
-      // Horizontal integration & world clamping
-      game.player.worldX += game.player.vx * dt;
+      // Auto-jump over green warp pipes during AUTO walk or MAP quick-jump
+      if ((game.autoWalk || game.targetWorldX !== null) && game.player.grounded && Math.abs(game.player.vx) > 20) {
+        const moveSign = Math.sign(game.player.vx);
+        const approachingPipe = game.pipesList.some((pipe) => {
+          const pipeLeft = pipe.u * stageStride;
+          const pipeRight = pipeLeft + 34;
+          const distAhead = moveSign > 0
+            ? (pipeLeft - (game.player.worldX + 14))
+            : ((game.player.worldX - 14) - pipeRight);
+          return distAhead >= -4 && distAhead <= 78 && game.player.y < pipe.h;
+        });
+        if (approachingPipe) triggerJump();
+      }
+
+      // Horizontal integration with SOLID green pipe wall collision & world clamping
+      const PLAYER_HALF_W = 14;
+      const prevWorldX = game.player.worldX;
+      let nextWorldX = prevWorldX + game.player.vx * dt;
+
+      for (const pipe of game.pipesList) {
+        const pipeLeft = pipe.u * stageStride;
+        const pipeRight = pipeLeft + 34;
+        if (game.player.y < pipe.h - 2) {
+          if (nextWorldX > prevWorldX && prevWorldX + PLAYER_HALF_W <= pipeLeft + 6 && nextWorldX + PLAYER_HALF_W > pipeLeft) {
+            nextWorldX = pipeLeft - PLAYER_HALF_W;
+            game.player.vx = 0;
+            if (!game.pipeHintShown) {
+              game.pipeHintShown = true;
+              showToast('Pralon hijau padat! Tekan ▲ LOMPAT atau Space untuk naik & melompati pipa!', 3600);
+            }
+          } else if (nextWorldX < prevWorldX && prevWorldX - PLAYER_HALF_W >= pipeRight - 6 && nextWorldX - PLAYER_HALF_W < pipeRight) {
+            nextWorldX = pipeRight + PLAYER_HALF_W;
+            game.player.vx = 0;
+          }
+        }
+      }
+
+      game.player.worldX = nextWorldX;
       if (game.player.worldX < 0) {
         game.player.worldX = 0;
         game.player.vx = 0;
@@ -1552,16 +1601,32 @@
         const prevCycle = Math.floor(game.player.walkCycle);
         game.player.walkCycle += Math.abs(game.player.vx) * dt * 0.032;
         if (Math.floor(game.player.walkCycle) !== prevCycle && Math.random() < 0.45) {
-          spawnParticles(getPlayerScreenX() - game.player.facing * 12, getGroundY() - 2, '#f7e9c4', 2, 'square');
+          spawnParticles(getPlayerScreenX() - game.player.facing * 12, getGroundY() - game.player.y - 2, '#f7e9c4', 2, 'square');
         }
       }
 
-      // Jump & gravity physics
+      // Compute solid support height (ground or top of a green pipe!)
+      const prevY = game.player.y;
+      let supportY = 0;
+      for (const pipe of game.pipesList) {
+        const pipeLeft = pipe.u * stageStride;
+        const pipeRight = pipeLeft + 34;
+        if (game.player.worldX + PLAYER_HALF_W > pipeLeft + 2 && game.player.worldX - PLAYER_HALF_W < pipeRight - 2) {
+          if (prevY >= pipe.h - 4) {
+            supportY = Math.max(supportY, pipe.h);
+          }
+        }
+      }
+
+      // Jump, gravity, pipe-top landing & walking off pipe edges
+      if (game.player.grounded && game.player.y > supportY) {
+        game.player.grounded = false;
+      }
       if (!game.player.grounded) {
         game.player.y += game.player.vy * dt;
         game.player.vy -= 1280 * dt;
-        if (game.player.y <= 0) {
-          game.player.y = 0;
+        if (game.player.y <= supportY && game.player.vy <= 0) {
+          game.player.y = supportY;
           game.player.vy = 0;
           game.player.grounded = true;
         }

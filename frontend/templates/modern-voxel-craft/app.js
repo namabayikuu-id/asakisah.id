@@ -809,136 +809,273 @@
   }, { passive: false });
 
   // =========================================================
-  // BLOCKY VOXEL RENDERER (SKY, TERRAIN, TREES, CHARACTERS)
+  // AUTHENTIC MINECRAFT SHADER WORLD + 16x16 VOXEL TEXTURES
   // =========================================================
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function lerpRgb(c1, c2, t) {
-    return `rgb(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))})`;
+  const worldBgImg = new Image();
+  let worldBgReady = false;
+  worldBgImg.onload = () => { worldBgReady = true; };
+  worldBgImg.src = 'assets/world-bg.jpg?v=20261226-02';
+
+  function makeTex(fn) {
+    const c = document.createElement('canvas');
+    c.width = 16;
+    c.height = 16;
+    const tctx = c.getContext('2d');
+    if (tctx) fn(tctx);
+    return c;
   }
 
-  function getBiome(p) {
-    const dayTop = [79, 145, 255];
-    const dayBot = [194, 229, 255];
-    const sunTop = [74, 58, 146];
-    const sunBot = [242, 144, 96];
-    const nightTop = [11, 17, 41];
-    const nightBot = [34, 51, 105];
-
-    if (p < 0.45) {
-      const t = Math.max(0, (p - 0.25) / 0.2);
-      return {
-        top: lerpRgb(dayTop, sunTop, t * 0.25),
-        bot: lerpRgb(dayBot, sunBot, t * 0.25),
-        cloud: '#ffffff',
-        cloudShade: '#d2e4fa',
-        hill: '#4d8c35',
-        starAlpha: 0,
-        night: false
-      };
-    }
-    if (p < 0.76) {
-      const t = (p - 0.45) / 0.31;
-      return {
-        top: lerpRgb(sunTop, nightTop, t * 0.65),
-        bot: lerpRgb(sunBot, nightBot, t * 0.65),
-        cloud: lerpRgb([255, 224, 198], [105, 118, 165], t),
-        cloudShade: lerpRgb([214, 138, 118], [58, 68, 110], t),
-        hill: lerpRgb([77, 140, 53], [32, 74, 50], t),
-        starAlpha: Math.max(0, (t - 0.35) * 1.4),
-        night: t > 0.55
-      };
-    }
-    return {
-      top: `rgb(${nightTop.join(',')})`,
-      bot: `rgb(${nightBot.join(',')})`,
-      cloud: '#465485',
-      cloudShade: '#2a345c',
-      hill: '#1f4d36',
-      starAlpha: 1,
-      night: true
-    };
+  function seededHash(x, y, s) {
+    const n = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453;
+    return n - Math.floor(n);
   }
+
+  const TEX = {
+    grass: makeTex((c) => {
+      const dirt = ['#7d5638', '#8c6241', '#6b472d', '#996d4a', '#593b24'];
+      const grass = ['#599936', '#6bb041', '#4b822d', '#7cc44d'];
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 16; x += 1) {
+          const edge = 4 + Math.floor(seededHash(x, 1, 9) * 3);
+          const pal = y < edge ? grass : dirt;
+          c.fillStyle = pal[Math.floor(seededHash(x, y, 1) * pal.length)];
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+      c.fillStyle = 'rgba(255,255,255,0.18)';
+      c.fillRect(0, 0, 16, 1);
+      c.fillStyle = 'rgba(0,0,0,0.22)';
+      c.fillRect(0, 15, 16, 1);
+    }),
+    stone: makeTex((c) => {
+      const cols = ['#787a80', '#85888f', '#6b6d73', '#94979e', '#5d5f66'];
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 16; x += 1) {
+          c.fillStyle = cols[Math.floor(seededHash(x, y, 2) * cols.length)];
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+      c.fillStyle = 'rgba(0,0,0,0.18)';
+      c.fillRect(0, 0, 16, 1);
+    }),
+    diamond: makeTex((c) => {
+      const cols = ['#787a80', '#85888f', '#6b6d73', '#94979e'];
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 16; x += 1) {
+          c.fillStyle = cols[Math.floor(seededHash(x, y, 3) * cols.length)];
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+      [[2, 3, 3, 2], [9, 2, 4, 2], [4, 9, 3, 3], [11, 10, 3, 3]].forEach(([x, y, rw, rh]) => {
+        c.fillStyle = '#18a6ab';
+        c.fillRect(x, y, rw, rh);
+        c.fillStyle = '#4bf2eb';
+        c.fillRect(x, y, rw - 1, rh - 1);
+        c.fillStyle = '#d4fffd';
+        c.fillRect(x, y, 1, 1);
+      });
+    }),
+    gold: makeTex((c) => {
+      const cols = ['#787a80', '#85888f', '#6b6d73', '#94979e'];
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 16; x += 1) {
+          c.fillStyle = cols[Math.floor(seededHash(x, y, 4) * cols.length)];
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+      [[3, 4, 3, 2], [10, 3, 3, 2], [5, 11, 4, 2], [11, 9, 3, 2]].forEach(([x, y, rw, rh]) => {
+        c.fillStyle = '#c98a12';
+        c.fillRect(x, y, rw, rh);
+        c.fillStyle = '#ffd644';
+        c.fillRect(x, y, rw - 1, rh - 1);
+        c.fillStyle = '#fff9c4';
+        c.fillRect(x, y, 1, 1);
+      });
+    }),
+    oakLog: makeTex((c) => {
+      const cols = ['#664729', '#573b21', '#755331', '#4d331b'];
+      for (let x = 0; x < 16; x += 1) {
+        const base = cols[x % cols.length];
+        for (let y = 0; y < 16; y += 1) {
+          c.fillStyle = seededHash(x, y, 5) > 0.72 ? '#422b16' : base;
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+    }),
+    oakLeaves: makeTex((c) => {
+      const cols = ['#397d29', '#4c9939', '#2b611e', '#61b34b'];
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 16; x += 1) {
+          if (seededHash(x, y, 6) < 0.14) continue;
+          c.fillStyle = cols[Math.floor(seededHash(x, y, 7) * cols.length)];
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+    }),
+    cherryLeaves: makeTex((c) => {
+      const cols = ['#f2a7c1', '#ffb8d1', '#de7fa1', '#ffd6e6', '#c96b8d'];
+      for (let y = 0; y < 16; y += 1) {
+        for (let x = 0; x < 16; x += 1) {
+          if (seededHash(x, y, 8) < 0.12) continue;
+          c.fillStyle = cols[Math.floor(seededHash(x, y, 9) * cols.length)];
+          c.fillRect(x, y, 1, 1);
+        }
+      }
+    }),
+    quartz: makeTex((c) => {
+      c.fillStyle = '#eee8de';
+      c.fillRect(0, 0, 16, 16);
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, 16, 2);
+      c.fillRect(0, 0, 2, 16);
+      c.fillStyle = '#d4cbbd';
+      c.fillRect(0, 14, 16, 2);
+      c.fillRect(14, 0, 2, 16);
+      c.fillStyle = '#e0d8cb';
+      c.fillRect(4, 2, 1, 12);
+      c.fillRect(11, 2, 1, 12);
+    }),
+    goldBlock: makeTex((c) => {
+      c.fillStyle = '#f5c22e';
+      c.fillRect(0, 0, 16, 16);
+      c.fillStyle = '#fff29c';
+      c.fillRect(1, 1, 14, 2);
+      c.fillRect(1, 1, 2, 14);
+      c.fillStyle = '#c4830e';
+      c.fillRect(0, 14, 16, 2);
+      c.fillRect(14, 0, 2, 16);
+      c.fillStyle = '#4bf2eb';
+      c.fillRect(5, 5, 6, 6);
+      c.fillStyle = '#ffffff';
+      c.fillRect(6, 6, 2, 2);
+    })
+  };
 
   function drawVoxelCharacter(ctx, cx, bottomY, isBride, swing, facing, jumping) {
     ctx.save();
     ctx.translate(Math.round(cx), Math.round(bottomY));
     ctx.scale(facing, 1);
 
-    const legOffset = jumping ? 4 : Math.sin(swing) * 5;
-    const armOffset = jumping ? -8 : -Math.sin(swing) * 5;
+    const legSwing = jumping ? 5 : Math.sin(swing) * 6;
+    const armSwing = jumping ? -9 : -Math.sin(swing) * 6;
 
     if (!isBride) {
-      // Back leg & front leg
-      ctx.fillStyle = '#152240';
-      ctx.fillRect(-5 - legOffset * 0.5, -18, 7, 18);
-      ctx.fillStyle = '#203461';
-      ctx.fillRect(-2 + legOffset * 0.5, -18, 7, 18);
+      // Back arm (shaded)
+      ctx.fillStyle = '#121e38';
+      ctx.fillRect(-3 - armSwing * 0.55, -39, 6, 17);
+      // Back leg & Front leg with 3D side shading
+      ctx.fillStyle = '#13203d';
+      ctx.fillRect(-5 - legSwing * 0.5, -20, 7, 20);
+      ctx.fillStyle = '#203563';
+      ctx.fillRect(-2 + legSwing * 0.5, -20, 8, 20);
+      ctx.fillStyle = '#2e4a85';
+      ctx.fillRect(-2 + legSwing * 0.5, -20, 3, 16);
       // Shoes
+      ctx.fillStyle = '#1f1612';
+      ctx.fillRect(-5 - legSwing * 0.5, -4, 7, 4);
+      ctx.fillRect(-2 + legSwing * 0.5, -4, 8, 4);
+      // Shaded Tuxedo Torso
+      ctx.fillStyle = '#1b2c52';
+      ctx.fillRect(-7, -40, 14, 21);
+      ctx.fillStyle = '#294173';
+      ctx.fillRect(-7, -40, 4, 21);
+      ctx.fillStyle = '#111d38';
+      ctx.fillRect(4, -40, 3, 21);
+      // Shirt collar + Cyan Diamond Bowtie + Red Boutonniere
+      ctx.fillStyle = '#f8f9fc';
+      ctx.fillRect(-2, -40, 6, 12);
+      ctx.fillStyle = '#149ea3';
+      ctx.fillRect(-2, -38, 7, 4);
+      ctx.fillStyle = '#4bf2eb';
+      ctx.fillRect(-1, -37, 5, 2);
+      ctx.fillStyle = '#e63956';
+      ctx.fillRect(4, -33, 3, 3);
+      // Front swinging arm with cuff & hand
+      ctx.fillStyle = '#243a69';
+      ctx.fillRect(-2 + armSwing * 0.65, -39, 6, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-2 + armSwing * 0.65, -26, 6, 2);
+      ctx.fillStyle = '#e0ac84';
+      ctx.fillRect(-2 + armSwing * 0.65, -24, 6, 4);
+      // Authentic 3D-shaded Minecraft Steve Head
+      ctx.fillStyle = '#c48d66';
+      ctx.fillRect(-10, -59, 20, 19);
+      ctx.fillStyle = '#e6b48c';
+      ctx.fillRect(-6, -59, 16, 19);
+      ctx.fillStyle = '#f2c7a2';
+      ctx.fillRect(-4, -58, 12, 4);
+      // Textured Hair
       ctx.fillStyle = '#2b1b14';
-      ctx.fillRect(-5 - legOffset * 0.5, -4, 7, 4);
-      ctx.fillRect(-2 + legOffset * 0.5, -4, 7, 4);
-      // Blocky Tuxedo Torso
-      ctx.fillStyle = '#1c2d54';
-      ctx.fillRect(-7, -36, 14, 19);
+      ctx.fillRect(-10, -60, 20, 6);
+      ctx.fillRect(-10, -54, 5, 7);
+      ctx.fillStyle = '#40291e';
+      ctx.fillRect(-6, -60, 10, 2);
+      // Authentic Minecraft Eyes & Smile
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(-3, -36, 6, 11);
-      ctx.fillStyle = '#3ce6e0';
-      ctx.fillRect(-4, -34, 8, 3);
-      // Swinging Arm
-      ctx.fillStyle = '#284073';
-      ctx.fillRect(-2 + armOffset * 0.6, -35, 6, 15);
-      ctx.fillStyle = '#f0be96';
-      ctx.fillRect(-2 + armOffset * 0.6, -22, 6, 4);
-      // Square Minecraft Head
-      ctx.fillStyle = '#1b1d26';
-      ctx.fillRect(-10, -53, 20, 18);
-      ctx.fillStyle = '#f0be96';
-      ctx.fillRect(-8, -51, 16, 15);
-      ctx.fillStyle = '#2e1e17';
-      ctx.fillRect(-8, -51, 16, 5);
-      ctx.fillRect(-8, -46, 3, 4);
-      // Minecraft rectangular eye facing right
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(1, -44, 3, 3);
-      ctx.fillStyle = '#22386b';
-      ctx.fillRect(4, -44, 3, 3);
+      ctx.fillRect(0, -50, 3, 3);
+      ctx.fillStyle = '#233663';
+      ctx.fillRect(3, -50, 3, 3);
+      ctx.fillStyle = '#b87c58';
+      ctx.fillRect(4, -46, 4, 2);
+      ctx.fillStyle = '#754832';
+      ctx.fillRect(2, -43, 5, 2);
     } else {
-      // Blocky Bridal Gown
-      ctx.fillStyle = '#e5e2f2';
-      ctx.fillRect(-8 - legOffset * 0.25, -18, 16, 18);
+      // Back arm
+      ctx.fillStyle = '#d49d77';
+      ctx.fillRect(-3 - armSwing * 0.45, -38, 5, 14);
+      // Detailed Layered Lace Bridal Gown
+      ctx.fillStyle = '#dbd7e8';
+      ctx.fillRect(-9 - legSwing * 0.2, -20, 18, 20);
       ctx.fillStyle = '#fffcff';
-      ctx.fillRect(-7 + legOffset * 0.25, -36, 14, 34);
-      ctx.fillStyle = '#ffd447';
-      ctx.fillRect(-8, -4, 16, 4);
-      ctx.fillRect(-7, -32, 14, 3);
-      // Tiny rose bouquet
-      ctx.fillStyle = '#ff5c8a';
-      ctx.fillRect(2, -26, 6, 5);
-      ctx.fillStyle = '#52cc72';
-      ctx.fillRect(3, -22, 4, 3);
-      // Arm
-      ctx.fillStyle = '#f0be96';
-      ctx.fillRect(-2 + armOffset * 0.5, -34, 5, 13);
-      // Square Head + Long Hair + Golden Diamond Crown
-      ctx.fillStyle = '#1b1d26';
-      ctx.fillRect(-10, -53, 20, 18);
-      ctx.fillStyle = '#2e1e17';
-      ctx.fillRect(-10, -51, 7, 22);
-      ctx.fillStyle = '#f0be96';
-      ctx.fillRect(-6, -51, 14, 15);
-      ctx.fillStyle = '#2e1e17';
-      ctx.fillRect(-8, -51, 16, 4);
-      ctx.fillStyle = '#ffd447';
-      ctx.fillRect(-6, -56, 12, 4);
-      ctx.fillStyle = '#3ce6e0';
-      ctx.fillRect(-2, -58, 4, 3);
-      // Eye & blush
+      ctx.fillRect(-7 + legSwing * 0.2, -40, 15, 38);
+      ctx.fillStyle = '#f0ebf7';
+      ctx.fillRect(3 + legSwing * 0.2, -40, 5, 38);
+      ctx.fillStyle = '#f5c431';
+      ctx.fillRect(-8, -4, 16, 3);
+      ctx.fillRect(-6, -37, 13, 2);
+      ctx.fillStyle = '#e8dfef';
+      ctx.fillRect(-5, -28, 3, 3);
+      ctx.fillRect(0, -24, 3, 3);
+      // Pixel Flower Bouquet held forward
+      ctx.fillStyle = '#3da34d';
+      ctx.fillRect(3, -27, 6, 5);
+      ctx.fillStyle = '#ff6b98';
+      ctx.fillRect(2, -31, 4, 4);
+      ctx.fillStyle = '#fff3b8';
+      ctx.fillRect(6, -30, 4, 4);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(1, -44, 3, 3);
-      ctx.fillStyle = '#22386b';
-      ctx.fillRect(4, -44, 3, 3);
-      ctx.fillStyle = '#f79eb0';
-      ctx.fillRect(1, -40, 4, 2);
+      ctx.fillRect(4, -29, 3, 3);
+      // Front arm with lace sleeve
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-2 + armSwing * 0.5, -39, 5, 5);
+      ctx.fillStyle = '#edc09a';
+      ctx.fillRect(-2 + armSwing * 0.5, -34, 5, 11);
+      // 3D-Shaded Minecraft Alex Bride Head + Cherry Flower Crown
+      ctx.fillStyle = '#3d251b';
+      ctx.fillRect(-11, -59, 9, 25);
+      ctx.fillStyle = '#e8ba92';
+      ctx.fillRect(-6, -59, 16, 19);
+      ctx.fillStyle = '#4f3022';
+      ctx.fillRect(-10, -60, 20, 5);
+      ctx.fillRect(-9, -55, 6, 14);
+      // Pink & Gold Flower Crown!
+      ctx.fillStyle = '#4e9c3c';
+      ctx.fillRect(-10, -62, 20, 3);
+      ctx.fillStyle = '#ff85b3';
+      ctx.fillRect(-8, -63, 4, 4);
+      ctx.fillRect(0, -64, 5, 4);
+      ctx.fillRect(6, -63, 4, 4);
+      ctx.fillStyle = '#fff4b8';
+      ctx.fillRect(2, -63, 2, 2);
+      // Expressive Minecraft Alex Eye & Blush
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, -50, 3, 3);
+      ctx.fillStyle = '#36588c';
+      ctx.fillRect(3, -50, 3, 3);
+      ctx.fillStyle = '#f799ad';
+      ctx.fillRect(0, -46, 4, 2);
+      ctx.fillStyle = '#c46c6c';
+      ctx.fillRect(3, -43, 4, 2);
     }
 
     ctx.restore();
@@ -954,67 +1091,85 @@
 
     ctx.save();
     ctx.scale(dpr, dpr);
+
+    // 1. Real Shader-Rendered Minecraft World Panorama (seamlessly mirrored-tiled!)
+    if (worldBgReady && worldBgImg.naturalWidth > 0) {
+      const scale = Math.max(h / worldBgImg.naturalHeight, 1);
+      const tileW = Math.ceil(worldBgImg.naturalWidth * scale);
+      const tileH = Math.ceil(worldBgImg.naturalHeight * scale);
+      const scrollX = game.player.worldX * 0.22;
+      const startTile = Math.floor(scrollX / tileW) - 1;
+      const count = Math.ceil(w / tileW) + 3;
+      ctx.imageSmoothingEnabled = true;
+      for (let i = 0; i < count; i += 1) {
+        const idx = startTile + i;
+        const dx = Math.round(idx * tileW - scrollX);
+        ctx.save();
+        if (Math.abs(idx) % 2 === 1) {
+          ctx.translate(dx + tileW, 0);
+          ctx.scale(-1, 1);
+          ctx.drawImage(worldBgImg, 0, 0, tileW, tileH);
+        } else {
+          ctx.drawImage(worldBgImg, dx, 0, tileW, tileH);
+        }
+        ctx.restore();
+      }
+
+      // Dynamic Day -> Golden Sunset -> Starry Night Shader Atmosphere Grading!
+      if (progress > 0.35 && progress <= 0.72) {
+        const t = (progress - 0.35) / 0.37;
+        const warmGrad = ctx.createLinearGradient(0, 0, 0, h);
+        warmGrad.addColorStop(0, `rgba(92, 48, 128, ${(t * 0.42).toFixed(3)})`);
+        warmGrad.addColorStop(0.55, `rgba(242, 122, 62, ${(t * 0.46).toFixed(3)})`);
+        warmGrad.addColorStop(1, `rgba(255, 190, 92, ${(t * 0.28).toFixed(3)})`);
+        ctx.fillStyle = warmGrad;
+        ctx.fillRect(0, 0, w, h);
+      } else if (progress > 0.72) {
+        const t = Math.min(1, (progress - 0.72) / 0.22);
+        const nightGrad = ctx.createLinearGradient(0, 0, 0, h);
+        nightGrad.addColorStop(0, `rgba(8, 13, 36, ${(0.35 + t * 0.5).toFixed(3)})`);
+        nightGrad.addColorStop(0.6, `rgba(18, 28, 68, ${(0.28 + t * 0.42).toFixed(3)})`);
+        nightGrad.addColorStop(1, `rgba(12, 18, 42, ${(0.22 + t * 0.36).toFixed(3)})`);
+        ctx.fillStyle = nightGrad;
+        ctx.fillRect(0, 0, w, h);
+      }
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#4f91ff');
+      grad.addColorStop(1, '#c2e5ff');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
     ctx.imageSmoothingEnabled = false;
 
-    const biome = getBiome(progress);
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, biome.top);
-    grad.addColorStop(1, biome.bot);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    // Square Minecraft Sun or Moon!
-    const celestialX = w * 0.82 - progress * 80;
-    const celestialY = 26 + progress * 30;
-    if (!biome.night) {
-      ctx.fillStyle = '#fff2a6';
-      ctx.fillRect(Math.round(celestialX - 22), Math.round(celestialY), 44, 44);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(Math.round(celestialX - 16), Math.round(celestialY + 6), 32, 32);
-    } else {
-      ctx.fillStyle = '#eef5ff';
-      ctx.fillRect(Math.round(celestialX - 16), Math.round(celestialY), 32, 32);
-      ctx.fillStyle = '#c5d4eb';
-      ctx.fillRect(Math.round(celestialX - 10), Math.round(celestialY + 6), 10, 10);
-    }
-
-    // Twinkling square stars
-    if (biome.starAlpha > 0.02) {
-      ctx.fillStyle = `rgba(255, 248, 200, ${Math.min(1, biome.starAlpha)})`;
-      for (let i = 0; i < 40; i += 1) {
+    // 2. Twinkling Square Minecraft Stars & Moon at Night
+    if (progress > 0.65) {
+      const alpha = Math.min(1, (progress - 0.65) / 0.25);
+      ctx.fillStyle = `rgba(255, 250, 215, ${alpha.toFixed(2)})`;
+      for (let i = 0; i < 42; i += 1) {
         const sx = ((i * 131.5 - game.player.worldX * 0.04) % (w + 40) + (w + 40)) % (w + 40) - 20;
-        const sy = 14 + ((i * 59) % Math.max(80, Math.floor(h * 0.56)));
-        const sz = Math.sin(game.time * 3 + i) > -0.3 ? 3 : 2;
+        const sy = 14 + ((i * 59) % Math.max(80, Math.floor(h * 0.48)));
+        const sz = Math.sin(game.time * 3 + i) > -0.25 ? 3 : 2;
         ctx.fillRect(Math.round(sx), Math.round(sy), sz, sz);
       }
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = '#eef5ff';
+      ctx.fillRect(Math.round(w * 0.84), 24, 30, 30);
+      ctx.fillStyle = '#c4d2e8';
+      ctx.fillRect(Math.round(w * 0.84) + 6, 30, 8, 8);
+      ctx.globalAlpha = 1;
     }
 
-    // Iconic flat rectangular Minecraft clouds
-    const cloudShift = game.player.worldX * 0.12 + game.time * 7;
-    for (let i = 0; i < 6; i += 1) {
-      const span = w + 220;
-      const cx = (((i * 230 - cloudShift) % span) + span) % span - 110;
-      const cy = 22 + (i % 3) * 44;
-      const cw = 84 + (i % 2) * 30;
-      ctx.fillStyle = biome.cloud;
-      ctx.fillRect(Math.round(cx), Math.round(cy), cw, 16);
-      ctx.fillStyle = biome.cloudShade;
-      ctx.fillRect(Math.round(cx), Math.round(cy + 12), cw, 4);
+    // 3. Drifting Pink Cherry Blossom Petals across the Minecraft Sky!
+    for (let i = 0; i < 16; i += 1) {
+      const px = (((i * 97 - game.time * (18 + (i % 4) * 5) - game.player.worldX * 0.15) % (w + 40)) + (w + 40)) % (w + 40) - 20;
+      const py = ((i * 53 + game.time * (14 + (i % 3) * 4)) % Math.max(120, h - 80));
+      ctx.fillStyle = i % 2 === 0 ? '#ffb8d4' : '#ffe0ee';
+      ctx.fillRect(Math.round(px), Math.round(py), 4, 3);
     }
 
-    // Terraced blocky voxel hills along horizon
-    const horizonY = h - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--game-h')) + 42;
-    const hillShift = game.player.worldX * 0.25;
-    const stepW = 36;
-    ctx.fillStyle = biome.hill;
-    for (let i = -2; i < Math.ceil(w / stepW) + 3; i += 1) {
-      const worldCol = Math.floor(hillShift / stepW) + i;
-      const sx = i * stepW - (hillShift % stepW);
-      const tier = Math.abs((Math.sin(worldCol * 0.65) + Math.cos(worldCol * 0.35)) * 26);
-      ctx.fillRect(Math.round(sx), Math.round(horizonY - tier), stepW + 1, tier + 80);
-    }
-
-    // Fireworks
+    // 4. Voxel Fireworks
     for (let i = game.fireworks.length - 1; i >= 0; i -= 1) {
       const fw = game.fireworks[i];
       ctx.globalAlpha = Math.max(0, fw.life);
@@ -1025,14 +1180,14 @@
     ctx.restore();
   }
 
-  function drawGameStage(progress) {
+  function drawGameStage() {
     if (!gameCanvas) return;
     const ctx = gameCanvas.getContext('2d');
     if (!ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = gameCanvas.width / dpr;
     const h = gameCanvas.height / dpr;
-    const groundY = h - 38;
+    const groundY = h - 42;
     const playerScreenX = getPlayerScreenX();
     const camX = game.player.worldX - playerScreenX;
 
@@ -1041,103 +1196,90 @@
     ctx.clearRect(0, 0, w, h);
     ctx.imageSmoothingEnabled = false;
 
-    // 1. Layered Minecraft Grass + Dirt + Stone/Diamond Ore Blocks
-    const b = 22;
+    // 1. Authentic 16x16 Textured Minecraft Grass + Underground Stone/Diamond/Gold Ore!
+    const b = 24;
     const startCol = Math.floor(camX / b) - 1;
     const colsCount = Math.ceil(w / b) + 3;
     for (let i = 0; i < colsCount; i += 1) {
       const colIdx = startCol + i;
       const sx = Math.round(colIdx * b - camX);
-      // Grass + Dirt top block
-      ctx.fillStyle = '#866043';
-      ctx.fillRect(sx, groundY, b, b);
-      ctx.fillStyle = '#5d9b3b';
-      ctx.fillRect(sx, groundY, b, 7);
-      ctx.fillStyle = '#7ec951';
-      ctx.fillRect(sx, groundY, b, 2);
-      ctx.fillStyle = '#47782c';
-      ctx.fillRect(sx + ((colIdx * 7) & 7), groundY + 6, 5, 3);
-      ctx.fillStyle = '#6b4a32';
-      ctx.fillRect(sx + 4, groundY + 12, 4, 4);
-      ctx.fillRect(sx + 13, groundY + 16, 4, 4);
-      ctx.fillStyle = '#4a3221';
-      ctx.fillRect(sx, groundY + b - 1, b, 1);
+      ctx.drawImage(TEX.grass, sx, groundY, b, b);
+      const underTex = Math.abs(colIdx) % 7 === 2 ? TEX.diamond : (Math.abs(colIdx) % 9 === 5 ? TEX.gold : TEX.stone);
+      ctx.drawImage(underTex, sx, groundY + b, b, b);
 
-      // Stone + occasional sparkling Diamond Ore row below!
-      ctx.fillStyle = '#7a7d85';
-      ctx.fillRect(sx, groundY + b, b, h - groundY - b);
-      ctx.fillStyle = '#61646b';
-      ctx.fillRect(sx + 2, groundY + b + 4, 6, 4);
-      ctx.fillRect(sx + 12, groundY + b + 9, 6, 4);
-      if (Math.abs(colIdx) % 7 === 2) {
-        ctx.fillStyle = '#3ce6e0';
-        ctx.fillRect(sx + 4, groundY + b + 5, 5, 4);
-        ctx.fillRect(sx + 13, groundY + b + 10, 4, 4);
-        ctx.fillStyle = '#c2fffd';
-        ctx.fillRect(sx + 4, groundY + b + 5, 2, 2);
-      } else if (Math.abs(colIdx) % 9 === 5) {
-        ctx.fillStyle = '#f7c931';
-        ctx.fillRect(sx + 5, groundY + b + 6, 5, 4);
-        ctx.fillRect(sx + 12, groundY + b + 11, 5, 3);
+      // Tiny Minecraft poppies / dandelions / grass tufts
+      if (Math.abs(colIdx) % 6 === 1) {
+        ctx.fillStyle = '#3e8c2c';
+        ctx.fillRect(sx + 10, groundY - 7, 3, 7);
+        ctx.fillStyle = Math.abs(colIdx) % 12 === 1 ? '#e63956' : '#ffd447';
+        ctx.fillRect(sx + 8, groundY - 12, 7, 6);
       }
     }
 
-    // 2. Blocky Oak Trees along path
-    game.treesList.forEach((tr) => {
+    // 2. Textured Oak & Pink Cherry Blossom Voxel Trees
+    game.treesList.forEach((tr, idx) => {
       const sx = Math.round(tr.u * stageStride - camX);
-      if (sx < -70 || sx > w + 70) return;
-      const trunkH = tr.tall ? 46 : 36;
-      ctx.fillStyle = '#5c3d22';
-      ctx.fillRect(sx - 6, groundY - trunkH, 12, trunkH);
-      ctx.fillStyle = '#7a5432';
-      ctx.fillRect(sx - 3, groundY - trunkH, 4, trunkH);
-      // Leaf canopy cubes
-      ctx.fillStyle = '#2d6b23';
-      ctx.fillRect(sx - 24, groundY - trunkH - 22, 48, 24);
-      ctx.fillStyle = '#459136';
-      ctx.fillRect(sx - 22, groundY - trunkH - 20, 44, 18);
-      ctx.fillRect(sx - 14, groundY - trunkH - 34, 28, 16);
-      ctx.fillStyle = '#68ba50';
-      ctx.fillRect(sx - 12, groundY - trunkH - 34, 24, 4);
+      if (sx < -80 || sx > w + 80) return;
+      const isCherry = idx % 2 === 1;
+      const leafTex = isCherry ? TEX.cherryLeaves : TEX.oakLeaves;
+      const trunkBlocks = tr.tall ? 3 : 2;
+      for (let t = 1; t <= trunkBlocks; t += 1) {
+        ctx.drawImage(TEX.oakLog, sx - 8, groundY - t * 18, 16, 18);
+      }
+      const canopyBase = groundY - trunkBlocks * 18;
+      for (let cx = -2; cx <= 2; cx += 1) {
+        ctx.drawImage(leafTex, sx - 8 + cx * 14, canopyBase - 14, 16, 16);
+      }
+      for (let cx = -1; cx <= 1; cx += 1) {
+        ctx.drawImage(leafTex, sx - 8 + cx * 14, canopyBase - 28, 16, 16);
+      }
     });
 
-    // 3. Waypoint Lantern Posts
+    // 3. Cute Buzzing Minecraft Bees in the Meadow!
+    for (let i = 0; i < 3; i += 1) {
+      const bx = (((i * 380 + game.time * 42 - camX * 0.6) % (w + 120)) + (w + 120)) % (w + 120) - 60;
+      const by = groundY - 56 - Math.sin(game.time * 6 + i * 2) * 8;
+      ctx.fillStyle = '#ffd447';
+      ctx.fillRect(Math.round(bx), Math.round(by), 12, 8);
+      ctx.fillStyle = '#2b1e16';
+      ctx.fillRect(Math.round(bx + 3), Math.round(by), 2, 8);
+      ctx.fillRect(Math.round(bx + 7), Math.round(by), 2, 8);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillRect(Math.round(bx + 3), Math.round(by - 4 + (Math.floor(game.time * 24) % 2) * 2), 6, 4);
+    }
+
+    // 4. Waypoint Hanging Lantern Posts
     game.waypoints.forEach((wp) => {
       const sx = Math.round(wp.u * stageStride - camX);
       if (sx < -40 || sx > w + 40) return;
+      ctx.drawImage(TEX.oakLog, sx - 3, groundY - 56, 6, 56);
       ctx.fillStyle = '#5c3d22';
-      ctx.fillRect(sx - 3, groundY - 56, 6, 56);
-      ctx.fillStyle = '#2d323d';
-      ctx.fillRect(sx - 7, groundY - 68, 14, 14);
-      ctx.fillStyle = wp.lit ? '#3ce6e0' : '#7a8291';
-      ctx.fillRect(sx - 5, groundY - 66, 10, 10);
+      ctx.fillRect(sx - 3, groundY - 56, 16, 5);
+      ctx.fillStyle = '#262b36';
+      ctx.fillRect(sx + 6, groundY - 51, 10, 12);
+      ctx.fillStyle = wp.lit ? '#ffd859' : '#7b8394';
+      ctx.fillRect(sx + 8, groundY - 49, 6, 8);
       if (wp.lit) {
-        ctx.fillStyle = 'rgba(60, 230, 224, 0.25)';
-        ctx.fillRect(sx - 3, 0, 6, groundY - 68);
+        ctx.fillStyle = 'rgba(255, 216, 89, 0.22)';
+        ctx.fillRect(sx + 2, groundY - 54, 18, 20);
       }
     });
 
-    // 4. Interactive Gold/Diamond Lucky Blocks
+    // 5. Interactive Textured Gold/Diamond Lucky Blocks
     game.blocksList.forEach((blk) => {
       const sx = Math.round(blk.u * stageStride - camX);
       if (sx < -40 || sx > w + 40) return;
-      const sz = 26;
+      const sz = 28;
       const by = Math.round(groundY - blk.height - sz - blk.bounce);
-      ctx.fillStyle = '#2b1e0a';
-      ctx.fillRect(sx - sz / 2, by, sz, sz);
-      ctx.fillStyle = blk.hit ? '#70737c' : '#f5c431';
-      ctx.fillRect(sx - sz / 2 + 2, by + 2, sz - 4, sz - 4);
-      if (!blk.hit) {
-        ctx.fillStyle = '#fff4a8';
-        ctx.fillRect(sx - sz / 2 + 2, by + 2, sz - 4, 3);
-        ctx.fillStyle = '#3ce6e0';
-        ctx.fillRect(sx - 4, by + 9, 8, 8);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(sx - 2, by + 11, 3, 3);
-      }
+      ctx.fillStyle = 'rgba(12, 14, 20, 0.4)';
+      ctx.fillRect(sx - sz / 2 + 3, by + 3, sz, sz);
+      ctx.drawImage(blk.hit ? TEX.stone : TEX.goldBlock, sx - sz / 2, by, sz, sz);
+      ctx.strokeStyle = '#1b1d24';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(sx - sz / 2, by, sz, sz);
     });
 
-    // 5. Floating Glowing Cyan Diamonds
+    // 6. Floating Glowing Cyan Diamonds
     game.gemsList.forEach((g) => {
       if (g.collected) return;
       const sx = Math.round(g.u * stageStride - camX);
@@ -1146,52 +1288,43 @@
       ctx.save();
       ctx.translate(sx, gy);
       ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = 'rgba(60, 230, 224, 0.28)';
+      ctx.fillRect(-11, -11, 22, 22);
       ctx.fillStyle = '#0c5c61';
       ctx.fillRect(-8, -8, 16, 16);
       ctx.fillStyle = '#3ce6e0';
       ctx.fillRect(-6, -6, 12, 12);
-      ctx.fillStyle = '#d4fffd';
+      ctx.fillStyle = '#e0fffd';
       ctx.fillRect(-4, -4, 5, 5);
       ctx.restore();
     });
 
-    // 6. Final Quartz Wedding Chapel, Glowing Beacon & Partner NPC at Stage 10!
+    // 7. Final Chiseled Quartz & Cherry Blossom Wedding Chapel + Glowing Sky Beacon!
     const finaleSx = Math.round((stageCount - 1) * stageStride - camX);
     if (finaleSx > -180 && finaleSx < w + 260) {
-      const cx = finaleSx + 115;
-      // Glowing Cyan Sky Beacon Beam
+      const cx = finaleSx + 118;
       if (game.cleared) {
         const beamH = Math.round(groundY * game.beaconRise);
-        ctx.fillStyle = 'rgba(60, 230, 224, 0.35)';
-        ctx.fillRect(cx - 8, groundY - 94 - beamH, 16, beamH);
-        ctx.fillStyle = '#d4fffd';
-        ctx.fillRect(cx - 3, groundY - 94 - beamH, 6, beamH);
+        ctx.fillStyle = 'rgba(60, 230, 224, 0.32)';
+        ctx.fillRect(cx - 10, groundY - 96 - beamH, 20, beamH);
+        ctx.fillStyle = '#e0fffd';
+        ctx.fillRect(cx - 4, groundY - 96 - beamH, 8, beamH);
       }
-      // Quartz Chapel Body
-      ctx.fillStyle = '#2b2f3a';
-      ctx.fillRect(cx - 46, groundY - 70, 92, 70);
-      ctx.fillStyle = '#f2ede4';
-      ctx.fillRect(cx - 44, groundY - 68, 88, 68);
-      ctx.fillStyle = '#d9d1c3';
-      ctx.fillRect(cx + 16, groundY - 68, 28, 68);
-      // Stepped Gold & Quartz Roof
-      ctx.fillStyle = '#f5c431';
-      ctx.fillRect(cx - 46, groundY - 82, 14, 14);
-      ctx.fillRect(cx + 32, groundY - 82, 14, 14);
-      ctx.fillStyle = '#f2ede4';
-      ctx.fillRect(cx - 32, groundY - 84, 64, 16);
-      ctx.fillStyle = '#3ce6e0';
-      ctx.fillRect(cx - 9, groundY - 98, 18, 14);
-      // Door & glowing windows
-      ctx.fillStyle = '#5c381f';
-      ctx.fillRect(cx - 12, groundY - 32, 24, 32);
-      ctx.fillStyle = '#ffda66';
-      ctx.fillRect(cx - 34, groundY - 50, 12, 18);
-      ctx.fillRect(cx + 22, groundY - 50, 12, 18);
-      // Pink pixel heart
-      ctx.fillStyle = '#ff4d7d';
-      ctx.fillRect(cx - 6, groundY - 60, 12, 8);
-      ctx.fillRect(cx - 3, groundY - 52, 6, 3);
+      for (let row = 1; row <= 4; row += 1) {
+        for (let col = -2; col <= 2; col += 1) {
+          ctx.drawImage(TEX.quartz, cx - 10 + col * 18, groundY - row * 18, 18, 18);
+        }
+      }
+      // Cherry blossom + gold roof accents
+      for (let col = -2; col <= 2; col += 1) {
+        ctx.drawImage(Math.abs(col) === 2 ? TEX.cherryLeaves : TEX.quartz, cx - 10 + col * 18, groundY - 5 * 18, 18, 18);
+      }
+      ctx.drawImage(TEX.goldBlock, cx - 9, groundY - 6 * 18 + 4, 18, 16);
+      // Warm Oak Door & Glowing Lantern Windows
+      ctx.drawImage(TEX.oakLog, cx - 11, groundY - 34, 22, 34);
+      ctx.fillStyle = '#ffdf6b';
+      ctx.fillRect(cx - 36, groundY - 54, 12, 18);
+      ctx.fillRect(cx + 24, groundY - 54, 12, 18);
 
       // Partner NPC waiting happily!
       const partnerIsBride = game.player.character === 'groom';
@@ -1199,17 +1332,17 @@
       drawVoxelCharacter(ctx, finaleSx + 30, groundY - hop, partnerIsBride, 0, -1, game.cleared && hop > 4);
 
       if (game.cleared) {
-        const hy = groundY - 66 - Math.sin(game.time * 5) * 5;
+        const hy = groundY - 72 - Math.sin(game.time * 5) * 5;
         ctx.fillStyle = '#ff4d7d';
         ctx.fillRect(Math.round(finaleSx + 12), Math.round(hy), 12, 8);
         ctx.fillRect(Math.round(finaleSx + 15), Math.round(hy + 8), 6, 3);
       }
     }
 
-    // 7. Playable Blocky Player Character
+    // 8. Playable 3D-Shaded Minecraft Steve / Alex Character
     const shadowScale = Math.max(0.45, 1 - game.player.y / 140);
-    ctx.fillStyle = 'rgba(18, 21, 28, 0.3)';
-    ctx.fillRect(Math.round(playerScreenX - 13 * shadowScale), groundY - 2, Math.round(26 * shadowScale), 4);
+    ctx.fillStyle = 'rgba(18, 21, 28, 0.34)';
+    ctx.fillRect(Math.round(playerScreenX - 14 * shadowScale), groundY - 2, Math.round(28 * shadowScale), 5);
 
     drawVoxelCharacter(
       ctx,
@@ -1221,7 +1354,7 @@
       !game.player.grounded
     );
 
-    // 8. Voxel Block Particles & Popups
+    // 9. Voxel Block Particles & XP Popups
     for (let i = game.particles.length - 1; i >= 0; i -= 1) {
       const pt = game.particles[i];
       ctx.globalAlpha = Math.max(0, pt.life);

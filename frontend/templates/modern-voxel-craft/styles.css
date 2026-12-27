@@ -76,8 +76,7 @@ textarea {
   align-items: center;
   justify-content: center;
   padding: 20px 16px;
-  background: #4f91ff url('assets/hero-bg.jpg') center center / cover no-repeat;
-  image-rendering: pixelated;
+  background: #4f91ff url('assets/hero-bg.jpg?v=20261226-02') center center / cover no-repeat;
   transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
 }
 
