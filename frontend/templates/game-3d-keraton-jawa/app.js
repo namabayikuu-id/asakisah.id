@@ -1174,143 +1174,243 @@
   // =========================================================
   // 4-DIRECTION 16-BIT JAVANESE ROYAL CHARACTER & NPC SPRITES
   // =========================================================
-  function drawJavaneseCharacter(ctx, x, y, isBride, facing, walkCycle) {
+  function drawJavaneseCharacter(ctx, x, y, isBride, facing, walkCycle, isMoving = false, waveHand = false) {
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
-    const step = Math.sin(walkCycle) * 3;
-    const bob = Math.abs(Math.sin(walkCycle)) * 1.6;
 
-    // Ground drop shadow
-    ctx.fillStyle = 'rgba(28, 14, 6, 0.32)';
-    ctx.fillRect(-11, -3, 22, 6);
-    ctx.translate(0, -bob);
+    const swing = isMoving ? Math.sin(walkCycle) : 0;
+    const stride = swing * 5.2;
+    const stepLiftL = isMoving ? Math.max(0, -swing) * 3.4 : 0;
+    const stepLiftR = isMoving ? Math.max(0, swing) * 3.4 : 0;
+    const bob = isMoving ? Math.abs(swing) * 2.8 : Math.sin(game.time * 3.2) * 0.7;
+    const skin = isBride ? '#f5c79e' : '#f2be91';
+    const sleeveDark = '#1a1110';
+    const sleeveFill = '#2c2328';
+    const isSide = facing === 'left' || facing === 'right';
 
-    const flipX = facing === 'left' ? -1 : 1;
-    if (facing === 'left' || facing === 'right') ctx.scale(flipX, 1);
+    // Dynamic ground drop shadow (slightly shrinks on bounce peak)
+    const shScale = isMoving ? 1 - Math.abs(swing) * 0.12 : 1;
+    ctx.fillStyle = 'rgba(28, 14, 6, 0.34)';
+    ctx.fillRect(Math.round(-12 * shScale), -3, Math.round(24 * shScale), 6);
+
+    ctx.translate(0, -Math.round(bob));
+    if (facing === 'left') ctx.scale(-1, 1);
+
+    // Helper for drawing a crisp pixel arm (sleeve + gold cuff + visible skin hand)
+    const drawArm = (ax, ay, w, h, raised = false) => {
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(Math.round(ax - 1), Math.round(ay - 1), w + 2, h + 4);
+      ctx.fillStyle = sleeveFill;
+      ctx.fillRect(Math.round(ax), Math.round(ay), w, h - 2);
+      ctx.fillStyle = '#f0c24b';
+      ctx.fillRect(Math.round(ax), Math.round(ay + (raised ? 2 : h - 4)), w, 2);
+      // Visible skin-tone hand!
+      ctx.fillStyle = skin;
+      if (raised) {
+        ctx.fillRect(Math.round(ax), Math.round(ay - 3), w, 4);
+      } else {
+        ctx.fillRect(Math.round(ax), Math.round(ay + h - 2), w, 4);
+      }
+    };
+
+    if (isSide) {
+      // --- SIDEWAYS 4-WAY WALK (Stardew / Guardian Tales style!) ---
+      // 1. Back arm swinging opposite to front leg
+      const backArmX = Math.round(-4 - stride * 0.95);
+      const backArmY = Math.round(-25 + Math.abs(swing) * 1.2);
+      drawArm(backArmX, backArmY, 5, 11, false);
+
+      // 2. Alternating Striding Legs & Selop Shoes (clearly visible!)
+      const backLegX = Math.round(-3 - stride * 1.05);
+      const frontLegX = Math.round(-3 + stride * 1.05);
+      // Back leg
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(backLegX - 1, Math.round(-9 - stepLiftL * 0.6), 7, 9);
+      ctx.fillStyle = '#6e3a18';
+      ctx.fillRect(backLegX, Math.round(-8 - stepLiftL * 0.6), 5, 5);
+      ctx.fillStyle = '#140c0a';
+      ctx.fillRect(backLegX, Math.round(-4 - stepLiftL), 6, 4);
+      // Front leg
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(frontLegX - 1, Math.round(-9 - stepLiftR * 0.6), 7, 9);
+      ctx.fillStyle = '#8c4c22';
+      ctx.fillRect(frontLegX, Math.round(-8 - stepLiftR * 0.6), 5, 5);
+      ctx.fillStyle = '#1f1412';
+      ctx.fillRect(frontLegX, Math.round(-4 - stepLiftR), 6, 4);
+      ctx.fillStyle = '#f0c24b';
+      ctx.fillRect(frontLegX + 4, Math.round(-3 - stepLiftR), 2, 2);
+
+      // 3. Sogan Batik Jarik Skirt/Wrap swaying slightly with stride
+      const hemSway = Math.round(swing * 1.2);
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(-8 + hemSway, -15, 16, 11);
+      ctx.fillStyle = '#8c4c22';
+      ctx.fillRect(-7 + hemSway, -14, 14, 9);
+      ctx.fillStyle = '#e8b642';
+      ctx.fillRect(-4 + hemSway, -11, 3, 2);
+      ctx.fillRect(2 + hemSway, -8, 3, 2);
+
+      // 4. Torso (Beskap / Kebaya)
+      ctx.fillStyle = sleeveDark;
+      ctx.fillRect(-8, -28, 16, 15);
+      ctx.fillStyle = sleeveFill;
+      ctx.fillRect(-7, -27, 14, 13);
+      ctx.fillStyle = '#f0c24b';
+      ctx.fillRect(-7, -16, 14, 2);
+      if (!isBride) {
+        // White Ronce Melati chest accent + Keris hilt peeking on back!
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(3, -26, 3, 9);
+        ctx.fillStyle = '#c47b27';
+        ctx.fillRect(-11, -22, 4, 4);
+        ctx.fillStyle = '#f0c24b';
+        ctx.fillRect(-12, -25, 4, 4);
+      } else {
+        ctx.fillStyle = '#f0c24b';
+        ctx.fillRect(3, -25, 3, 9);
+      }
+
+      // 5. Front arm swinging forward with visible hand!
+      const frontArmX = Math.round(-2 + stride * 1.05);
+      const frontArmY = Math.round(-25 - Math.abs(swing) * 1.2);
+      drawArm(frontArmX, frontArmY, 5, 11, false);
+    } else {
+      // --- FRONT ('down') & BACK ('up') 4-WAY WALK ---
+      // 1. Alternating Left & Right Striding Feet (visible below jarik!)
+      const leftFootY = Math.round(-4 - stepLiftL + (isMoving ? Math.max(0, swing) * 1.5 : 0));
+      const rightFootY = Math.round(-4 - stepLiftR + (isMoving ? Math.max(0, -swing) * 1.5 : 0));
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(-8, leftFootY - 1, 7, 6);
+      ctx.fillRect(1, rightFootY - 1, 7, 6);
+      ctx.fillStyle = '#1f1412';
+      ctx.fillRect(-7, leftFootY, 5, 4);
+      ctx.fillRect(2, rightFootY, 5, 4);
+      ctx.fillStyle = '#f0c24b';
+      ctx.fillRect(-5, leftFootY + 1, 2, 1);
+      ctx.fillRect(3, rightFootY + 1, 2, 1);
+
+      // 2. Sogan Batik Jarik
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(isBride ? -9 : -8, -15, isBride ? 18 : 16, 12);
+      ctx.fillStyle = '#8c4c22';
+      ctx.fillRect(isBride ? -8 : -7, -14, isBride ? 16 : 14, 10);
+      ctx.fillStyle = '#e8b642';
+      ctx.fillRect(-5, -11, 3, 2);
+      ctx.fillRect(2, -8, 3, 2);
+
+      // 3. Left & Right Articulated Arms + Visible Hands swinging opposite to feet!
+      const leftArmY = Math.round(-26 + swing * 3.4);
+      const rightArmY = Math.round(-26 - swing * 3.4);
+      drawArm(-13, leftArmY, 4, 11, false);
+      if (waveHand) {
+        const waveY = Math.round(-33 + Math.sin(game.time * 9) * 2.5);
+        drawArm(9, waveY, 4, 11, true);
+      } else {
+        drawArm(9, rightArmY, 4, 11, false);
+      }
+
+      // 4. Black Velvet & Gold Torso (Beskap / Kebaya)
+      ctx.fillStyle = sleeveDark;
+      ctx.fillRect(-9, -28, 18, 15);
+      ctx.fillStyle = sleeveFill;
+      ctx.fillRect(-8, -27, 16, 13);
+      ctx.fillStyle = '#f0c24b';
+      ctx.fillRect(-8, -16, 16, 2);
+
+      if (!isBride) {
+        if (facing === 'up') {
+          // Authentic Javanese KERIS tucked diagonally on his back!
+          ctx.fillStyle = '#c47b27';
+          ctx.fillRect(-9, -24, 18, 4);
+          ctx.fillStyle = '#f0c24b';
+          ctx.fillRect(5, -27, 6, 6);
+        } else {
+          // White Jasmine Ronce Melati Garland + Gold Buttons!
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-4, -26, 2, 9);
+          ctx.fillRect(2, -26, 2, 9);
+          ctx.fillRect(-2, -18, 4, 3);
+          ctx.fillStyle = '#f0c24b';
+          ctx.fillRect(0, -24, 1, 6);
+        }
+      } else {
+        ctx.fillStyle = '#f0c24b';
+        ctx.fillRect(-2, -25, 4, 9);
+      }
+    }
+
+    // --- CHIBI HEAD (Groom Blangkon / Bride Paes Ageng + Cunduk Mentul) ---
+    const headSway = isMoving ? Math.round(swing * 0.6) : 0;
+    ctx.translate(headSway, 0);
 
     if (!isBride) {
-      // GROOM: Black Velvet & Gold Beskap + Sogan Batik Jarik + Blangkon + Keris!
       ctx.fillStyle = '#261209';
-      ctx.fillRect(-8, -14, 16, 14);
-      // Sogan Batik Jarik wrap
-      ctx.fillStyle = '#8c4c22';
-      ctx.fillRect(-7, -13, 14, 11);
-      ctx.fillStyle = '#e8b642';
-      ctx.fillRect(-5, -10, 3, 2); ctx.fillRect(2, -7, 3, 2);
-      // Walking feet
-      ctx.fillStyle = '#1f1412';
-      ctx.fillRect(-6, -3 + step * 0.4, 5, 3);
-      ctx.fillRect(1, -3 - step * 0.4, 5, 3);
-
-      // Black velvet Beskap with golden filigree trim
-      ctx.fillStyle = '#1a1110';
-      ctx.fillRect(-10, -28, 20, 16);
-      ctx.fillStyle = '#292226';
-      ctx.fillRect(-8, -26, 16, 13);
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(-8, -15, 16, 2);
-      if (facing === 'up') {
-        // Authentic Javanese KERIS tucked diagonally on his back!!
-        ctx.fillStyle = '#c47b27';
-        ctx.fillRect(-9, -24, 18, 4);
-        ctx.fillStyle = '#f0c24b';
-        ctx.fillRect(5, -27, 6, 6);
-      } else {
-        // White Jasmine Ronce Melati Garland + Gold Buttons!
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-4, -26, 2, 9);
-        ctx.fillRect(2, -26, 2, 9);
-        ctx.fillRect(-2, -18, 4, 3);
-        ctx.fillStyle = '#f0c24b';
-        ctx.fillRect(0, -24, 1, 6);
-      }
-
-      // Chibi Head + Authentic Javanese Sogan Blangkon!
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(-10, -45, 20, 19);
-      ctx.fillStyle = '#f2be91';
-      ctx.fillRect(-8, -42, 16, 15);
+      ctx.fillRect(-10, -46, 20, 19);
+      ctx.fillStyle = skin;
+      ctx.fillRect(-8, -43, 16, 15);
       // Blangkon dome + batik pattern + Mondolan knot on back
       ctx.fillStyle = '#753d1c';
-      ctx.fillRect(-10, -47, 20, 8);
+      ctx.fillRect(-10, -48, 20, 8);
       ctx.fillStyle = '#e8b642';
-      ctx.fillRect(-8, -45, 16, 2);
-      ctx.fillRect(-6, -42, 12, 1);
+      ctx.fillRect(-8, -46, 16, 2);
+      ctx.fillRect(-6, -43, 12, 1);
       if (facing === 'up') {
         ctx.fillStyle = '#261814';
-        ctx.fillRect(-8, -40, 16, 12);
+        ctx.fillRect(-8, -41, 16, 12);
         ctx.fillStyle = '#753d1c';
-        ctx.fillRect(-5, -42, 10, 7); // Mondolan knot!
+        ctx.fillRect(-5, -43, 10, 7);
       } else if (facing === 'down') {
         ctx.fillStyle = '#24140e';
-        ctx.fillRect(-5, -36, 3, 4); ctx.fillRect(2, -36, 3, 4);
+        ctx.fillRect(-5, -37, 3, 4); ctx.fillRect(2, -37, 3, 4);
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-5, -36, 1, 2); ctx.fillRect(2, -36, 1, 2);
+        ctx.fillRect(-5, -37, 1, 2); ctx.fillRect(2, -37, 1, 2);
         ctx.fillStyle = '#f595a3';
-        ctx.fillRect(-7, -32, 3, 2); ctx.fillRect(4, -32, 3, 2);
+        ctx.fillRect(-7, -33, 3, 2); ctx.fillRect(4, -33, 3, 2);
       } else {
         ctx.fillStyle = '#24140e';
-        ctx.fillRect(2, -36, 3, 4);
+        ctx.fillRect(2, -37, 3, 4);
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(2, -36, 1, 2);
+        ctx.fillRect(2, -37, 1, 2);
         ctx.fillStyle = '#f595a3';
-        ctx.fillRect(-1, -32, 3, 2);
+        ctx.fillRect(-1, -33, 3, 2);
       }
     } else {
-      // BRIDE: Black Velvet & Gold Kebaya + Batik Jarik + Paes Ageng + 5 Golden Cunduk Mentul + Melati!
       ctx.fillStyle = '#261209';
-      ctx.fillRect(-9, -14, 18, 14);
-      ctx.fillStyle = '#8c4c22';
-      ctx.fillRect(-8, -13, 16, 12);
-      ctx.fillStyle = '#e8b642';
-      ctx.fillRect(-6, -10, 3, 2); ctx.fillRect(2, -7, 3, 2);
-
-      // Black velvet & gold Kebaya
-      ctx.fillStyle = '#1a1110';
-      ctx.fillRect(-10, -28, 20, 16);
-      ctx.fillStyle = '#292226';
-      ctx.fillRect(-8, -26, 16, 13);
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(-2, -25, 4, 10);
-      ctx.fillRect(-7, -15, 14, 2);
-
-      // Head + Konde + 5 Gleaming Golden Cunduk Mentul + Cascading White Melati!
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(-11, -46, 22, 20);
+      ctx.fillRect(-11, -47, 22, 20);
       ctx.fillStyle = '#241614';
-      ctx.fillRect(-10, -45, 20, 16);
-      // 5 Golden Cunduk Mentul crown pins!
+      ctx.fillRect(-10, -46, 20, 16);
+      // 5 Golden Cunduk Mentul crown pins (gently shimmering when walking!)
       ctx.fillStyle = '#f0c24b';
       [-8, -4, 0, 4, 8].forEach((ox, i) => {
-        ctx.fillRect(ox - 1, -52 + Math.abs(i - 2), 3, 5);
+        const pinJiggle = isMoving ? Math.round(Math.sin(walkCycle + i) * 0.8) : 0;
+        ctx.fillRect(ox - 1, -53 + Math.abs(i - 2) + pinJiggle, 3, 5);
       });
       if (facing === 'up') {
-        // Konde hair bun + melati garland ring on back
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-8, -43, 16, 4);
-        ctx.fillRect(5, -40, 4, 14);
+        ctx.fillRect(-8, -44, 16, 4);
+        ctx.fillRect(5, -41, 4, 14);
       } else {
-        ctx.fillStyle = '#f5c79e';
-        ctx.fillRect(-8, -42, 16, 15);
+        ctx.fillStyle = skin;
+        ctx.fillRect(-8, -43, 16, 15);
         ctx.fillStyle = '#241614';
-        ctx.fillRect(-8, -43, 16, 4);
+        ctx.fillRect(-8, -44, 16, 4);
         // Cascading white Ronce Melati garland!
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-10, -41, 4, 18);
+        ctx.fillRect(-10, -42, 4, 18);
         if (facing === 'down') {
           ctx.fillStyle = '#24140e';
-          ctx.fillRect(-5, -36, 3, 4); ctx.fillRect(2, -36, 3, 4);
+          ctx.fillRect(-5, -37, 3, 4); ctx.fillRect(2, -37, 3, 4);
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(-5, -36, 1, 2); ctx.fillRect(2, -36, 1, 2);
+          ctx.fillRect(-5, -37, 1, 2); ctx.fillRect(2, -37, 1, 2);
           ctx.fillStyle = '#f595a3';
-          ctx.fillRect(-7, -32, 3, 2); ctx.fillRect(4, -32, 3, 2);
+          ctx.fillRect(-7, -33, 3, 2); ctx.fillRect(4, -33, 3, 2);
         } else {
           ctx.fillStyle = '#24140e';
-          ctx.fillRect(2, -36, 3, 4);
+          ctx.fillRect(2, -37, 3, 4);
           ctx.fillStyle = '#ffffff';
-          ctx.fillRect(2, -36, 1, 2);
+          ctx.fillRect(2, -37, 1, 2);
           ctx.fillStyle = '#f595a3';
-          ctx.fillRect(-1, -32, 3, 2);
+          ctx.fillRect(-1, -33, 3, 2);
         }
       }
     }
@@ -1318,54 +1418,147 @@
   }
 
   function drawNpc(ctx, npc) {
+    const distToPlayer = Math.hypot(game.player.x - npc.x, game.player.y - npc.y);
+    const isNear = distToPlayer < 115;
+
     if (npc.style === 'partner') {
-      const hop = game.celebrating ? Math.abs(Math.sin(game.time * 6)) * 7 : Math.abs(Math.sin(game.time * 2)) * 2;
-      drawJavaneseCharacter(ctx, npc.x, npc.y - hop, game.player.character === 'groom', 'down', 0);
+      const hop = game.celebrating ? Math.abs(Math.sin(game.time * 6)) * 7 : Math.abs(Math.sin(game.time * 2.4)) * 2;
+      drawJavaneseCharacter(ctx, npc.x, npc.y - hop, game.player.character === 'groom', 'down', game.celebrating ? game.time * 10 : 0, game.celebrating, isNear || game.celebrating);
       return;
     }
+
     if (npc.style === 'cat') {
-      const y = npc.y;
-      const tail = Math.round(Math.sin(game.time * 4.5) * 2);
-      ctx.fillStyle = 'rgba(28, 14, 6, 0.25)';
-      ctx.fillRect(npc.x - 10, y - 2, 20, 5);
-      ctx.fillStyle = '#f28c28';
-      ctx.fillRect(npc.x + 7, y - 12 + tail, 4, 8);
+      const y = Math.round(npc.y);
+      const x = Math.round(npc.x);
+      const tail = Math.round(Math.sin(game.time * 4.8) * 2.5);
+      const breathe = Math.round(Math.sin(game.time * 3.5) * 0.8);
+      // Ground shadow
+      ctx.fillStyle = 'rgba(28, 14, 6, 0.28)';
+      ctx.fillRect(x - 11, y - 2, 22, 5);
+      // Wagging tail
       ctx.fillStyle = '#472514';
-      ctx.fillRect(npc.x - 9, y - 14, 18, 13);
+      ctx.fillRect(x + 6, y - 14 + tail, 6, 10);
+      ctx.fillStyle = '#f28c28';
+      ctx.fillRect(x + 7, y - 13 + tail, 4, 8);
+      // Body + Cute Paws
+      ctx.fillStyle = '#472514';
+      ctx.fillRect(x - 9, y - 15 + breathe, 18, 14);
       ctx.fillStyle = '#f59836';
-      ctx.fillRect(npc.x - 7, y - 13, 14, 11);
-      ctx.fillRect(npc.x - 7, y - 23, 14, 10);
+      ctx.fillRect(x - 7, y - 14 + breathe, 14, 11);
+      // White paws
+      ctx.fillStyle = '#fff5e0';
+      ctx.fillRect(x - 6, y - 4, 4, 3);
+      ctx.fillRect(x + 2, y - 4, 4, 3);
+      // Cat Head + Pointed Pixel Ears!
+      ctx.fillStyle = '#472514';
+      ctx.fillRect(x - 8, y - 25 + breathe, 16, 11);
+      ctx.fillRect(x - 8, y - 28 + breathe, 5, 4);
+      ctx.fillRect(x + 3, y - 28 + breathe, 5, 4);
+      ctx.fillStyle = '#f59836';
+      ctx.fillRect(x - 7, y - 24 + breathe, 14, 9);
+      ctx.fillRect(x - 7, y - 27 + breathe, 3, 3);
+      ctx.fillRect(x + 4, y - 27 + breathe, 3, 3);
+      // Eyes + pink nose
       ctx.fillStyle = '#24140e';
-      ctx.fillRect(npc.x - 4, y - 19, 2, 2);
-      ctx.fillRect(npc.x + 2, y - 19, 2, 2);
+      ctx.fillRect(x - 4, y - 20 + breathe, 2, 3);
+      ctx.fillRect(x + 2, y - 20 + breathe, 2, 3);
+      ctx.fillStyle = '#f595a3';
+      ctx.fillRect(x - 1, y - 17 + breathe, 2, 2);
     } else {
-      ctx.fillStyle = 'rgba(28, 14, 6, 0.26)';
-      ctx.fillRect(npc.x - 10, npc.y - 3, 20, 6);
+      const x = Math.round(npc.x);
+      const idleBreath = Math.round(Math.sin(game.time * 2.8 + npc.x * 0.05) * 1);
+      const y = Math.round(npc.y) + idleBreath;
+      const topColor = npc.style === 'lurik' ? '#6b4f3a' : (npc.style === 'kebaya' ? '#a8365b' : '#292226');
+      const cuffColor = npc.style === 'lurik' ? '#c4a47c' : '#f0c24b';
+
+      // Ground drop shadow (anchored at npc.y)
+      ctx.fillStyle = 'rgba(28, 14, 6, 0.3)';
+      ctx.fillRect(x - 11, Math.round(npc.y) - 3, 22, 6);
+
+      // Visible feet / selop shoes
+      ctx.fillStyle = '#1f1412';
+      ctx.fillRect(x - 6, Math.round(npc.y) - 4, 5, 4);
+      ctx.fillRect(x + 1, Math.round(npc.y) - 4, 5, 4);
+
+      // Left Arm (sleeve + cuff + visible skin hand!)
       ctx.fillStyle = '#261209';
-      ctx.fillRect(npc.x - 8, npc.y - 28, 16, 28);
-      // Traditional Surjan Lurik stripes / Kebaya / Beskap
-      ctx.fillStyle = npc.style === 'lurik' ? '#6b4f3a' : (npc.style === 'kebaya' ? '#a8365b' : '#292226');
-      ctx.fillRect(npc.x - 7, npc.y - 26, 14, 14);
+      ctx.fillRect(x - 13, y - 26, 6, 15);
+      ctx.fillStyle = topColor;
+      ctx.fillRect(x - 12, y - 25, 4, 9);
+      ctx.fillStyle = cuffColor;
+      ctx.fillRect(x - 12, y - 17, 4, 2);
+      ctx.fillStyle = '#f2be91';
+      ctx.fillRect(x - 12, y - 15, 4, 4);
+
+      // Right Arm — waves warmly when player approaches!
+      if (isNear) {
+        const waveShift = Math.round(Math.sin(game.time * 9 + npc.x) * 2.5);
+        ctx.fillStyle = '#261209';
+        ctx.fillRect(x + 7, y - 34 + waveShift, 6, 15);
+        ctx.fillStyle = topColor;
+        ctx.fillRect(x + 8, y - 29 + waveShift, 4, 9);
+        ctx.fillStyle = cuffColor;
+        ctx.fillRect(x + 8, y - 30 + waveShift, 4, 2);
+        // Raised waving hand!
+        ctx.fillStyle = '#f2be91';
+        ctx.fillRect(x + 8, y - 34 + waveShift, 4, 4);
+      } else {
+        ctx.fillStyle = '#261209';
+        ctx.fillRect(x + 7, y - 26, 6, 15);
+        ctx.fillStyle = topColor;
+        ctx.fillRect(x + 8, y - 25, 4, 9);
+        ctx.fillStyle = cuffColor;
+        ctx.fillRect(x + 8, y - 17, 4, 2);
+        ctx.fillStyle = '#f2be91';
+        ctx.fillRect(x + 8, y - 15, 4, 4);
+      }
+
+      // Torso + Batik Jarik
+      ctx.fillStyle = '#261209';
+      ctx.fillRect(x - 8, y - 28, 16, 25);
+      ctx.fillStyle = topColor;
+      ctx.fillRect(x - 7, y - 26, 14, 14);
       if (npc.style === 'lurik') {
         ctx.fillStyle = '#c4a47c';
-        ctx.fillRect(npc.x - 5, npc.y - 26, 2, 14);
-        ctx.fillRect(npc.x + 1, npc.y - 26, 2, 14);
+        ctx.fillRect(x - 5, y - 26, 2, 14);
+        ctx.fillRect(x + 1, y - 26, 2, 14);
+      } else {
+        ctx.fillStyle = '#f0c24b';
+        ctx.fillRect(x - 1, y - 25, 2, 10);
       }
       ctx.fillStyle = '#8c4c22';
-      ctx.fillRect(npc.x - 7, npc.y - 12, 14, 11);
+      ctx.fillRect(x - 7, y - 12, 14, 9);
+      ctx.fillStyle = '#e8b642';
+      ctx.fillRect(x - 4, y - 10, 3, 2);
+      ctx.fillRect(x + 2, y - 7, 3, 2);
+
+      // Head + Blangkon / Konde
       ctx.fillStyle = '#261209';
-      ctx.fillRect(npc.x - 9, npc.y - 43, 18, 17);
+      ctx.fillRect(x - 9, y - 44, 18, 18);
       ctx.fillStyle = '#f2be91';
-      ctx.fillRect(npc.x - 7, npc.y - 41, 14, 14);
+      ctx.fillRect(x - 7, y - 42, 14, 14);
       ctx.fillStyle = npc.style === 'kebaya' ? '#241614' : '#753d1c';
-      ctx.fillRect(npc.x - 8, npc.y - 44, 16, 6);
+      ctx.fillRect(x - 8, y - 45, 16, 6);
+      if (npc.style === 'kebaya') {
+        // Golden hairpin on Ibu Konde
+        ctx.fillStyle = '#f0c24b';
+        ctx.fillRect(x + 5, y - 46, 4, 3);
+      } else {
+        ctx.fillStyle = '#e8b642';
+        ctx.fillRect(x - 7, y - 43, 14, 2);
+      }
+      // Expressive eyes & rosy cheeks
       ctx.fillStyle = '#24140e';
-      ctx.fillRect(npc.x - 4, npc.y - 35, 2, 3);
-      ctx.fillRect(npc.x + 2, npc.y - 35, 2, 3);
+      ctx.fillRect(x - 4, y - 36, 2, 3);
+      ctx.fillRect(x + 2, y - 36, 2, 3);
+      ctx.fillStyle = '#f595a3';
+      ctx.fillRect(x - 6, y - 32, 2, 2);
+      ctx.fillRect(x + 4, y - 32, 2, 2);
     }
+
     // Bouncing RPG speech "!" marker
     const bob = Math.sin(game.time * 4.5 + npc.x) * 3;
-    const by = Math.round(npc.y - (npc.style === 'cat' ? 42 : 62) + bob);
+    const by = Math.round(npc.y - (npc.style === 'cat' ? 44 : 64) + bob);
     ctx.fillStyle = '#2c150a';
     ctx.fillRect(npc.x - 9, by, 18, 15);
     ctx.fillStyle = '#fff2be';
@@ -1579,7 +1772,7 @@
     NPCS.forEach((npc) => renderables.push({ sortY: npc.y, draw: () => drawNpc(ctx, npc) }));
     renderables.push({
       sortY: game.player.y,
-      draw: () => drawJavaneseCharacter(ctx, game.player.x, game.player.y, game.player.character === 'bride', game.player.facing, game.player.walkCycle)
+      draw: () => drawJavaneseCharacter(ctx, game.player.x, game.player.y, game.player.character === 'bride', game.player.facing, game.player.walkCycle, Boolean(game.player.isMoving))
     });
 
     renderables.sort((a, b) => a.sortY - b.sortY);
@@ -1687,12 +1880,27 @@
       if (!isBlocked(game.player.x, nextY)) game.player.y = nextY;
 
       if (Math.hypot(game.player.vx, game.player.vy) > 15) {
-        game.player.walkCycle += dt * 11;
+        game.player.isMoving = true;
+        const prevCycle = game.player.walkCycle;
+        game.player.walkCycle += dt * 13.5;
+        if (Math.floor(prevCycle / Math.PI) !== Math.floor(game.player.walkCycle / Math.PI)) {
+          game.particles.push({
+            x: game.player.x + (Math.random() - 0.5) * 10,
+            y: game.player.y + 1,
+            vx: -game.player.vx * 0.08 + (Math.random() - 0.5) * 18,
+            vy: -10 - Math.random() * 14,
+            color: '#efe5ce',
+            size: 4,
+            life: 0.55
+          });
+        }
         if (Math.abs(game.player.vx) > Math.abs(game.player.vy)) {
           game.player.facing = game.player.vx > 0 ? 'right' : 'left';
         } else {
           game.player.facing = game.player.vy > 0 ? 'down' : 'up';
         }
+      } else {
+        game.player.isMoving = false;
       }
 
       // Collect Melati blossoms
@@ -1738,16 +1946,19 @@
           interactPill.classList.remove('is-visible');
         }
       }
-    } else if (game.started && game.autoTour && game.storyOpen) {
-      game.autoPauseTimer -= dt;
-      if (game.autoPauseTimer <= 0) {
-        closeStory();
-        const nextIdx = game.activeChapter + 1;
-        if (nextIdx < LANDMARKS.length) {
-          game.autoNextIdx = nextIdx;
-          game.player.target = { x: LANDMARKS[nextIdx].padX, y: LANDMARKS[nextIdx].padY, chapter: nextIdx };
-        } else {
-          setAutoTour(false);
+    } else {
+      game.player.isMoving = false;
+      if (game.started && game.autoTour && game.storyOpen) {
+        game.autoPauseTimer -= dt;
+        if (game.autoPauseTimer <= 0) {
+          closeStory();
+          const nextIdx = game.activeChapter + 1;
+          if (nextIdx < LANDMARKS.length) {
+            game.autoNextIdx = nextIdx;
+            game.player.target = { x: LANDMARKS[nextIdx].padX, y: LANDMARKS[nextIdx].padY, chapter: nextIdx };
+          } else {
+            setAutoTour(false);
+          }
         }
       }
     }
