@@ -241,6 +241,12 @@ export function getTemplateThumbnailUrl(templatesDir, slug) {
     return null;
   };
 
+  // Prioritize rendered multi-screen showcase collage thumbnail when present
+  const showcasePath = path.join(templateDir, 'assets/showcase-thumb.jpg');
+  if (fs.existsSync(showcasePath)) {
+    return encodeRelPath(slug, 'assets/showcase-thumb.jpg', showcasePath);
+  }
+
   // Deduplicate placeholder thumbnails so browser caches 1 shared thumbnail across placeholder cards
   const statusDoc = readTemplateAssetStatus(templateDir);
   const heroMeta = statusDoc?.assets?.['hero-bg.jpg'];
@@ -448,7 +454,7 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
             }
             continue;
           }
-          const canSafeAssetUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isUpgradedGameArt);
+          const canSafeAssetUpdate = (prevHash && dstHash === prevHash) || (!prevHash && (isUpgradedGameArt || aEntry.name === 'showcase-thumb.jpg'));
           if (canSafeAssetUpdate) {
             fs.copyFileSync(sf, df);
             manifest[relKey] = srcHash;
