@@ -1,5 +1,13 @@
 :80 {
     encode zstd gzip
+
+    header {
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+        -Server
+    }
+
     handle /api/* {
         reverse_proxy api:4000
     }
@@ -19,6 +27,18 @@
             path /
             not host asakisah.id www.asakisah.id localhost 127.0.0.1 asakisah-web
         }
+        @static_media {
+            path *.webp *.jpg *.jpeg *.png *.gif *.svg *.ico *.woff *.woff2
+        }
+        @static_code {
+            path *.css *.js
+        }
+        @dynamic_pages {
+            path *.html /templates-catalog.json /sitemap.xml /robots.txt
+        }
+        header @static_media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+        header @static_code Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+        header @dynamic_pages Cache-Control "public, max-age=60, must-revalidate"
         redir @platform_home /catalog.html 302
         rewrite @seller_home /storefront.html
         rewrite /catalog /catalog.html

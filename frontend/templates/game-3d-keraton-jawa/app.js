@@ -833,6 +833,7 @@
 
   // Keyboard 4-Way Movement (WASD / Arrows + Space/E/Escape)
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Shift') game.shiftHeld = true;
     if (!game.started) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.key === 'Escape') { closeStory(); toggleMap(false); return; }
@@ -845,10 +846,105 @@
     }
   });
   window.addEventListener('keyup', (e) => {
+    if (e.key === 'Shift') game.shiftHeld = false;
     if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') game.input.up = false;
     if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') game.input.down = false;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') game.input.left = false;
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') game.input.right = false;
+  });
+
+  // Sprint Toggle, Web Share / Copy Link & Native .ics Calendar Download
+  const sprintToggleBtn = document.getElementById('sprint-toggle');
+  const sprintToggleLabel = document.getElementById('sprint-toggle-label');
+  const shareToggleBtn = document.getElementById('share-toggle');
+
+  sprintToggleBtn?.addEventListener('click', () => {
+    game.sprint = !game.sprint;
+    sprintToggleBtn.classList.toggle('is-active', game.sprint);
+    sprintToggleBtn.setAttribute('aria-pressed', String(game.sprint));
+    if (sprintToggleLabel) sprintToggleLabel.textContent = game.sprint ? '2×' : '1×';
+    sfx.open();
+    showToast(game.sprint ? 'Mode Lari Cepat (2×) Aktif!' : 'Mode Jalan Santai (1×) Aktif.', 2000);
+  });
+
+  shareToggleBtn?.addEventListener('click', async () => {
+    const shareTitle = document.title || 'Undangan Pernikahan Digital';
+    const coupleText = document.querySelector('#sampul h1')?.textContent?.trim() || shareTitle;
+    const shareData = {
+      title: shareTitle,
+      text: `Yuk jelajahi undangan pernikahan 3D interaktif ${coupleText}!`,
+      url: window.location.href
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      sfx.melati();
+      showToast('Link undangan berhasil disalin! Siap dibagikan ke WhatsApp.', 2800);
+    } catch {
+      showToast('Salin link dari address bar browser untuk dibagikan.', 2800);
+    }
+  });
+
+  document.querySelectorAll('#acara .kj-event-box').forEach((box, idx) => {
+    const gcalLink = box.querySelector('a[href*="calendar.google.com"]');
+    if (!gcalLink || box.querySelector('[data-download-ics]')) return;
+    const icsBtn = document.createElement('button');
+    icsBtn.type = 'button';
+    icsBtn.className = 'kj-btn-secondary';
+    icsBtn.dataset.downloadIcs = String(idx);
+    icsBtn.textContent = 'Unduh .ics';
+    icsBtn.style.marginLeft = '6px';
+    icsBtn.addEventListener('click', () => {
+      let start = '20300914T020000Z';
+      let end = '20300914T040000Z';
+      let summary = box.querySelector('h3')?.textContent?.trim() || document.title;
+      let locationText = box.querySelector('.kj-event-place')?.textContent?.trim() || '';
+      try {
+        const u = new URL(gcalLink.href);
+        const dates = (u.searchParams.get('dates') || '').split('/');
+        if (dates.length === 2 && dates[0] && dates[1]) {
+          start = dates[0];
+          end = dates[1];
+        }
+        if (u.searchParams.get('text')) summary = u.searchParams.get('text');
+        if (u.searchParams.get('location') && !locationText) locationText = u.searchParams.get('location');
+      } catch {}
+      const escIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Asakisah.id//Game 3D Invitation//ID',
+        'BEGIN:VEVENT',
+        `UID:asakisah-g3d-${idx}-${Date.now()}@asakisah.id`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${escIcs(summary)}`,
+        `LOCATION:${escIcs(locationText)}`,
+        `URL:${escIcs(window.location.href)}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `${summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'undangan'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+      sfx.melati();
+      showToast('File kalender (.ics) berhasil diunduh!', 2600);
+    });
+    gcalLink.insertAdjacentElement('afterend', icsBtn);
   });
 
   // =========================================================
@@ -2098,17 +2194,20 @@
   }
 
   function drawLandmarkBadges(ctx) {
+    ctx.font = 'bold 6.5px "Press Start 2P", monospace';
+    ctx.textAlign = 'center';
     LANDMARKS.forEach((lm) => {
       const visited = game.visited.has(lm.id);
+      const label = `${String(lm.id + 1).padStart(2, '0')} ${lm.short}`;
+      const bw = Math.max(96, Math.ceil(ctx.measureText(label).width) + 16);
+      const bx = Math.round(lm.padX - bw / 2);
       ctx.fillStyle = 'rgba(32, 15, 7, 0.9)';
-      ctx.fillRect(lm.padX - 50, lm.padY + 14, 100, 16);
+      ctx.fillRect(bx, lm.padY + 14, bw, 16);
       ctx.strokeStyle = visited ? 'rgba(110, 236, 152, 0.7)' : 'rgba(242, 197, 76, 0.78)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(lm.padX - 49.5, lm.padY + 14.5, 99, 15);
+      ctx.strokeRect(bx + 0.5, lm.padY + 14.5, bw - 1, 15);
       ctx.fillStyle = visited ? '#94f5b4' : '#ffe182';
-      ctx.font = 'bold 6.5px "Press Start 2P", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${String(lm.id + 1).padStart(2, '0')} ${lm.short}`, lm.padX, lm.padY + 25);
+      ctx.fillText(label, lm.padX, lm.padY + 25);
     });
   }
 
@@ -2275,7 +2374,7 @@
     game.time += dt;
 
     if (game.started && !game.storyOpen) {
-      const speed = 215;
+      const speed = (game.sprint || game.shiftHeld) ? 355 : 215;
       let dx = 0;
       let dy = 0;
 

@@ -1557,11 +1557,25 @@ function ensureSellerWorkspaceUI() {
         <div class="guest-rsvp-grid">
           <div>
             <div class="panel-subbar">
-              <h3 style="margin:0;font-size:.95rem">Daftar Tamu &amp; Link Personal</h3>
+              <h3 style="margin:0;font-size:.95rem">Daftar Tamu, Link Personal &amp; Kirim WA</h3>
               <div style="display:flex;gap:.4rem;flex-wrap:wrap">
+                <button type="button" id="copy-all-seller-links" class="table-action lime-action">Salin Semua Link</button>
                 <button type="button" id="toggle-seller-bulk-import" class="table-action">Import Massal (CSV)</button>
                 <button type="button" id="export-seller-guests-csv" class="table-action">Export Tamu (.csv)</button>
               </div>
+            </div>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem;margin-bottom:.75rem;padding:.65rem .75rem;border:1px solid #e6ddd0;border-radius:12px;background:#faf6ee">
+              <label style="display:grid;gap:.25rem;font-size:.74rem;font-weight:700;color:#4c3d2e">Gaya Pesan WhatsApp
+                <select id="seller-wa-preset" style="padding:.48rem .6rem;border-radius:8px;border:1px solid #d9cbb3;font:600 .78rem inherit;background:#fff">
+                  <option value="formal_islami">Formal Islami (Lengkap &amp; Sopan)</option>
+                  <option value="formal_umum">Formal Umum / Nasional</option>
+                  <option value="hangat_santai">Hangat &amp; Santai (Sahabat / Teman)</option>
+                </select>
+              </label>
+              <label style="display:grid;gap:.25rem;font-size:.74rem;font-weight:700;color:#4c3d2e">Cari Tamu / Grup
+                <input id="seller-guest-search" type="search" placeholder="Ketik nama atau grup tamu..." style="padding:.48rem .65rem;border-radius:8px;border:1px solid #d9cbb3;font:.78rem inherit;background:#fff" />
+              </label>
+              <small id="seller-copy-status" class="muted" style="grid-column:1/-1;margin:0;min-height:1em;color:#1f7a4c;font-weight:600"></small>
             </div>
             <div id="seller-bulk-import-box" class="bulk-import-box hidden">
               <div class="bulk-import-head">
@@ -2135,24 +2149,11 @@ async function openGuestRsvpPanel(clientId, mode = 'seller', initialTab = 'guest
     renderClientCheckinTab();
     switchClientPortalPanelTab(initialTab);
   } else {
-    $('#guest-list').innerHTML = (data.guests || []).length ? data.guests.map((g) => {
-      const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
-      const inviteUrl = item.public_slug ? buildPublicInvitationUrl(item.template_slug, item.public_slug, fullName) : '';
-      const done = Boolean(g.checked_in_at);
-      return `
-        <div class="guest-row">
-          <div>
-            <strong>${escapeHtml(fullName)} ${g.checkin_code ? `<span class="checkin-code-pill">${escapeHtml(g.checkin_code)}</span>` : ''} ${done ? `<span class="status-pill active">Hadir (${g.checked_in_pax || 1})</span>` : ''}</strong>
-            <small>${escapeHtml(g.guest_group)} · Maks ${g.max_pax} org${g.phone ? ` · ${escapeHtml(g.phone)}` : ''}</small>
-          </div>
-          <div class="guest-row-actions">
-            <button type="button" class="table-action ${done ? '' : 'wa-action'}" data-seller-checkin-guest="${g.id}" data-undo="${done ? '1' : '0'}" data-pax="${g.max_pax || 2}">${done ? 'Batal Hadir' : 'Check-in'}</button>
-            ${inviteUrl ? `<button type="button" class="table-action lime-action" data-copy-guest-link="${escapeHtml(inviteUrl)}" data-guest-label="${escapeHtml(fullName)}">Salin Link</button>` : ''}
-            <button type="button" class="table-action danger-action" data-delete-guest="${g.id}">Hapus</button>
-          </div>
-        </div>
-      `;
-    }).join('') : '<p class="muted">Belum ada tamu terdaftar.</p>';
+    const presetSel = $('#seller-wa-preset');
+    if (presetSel && shareConfig?.message_preset) presetSel.value = shareConfig.message_preset;
+    const copyStatus = $('#seller-copy-status');
+    if (copyStatus) copyStatus.textContent = '';
+    renderSellerGuestList();
   }
 
   rsvpBox.innerHTML = (data.rsvps || []).length ? data.rsvps.map((r) => `
@@ -2167,6 +2168,56 @@ async function openGuestRsvpPanel(clientId, mode = 'seller', initialTab = 'guest
 
   panel.classList.remove('hidden');
   panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function normalizeWaPhone(raw) {
+  let digits = String(raw || '').replace(/[^\d]/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('0')) digits = `62${digits.slice(1)}`;
+  else if (digits.startsWith('8')) digits = `62${digits}`;
+  return digits;
+}
+
+function getSellerShareConfig(ctx) {
+  const preset = $('#seller-wa-preset')?.value || ctx?.shareConfig?.message_preset || 'formal_islami';
+  const base = ctx?.shareConfig || {};
+  return {
+    ...base,
+    message_preset: preset,
+    message_template: MESSAGE_PRESETS[preset] || base.message_template || MESSAGE_PRESETS.formal_islami
+  };
+}
+
+function renderSellerGuestList() {
+  const ctx = state.activeGuestContext;
+  const listEl = $('#guest-list');
+  if (!ctx || ctx.mode !== 'seller' || !listEl) return;
+  const q = ($('#seller-guest-search')?.value || '').trim().toLowerCase();
+  const guests = (ctx.guests || []).filter((g) => {
+    if (!q) return true;
+    const hay = `${g.salutation || ''} ${g.guest_name || ''} ${g.guest_group || ''} ${g.phone || ''}`.toLowerCase();
+    return hay.includes(q);
+  });
+  listEl.innerHTML = guests.length ? guests.map((g) => {
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const inviteUrl = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+    const done = Boolean(g.checked_in_at);
+    return `
+      <div class="guest-row">
+        <div>
+          <strong>${escapeHtml(fullName)} ${g.checkin_code ? `<span class="checkin-code-pill">${escapeHtml(g.checkin_code)}</span>` : ''} ${done ? `<span class="status-pill active">Hadir (${g.checked_in_pax || 1})</span>` : ''}</strong>
+          <small>${escapeHtml(g.guest_group)} · Maks ${g.max_pax} org${g.phone ? ` · ${escapeHtml(g.phone)}` : ''}</small>
+        </div>
+        <div class="guest-row-actions">
+          <button type="button" class="table-action ${done ? '' : 'wa-action'}" data-seller-checkin-guest="${g.id}" data-undo="${done ? '1' : '0'}" data-pax="${g.max_pax || 2}">${done ? 'Batal Hadir' : 'Check-in'}</button>
+          ${inviteUrl ? `<button type="button" class="table-action lime-action" data-copy-guest-link="${escapeHtml(inviteUrl)}" data-guest-label="${escapeHtml(fullName)}">Salin Link</button>` : ''}
+          ${inviteUrl ? `<button type="button" class="table-action" data-seller-copy-msg="${g.id}">Salin Pesan WA</button>` : ''}
+          ${inviteUrl ? `<button type="button" class="table-action wa-action" data-seller-send-wa="${g.id}">Kirim WA ↗</button>` : ''}
+          <button type="button" class="table-action danger-action" data-delete-guest="${g.id}">Hapus</button>
+        </div>
+      </div>
+    `;
+  }).join('') : `<p class="muted">${q ? 'Tidak ada tamu yang cocok dengan pencarian.' : 'Belum ada tamu terdaftar.'}</p>`;
 }
 
 // =============================================================================
@@ -3432,14 +3483,62 @@ $('#guest-add-form').addEventListener('submit', async (event) => {
   } catch (error) { showError(error); }
 });
 
+$('#seller-guest-search')?.addEventListener('input', () => renderSellerGuestList());
+
+$('#copy-all-seller-links')?.addEventListener('click', async () => {
+  const ctx = state.activeGuestContext;
+  if (!ctx || ctx.mode !== 'seller') return;
+  if (!ctx.publicSlug) {
+    const statusEl = $('#seller-copy-status');
+    if (statusEl) statusEl.textContent = 'Publikasikan undangan terlebih dahulu agar link tamu aktif.';
+    return;
+  }
+  const lines = (ctx.guests || []).map((g, idx) => {
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const url = buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName);
+    return `${idx + 1}. ${fullName}\n${url}`;
+  });
+  if (!lines.length) {
+    const statusEl = $('#seller-copy-status');
+    if (statusEl) statusEl.textContent = 'Belum ada tamu untuk disalin.';
+    return;
+  }
+  await copyText(lines.join('\n\n'), $('#seller-copy-status'), `${lines.length} link tamu personal berhasil disalin!`);
+});
+
 $('#guest-rsvp-panel').addEventListener('click', async (event) => {
   const ctx = state.activeGuestContext;
   if (!ctx) return;
   const copyUrl = event.target.dataset.copyGuestLink;
+  const sellerCopyMsgId = Number(event.target.dataset.sellerCopyMsg);
+  const sellerSendWaId = Number(event.target.dataset.sellerSendWa);
   const checkinGuestId = Number(event.target.dataset.sellerCheckinGuest);
   const delGuest = Number(event.target.dataset.deleteGuest);
   const delRsvp = Number(event.target.dataset.deleteRsvp);
-  if (copyUrl) return copyText(copyUrl, null, `Link personal untuk ${event.target.dataset.guestLabel} disalin!`);
+  if (copyUrl) return copyText(copyUrl, $('#seller-copy-status'), `Link personal untuk ${event.target.dataset.guestLabel} disalin!`);
+  if (sellerCopyMsgId) {
+    const g = (ctx.guests || []).find((x) => Number(x.id) === sellerCopyMsgId);
+    if (!g) return;
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const url = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+    const msg = buildPersonalizedGuestMessage(getSellerShareConfig(ctx), g, url);
+    return copyText(msg, $('#seller-copy-status'), `Pesan WhatsApp untuk ${fullName} disalin!`);
+  }
+  if (sellerSendWaId) {
+    const g = (ctx.guests || []).find((x) => Number(x.id) === sellerSendWaId);
+    if (!g) return;
+    const fullName = `${g.salutation || ''} ${g.guest_name}`.trim();
+    const url = ctx.publicSlug ? buildPublicInvitationUrl(ctx.templateSlug, ctx.publicSlug, fullName) : '';
+    const msg = buildPersonalizedGuestMessage(getSellerShareConfig(ctx), g, url);
+    const phone = normalizeWaPhone(g.phone);
+    const waUrl = phone
+      ? `https://wa.me/${encodeURIComponent(phone)}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank', 'noopener');
+    const statusEl = $('#seller-copy-status');
+    if (statusEl) statusEl.textContent = `Membuka WhatsApp untuk ${fullName}...`;
+    return;
+  }
   try {
     if (checkinGuestId) {
       const undo = event.target.dataset.undo === '1';
