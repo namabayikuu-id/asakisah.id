@@ -121,6 +121,11 @@ function getTemplateThumbnailUrl(templateDir, slug) {
     return null;
   };
 
+  // Prioritize rendered multi-screen showcase collage thumbnail when present
+  if (fs.existsSync(path.join(templateDir, 'assets/showcase-thumb.jpg'))) {
+    return encodeRelPath(slug, 'assets/showcase-thumb.jpg');
+  }
+
   // Deduplicate placeholder thumbnails so catalog & storefront reuse a single cached fallback image
   const statusPath = path.join(templateDir, 'asset-status.json');
   if (fs.existsSync(statusPath)) {

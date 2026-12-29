@@ -166,20 +166,18 @@
     }
     .tpl-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .tpl-card:hover .tpl-thumb img { transform: scale(1.05); }
-    .tpl-thumb::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(28,21,16,.08) 0%, rgba(28,21,16,.28) 45%, rgba(28,21,16,.88) 100%); pointer-events: none; }
-    .tpl-thumb.has-live-preview::after { background: linear-gradient(180deg, rgba(14,12,10,0) 0%, rgba(14,12,10,0) 48%, rgba(14,12,10,.86) 69%, rgba(14,12,10,.98) 92%); }
-    .tpl-live-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .tpl-live-frame {
-      position: absolute; top: 0; left: 0; width: 640px; height: 640px; border: 0;
-      transform-origin: top left; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-    }
-    .tpl-live-frame.is-ready { opacity: 1; }
-    .tpl-thumb > :not(.tpl-live-stage):not(img) { position: relative; z-index: 2; }
+    .tpl-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,21,16,.08) 0%, rgba(28,21,16,.28) 45%, rgba(28,21,16,.88) 100%); }
+    .tpl-thumb.is-showcase { padding: 0; border-bottom: 1px solid var(--line); }
+    .tpl-thumb.is-showcase::after { display: none; }
+    .tpl-thumb > * { position: relative; z-index: 2; }
     .tpl-cat {
       align-self: flex-start; padding: 0.24rem 0.65rem; border-radius: 999px;
       background: rgba(28, 21, 16, 0.78); border: 1px solid rgba(212, 162, 76, 0.4);
       color: var(--gold-light); font: 500 0.66rem 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;
     }
+    .tpl-showcase-head { display: flex; flex-direction: column; gap: 0.28rem; }
+    .tpl-showcase-cat { font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-deep); }
+    .tpl-showcase-title { margin: 0; font: 700 clamp(1.26rem, 2vw, 1.46rem) 'Cormorant Garamond', Georgia, serif; line-height: 1.16; color: var(--ink); }
     .tpl-thumb h3 { margin: 0.45rem 0 0; color: #fef8ea; font: 700 clamp(1.32rem, 2.1vw, 1.55rem) 'Cormorant Garamond', Georgia, serif; line-height: 1.15; }
     .tpl-body { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
     .tpl-body p {
@@ -578,53 +576,6 @@
         `).join('');
       }
 
-      const LIVE_PREVIEW_THUMB_SLUGS = new Set(['modern-vinyl-playlist']);
-      let liveThumbObserver = null;
-      let liveResizeObserver = null;
-
-      function scaleLiveThumbStage(stage) {
-        const frame = stage?.querySelector('.tpl-live-frame');
-        if (!frame) return;
-        const w = stage.clientWidth || 360;
-        const scale = w / 640;
-        frame.style.transform = `translate(0px, -18px) scale(${scale})`;
-      }
-
-      function mountLiveThumbFrames() {
-        const stages = Array.from(document.querySelectorAll('.tpl-live-stage'));
-        if (!stages.length) return;
-        if (liveResizeObserver) liveResizeObserver.disconnect();
-        if (typeof ResizeObserver === 'function') {
-          liveResizeObserver = new ResizeObserver((entries) => {
-            entries.forEach((entry) => scaleLiveThumbStage(entry.target));
-          });
-        }
-        if (liveThumbObserver) liveThumbObserver.disconnect();
-        const loadStage = (stage) => {
-          const frame = stage.querySelector('.tpl-live-frame');
-          if (!frame || frame.dataset.loaded === '1') return;
-          frame.dataset.loaded = '1';
-          frame.addEventListener('load', () => frame.classList.add('is-ready'), { once: true });
-          frame.src = frame.dataset.liveSrc;
-        };
-        if (typeof IntersectionObserver === 'function') {
-          liveThumbObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                loadStage(entry.target);
-                obs.unobserve(entry.target);
-              }
-            });
-          }, { rootMargin: '250px' });
-        }
-        stages.forEach((stage) => {
-          scaleLiveThumbStage(stage);
-          if (liveResizeObserver) liveResizeObserver.observe(stage);
-          if (liveThumbObserver) liveThumbObserver.observe(stage);
-          else loadStage(stage);
-        });
-      }
-
       function renderGrid() {
         const grid = $('#cat-grid');
         if (!state.items.length && !state.loading) {
@@ -632,17 +583,15 @@
         } else {
           grid.innerHTML = state.items.map((t) => {
             const demoHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
-            const useLiveThumb = Boolean(t.has_files && LIVE_PREVIEW_THUMB_SLUGS.has(t.slug));
+            const isShowcase = Boolean(t.thumbnail_url && /showcase-thumb\.jpg/i.test(t.thumbnail_url));
             return `
               <article class="tpl-card">
-                <div class="tpl-thumb ${useLiveThumb ? 'has-live-preview' : ''}" style="background:${esc(t.primary_color)}" ${t.has_files ? `data-preview-slug="${esc(t.slug)}" data-preview-name="${esc(t.name)}" data-preview-cat="${esc(t.category)}" title="Klik untuk pratinjau langsung"` : ''}>
-                  ${useLiveThumb
-                    ? `<div class="tpl-live-stage"><iframe class="tpl-live-frame" data-live-src="${demoHref}" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>`
-                    : (t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" />` : '')}
-                  <span class="tpl-cat">${esc(t.category)}</span>
-                  <h3>${esc(t.name)}</h3>
+                <div class="tpl-thumb ${isShowcase ? 'is-showcase' : ''}" style="background:${esc(t.primary_color)}" ${t.has_files ? `data-preview-slug="${esc(t.slug)}" data-preview-name="${esc(t.name)}" data-preview-cat="${esc(t.category)}" title="Klik untuk pratinjau langsung"` : ''}>
+                  ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" />` : ''}
+                  ${isShowcase ? '' : `<span class="tpl-cat">${esc(t.category)}</span><h3>${esc(t.name)}</h3>`}
                 </div>
                 <div class="tpl-body">
+                  ${isShowcase ? `<div class="tpl-showcase-head"><span class="tpl-showcase-cat">${esc(t.category)}</span><h3 class="tpl-showcase-title">${esc(t.name)}</h3></div>` : ''}
                   <p>${esc(t.description || 'Desain undangan digital siap custom penuh di Design Studio.')}</p>
                   <div class="tpl-meta">
                     <span style="color:var(--muted)">Rekomendasi jual</span>
@@ -656,7 +605,6 @@
               </article>
             `;
           }).join('');
-          mountLiveThumbFrames();
         }
 
         $('#cat-summary').textContent = state.total
