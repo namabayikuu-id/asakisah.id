@@ -614,9 +614,24 @@
     updateHud();
   }
 
-  function closeStory() {
+  function closeStory({ manualInterrupt = false } = {}) {
+    const wasOpen = game.storyOpen;
     game.storyOpen = false;
     storyOverlay?.classList.remove('is-open');
+    // When Auto Tour reached a landmark, wait until the user closes the card, then walk to the next pos!
+    if (wasOpen && !manualInterrupt && game.autoTour && game.autoWaitingClose) {
+      game.autoWaitingClose = false;
+      const nextUnvisited = LANDMARKS.findIndex((lm) => !game.visited.has(lm.id));
+      const nextIdx = nextUnvisited >= 0 ? nextUnvisited : (game.activeChapter + 1);
+      if (nextIdx >= 0 && nextIdx < LANDMARKS.length) {
+        game.autoNextIdx = nextIdx;
+        navigateTo(LANDMARKS[nextIdx].padX, LANDMARKS[nextIdx].padY, nextIdx);
+        showToast(`Tur Otomatis menuju ${LANDMARKS[nextIdx].name}...`, 2600);
+      } else {
+        setAutoTour(false);
+        showToast('Seluruh 10 Pendopo Keraton telah dikunjungi! ♥', 3600);
+      }
+    }
   }
 
   function toggleMap(force) {
@@ -628,14 +643,16 @@
 
   function setAutoTour(on) {
     game.autoTour = Boolean(on);
+    game.autoWaitingClose = false;
     if (game.autoTour) {
-      closeStory();
+      closeStory({ manualInterrupt: true });
       const nextUnvisited = LANDMARKS.findIndex((lm) => !game.visited.has(lm.id));
       game.autoNextIdx = nextUnvisited >= 0 ? nextUnvisited : ((game.activeChapter + 1) % LANDMARKS.length);
-      game.player.target = { x: LANDMARKS[game.autoNextIdx].padX, y: LANDMARKS[game.autoNextIdx].padY, chapter: game.autoNextIdx };
+      navigateTo(LANDMARKS[game.autoNextIdx].padX, LANDMARKS[game.autoNextIdx].padY, game.autoNextIdx);
       showToast(`Tur Otomatis menuju ${LANDMARKS[game.autoNextIdx].name}!`, 2600);
     } else {
       game.player.target = null;
+      game.player.path = [];
     }
     ctrlAuto?.classList.toggle('is-active', game.autoTour);
     ctrlAuto?.setAttribute('aria-pressed', String(game.autoTour));
@@ -647,8 +664,8 @@
     if (!lm) return;
     setAutoTour(false);
     toggleMap(false);
-    closeStory();
-    game.player.target = { x: lm.padX, y: lm.padY, chapter: lm.id };
+    closeStory({ manualInterrupt: true });
+    navigateTo(lm.padX, lm.padY, lm.id);
     showToast(`Berjalan menuju ${lm.name}...`, 2200);
   }
 
@@ -668,10 +685,12 @@
       showToast(game.nearbyNpc.dialogue, 4400);
       return;
     }
-    // If nowhere specific, open current/nearest chapter
-    let best = LANDMARKS[0];
+    // Prefer nearest UNVISITED landmark (or nearest landmark overall) using obstacle-avoiding A* pathfinding!
+    const unvisited = LANDMARKS.filter((lm) => !game.visited.has(lm.id));
+    const pool = unvisited.length ? unvisited : LANDMARKS;
+    let best = pool[0];
     let bestDist = Infinity;
-    for (const lm of LANDMARKS) {
+    for (const lm of pool) {
       const d = Math.hypot(game.player.x - lm.padX, game.player.y - lm.padY);
       if (d < bestDist) { bestDist = d; best = lm; }
     }
@@ -754,9 +773,10 @@
     const start = (e) => {
       e.preventDefault();
       if (!game.started) return;
-      if (game.storyOpen) closeStory();
       setAutoTour(false);
+      if (game.storyOpen) closeStory({ manualInterrupt: true });
       game.player.target = null;
+      game.player.path = [];
       game.input[key] = true;
       btn.classList.add('is-active');
       if (e.pointerId !== undefined && typeof btn.setPointerCapture === 'function') {
@@ -791,22 +811,22 @@
   ctrlAction?.addEventListener('selectstart', (e) => e.preventDefault());
   ctrlAction?.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
 
-  // Tap/Click directly on the 3D Keraton world to walk there!
+  // Tap/Click directly on the 3D Keraton world to walk there via A* pathfinding!
   canvas?.addEventListener('pointerdown', (e) => {
     if (!game.started || game.storyOpen) return;
     const rect = canvas.getBoundingClientRect();
     const clickX = e.clientX - rect.left;
     const clickY = e.clientY - rect.top;
-    const wx = Math.max(96, Math.min(WORLD_W - 96, clickX + game.camera.x - rect.width / 2));
-    const wy = Math.max(120, Math.min(WORLD_H - 96, clickY + game.camera.y - rect.height / 2));
+    const wx = Math.max(108, Math.min(WORLD_W - 108, clickX + game.camera.x - rect.width / 2));
+    const wy = Math.max(126, Math.min(WORLD_H - 102, clickY + game.camera.y - rect.height / 2));
     setAutoTour(false);
     toggleMap(false);
     // Check if tapped directly on a landmark
     const tappedLm = LANDMARKS.find((lm) => Math.hypot(wx - lm.x, wy - lm.y) < 95 || Math.hypot(wx - lm.padX, wy - lm.padY) < 55);
     if (tappedLm) {
-      game.player.target = { x: tappedLm.padX, y: tappedLm.padY, chapter: tappedLm.id };
+      navigateTo(tappedLm.padX, tappedLm.padY, tappedLm.id);
     } else {
-      game.player.target = { x: wx, y: wy, chapter: null };
+      navigateTo(wx, wy, null);
     }
     spawnParticles(wx, wy, '#f0c24b', 6);
   });
@@ -816,10 +836,10 @@
     if (!game.started) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.key === 'Escape') { closeStory(); toggleMap(false); return; }
-    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); if (game.storyOpen) closeStory(); setAutoTour(false); game.player.target = null; game.input.up = true; }
-    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); if (game.storyOpen) closeStory(); setAutoTour(false); game.player.target = null; game.input.down = true; }
-    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); if (game.storyOpen) closeStory(); setAutoTour(false); game.player.target = null; game.input.left = true; }
-    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); if (game.storyOpen) closeStory(); setAutoTour(false); game.player.target = null; game.input.right = true; }
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); setAutoTour(false); if (game.storyOpen) closeStory({ manualInterrupt: true }); game.player.target = null; game.player.path = []; game.input.up = true; }
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') { e.preventDefault(); setAutoTour(false); if (game.storyOpen) closeStory({ manualInterrupt: true }); game.player.target = null; game.player.path = []; game.input.down = true; }
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); setAutoTour(false); if (game.storyOpen) closeStory({ manualInterrupt: true }); game.player.target = null; game.player.path = []; game.input.left = true; }
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); setAutoTour(false); if (game.storyOpen) closeStory({ manualInterrupt: true }); game.player.target = null; game.player.path = []; game.input.right = true; }
     if (e.key === ' ' || e.key === 'e' || e.key === 'E' || e.key === 'Enter') {
       if (!game.storyOpen) { e.preventDefault(); triggerInteract(); }
     }
@@ -832,7 +852,7 @@
   });
 
   // =========================================================
-  // PARTICLES & COLLISION HELPERS
+  // PARTICLES, COLLISION & A* BUILDING-AVOIDANCE PATHFINDER
   // =========================================================
   function spawnParticles(x, y, color, count = 8) {
     for (let i = 0; i < count; i += 1) {
@@ -854,20 +874,226 @@
     }
   }
 
-  // Solid collision boxes (buildings + Taman Sari pond excluding bridge)
+  // Solid collision boxes (buildings + Taman Sari pond + Candi Bentar left/right towers)
   const COLLIDERS = [
     ...LANDMARKS.filter((lm) => lm.solid).map((lm) => lm.solid),
     // Taman Sari Pond water barrier (leaving wooden bridge open at x=470..535)
-    { x: 260, y: 1095, w: 195, h: 125 }
+    { x: 260, y: 1095, w: 195, h: 125 },
+    // Candi Bentar Left & Right brick gate towers (leaving wide center stone stairway x=854..946 open!)
+    { x: 760, y: 1205, w: 94, h: 98 },
+    { x: 946, y: 1205, w: 94, h: 98 }
   ];
 
-  function isBlocked(px, py) {
+  function isBlocked(px, py, radius = 14) {
     if (px < 104 || px > WORLD_W - 104 || py < 120 || py > WORLD_H - 96) return true;
-    const r = 14;
     for (const b of COLLIDERS) {
-      if (px + r > b.x && px - r < b.x + b.w && py + r > b.y && py - r < b.y + b.h) return true;
+      if (px + radius > b.x && px - radius < b.x + b.w && py + radius > b.y && py - radius < b.y + b.h) return true;
     }
     return false;
+  }
+
+  // Precomputed 20px A* Navigation Grid (90 x 76 cells, <1.2ms per query!)
+  const NAV_CELL = 20;
+  const NAV_COLS = Math.ceil(WORLD_W / NAV_CELL);
+  const NAV_ROWS = Math.ceil(WORLD_H / NAV_CELL);
+  const ROAD_RECTS = [
+    [846, 310, 108, 1110],
+    [450, 1140, 920, 76],
+    [380, 902, 1040, 76],
+    [410, 598, 980, 76],
+    [420, 598, 70, 590],
+    [1310, 598, 70, 590],
+    [776, 792, 248, 180],
+    [786, 316, 228, 126],
+    [818, 1272, 164, 134]
+  ];
+  const NAV_BLOCKED = new Uint8Array(NAV_COLS * NAV_ROWS);
+  const NAV_COST = new Float32Array(NAV_COLS * NAV_ROWS);
+
+  for (let row = 0; row < NAV_ROWS; row += 1) {
+    for (let col = 0; col < NAV_COLS; col += 1) {
+      const wx = col * NAV_CELL + NAV_CELL * 0.5;
+      const wy = row * NAV_CELL + NAV_CELL * 0.5;
+      const idx = row * NAV_COLS + col;
+      // Use generous 20px clearance so A* paths never graze building corners
+      NAV_BLOCKED[idx] = isBlocked(wx, wy, 20) ? 1 : 0;
+      let onRoad = false;
+      for (const [rx, ry, rw, rh] of ROAD_RECTS) {
+        if (wx >= rx && wx <= rx + rw && wy >= ry && wy <= ry + rh) { onRoad = true; break; }
+      }
+      NAV_COST[idx] = onRoad ? 1.0 : 1.42;
+    }
+  }
+
+  function findNearestWalkableCell(col, row) {
+    const c0 = Math.max(0, Math.min(NAV_COLS - 1, col));
+    const r0 = Math.max(0, Math.min(NAV_ROWS - 1, row));
+    if (!NAV_BLOCKED[r0 * NAV_COLS + c0]) return [c0, r0];
+    for (let rad = 1; rad <= 8; rad += 1) {
+      let best = null;
+      let bestD = Infinity;
+      for (let dr = -rad; dr <= rad; dr += 1) {
+        for (let dc = -rad; dc <= rad; dc += 1) {
+          const nc = c0 + dc;
+          const nr = r0 + dr;
+          if (nc < 0 || nc >= NAV_COLS || nr < 0 || nr >= NAV_ROWS) continue;
+          if (!NAV_BLOCKED[nr * NAV_COLS + nc]) {
+            const d = dc * dc + dr * dr;
+            if (d < bestD) { bestD = d; best = [nc, nr]; }
+          }
+        }
+      }
+      if (best) return best;
+    }
+    return [c0, r0];
+  }
+
+  function hasClearLine(x1, y1, x2, y2) {
+    const dist = Math.hypot(x2 - x1, y2 - y1);
+    const steps = Math.max(2, Math.ceil(dist / 10));
+    for (let i = 1; i < steps; i += 1) {
+      const t = i / steps;
+      if (isBlocked(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 18)) return false;
+    }
+    return true;
+  }
+
+  function findPath(sx, sy, gx, gy) {
+    const [sc, sr] = findNearestWalkableCell(Math.floor(sx / NAV_CELL), Math.floor(sy / NAV_CELL));
+    const [gc, gr] = findNearestWalkableCell(Math.floor(gx / NAV_CELL), Math.floor(gy / NAV_CELL));
+    const startIdx = sr * NAV_COLS + sc;
+    const goalIdx = gr * NAV_COLS + gc;
+
+    if (startIdx === goalIdx) return [{ x: gx, y: gy }];
+
+    const total = NAV_COLS * NAV_ROWS;
+    const gScore = new Float32Array(total).fill(1e9);
+    const fScore = new Float32Array(total).fill(1e9);
+    const cameFrom = new Int32Array(total).fill(-1);
+    const closed = new Uint8Array(total);
+    const inOpen = new Uint8Array(total);
+
+    // Lightweight binary min-heap for ultra-fast A*
+    const heap = [];
+    const pushHeap = (idx, f) => {
+      heap.push(idx);
+      let i = heap.length - 1;
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (fScore[heap[p]] <= f) break;
+        const tmp = heap[p]; heap[p] = heap[i]; heap[i] = tmp;
+        i = p;
+      }
+    };
+    const popHeap = () => {
+      const top = heap[0];
+      const last = heap.pop();
+      if (heap.length > 0) {
+        heap[0] = last;
+        let i = 0;
+        const n = heap.length;
+        while (true) {
+          let smallest = i;
+          const l = (i << 1) + 1;
+          const r = l + 1;
+          if (l < n && fScore[heap[l]] < fScore[heap[smallest]]) smallest = l;
+          if (r < n && fScore[heap[r]] < fScore[heap[smallest]]) smallest = r;
+          if (smallest === i) break;
+          const tmp = heap[i]; heap[i] = heap[smallest]; heap[smallest] = tmp;
+          i = smallest;
+        }
+      }
+      return top;
+    };
+
+    gScore[startIdx] = 0;
+    fScore[startIdx] = Math.hypot(gc - sc, gr - sr);
+    pushHeap(startIdx, fScore[startIdx]);
+    inOpen[startIdx] = 1;
+
+    const dirs = [
+      [1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1],
+      [1, 1, 1.414], [-1, 1, 1.414], [1, -1, 1.414], [-1, -1, 1.414]
+    ];
+
+    let found = false;
+    while (heap.length > 0) {
+      const cur = popHeap();
+      if (cur === goalIdx) { found = true; break; }
+      if (closed[cur]) continue;
+      closed[cur] = 1;
+
+      const cc = cur % NAV_COLS;
+      const cr = Math.floor(cur / NAV_COLS);
+
+      for (const [dc, dr, baseStep] of dirs) {
+        const nc = cc + dc;
+        const nr = cr + dr;
+        if (nc < 0 || nc >= NAV_COLS || nr < 0 || nr >= NAV_ROWS) continue;
+        const nIdx = nr * NAV_COLS + nc;
+        if (closed[nIdx] || NAV_BLOCKED[nIdx]) continue;
+        // Prevent diagonal corner cutting through solid walls!
+        if (dc !== 0 && dr !== 0) {
+          if (NAV_BLOCKED[cr * NAV_COLS + nc] || NAV_BLOCKED[nr * NAV_COLS + cc]) continue;
+        }
+        const tentativeG = gScore[cur] + baseStep * NAV_COST[nIdx];
+        if (tentativeG < gScore[nIdx]) {
+          cameFrom[nIdx] = cur;
+          gScore[nIdx] = tentativeG;
+          fScore[nIdx] = tentativeG + Math.hypot(gc - nc, gr - nr);
+          pushHeap(nIdx, fScore[nIdx]);
+          inOpen[nIdx] = 1;
+        }
+      }
+    }
+
+    if (!found) {
+      return [{ x: gc * NAV_CELL + NAV_CELL * 0.5, y: gr * NAV_CELL + NAV_CELL * 0.5 }];
+    }
+
+    // Reconstruct raw grid path
+    const raw = [];
+    let cur = goalIdx;
+    while (cur !== -1 && cur !== startIdx) {
+      const c = cur % NAV_COLS;
+      const r = Math.floor(cur / NAV_COLS);
+      raw.push({ x: c * NAV_CELL + NAV_CELL * 0.5, y: r * NAV_CELL + NAV_CELL * 0.5 });
+      cur = cameFrom[cur];
+    }
+    raw.reverse();
+    // Snap final destination to exact landmark pad / clicked point if walkable
+    if (!isBlocked(gx, gy, 14)) {
+      if (raw.length) raw[raw.length - 1] = { x: gx, y: gy };
+      else raw.push({ x: gx, y: gy });
+    }
+
+    // Smooth path via line-of-sight string-pulling so movement curves naturally!
+    if (raw.length <= 2) return raw;
+    const smooth = [];
+    let anchorX = sx;
+    let anchorY = sy;
+    let i = 0;
+    while (i < raw.length) {
+      let farthest = i;
+      for (let j = raw.length - 1; j > i; j -= 1) {
+        if (hasClearLine(anchorX, anchorY, raw[j].x, raw[j].y)) {
+          farthest = j;
+          break;
+        }
+      }
+      smooth.push(raw[farthest]);
+      anchorX = raw[farthest].x;
+      anchorY = raw[farthest].y;
+      i = farthest + 1;
+    }
+    return smooth;
+  }
+
+  function navigateTo(goalX, goalY, chapter = null) {
+    const waypoints = findPath(game.player.x, game.player.y, goalX, goalY);
+    game.player.path = waypoints;
+    const finalPt = waypoints[waypoints.length - 1] || { x: goalX, y: goalY };
+    game.player.target = { x: finalPt.x, y: finalPt.y, chapter };
   }
 
   // =========================================================
@@ -918,11 +1144,67 @@
     ctx.fillText(label, Math.round(cx), ry + 10);
   }
 
+  // Layer 1 (Ground Plane): Center stone stairs of the entrance gate — ALWAYS beneath the character!
+  function drawGateFloor(ctx, lm) {
+    const img = SPRITES.gapura;
+    if (!img || !img.complete || !img.naturalWidth) return;
+    const drawW = 296;
+    const drawH = Math.round(drawW * (img.naturalHeight / img.naturalWidth));
+    const dx = Math.round(lm.x - drawW / 2);
+    const dy = Math.round(lm.y + 20 - drawH);
+    const sx = Math.floor(img.naturalWidth * 0.37);
+    const sw = Math.ceil(img.naturalWidth * 0.26);
+    const sy = Math.floor(img.naturalHeight * 0.67);
+    const sh = img.naturalHeight - sy;
+    const prevSmooth = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(
+      img,
+      sx, sy, sw, sh,
+      dx + Math.round(drawW * 0.37), dy + Math.round(drawH * 0.67),
+      Math.round(drawW * 0.26), drawH - Math.round(drawH * 0.67)
+    );
+    ctx.imageSmoothingEnabled = prevSmooth;
+  }
+
+  // Layer 2 (3D Y-Sorted): Left & Right Gate Towers + any overhead center arch (never covers center stairs!)
   function drawCandiBentar(ctx, lm) {
     const { x, y } = lm;
     drawSoftShadow(ctx, x - 78, y + 6, 56, 22, 0.36);
     drawSoftShadow(ctx, x + 78, y + 6, 56, 22, 0.36);
-    if (!drawSpriteAnchored(ctx, 'gapura', x, y + 20, 296)) {
+    const img = SPRITES.gapura;
+    if (img && img.complete && img.naturalWidth) {
+      const drawW = 296;
+      const drawH = Math.round(drawW * (img.naturalHeight / img.naturalWidth));
+      const dx = Math.round(x - drawW / 2);
+      const dy = Math.round(y + 20 - drawH);
+      const nw = img.naturalWidth;
+      const nh = img.naturalHeight;
+      const leftFrac = 0.38;
+      const rightFrac = 0.62;
+      const stairTopFrac = 0.68;
+      const prevSmooth = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+      // Left brick tower + left Janur Kuning
+      ctx.drawImage(img, 0, 0, Math.ceil(nw * leftFrac), nh, dx, dy, Math.ceil(drawW * leftFrac), drawH);
+      // Right brick tower + right Janur Kuning
+      const rSrcX = Math.floor(nw * rightFrac);
+      const rDstX = dx + Math.floor(drawW * rightFrac);
+      ctx.drawImage(img, rSrcX, 0, nw - rSrcX, nh, rDstX, dy, drawW - Math.floor(drawW * rightFrac), drawH);
+      // Upper center archway region only (above stairs — transparent sky on Candi Bentar, roof on arched gates!)
+      const cSrcX = Math.floor(nw * leftFrac);
+      const cSrcW = Math.ceil(nw * (rightFrac - leftFrac));
+      const cSrcH = Math.floor(nh * stairTopFrac);
+      ctx.drawImage(
+        img,
+        cSrcX, 0, cSrcW, cSrcH,
+        dx + Math.floor(drawW * leftFrac), dy,
+        Math.ceil(drawW * (rightFrac - leftFrac)), Math.floor(drawH * stairTopFrac)
+      );
+      ctx.imageSmoothingEnabled = prevSmooth;
+    } else {
       ctx.fillStyle = '#b84228';
       ctx.fillRect(x - 104, y - 92, 46, 92);
       ctx.fillRect(x + 58, y - 92, 46, 92);
@@ -1770,6 +2052,9 @@
       ctx.fillRect(bx + 2, by + 2, 6, 4);
     });
 
+    // 5b. Ground-plane stone steps inside Entrance Gate (ALWAYS rendered beneath character feet!)
+    if (LANDMARKS[0]) drawGateFloor(ctx, LANDMARKS[0]);
+
     // 6. Glowing Interactive Batik Quest Circles at all 10 Landmark Entrances!
     LANDMARKS.forEach((lm) => {
       const visited = game.visited.has(lm.id);
@@ -2005,25 +2290,37 @@
         game.player.vx = dx * speed;
         game.player.vy = dy * speed;
       } else if (game.player.target) {
-        const tx = game.player.target.x - game.player.x;
-        const ty = game.player.target.y - game.player.y;
+        const path = Array.isArray(game.player.path) ? game.player.path : [];
+        let wp = path.length ? path[0] : game.player.target;
+        // Advance through reached intermediate waypoints cleanly
+        while (path.length > 1 && Math.hypot(wp.x - game.player.x, wp.y - game.player.y) < 14) {
+          path.shift();
+          wp = path[0];
+        }
+        const tx = wp.x - game.player.x;
+        const ty = wp.y - game.player.y;
         const dist = Math.hypot(tx, ty);
-        if (dist < 10) {
+        if (path.length <= 1 && dist < 11) {
           const arrivedChap = game.player.target.chapter;
           game.player.target = null;
+          game.player.path = [];
           game.player.vx = 0;
           game.player.vy = 0;
           if (arrivedChap !== null && arrivedChap !== undefined) {
             game.lastSteppedLandmark = arrivedChap;
             openChapter(arrivedChap);
             if (game.autoTour) {
-              if (arrivedChap >= LANDMARKS.length - 1) setAutoTour(false);
-              else game.autoPauseTimer = 2.6;
+              if (game.visited.size >= LANDMARKS.length || arrivedChap >= LANDMARKS.length - 1) {
+                setAutoTour(false);
+              } else {
+                // Pause here until user clicks Close (× JALAN / backdrop / Esc), then resume to next pos!
+                game.autoWaitingClose = true;
+              }
             }
           }
         } else {
-          game.player.vx = (tx / dist) * speed;
-          game.player.vy = (ty / dist) * speed;
+          game.player.vx = (tx / Math.max(1, dist)) * speed;
+          game.player.vy = (ty / Math.max(1, dist)) * speed;
         }
       } else {
         game.player.vx = 0;
@@ -2040,22 +2337,11 @@
       const blockedY = isBlocked(game.player.x, nextY);
       if (!blockedY) game.player.y = nextY;
 
-      // Auto-steer smoothly around buildings when Tap-to-Walk / Map-Walk / Auto-Tour hits a front/side wall!
-      if (game.player.target && Math.hypot(game.player.x - prevX, game.player.y - prevY) < 0.8) {
-        if (blockedY && Math.abs(game.player.vy) > 10) {
-          const sideDir = game.player.x >= 900 ? 1 : -1;
-          const steerX = game.player.x + sideDir * speed * dt;
-          if (!isBlocked(steerX, game.player.y)) {
-            game.player.x = steerX;
-            game.player.vx = sideDir * speed;
-          }
-        } else if (blockedX && Math.abs(game.player.vx) > 10) {
-          const vertDir = game.player.y >= game.player.target.y ? -1 : 1;
-          const steerY = game.player.y + vertDir * speed * dt;
-          if (!isBlocked(game.player.x, steerY)) {
-            game.player.y = steerY;
-            game.player.vy = vertDir * speed;
-          }
+      // Safety fallback: if an active A* waypoint ever snags on a corner, cleanly recompute A* path!
+      if (game.player.target && Math.hypot(game.player.x - prevX, game.player.y - prevY) < 0.6) {
+        if (!game.repathCooldown || game.time > game.repathCooldown) {
+          game.repathCooldown = game.time + 0.35;
+          navigateTo(game.player.target.x, game.player.target.y, game.player.target.chapter);
         }
       }
 
@@ -2103,11 +2389,18 @@
 
       if (nearLm) {
         if (hudZone) hudZone.textContent = nearLm.short;
-        // Auto-open chapter cleanly the first time stepping onto its glowing Batik quest pad!
-        if (game.lastSteppedLandmark !== nearLm.id) {
+        // Auto-open chapter cleanly when walking manually onto an unvisited pad (don't hijack targeted A* transit!)
+        const isTargetedTransit = Boolean(game.player.target && game.player.target.chapter !== null && game.player.target.chapter !== nearLm.id);
+        if (!isTargetedTransit && game.lastSteppedLandmark !== nearLm.id) {
           game.lastSteppedLandmark = nearLm.id;
           if (!game.visited.has(nearLm.id)) {
             openChapter(nearLm.id);
+            if (game.autoTour) {
+              game.player.target = null;
+              game.player.path = [];
+              if (game.visited.size >= LANDMARKS.length || nearLm.id >= LANDMARKS.length - 1) setAutoTour(false);
+              else game.autoWaitingClose = true;
+            }
           }
         }
       } else {
@@ -2128,19 +2421,6 @@
       }
     } else {
       game.player.isMoving = false;
-      if (game.started && game.autoTour && game.storyOpen) {
-        game.autoPauseTimer -= dt;
-        if (game.autoPauseTimer <= 0) {
-          closeStory();
-          const nextIdx = game.activeChapter + 1;
-          if (nextIdx < LANDMARKS.length) {
-            game.autoNextIdx = nextIdx;
-            game.player.target = { x: LANDMARKS[nextIdx].padX, y: LANDMARKS[nextIdx].padY, chapter: nextIdx };
-          } else {
-            setAutoTour(false);
-          }
-        }
-      }
     }
 
     // Smooth RPG Camera follow clamped to world bounds
