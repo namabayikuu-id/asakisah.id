@@ -61,6 +61,7 @@
     body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; overflow-x: clip; }
     .hidden { display: none !important; }
     .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 1.75rem); }
+    section[id] { scroll-margin-top: 82px; }
 
     /* Navbar */
     .navbar {
@@ -72,27 +73,56 @@
     .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #fef8ea; font-weight: 700; letter-spacing: 0.01em; font-size: 1.05rem; min-width: 0; }
     .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.01em; color: #fef8ea; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .brand-logo-img { height: 32px; width: auto; display: block; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); }
-    .nav-links { display: flex; gap: 1.35rem; font-size: 0.86rem; font-weight: 600; color: #dfd4c2; }
-    .nav-links a { color: inherit; text-decoration: none; transition: color 0.15s; }
-    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links { display: flex; align-items: center; gap: 1.15rem; font-size: 0.85rem; font-weight: 600; color: #dfd4c2; }
+    .nav-links > a { color: inherit; text-decoration: none; transition: color 0.15s; white-space: nowrap; }
+    .nav-links > a:hover { color: var(--gold-light); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem; background: transparent; border: 0;
+      color: inherit; font: inherit; cursor: pointer; padding: 0.35rem 0; white-space: nowrap;
+    }
+    .nav-dropdown-btn:hover { color: var(--gold-light); }
+    .nav-dropdown-menu {
+      position: absolute; top: calc(100% + 10px); left: 0; min-width: 240px;
+      background: #1c1510; border: 1px solid rgba(212, 162, 76, 0.32); border-radius: 14px;
+      padding: 0.45rem; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.16s, transform 0.16s, visibility 0.16s;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu,
+    .nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown-menu a {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      padding: 0.65rem 0.78rem; border-radius: 10px; color: #f3e9d6; text-decoration: none; font-size: 0.83rem; font-weight: 600;
+    }
+    .nav-dropdown-menu a:hover { background: rgba(212, 162, 76, 0.16); color: var(--gold-light); }
+    .nav-chip { font: 600 0.62rem 'DM Mono', monospace; padding: 0.16rem 0.46rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-chip.soon { background: rgba(244, 216, 152, 0.14); color: var(--gold-light); border: 1px solid rgba(212, 162, 76, 0.32); }
+    .nav-chip.live { background: rgba(31, 122, 76, 0.24); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.32); }
     .nav-actions { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
     .nav-toggle {
       display: none; align-items: center; justify-content: center;
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 42px; height: 42px; border-radius: 10px;
       border: 1px solid rgba(212, 162, 76, 0.35); background: rgba(212, 162, 76, 0.1);
       color: var(--gold-light); cursor: pointer; padding: 0; flex-shrink: 0;
     }
     .mobile-menu {
       display: none; border-top: 1px solid rgba(212, 162, 76, 0.18);
-      background: #17110d; padding: 0.85rem clamp(1rem, 3vw, 1.75rem) 1.1rem;
+      background: #17110d; padding: 0.85rem clamp(1rem, 3vw, 1.75rem) 1.15rem;
     }
     .mobile-menu.is-open { display: block; }
     .mobile-menu-links { display: grid; gap: 0.2rem; margin-bottom: 0.85rem; }
     .mobile-menu-links a {
+      display: flex; align-items: center; justify-content: space-between;
       color: #f3e9d6; text-decoration: none; font-size: 0.92rem; font-weight: 600;
-      padding: 0.68rem 0.75rem; border-radius: 10px; transition: background 0.15s;
+      padding: 0.72rem 0.78rem; border-radius: 10px; transition: background 0.15s;
     }
     .mobile-menu-links a:hover { background: rgba(212, 162, 76, 0.14); color: var(--gold-light); }
+    .mobile-karir-group {
+      margin: 0.25rem 0; padding: 0.45rem 0.6rem; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 162, 76, 0.2);
+    }
+    .mobile-karir-label { font: 600 0.68rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); padding: 0.2rem 0.35rem 0.3rem; }
     .mobile-menu-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 
     /* Buttons */
@@ -244,35 +274,27 @@
     .rev-author small { color: var(--muted); font-size: 0.76rem; }
 
     /* Pricing Plans */
-    .plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.85rem, 1.6vw, 1.15rem); align-items: stretch; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.4rem); align-items: stretch; }
     .plan-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: clamp(1.15rem, 2vw, 1.5rem);
-      display: flex; flex-direction: column; gap: 0.85rem;
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 2.6vw, 1.75rem);
+      display: flex; flex-direction: column; gap: 0.95rem;
     }
     .plan-card.popular {
       background: linear-gradient(160deg, #1c1510 0%, #2a2016 100%); color: #fef8ea; border-color: var(--gold);
       box-shadow: 0 24px 55px rgba(28, 21, 16, 0.25);
     }
-    .plan-card.affiliate-card {
-      background: linear-gradient(160deg, #f3faf6 0%, #fffdf7 100%); border-color: rgba(20, 115, 76, 0.42);
-    }
-    .plan-card.affiliate-card .plan-badge { background: rgba(20, 115, 76, 0.14); color: var(--green); }
     .ref-promo-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap;
       margin: 0 auto 1.6rem; max-width: 980px; padding: 0.85rem 1.15rem; border-radius: 16px;
-      border: 1.5px dashed rgba(201, 151, 59, 0.55); background: #fffaf0; font-size: 0.86rem; color: #3d3126;
-    }
-    .ref-promo-banner.is-active {
-      border-style: solid; border-color: rgba(20, 115, 76, 0.48); background: #ecfdf3; color: #0f5132;
+      border: 1.5px solid rgba(31, 122, 76, 0.45); background: #ecfdf3; font-size: 0.86rem; color: #0f5132;
     }
     .plan-badge { align-self: flex-start; padding: 0.28rem 0.7rem; border-radius: 999px; font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase; background: var(--cream-soft); color: var(--gold-deep); }
     .plan-card.popular .plan-badge { background: var(--gold-grad); color: var(--dark); }
-    .plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem; font-size: clamp(1.38rem, 2vw, 1.65rem); font-weight: 800; letter-spacing: -0.04em; }
-    .plan-price small { font-size: 0.8rem; font-weight: 500; opacity: 0.72; white-space: nowrap; }
-    .plan-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.82rem; flex: 1; }
+    .plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem; font-size: clamp(1.48rem, 2.5vw, 1.82rem); font-weight: 800; letter-spacing: -0.04em; }
+    .plan-price small { font-size: 0.82rem; font-weight: 500; opacity: 0.72; white-space: nowrap; }
+    .plan-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; font-size: 0.85rem; flex: 1; }
     .plan-list li::before { content: '✓ '; color: var(--green); font-weight: 800; }
     .plan-card.popular .plan-list li::before { color: var(--gold-light); }
-    @media (max-width: 1180px) { .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     /* Lead Acquisition Form Section */
     .lead-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(1.5rem, 3.5vw, 2.4rem); align-items: start; }
@@ -292,45 +314,52 @@
     .lead-success h3 { margin: 0; color: var(--green); font-size: 1.35rem; }
 
     /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 21, 16, 0.72); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 1rem; z-index: 60; }
-    .modal-card { width: min(100%, 480px); background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.2rem, 3.5vw, 1.6rem); max-height: 92vh; overflow: auto; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 21, 16, 0.72); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 0.85rem; z-index: 60; }
+    .modal-card { width: min(100%, 480px); background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.15rem, 3.2vw, 1.6rem); max-height: 92dvh; overflow-y: auto; }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; }
     .modal-head h2 { margin: 0; font-size: clamp(1.12rem, 2.8vw, 1.3rem); line-height: 1.25; }
-    .modal-close { border: 0; background: var(--cream-soft); color: var(--ink); width: 36px; height: 36px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
+    .modal-close { border: 0; background: var(--cream-soft); color: var(--ink); width: 38px; height: 38px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; flex-shrink: 0; }
 
     footer { background: var(--dark); color: #cbbba3; padding: 2.4rem 0; font-size: 0.84rem; border-top: 1px solid rgba(212, 162, 76, 0.22); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .footer-brand { display: flex; align-items: center; gap: 0.65rem; }
     .footer-brand img { height: 26px; width: auto; display: block; }
 
-    @media (max-width: 980px) {
+    @media (max-width: 1060px) {
       .nav-links { display: none; }
       .nav-toggle { display: inline-flex; }
       .hero-grid, .calc-box, .lead-layout { grid-template-columns: minmax(0, 1fr); }
-      .feat-grid, .tpl-grid, .rev-grid, .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero-deck { min-height: 300px; margin-top: 0.5rem; }
-      .deck-card { width: 170px; height: 240px; }
-      .deck-card:nth-child(1) { transform: translate(-64px, 14px) rotate(-7deg); }
-      .deck-card:nth-child(3) { transform: translate(64px, 16px) rotate(7deg); }
+      .feat-grid, .tpl-grid, .rev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plan-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
+      .hero-deck { min-height: 290px; margin-top: 0.5rem; }
+      .deck-card { width: 165px; height: 234px; }
+      .deck-card:nth-child(1) { transform: translate(-60px, 14px) rotate(-7deg); }
+      .deck-card:nth-child(3) { transform: translate(60px, 16px) rotate(7deg); }
     }
     @media (max-width: 640px) {
-      .nav-inner { min-height: 62px; }
-      .brand-logo-img { height: 28px; }
-      .brand-name { font-size: 1.25rem; }
+      .nav-inner { min-height: 60px; }
+      .brand-logo-img { height: 26px; }
+      .brand-name { font-size: 1.2rem; }
       .nav-actions .btn-trial-top { display: none; }
       .feat-grid, .tpl-grid, .rev-grid, .plan-grid, .form-row-2 { grid-template-columns: minmax(0, 1fr); }
-      .calc-box { padding: 1.2rem; }
-      .calc-plan-btn { padding: 0.5rem 0.25rem; font-size: 0.7rem; }
+      .hero { padding: 2rem 0 2.4rem; }
+      .hero h1 { font-size: clamp(1.85rem, 8.2vw, 2.4rem); }
+      .hero-metrics { gap: 0.65rem; }
+      .hero-metrics strong { font-size: 1.12rem; }
+      .hero-metrics span { font-size: 0.7rem; }
+      .calc-box { padding: 1.15rem; border-radius: 18px; }
+      .calc-plan-tabs { gap: 0.35rem; }
+      .calc-plan-btn { padding: 0.55rem 0.3rem; font-size: 0.7rem; }
       .calc-plan-btn small { font-size: 0.6rem; }
       .hero-cta { flex-direction: column; }
-      .hero-cta .btn { width: 100%; min-height: 46px; white-space: normal; text-align: center; }
-      .hero-metrics { gap: 0.85rem; }
-      .hero-deck { min-height: 245px; }
-      .deck-card { width: 136px; height: 194px; border-radius: 16px; }
-      .deck-card:nth-child(1) { transform: translate(-48px, 12px) rotate(-7deg); }
-      .deck-card:nth-child(2) { transform: translate(0, -6px) scale(1.05); }
-      .deck-card:nth-child(3) { transform: translate(48px, 14px) rotate(7deg); }
-      .deck-cap { padding: 0.65rem; font-size: 0.72rem; }
+      .hero-cta .btn, .section .btn { min-height: 46px; white-space: normal; text-align: center; }
+      .hero-cta .btn { width: 100%; }
+      .hero-deck { min-height: 225px; overflow: hidden; }
+      .deck-card { width: 124px; height: 178px; border-radius: 15px; }
+      .deck-card:nth-child(1) { transform: translate(-44px, 12px) rotate(-7deg); }
+      .deck-card:nth-child(2) { transform: translate(0, -4px) scale(1.04); }
+      .deck-card:nth-child(3) { transform: translate(44px, 14px) rotate(7deg); }
+      .deck-cap { padding: 0.55rem; font-size: 0.68rem; }
       .form-grid input, .form-grid select, .form-grid textarea { font-size: 16px; }
       .mobile-menu-cta { grid-template-columns: minmax(0, 1fr); }
     }
@@ -350,6 +379,13 @@
         <a href="#testimoni">Testimoni</a>
         <a href="#harga">Harga Partner</a>
         <a href="#konsultasi">Minta Demo</a>
+        <div class="nav-dropdown" id="land-karir-dd">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">Karir <span aria-hidden="true">▾</span></button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="karir.html#freelance" role="menuitem"><span>Freelance</span><span class="nav-chip soon">Coming Soon</span></a>
+            <a href="karir.html#affiliator" role="menuitem"><span>Affiliator</span><span class="nav-chip live">Aktif</span></a>
+          </div>
+        </div>
       </nav>
       <div class="nav-actions">
         <a href="index.html" class="btn btn-ghost btn-sm">Masuk</a>
@@ -367,6 +403,11 @@
         <a href="#testimoni">Testimoni</a>
         <a href="#harga">Harga Partner</a>
         <a href="#konsultasi">Minta Demo</a>
+        <div class="mobile-karir-group">
+          <div class="mobile-karir-label">Karir</div>
+          <a href="karir.html#freelance"><span>1. Freelance</span><span class="nav-chip soon">Coming Soon</span></a>
+          <a href="karir.html#affiliator"><span>2. Affiliator</span><span class="nav-chip live">Aktif</span></a>
+        </div>
       </nav>
       <div class="mobile-menu-cta">
         <a href="index.html" class="btn btn-ghost btn-sm">Masuk Dashboard</a>
@@ -514,19 +555,18 @@
   <section id="harga" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">3 Kategori Kemitraan Asakisah.id</span>
-        <h2>Pilih Peran Sesuai Model Bisnis Anda.</h2>
-        <p>Tersedia <strong>Mitra Wedding Organizer</strong> (tanpa landing page), <strong>Reseller</strong> (lengkap landing page etalase), dan <strong>Affiliator</strong> (gratis, komisi 30%).</p>
+        <span class="kicker">Paket Kemitraan Asakisah.id</span>
+        <h2>Pilih Paket Sesuai Model Bisnis Anda.</h2>
+        <p>Tersedia <strong>Mitra Wedding Organizer</strong> (tanpa landing page) dan <strong>Reseller</strong> (lengkap landing page etalase). Semua paket dilengkapi uji coba gratis 14 hari.</p>
       </div>
 
-      <div id="landing-ref-banner" class="ref-promo-banner">
-        <span id="landing-ref-text"><strong>Punya Kode Referal Affiliator?</strong> Mitra WO &amp; Reseller baru otomatis mendapat <strong>potongan Rp 100.000</strong> pada pembayaran langganan pertama!</span>
-        <button type="button" class="btn btn-outline" style="padding:.48rem .85rem;font-size:.78rem" data-open-partner="affiliator">Jadi Affiliator (Komisi 30%) →</button>
+      <div id="landing-ref-banner" class="ref-promo-banner hidden">
+        <span id="landing-ref-text"></span>
       </div>
 
       <div class="plan-grid">
         <article class="plan-card">
-          <span class="plan-badge">1 · Mitra WO · Tanpa Landing Page</span>
+          <span class="plan-badge">Mitra WO · Tanpa Landing Page</span>
           <h3 style="margin:0">Mitra Wedding Organizer</h3>
           <div class="plan-price">Rp 1.000.000 <small>/ tahun</small></div>
           <p class="plan-subnote">Khusus WO yang sudah punya market &amp; klien sendiri · Uji coba 14 hari</p>
@@ -535,13 +575,13 @@
             <li>Akses penuh 220+ template (Adat Nusantara, Modern, Game 2D &amp; Game 3D)</li>
             <li>Unlimited klien mempelai, Design Studio, RSVP &amp; QR Check-in</li>
             <li>Kirim undangan WA personal + Invoice PDF brand WO Anda</li>
-            <li>Diskon <strong>Rp 100.000</strong> untuk pembayaran pertama dengan kode referal</li>
+            <li>0% bagi hasil — seluruh pendapatan klien milik Anda</li>
           </ul>
           <button type="button" class="btn btn-dark btn-block" data-select-plan="wo_yearly">Daftar Mitra WO (Rp 1jt/thn) →</button>
         </article>
 
         <article class="plan-card">
-          <span class="plan-badge">2 · Reseller · + Landing Page</span>
+          <span class="plan-badge">Reseller · + Landing Page</span>
           <h3 style="margin:0">Reseller Bulanan</h3>
           <div class="plan-price">Rp 150.000 <small>/ bulan</small></div>
           <p class="plan-subnote">Cocok untuk mulai jualan undangan digital · Uji coba 14 hari</p>
@@ -550,13 +590,13 @@
             <li>Akses penuh 220+ template &amp; bebas atur harga jual sendiri</li>
             <li>Checkout klien otomatis (Terima Beres &amp; Self-Edit) + QRIS Mitra</li>
             <li>Unlimited klien, daftar tamu, RSVP &amp; QR Check-in</li>
-            <li>0% bagi hasil — profit 100% milik Anda (Diskon Rp 100rb pakai kode referal)</li>
+            <li>0% bagi hasil — profit 100% milik Anda</li>
           </ul>
           <button type="button" class="btn btn-outline btn-block" data-select-plan="monthly">Pilih Reseller Bulanan</button>
         </article>
 
         <article class="plan-card popular">
-          <span class="plan-badge">2 · Reseller Tahunan · Populer</span>
+          <span class="plan-badge">Reseller Tahunan · Populer</span>
           <h3 style="margin:0">Reseller Tahunan</h3>
           <div class="plan-price">Rp 1.200.000 <small>/ tahun</small></div>
           <p class="plan-subnote">Setara Rp 100.000/bln · Hemat Rp 600.000/tahun · Uji coba 14 hari</p>
@@ -565,24 +605,9 @@
             <li>Semua fitur Reseller Bulanan + semua template baru otomatis</li>
             <li>Bantuan setup profil etalase, domain &amp; pembayaran checkout</li>
             <li>Prioritas dukungan teknis via WhatsApp</li>
-            <li>Diskon <strong>Rp 100.000</strong> pada pembayaran pertama pakai kode referal</li>
+            <li>0% bagi hasil — profit 100% milik Anda</li>
           </ul>
           <button type="button" class="btn btn-gold btn-block" data-select-plan="yearly">Pilih Reseller Tahunan →</button>
-        </article>
-
-        <article class="plan-card affiliate-card">
-          <span class="plan-badge">3 · Affiliator · Gratis &amp; Tanpa Modal</span>
-          <h3 style="margin:0">Affiliator Asakisah.id</h3>
-          <div class="plan-price" style="color:var(--green)">Gratis <small>/ Rp 0</small></div>
-          <p class="plan-subnote">Komisi 30% leads baru · Tanpa landing page · Langsung aktif</p>
-          <ul class="plan-list">
-            <li>Daftar gratis &amp; <strong>langsung aktif</strong> dapat Kode &amp; Link Referal unik</li>
-            <li>Prospek Anda dapat <strong>diskon Rp 100.000</strong> saat bayar pertama</li>
-            <li>Anda dapat <strong>komisi 30%</strong> dari harga setelah potongan (s/d <strong>Rp 330.000</strong> / Reseller Tahunan &amp; <strong>Rp 270.000</strong> / Mitra WO)</li>
-            <li>Dashboard lengkap: Saldo komisi, statistik klik &amp; leads, kit promosi WA</li>
-            <li>Ajukan pencairan saldo (withdraw) langsung ke Bank / E-Wallet Anda</li>
-          </ul>
-          <button type="button" class="btn btn-wa btn-block" data-open-partner="affiliator">Daftar Affiliator Gratis →</button>
         </article>
       </div>
     </div>
@@ -592,16 +617,15 @@
     <div class="container lead-layout">
       <div>
         <span class="kicker">Akuisisi Partner Baru</span>
-        <h2 style="margin:0 0 .85rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.9rem,3.5vw,2.7rem);letter-spacing:-.02em;line-height:1.1">Ingin Konsultasi Sebelum Bergabung? Tinggalkan Kontak Anda.</h2>
-        <p style="color:var(--muted);margin:0 0 1.35rem">Tim kami siap membantu demo langsung untuk Mitra Wedding Organizer, aktivasi domain Reseller, maupun panduan program Affiliator komisi 30%.</p>
+        <h2 style="margin:0 0 .85rem;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.85rem,3.5vw,2.65rem);letter-spacing:-.02em;line-height:1.1">Ingin Konsultasi Sebelum Bergabung? Tinggalkan Kontak Anda.</h2>
+        <p style="color:var(--muted);margin:0 0 1.35rem">Tim kami siap membantu demo langsung untuk Mitra Wedding Organizer maupun aktivasi domain etalase Reseller agar bisnis Anda cepat jalan.</p>
         <div style="display:grid;gap:.75rem;font-size:.88rem;color:#3d3126">
           <div>✓ <strong>Respon cepat via WhatsApp</strong> dari tim onboarding kami</div>
           <div>✓ <strong>Gratis uji coba 14 hari</strong> untuk Mitra WO &amp; Reseller</div>
-          <div>✓ <strong>Gratis selamanya</strong> untuk Affiliator dengan komisi 30% per leads baru</div>
+          <div>✓ <strong>Bisa langsung dipakai hari ini</strong> begitu akun diaktifkan</div>
         </div>
         <div style="margin-top:1.5rem;display:flex;gap:.65rem;flex-wrap:wrap">
-          <button type="button" id="open-trial-bottom" class="btn btn-dark">Daftar Akun Mitra / Reseller →</button>
-          <button type="button" class="btn btn-outline" data-open-partner="affiliator">Daftar Affiliator Gratis</button>
+          <button type="button" id="open-trial-bottom" class="btn btn-dark">Daftar Akun Trial Sekarang →</button>
         </div>
       </div>
 
@@ -622,14 +646,13 @@
                 <option value="wo_yearly">Mitra Wedding Organizer — Rp 1.000.000/thn (Tanpa Landing Page)</option>
                 <option value="monthly">Reseller Bulanan — Rp 150rb/bln (+ Landing Page Subdomain)</option>
                 <option value="yearly" selected>Reseller Tahunan — Rp 1,2jt/thn (+ Landing Page / Custom Domain)</option>
-                <option value="affiliator">Affiliator — Gratis (Komisi 30% Leads Baru)</option>
               </select>
             </label>
             <label>Pilihan Domain Etalase
               <select id="lead-domain-pref">
                 <option value="Subdomain gratis (namabrand.asakisah.id)">Subdomain Gratis (.asakisah.id)</option>
                 <option value="Custom Domain sendiri (.com/.id — biaya terpisah, khusus Reseller Tahunan)">Custom Domain Sendiri (biaya domain terpisah)</option>
-                <option value="Tidak perlu Landing Page (Mitra WO / Affiliator)">Tidak perlu Landing Page (Mitra WO / Affiliator)</option>
+                <option value="Tidak perlu Landing Page (Mitra WO)">Tidak perlu Landing Page (Mitra WO)</option>
               </select>
             </label>
           </div>
@@ -642,8 +665,8 @@
                 <option value="40+">40+ klien / bulan (WO/Agensi)</option>
               </select>
             </label>
-            <label>Kode Referal (Opsional)
-              <input id="lead-referral" maxlength="32" placeholder="Diskon Rp 100.000" style="text-transform:uppercase" />
+            <label>Kode Referal / Partner (Opsional)
+              <input id="lead-referral" maxlength="32" placeholder="Masukkan kode jika ada" style="text-transform:uppercase" />
             </label>
           </div>
           <label>Pertanyaan / Kebutuhan Anda (opsional)<textarea id="lead-notes" rows="3" placeholder="Ceritakan target pasar atau kebutuhan kemitraan Anda..."></textarea></label>
@@ -666,18 +689,23 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/brand/asakisah-logo-mark.png" alt="Logo Asakisah.id" />
-        <div><strong style="color:#fef8ea">Asakisah.id</strong> — Platform White-Label Undangan Digital untuk Mitra WO, Reseller &amp; Affiliator Indonesia.</div>
+        <div><strong style="color:#fef8ea">Asakisah.id</strong> — Platform White-Label Undangan Digital untuk Mitra WO &amp; Reseller Indonesia.</div>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="catalog.html" style="color:#dfd4c2;text-decoration:none">Katalog</a>
+        <a href="karir.html" style="color:#dfd4c2;text-decoration:none">Karir</a>
+        <a href="index.html" style="color:#dfd4c2;text-decoration:none">Masuk</a>
       </div>
     </div>
   </footer>
 
-  <!-- Unified 3-Tier Partner Registration & QRIS Subscription Modal -->
+  <!-- Partner Registration & QRIS Subscription Modal (Reseller & Mitra WO) -->
   <div id="trial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
         <div>
           <h2 id="tr-modal-title">Daftar Kemitraan Asakisah.id</h2>
-          <p id="tr-modal-sub" style="margin:4px 0 0;color:var(--muted);font-size:.82rem">Pilih kategori kemitraan: Mitra WO, Reseller, atau Affiliator.</p>
+          <p id="tr-modal-sub" style="margin:4px 0 0;color:var(--muted);font-size:.82rem">Pilih kategori kemitraan: Reseller atau Mitra Wedding Organizer.</p>
         </div>
         <button type="button" id="trial-close" class="modal-close">×</button>
       </div>
@@ -686,7 +714,6 @@
           <select id="tr-partner-type">
             <option value="reseller">Reseller (+ Landing Page Etalase · Rp 150rb/bln atau Rp 1,2jt/thn)</option>
             <option value="mitra_wo">Mitra Wedding Organizer (Tanpa Landing Page · Rp 1.000.000/thn)</option>
-            <option value="affiliator">Affiliator (Gratis · Tanpa Landing Page · Komisi 30%)</option>
           </select>
         </label>
         <label id="tr-plan-wrap">Pilihan Aktivasi
@@ -698,13 +725,12 @@
         </label>
         <label><span id="tr-name-label">Nama Usaha / Brand</span><input id="tr-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
         <label id="tr-domain-wrap">Subdomain Etalase (namabrand.asakisah.id)<input id="tr-domain" required placeholder="contoh: undangan-nusantara" /></label>
-        <label id="tr-preferred-code-wrap" class="hidden">Kode Referal Kustom (Opsional)<input id="tr-preferred-code" maxlength="20" placeholder="Contoh: ASA-RINA99 (kosongkan = otomatis)" style="text-transform:uppercase" /></label>
         <label>No. WhatsApp Aktif<input id="tr-wa" type="tel" required placeholder="081234567890" /></label>
         <label>Email Login<input id="tr-email" type="email" required /></label>
         <label>Password<input id="tr-password" type="password" required minlength="8" placeholder="Minimal 8 karakter" /></label>
         <div id="tr-referral-wrap">
-          <label>Kode Referal Affiliator (Opsional — Potongan Rp 100.000)
-            <input id="tr-referral" maxlength="32" placeholder="Masukkan kode referal jika punya" style="text-transform:uppercase" />
+          <label>Kode Referal / Partner (Opsional)
+            <input id="tr-referral" maxlength="32" placeholder="Masukkan kode jika punya" style="text-transform:uppercase" />
           </label>
           <small id="tr-referral-hint" style="display:block;margin-top:.3rem;font-size:.78rem;color:var(--muted)"></small>
         </div>
@@ -872,14 +898,14 @@
             if (info?.valid) {
               const banner = $('#landing-ref-banner');
               if (banner) {
-                banner.classList.add('is-active');
-                $('#landing-ref-text').innerHTML = `<strong>Kode Referal ${esc(info.affiliate_code)} (${esc(info.affiliate_name)}) Aktif!</strong> Anda otomatis mendapat <strong>potongan ${money(info.discount_amount || 100000)}</strong> untuk pembayaran langganan pertama Mitra WO / Reseller.`;
+                banner.classList.remove('hidden');
+                $('#landing-ref-text').innerHTML = `<strong>Kode Partner ${esc(info.affiliate_code)} (${esc(info.affiliate_name)}) Aktif!</strong> Benefit eksklusif potongan <strong>${money(info.discount_amount || 100000)}</strong> otomatis diterapkan pada pembayaran langganan pertama Anda.`;
               }
             }
           }).catch(() => {});
       }
 
-      // Mobile Navigation Drawer
+      // Mobile Navigation Drawer & Karir Dropdown
       const navToggle = $('#land-nav-toggle');
       const mobileMenu = $('#land-mobile-menu');
       const closeMobileMenu = () => {
@@ -894,6 +920,18 @@
         if (e.target.closest('a')) closeMobileMenu();
       });
 
+      const landKarirDd = $('#land-karir-dd');
+      const landKarirBtn = landKarirDd?.querySelector('.nav-dropdown-btn');
+      landKarirBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = landKarirDd.classList.toggle('is-open');
+        landKarirBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', () => {
+        landKarirDd?.classList.remove('is-open');
+        landKarirBtn?.setAttribute('aria-expanded', 'false');
+      });
+
       let refValidateTimer = null;
       async function validateModalReferral() {
         const hintEl = $('#tr-referral-hint');
@@ -901,11 +939,11 @@
         if (!hintEl) return;
         if (!raw) {
           hintEl.style.color = 'var(--muted)';
-          hintEl.textContent = 'Opsional: isi kode referal affiliator untuk diskon Rp 100.000 pada pembayaran pertama.';
+          hintEl.textContent = '';
           return;
         }
         hintEl.style.color = 'var(--muted)';
-        hintEl.textContent = 'Memeriksa kode referal...';
+        hintEl.textContent = 'Memeriksa kode...';
         try {
           const res = await fetch(`${apiOrigin}/api/public/referral/validate?code=${encodeURIComponent(raw)}`);
           const info = await res.json();
@@ -930,26 +968,11 @@
         const pType = $('#tr-partner-type').value;
         const planSel = $('#tr-plan');
         const isWo = pType === 'mitra_wo';
-        const isAff = pType === 'affiliator';
 
-        $('#tr-plan-wrap').classList.toggle('hidden', isAff);
-        $('#tr-domain-wrap').classList.toggle('hidden', isWo || isAff);
-        $('#tr-domain').required = !isWo && !isAff;
-        $('#tr-preferred-code-wrap').classList.toggle('hidden', !isAff);
-        $('#tr-referral-wrap').classList.toggle('hidden', isAff);
-        $('#tr-name-label').textContent = isAff
-          ? 'Nama Lengkap Affiliator'
-          : (isWo ? 'Nama Wedding Organizer / Brand' : 'Nama Usaha / Brand Reseller');
-        $('#tr-name').placeholder = isAff
-          ? 'Contoh: Rina Kartika'
-          : (isWo ? 'Contoh: Mahar Wedding Organizer' : 'Contoh: Studio Undangan Nusantara');
-
-        if (isAff) {
-          $('#tr-modal-title').textContent = 'Daftar Affiliator Gratis (Komisi 30%)';
-          $('#tr-modal-sub').textContent = 'Langsung aktif tanpa biaya — dapatkan kode referal, dashboard saldo & withdraw.';
-          $('#tr-submit').textContent = 'Aktifkan Akun Affiliator Gratis →';
-          return;
-        }
+        $('#tr-domain-wrap').classList.toggle('hidden', isWo);
+        $('#tr-domain').required = !isWo;
+        $('#tr-name-label').textContent = isWo ? 'Nama Wedding Organizer / Brand' : 'Nama Usaha / Brand Reseller';
+        $('#tr-name').placeholder = isWo ? 'Contoh: Mahar Wedding Organizer' : 'Contoh: Studio Undangan Nusantara';
 
         if (isWo) {
           $('#tr-modal-title').textContent = 'Daftar Mitra Wedding Organizer';
@@ -973,10 +996,6 @@
       };
 
       const updateTrialButtonLabel = () => {
-        if ($('#tr-partner-type').value === 'affiliator') {
-          $('#tr-submit').textContent = 'Aktifkan Akun Affiliator Gratis →';
-          return;
-        }
         const p = $('#tr-plan').value;
         $('#tr-submit').textContent = p === 'trial'
           ? 'Buat Akun Trial & Masuk Dashboard →'
@@ -985,12 +1004,11 @@
       $('#tr-partner-type').addEventListener('change', () => syncTrialModalByPartner());
       $('#tr-plan').addEventListener('change', updateTrialButtonLabel);
 
-      // Unified 3-Tier Registration & QRIS Subscription Modal
+      // Partner Registration & QRIS Subscription Modal
       const openTrial = (defaultPlan = 'trial', defaultPartnerType = null) => {
         closeMobileMenu();
         $('#tr-error').textContent = '';
-        const partnerType = defaultPartnerType
-          || (defaultPlan === 'wo_yearly' ? 'mitra_wo' : (defaultPlan === 'affiliator' ? 'affiliator' : 'reseller'));
+        const partnerType = defaultPartnerType || (defaultPlan === 'wo_yearly' ? 'mitra_wo' : 'reseller');
         $('#tr-partner-type').value = partnerType;
         syncTrialModalByPartner(defaultPlan);
         if ($('#lead-business').value && !$('#tr-name').value) $('#tr-name').value = $('#lead-business').value;
@@ -1003,14 +1021,6 @@
         }
         $('#trial-modal').classList.remove('hidden');
       };
-
-      document.querySelectorAll('[data-open-partner]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const pt = btn.dataset.openPartner || 'reseller';
-          openTrial(pt === 'affiliator' ? 'affiliator' : (pt === 'mitra_wo' ? 'wo_yearly' : 'trial'), pt);
-        });
-      });
 
       // Plan buttons: monthly/yearly/wo_yearly open registration/QRIS modal
       document.querySelectorAll('[data-select-plan]').forEach((btn) => {

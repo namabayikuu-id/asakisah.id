@@ -340,8 +340,9 @@ function buildStaticCatalog() {
       .replace(/'/g, '&apos;');
 
   const urlEntries = [
-    { loc: `${SITE_ORIGIN}/catalog.html`, lastmod: today, changefreq: 'daily', priority: '1.0' },
-    { loc: `${SITE_ORIGIN}/landing.html`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/landing.html`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_ORIGIN}/catalog.html`, lastmod: today, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/karir.html`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
     ...categories.map((c) => ({
       loc: `${SITE_ORIGIN}/catalog.html?category=${encodeURIComponent(c.category)}`,
       lastmod: today,
