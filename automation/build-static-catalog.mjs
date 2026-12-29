@@ -323,6 +323,53 @@ function buildStaticCatalog() {
 
   fs.writeFileSync(OUTPUT_FILE, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
   console.log(`[build-static-catalog] Wrote ${templates.length} templates across ${categories.length} categories to ${OUTPUT_FILE}`);
+
+  const SITE_ORIGIN = 'https://asakisah.id';
+  const today = new Date().toISOString().slice(0, 10);
+  const xmlEsc = (s) =>
+    String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  const urlEntries = [
+    { loc: `${SITE_ORIGIN}/catalog.html`, lastmod: today, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE_ORIGIN}/landing.html`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
+    ...categories.map((c) => ({
+      loc: `${SITE_ORIGIN}/catalog.html?category=${encodeURIComponent(c.category)}`,
+      lastmod: today,
+      changefreq: 'weekly',
+      priority: c.category === 'Game 3D' || c.category === 'Game 2D' ? '0.9' : '0.8'
+    })),
+    ...templates.map((t) => ({
+      loc: `${SITE_ORIGIN}/templates/${encodeURIComponent(t.slug)}/index.html`,
+      lastmod: String(t.updated_at || today).slice(0, 10),
+      changefreq: 'monthly',
+      priority: t.category === 'Game 3D' || t.category === 'Game 2D' ? '0.8' : '0.6'
+    }))
+  ];
+
+  const sitemapXml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urlEntries
+      .map(
+        (u) =>
+          `  <url>\n` +
+          `    <loc>${xmlEsc(u.loc)}</loc>\n` +
+          `    <lastmod>${xmlEsc(u.lastmod)}</lastmod>\n` +
+          `    <changefreq>${u.changefreq}</changefreq>\n` +
+          `    <priority>${u.priority}</priority>\n` +
+          `  </url>`
+      )
+      .join('\n') +
+    '\n</urlset>\n';
+
+  const SITEMAP_FILE = path.join(FRONTEND_DIR, 'sitemap.xml');
+  fs.writeFileSync(SITEMAP_FILE, sitemapXml, 'utf8');
+  console.log(`[build-static-catalog] Wrote ${urlEntries.length} URLs to ${SITEMAP_FILE}`);
 }
 
 buildStaticCatalog();

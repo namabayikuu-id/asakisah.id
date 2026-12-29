@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261229-01" />
+  <link rel="stylesheet" href="styles.css?v=20261229-02" />
 </head>
 <body class="kj-locked" data-theme-mode="kampung-betawi-3d">
 
@@ -59,11 +59,17 @@
       </div>
     </div>
     <div class="kj-hud-actions">
+      <button type="button" id="sprint-toggle" class="kj-hud-btn" aria-pressed="false" title="Mode Lari Cepat (Shift)" aria-label="Aktifkan mode lari cepat">
+        <span id="sprint-toggle-label">1×</span>
+      </button>
       <button type="button" id="char-toggle" class="kj-hud-btn" title="Ganti Karakter (P1 / P2)" aria-label="Ganti karakter">
         <span id="char-toggle-label">P1</span>
       </button>
+      <button type="button" id="share-toggle" class="kj-hud-btn" title="Bagikan Undangan" aria-label="Bagikan link undangan">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+      </button>
       <button type="button" id="music-toggle" class="kj-hud-btn kj-music-btn" aria-label="Putar atau jeda musik daerah" aria-pressed="false" title="Alunan Gambang Kromong Betawi Aktif!">
-        <span aria-hidden="true">♪</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
       </button>
     </div>
   </header>
@@ -418,7 +424,7 @@
     <button type="button" id="kj-toast-close" class="kj-toast-close" aria-label="Tutup dialog">×</button>
   </div>
 
-  <script src="app.js?v=20261229-01"></script>
+  <script src="app.js?v=20261229-02"></script>
   <script src="editor.js?v=20261229-01"></script>
   <script src="../workspace-assets.js?v=20261202-01"></script>
 </body>

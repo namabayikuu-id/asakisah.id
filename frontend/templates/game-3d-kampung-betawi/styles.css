@@ -350,9 +350,20 @@ textarea {
   box-shadow: none;
 }
 
+.kj-hud-btn.is-active {
+  background: var(--gold);
+  color: #241007;
+  border-color: #fff2be;
+}
+
 .kj-music-btn.is-playing {
   background: var(--emerald);
   color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .kj-hud-actions { gap: 4px; }
+  .kj-hud-btn { min-width: 30px; height: 32px; padding: 0 5px; font-size: 0.48rem; }
 }
 
 /* =========================================================

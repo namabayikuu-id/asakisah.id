@@ -6,8 +6,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1c1510" />
   <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
-  <title>Katalog Template · Asakisah.id</title>
-  <meta name="description" content="Jelajahi seluruh koleksi desain undangan digital Asakisah.id — adat Nusantara, Islami, Floral, Luxury, dan Modern yang siap custom penuh di Design Studio." />
+  <title>Katalog 220+ Template Undangan Digital (Adat, Modern, Game 2D &amp; Game 3D) · Asakisah.id</title>
+  <meta name="description" content="Jelajahi 220+ koleksi desain undangan digital Asakisah.id — termasuk undangan interaktif Game 3D Top-Down RPG, Game 2D Pixel, Adat Nusantara, Islami, Floral, Luxury, dan Modern yang siap custom penuh di Design Studio." />
+  <link rel="canonical" href="https://asakisah.id/catalog.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Asakisah.id" />
+  <meta property="og:url" content="https://asakisah.id/catalog.html" />
+  <meta property="og:title" content="Katalog 220+ Template Undangan Digital · Asakisah.id" />
+  <meta property="og:description" content="Termasuk kategori baru Game 3D RPG Nusantara (Keraton Jawa &amp; Kampung Betawi), Game 2D Pixel, Adat Nusantara, Islami, Floral, Luxury &amp; Modern." />
+  <meta property="og:image" content="https://asakisah.id/templates/game-3d-keraton-jawa/assets/thumb.jpg" />
+  <meta property="og:image:alt" content="Pratinjau Katalog Template Undangan Digital Asakisah.id" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Katalog 220+ Template Undangan Digital · Asakisah.id" />
+  <meta name="twitter:description" content="Jelajahi koleksi undangan digital interaktif Game 3D, Game 2D, Adat Nusantara, Islami, Floral, Luxury &amp; Modern." />
+  <meta name="twitter:image" content="https://asakisah.id/templates/game-3d-keraton-jawa/assets/thumb.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Katalog Template Undangan Digital Asakisah.id",
+    "url": "https://asakisah.id/catalog.html",
+    "description": "Koleksi 220+ template undangan digital siap jual white-label termasuk Game 3D RPG, Game 2D Pixel, Adat Nusantara, Islami, Floral, Luxury, dan Modern.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Asakisah.id",
+      "url": "https://asakisah.id",
+      "logo": "https://asakisah.id/assets/brand/asakisah-logo-mark.png"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -172,6 +200,77 @@
     .form-grid input:focus { outline: 2px solid rgba(212, 162, 76, 0.35); border-color: var(--gold); }
     .msg-err { color: #b91c1c; font-size: 0.82rem; margin: 0; min-height: 1rem; }
 
+    /* Interactive Game Spotlight Banner */
+    .spotlight-bar {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.25rem; align-items: center;
+      padding: clamp(1rem, 2.5vw, 1.35rem) clamp(1.1rem, 2.8vw, 1.6rem);
+      margin-bottom: 1.25rem; border-radius: 18px;
+      background: radial-gradient(circle at 92% 18%, rgba(212, 162, 76, 0.28), transparent 48%),
+                  linear-gradient(135deg, #1d150f 0%, #2c1f14 60%, #1a2c24 100%);
+      border: 1px solid rgba(212, 162, 76, 0.36); color: #fef8ea;
+      box-shadow: 0 14px 32px rgba(28, 21, 16, 0.14);
+    }
+    .spotlight-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.22rem 0.68rem; border-radius: 999px;
+      background: rgba(212, 162, 76, 0.18); border: 1px solid rgba(244, 216, 152, 0.45);
+      color: var(--gold-light); font: 600 0.68rem 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .spotlight-bar h2 { margin: 0 0 0.25rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.35rem, 2.6vw, 1.75rem); line-height: 1.15; color: #fef8ea; }
+    .spotlight-bar p { margin: 0; font-size: 0.84rem; color: #dfd4c2; max-width: 660px; }
+    .spotlight-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    /* Share filter button */
+    .count-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .share-filter-btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.36rem 0.72rem;
+      border-radius: 999px; border: 1px solid #d9cbb3; background: #fff; color: var(--ink);
+      font: 600 0.75rem inherit; cursor: pointer; transition: border-color 0.15s, color 0.15s;
+    }
+    .share-filter-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+    /* Live Quick-Preview Modal (HP / Desktop) */
+    .preview-backdrop {
+      position: fixed; inset: 0; z-index: 70; background: rgba(15, 11, 8, 0.82); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; padding: clamp(0.5rem, 1.6vw, 1rem);
+    }
+    .preview-shell {
+      width: 100%; max-width: 1220px; height: 100%; margin: 0 auto;
+      background: #17110d; border: 1px solid rgba(212, 162, 76, 0.32); border-radius: 18px;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    }
+    .preview-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 0.85rem;
+      padding: 0.7rem 1rem; background: #1e1610; border-bottom: 1px solid rgba(212, 162, 76, 0.2); color: #fef8ea;
+    }
+    .preview-title-wrap { min-width: 0; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .preview-title-wrap strong { font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+    .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .device-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid rgba(212,162,76,0.28); border-radius: 999px; padding: 2px; }
+    .device-btn {
+      border: 0; background: transparent; color: #d8cbb8; font: 600 0.74rem inherit;
+      padding: 0.34rem 0.72rem; border-radius: 999px; cursor: pointer;
+    }
+    .device-btn.active { background: var(--gold-grad); color: var(--dark); }
+    .guest-sim-input {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(212,162,76,0.3); color: #fef8ea;
+      border-radius: 999px; padding: 0.36rem 0.75rem; font: 500 0.76rem inherit; width: 175px;
+    }
+    .guest-sim-input::placeholder { color: #b7a790; }
+    .preview-stage {
+      flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+      padding: 0.85rem; background: radial-gradient(circle at 50% 25%, #2b2017, #110c09); overflow: auto;
+    }
+    .preview-frame-box {
+      width: 390px; max-width: 100%; height: 100%; max-height: 820px;
+      border-radius: 26px; overflow: hidden; background: #000;
+      border: 6px solid #2f251d; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: width 0.22s ease, border-radius 0.22s ease;
+    }
+    .preview-frame-box.is-desktop { width: 100%; max-height: 100%; border-radius: 10px; border-width: 2px; }
+    .preview-frame-box iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    .tpl-thumb { cursor: pointer; }
+
     footer { background: var(--dark); color: #cbbba3; padding: 2.2rem 0; font-size: 0.84rem; border-top: 1px solid rgba(212, 162, 76, 0.22); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem 1.5rem; }
     .footer-brand { display: flex; align-items: center; gap: 0.65rem; }
@@ -184,6 +283,7 @@
       .nav-links { display: none; }
       .nav-toggle { display: inline-flex; }
       .tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spotlight-bar { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .nav-inner { min-height: 62px; }
@@ -202,6 +302,10 @@
       .tpl-thumb { min-height: 205px; }
       .form-grid input { font-size: 16px; }
       .mobile-menu-cta { grid-template-columns: 1fr; }
+      .guest-sim-input { width: 100%; font-size: 16px; }
+      .device-switch { display: none; }
+      .preview-stage { padding: 0.35rem; }
+      .preview-frame-box { width: 100%; border-width: 2px; border-radius: 12px; }
     }
   </style>
 </head>
@@ -251,9 +355,21 @@
   </section>
 
   <main class="container main-wrap">
+    <section class="spotlight-bar" aria-label="Koleksi Unggulan Game 3D dan Game 2D">
+      <div>
+        <span class="spotlight-badge">Baru · Undangan Interaktif</span>
+        <h2>Koleksi Undangan Game 3D RPG &amp; Game 2D Pixel</h2>
+        <p>Tamu bisa berjalan bebas menjelajahi Keraton Jawa 3D &amp; Kampung Betawi 3D dengan navigasi otomatis pintar, musik daerah, hingga galeri &amp; RSVP langsung di dalam game.</p>
+      </div>
+      <div class="spotlight-actions">
+        <button type="button" class="btn btn-gold btn-sm" data-quick-cat="Game 3D">Lihat Game 3D →</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-quick-cat="Game 2D">Lihat Game 2D</button>
+      </div>
+    </section>
+
     <div class="toolbar">
       <div class="toolbar-top">
-        <input id="cat-search" class="search-box" type="search" placeholder="Cari tema undangan (contoh: Game 3D, Game 2D, Keraton Jawa, Sakura, Imlek, Bali)..." />
+        <input id="cat-search" class="search-box" type="search" placeholder="Cari tema undangan (contoh: Game 3D, Game 2D, Keraton Jawa, Betawi, Sakura, Imlek, Bali)..." />
         <select id="cat-sort" class="sort-select" aria-label="Urutkan template">
           <option value="featured">Urutkan: Unggulan</option>
           <option value="newest">Terbaru Ditambahkan</option>
@@ -267,7 +383,10 @@
 
     <div class="count-bar">
       <span id="cat-summary">Memuat katalog template…</span>
-      <a href="landing.html#konsultasi" style="color:var(--gold-deep);font-weight:700;text-decoration:none">Butuh konsultasi paket partner? →</a>
+      <div class="count-right">
+        <button type="button" id="btn-share-filter" class="share-filter-btn" title="Salin link katalog sesuai filter aktif">Salin Link Filter</button>
+        <a href="landing.html#konsultasi" style="color:var(--gold-deep);font-weight:700;text-decoration:none">Butuh konsultasi paket partner? →</a>
+      </div>
     </div>
 
     <section id="cat-grid" class="tpl-grid"></section>
@@ -291,6 +410,33 @@
       </div>
     </div>
   </footer>
+
+  <!-- Live Quick-Preview Modal (HP / Desktop + Simulasi Nama Tamu) -->
+  <div id="preview-modal" class="preview-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Langsung Template">
+    <div class="preview-shell">
+      <div class="preview-bar">
+        <div class="preview-title-wrap">
+          <span id="pv-cat" class="tpl-cat">Kategori</span>
+          <strong id="pv-title">Pratinjau Template</strong>
+        </div>
+        <div class="preview-controls">
+          <div class="device-switch" role="group" aria-label="Mode tampilan">
+            <button type="button" id="pv-mode-mobile" class="device-btn active">HP (390px)</button>
+            <button type="button" id="pv-mode-desktop" class="device-btn">Desktop</button>
+          </div>
+          <input id="pv-guest" class="guest-sim-input" type="text" placeholder="Test ?to=Nama Tamu" aria-label="Simulasi nama tamu" />
+          <a id="pv-open-tab" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener">Tab Baru ↗</a>
+          <button type="button" id="pv-sell-btn" class="btn btn-gold btn-sm">Jual Desain Ini</button>
+          <button type="button" id="pv-close" class="modal-close" aria-label="Tutup pratinjau">×</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <div id="pv-frame-box" class="preview-frame-box">
+          <iframe id="pv-iframe" title="Pratinjau Template Undangan" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Instant 14-Day Seller Trial Modal -->
   <div id="trial-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
@@ -324,22 +470,47 @@
       const money = (v) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(v || 0));
       const $ = (s) => document.querySelector(s);
 
+      const urlParams = new URLSearchParams(location.search);
+      const ALLOWED_SORTS = new Set(['featured', 'newest', 'price_asc', 'price_desc', 'name_asc']);
+      const initialSort = ALLOWED_SORTS.has(urlParams.get('sort')) ? urlParams.get('sort') : 'featured';
+      const initialCat = (urlParams.get('category') || urlParams.get('cat') || '').trim();
+      const initialQ = (urlParams.get('q') || '').trim();
+
       const PAGE_SIZE = 12;
       const state = {
         page: 1,
-        q: '',
-        category: '',
-        sort: 'featured',
+        q: initialQ,
+        category: initialCat,
+        sort: initialSort,
         items: [],
         categories: [],
         total: 0,
         hasMore: false,
         loading: false,
         useStaticFallback: false,
-        staticCatalog: null
+        staticCatalog: null,
+        activePreview: null
       };
 
+      if (initialQ) $('#cat-search').value = initialQ;
+      $('#cat-sort').value = initialSort;
+
       let searchTimer = null;
+      let guestSimTimer = null;
+
+      function syncUrlState() {
+        try {
+          const next = new URLSearchParams();
+          if (state.category) next.set('category', state.category);
+          if (state.q) next.set('q', state.q);
+          if (state.sort && state.sort !== 'featured') next.set('sort', state.sort);
+          const qs = next.toString();
+          const newUrl = qs ? `${location.pathname}?${qs}` : location.pathname;
+          history.replaceState(null, '', newUrl);
+        } catch {
+          // ignore restricted history environments
+        }
+      }
 
       async function loadStaticCatalog() {
         if (state.staticCatalog) return state.staticCatalog;
@@ -409,7 +580,7 @@
             const demoHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
             return `
               <article class="tpl-card">
-                <div class="tpl-thumb" style="background:${esc(t.primary_color)}">
+                <div class="tpl-thumb" style="background:${esc(t.primary_color)}" ${t.has_files ? `data-preview-slug="${esc(t.slug)}" data-preview-name="${esc(t.name)}" data-preview-cat="${esc(t.category)}" title="Klik untuk pratinjau langsung"` : ''}>
                   ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" />` : ''}
                   <span class="tpl-cat">${esc(t.category)}</span>
                   <h3>${esc(t.name)}</h3>
@@ -421,7 +592,7 @@
                     <strong>${money(t.base_price || 175000)}</strong>
                   </div>
                   <div class="tpl-actions">
-                    ${t.has_files ? `<a class="btn btn-outline btn-sm" href="${demoHref}" target="_blank" rel="noopener">Lihat Demo</a>` : '<span></span>'}
+                    ${t.has_files ? `<a class="btn btn-outline btn-sm" href="${demoHref}" data-preview-slug="${esc(t.slug)}" data-preview-name="${esc(t.name)}" data-preview-cat="${esc(t.category)}">Lihat Demo</a>` : '<span></span>'}
                     <button type="button" class="btn btn-dark btn-sm" data-sell-template="${esc(t.name)}">Jual Desain Ini</button>
                   </div>
                 </div>
@@ -452,6 +623,7 @@
         if (reset) {
           state.page = 1;
           state.items = [];
+          syncUrlState();
         }
         renderGrid();
         try {
@@ -497,6 +669,66 @@
         }
       }
 
+      // Live Quick-Preview Modal Controls
+      function buildPreviewUrl(slug, guestName) {
+        const base = `templates/${encodeURIComponent(slug)}/index.html`;
+        const g = String(guestName || '').trim();
+        return g ? `${base}?to=${encodeURIComponent(g)}` : base;
+      }
+
+      function openPreviewModal(slug, name, category) {
+        state.activePreview = { slug, name, category };
+        $('#pv-cat').textContent = category || 'Template';
+        $('#pv-title').textContent = name || slug;
+        const guest = ($('#pv-guest').value || '').trim();
+        const url = buildPreviewUrl(slug, guest);
+        $('#pv-iframe').src = url;
+        $('#pv-open-tab').href = url;
+        $('#preview-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePreviewModal() {
+        $('#preview-modal').classList.add('hidden');
+        $('#pv-iframe').src = 'about:blank';
+        state.activePreview = null;
+        document.body.style.overflow = '';
+      }
+
+      $('#pv-close').addEventListener('click', closePreviewModal);
+      $('#preview-modal').addEventListener('click', (e) => {
+        if (e.target === $('#preview-modal')) closePreviewModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !$('#preview-modal').classList.contains('hidden')) {
+          closePreviewModal();
+        }
+      });
+
+      $('#pv-mode-mobile').addEventListener('click', () => {
+        $('#pv-frame-box').classList.remove('is-desktop');
+        $('#pv-mode-mobile').classList.add('active');
+        $('#pv-mode-desktop').classList.remove('active');
+      });
+      $('#pv-mode-desktop').addEventListener('click', () => {
+        $('#pv-frame-box').classList.add('is-desktop');
+        $('#pv-mode-desktop').classList.add('active');
+        $('#pv-mode-mobile').classList.remove('active');
+      });
+      $('#pv-guest').addEventListener('input', () => {
+        clearTimeout(guestSimTimer);
+        guestSimTimer = setTimeout(() => {
+          if (!state.activePreview) return;
+          const url = buildPreviewUrl(state.activePreview.slug, $('#pv-guest').value);
+          $('#pv-iframe').src = url;
+          $('#pv-open-tab').href = url;
+        }, 420);
+      });
+      $('#pv-sell-btn').addEventListener('click', () => {
+        closePreviewModal();
+        openTrial();
+      });
+
       $('#cat-search').addEventListener('input', (e) => {
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => {
@@ -515,6 +747,28 @@
         if (!btn) return;
         state.category = btn.dataset.cat;
         fetchPage(true);
+      });
+
+      document.querySelectorAll('[data-quick-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.quickCat || '';
+          state.q = '';
+          $('#cat-search').value = '';
+          fetchPage(true);
+          document.querySelector('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      $('#btn-share-filter').addEventListener('click', async () => {
+        const shareBtn = $('#btn-share-filter');
+        const orig = shareBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(location.href);
+          shareBtn.textContent = 'Link Filter Disalin ✓';
+        } catch {
+          shareBtn.textContent = 'Salin dari URL browser';
+        }
+        setTimeout(() => { shareBtn.textContent = orig; }, 1800);
       });
 
       $('#btn-show-more').addEventListener('click', () => {
@@ -551,7 +805,20 @@
         if (e.target === $('#trial-modal')) $('#trial-modal').classList.add('hidden');
       });
       $('#cat-grid').addEventListener('click', (e) => {
-        if (e.target.closest('[data-sell-template]')) openTrial();
+        const sellBtn = e.target.closest('[data-sell-template]');
+        if (sellBtn) {
+          openTrial();
+          return;
+        }
+        const previewTrigger = e.target.closest('[data-preview-slug]');
+        if (previewTrigger && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+          e.preventDefault();
+          openPreviewModal(
+            previewTrigger.dataset.previewSlug,
+            previewTrigger.dataset.previewName,
+            previewTrigger.dataset.previewCat
+          );
+        }
       });
 
       $('#trial-form').addEventListener('submit', async (e) => {

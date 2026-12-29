@@ -936,7 +936,7 @@
     renderWishes(wishes);
     rsvpForm.reset();
     sfx.melati();
-    showToast('Matur nuwun! Doa pangestu & RSVP Anda telah tercatat.');
+    showToast('Makasih banyak! Doa restu & RSVP Anda telah tercatat.');
     if (apiBase) {
       fetch(apiBase, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(entry) }).catch(() => {});
     }
@@ -1010,6 +1010,7 @@
 
   // Keyboard 4-Way Movement (WASD / Arrows + Space/E/Escape)
   window.addEventListener('keydown', (e) => {
+    if (e.key === 'Shift') game.shiftHeld = true;
     if (!game.started) return;
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
     if (e.key === 'Escape') { closeStory(); toggleMap(false); return; }
@@ -1022,10 +1023,105 @@
     }
   });
   window.addEventListener('keyup', (e) => {
+    if (e.key === 'Shift') game.shiftHeld = false;
     if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') game.input.up = false;
     if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') game.input.down = false;
     if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') game.input.left = false;
     if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') game.input.right = false;
+  });
+
+  // Sprint Toggle, Web Share / Copy Link & Native .ics Calendar Download
+  const sprintToggleBtn = document.getElementById('sprint-toggle');
+  const sprintToggleLabel = document.getElementById('sprint-toggle-label');
+  const shareToggleBtn = document.getElementById('share-toggle');
+
+  sprintToggleBtn?.addEventListener('click', () => {
+    game.sprint = !game.sprint;
+    sprintToggleBtn.classList.toggle('is-active', game.sprint);
+    sprintToggleBtn.setAttribute('aria-pressed', String(game.sprint));
+    if (sprintToggleLabel) sprintToggleLabel.textContent = game.sprint ? '2×' : '1×';
+    sfx.open();
+    showToast(game.sprint ? 'Mode Lari Cepat (2×) Aktif!' : 'Mode Jalan Santai (1×) Aktif.', 2000);
+  });
+
+  shareToggleBtn?.addEventListener('click', async () => {
+    const shareTitle = document.title || 'Undangan Pernikahan Digital';
+    const coupleText = document.querySelector('#sampul h1')?.textContent?.trim() || shareTitle;
+    const shareData = {
+      title: shareTitle,
+      text: `Yuk jelajahi undangan pernikahan 3D interaktif ${coupleText}!`,
+      url: window.location.href
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      sfx.melati();
+      showToast('Link undangan berhasil disalin! Siap dibagikan ke WhatsApp.', 2800);
+    } catch {
+      showToast('Salin link dari address bar browser untuk dibagikan.', 2800);
+    }
+  });
+
+  document.querySelectorAll('#acara .kj-event-box').forEach((box, idx) => {
+    const gcalLink = box.querySelector('a[href*="calendar.google.com"]');
+    if (!gcalLink || box.querySelector('[data-download-ics]')) return;
+    const icsBtn = document.createElement('button');
+    icsBtn.type = 'button';
+    icsBtn.className = 'kj-btn-secondary';
+    icsBtn.dataset.downloadIcs = String(idx);
+    icsBtn.textContent = 'Unduh .ics';
+    icsBtn.style.marginLeft = '6px';
+    icsBtn.addEventListener('click', () => {
+      let start = '20300922T013000Z';
+      let end = '20300922T033000Z';
+      let summary = box.querySelector('h3')?.textContent?.trim() || document.title;
+      let locationText = box.querySelector('.kj-event-place')?.textContent?.trim() || '';
+      try {
+        const u = new URL(gcalLink.href);
+        const dates = (u.searchParams.get('dates') || '').split('/');
+        if (dates.length === 2 && dates[0] && dates[1]) {
+          start = dates[0];
+          end = dates[1];
+        }
+        if (u.searchParams.get('text')) summary = u.searchParams.get('text');
+        if (u.searchParams.get('location') && !locationText) locationText = u.searchParams.get('location');
+      } catch {}
+      const escIcs = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Asakisah.id//Game 3D Invitation//ID',
+        'BEGIN:VEVENT',
+        `UID:asakisah-g3d-${idx}-${Date.now()}@asakisah.id`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`,
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${escIcs(summary)}`,
+        `LOCATION:${escIcs(locationText)}`,
+        `URL:${escIcs(window.location.href)}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = `${summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) || 'undangan'}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 1500);
+      sfx.melati();
+      showToast('File kalender (.ics) berhasil diunduh!', 2600);
+    });
+    gcalLink.insertAdjacentElement('afterend', icsBtn);
   });
 
   // =========================================================
@@ -2439,7 +2535,7 @@ if (!isBride) {
     game.time += dt;
 
     if (game.started && !game.storyOpen) {
-      const speed = 215;
+      const speed = (game.sprint || game.shiftHeld) ? 355 : 215;
       let dx = 0;
       let dy = 0;
 
