@@ -39,7 +39,7 @@
         header @static_media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
         header @static_code Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
         header @dynamic_pages Cache-Control "public, max-age=60, must-revalidate"
-        redir @platform_home "/landing.html#keunggulan" 302
+        redir @platform_home /landing.html 302
         rewrite @seller_home /storefront.html
         rewrite /catalog /catalog.html
         rewrite /landing /landing.html
