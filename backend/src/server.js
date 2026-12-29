@@ -1993,7 +1993,7 @@ app.post('/api/seller/subscription/checkout-qris', requireAuth, async (req, res,
       }
     } else if (inputReferralCode) {
       return res.status(400).json({
-        message: 'Diskon kode referal Rp 100.000 hanya berlaku satu kali untuk pembayaran langganan pertama (leads baru).'
+        message: 'Kode referal hanya berlaku satu kali untuk pembayaran langganan pertama (leads baru).'
       });
     }
 

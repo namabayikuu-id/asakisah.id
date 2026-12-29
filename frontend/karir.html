@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1c1510" />
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+  <title>Karir di Asakisah.id · Program Affiliator &amp; Freelance</title>
+  <meta name="description" content="Bergabung bersama Asakisah.id melalui program Karir: Affiliator resmi (gratis, langsung aktif, komisi 30% leads baru) dan program Freelance kreatif (Coming Soon)." />
+  <link rel="canonical" href="https://asakisah.id/karir.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="Asakisah.id" />
+  <meta property="og:url" content="https://asakisah.id/karir.html" />
+  <meta property="og:title" content="Karir di Asakisah.id · Affiliator &amp; Freelance" />
+  <meta property="og:description" content="Mulai penghasilan fleksibel bersama Asakisah.id — daftar Program Affiliator gratis (komisi 30% leads baru) atau pantau program Freelance kreatif." />
+  <meta property="og:image" content="https://asakisah.id/templates/game-3d-keraton-jawa/assets/thumb.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #231a12;
+      --dark: #1c1510;
+      --dark-mid: #2e2217;
+      --gold: #d4a24c;
+      --gold-light: #f4d898;
+      --gold-deep: #966218;
+      --gold-grad: linear-gradient(135deg, #f6dca0 0%, #d4a24c 52%, #a87122 100%);
+      --paper: #fdf9f0;
+      --surface: #ffffff;
+      --cream-soft: #f6eedc;
+      --muted: #6e5f4f;
+      --line: #eadfce;
+      --green: #1f7a4c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; overflow-x: clip; }
+    .hidden { display: none !important; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(1rem, 3.2vw, 1.75rem); }
+    section[id] { scroll-margin-top: 84px; }
+
+    /* Navbar + Karir Dropdown */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(28, 21, 16, 0.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 162, 76, 0.22); color: #fef8ea;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 66px; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #fef8ea; font-weight: 700; min-width: 0; }
+    .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.38rem; font-weight: 700; color: #fef8ea; white-space: nowrap; }
+    .brand-logo-img { height: 30px; width: auto; display: block; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 1.2rem; font-size: 0.85rem; font-weight: 600; color: #dfd4c2; }
+    .nav-links > a { color: inherit; text-decoration: none; transition: color 0.15s; white-space: nowrap; }
+    .nav-links > a:hover, .nav-links > a.active { color: var(--gold-light); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-btn {
+      display: inline-flex; align-items: center; gap: 0.32rem; background: transparent; border: 0;
+      color: var(--gold-light); font: inherit; cursor: pointer; padding: 0.35rem 0; white-space: nowrap;
+    }
+    .nav-dropdown-menu {
+      position: absolute; top: calc(100% + 10px); left: 0; min-width: 245px;
+      background: #1c1510; border: 1px solid rgba(212, 162, 76, 0.32); border-radius: 14px;
+      padding: 0.45rem; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.16s, transform 0.16s, visibility 0.16s;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu,
+    .nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown-menu a {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
+      padding: 0.65rem 0.78rem; border-radius: 10px; color: #f3e9d6; text-decoration: none; font-size: 0.83rem; font-weight: 600;
+    }
+    .nav-dropdown-menu a:hover { background: rgba(212, 162, 76, 0.16); color: var(--gold-light); }
+    .nav-chip { font: 600 0.64rem 'DM Mono', monospace; padding: 0.16rem 0.48rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .nav-chip.soon { background: rgba(244, 216, 152, 0.14); color: var(--gold-light); border: 1px solid rgba(212, 162, 76, 0.32); }
+    .nav-chip.live { background: rgba(31, 122, 76, 0.24); color: #86efac; border: 1px solid rgba(134, 239, 172, 0.32); }
+
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; flex-shrink: 0; }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid rgba(212, 162, 76, 0.35); background: rgba(212, 162, 76, 0.1);
+      color: var(--gold-light); cursor: pointer; padding: 0; flex-shrink: 0;
+    }
+    .mobile-menu {
+      display: none; border-top: 1px solid rgba(212, 162, 76, 0.18);
+      background: #17110d; padding: 0.85rem clamp(1rem, 3vw, 1.75rem) 1.15rem;
+    }
+    .mobile-menu.is-open { display: block; }
+    .mobile-menu-links { display: grid; gap: 0.2rem; margin-bottom: 0.85rem; }
+    .mobile-menu-links a {
+      display: flex; align-items: center; justify-content: space-between;
+      color: #f3e9d6; text-decoration: none; font-size: 0.92rem; font-weight: 600;
+      padding: 0.72rem 0.78rem; border-radius: 10px;
+    }
+    .mobile-menu-links a:hover, .mobile-menu-links a.active { background: rgba(212, 162, 76, 0.15); color: var(--gold-light); }
+    .mobile-karir-group {
+      margin: 0.25rem 0; padding: 0.5rem 0.65rem; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 162, 76, 0.2);
+    }
+    .mobile-karir-label { font: 600 0.68rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); padding: 0.2rem 0.35rem 0.35rem; }
+    .mobile-menu-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.78rem 1.25rem; border-radius: 999px; border: 1px solid transparent;
+      font: 700 0.86rem inherit; text-decoration: none; cursor: pointer; min-height: 44px;
+      transition: transform 0.16s, opacity 0.16s; white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.95; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-gold { background: var(--gold-grad); color: var(--dark); box-shadow: 0 8px 22px rgba(168, 113, 34, 0.28); }
+    .btn-dark { background: var(--dark); color: #fef8ea; border-color: rgba(212, 162, 76, 0.28); }
+    .btn-ghost { background: rgba(254, 248, 234, 0.08); color: #fef8ea; border-color: rgba(212, 162, 76, 0.35); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: #d9cbb3; }
+    .btn-sm { padding: 0.5rem 0.95rem; font-size: 0.78rem; min-height: 38px; }
+    .btn-block { width: 100%; border-radius: 12px; padding: 0.9rem 1.2rem; white-space: normal; text-align: center; line-height: 1.35; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 82% 20%, rgba(212, 162, 76, 0.24), transparent 46%),
+                  linear-gradient(145deg, #16100c 0%, #1c1510 56%, #2e2217 100%);
+      color: #fef8ea; padding: clamp(2.4rem, 6vw, 4.4rem) 0;
+      border-bottom: 1px solid rgba(212, 162, 76, 0.22);
+    }
+    .eyebrow {
+      display: inline-block; padding: 0.34rem 0.82rem; border-radius: 999px;
+      background: rgba(212, 162, 76, 0.14); border: 1px solid rgba(212, 162, 76, 0.38);
+      color: var(--gold-light); font: 500 0.7rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.9rem;
+    }
+    .hero h1 { margin: 0 0 0.75rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 4.8vw, 3.35rem); line-height: 1.08; }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p { margin: 0 0 1.4rem; color: #dfd4c2; max-width: 660px; font-size: clamp(0.9rem, 1.8vw, 1.02rem); }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+    /* Sections */
+    .section { padding: clamp(2.4rem, 5.5vw, 4.2rem) 0; }
+    .section-white { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .kicker { font: 600 0.72rem 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); display: block; margin-bottom: 0.45rem; }
+    .sec-title { margin: 0 0 0.55rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.75rem, 3.6vw, 2.55rem); line-height: 1.12; }
+
+    /* Track cards */
+    .track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 1.5rem); }
+    .track-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 2.8vw, 1.75rem);
+      display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .track-card.is-live {
+      border-color: rgba(31, 122, 76, 0.45);
+      background: linear-gradient(165deg, #f3faf6 0%, #fffdf8 100%);
+    }
+    .track-badge {
+      align-self: flex-start; padding: 0.28rem 0.72rem; border-radius: 999px;
+      font: 600 0.68rem 'DM Mono', monospace; text-transform: uppercase;
+    }
+    .track-badge.soon { background: var(--cream-soft); color: var(--gold-deep); }
+    .track-badge.live { background: rgba(31, 122, 76, 0.14); color: var(--green); }
+    .track-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.86rem; flex: 1; }
+    .track-list li::before { content: '✓ '; color: var(--green); font-weight: 800; }
+    .track-card.is-soon .track-list li::before { color: var(--gold-deep); content: '• '; }
+
+    /* Affiliator Signup Split */
+    .aff-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 2.4rem); align-items: start; }
+    .sim-box { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
+    .sim-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.8rem 0.95rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--line);
+    }
+    .sim-row strong { font-size: 0.88rem; display: block; }
+    .sim-row small { color: var(--muted); font-size: 0.76rem; }
+    .sim-amt { color: var(--green); font-weight: 800; font-size: 1rem; white-space: nowrap; flex-shrink: 0; }
+    .form-card {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 22px; padding: clamp(1.25rem, 3vw, 1.85rem);
+      box-shadow: 0 18px 45px rgba(35, 26, 18, 0.06);
+    }
+    .form-grid { display: grid; gap: 0.9rem; }
+    .form-grid label { display: grid; gap: 0.35rem; font-size: 0.82rem; font-weight: 700; color: #3d3126; }
+    .form-grid input {
+      width: 100%; border: 1px solid #dfd3be; border-radius: 11px; padding: 0.78rem 0.9rem;
+      font: inherit; font-size: 0.92rem; background: #fff; color: var(--ink);
+    }
+    .form-grid input:focus { outline: 2px solid rgba(212, 162, 76, 0.35); border-color: var(--gold); }
+    .msg-err { color: #b91c1c; font-size: 0.83rem; font-weight: 600; margin: 0; min-height: 1.1rem; }
+
+    footer { background: var(--dark); color: #cbbba3; padding: 2.2rem 0; font-size: 0.84rem; border-top: 1px solid rgba(212, 162, 76, 0.22); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: 0.65rem; }
+    .footer-brand img { height: 26px; width: auto; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .track-grid, .aff-layout { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { min-height: 60px; }
+      .brand-logo-img { height: 26px; }
+      .brand-name { font-size: 1.2rem; }
+      .nav-actions .btn-trial-top { display: none; }
+      .hero-pills { flex-direction: column; }
+      .hero-pills .btn { width: 100%; }
+      .form-grid input { font-size: 16px; }
+      .mobile-menu-cta { grid-template-columns: minmax(0, 1fr); }
+      .sim-row { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="landing.html#keunggulan" class="brand">
+        <img class="brand-logo-img" src="assets/brand/asakisah-logo-mark.png" alt="Logo Asakisah.id" />
+        <span class="brand-name">Asakisah.id</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="landing.html#keunggulan">Keunggulan</a>
+        <a href="catalog.html">Katalog Template</a>
+        <a href="landing.html#profit">Kalkulator Profit</a>
+        <a href="landing.html#harga">Harga Partner</a>
+        <div class="nav-dropdown" id="karir-dropdown">
+          <button type="button" class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+            Karir <span aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" role="menu">
+            <a href="#freelance" role="menuitem"><span>Freelance</span><span class="nav-chip soon">Coming Soon</span></a>
+            <a href="#affiliator" role="menuitem"><span>Affiliator</span><span class="nav-chip live">Aktif</span></a>
+          </div>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Masuk</a>
+        <a href="#affiliator" class="btn btn-gold btn-sm btn-trial-top">Daftar Affiliator</a>
+        <button type="button" id="karir-nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="karir-mobile-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="karir-mobile-menu" class="mobile-menu">
+      <nav class="mobile-menu-links" aria-label="Navigasi mobile">
+        <a href="landing.html#keunggulan">Keunggulan</a>
+        <a href="catalog.html">Katalog Template</a>
+        <a href="landing.html#profit">Kalkulator Profit</a>
+        <a href="landing.html#harga">Harga Partner</a>
+        <div class="mobile-karir-group">
+          <div class="mobile-karir-label">Karir di Asakisah.id</div>
+          <a href="#freelance"><span>1. Freelance</span><span class="nav-chip soon">Coming Soon</span></a>
+          <a href="#affiliator" class="active"><span>2. Affiliator</span><span class="nav-chip live">Aktif</span></a>
+        </div>
+      </nav>
+      <div class="mobile-menu-cta">
+        <a href="index.html" class="btn btn-ghost btn-sm">Masuk Dashboard</a>
+        <a href="#affiliator" class="btn btn-gold btn-sm">Daftar Affiliator</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Karir &amp; Kolaborasi · Asakisah.id</span>
+      <h1>Bertumbuh &amp; Berkarya <span>Bersama Asakisah.id</span>.</h1>
+      <p>Terbuka bagi kreator, marketer, hingga profesional industri pernikahan yang ingin membangun penghasilan fleksibel bersama ekosistem undangan digital Asakisah.id.</p>
+      <div class="hero-pills">
+        <a href="#affiliator" class="btn btn-gold">Daftar Affiliator Sekarang (Gratis) →</a>
+        <a href="#freelance" class="btn btn-ghost">Lihat Program Freelance (Coming Soon)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="track-grid">
+        <article id="freelance" class="track-card is-soon">
+          <span class="track-badge soon">1 · Freelance · Coming Soon</span>
+          <h2 class="sec-title" style="font-size:clamp(1.5rem,3vw,1.95rem);margin:0">Program Freelance Kreatif</h2>
+          <p style="margin:0;color:var(--muted);font-size:.9rem">Wadah kolaborasi bagi talenta kreatif Indonesia untuk berkontribusi membangun koleksi undangan digital kelas dunia.</p>
+          <ul class="track-list">
+            <li>UI/UX &amp; Template Designer (Adat Nusantara, Modern, Luxury, Islami)</li>
+            <li>Ilustrator 2D Pixel &amp; 3D Asset Artist untuk seri Undangan Game</li>
+            <li>Copywriter, Video Reels Creator &amp; Kontributor Musik Latar</li>
+            <li>Skema royalti &amp; fee proyek transparan berbasis kontribusi</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-block" disabled>Segera Hadir (Coming Soon)</button>
+        </article>
+
+        <article class="track-card is-live">
+          <span class="track-badge live">2 · Affiliator · Dibuka &amp; Langsung Aktif</span>
+          <h2 class="sec-title" style="font-size:clamp(1.5rem,3vw,1.95rem);margin:0">Program Affiliator Resmi</h2>
+          <p style="margin:0;color:var(--muted);font-size:.9rem">Rekomendasikan Asakisah.id ke jaringan Wedding Organizer dan calon Reseller. Tanpa biaya pendaftaran, tanpa perlu landing page.</p>
+          <ul class="track-list">
+            <li><strong>Gratis &amp; langsung aktif</strong> — langsung dapatkan Kode &amp; Link Referal unik</li>
+            <li>Bekal <strong>promo rahasia eksklusif potongan Rp 100.000</strong> khusus untuk prospek Anda</li>
+            <li><strong>Komisi 30%</strong> dari nilai pembayaran pertama leads baru (setelah potongan)</li>
+            <li>Dashboard khusus Affiliator: saldo komisi, tracking klik &amp; leads, kit promosi WA, dan pencairan (withdraw) ke Bank / E-Wallet</li>
+          </ul>
+          <a href="#affiliator" class="btn btn-gold btn-block">Daftar Affiliator Gratis ↓</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="affiliator" class="section section-white">
+    <div class="container aff-layout">
+      <div>
+        <span class="kicker">Program Affiliator Asakisah.id</span>
+        <h2 class="sec-title">Pendaftaran Affiliator Gratis — Langsung Aktif Hari Ini.</h2>
+        <p style="color:var(--muted);margin:0 0 1rem;font-size:.92rem">Anda tidak perlu membuat website atau mengelola klien. Cukup bagikan kode referal spesial Anda — prospek yang mendaftar lewat kode Anda mendapat potongan eksklusif <strong>Rp 100.000</strong> pada pembayaran pertama, dan Anda langsung memperoleh <strong>komisi 30%</strong>.</p>
+        <div class="sim-box">
+          <div class="sim-row">
+            <div>
+              <strong>Leads Daftar Reseller Tahunan</strong>
+              <small>Rp 1.200.000 − Rp 100.000 = Rp 1.100.000 (bayar pertama)</small>
+            </div>
+            <span class="sim-amt">+ Rp 330.000</span>
+          </div>
+          <div class="sim-row">
+            <div>
+              <strong>Leads Daftar Mitra Wedding Organizer</strong>
+              <small>Rp 1.000.000 − Rp 100.000 = Rp 900.000 (bayar pertama)</small>
+            </div>
+            <span class="sim-amt">+ Rp 270.000</span>
+          </div>
+          <div class="sim-row">
+            <div>
+              <strong>Leads Daftar Reseller Bulanan</strong>
+              <small>Rp 150.000 − Rp 100.000 = Rp 50.000 (bayar pertama)</small>
+            </div>
+            <span class="sim-amt">+ Rp 15.000</span>
+          </div>
+        </div>
+        <p style="margin:.95rem 0 0;color:var(--muted);font-size:.8rem">Komisi berlaku 1x untuk setiap leads baru yang menyelesaikan pembayaran pertamanya. Minimal penarikan saldo Rp 50.000 ke rekening Bank atau E-Wallet.</p>
+      </div>
+
+      <div class="form-card">
+        <h3 style="margin:0 0 .25rem;font-size:1.22rem">Formulir Pendaftaran Affiliator</h3>
+        <p style="margin:0 0 1.15rem;color:var(--muted);font-size:.84rem">Sudah punya akun Affiliator? <a href="index.html" style="color:var(--gold-deep);font-weight:700">Masuk ke Dashboard →</a></p>
+        <form id="karir-affiliate-form" class="form-grid">
+          <label>Nama Lengkap
+            <input id="ka-name" required maxlength="160" placeholder="Contoh: Rina Kartika" />
+          </label>
+          <label>Kode Referal Pilihan (Opsional — 4 s/d 20 huruf/angka)
+            <input id="ka-code" maxlength="20" placeholder="Contoh: RINA99 (kosongkan untuk otomatis)" style="text-transform:uppercase" />
+          </label>
+          <label>No. WhatsApp Aktif
+            <input id="ka-wa" type="tel" required placeholder="081234567890" />
+          </label>
+          <label>Email Login
+            <input id="ka-email" type="email" required autocomplete="email" placeholder="nama@email.com" />
+          </label>
+          <label>Password
+            <input id="ka-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" />
+          </label>
+          <p id="ka-error" class="msg-err"></p>
+          <button type="submit" id="ka-submit" class="btn btn-gold btn-block">Daftar &amp; Aktifkan Kode Referal →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/brand/asakisah-logo-mark.png" alt="Logo Asakisah.id" />
+        <div><strong style="color:#fef8ea">Asakisah.id</strong> — Ekosistem Undangan Digital Nusantara.</div>
+      </div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="landing.html#keunggulan" style="color:#dfd4c2;text-decoration:none">Beranda</a>
+        <a href="catalog.html" style="color:#dfd4c2;text-decoration:none">Katalog</a>
+        <a href="index.html" style="color:#dfd4c2;text-decoration:none">Masuk</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const isLocalHost = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+      const apiOrigin = isLocalHost
+        ? `${location.protocol === 'file:' ? 'http:' : location.protocol}//${location.hostname || 'localhost'}:4000`
+        : location.origin;
+      const $ = (s) => document.querySelector(s);
+
+      // Mobile nav drawer
+      const navToggle = $('#karir-nav-toggle');
+      const mobileMenu = $('#karir-mobile-menu');
+      const closeMobile = () => {
+        mobileMenu?.classList.remove('is-open');
+        navToggle?.setAttribute('aria-expanded', 'false');
+      };
+      navToggle?.addEventListener('click', () => {
+        const open = mobileMenu?.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', String(Boolean(open)));
+      });
+      mobileMenu?.addEventListener('click', (e) => {
+        if (e.target.closest('a')) closeMobile();
+      });
+
+      // Desktop Karir dropdown click support for touch tablets
+      const dd = $('#karir-dropdown');
+      const ddBtn = dd?.querySelector('.nav-dropdown-btn');
+      ddBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = dd.classList.toggle('is-open');
+        ddBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', () => {
+        dd?.classList.remove('is-open');
+        ddBtn?.setAttribute('aria-expanded', 'false');
+      });
+
+      $('#karir-affiliate-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('#ka-error').textContent = '';
+        $('#ka-submit').disabled = true;
+        try {
+          const res = await fetch(`${apiOrigin}/api/auth/register-affiliate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fullName: $('#ka-name').value,
+              preferredCode: $('#ka-code').value,
+              whatsappNumber: $('#ka-wa').value,
+              email: $('#ka-email').value,
+              password: $('#ka-password').value
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.message || 'Gagal mendaftar akun Affiliator.');
+          localStorage.setItem('admin_dashboard_token', data.token);
+          location.href = 'index.html#affiliate-overview';
+        } catch (err) {
+          $('#ka-error').textContent = err.message;
+        } finally {
+          $('#ka-submit').disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

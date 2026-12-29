@@ -733,7 +733,7 @@ function ensureMasterAssetsAuditUI() {
         </div>
         <button id="refresh-assets-audit-btn" type="button" class="secondary-button">Refresh Audit ↻</button>
       </div>
-      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stats stats-4">
         <article><p>Total Template</p><strong id="asset-stat-total">0</strong><span id="asset-stat-modern-caption">0 template modern</span></article>
         <article><p>Perlu Ganti Foto</p><strong id="asset-stat-needs-fix" style="color:#d97706">0</strong><span>Template dengan placeholder / hilang</span></article>
         <article><p>Slot Menunggu Upload</p><strong id="asset-stat-pending-slots">0</strong><span>Total foto belum diganti</span></article>
@@ -1260,12 +1260,12 @@ function ensureMasterLeadsUI() {
           <h2>Leads &amp; Landing Page Utama</h2>
           <p class="muted">Bagikan landing page utama untuk menjaring calon seller baru, pantau prospek masuk, dan konversi jadi akun seller dalam 1 klik.</p>
         </div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <div class="section-actions-group">
           <button id="copy-main-landing-link" type="button" class="secondary-button">Salin Link Landing Page</button>
           <a id="open-main-landing-link" class="accent-button template-preview-link" style="padding:.85rem 1rem;border-radius:10px;font-weight:700" href="landing.html" target="_blank" rel="noopener">Buka Landing Page ↗</a>
         </div>
       </div>
-      <div class="stats" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stats stats-4">
         <article><p>Total Leads</p><strong id="lead-stat-total">0</strong><span>Semua prospek masuk</span></article>
         <article><p>Baru Masuk</p><strong id="lead-stat-new">0</strong><span>Perlu segera dihubungi</span></article>
         <article><p>Dalam Follow-up</p><strong id="lead-stat-followup">0</strong><span>Dihubungi / potensial</span></article>
@@ -1665,14 +1665,14 @@ function ensureSellerWorkspaceUI() {
       <article id="seller-sub-referral-box" class="panel" style="min-height:0;margin-bottom:1.15rem">
         <div class="panel-title">
           <div>
-            <h2>Kode Referal Affiliator (Diskon Rp 100.000)</h2>
-            <span id="sub-ref-desc">Berlaku satu kali untuk pembayaran langganan pertama (leads baru).</span>
+            <h2>Kode Referal / Partner</h2>
+            <span id="sub-ref-desc">Punya kode referal dari partner kami? Masukkan di bawah sebelum pembayaran langganan pertama.</span>
           </div>
           <span id="sub-ref-badge" class="status-pill disabled">Opsional</span>
         </div>
-        <div id="sub-ref-input-row" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.85rem">
-          <input id="sub-referral-input" maxlength="32" placeholder="Masukkan kode referal (contoh: ASA-RINA99)" style="max-width:300px;text-transform:uppercase" />
-          <button type="button" id="sub-referral-apply-btn" class="secondary-button">Cek &amp; Terapkan Diskon</button>
+        <div id="sub-ref-input-row" class="mobile-stack-row" style="margin-top:.85rem">
+          <input id="sub-referral-input" maxlength="32" placeholder="Masukkan kode referal" style="text-transform:uppercase" />
+          <button type="button" id="sub-referral-apply-btn" class="secondary-button">Gunakan Kode</button>
           <small id="sub-ref-feedback" class="muted" style="margin:0"></small>
         </div>
       </article>
@@ -1695,7 +1695,7 @@ function ensureSellerWorkspaceUI() {
           <h2>Katalog &amp; Etalase Seller</h2>
           <p class="muted">Pilih template dari platform yang ingin Anda jual, atur harga jual sendiri, dan bagikan link etalase ke calon klien Anda.</p>
         </div>
-        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <div class="section-actions-group">
           <button id="copy-storefront-link" type="button" class="secondary-button">Salin Link Etalase</button>
           <a id="open-storefront-link" class="accent-button template-preview-link" style="padding:.85rem 1rem;border-radius:10px;font-weight:700" href="#" target="_blank" rel="noopener">Buka Etalase ↗</a>
         </div>
@@ -1773,7 +1773,7 @@ function ensureSellerWorkspaceUI() {
                 <button type="button" id="export-seller-guests-csv" class="table-action">Export Tamu (.csv)</button>
               </div>
             </div>
-            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem;margin-bottom:.75rem;padding:.65rem .75rem;border:1px solid #e6ddd0;border-radius:12px;background:#faf6ee">
+            <div class="mobile-grid-2" style="margin-bottom:.75rem;padding:.65rem .75rem;border:1px solid #e6ddd0;border-radius:12px;background:#faf6ee">
               <label style="display:grid;gap:.25rem;font-size:.74rem;font-weight:700;color:#4c3d2e">Gaya Pesan WhatsApp
                 <select id="seller-wa-preset" style="padding:.48rem .6rem;border-radius:8px;border:1px solid #d9cbb3;font:600 .78rem inherit;background:#fff">
                   <option value="formal_islami">Formal Islami (Lengkap &amp; Sopan)</option>
@@ -1931,8 +1931,8 @@ async function loadSellerSubscription() {
 
   if (!ref.eligible_for_first_payment_discount) {
     refBadge.className = 'status-pill disabled';
-    refBadge.textContent = 'Khusus Pembayaran Pertama';
-    $('#sub-ref-desc').textContent = 'Akun ini sudah pernah menyelesaikan langganan sebelumnya. Diskon referal Rp 100.000 hanya berlaku 1x untuk leads baru.';
+    refBadge.textContent = 'Khusus Langganan Pertama';
+    $('#sub-ref-desc').textContent = 'Akun ini sudah pernah menyelesaikan langganan sebelumnya. Kode referal hanya berlaku satu kali pada pembayaran pertama.';
     refRow?.classList.add('hidden');
   } else if (ref.referred_code_used) {
     refBadge.className = 'status-pill active';
@@ -1944,8 +1944,8 @@ async function loadSellerSubscription() {
     refRow?.classList.remove('hidden');
   } else {
     refBadge.className = 'status-pill disabled';
-    refBadge.textContent = 'Potongan Rp 100.000';
-    $('#sub-ref-desc').textContent = 'Punya kode referal dari Affiliator? Masukkan di bawah untuk mendapat potongan Rp 100.000 pada pembayaran pertama Anda.';
+    refBadge.textContent = 'Opsional';
+    $('#sub-ref-desc').textContent = 'Punya kode referal dari partner kami? Masukkan di bawah sebelum melakukan pembayaran langganan pertama.';
     if (refInput) {
       refInput.disabled = false;
       const saved = String(localStorage.getItem('asakisah_ref_code') || '').trim().toUpperCase();
@@ -2048,7 +2048,7 @@ function renderSellerCatalog() {
       ${templatePreviewHtml(t, t.custom_name || t.name, `Terima Beres: ${money(t.selling_price)} · Self-Edit: ${money(t.self_edit_price)}`, 'min-height:155px;')}
       <form class="catalog-form" data-catalog-form="${t.id}">
         <label class="switch-label"><input type="checkbox" name="isEnabled" ${t.is_enabled ? 'checked' : ''} /> Jual di etalase &amp; portal klien</label>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.55rem">
+        <div class="mobile-grid-2">
           <label>Harga Terima Beres (IDR)<input type="number" name="sellingPrice" min="0" value="${Number(t.selling_price || 0)}" required /></label>
           <label>Harga Self-Edit (IDR)<input type="number" name="selfEditPrice" min="0" value="${Number(t.self_edit_price ?? t.selling_price ?? 0)}" required /></label>
         </div>
@@ -3142,24 +3142,24 @@ function ensureAffiliatePortalUI() {
             <span id="aff-status-pill" class="status-pill active">Aktif</span>
           </div>
           <div style="display:grid;gap:.85rem;margin-top:1rem">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-radius:14px;background:#faf5e9;border:1.5px dashed #d4a24c;flex-wrap:wrap">
+            <div class="aff-code-card">
               <div>
-                <small class="muted" style="display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em">Kode Referal Unik</small>
+                <small class="muted" style="display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem">Kode Referal Unik</small>
                 <strong id="aff-code-display" style="font-size:1.5rem;letter-spacing:.08em;color:#1c1510">—</strong>
               </div>
               <button type="button" id="aff-copy-code-btn" class="accent-button">Salin Kode</button>
             </div>
 
             <label style="display:grid;gap:.3rem;font-size:.8rem;font-weight:700">Link Landing Page (Rekomendasi — Lengkap Info &amp; Demo)
-              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-                <input id="aff-link-landing" readonly style="flex:1;min-width:220px" />
+              <div class="aff-link-row">
+                <input id="aff-link-landing" readonly />
                 <button type="button" id="aff-copy-landing-btn" class="secondary-button">Salin Link</button>
               </div>
             </label>
 
             <label style="display:grid;gap:.3rem;font-size:.8rem;font-weight:700">Link Daftar Langsung (Otomatis Terisi Kode Referal)
-              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-                <input id="aff-link-register" readonly style="flex:1;min-width:220px" />
+              <div class="aff-link-row">
+                <input id="aff-link-register" readonly />
                 <button type="button" id="aff-copy-register-btn" class="secondary-button">Salin Link</button>
               </div>
             </label>
@@ -3183,9 +3183,9 @@ function ensureAffiliatePortalUI() {
             <button type="button" class="table-action" data-aff-promo="story">Caption IG / TikTok / Threads</button>
           </div>
           <textarea id="aff-promo-text" rows="5" readonly style="width:100%;border:1px solid #dfd3be;border-radius:12px;padding:.8rem;font:inherit;font-size:.86rem;background:#faf8f4"></textarea>
-          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <div class="section-actions-group">
             <button type="button" id="aff-copy-promo-btn" class="secondary-button">Salin Teks Promosi</button>
-            <a id="aff-share-wa-btn" class="accent-button template-preview-link" href="#" target="_blank" rel="noopener" style="padding:.75rem 1.05rem;border-radius:10px">Kirim via WhatsApp ↗</a>
+            <a id="aff-share-wa-btn" class="accent-button template-preview-link" href="#" target="_blank" rel="noopener" style="padding:.75rem 1.05rem;border-radius:10px;font-weight:700">Kirim via WhatsApp ↗</a>
           </div>
         </div>
       </article>
@@ -3235,7 +3235,7 @@ function ensureAffiliatePortalUI() {
           <div class="panel-title"><div><h2>Ajukan Pencairan (Withdraw)</h2><span id="aff-wd-balance-label">Saldo siap tarik: Rp0</span></div></div>
           <form id="affiliate-payout-form" class="user-form" style="margin-top:1rem">
             <label>Nominal Penarikan (IDR · Min. Rp 50.000)
-              <div style="display:flex;gap:.5rem">
+              <div class="mobile-stack-row">
                 <input id="aff-wd-amount" type="number" min="50000" step="1000" required placeholder="50000" />
                 <button type="button" id="aff-wd-max-btn" class="secondary-button" style="white-space:nowrap">Tarik Semua</button>
               </div>
@@ -3349,12 +3349,12 @@ function renderAffiliatePortal(data) {
 
   const tiers = rules.sample_commissions || [];
   $('#aff-commission-tiers').innerHTML = tiers.map((t) => `
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.7rem .85rem;border-radius:12px;background:#faf8f4;border:1px solid #e7decd">
+    <div class="aff-sim-row">
       <div>
         <strong style="display:block;font-size:.86rem">${escapeHtml(t.label)}</strong>
         <small class="muted">${money(t.original_price)} − ${money(t.discount)} = <strong>${money(t.net_paid)}</strong></small>
       </div>
-      <div style="text-align:right;flex-shrink:0;white-space:nowrap">
+      <div class="aff-sim-val">
         <strong style="color:#14734c;font-size:.98rem">+ ${money(t.commission)}</strong>
         <small class="muted" style="display:block">Komisi 30%</small>
       </div>
@@ -3486,21 +3486,18 @@ $('#auth-tab-register')?.addEventListener('click', () => {
 function syncIndexRegisterFormByPartner() {
   const pt = $('#reg-partner-type')?.value || 'reseller';
   const isWo = pt === 'mitra_wo';
-  const isAff = pt === 'affiliator';
-  $('#reg-domain-wrap')?.classList.toggle('hidden', isWo || isAff);
-  if ($('#reg-seller-domain')) $('#reg-seller-domain').required = !isWo && !isAff;
-  $('#reg-preferred-code-wrap')?.classList.toggle('hidden', !isAff);
-  $('#reg-referral-wrap')?.classList.toggle('hidden', isAff);
+  $('#reg-domain-wrap')?.classList.toggle('hidden', isWo);
+  if ($('#reg-seller-domain')) $('#reg-seller-domain').required = !isWo;
   if ($('#reg-name-label')) {
-    $('#reg-name-label').textContent = isAff ? 'Nama Lengkap Affiliator' : (isWo ? 'Nama Wedding Organizer' : 'Nama Usaha / Brand');
+    $('#reg-name-label').textContent = isWo ? 'Nama Wedding Organizer' : 'Nama Usaha / Brand';
   }
   if ($('#reg-seller-name')) {
-    $('#reg-seller-name').placeholder = isAff ? 'Contoh: Rina Kartika' : (isWo ? 'Contoh: Mahar Wedding Organizer' : 'Contoh: Studio Undangan Nusantara');
+    $('#reg-seller-name').placeholder = isWo ? 'Contoh: Mahar Wedding Organizer' : 'Contoh: Studio Undangan Nusantara';
   }
   if ($('#reg-submit-btn')) {
-    $('#reg-submit-btn').innerHTML = isAff
-      ? 'Daftar Affiliator Gratis <span>→</span>'
-      : (isWo ? 'Daftar Mitra WO (Trial 14 Hari) <span>→</span>' : 'Daftar Reseller (Trial 14 Hari) <span>→</span>');
+    $('#reg-submit-btn').innerHTML = isWo
+      ? 'Daftar Mitra WO (Trial 14 Hari) <span>→</span>'
+      : 'Daftar Reseller (Trial 14 Hari) <span>→</span>';
   }
 }
 
@@ -3535,9 +3532,14 @@ $('#reg-referral-code')?.addEventListener('input', () => {
   indexRefTimer = setTimeout(validateIndexRegisterReferral, 380);
 });
 
-// Capture ?ref=KODE, ?mode=register, ?partner=mitra_wo|reseller|affiliator on index.html
+// Capture ?ref=KODE, ?mode=register, ?partner=mitra_wo|reseller on index.html (affiliator redirects to karir.html)
 (() => {
   const params = new URLSearchParams(location.search);
+  const p = params.get('partner');
+  if (p === 'affiliator') {
+    location.replace('karir.html#affiliator');
+    return;
+  }
   const incomingRef = String(params.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
   if (incomingRef) {
     localStorage.setItem('asakisah_ref_code', incomingRef);
@@ -3553,8 +3555,7 @@ $('#reg-referral-code')?.addEventListener('input', () => {
     $('#reg-referral-code').value = savedRef;
     validateIndexRegisterReferral();
   }
-  const p = params.get('partner');
-  if (p && ['reseller', 'mitra_wo', 'affiliator'].includes(p) && $('#reg-partner-type')) {
+  if (p && ['reseller', 'mitra_wo'].includes(p) && $('#reg-partner-type')) {
     $('#reg-partner-type').value = p;
   }
   syncIndexRegisterFormByPartner();
@@ -3577,11 +3578,10 @@ $('#register-seller-form')?.addEventListener('submit', async (event) => {
         sellerName: $('#reg-seller-name').value,
         fullName: $('#reg-seller-name').value,
         sellerDomain: partnerType === 'reseller' ? $('#reg-seller-domain').value : '',
-        preferredCode: partnerType === 'affiliator' ? ($('#reg-preferred-code')?.value || '') : '',
         whatsappNumber: $('#reg-seller-wa').value,
         email: $('#reg-seller-email').value,
         password: $('#reg-seller-password').value,
-        referralCode: partnerType === 'affiliator' ? '' : ($('#reg-referral-code')?.value || '')
+        referralCode: $('#reg-referral-code')?.value || ''
       })
     });
     state.token = result.token;
