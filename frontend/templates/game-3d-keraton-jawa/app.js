@@ -420,51 +420,146 @@
   };
 
   // =========================================================
-  // PRE-RENDERED CRISP 32x32 PIXEL TERRAIN TEXTURE CACHE
+  // PRE-RENDERED LUSH 64x64 PIXEL TERRAIN & 16-BIT SPRITE ATLAS
   // =========================================================
-  function createTileCanvas(drawFn) {
+  const TEX = 64;
+  function createTileCanvas(drawFn, size = TEX) {
     const c = document.createElement('canvas');
-    c.width = TILE;
-    c.height = TILE;
+    c.width = size;
+    c.height = size;
     const g = c.getContext('2d');
     g.imageSmoothingEnabled = false;
-    drawFn(g);
+    drawFn(g, size);
     return c;
   }
 
-  const grassTile = createTileCanvas((g) => {
-    g.fillStyle = '#5c8f43';
-    g.fillRect(0, 0, TILE, TILE);
-    g.fillStyle = '#689e4d';
-    g.fillRect(2, 4, 4, 2); g.fillRect(18, 12, 4, 2); g.fillRect(10, 24, 5, 2); g.fillRect(25, 26, 3, 2);
-    g.fillStyle = '#4e7d38';
-    g.fillRect(6, 16, 3, 3); g.fillRect(22, 4, 3, 3); g.fillRect(14, 28, 3, 2);
+  // Lush seamless 128x128 sunlit Javanese tropical meadow grass (zero grid repetition!)
+  const grassTile = createTileCanvas((g, s) => {
+    g.fillStyle = '#4e8a41';
+    g.fillRect(0, 0, s, s);
+    // Organic scattered subtle grass tone blades (pseudo-random deterministic scatter)
+    for (let i = 0; i < 64; i += 1) {
+      const gx = (i * 37 + 11) % (s - 6);
+      const gy = (i * 53 + 7) % (s - 6);
+      g.fillStyle = i % 3 === 0 ? '#5b994a' : (i % 3 === 1 ? '#457e39' : '#68a852');
+      g.fillRect(gx, gy, 4, 2);
+      g.fillRect(gx + 2, gy + 2, 3, 2);
+    }
+    // Delicate small grass tufts
+    g.fillStyle = '#74b85a';
+    [[12, 18], [58, 12], [104, 26], [34, 62], [86, 54], [20, 102], [74, 96], [114, 110]].forEach(([tx, ty]) => {
+      g.fillRect(tx, ty, 2, 4);
+      g.fillRect(tx + 3, ty + 1, 2, 3);
+      g.fillRect(tx - 2, ty + 2, 2, 2);
+    });
+    // Subtle dark-moss specks
+    g.fillStyle = '#3b6e32';
+    [[26, 36], [78, 22], [116, 48], [46, 86], [96, 82], [10, 116]].forEach(([tx, ty]) => {
+      g.fillRect(tx, ty, 3, 2);
+    });
+    // Tiny scattered Javanese meadow melati & marigold wildflower dots
+    g.fillStyle = '#f8f2d8';
+    [[18, 44], [92, 16], [64, 108]].forEach(([fx, fy]) => {
+      g.fillRect(fx, fy, 2, 2);
+      g.fillStyle = '#f2cf66';
+      g.fillRect(fx + 1, fy + 1, 1, 1);
+      g.fillStyle = '#f8f2d8';
+    });
+  }, 128);
+
+  // Weathered carved Javanese andesite flagstones with warm sandstone bevels & mossy seams
+  const stoneTile = createTileCanvas((g, s) => {
+    g.fillStyle = '#7c7366';
+    g.fillRect(0, 0, s, s);
+    const slabs = [
+      [1, 1, 30, 14, '#c7beae'], [33, 1, 30, 14, '#b8afa0'],
+      [1, 17, 14, 14, '#b5ac9d'], [17, 17, 30, 14, '#cfc6b6'], [49, 17, 14, 14, '#bfb6a6'],
+      [1, 33, 30, 14, '#c4bba9'], [33, 33, 30, 14, '#cbc2b2'],
+      [1, 49, 20, 14, '#b8afa0'], [23, 49, 24, 14, '#c9c0b0'], [49, 49, 14, 14, '#b4ab9c']
+    ];
+    slabs.forEach(([x, y, w, h, col]) => {
+      g.fillStyle = col;
+      g.fillRect(x, y, w, h);
+      // Warm sunlit top-left stone bevel
+      g.fillStyle = 'rgba(255, 248, 232, 0.32)';
+      g.fillRect(x, y, w, 2);
+      g.fillRect(x, y, 2, h);
+      // Soft recessed bottom-right bevel
+      g.fillStyle = 'rgba(64, 54, 42, 0.24)';
+      g.fillRect(x, y + h - 2, w, 2);
+      g.fillRect(x + w - 2, y, 2, h);
+    });
+    // Subtle moss flecks in flagstone joints
+    g.fillStyle = '#5a8745';
+    g.fillRect(31, 14, 3, 3);
+    g.fillRect(15, 31, 2, 3);
+    g.fillRect(47, 47, 3, 2);
   });
 
-  const stoneTile = createTileCanvas((g) => {
-    g.fillStyle = '#b8afa0';
-    g.fillRect(0, 0, TILE, TILE);
-    g.fillStyle = '#c9c1b2';
-    g.fillRect(1, 1, 14, 14); g.fillRect(17, 17, 14, 14);
-    g.fillStyle = '#afa696';
-    g.fillRect(17, 1, 14, 14); g.fillRect(1, 17, 14, 14);
-    g.fillStyle = '#8a8173';
-    g.fillRect(0, 15, TILE, 2); g.fillRect(15, 0, 2, TILE);
-    g.fillRect(0, 31, TILE, 1); g.fillRect(31, 0, 1, TILE);
+  // Ornate Royal Keraton Sogan Batik Kawung inlaid courtyard tiles
+  const batikPlazaTile = createTileCanvas((g, s) => {
+    g.fillStyle = '#d8c39e';
+    g.fillRect(0, 0, s, s);
+    // Warm sandstone tile grid bevels
+    for (let oy = 0; oy < s; oy += 32) {
+      for (let ox = 0; ox < s; ox += 32) {
+        g.fillStyle = ((ox + oy) / 32) % 2 === 0 ? '#dec9a4' : '#d2bc96';
+        g.fillRect(ox + 1, oy + 1, 30, 30);
+        g.fillStyle = '#a37b46';
+        g.fillRect(ox, oy, 32, 1); g.fillRect(ox, oy, 1, 32);
+        g.fillStyle = 'rgba(255, 246, 224, 0.45)';
+        g.fillRect(ox + 1, oy + 1, 30, 1); g.fillRect(ox + 1, oy + 1, 1, 30);
+        // Authentic 4-petal Javanese Batik Kawung medallion
+        g.fillStyle = '#8a592a';
+        g.fillRect(ox + 13, oy + 5, 6, 7);
+        g.fillRect(ox + 13, oy + 20, 6, 7);
+        g.fillRect(ox + 5, oy + 13, 7, 6);
+        g.fillRect(ox + 20, oy + 13, 7, 6);
+        g.fillStyle = '#b37a3e';
+        g.fillRect(ox + 14, oy + 6, 4, 5);
+        g.fillRect(ox + 14, oy + 21, 4, 5);
+        g.fillRect(ox + 6, oy + 14, 5, 4);
+        g.fillRect(ox + 21, oy + 14, 5, 4);
+        // Gleaming gold center diamond
+        g.fillStyle = '#f2c54c';
+        g.fillRect(ox + 14, oy + 14, 4, 4);
+        g.fillStyle = '#fff3b8';
+        g.fillRect(ox + 15, oy + 15, 2, 2);
+      }
+    }
   });
 
-  const batikPlazaTile = createTileCanvas((g) => {
-    g.fillStyle = '#d9c5a0';
-    g.fillRect(0, 0, TILE, TILE);
-    g.fillStyle = '#a87d43';
-    g.fillRect(0, 0, TILE, 1); g.fillRect(0, 0, 1, TILE);
-    // Authentic Batik Kawung 4-petal geometric stone inlay!
-    g.fillStyle = '#8c5d2c';
-    g.fillRect(13, 6, 6, 6); g.fillRect(13, 20, 6, 6);
-    g.fillRect(6, 13, 6, 6); g.fillRect(20, 13, 6, 6);
-    g.fillStyle = '#f0c24b';
-    g.fillRect(14, 14, 4, 4);
+  // Preload 9 Studio-Grade 16-Bit Transparent Javanese Keraton Architecture & Tree Sprites
+  const SPRITE_VER = '20261229-01';
+  const SPRITES = {};
+  [
+    ['pendopo', 'assets/sp-pendopo.webp'],
+    ['gapura', 'assets/sp-gapura.webp'],
+    ['joglo', 'assets/sp-joglo.webp'],
+    ['gamelan', 'assets/sp-gamelan.webp'],
+    ['wayang', 'assets/sp-wayang.webp'],
+    ['angkringan', 'assets/sp-angkringan.webp'],
+    ['tamansari', 'assets/sp-tamansari.webp'],
+    ['beringin', 'assets/sp-beringin.webp'],
+    ['kamboja', 'assets/sp-kamboja.webp']
+  ].forEach(([key, src]) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = `${src}?v=${SPRITE_VER}`;
+    SPRITES[key] = img;
   });
+
+  function drawSpriteAnchored(ctx, key, cx, bottomY, drawW, offsetX = 0) {
+    const img = SPRITES[key];
+    if (!img || !img.complete || !img.naturalWidth) return false;
+    const drawH = Math.round(drawW * (img.naturalHeight / img.naturalWidth));
+    const prevSmooth = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, Math.round(cx - drawW / 2 + offsetX), Math.round(bottomY - drawH), drawW, drawH);
+    ctx.imageSmoothingEnabled = prevSmooth;
+    return true;
+  }
 
   let grassPattern = null;
   let stonePattern = null;
@@ -778,648 +873,514 @@
   // =========================================================
   // 2.5D / 3D TOP-DOWN JAVANESE CULTURAL BUILDING RENDERERS
   // =========================================================
-  function drawShadow(ctx, x, y, w, h) {
-    ctx.fillStyle = 'rgba(28, 14, 6, 0.24)';
-    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  function drawSoftShadow(ctx, cx, cy, rx, ry, alpha = 0.34) {
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(cy));
+    ctx.scale(1, ry / Math.max(1, rx));
+    const grad = ctx.createRadialGradient(0, 0, rx * 0.15, 0, 0, rx);
+    grad.addColorStop(0, `rgba(18, 24, 10, ${alpha})`);
+    grad.addColorStop(0.7, `rgba(18, 24, 10, ${(alpha * 0.55).toFixed(2)})`);
+    grad.addColorStop(1, 'rgba(18, 24, 10, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 
-  function drawJogloRoof(ctx, cx, baseY, w, h, tiers = 2) {
-    // Authentic Javanese Joglo / Limasan stepped terracotta tiled pyramid roof!
-    const half = w / 2;
-    ctx.fillStyle = '#4a1e10';
-    ctx.fillRect(cx - half - 4, baseY - h, w + 8, h + 4);
-    for (let row = 0; row < h; row += 3) {
-      const t = row / h;
-      const rw = Math.round(half * (0.36 + 0.64 * t));
-      ctx.fillStyle = (row / 3) % 2 === 0 ? '#b84b26' : '#9c3b1c';
-      ctx.fillRect(cx - rw, baseY - h + row, rw * 2, 3);
-      // Crisp terracotta tile rib dots
-      ctx.fillStyle = '#d4663b';
-      for (let tx = -rw + 4; tx < rw - 4; tx += 10) {
-        ctx.fillRect(cx + tx, baseY - h + row, 4, 2);
-      }
-    }
-    if (tiers >= 2) {
-      // Iconic steep upper Joglo Brunjung crown!
-      const cw = Math.round(w * 0.44);
-      const ch = Math.round(h * 0.65);
-      const topY = baseY - h - ch + 8;
-      for (let row = 0; row < ch; row += 3) {
-        const t = row / ch;
-        const rw = Math.round((cw / 2) * (0.22 + 0.78 * t));
-        ctx.fillStyle = (row / 3) % 2 === 0 ? '#c9572e' : '#a6411f';
-        ctx.fillRect(cx - rw, topY + row, rw * 2, 3);
-      }
-      // Golden Javanese Makuta roof ridge crown
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(cx - 16, topY - 4, 32, 5);
-      ctx.fillRect(cx - 5, topY - 10, 10, 7);
-      ctx.fillStyle = '#fff3b5';
-      ctx.fillRect(cx - 2, topY - 8, 4, 4);
-    }
+  function drawWarmGlow(ctx, x, y, radius = 26, intensity = 0.36) {
+    const flicker = intensity + Math.sin(game.time * 5.2 + x * 0.03 + y * 0.02) * 0.06;
+    const grad = ctx.createRadialGradient(x, y, 2, x, y, radius);
+    grad.addColorStop(0, `rgba(255, 236, 155, ${Math.min(0.85, flicker * 1.45).toFixed(2)})`);
+    grad.addColorStop(0.45, `rgba(255, 196, 78, ${(flicker * 0.72).toFixed(2)})`);
+    grad.addColorStop(1, 'rgba(255, 170, 48, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  function drawJanurArch(ctx, x, y, flip = 1) {
-    const sway = Math.round(Math.sin(game.time * 2.2 + x * 0.01) * 1.5);
-    ctx.fillStyle = '#2d6e36';
-    ctx.fillRect(x - 3, y - 56, 6, 56);
-    ctx.fillStyle = '#f5dc56';
-    ctx.fillRect(x - 2, y - 62, 4, 58);
-    // Graceful curving woven Janur Kuning crest
-    ctx.fillRect(x + (flip > 0 ? 0 : -22) + sway, y - 64, 22, 5);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x + (flip > 0 ? 14 : -18) + sway, y - 59, 4, 16);
-    // Kembar Mayang coconut leaf pot at base
-    ctx.fillStyle = '#c49622';
-    ctx.fillRect(x - 8, y - 14, 16, 14);
-    ctx.fillStyle = '#f5dc56';
-    ctx.fillRect(x - 10, y - 22, 20, 8);
-  }
-
-  function drawHangingLamp(ctx, x, y) {
-    const pulse = 0.22 + 0.08 * Math.sin(game.time * 4 + x);
-    ctx.fillStyle = `rgba(255, 214, 92, ${pulse.toFixed(2)})`;
-    ctx.fillRect(x - 12, y - 4, 24, 24);
-    ctx.fillStyle = '#472514';
-    ctx.fillRect(x - 4, y, 8, 12);
-    ctx.fillStyle = '#ffe27a';
-    ctx.fillRect(x - 3, y + 2, 6, 8);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x - 1, y + 4, 2, 4);
+  function drawBuildingPlaque(ctx, cx, y, label) {
+    if (!label) return;
+    ctx.font = 'bold 7px "Press Start 2P", monospace';
+    const tw = Math.max(66, Math.ceil(ctx.measureText(label).width) + 18);
+    const rx = Math.round(cx - tw / 2);
+    const ry = Math.round(y);
+    ctx.fillStyle = '#241108';
+    ctx.fillRect(rx - 2, ry - 2, tw + 4, 18);
+    ctx.fillStyle = '#5c2c14';
+    ctx.fillRect(rx, ry, tw, 14);
+    ctx.strokeStyle = '#e8b642';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(rx + 0.5, ry + 0.5, tw - 1, 13);
+    ctx.fillStyle = '#ffdf85';
+    ctx.textAlign = 'center';
+    ctx.fillText(label, Math.round(cx), ry + 10);
   }
 
   function drawCandiBentar(ctx, lm) {
     const { x, y } = lm;
-    // Left & Right Stepped Red-Brick Majapahit Split Gate Towers (leaving wide center path open!)
-    [-82, 82].forEach((ox, idx) => {
-      const gx = x + ox;
-      drawShadow(ctx, gx - 26, y - 6, 54, 16);
-      // Stone base
-      ctx.fillStyle = '#7d756b';
-      ctx.fillRect(gx - 26, y - 16, 52, 18);
-      // Tiered Terracotta Red Brick Stepped Tower
-      const tiers = [
-        [44, 26], [38, 22], [30, 18], [22, 14], [14, 10]
-      ];
-      let curY = y - 16;
-      tiers.forEach(([tw, th]) => {
-        ctx.fillStyle = '#4a1a12';
-        ctx.fillRect(gx - tw / 2 - 2, curY - th, tw + 4, th);
-        ctx.fillStyle = '#b84228';
-        ctx.fillRect(gx - tw / 2, curY - th + 2, tw, th - 2);
-        ctx.fillStyle = '#d96341';
-        ctx.fillRect(gx - tw / 2 + 2, curY - th + 2, tw - 4, 4);
-        ctx.fillStyle = '#852b18';
-        ctx.fillRect(gx - tw / 2, curY - 4, tw, 3);
-        curY -= th;
-      });
-      drawJanurArch(ctx, gx + (idx === 0 ? -36 : 36), y + 4, idx === 0 ? 1 : -1);
-    });
-    // Overhead white jasmine & green leaf wedding festoon spanning the Candi Bentar!
-    ctx.fillStyle = '#2e7d43';
-    ctx.fillRect(x - 58, y - 76, 116, 5);
-    for (let dx = -44; dx <= 44; dx += 18) {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(x + dx, y - 72, 4, 16 + (Math.abs(dx) < 20 ? 6 : 0));
-      ctx.fillStyle = '#f5dc56';
-      ctx.fillRect(x + dx, y - 74, 4, 3);
+    drawSoftShadow(ctx, x - 78, y + 6, 56, 22, 0.36);
+    drawSoftShadow(ctx, x + 78, y + 6, 56, 22, 0.36);
+    if (!drawSpriteAnchored(ctx, 'gapura', x, y + 20, 296)) {
+      ctx.fillStyle = '#b84228';
+      ctx.fillRect(x - 104, y - 92, 46, 92);
+      ctx.fillRect(x + 58, y - 92, 46, 92);
     }
+    // Warm glowing brass lanterns inside Candi Bentar gateway
+    drawWarmGlow(ctx, x - 52, y - 48, 28, 0.4);
+    drawWarmGlow(ctx, x + 52, y - 48, 28, 0.4);
   }
 
   function drawTamanSari(ctx, lm) {
     const { x, y } = lm;
-    drawShadow(ctx, x - 86, y - 10, 174, 48);
-    // Warm cream Javanese stucco Taman Sari water gazebo
-    ctx.fillStyle = '#e8dbc2';
-    ctx.fillRect(x - 76, y - 56, 152, 62);
-    ctx.fillStyle = '#b59d79';
-    ctx.fillRect(x - 76, y - 8, 152, 14);
-    // Carved arched water pavilion openings
-    [-44, 0, 44].forEach((ox) => {
-      ctx.fillStyle = '#4a2b1a';
-      ctx.fillRect(x + ox - 14, y - 44, 28, 36);
-      ctx.fillStyle = '#73a89c';
-      ctx.fillRect(x + ox - 10, y - 38, 20, 26);
-    });
-    drawJogloRoof(ctx, x, y - 52, 176, 36, 1);
-    drawHangingLamp(ctx, x - 56, y - 46);
-    drawHangingLamp(ctx, x + 56, y - 46);
+    drawSoftShadow(ctx, x, y + 10, 108, 32, 0.38);
+    if (!drawSpriteAnchored(ctx, 'tamansari', x, y + 14, 186)) {
+      ctx.fillStyle = '#e8dbc2';
+      ctx.fillRect(x - 82, y - 82, 164, 84);
+    }
+    drawWarmGlow(ctx, x - 58, y - 48, 22, 0.34);
+    drawWarmGlow(ctx, x, y - 48, 22, 0.34);
+    drawWarmGlow(ctx, x + 58, y - 48, 22, 0.34);
   }
 
   function drawJogloHouse(ctx, lm, subtitle = '') {
     const { x, y } = lm;
-    drawShadow(ctx, x - 96, y - 8, 198, 52);
-    // Stone terrace steps
-    ctx.fillStyle = '#9e9588';
-    ctx.fillRect(x - 94, y - 14, 188, 26);
-    ctx.fillStyle = '#c4bbb0';
-    ctx.fillRect(x - 90, y - 12, 180, 20);
-    // Carved Teak Gebyok Wall + Soko Guru Pillars
-    ctx.fillStyle = '#5e2c14';
-    ctx.fillRect(x - 84, y - 66, 168, 56);
-    ctx.fillStyle = '#7d3e1e';
-    ctx.fillRect(x - 80, y - 62, 160, 48);
-    // Golden carved center doorway
-    ctx.fillStyle = '#361709';
-    ctx.fillRect(x - 22, y - 54, 44, 44);
-    ctx.fillStyle = '#f0c24b';
-    ctx.fillRect(x - 24, y - 56, 48, 3);
-    ctx.fillRect(x - 16, y - 46, 12, 12);
-    ctx.fillRect(x + 4, y - 46, 12, 12);
-    // Warm lit lattice windows
-    [-56, 56].forEach((ox) => {
-      ctx.fillStyle = '#361709';
-      ctx.fillRect(x + ox - 14, y - 52, 28, 26);
-      ctx.fillStyle = '#ffda78';
-      ctx.fillRect(x + ox - 11, y - 49, 22, 20);
-      ctx.fillStyle = '#6e3518';
-      ctx.fillRect(x + ox - 1, y - 49, 2, 20);
-      ctx.fillRect(x + ox - 11, y - 40, 22, 2);
-    });
-    drawJogloRoof(ctx, x, y - 62, 204, 44, 2);
-    drawHangingLamp(ctx, x - 68, y - 56);
-    drawHangingLamp(ctx, x + 68, y - 56);
-    if (subtitle) {
-      ctx.fillStyle = '#2c150a';
-      ctx.fillRect(x - 42, y - 70, 84, 14);
-      ctx.fillStyle = '#f0c24b';
-      ctx.font = 'bold 7px "Press Start 2P", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(subtitle, x, y - 60);
+    drawSoftShadow(ctx, x, y + 12, 114, 34, 0.4);
+    if (!drawSpriteAnchored(ctx, 'joglo', x, y + 14, 204)) {
+      ctx.fillStyle = '#7d3e1e';
+      ctx.fillRect(x - 86, y - 76, 172, 80);
     }
+    drawWarmGlow(ctx, x - 54, y - 42, 24, 0.36);
+    drawWarmGlow(ctx, x + 54, y - 42, 24, 0.36);
+    if (subtitle) drawBuildingPlaque(ctx, x, y - 68, subtitle);
   }
 
   function drawBaleGamelan(ctx, lm) {
     const { x, y } = lm;
-    drawShadow(ctx, x - 98, y - 8, 200, 48);
-    // Open stone floor pavilion so guests see the full Bronze Gamelan Orchestra inside!
-    ctx.fillStyle = '#cfc1a7';
-    ctx.fillRect(x - 92, y - 54, 184, 66);
-    ctx.fillStyle = '#a89678';
-    ctx.fillRect(x - 92, y + 6, 184, 6);
-    // Carved teak corner pillars
-    [-86, 80].forEach((ox) => {
-      ctx.fillStyle = '#5e2c14';
-      ctx.fillRect(x + ox, y - 72, 8, 76);
-    });
-    // Gleaming Bronze GONG AGENG hanging on carved Gayor rack!
-    const gongGlow = Math.sin(game.time * 4) > 0.3 && soundEnabled;
-    ctx.fillStyle = '#6e2318';
-    ctx.fillRect(x - 66, y - 46, 52, 6);
-    ctx.fillRect(x - 64, y - 46, 6, 44);
-    ctx.fillRect(x - 22, y - 46, 6, 44);
-    ctx.fillStyle = gongGlow ? '#ffe878' : '#d99e26';
-    ctx.beginPath();
-    ctx.arc(x - 40, y - 22, 15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff0a8';
-    ctx.beginPath();
-    ctx.arc(x - 40, y - 22, 5, 0, Math.PI * 2);
-    ctx.fill();
-    // Bronze BONANG kettle rack + SARON + KENDANG drums!
-    ctx.fillStyle = '#7d261a';
-    ctx.fillRect(x + 2, y - 34, 66, 20);
-    ctx.fillRect(x + 8, y - 8, 54, 14);
-    for (let i = 0; i < 5; i += 1) {
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(x + 6 + i * 12, y - 30, 8, 6);
-      ctx.fillRect(x + 6 + i * 12, y - 22, 8, 6);
-      ctx.fillStyle = '#ffe58f';
-      ctx.fillRect(x + 12 + i * 9, y - 5, 6, 8);
+    drawSoftShadow(ctx, x, y + 12, 136, 38, 0.38);
+    if (!drawSpriteAnchored(ctx, 'gamelan', x, y + 18, 256)) {
+      ctx.fillStyle = '#cfc1a7';
+      ctx.fillRect(x - 92, y - 64, 184, 70);
     }
-    drawJogloRoof(ctx, x, y - 64, 206, 40, 1);
-    drawHangingLamp(ctx, x, y - 58);
+    // Warm hanging lantern glows
+    drawWarmGlow(ctx, x - 92, y - 74, 24, 0.36);
+    drawWarmGlow(ctx, x + 92, y - 74, 24, 0.36);
+    // Subtle shimmering acoustic sound rings over Bronze Gong Ageng when audio is active
+    if (soundEnabled) {
+      const wave = (game.time * 1.4) % 1;
+      ctx.strokeStyle = `rgba(255, 224, 118, ${((1 - wave) * 0.55).toFixed(2)})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x - 56, y - 48, 8 + wave * 24, 0, Math.PI * 2);
+      ctx.stroke();
+    }
   }
 
   function drawBeringinKembar(ctx, lm) {
     const { x, y } = lm;
-    // Iconic Alun-Alun Twin Sacred Javanese Banyan Trees with carved square planter curbs!
-    [-50, 50].forEach((ox, idx) => {
+    // Iconic Alun-Alun Twin Sacred Javanese Keraton Beringin Trees with soft canopy shadows!
+    [-58, 58].forEach((ox, idx) => {
       const bx = x + ox;
-      const sway = Math.round(Math.sin(game.time * 1.6 + idx) * 2);
-      drawShadow(ctx, bx - 44, y - 6, 88, 28);
-      // Square white-stone Javanese Keraton tree planter (pagar beringin)
-      ctx.fillStyle = '#d9d0c1';
-      ctx.fillRect(bx - 36, y - 14, 72, 24);
-      ctx.fillStyle = '#9e9588';
-      ctx.fillRect(bx - 36, y + 6, 72, 6);
-      ctx.fillStyle = '#527d3b';
-      ctx.fillRect(bx - 30, y - 10, 60, 14);
-      // Thick gnarled Banyan trunk & aerial hanging roots
-      ctx.fillStyle = '#4a2b18';
-      ctx.fillRect(bx - 12, y - 58, 24, 54);
-      ctx.fillStyle = '#6e4326';
-      ctx.fillRect(bx - 8, y - 56, 10, 50);
-      // Layered lush tropical Banyan pixel canopy
-      const puffs = [
-        [bx - 42 + sway, y - 92, 42, 34],
-        [bx + 2 + sway, y - 90, 42, 34],
-        [bx - 24 + sway, y - 114, 50, 36]
-      ];
-      puffs.forEach(([px, py, pw, ph]) => {
-        ctx.fillStyle = '#1e5229';
-        ctx.fillRect(px, py + 5, pw, ph);
+      const sway = Math.sin(game.time * 1.45 + idx * 1.9) * 1.4;
+      drawSoftShadow(ctx, bx, y + 12, 68, 28, 0.42);
+      if (!drawSpriteAnchored(ctx, 'beringin', bx, y + 16, 134, sway)) {
         ctx.fillStyle = '#2f7a3c';
-        ctx.fillRect(px + 3, py + 2, pw - 6, ph - 5);
-        ctx.fillStyle = '#56a854';
-        ctx.fillRect(px + 6, py, pw - 12, Math.max(8, ph - 14));
-      });
-      // Swaying aerial banyan roots!
-      ctx.fillStyle = '#6e4c2e';
-      ctx.fillRect(bx - 28 + sway, y - 62, 3, 28);
-      ctx.fillRect(bx + 24 + sway, y - 60, 3, 26);
+        ctx.fillRect(bx - 36, y - 92, 72, 72);
+      }
     });
   }
 
   function drawSanggarWayang(ctx, lm) {
-    drawJogloHouse(ctx, lm, 'WAYANG');
     const { x, y } = lm;
-    // Golden Wayang Kulit Gunungan banner & Sogan Batik Parang drying rack beside workshop!
-    ctx.fillStyle = '#472514';
-    ctx.fillRect(x - 108, y - 34, 24, 38);
-    ctx.fillStyle = '#f0c24b';
-    ctx.beginPath();
-    ctx.moveTo(x - 96, y - 32);
-    ctx.lineTo(x - 86, y - 4);
-    ctx.lineTo(x - 106, y - 4);
-    ctx.closePath();
-    ctx.fill();
-    // Drying Batik rack on right
-    ctx.fillStyle = '#5e2c14';
-    ctx.fillRect(x + 88, y - 30, 32, 4);
-    ctx.fillRect(x + 90, y - 30, 3, 34);
-    ctx.fillRect(x + 115, y - 30, 3, 34);
-    ctx.fillStyle = '#8c491f';
-    ctx.fillRect(x + 94, y - 26, 20, 22);
-    ctx.fillStyle = '#f0c24b';
-    ctx.fillRect(x + 97, y - 22, 4, 4);
-    ctx.fillRect(x + 106, y - 15, 4, 4);
+    drawSoftShadow(ctx, x, y + 12, 136, 38, 0.4);
+    if (!drawSpriteAnchored(ctx, 'wayang', x, y + 18, 252)) {
+      ctx.fillStyle = '#7d3e1e';
+      ctx.fillRect(x - 92, y - 82, 184, 86);
+    }
+    drawWarmGlow(ctx, x - 86, y - 68, 24, 0.36);
+    drawWarmGlow(ctx, x + 86, y - 68, 24, 0.36);
+    drawWarmGlow(ctx, x - 34, y - 66, 22, 0.32);
+    drawWarmGlow(ctx, x + 34, y - 66, 22, 0.32);
   }
 
   function drawAngkringanKado(ctx, lm) {
     const { x, y } = lm;
-    drawShadow(ctx, x - 92, y - 6, 186, 44);
-    // Warm wooden Javanese Angkringan & Bale Kado Pavilion
-    ctx.fillStyle = '#c4a982';
-    ctx.fillRect(x - 86, y - 46, 172, 54);
-    // Traditional wooden Angkringan pushcart with hanging oil lamp & tea kettles (ceret)
-    ctx.fillStyle = '#6e3819';
-    ctx.fillRect(x - 74, y - 38, 72, 36);
-    ctx.fillStyle = '#a35b2a';
-    ctx.fillRect(x - 70, y - 34, 64, 12);
-    // Glowing brass ceret kettles & warm lampu teplok
-    ctx.fillStyle = '#e8b642';
-    ctx.fillRect(x - 62, y - 44, 10, 10);
-    ctx.fillRect(x - 46, y - 44, 10, 10);
-    drawHangingLamp(ctx, x - 20, y - 48);
-    // Golden Wedding Gift Treasure Chest on right side!
-    ctx.fillStyle = '#47200d';
-    ctx.fillRect(x + 22, y - 30, 42, 28);
-    ctx.fillStyle = '#b82a20';
-    ctx.fillRect(x + 25, y - 27, 36, 22);
-    ctx.fillStyle = '#f0c24b';
-    ctx.fillRect(x + 25, y - 19, 36, 4);
-    ctx.fillRect(x + 40, y - 21, 6, 8);
-    // Bamboo striped awning roof
-    drawJogloRoof(ctx, x, y - 54, 192, 34, 1);
+    drawSoftShadow(ctx, x, y + 12, 136, 36, 0.38);
+    if (!drawSpriteAnchored(ctx, 'angkringan', x, y + 18, 254)) {
+      ctx.fillStyle = '#c4a982';
+      ctx.fillRect(x - 90, y - 60, 180, 68);
+    }
+    // Warm cozy lampu teplok glow & gentle rising steam from brass ceret kettles!
+    drawWarmGlow(ctx, x - 72, y - 54, 28, 0.45);
+    drawWarmGlow(ctx, x + 44, y - 34, 30, 0.3);
+    for (let i = 0; i < 3; i += 1) {
+      const phase = (game.time * 0.9 + i * 0.33) % 1;
+      const sx = x - 54 + i * 13 + Math.sin(game.time * 3 + i) * 3;
+      const sy = y - 48 - phase * 18;
+      ctx.fillStyle = `rgba(255, 250, 236, ${((1 - phase) * 0.45).toFixed(2)})`;
+      ctx.fillRect(Math.round(sx), Math.round(sy), 3, 3);
+    }
   }
 
   function drawPendopoAgung(ctx, lm) {
     const { x, y } = lm;
-    drawShadow(ctx, x - 160, y - 8, 326, 70);
-    // Grand Elevated Marble & Batik Stone Dais (316px wide!)
-    ctx.fillStyle = '#9c9284';
-    ctx.fillRect(x - 156, y - 20, 312, 72);
-    ctx.fillStyle = '#e8dec8';
-    ctx.fillRect(x - 150, y - 16, 300, 62);
-    // Crimson Royal Batik Aisle Carpet leading to Pelaminan throne
-    ctx.fillStyle = '#a8221b';
-    ctx.fillRect(x - 36, y - 14, 72, 66);
-    ctx.fillStyle = '#f0c24b';
-    ctx.fillRect(x - 38, y - 14, 3, 66);
-    ctx.fillRect(x + 35, y - 14, 3, 66);
-    // Carved Teak Gebyok Pelaminan Backdrop + Golden Wayang Gunungan Centerpiece!
-    ctx.fillStyle = '#4a210d';
-    ctx.fillRect(x - 122, y - 84, 244, 72);
-    ctx.fillStyle = '#6e3418';
-    ctx.fillRect(x - 116, y - 78, 232, 62);
-    // Monumental Golden Wayang Gunungan!
-    ctx.fillStyle = '#f0c24b';
-    ctx.beginPath();
-    ctx.moveTo(x, y - 76);
-    ctx.lineTo(x + 30, y - 20);
-    ctx.lineTo(x - 30, y - 20);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#a86919';
-    ctx.beginPath();
-    ctx.moveTo(x, y - 66);
-    ctx.lineTo(x + 18, y - 24);
-    ctx.lineTo(x - 18, y - 24);
-    ctx.closePath();
-    ctx.fill();
-    // Carved Teak Soko Guru Royal Pillars + Kembar Mayang + Janur Kuning!
-    [-142, -84, 84, 142].forEach((ox) => {
-      ctx.fillStyle = '#4a210d';
-      ctx.fillRect(x + ox - 5, y - 94, 10, 128);
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(x + ox - 6, y + 28, 12, 6);
-    });
-    drawJanurArch(ctx, x - 114, y + 40, 1);
-    drawJanurArch(ctx, x + 114, y + 40, -1);
-    // Towering 2-Tier Royal Joglo Terracotta Roof!
-    drawJogloRoof(ctx, x, y - 88, 336, 60, 2);
-    drawHangingLamp(ctx, x - 108, y - 80);
-    drawHangingLamp(ctx, x, y - 80);
-    drawHangingLamp(ctx, x + 108, y - 80);
+    drawSoftShadow(ctx, x, y + 26, 206, 56, 0.42);
+    if (!drawSpriteAnchored(ctx, 'pendopo', x, y + 48, 376)) {
+      ctx.fillStyle = '#e8dec8';
+      ctx.fillRect(x - 150, y - 80, 300, 120);
+    }
+    // 4 Warm Royal Pendopo Hanging Lantern Halos + Golden Pelaminan Glow
+    drawWarmGlow(ctx, x - 122, y - 104, 34, 0.42);
+    drawWarmGlow(ctx, x + 122, y - 104, 34, 0.42);
+    drawWarmGlow(ctx, x - 72, y - 100, 28, 0.35);
+    drawWarmGlow(ctx, x + 72, y - 100, 28, 0.35);
+    drawWarmGlow(ctx, x, y - 108, 44, 0.36);
   }
 
   function drawTreeProp(ctx, tr) {
     const { x, y, kind } = tr;
-    const sway = Math.round(Math.sin(game.time * 1.7 + x * 0.02) * 1.5);
-    drawShadow(ctx, x - 24, y - 4, 48, 16);
-    if (kind === 'palm') {
-      ctx.fillStyle = '#5e3b24';
-      ctx.fillRect(x - 4, y - 58, 8, 58);
-      ctx.fillStyle = '#2d7a3c';
-      ctx.fillRect(x - 28 + sway, y - 68, 56, 10);
-      ctx.fillRect(x - 20 + sway, y - 76, 40, 10);
-      ctx.fillStyle = '#56ab54';
-      ctx.fillRect(x - 22 + sway, y - 72, 44, 6);
-    } else if (kind === 'frangipani') {
-      // Kamboja Jawa with white-yellow blossoms
-      ctx.fillStyle = '#5c3c28';
-      ctx.fillRect(x - 5, y - 38, 10, 38);
-      ctx.fillStyle = '#2c7038';
-      ctx.fillRect(x - 24 + sway, y - 62, 48, 30);
-      ctx.fillStyle = '#4e9c4e';
-      ctx.fillRect(x - 18 + sway, y - 66, 36, 22);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(x - 14 + sway, y - 58, 5, 5);
-      ctx.fillRect(x + 8 + sway, y - 54, 5, 5);
-      ctx.fillRect(x - 2 + sway, y - 48, 5, 5);
-      ctx.fillStyle = '#ffe052';
-      ctx.fillRect(x - 13 + sway, y - 57, 2, 2);
-      ctx.fillRect(x + 9 + sway, y - 53, 2, 2);
+    const sway = Math.sin(game.time * 1.55 + x * 0.02 + y * 0.01) * 1.3;
+    if (kind === 'banyan_small') {
+      drawSoftShadow(ctx, x, y + 6, 54, 22, 0.38);
+      if (!drawSpriteAnchored(ctx, 'beringin', x, y + 10, 114, sway)) {
+        ctx.fillStyle = '#235e2e';
+        ctx.fillRect(x - 28, y - 78, 56, 44);
+      }
+    } else if (kind === 'palm') {
+      drawSoftShadow(ctx, x, y + 5, 48, 18, 0.35);
+      if (!drawSpriteAnchored(ctx, 'kamboja', x, y + 8, 118, sway)) {
+        ctx.fillStyle = '#2d7a3c';
+        ctx.fillRect(x - 24, y - 70, 48, 36);
+      }
     } else {
-      ctx.fillStyle = '#4a2b18';
-      ctx.fillRect(x - 8, y - 48, 16, 48);
-      ctx.fillStyle = '#235e2e';
-      ctx.fillRect(x - 32 + sway, y - 82, 64, 40);
-      ctx.fillStyle = '#459449';
-      ctx.fillRect(x - 24 + sway, y - 86, 48, 28);
+      drawSoftShadow(ctx, x, y + 5, 44, 17, 0.34);
+      if (!drawSpriteAnchored(ctx, 'kamboja', x, y + 8, 102, sway)) {
+        ctx.fillStyle = '#2c7038';
+        ctx.fillRect(x - 22, y - 62, 44, 32);
+      }
     }
   }
 
+  // Carved Javanese Stone Garden Lantern Post (Lampu Taman Keraton)
+  function drawGardenLantern(ctx, x, y) {
+    drawSoftShadow(ctx, x, y + 2, 16, 7, 0.32);
+    // Stepped andesite stone plinth & column
+    ctx.fillStyle = '#3d3730';
+    ctx.fillRect(x - 8, y - 6, 16, 7);
+    ctx.fillStyle = '#9e9588';
+    ctx.fillRect(x - 7, y - 5, 14, 5);
+    ctx.fillStyle = '#5c544b';
+    ctx.fillRect(x - 4, y - 24, 8, 19);
+    ctx.fillStyle = '#b5aca0';
+    ctx.fillRect(x - 3, y - 23, 4, 17);
+    // Warm glowing lantern housing + miniature Joglo stone cap
+    ctx.fillStyle = '#3d2112';
+    ctx.fillRect(x - 7, y - 35, 14, 12);
+    ctx.fillStyle = '#ffdf78';
+    ctx.fillRect(x - 5, y - 33, 10, 8);
+    ctx.fillStyle = '#fff9d6';
+    ctx.fillRect(x - 3, y - 31, 6, 4);
+    // Carved stone pagoda cap
+    ctx.fillStyle = '#4f463e';
+    ctx.fillRect(x - 9, y - 39, 18, 4);
+    ctx.fillStyle = '#a89f92';
+    ctx.fillRect(x - 7, y - 42, 14, 3);
+    ctx.fillStyle = '#e8b642';
+    ctx.fillRect(x - 2, y - 45, 4, 3);
+    drawWarmGlow(ctx, x, y - 29, 32, 0.42);
+  }
+
   // =========================================================
-  // 4-DIRECTION 16-BIT JAVANESE ROYAL CHARACTER & NPC SPRITES
+  // 4-DIRECTION 16-BIT JAVANESE ROYAL CHIBI CHARACTER & NPC SPRITES
   // =========================================================
+  function drawChibiHead(ctx, skin, skinShade, topCol, trimCol, facing, isBride, isBlinking, isMoving, walkCycle) {
+    // Rounded chibi pixel silhouette (no harsh square corners!)
+    ctx.fillStyle = '#241108';
+    ctx.fillRect(-10, -47, 20, 17);
+    ctx.fillRect(-11, -45, 22, 13);
+    ctx.fillRect(-8, -49, 16, 20);
+
+    // Base face fill with warm chin/cheek shading
+    ctx.fillStyle = skin;
+    ctx.fillRect(-9, -44, 18, 13);
+    ctx.fillRect(-7, -45, 14, 15);
+    ctx.fillStyle = skinShade;
+    ctx.fillRect(-8, -32, 16, 2);
+    ctx.fillRect(-6, -30, 12, 1);
+
+    if (!isBride) {
+      // Sculpted Javanese Sogan Batik Blangkon dome!
+      ctx.fillStyle = topCol;
+      ctx.fillRect(-10, -48, 20, 7);
+      ctx.fillRect(-8, -50, 16, 3);
+      ctx.fillStyle = '#8f4d24';
+      ctx.fillRect(-7, -49, 14, 3);
+      ctx.fillStyle = trimCol;
+      ctx.fillRect(-9, -44, 18, 2);
+      ctx.fillRect(-7, -47, 14, 1);
+
+      if (facing === 'up') {
+        // Dark hair back + iconic Yogyakarta Blangkon Mondolan knot!
+        ctx.fillStyle = '#261814';
+        ctx.fillRect(-9, -42, 18, 12);
+        ctx.fillStyle = topCol;
+        ctx.fillRect(-6, -45, 12, 8);
+        ctx.fillStyle = trimCol;
+        ctx.fillRect(-4, -43, 8, 2);
+        return;
+      }
+    } else {
+      // Glossy Royal Javanese Konde + Paes Ageng + 5 Golden Cunduk Mentul!
+      ctx.fillStyle = '#1f1210';
+      ctx.fillRect(-11, -46, 22, 14);
+      ctx.fillRect(-9, -49, 18, 6);
+      ctx.fillStyle = '#3b2420';
+      ctx.fillRect(-7, -48, 10, 2); // glossy hair highlight
+      // 5 Shimmering Golden Cunduk Mentul crown pins
+      [-8, -4, 0, 4, 8].forEach((ox, i) => {
+        const pinJiggle = isMoving ? Math.round(Math.sin(walkCycle + i) * 0.9) : 0;
+        const py = -55 + Math.abs(i - 2) + pinJiggle;
+        ctx.fillStyle = '#a86919';
+        ctx.fillRect(ox - 1, py + 3, 2, 4);
+        ctx.fillStyle = '#f5ca4c';
+        ctx.fillRect(ox - 1, py, 3, 4);
+        ctx.fillStyle = '#fff5bd';
+        ctx.fillRect(ox, py, 1, 2);
+      });
+      if (facing === 'up') {
+        // Konde bun + white jasmine garland wrap
+        ctx.fillStyle = '#1f1210';
+        ctx.fillRect(-9, -43, 18, 13);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-8, -44, 16, 4);
+        ctx.fillRect(5, -42, 4, 16);
+        ctx.fillStyle = '#f2c54c';
+        ctx.fillRect(-6, -43, 2, 2); ctx.fillRect(4, -43, 2, 2);
+        return;
+      }
+      // Face + Paes Ageng forehead curve + cascading white Ronce Melati!
+      ctx.fillStyle = skin;
+      ctx.fillRect(-8, -42, 16, 12);
+      ctx.fillRect(-6, -43, 12, 14);
+      ctx.fillStyle = '#1f1210';
+      ctx.fillRect(-8, -44, 16, 4);
+      ctx.fillRect(-2, -41, 4, 2); // Paes Ageng center curve!
+      ctx.fillStyle = '#f2c54c';
+      ctx.fillRect(-1, -41, 2, 1);
+      // Cascading white Ronce Melati garland!
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-11, -41, 4, 19);
+      ctx.fillStyle = '#e8f5df';
+      ctx.fillRect(-10, -37, 2, 2); ctx.fillRect(-10, -31, 2, 2); ctx.fillRect(-10, -25, 2, 2);
+    }
+
+    // Expressive 16-bit Guardian Tales / Stardew eyes + periodic blink + rosy cheeks
+    if (facing === 'down') {
+      if (isBlinking) {
+        ctx.fillStyle = '#24140e';
+        ctx.fillRect(-6, -36, 4, 1); ctx.fillRect(2, -36, 4, 1);
+      } else {
+        ctx.fillStyle = '#1d100b';
+        ctx.fillRect(-6, -38, 3, 5); ctx.fillRect(3, -38, 3, 5);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-6, -38, 1, 2); ctx.fillRect(3, -38, 1, 2);
+        ctx.fillStyle = '#6e4532';
+        ctx.fillRect(-5, -34, 2, 1); ctx.fillRect(3, -34, 2, 1);
+      }
+      ctx.fillStyle = 'rgba(245, 138, 154, 0.78)';
+      ctx.fillRect(-8, -33, 3, 2); ctx.fillRect(5, -33, 3, 2);
+    } else {
+      if (isBlinking) {
+        ctx.fillStyle = '#24140e';
+        ctx.fillRect(2, -36, 4, 1);
+      } else {
+        ctx.fillStyle = '#1d100b';
+        ctx.fillRect(3, -38, 3, 5);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(3, -38, 1, 2);
+      }
+      ctx.fillStyle = 'rgba(245, 138, 154, 0.78)';
+      ctx.fillRect(0, -33, 3, 2);
+    }
+  }
+
   function drawJavaneseCharacter(ctx, x, y, isBride, facing, walkCycle, isMoving = false, waveHand = false) {
     ctx.save();
     ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(1.12, 1.12);
 
     const swing = isMoving ? Math.sin(walkCycle) : 0;
-    const stride = swing * 5.2;
-    const stepLiftL = isMoving ? Math.max(0, -swing) * 3.4 : 0;
-    const stepLiftR = isMoving ? Math.max(0, swing) * 3.4 : 0;
+    const stride = swing * 5.4;
+    const stepLiftL = isMoving ? Math.max(0, -swing) * 3.5 : 0;
+    const stepLiftR = isMoving ? Math.max(0, swing) * 3.5 : 0;
     const bob = isMoving ? Math.abs(swing) * 2.8 : Math.sin(game.time * 3.2) * 0.7;
-    const skin = isBride ? '#f5c79e' : '#f2be91';
-    const sleeveDark = '#1a1110';
-    const sleeveFill = '#2c2328';
+    const skin = isBride ? '#f7cca6' : '#f2be91';
+    const skinShade = isBride ? '#dfa67d' : '#d69b6c';
+    const sleeveDark = '#181010';
+    const sleeveFill = '#2d232b';
+    const sleeveHi = '#453742';
     const isSide = facing === 'left' || facing === 'right';
+    const isBlinking = ((game.time + (isBride ? 1.7 : 0)) % 4.6) > 4.46;
 
-    // Dynamic ground drop shadow (slightly shrinks on bounce peak)
+    // Soft elliptical ground contact shadow
     const shScale = isMoving ? 1 - Math.abs(swing) * 0.12 : 1;
-    ctx.fillStyle = 'rgba(28, 14, 6, 0.34)';
-    ctx.fillRect(Math.round(-12 * shScale), -3, Math.round(24 * shScale), 6);
+    drawSoftShadow(ctx, 0, 1, 14 * shScale, 6 * shScale, 0.38);
 
     ctx.translate(0, -Math.round(bob));
     if (facing === 'left') ctx.scale(-1, 1);
 
-    // Helper for drawing a crisp pixel arm (sleeve + gold cuff + visible skin hand)
+    // Helper for crisp shaded pixel arm (sleeve + shoulder highlight + gold cuff + rounded hand)
     const drawArm = (ax, ay, w, h, raised = false) => {
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(Math.round(ax - 1), Math.round(ay - 1), w + 2, h + 4);
+      const rx = Math.round(ax);
+      const ry = Math.round(ay);
+      ctx.fillStyle = '#241108';
+      ctx.fillRect(rx - 1, ry - 1, w + 2, h + 4);
       ctx.fillStyle = sleeveFill;
-      ctx.fillRect(Math.round(ax), Math.round(ay), w, h - 2);
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(Math.round(ax), Math.round(ay + (raised ? 2 : h - 4)), w, 2);
-      // Visible skin-tone hand!
+      ctx.fillRect(rx, ry, w, h - 2);
+      ctx.fillStyle = sleeveHi;
+      ctx.fillRect(rx, ry, Math.max(1, w - 2), 3);
+      ctx.fillStyle = '#f2c54c';
+      ctx.fillRect(rx, ry + (raised ? 2 : h - 4), w, 2);
       ctx.fillStyle = skin;
-      if (raised) {
-        ctx.fillRect(Math.round(ax), Math.round(ay - 3), w, 4);
-      } else {
-        ctx.fillRect(Math.round(ax), Math.round(ay + h - 2), w, 4);
-      }
+      ctx.fillRect(rx, ry + (raised ? -3 : h - 2), w, 4);
+      ctx.fillStyle = skinShade;
+      ctx.fillRect(rx, ry + (raised ? 0 : h + 1), w, 1);
     };
 
     if (isSide) {
-      // --- SIDEWAYS 4-WAY WALK (Stardew / Guardian Tales style!) ---
-      // 1. Back arm swinging opposite to front leg
-      const backArmX = Math.round(-4 - stride * 0.95);
-      const backArmY = Math.round(-25 + Math.abs(swing) * 1.2);
-      drawArm(backArmX, backArmY, 5, 11, false);
+      // Back arm swinging opposite to front leg
+      drawArm(-4 - stride * 0.95, -25 + Math.abs(swing) * 1.2, 5, 11, false);
 
-      // 2. Alternating Striding Legs & Selop Shoes (clearly visible!)
-      const backLegX = Math.round(-3 - stride * 1.05);
-      const frontLegX = Math.round(-3 + stride * 1.05);
-      // Back leg
-      ctx.fillStyle = '#261209';
+      // Alternating striding legs & Javanese selop shoes
+      const backLegX = Math.round(-3 - stride * 1.08);
+      const frontLegX = Math.round(-3 + stride * 1.08);
+      ctx.fillStyle = '#241108';
       ctx.fillRect(backLegX - 1, Math.round(-9 - stepLiftL * 0.6), 7, 9);
-      ctx.fillStyle = '#6e3a18';
+      ctx.fillStyle = '#6b3818';
       ctx.fillRect(backLegX, Math.round(-8 - stepLiftL * 0.6), 5, 5);
       ctx.fillStyle = '#140c0a';
       ctx.fillRect(backLegX, Math.round(-4 - stepLiftL), 6, 4);
-      // Front leg
-      ctx.fillStyle = '#261209';
+
+      ctx.fillStyle = '#241108';
       ctx.fillRect(frontLegX - 1, Math.round(-9 - stepLiftR * 0.6), 7, 9);
-      ctx.fillStyle = '#8c4c22';
+      ctx.fillStyle = '#915024';
       ctx.fillRect(frontLegX, Math.round(-8 - stepLiftR * 0.6), 5, 5);
       ctx.fillStyle = '#1f1412';
       ctx.fillRect(frontLegX, Math.round(-4 - stepLiftR), 6, 4);
-      ctx.fillStyle = '#f0c24b';
+      ctx.fillStyle = '#f2c54c';
       ctx.fillRect(frontLegX + 4, Math.round(-3 - stepLiftR), 2, 2);
 
-      // 3. Sogan Batik Jarik Skirt/Wrap swaying slightly with stride
-      const hemSway = Math.round(swing * 1.2);
-      ctx.fillStyle = '#261209';
+      // Sogan Batik Jarik wrap with warm fold highlight
+      const hemSway = Math.round(swing * 1.3);
+      ctx.fillStyle = '#241108';
       ctx.fillRect(-8 + hemSway, -15, 16, 11);
       ctx.fillStyle = '#8c4c22';
       ctx.fillRect(-7 + hemSway, -14, 14, 9);
-      ctx.fillStyle = '#e8b642';
+      ctx.fillStyle = '#b06932';
+      ctx.fillRect(-4 + hemSway, -14, 4, 9);
+      ctx.fillStyle = '#f0c24b';
       ctx.fillRect(-4 + hemSway, -11, 3, 2);
       ctx.fillRect(2 + hemSway, -8, 3, 2);
 
-      // 4. Torso (Beskap / Kebaya)
+      // Shaded Beskap / Kebaya torso
       ctx.fillStyle = sleeveDark;
       ctx.fillRect(-8, -28, 16, 15);
       ctx.fillStyle = sleeveFill;
       ctx.fillRect(-7, -27, 14, 13);
-      ctx.fillStyle = '#f0c24b';
+      ctx.fillStyle = sleeveHi;
+      ctx.fillRect(-5, -27, 8, 3);
+      ctx.fillStyle = '#f2c54c';
       ctx.fillRect(-7, -16, 14, 2);
       if (!isBride) {
-        // White Ronce Melati chest accent + Keris hilt peeking on back!
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(3, -26, 3, 9);
         ctx.fillStyle = '#c47b27';
         ctx.fillRect(-11, -22, 4, 4);
-        ctx.fillStyle = '#f0c24b';
+        ctx.fillStyle = '#f2c54c';
         ctx.fillRect(-12, -25, 4, 4);
       } else {
-        ctx.fillStyle = '#f0c24b';
+        ctx.fillStyle = '#f2c54c';
         ctx.fillRect(3, -25, 3, 9);
       }
 
-      // 5. Front arm swinging forward with visible hand!
-      const frontArmX = Math.round(-2 + stride * 1.05);
-      const frontArmY = Math.round(-25 - Math.abs(swing) * 1.2);
-      drawArm(frontArmX, frontArmY, 5, 11, false);
+      // Front arm swinging forward with visible hand
+      drawArm(-2 + stride * 1.08, -25 - Math.abs(swing) * 1.2, 5, 11, false);
     } else {
-      // --- FRONT ('down') & BACK ('up') 4-WAY WALK ---
-      // 1. Alternating Left & Right Striding Feet (visible below jarik!)
+      // Alternating Left & Right Striding Selop Feet
       const leftFootY = Math.round(-4 - stepLiftL + (isMoving ? Math.max(0, swing) * 1.5 : 0));
       const rightFootY = Math.round(-4 - stepLiftR + (isMoving ? Math.max(0, -swing) * 1.5 : 0));
-      ctx.fillStyle = '#261209';
+      ctx.fillStyle = '#241108';
       ctx.fillRect(-8, leftFootY - 1, 7, 6);
       ctx.fillRect(1, rightFootY - 1, 7, 6);
       ctx.fillStyle = '#1f1412';
       ctx.fillRect(-7, leftFootY, 5, 4);
       ctx.fillRect(2, rightFootY, 5, 4);
-      ctx.fillStyle = '#f0c24b';
+      ctx.fillStyle = '#f2c54c';
       ctx.fillRect(-5, leftFootY + 1, 2, 1);
       ctx.fillRect(3, rightFootY + 1, 2, 1);
 
-      // 2. Sogan Batik Jarik
-      ctx.fillStyle = '#261209';
+      // Sogan Batik Jarik with sunlit center pleat
+      ctx.fillStyle = '#241108';
       ctx.fillRect(isBride ? -9 : -8, -15, isBride ? 18 : 16, 12);
       ctx.fillStyle = '#8c4c22';
       ctx.fillRect(isBride ? -8 : -7, -14, isBride ? 16 : 14, 10);
-      ctx.fillStyle = '#e8b642';
+      ctx.fillStyle = '#b06932';
+      ctx.fillRect(-2, -14, 4, 10);
+      ctx.fillStyle = '#f0c24b';
       ctx.fillRect(-5, -11, 3, 2);
       ctx.fillRect(2, -8, 3, 2);
 
-      // 3. Left & Right Articulated Arms + Visible Hands swinging opposite to feet!
-      const leftArmY = Math.round(-26 + swing * 3.4);
-      const rightArmY = Math.round(-26 - swing * 3.4);
-      drawArm(-13, leftArmY, 4, 11, false);
+      // Left & Right Articulated Arms + Visible Hands swinging opposite to feet
+      drawArm(-13, -26 + swing * 3.5, 4, 11, false);
       if (waveHand) {
-        const waveY = Math.round(-33 + Math.sin(game.time * 9) * 2.5);
-        drawArm(9, waveY, 4, 11, true);
+        drawArm(9, -33 + Math.sin(game.time * 9) * 2.6, 4, 11, true);
       } else {
-        drawArm(9, rightArmY, 4, 11, false);
+        drawArm(9, -26 - swing * 3.5, 4, 11, false);
       }
 
-      // 4. Black Velvet & Gold Torso (Beskap / Kebaya)
+      // Shaded Royal Beskap / Kebaya torso
       ctx.fillStyle = sleeveDark;
       ctx.fillRect(-9, -28, 18, 15);
       ctx.fillStyle = sleeveFill;
       ctx.fillRect(-8, -27, 16, 13);
-      ctx.fillStyle = '#f0c24b';
+      ctx.fillStyle = sleeveHi;
+      ctx.fillRect(-7, -27, 14, 3);
+      ctx.fillStyle = '#f2c54c';
       ctx.fillRect(-8, -16, 16, 2);
 
       if (!isBride) {
         if (facing === 'up') {
-          // Authentic Javanese KERIS tucked diagonally on his back!
+          // Authentic Javanese Keris tucked diagonally across his back!
           ctx.fillStyle = '#c47b27';
           ctx.fillRect(-9, -24, 18, 4);
-          ctx.fillStyle = '#f0c24b';
+          ctx.fillStyle = '#f2c54c';
           ctx.fillRect(5, -27, 6, 6);
         } else {
-          // White Jasmine Ronce Melati Garland + Gold Buttons!
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(-4, -26, 2, 9);
           ctx.fillRect(2, -26, 2, 9);
           ctx.fillRect(-2, -18, 4, 3);
-          ctx.fillStyle = '#f0c24b';
+          ctx.fillStyle = '#f2c54c';
           ctx.fillRect(0, -24, 1, 6);
         }
       } else {
-        ctx.fillStyle = '#f0c24b';
+        ctx.fillStyle = '#f2c54c';
         ctx.fillRect(-2, -25, 4, 9);
+        ctx.fillStyle = '#fff3b5';
+        ctx.fillRect(-1, -24, 2, 3);
       }
     }
 
-    // --- CHIBI HEAD (Groom Blangkon / Bride Paes Ageng + Cunduk Mentul) ---
-    const headSway = isMoving ? Math.round(swing * 0.6) : 0;
-    ctx.translate(headSway, 0);
-
-    if (!isBride) {
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(-10, -46, 20, 19);
-      ctx.fillStyle = skin;
-      ctx.fillRect(-8, -43, 16, 15);
-      // Blangkon dome + batik pattern + Mondolan knot on back
-      ctx.fillStyle = '#753d1c';
-      ctx.fillRect(-10, -48, 20, 8);
-      ctx.fillStyle = '#e8b642';
-      ctx.fillRect(-8, -46, 16, 2);
-      ctx.fillRect(-6, -43, 12, 1);
-      if (facing === 'up') {
-        ctx.fillStyle = '#261814';
-        ctx.fillRect(-8, -41, 16, 12);
-        ctx.fillStyle = '#753d1c';
-        ctx.fillRect(-5, -43, 10, 7);
-      } else if (facing === 'down') {
-        ctx.fillStyle = '#24140e';
-        ctx.fillRect(-5, -37, 3, 4); ctx.fillRect(2, -37, 3, 4);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-5, -37, 1, 2); ctx.fillRect(2, -37, 1, 2);
-        ctx.fillStyle = '#f595a3';
-        ctx.fillRect(-7, -33, 3, 2); ctx.fillRect(4, -33, 3, 2);
-      } else {
-        ctx.fillStyle = '#24140e';
-        ctx.fillRect(2, -37, 3, 4);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(2, -37, 1, 2);
-        ctx.fillStyle = '#f595a3';
-        ctx.fillRect(-1, -33, 3, 2);
-      }
-    } else {
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(-11, -47, 22, 20);
-      ctx.fillStyle = '#241614';
-      ctx.fillRect(-10, -46, 20, 16);
-      // 5 Golden Cunduk Mentul crown pins (gently shimmering when walking!)
-      ctx.fillStyle = '#f0c24b';
-      [-8, -4, 0, 4, 8].forEach((ox, i) => {
-        const pinJiggle = isMoving ? Math.round(Math.sin(walkCycle + i) * 0.8) : 0;
-        ctx.fillRect(ox - 1, -53 + Math.abs(i - 2) + pinJiggle, 3, 5);
-      });
-      if (facing === 'up') {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-8, -44, 16, 4);
-        ctx.fillRect(5, -41, 4, 14);
-      } else {
-        ctx.fillStyle = skin;
-        ctx.fillRect(-8, -43, 16, 15);
-        ctx.fillStyle = '#241614';
-        ctx.fillRect(-8, -44, 16, 4);
-        // Cascading white Ronce Melati garland!
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-10, -42, 4, 18);
-        if (facing === 'down') {
-          ctx.fillStyle = '#24140e';
-          ctx.fillRect(-5, -37, 3, 4); ctx.fillRect(2, -37, 3, 4);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(-5, -37, 1, 2); ctx.fillRect(2, -37, 1, 2);
-          ctx.fillStyle = '#f595a3';
-          ctx.fillRect(-7, -33, 3, 2); ctx.fillRect(4, -33, 3, 2);
-        } else {
-          ctx.fillStyle = '#24140e';
-          ctx.fillRect(2, -37, 3, 4);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(2, -37, 1, 2);
-          ctx.fillStyle = '#f595a3';
-          ctx.fillRect(-1, -33, 3, 2);
-        }
-      }
-    }
+    // Rounded Shaded Chibi Head
+    ctx.translate(isMoving ? Math.round(swing * 0.6) : 0, 0);
+    drawChibiHead(ctx, skin, skinShade, '#753d1c', '#f0c24b', facing, isBride, isBlinking, isMoving, walkCycle);
     ctx.restore();
   }
 
   function drawNpc(ctx, npc) {
     const distToPlayer = Math.hypot(game.player.x - npc.x, game.player.y - npc.y);
-    const isNear = distToPlayer < 115;
+    const isNear = distToPlayer < 120;
 
     if (npc.style === 'partner') {
       const hop = game.celebrating ? Math.abs(Math.sin(game.time * 6)) * 7 : Math.abs(Math.sin(game.time * 2.4)) * 2;
@@ -1427,138 +1388,193 @@
       return;
     }
 
+    ctx.save();
     if (npc.style === 'cat') {
-      const y = Math.round(npc.y);
       const x = Math.round(npc.x);
-      const tail = Math.round(Math.sin(game.time * 4.8) * 2.5);
+      const y = Math.round(npc.y);
+      const tail = Math.round(Math.sin(game.time * 4.8) * 2.8);
       const breathe = Math.round(Math.sin(game.time * 3.5) * 0.8);
-      // Ground shadow
-      ctx.fillStyle = 'rgba(28, 14, 6, 0.28)';
-      ctx.fillRect(x - 11, y - 2, 22, 5);
-      // Wagging tail
+      const blink = ((game.time + 0.9) % 4.2) > 4.05;
+      drawSoftShadow(ctx, x, y, 13, 5, 0.34);
+      // Wagging striped tail
       ctx.fillStyle = '#472514';
-      ctx.fillRect(x + 6, y - 14 + tail, 6, 10);
+      ctx.fillRect(x + 7, y - 16 + tail, 6, 11);
       ctx.fillStyle = '#f28c28';
-      ctx.fillRect(x + 7, y - 13 + tail, 4, 8);
-      // Body + Cute Paws
-      ctx.fillStyle = '#472514';
-      ctx.fillRect(x - 9, y - 15 + breathe, 18, 14);
+      ctx.fillRect(x + 8, y - 15 + tail, 4, 9);
+      ctx.fillStyle = '#c45b14';
+      ctx.fillRect(x + 8, y - 12 + tail, 4, 2);
+      // Shaded tabby cat body + white chest + cute paws
+      ctx.fillStyle = '#3b1e10';
+      ctx.fillRect(x - 10, y - 15 + breathe, 20, 14);
       ctx.fillStyle = '#f59836';
-      ctx.fillRect(x - 7, y - 14 + breathe, 14, 11);
-      // White paws
-      ctx.fillStyle = '#fff5e0';
-      ctx.fillRect(x - 6, y - 4, 4, 3);
-      ctx.fillRect(x + 2, y - 4, 4, 3);
-      // Cat Head + Pointed Pixel Ears!
-      ctx.fillStyle = '#472514';
-      ctx.fillRect(x - 8, y - 25 + breathe, 16, 11);
-      ctx.fillRect(x - 8, y - 28 + breathe, 5, 4);
-      ctx.fillRect(x + 3, y - 28 + breathe, 5, 4);
+      ctx.fillRect(x - 8, y - 14 + breathe, 16, 11);
+      ctx.fillStyle = '#ffbe6b';
+      ctx.fillRect(x - 4, y - 11 + breathe, 8, 6);
+      ctx.fillStyle = '#fff6e3';
+      ctx.fillRect(x - 7, y - 4, 5, 3);
+      ctx.fillRect(x + 2, y - 4, 5, 3);
+      // Rounded cat head + pointed ears with pink inner ears
+      ctx.fillStyle = '#3b1e10';
+      ctx.fillRect(x - 9, y - 26 + breathe, 18, 12);
+      ctx.fillRect(x - 9, y - 30 + breathe, 5, 5);
+      ctx.fillRect(x + 4, y - 30 + breathe, 5, 5);
       ctx.fillStyle = '#f59836';
-      ctx.fillRect(x - 7, y - 24 + breathe, 14, 9);
-      ctx.fillRect(x - 7, y - 27 + breathe, 3, 3);
-      ctx.fillRect(x + 4, y - 27 + breathe, 3, 3);
+      ctx.fillRect(x - 8, y - 25 + breathe, 16, 10);
+      ctx.fillRect(x - 8, y - 29 + breathe, 3, 4);
+      ctx.fillRect(x + 5, y - 29 + breathe, 3, 4);
+      ctx.fillStyle = '#ffa8b8';
+      ctx.fillRect(x - 7, y - 27 + breathe, 2, 2);
+      ctx.fillRect(x + 5, y - 27 + breathe, 2, 2);
+      // Tabby forehead stripes
+      ctx.fillStyle = '#c45b14';
+      ctx.fillRect(x - 2, y - 25 + breathe, 4, 2);
       // Eyes + pink nose
       ctx.fillStyle = '#24140e';
-      ctx.fillRect(x - 4, y - 20 + breathe, 2, 3);
-      ctx.fillRect(x + 2, y - 20 + breathe, 2, 3);
-      ctx.fillStyle = '#f595a3';
-      ctx.fillRect(x - 1, y - 17 + breathe, 2, 2);
+      if (blink) {
+        ctx.fillRect(x - 5, y - 20 + breathe, 3, 1);
+        ctx.fillRect(x + 2, y - 20 + breathe, 3, 1);
+      } else {
+        ctx.fillRect(x - 5, y - 21 + breathe, 3, 3);
+        ctx.fillRect(x + 2, y - 21 + breathe, 3, 3);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x - 5, y - 21 + breathe, 1, 1);
+        ctx.fillRect(x + 2, y - 21 + breathe, 1, 1);
+      }
+      ctx.fillStyle = '#ff8aa3';
+      ctx.fillRect(x - 1, y - 18 + breathe, 2, 2);
     } else {
-      const x = Math.round(npc.x);
-      const idleBreath = Math.round(Math.sin(game.time * 2.8 + npc.x * 0.05) * 1);
-      const y = Math.round(npc.y) + idleBreath;
-      const topColor = npc.style === 'lurik' ? '#6b4f3a' : (npc.style === 'kebaya' ? '#a8365b' : '#292226');
-      const cuffColor = npc.style === 'lurik' ? '#c4a47c' : '#f0c24b';
+      ctx.translate(Math.round(npc.x), Math.round(npc.y));
+      ctx.scale(1.08, 1.08);
+      const idleBreath = Math.round(Math.sin(game.time * 2.8 + npc.x * 0.05) * 0.9);
+      const topColor = npc.style === 'lurik' ? '#6e503a' : (npc.style === 'kebaya' ? '#a8365b' : '#2d232b');
+      const hiColor = npc.style === 'lurik' ? '#8c694e' : (npc.style === 'kebaya' ? '#cc4d76' : '#453742');
+      const cuffColor = npc.style === 'lurik' ? '#d4b48c' : '#f2c54c';
+      const isBlinking = ((game.time + npc.x * 0.013) % 4.9) > 4.75;
 
-      // Ground drop shadow (anchored at npc.y)
-      ctx.fillStyle = 'rgba(28, 14, 6, 0.3)';
-      ctx.fillRect(x - 11, Math.round(npc.y) - 3, 22, 6);
+      drawSoftShadow(ctx, 0, 1, 13, 5.5, 0.36);
 
-      // Visible feet / selop shoes
+      // Visible selop feet
       ctx.fillStyle = '#1f1412';
-      ctx.fillRect(x - 6, Math.round(npc.y) - 4, 5, 4);
-      ctx.fillRect(x + 1, Math.round(npc.y) - 4, 5, 4);
+      ctx.fillRect(-6, -4, 5, 4);
+      ctx.fillRect(1, -4, 5, 4);
 
-      // Left Arm (sleeve + cuff + visible skin hand!)
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(x - 13, y - 26, 6, 15);
+      ctx.translate(0, idleBreath);
+
+      // Left Arm (sleeve + cuff + skin hand + unique Javanese cultural prop!)
+      ctx.fillStyle = '#241108';
+      ctx.fillRect(-13, -26, 6, 15);
       ctx.fillStyle = topColor;
-      ctx.fillRect(x - 12, y - 25, 4, 9);
+      ctx.fillRect(-12, -25, 4, 9);
       ctx.fillStyle = cuffColor;
-      ctx.fillRect(x - 12, y - 17, 4, 2);
+      ctx.fillRect(-12, -17, 4, 2);
       ctx.fillStyle = '#f2be91';
-      ctx.fillRect(x - 12, y - 15, 4, 4);
+      ctx.fillRect(-12, -15, 4, 4);
+
+      // Cultural Prop in left hand!
+      if (npc.name === 'KI DALANG') {
+        // Miniature golden Wayang Gunungan puppet
+        ctx.fillStyle = '#5c2c14';
+        ctx.fillRect(-15, -24, 2, 14);
+        ctx.fillStyle = '#f2c54c';
+        ctx.fillRect(-18, -28, 7, 7);
+        ctx.fillStyle = '#fff2b2';
+        ctx.fillRect(-16, -27, 3, 4);
+      } else if (npc.name === 'PENABUH GAMELAN') {
+        // Wooden Gamelan Tabuh mallet
+        ctx.fillStyle = '#753d1c';
+        ctx.fillRect(-15, -23, 2, 12);
+        ctx.fillStyle = '#f2c54c';
+        ctx.fillRect(-16, -26, 4, 4);
+      } else if (npc.name === 'MBOK JAMU') {
+        // Glowing brass jamu bottle/ceret
+        ctx.fillStyle = '#e8b642';
+        ctx.fillRect(-16, -18, 5, 7);
+        ctx.fillStyle = '#fff2b2';
+        ctx.fillRect(-15, -17, 2, 3);
+      }
 
       // Right Arm — waves warmly when player approaches!
       if (isNear) {
         const waveShift = Math.round(Math.sin(game.time * 9 + npc.x) * 2.5);
-        ctx.fillStyle = '#261209';
-        ctx.fillRect(x + 7, y - 34 + waveShift, 6, 15);
+        ctx.fillStyle = '#241108';
+        ctx.fillRect(7, -34 + waveShift, 6, 15);
         ctx.fillStyle = topColor;
-        ctx.fillRect(x + 8, y - 29 + waveShift, 4, 9);
+        ctx.fillRect(8, -29 + waveShift, 4, 9);
         ctx.fillStyle = cuffColor;
-        ctx.fillRect(x + 8, y - 30 + waveShift, 4, 2);
-        // Raised waving hand!
+        ctx.fillRect(8, -30 + waveShift, 4, 2);
         ctx.fillStyle = '#f2be91';
-        ctx.fillRect(x + 8, y - 34 + waveShift, 4, 4);
+        ctx.fillRect(8, -34 + waveShift, 4, 4);
       } else {
-        ctx.fillStyle = '#261209';
-        ctx.fillRect(x + 7, y - 26, 6, 15);
+        ctx.fillStyle = '#241108';
+        ctx.fillRect(7, -26, 6, 15);
         ctx.fillStyle = topColor;
-        ctx.fillRect(x + 8, y - 25, 4, 9);
+        ctx.fillRect(8, -25, 4, 9);
         ctx.fillStyle = cuffColor;
-        ctx.fillRect(x + 8, y - 17, 4, 2);
+        ctx.fillRect(8, -17, 4, 2);
         ctx.fillStyle = '#f2be91';
-        ctx.fillRect(x + 8, y - 15, 4, 4);
+        ctx.fillRect(8, -15, 4, 4);
       }
 
       // Torso + Batik Jarik
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(x - 8, y - 28, 16, 25);
+      ctx.fillStyle = '#241108';
+      ctx.fillRect(-8, -28, 16, 25);
       ctx.fillStyle = topColor;
-      ctx.fillRect(x - 7, y - 26, 14, 14);
+      ctx.fillRect(-7, -26, 14, 14);
+      ctx.fillStyle = hiColor;
+      ctx.fillRect(-6, -26, 12, 3);
       if (npc.style === 'lurik') {
-        ctx.fillStyle = '#c4a47c';
-        ctx.fillRect(x - 5, y - 26, 2, 14);
-        ctx.fillRect(x + 1, y - 26, 2, 14);
+        ctx.fillStyle = '#d4b48c';
+        ctx.fillRect(-5, -26, 2, 14);
+        ctx.fillRect(1, -26, 2, 14);
       } else {
-        ctx.fillStyle = '#f0c24b';
-        ctx.fillRect(x - 1, y - 25, 2, 10);
+        ctx.fillStyle = '#f2c54c';
+        ctx.fillRect(-1, -25, 2, 10);
       }
       ctx.fillStyle = '#8c4c22';
-      ctx.fillRect(x - 7, y - 12, 14, 9);
+      ctx.fillRect(-7, -12, 14, 9);
       ctx.fillStyle = '#e8b642';
-      ctx.fillRect(x - 4, y - 10, 3, 2);
-      ctx.fillRect(x + 2, y - 7, 3, 2);
+      ctx.fillRect(-4, -10, 3, 2);
+      ctx.fillRect(2, -7, 3, 2);
 
-      // Head + Blangkon / Konde
-      ctx.fillStyle = '#261209';
-      ctx.fillRect(x - 9, y - 44, 18, 18);
+      // Rounded Chibi Head
+      ctx.fillStyle = '#241108';
+      ctx.fillRect(-9, -45, 18, 17);
+      ctx.fillRect(-10, -43, 20, 13);
       ctx.fillStyle = '#f2be91';
-      ctx.fillRect(x - 7, y - 42, 14, 14);
-      ctx.fillStyle = npc.style === 'kebaya' ? '#241614' : '#753d1c';
-      ctx.fillRect(x - 8, y - 45, 16, 6);
+      ctx.fillRect(-8, -42, 16, 13);
+      ctx.fillStyle = '#d69b6c';
+      ctx.fillRect(-7, -30, 14, 1);
+      ctx.fillStyle = npc.style === 'kebaya' ? '#1f1210' : '#753d1c';
+      ctx.fillRect(-9, -46, 18, 6);
       if (npc.style === 'kebaya') {
-        // Golden hairpin on Ibu Konde
-        ctx.fillStyle = '#f0c24b';
-        ctx.fillRect(x + 5, y - 46, 4, 3);
+        ctx.fillStyle = '#f2c54c';
+        ctx.fillRect(5, -47, 4, 3);
       } else {
         ctx.fillStyle = '#e8b642';
-        ctx.fillRect(x - 7, y - 43, 14, 2);
+        ctx.fillRect(-8, -43, 16, 2);
       }
-      // Expressive eyes & rosy cheeks
-      ctx.fillStyle = '#24140e';
-      ctx.fillRect(x - 4, y - 36, 2, 3);
-      ctx.fillRect(x + 2, y - 36, 2, 3);
-      ctx.fillStyle = '#f595a3';
-      ctx.fillRect(x - 6, y - 32, 2, 2);
-      ctx.fillRect(x + 4, y - 32, 2, 2);
+      // Expressive blinking eyes & rosy cheeks
+      if (isBlinking) {
+        ctx.fillStyle = '#24140e';
+        ctx.fillRect(-5, -36, 3, 1);
+        ctx.fillRect(2, -36, 3, 1);
+      } else {
+        ctx.fillStyle = '#1d100b';
+        ctx.fillRect(-5, -38, 3, 4);
+        ctx.fillRect(2, -38, 3, 4);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-5, -38, 1, 2);
+        ctx.fillRect(2, -38, 1, 2);
+      }
+      ctx.fillStyle = 'rgba(245, 138, 154, 0.78)';
+      ctx.fillRect(-7, -33, 3, 2);
+      ctx.fillRect(4, -33, 3, 2);
     }
+    ctx.restore();
 
-    // Bouncing RPG speech "!" marker
+    // Bouncing golden RPG speech "!" marker
     const bob = Math.sin(game.time * 4.5 + npc.x) * 3;
-    const by = Math.round(npc.y - (npc.style === 'cat' ? 44 : 64) + bob);
+    const by = Math.round(npc.y - (npc.style === 'cat' ? 46 : 68) + bob);
     ctx.fillStyle = '#2c150a';
     ctx.fillRect(npc.x - 9, by, 18, 15);
     ctx.fillStyle = '#fff2be';
@@ -1569,6 +1585,18 @@
     ctx.fillText('!', npc.x, by + 11);
   }
 
+  // Carved Stone Keraton Garden Lanterns lining royal avenues & courtyards
+  const GARDEN_LANTERNS = [
+    [832, 1252], [968, 1252],
+    [832, 1020], [968, 1020],
+    [762, 818], [1038, 818],
+    [762, 962], [1038, 962],
+    [832, 720], [968, 720],
+    [774, 442], [1026, 442],
+    [526, 902], [1274, 902],
+    [526, 598], [1274, 598]
+  ];
+
   // =========================================================
   // GROUND, ROADS, TAMAN SARI POND & MINI-MAP RENDERER
   // =========================================================
@@ -1576,96 +1604,189 @@
     ensurePatterns(ctx);
 
     // 1. Lush Sunlit Javanese Tropical Grass across entire compound
-    ctx.fillStyle = grassPattern || '#5c8f43';
+    ctx.fillStyle = grassPattern || '#4e8740';
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-    // 2. Perimeter Red-Brick Majapahit/Keraton Compound Walls
-    ctx.fillStyle = '#4a1c12';
+    // 2. Detailed Majapahit Red-Brick Perimeter Compound Walls with stone coping & shadow
+    ctx.fillStyle = 'rgba(18, 28, 10, 0.28)';
+    ctx.fillRect(54, 82, WORLD_W - 100, 10);
+    ctx.fillRect(74, 62, 10, WORLD_H - 110);
+    ctx.fillStyle = '#471a10';
     ctx.fillRect(48, 56, WORLD_W - 96, 26);
     ctx.fillRect(48, WORLD_H - 72, WORLD_W - 96, 26);
     ctx.fillRect(48, 56, 26, WORLD_H - 102);
     ctx.fillRect(WORLD_W - 74, 56, 26, WORLD_H - 102);
-    ctx.fillStyle = '#b5462b';
+    ctx.fillStyle = '#b5492c';
     ctx.fillRect(52, 60, WORLD_W - 104, 18);
     ctx.fillRect(52, WORLD_H - 68, WORLD_W - 104, 18);
     ctx.fillRect(52, 60, 18, WORLD_H - 110);
     ctx.fillRect(WORLD_W - 70, 60, 18, WORLD_H - 110);
-
-    // 3. Carved Andesite Stone Keraton Avenues (Clean interconnected grid!)
-    ctx.fillStyle = stonePattern || '#b8afa0';
-    // Grand Central North-South Royal Axis (Gapura -> Alun-Alun -> Pendopo Tamu -> Pendopo Agung!)
-    ctx.fillRect(846, 310, 108, 1110);
-    // Horizontal Avenue 1 (South: Taman Sari <-> Gapura <-> Ndalam)
-    ctx.fillRect(450, 1140, 920, 76);
-    // Horizontal Avenue 2 (Mid: Bale Gamelan <-> Beringin Kembar <-> Sanggar Wayang)
-    ctx.fillRect(380, 902, 1040, 76);
-    // Horizontal Avenue 3 (North: Galeri Keraton <-> Pendopo Tamu <-> Angkringan)
-    ctx.fillRect(410, 598, 980, 76);
-    // Side Vertical Connector Paths
-    ctx.fillRect(420, 598, 70, 590);
-    ctx.fillRect(1310, 598, 70, 590);
-
-    // 4. Ornate Batik Kawung Inlay Plazas at Key Intersections!
-    ctx.fillStyle = batikPattern || '#d9c5a0';
-    ctx.fillRect(780, 795, 240, 175); // Alun-Alun Beringin Plaza
-    ctx.fillRect(790, 320, 220, 120); // Pendopo Agung Forecourt
-    ctx.fillRect(820, 1275, 160, 130); // Gapura Entry Plaza
-
-    // 5. Shimmering Animated TAMAN SARI Water Pond + Koi Fish + Wooden Teak Bridge!
-    const px = 258, py = 1090, pw = 235, ph = 138;
-    ctx.fillStyle = '#8c7e6c';
-    ctx.fillRect(px - 6, py - 6, pw + 12, ph + 12);
-    ctx.fillStyle = '#2e8ca3';
-    ctx.fillRect(px, py, pw, ph);
-    ctx.fillStyle = '#3da5bd';
-    ctx.fillRect(px + 8, py + 8, pw - 16, ph - 16);
-    // Animated shimmering water ripples
-    const wave = Math.round(Math.sin(game.time * 2.5) * 4);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.fillRect(px + 28 + wave, py + 28, 28, 3);
-    ctx.fillRect(px + 120 - wave, py + 62, 34, 3);
-    ctx.fillRect(px + 54 + wave, py + 102, 26, 3);
-    // Floating green lotus pads & pink blossoms
-    [[px + 42, py + 48], [px + 158, py + 94], [px + 86, py + 88]].forEach(([lx, ly]) => {
-      ctx.fillStyle = '#2d8a4b';
-      ctx.fillRect(lx - 10, ly - 8, 20, 16);
-      ctx.fillStyle = '#ff99ba';
-      ctx.fillRect(lx - 4, ly - 5, 8, 6);
-    });
-    // Animated Swimming Orange Koi Fish!
-    const koiX = px + 96 + Math.cos(game.time * 0.9) * 52;
-    const koiY = py + 68 + Math.sin(game.time * 1.4) * 24;
-    ctx.fillStyle = '#ff7b29';
-    ctx.fillRect(Math.round(koiX - 6), Math.round(koiY - 3), 12, 6);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(Math.round(koiX - 2), Math.round(koiY - 2), 4, 4);
-
-    // Arched Wooden Teak Bridge over eastern edge of Taman Sari Pond
-    ctx.fillStyle = '#5e2c14';
-    ctx.fillRect(468, 1138, 66, 80);
-    ctx.fillStyle = '#9e5d2e';
-    for (let by = 1142; by < 1214; by += 10) {
-      ctx.fillRect(472, by, 58, 7);
+    // Warm sunlit terracotta wall cap & brick joints
+    ctx.fillStyle = '#d9764e';
+    ctx.fillRect(52, 60, WORLD_W - 104, 4);
+    ctx.fillRect(52, WORLD_H - 68, WORLD_W - 104, 4);
+    ctx.fillRect(52, 60, 4, WORLD_H - 110);
+    ctx.fillRect(WORLD_W - 70, 60, 4, WORLD_H - 110);
+    ctx.fillStyle = '#7d2b18';
+    for (let bx = 76; bx < WORLD_W - 80; bx += 28) {
+      ctx.fillRect(bx, 64, 2, 14);
+      ctx.fillRect(bx, WORLD_H - 64, 2, 14);
     }
+
+    // 3. Carved Andesite Stone Keraton Avenues with Raised Stone Curbs & Contact Shadows
+    const roads = [
+      [846, 310, 108, 1110],
+      [450, 1140, 920, 76],
+      [380, 902, 1040, 76],
+      [410, 598, 980, 76],
+      [420, 598, 70, 590],
+      [1310, 598, 70, 590]
+    ];
+    // Outer soft grass shadow + dark stone curb border
+    ctx.fillStyle = 'rgba(20, 34, 14, 0.30)';
+    roads.forEach(([rx, ry, rw, rh]) => ctx.fillRect(rx - 7, ry - 4, rw + 14, rh + 12));
+    ctx.fillStyle = '#6b6257';
+    roads.forEach(([rx, ry, rw, rh]) => ctx.fillRect(rx - 5, ry - 5, rw + 10, rh + 10));
+    ctx.fillStyle = '#dcd4c4';
+    roads.forEach(([rx, ry, rw, rh]) => ctx.fillRect(rx - 3, ry - 3, rw + 6, rh + 6));
+    // Inner flagstone paving
+    ctx.fillStyle = stonePattern || '#bfb6a6';
+    roads.forEach(([rx, ry, rw, rh]) => ctx.fillRect(rx, ry, rw, rh));
+
+    // 4. Ornate Carved-Border Batik Kawung Inlay Plazas at Key Courtyards!
+    const plazas = [
+      [776, 792, 248, 180], // Alun-Alun Beringin Plaza
+      [786, 316, 228, 126], // Pendopo Agung Forecourt
+      [818, 1272, 164, 134] // Gapura Entry Plaza
+    ];
+    plazas.forEach(([qx, qy, qw, qh]) => {
+      ctx.fillStyle = 'rgba(22, 32, 14, 0.32)';
+      ctx.fillRect(qx - 6, qy - 3, qw + 12, qh + 10);
+      ctx.fillStyle = '#5c3b1e';
+      ctx.fillRect(qx - 4, qy - 4, qw + 8, qh + 8);
+      ctx.fillStyle = '#e8b642';
+      ctx.fillRect(qx - 2, qy - 2, qw + 4, qh + 4);
+      ctx.fillStyle = batikPattern || '#d8c39e';
+      ctx.fillRect(qx, qy, qw, qh);
+      // Golden corner medallions
+      ctx.fillStyle = '#f2c54c';
+      [[qx + 4, qy + 4], [qx + qw - 10, qy + 4], [qx + 4, qy + qh - 10], [qx + qw - 10, qy + qh - 10]].forEach(([mx, my]) => {
+        ctx.fillRect(mx, my, 6, 6);
+      });
+    });
+
+    // 5. Sparkling Animated TAMAN SARI Water Pond + 2 Koi Fish + Lotus Pads + Teak Bridge!
+    const px = 254, py = 1086, pw = 242, ph = 144;
+    // Carved sandstone pond rim & drop shadow
+    ctx.fillStyle = 'rgba(18, 28, 12, 0.34)';
+    ctx.fillRect(px - 10, py - 6, pw + 20, ph + 18);
+    ctx.fillStyle = '#5c5246';
+    ctx.fillRect(px - 8, py - 8, pw + 16, ph + 16);
+    ctx.fillStyle = '#cfc4b0';
+    ctx.fillRect(px - 6, py - 6, pw + 12, ph + 12);
+    ctx.fillStyle = '#998c78';
+    ctx.fillRect(px - 2, py - 2, pw + 4, ph + 4);
+    // Deep-to-shallow shimmering radial turquoise water gradient
+    const wGrad = ctx.createRadialGradient(px + pw * 0.45, py + ph * 0.45, 14, px + pw * 0.5, py + ph * 0.5, pw * 0.65);
+    wGrad.addColorStop(0, '#4ec1d4');
+    wGrad.addColorStop(0.65, '#2b93ab');
+    wGrad.addColorStop(1, '#1d697d');
+    ctx.fillStyle = wGrad;
+    ctx.fillRect(px, py, pw, ph);
+    // Inner stone bank water shadow
+    ctx.fillStyle = 'rgba(10, 42, 56, 0.35)';
+    ctx.fillRect(px, py, pw, 8);
+    ctx.fillRect(px, py, 8, ph);
+    // Animated shimmering sunlight water caustics
+    const wave = Math.sin(game.time * 2.4) * 5;
+    ctx.fillStyle = 'rgba(218, 252, 255, 0.32)';
+    ctx.fillRect(Math.round(px + 26 + wave), py + 24, 34, 3);
+    ctx.fillRect(Math.round(px + 122 - wave), py + 58, 40, 3);
+    ctx.fillRect(Math.round(px + 48 + wave * 0.8), py + 104, 30, 3);
+    ctx.fillRect(Math.round(px + 150 + wave * 0.6), py + 116, 26, 2);
+    // 2 Animated Swimming Koi Fish (Kohaku orange-white & Yamabuki gold) + water ripples!
+    const kois = [
+      { cx: px + 102, cy: py + 68, rx: 54, ry: 24, spd: 0.85, ph: 0, body: '#ff6f24', spot: '#ffffff' },
+      { cx: px + 118, cy: py + 76, rx: 46, ry: 26, spd: -0.7, ph: 2.4, body: '#ffd24c', spot: '#fff7cc' }
+    ];
+    kois.forEach((k) => {
+      const kx = k.cx + Math.cos(game.time * k.spd + k.ph) * k.rx;
+      const ky = k.cy + Math.sin(game.time * k.spd * 1.45 + k.ph) * k.ry;
+      const ripple = ((game.time * 0.9 + k.ph) % 1);
+      ctx.strokeStyle = `rgba(220, 252, 255, ${((1 - ripple) * 0.42).toFixed(2)})`;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(kx, ky, 5 + ripple * 12, 3 + ripple * 7, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(10, 40, 50, 0.25)';
+      ctx.fillRect(Math.round(kx - 5), Math.round(ky + 1), 12, 5);
+      ctx.fillStyle = k.body;
+      ctx.fillRect(Math.round(kx - 6), Math.round(ky - 3), 13, 6);
+      ctx.fillStyle = k.spot;
+      ctx.fillRect(Math.round(kx - 2), Math.round(ky - 2), 4, 4);
+    });
+    // Floating lush green lotus pads & layered pink lotus blossoms
+    [[px + 44, py + 46], [px + 162, py + 96], [px + 86, py + 94], [px + 148, py + 34]].forEach(([lx, ly], i) => {
+      const lb = Math.sin(game.time * 2 + i) * 1.2;
+      ctx.fillStyle = 'rgba(12, 52, 46, 0.35)';
+      ctx.beginPath();
+      ctx.ellipse(lx, ly + 3 + lb, 12, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#2d8a4b';
+      ctx.beginPath();
+      ctx.ellipse(lx, ly + lb, 12, 9, 0, 0.25, Math.PI * 2 - 0.15);
+      ctx.lineTo(lx, ly + lb);
+      ctx.fill();
+      ctx.fillStyle = '#4cb565';
+      ctx.fillRect(lx - 6, Math.round(ly - 4 + lb), 6, 3);
+      if (i < 3) {
+        ctx.fillStyle = '#ff85b3';
+        ctx.fillRect(lx - 5, Math.round(ly - 6 + lb), 10, 6);
+        ctx.fillStyle = '#ffc7dd';
+        ctx.fillRect(lx - 3, Math.round(ly - 7 + lb), 6, 4);
+        ctx.fillStyle = '#ffe26a';
+        ctx.fillRect(lx - 1, Math.round(ly - 5 + lb), 2, 2);
+      }
+    });
+
+    // Carved Arched Wooden Teak Bridge over eastern edge of Taman Sari Pond
+    ctx.fillStyle = 'rgba(14, 34, 40, 0.38)';
+    ctx.fillRect(464, 1142, 74, 80);
+    ctx.fillStyle = '#47200d';
+    ctx.fillRect(466, 1136, 70, 84);
+    ctx.fillStyle = '#8c4e24';
+    ctx.fillRect(470, 1140, 62, 76);
+    for (let by = 1142; by < 1214; by += 10) {
+      ctx.fillStyle = '#b5723c';
+      ctx.fillRect(472, by, 58, 7);
+      ctx.fillStyle = '#cf8c53';
+      ctx.fillRect(472, by, 58, 2);
+    }
+    // Carved teak bridge corner posts with gold finials
+    [[466, 1134], [526, 1134], [466, 1210], [526, 1210]].forEach(([bx, by]) => {
+      ctx.fillStyle = '#361709';
+      ctx.fillRect(bx, by, 10, 12);
+      ctx.fillStyle = '#f2c54c';
+      ctx.fillRect(bx + 2, by + 2, 6, 4);
+    });
 
     // 6. Glowing Interactive Batik Quest Circles at all 10 Landmark Entrances!
     LANDMARKS.forEach((lm) => {
       const visited = game.visited.has(lm.id);
       const pulse = 22 + Math.sin(game.time * 4 + lm.id) * 3;
-      ctx.strokeStyle = visited ? 'rgba(92, 212, 135, 0.85)' : 'rgba(240, 194, 75, 0.95)';
-      ctx.lineWidth = 3;
+      const qGrad = ctx.createRadialGradient(lm.padX, lm.padY, 4, lm.padX, lm.padY, pulse + 8);
+      qGrad.addColorStop(0, visited ? 'rgba(92, 224, 140, 0.34)' : 'rgba(255, 214, 92, 0.40)');
+      qGrad.addColorStop(1, 'rgba(255, 214, 92, 0)');
+      ctx.fillStyle = qGrad;
+      ctx.beginPath();
+      ctx.ellipse(lm.padX, lm.padY, pulse + 8, (pulse + 8) * 0.62, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = visited ? 'rgba(110, 236, 152, 0.92)' : 'rgba(245, 202, 76, 0.96)';
+      ctx.lineWidth = 2.5;
       ctx.beginPath();
       ctx.ellipse(lm.padX, lm.padY, pulse, pulse * 0.62, 0, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = visited ? 'rgba(42, 125, 79, 0.22)' : 'rgba(240, 194, 75, 0.26)';
-      ctx.fill();
-      // Floating crisp chapter badge pill right below quest pad
-      ctx.fillStyle = 'rgba(44, 21, 10, 0.86)';
-      ctx.fillRect(lm.padX - 48, lm.padY + 14, 96, 15);
-      ctx.fillStyle = visited ? '#88f0ac' : '#f0c24b';
-      ctx.font = 'bold 6.5px "Press Start 2P", monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${String(lm.id + 1).padStart(2, '0')} ${lm.short}`, lm.padX, lm.padY + 24);
     });
 
     // 7. Tap-to-Walk Glowing Waypoint Ring
@@ -1678,17 +1799,31 @@
       ctx.stroke();
     }
 
-    // 8. Collectible Melati Jasmine Blossoms
+    // 8. Collectible Glowing Melati Jasmine Blossoms
     MELATI_SPOTS.forEach((m, idx) => {
       if (m.collected) return;
       const bob = Math.sin(game.time * 4 + idx) * 2.5;
-      ctx.fillStyle = 'rgba(255, 245, 190, 0.35)';
-      ctx.fillRect(m.x - 8, m.y - 8 + bob, 16, 16);
+      drawWarmGlow(ctx, m.x, m.y + bob, 14, 0.34);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(m.x - 5, m.y - 3 + bob, 10, 6);
-      ctx.fillRect(m.x - 3, m.y - 5 + bob, 6, 10);
-      ctx.fillStyle = '#f0c24b';
-      ctx.fillRect(m.x - 2, m.y - 2 + bob, 4, 4);
+      ctx.fillRect(m.x - 5, Math.round(m.y - 3 + bob), 10, 6);
+      ctx.fillRect(m.x - 3, Math.round(m.y - 5 + bob), 6, 10);
+      ctx.fillStyle = '#f2c54c';
+      ctx.fillRect(m.x - 2, Math.round(m.y - 2 + bob), 4, 4);
+    });
+  }
+
+  function drawLandmarkBadges(ctx) {
+    LANDMARKS.forEach((lm) => {
+      const visited = game.visited.has(lm.id);
+      ctx.fillStyle = 'rgba(32, 15, 7, 0.9)';
+      ctx.fillRect(lm.padX - 50, lm.padY + 14, 100, 16);
+      ctx.strokeStyle = visited ? 'rgba(110, 236, 152, 0.7)' : 'rgba(242, 197, 76, 0.78)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(lm.padX - 49.5, lm.padY + 14.5, 99, 15);
+      ctx.fillStyle = visited ? '#94f5b4' : '#ffe182';
+      ctx.font = 'bold 6.5px "Press Start 2P", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${String(lm.id + 1).padStart(2, '0')} ${lm.short}`, lm.padX, lm.padY + 25);
     });
   }
 
@@ -1735,7 +1870,7 @@
     ctx.save();
     ctx.scale(dpr, dpr);
     ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = '#3d5e30';
+    ctx.fillStyle = '#3a6632';
     ctx.fillRect(0, 0, w, h);
 
     // Camera transform centered smoothly on player
@@ -1746,11 +1881,11 @@
     // 1. Ground, Keraton Roads, Batik Plazas, Taman Sari Pond & Quest Circles
     drawWorldGround(ctx);
 
-    // 2. TRUE 2.5D/3D Y-SORTED DEPTH RENDERING (Buildings, Trees, NPCs, Player!)
+    // 2. TRUE 2.5D/3D Y-SORTED DEPTH RENDERING (Buildings, Trees, Lanterns, NPCs, Player!)
     const renderables = [];
     LANDMARKS.forEach((lm) => {
       renderables.push({
-        sortY: lm.type === 'gapura' ? lm.y + 8 : lm.y + 12,
+        sortY: lm.type === 'gapura' ? lm.y + 8 : (lm.type === 'pelaminan' ? lm.y + 28 : lm.y + 12),
         draw: () => {
           switch (lm.type) {
             case 'gapura': drawCandiBentar(ctx, lm); break;
@@ -1769,6 +1904,7 @@
     });
 
     TREES.forEach((tr) => renderables.push({ sortY: tr.y, draw: () => drawTreeProp(ctx, tr) }));
+    GARDEN_LANTERNS.forEach(([lx, ly]) => renderables.push({ sortY: ly, draw: () => drawGardenLantern(ctx, lx, ly) }));
     NPCS.forEach((npc) => renderables.push({ sortY: npc.y, draw: () => drawNpc(ctx, npc) }));
     renderables.push({
       sortY: game.player.y,
@@ -1778,12 +1914,22 @@
     renderables.sort((a, b) => a.sortY - b.sortY);
     for (const r of renderables) r.draw();
 
-    // 3. Drifting White Melati Petals, Particles, Popups & Royal Fireworks
-    ambientPetals.forEach((p) => {
-      const px = (p.x + Math.sin(game.time * 1.4 + p.phase) * 20 + game.time * 8) % WORLD_W;
-      const py = (p.y + game.time * 12) % WORLD_H;
-      ctx.fillStyle = 'rgba(255, 250, 232, 0.8)';
-      ctx.fillRect(Math.round(px), Math.round(py), 4, 3);
+    // 2b. Always-legible floating landmark badges cleanly above roof tips
+    drawLandmarkBadges(ctx);
+
+    // 3. Drifting White Melati Petals, Golden Fireflies, Particles, Popups & Royal Fireworks
+    ambientPetals.forEach((p, idx) => {
+      const px = (p.x + Math.sin(game.time * 1.4 + p.phase) * 24 + game.time * 9) % WORLD_W;
+      const py = (p.y + game.time * 11) % WORLD_H;
+      if (idx % 3 === 0) {
+        // Warm glowing Keraton firefly sparkle
+        drawWarmGlow(ctx, px, py, 10, 0.35 + Math.sin(game.time * 4 + idx) * 0.15);
+        ctx.fillStyle = '#fff5bd';
+        ctx.fillRect(Math.round(px - 1), Math.round(py - 1), 3, 3);
+      } else {
+        ctx.fillStyle = 'rgba(255, 250, 232, 0.85)';
+        ctx.fillRect(Math.round(px), Math.round(py), 4, 3);
+      }
     });
 
     for (const pt of game.particles) {
@@ -1808,6 +1954,17 @@
       ctx.fillText(pop.text, Math.round(pop.x), Math.round(pop.y));
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
+
+    // 4. Subtle Golden-Hour Javanese Tropical Sunbeams & Warm Atmospheric Vignette (Screen-Space)
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    const sunGrad = ctx.createLinearGradient(0, 0, w * 0.72, h * 0.78);
+    sunGrad.addColorStop(0, 'rgba(255, 224, 140, 0.10)');
+    sunGrad.addColorStop(0.55, 'rgba(255, 200, 100, 0.03)');
+    sunGrad.addColorStop(1, 'rgba(38, 18, 8, 0.14)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
     ctx.restore();
 
     drawMinimap();
@@ -1874,10 +2031,33 @@
       }
 
       // Apply movement with clean X/Y axis-separated solid sliding collision!
+      const prevX = game.player.x;
+      const prevY = game.player.y;
       const nextX = game.player.x + game.player.vx * dt;
-      if (!isBlocked(nextX, game.player.y)) game.player.x = nextX;
+      const blockedX = isBlocked(nextX, game.player.y);
+      if (!blockedX) game.player.x = nextX;
       const nextY = game.player.y + game.player.vy * dt;
-      if (!isBlocked(game.player.x, nextY)) game.player.y = nextY;
+      const blockedY = isBlocked(game.player.x, nextY);
+      if (!blockedY) game.player.y = nextY;
+
+      // Auto-steer smoothly around buildings when Tap-to-Walk / Map-Walk / Auto-Tour hits a front/side wall!
+      if (game.player.target && Math.hypot(game.player.x - prevX, game.player.y - prevY) < 0.8) {
+        if (blockedY && Math.abs(game.player.vy) > 10) {
+          const sideDir = game.player.x >= 900 ? 1 : -1;
+          const steerX = game.player.x + sideDir * speed * dt;
+          if (!isBlocked(steerX, game.player.y)) {
+            game.player.x = steerX;
+            game.player.vx = sideDir * speed;
+          }
+        } else if (blockedX && Math.abs(game.player.vx) > 10) {
+          const vertDir = game.player.y >= game.player.target.y ? -1 : 1;
+          const steerY = game.player.y + vertDir * speed * dt;
+          if (!isBlocked(game.player.x, steerY)) {
+            game.player.y = steerY;
+            game.player.vy = vertDir * speed;
+          }
+        }
+      }
 
       if (Math.hypot(game.player.vx, game.player.vy) > 15) {
         game.player.isMoving = true;
