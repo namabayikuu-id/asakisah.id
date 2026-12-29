@@ -5,6 +5,9 @@ const state = {
   token: localStorage.getItem('admin_dashboard_token'),
   profile: null,
   sellerWorkspace: null,
+  affiliateProfile: null,
+  affiliateData: null,
+  masterAffiliatesData: null,
   dashboard: null,
   users: [],
   roles: [],
@@ -37,6 +40,14 @@ let sellerAccessTimer = null;
 let workspaceUploadType = null;
 let sellerRevenuePeriod = 'day';
 let sellerRevenueHistory = [];
+
+const isMitraWo = () => state.sellerWorkspace?.partner_type === 'mitra_wo';
+const partnerTypeLabel = (type) => (type === 'mitra_wo' ? 'Mitra Wedding Organizer' : type === 'affiliator' ? 'Affiliator' : 'Reseller');
+const planLabel = (code) => ({
+  wo_yearly: 'Mitra WO Tahunan',
+  yearly: 'Reseller Tahunan',
+  monthly: 'Reseller Bulanan'
+}[code] || code || 'Langganan');
 
 const $ = (selector) => document.querySelector(selector);
 const can = (permission) => state.profile?.permissions?.includes(permission);
@@ -356,15 +367,22 @@ function sellerLocked() { return Boolean(state.sellerWorkspace?.is_locked); }
 function showSellerLock() {
   ensureSellerLockUI();
   const seller = state.sellerWorkspace || {};
+  const woMode = seller.partner_type === 'mitra_wo';
   $('#seller-nav').classList.add('hidden');
   $('#system-status').classList.add('locked-status');
   $('#system-status').innerHTML = '<i></i> Akses dinonaktifkan';
   $('#seller-lock-expiry').textContent = seller.expiry_date
     ? `Masa aktif berakhir ${dateText(seller.expiry_date)}.`
-    : 'Masa aktif seller tidak tersedia.';
+    : 'Masa aktif partner tidak tersedia.';
   $('#seller-lock-message').textContent = seller.effective_status === 'suspended'
-    ? 'Akun seller sedang dinonaktifkan oleh administrator. Hubungi administrator untuk mengaktifkan kembali akses.'
-    : 'Selesaikan pembayaran perpanjangan layanan. Setelah administrator mengubah status seller menjadi Active, seluruh fitur dapat digunakan kembali.';
+    ? 'Akun sedang dinonaktifkan oleh administrator. Hubungi administrator untuk mengaktifkan kembali akses.'
+    : 'Selesaikan pembayaran perpanjangan layanan via QRIS. Setelah terverifikasi lunas, seluruh fitur otomatis aktif kembali.';
+  const actionsWrap = $('#seller-lock-actions');
+  if (actionsWrap) {
+    actionsWrap.innerHTML = woMode
+      ? '<button type="button" class="accent-button" data-pay-seller-sub="wo_yearly">Perpanjang Mitra WO Tahunan (Rp1.000.000 · QRIS) →</button>'
+      : '<button type="button" class="accent-button" data-pay-seller-sub="monthly">Perpanjang Bulanan (Rp150.000 · QRIS) →</button><button type="button" class="secondary-button" data-pay-seller-sub="yearly">Perpanjang Tahunan (Rp1.200.000 · QRIS) →</button>';
+  }
   showView('seller-locked');
   if (!sellerAccessTimer) {
     sellerAccessTimer = setInterval(async () => {
@@ -394,10 +412,22 @@ function showError(error) {
 function dashboardAccess(name) {
   if (name === 'master') return can('users.view') || can('roles.view');
   if (name === 'seller') return can('clients.view');
+  if (name === 'affiliate') return can('affiliate.portal.view');
   return can('client.portal.view');
 }
 
+function syncPartnerTierVisibility() {
+  const wo = isMitraWo();
+  const lpNav = $('#seller-nav a[data-view="landingpages"]');
+  if (lpNav) lpNav.classList.toggle('hidden', wo || !can('clients.view'));
+  $('#seller-checkout-tx-panel')?.classList.toggle('hidden', wo);
+  $('#seller-storefront-orders-panel')?.classList.toggle('hidden', wo);
+}
+
 function showView(view) {
+  if (view === 'landingpages' && isMitraWo()) {
+    view = 'seller-overview';
+  }
   document.querySelectorAll('.view-section').forEach((section) => section.classList.add('hidden'));
   const target = $(`#${view}-view`);
   if (!target) return;
@@ -405,7 +435,7 @@ function showView(view) {
   document.querySelectorAll('nav:not(.hidden) [data-view]').forEach((link) => {
     link.classList.toggle('active', link.dataset.view === view);
   });
-  if (view === 'users' || view === 'roles' || view === 'sellers' || view === 'templates' || view === 'master-leads' || view === 'master-assets') loadMasterData().catch(showError);
+  if (view === 'users' || view === 'roles' || view === 'sellers' || view === 'templates' || view === 'master-leads' || view === 'master-assets' || view === 'master-affiliates') loadMasterData().catch(showError);
   if (view === 'clients' || view === 'seller-overview') loadSellerData().catch(showError);
   if (view === 'landingpages') loadSellerCatalog().catch(showError);
   if (view === 'seller-subscription') loadSellerSubscription().catch(showError);
@@ -413,6 +443,7 @@ function showView(view) {
   if (view === 'workspace') loadClientWorkspace().catch(showError);
   if (view === 'client-overview' || view === 'client-orders') loadClientPortal().catch(showError);
   if (view === 'client-templates') loadClientPortalTemplates().catch(showError);
+  if (view === 'affiliate-overview' || view === 'affiliate-commissions' || view === 'affiliate-payouts') loadAffiliatePortal().catch(showError);
 }
 
 async function setDashboard(name) {
@@ -421,8 +452,23 @@ async function setDashboard(name) {
   $('#master-nav').classList.toggle('hidden', name !== 'master');
   $('#seller-nav').classList.toggle('hidden', name !== 'seller');
   $('#client-nav').classList.toggle('hidden', name !== 'client');
-  $('#dashboard-label').textContent = name === 'master' ? 'Asakisah Master' : name === 'seller' ? 'Asakisah Seller' : 'Asakisah Client';
-  $('#dashboard-eyebrow').textContent = name === 'master' ? 'Master dashboard' : name === 'seller' ? 'Seller dashboard' : 'Client dashboard';
+  $('#affiliate-nav')?.classList.toggle('hidden', name !== 'affiliate');
+
+  const wo = isMitraWo();
+  $('#dashboard-label').textContent = name === 'master'
+    ? 'Asakisah Master'
+    : name === 'affiliate'
+      ? 'Asakisah Affiliator'
+      : name === 'seller'
+        ? (wo ? 'Asakisah Mitra WO' : 'Asakisah Reseller')
+        : 'Asakisah Client';
+  $('#dashboard-eyebrow').textContent = name === 'master'
+    ? 'Master dashboard'
+    : name === 'affiliate'
+      ? 'Affiliate dashboard · Komisi 30%'
+      : name === 'seller'
+        ? (wo ? 'Mitra Wedding Organizer · Tanpa Landing Page' : 'Reseller dashboard · + Landing Page')
+        : 'Client dashboard';
 
   if (name === 'master') {
     if (sellerAccessTimer) { clearInterval(sellerAccessTimer); sellerAccessTimer = null; }
@@ -430,6 +476,12 @@ async function setDashboard(name) {
     $('#system-status').innerHTML = '<i></i> Sistem aktif';
     await loadMasterData();
     showView('master-overview');
+  } else if (name === 'affiliate') {
+    if (sellerAccessTimer) { clearInterval(sellerAccessTimer); sellerAccessTimer = null; }
+    $('#system-status').classList.remove('locked-status');
+    $('#system-status').innerHTML = '<i></i> Affiliator aktif';
+    await loadAffiliatePortal();
+    showView('affiliate-overview');
   } else if (name === 'client') {
     if (sellerAccessTimer) { clearInterval(sellerAccessTimer); sellerAccessTimer = null; }
     $('#system-status').classList.remove('locked-status');
@@ -440,7 +492,8 @@ async function setDashboard(name) {
     showSellerLock();
   } else {
     $('#system-status').classList.remove('locked-status');
-    $('#system-status').innerHTML = '<i></i> Sistem aktif';
+    $('#system-status').innerHTML = wo ? '<i></i> Mitra WO aktif' : '<i></i> Reseller aktif';
+    syncPartnerTierVisibility();
     await loadSellerData();
     showView('seller-overview');
   }
@@ -1020,11 +1073,11 @@ function ensureSellerLockUI() {
         <h2>Perpanjangan layanan via QRIS</h2>
         <p id="seller-lock-expiry" class="seller-lock-expiry"></p>
         <p id="seller-lock-message" class="muted"></p>
-        <div style="display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;margin:1.1rem 0">
+        <div id="seller-lock-actions" style="display:flex;gap:.65rem;flex-wrap:wrap;justify-content:center;margin:1.1rem 0">
           <button type="button" class="accent-button" data-pay-seller-sub="monthly">Perpanjang Bulanan (Rp150.000 · QRIS) →</button>
           <button type="button" class="secondary-button" data-pay-seller-sub="yearly">Perpanjang Tahunan (Rp1.200.000 · QRIS) →</button>
         </div>
-        <div class="seller-lock-note">Setelah pembayaran QRIS Anda terverifikasi lunas, seluruh fitur seller (klien, etalase, workspace, dan invoice) otomatis aktif kembali.</div>
+        <div class="seller-lock-note">Setelah pembayaran QRIS Anda terverifikasi lunas, seluruh fitur partner otomatis aktif kembali.</div>
       </article>
     </section>
   `);
@@ -1036,14 +1089,14 @@ function ensureMasterSubPaymentsUI() {
     <article id="master-sub-payments-panel" class="panel table-panel" style="margin-top:1.25rem">
       <div class="panel-title">
         <div>
-          <h2>Pembayaran Langganan Seller via QRIS</h2>
+          <h2>Pembayaran Langganan Partner via QRIS</h2>
           <span id="master-qris-status-note">Memuat status konfigurasi QRIS Gateway…</span>
         </div>
         <span id="master-sub-payments-total">— transaksi</span>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Referensi</th><th>Seller</th><th>Paket</th><th>Nominal</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Referensi</th><th>Partner</th><th>Paket</th><th>Nominal</th><th>Status</th><th></th></tr></thead>
           <tbody id="master-sub-payments-table"></tbody>
         </table>
       </div>
@@ -1061,18 +1114,23 @@ function renderMasterSubscriptionPayments(data) {
     : cfg.static_fallback_configured
       ? 'Mode Fallback QRIS Statis Dinamis aktif — ganti QRIS_CREATE_ENDPOINT di backend/.env saat gateway siap.'
       : 'QRIS_CREATE_ENDPOINT belum diisi di backend/.env (transaksi tercatat & bisa dikonfirmasi manual di sini).';
-  $('#master-sub-payments-table').innerHTML = list.length ? list.map((p) => `
+  $('#master-sub-payments-table').innerHTML = list.length ? list.map((p) => {
+    const discountNote = Number(p.discount_amount || 0) > 0
+      ? `<small style="color:#14734c">Diskon -${money(p.discount_amount, p.currency)} (${escapeHtml(p.referral_code_used || 'REF')})</small>`
+      : '';
+    return `
     <tr>
       <td><strong>${escapeHtml(p.payment_ref)}</strong><small>${dateText(p.created_at, true)}</small></td>
-      <td><strong>${escapeHtml(p.seller_name)}</strong><small>${escapeHtml(p.seller_code)} · ${escapeHtml(p.seller_domain)}</small></td>
-      <td>${p.plan_code === 'yearly' ? 'Partner Tahunan' : 'Starter Bulanan'}</td>
-      <td>${money(p.amount, p.currency)}</td>
+      <td><strong>${escapeHtml(p.seller_name)}</strong><small>${escapeHtml(partnerTypeLabel(p.partner_type))} · ${escapeHtml(p.seller_code)}</small></td>
+      <td>${escapeHtml(planLabel(p.plan_code))}</td>
+      <td><strong>${money(p.amount, p.currency)}</strong>${discountNote}</td>
       <td><span class="status-pill ${p.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(p.status)}</span></td>
       <td>
         ${p.status === 'pending' && can('seller_invoices.manage') ? `<button type="button" class="table-action lime-action" data-confirm-sub-payment="${p.id}">Konfirmasi Lunas</button>` : ''}
       </td>
     </tr>
-  `).join('') : '<tr><td colspan="6" class="muted">Belum ada transaksi langganan QRIS seller.</td></tr>';
+  `;
+  }).join('') : '<tr><td colspan="6" class="muted">Belum ada transaksi langganan QRIS partner.</td></tr>';
 }
 
 function showSellerDashboard(data) {
@@ -1080,36 +1138,46 @@ function showSellerDashboard(data) {
   document.querySelectorAll('.view-section').forEach((section) => section.classList.add('hidden'));
   $('#seller-preview-view').classList.remove('hidden');
   $('#seller-preview-name').textContent = seller.seller_name;
-  $('#seller-preview-domain').textContent = `${seller.seller_domain} · ${seller.seller_email}`;
+  $('#seller-preview-domain').textContent = `${partnerTypeLabel(seller.partner_type)} · ${seller.partner_type === 'mitra_wo' ? 'Tanpa Landing Page' : seller.seller_domain} · ${seller.seller_email}`;
   $('#preview-revenue').textContent = money(seller.revenue_amount, seller.billing_currency);
   $('#preview-project-revenue').textContent = money(stats.project_revenue, seller.billing_currency);
   $('#preview-client-count').textContent = stats.clients;
   $('#preview-deadlines').textContent = `Deadline dekat: ${stats.upcoming_deadlines}`;
   $('#preview-clients').innerHTML = clients.length
     ? clients.map((c) => `<li><div><strong>${escapeHtml(c.company_name)}</strong><small>${escapeHtml(c.project_name)} · ${dateText(c.deadline)}</small></div><span>${money(c.revenue, c.currency)}</span></li>`).join('')
-    : '<li class="muted">Belum ada klien yang terhubung ke seller ini.</li>';
+    : '<li class="muted">Belum ada klien yang terhubung ke partner ini.</li>';
   $('#preview-invoices').innerHTML = invoices.length
     ? invoices.map((i) => `<li><div><strong>${escapeHtml(i.invoice_number)}</strong><small>${dateText(i.issued_at, true)} · jatuh tempo ${dateText(i.due_date)}</small></div><span class="status-pill ${i.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(statusText(i.status))}</span></li>`).join('')
     : '<li class="muted">Belum ada invoice.</li>';
 }
 
 function renderSellers() {
-  $('#seller-total').textContent = `${state.sellers.length} seller`;
-  $('#sellers-table').innerHTML = state.sellers.map((seller) => `
+  const woCount = state.sellers.filter((s) => s.partner_type === 'mitra_wo').length;
+  const resCount = state.sellers.length - woCount;
+  $('#seller-total').textContent = `${state.sellers.length} partner (${resCount} Reseller · ${woCount} Mitra WO)`;
+  $('#sellers-table').innerHTML = state.sellers.map((seller) => {
+    const wo = seller.partner_type === 'mitra_wo';
+    const refBadge = seller.referred_code_used ? ` · Ref: ${escapeHtml(seller.referred_code_used)}` : '';
+    return `
     <tr>
-      <td><strong>${escapeHtml(seller.seller_name)}</strong><small>${escapeHtml(seller.seller_id)} · ${escapeHtml(seller.seller_email)}</small></td>
-      <td>${escapeHtml(seller.seller_domain)}<small>${seller.client_count || 0} klien · ${seller.published_count || 0} publik · Omzet ${money(seller.realized_client_revenue || 0)}</small></td>
+      <td>
+        <strong>${escapeHtml(seller.seller_name)}</strong>
+        <span class="status-pill ${wo ? 'disabled' : 'active'}" style="margin-left:.35rem;font-size:.66rem">${wo ? 'Mitra WO' : 'Reseller'}</span>
+        <small>${escapeHtml(seller.seller_id)} · ${escapeHtml(seller.seller_email)}${refBadge}</small>
+      </td>
+      <td>${wo ? '<span class="muted">Tanpa Landing Page (WO)</span>' : escapeHtml(seller.seller_domain)}<small>${seller.client_count || 0} klien · ${seller.published_count || 0} publik · Omzet ${money(seller.realized_client_revenue || 0)}</small></td>
       <td>${dateText(seller.expiry_date)}<small>Terdaftar ${dateText(seller.registered_on)}</small></td>
       <td>${money(seller.billing_amount, seller.billing_currency)}<small>${seller.billing_cycle === 'monthly' ? 'Bulanan' : 'Tahunan'}</small></td>
       <td><span class="status-pill ${seller.effective_status === 'active' ? 'active' : 'disabled'}">${escapeHtml(statusText(seller.effective_status))}</span></td>
       <td>
-        <button class="table-action" data-open-seller="${seller.id}">Buka Seller</button>
-        <a class="table-action template-preview-link" data-storefront-seller="${escapeHtml(seller.seller_domain)}" href="${escapeHtml(buildStorefrontUrl(seller.seller_domain))}" target="_blank" rel="noopener">Etalase ↗</a>
+        <button class="table-action" data-open-seller="${seller.id}">Buka</button>
+        ${!wo ? `<a class="table-action template-preview-link" data-storefront-seller="${escapeHtml(seller.seller_domain)}" href="${escapeHtml(buildStorefrontUrl(seller.seller_domain))}" target="_blank" rel="noopener">Etalase ↗</a>` : ''}
         ${can('seller_invoices.manage') ? ` <button class="table-action" data-generate-seller-invoice="${seller.id}">Invoice</button>${seller.effective_status === 'expired' && seller.open_invoice_id ? ` <button class="table-action lime-action" data-confirm-seller-payment="${seller.open_invoice_id}">Konfirmasi bayar</button>` : ''}` : ''}
         ${can('sellers.manage') ? ` <button class="table-action" data-edit-seller="${seller.id}">Edit</button> <button class="table-action danger-action" data-delete-seller="${seller.id}">Hapus</button>` : ''}
       </td>
     </tr>
-  `).join('') || '<tr><td colspan="6" class="muted">Belum ada seller.</td></tr>';
+  `;
+  }).join('') || '<tr><td colspan="6" class="muted">Belum ada partner Reseller atau Mitra WO.</td></tr>';
 
   if (!isLocalFrontendHost()) {
     $('#sellers-table').querySelectorAll('a[data-storefront-seller]').forEach((link) => {
@@ -1126,10 +1194,26 @@ function renderSellers() {
   }
 }
 
+function syncMasterSellerFormByPartnerType() {
+  const pt = $('#seller-partner-type')?.value || 'reseller';
+  const wo = pt === 'mitra_wo';
+  const domInput = $('#seller-domain');
+  if (domInput) {
+    domInput.required = !wo;
+    domInput.placeholder = wo ? 'Otomatis (Mitra WO tanpa landing page)' : 'namabrand.asakisah.id / domain.com';
+  }
+  const cycleSel = $('#seller-billing-cycle');
+  if (cycleSel && wo) cycleSel.value = 'yearly';
+  if (!$('#editing-seller-id')?.value && wo && !$('#seller-billing-amount').value) {
+    $('#seller-billing-amount').value = 1000000;
+  }
+}
+
 function openSellerForm(seller = null) {
   $('#seller-form').reset();
   $('#editing-seller-id').value = seller?.id || '';
-  $('#seller-form-title').textContent = seller ? `Edit ${seller.seller_name}` : 'Tambah seller';
+  $('#seller-form-title').textContent = seller ? `Edit ${seller.seller_name}` : 'Tambah partner';
+  if ($('#seller-partner-type')) $('#seller-partner-type').value = seller?.partner_type === 'mitra_wo' ? 'mitra_wo' : 'reseller';
   $('#seller-code').value = seller?.seller_id || '';
   $('#seller-name').value = seller?.seller_name || '';
   $('#seller-email').value = seller?.seller_email || '';
@@ -1137,10 +1221,10 @@ function openSellerForm(seller = null) {
   $('#seller-login-password').value = '';
   $('#seller-login-password').required = !seller || !seller?.admin_id;
   $('#seller-login-password-help').textContent = !seller
-    ? 'Wajib saat membuat seller baru.'
+    ? 'Wajib saat membuat partner baru.'
     : seller.admin_id
       ? 'Akun login sudah terhubung; password diubah dari User Management.'
-      : 'Seller lama belum memiliki akun login. Isi password untuk membuat akun Seller.';
+      : 'Partner lama belum memiliki akun login. Isi password untuk membuat akun login.';
   $('#seller-registered').value = dateInputValue(seller?.registered_on) || localToday();
   $('#seller-expiry').value = dateInputValue(seller?.expiry_date);
   $('#seller-billing-amount').value = seller?.billing_amount ?? '';
@@ -1149,6 +1233,7 @@ function openSellerForm(seller = null) {
   $('#seller-status').value = seller?.effective_status || seller?.status || 'active';
   $('#seller-status').dataset.initialStatus = seller?.effective_status || seller?.status || 'active';
   $('#seller-notes').value = seller?.notes || '';
+  syncMasterSellerFormByPartnerType();
   $('#seller-form-error').textContent = '';
   $('#seller-form-panel').classList.remove('hidden');
 }
@@ -1284,6 +1369,121 @@ function renderMasterPlatformReviews() {
   `).join('') : '<p class="muted" style="margin:1rem 0 0">Belum ada review masuk dari seller.</p>';
 }
 
+function ensureMasterAffiliatesUI() {
+  if ($('#master-affiliates-view')) return;
+  $('#sellers-view')?.insertAdjacentHTML('afterend', `
+    <section id="master-affiliates-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Master dashboard · Program Affiliator</p>
+          <h2>Affiliator, Komisi 30% &amp; Pencairan (Payout)</h2>
+          <p class="muted">Pantau performa affiliator, komisi leads baru (1x per partner setelah potongan Rp 100.000), dan proses persetujuan withdraw saldo.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <article><p>Affiliator Aktif</p><strong id="ma-active-count">—</strong><span id="ma-total-leads">Memuat data…</span></article>
+        <article><p>Total Komisi Terbit</p><strong id="ma-total-earned">—</strong><span id="ma-avail-balance">Saldo beredar: —</span></article>
+        <article><p>Antrean Withdraw</p><strong id="ma-pending-payouts">—</strong><span id="ma-total-withdrawn">Sudah ditransfer: —</span></article>
+      </div>
+
+      <article class="panel table-panel" style="margin-bottom:1.25rem">
+        <div class="panel-title"><div><h2>Antrean Pengajuan Pencairan (Withdraw)</h2><span>Verifikasi transfer lalu klik Setujui, atau Tolak untuk mengembalikan saldo ke affiliator.</span></div><span id="ma-payout-count">— pengajuan</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ref &amp; Tanggal</th><th>Affiliator</th><th>Tujuan Transfer</th><th>Nominal</th><th>Status</th><th></th></tr></thead>
+            <tbody id="ma-payouts-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel table-panel" style="margin-bottom:1.25rem">
+        <div class="panel-title"><div><h2>Daftar Affiliator Terdaftar</h2><span>Performa klik, leads baru, konversi, dan saldo komisi</span></div><span id="ma-aff-count">— affiliator</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Affiliator &amp; Kode</th><th>Klik / Leads / Bayar</th><th>Saldo Tersedia</th><th>Total Komisi</th><th>Status</th><th></th></tr></thead>
+            <tbody id="ma-affiliates-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="panel-title"><div><h2>Riwayat Komisi Leads Baru (30%)</h2><span>Berlaku 1x per partner baru setelah potongan diskon Rp 100.000</span></div><span id="ma-comm-count">— transaksi</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Affiliator</th><th>Partner Baru</th><th>Paket &amp; Potongan</th><th>Komisi 30%</th></tr></thead>
+            <tbody id="ma-commissions-table"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  `);
+}
+
+function renderMasterAffiliates(data) {
+  ensureMasterAffiliatesUI();
+  const s = data?.summary || {};
+  const payouts = data?.payouts || [];
+  const affiliates = data?.affiliates || [];
+  const commissions = data?.commissions || [];
+
+  const badge = $('#nav-payout-badge');
+  if (badge) {
+    const pendingCount = Number(s.pending_payouts_count || 0);
+    badge.textContent = String(pendingCount);
+    badge.classList.toggle('hidden', pendingCount <= 0);
+  }
+
+  $('#ma-active-count').textContent = `${s.active_affiliates || 0} / ${s.total_affiliates || 0}`;
+  $('#ma-total-leads').textContent = `${s.total_leads || 0} leads · ${s.converted_leads || 0} konversi bayar`;
+  $('#ma-total-earned').textContent = money(s.total_commissions_earned || 0);
+  $('#ma-avail-balance').textContent = `Saldo belum ditarik: ${money(s.total_available_balance || 0)}`;
+  $('#ma-pending-payouts').textContent = `${s.pending_payouts_count || 0} (${money(s.pending_payouts_amount || 0)})`;
+  $('#ma-total-withdrawn').textContent = `Total sudah ditransfer: ${money(s.total_withdrawn || 0)}`;
+
+  $('#ma-payout-count').textContent = `${payouts.length} pengajuan`;
+  $('#ma-payouts-table').innerHTML = payouts.length ? payouts.map((p) => `
+    <tr>
+      <td><strong>${escapeHtml(p.payout_ref)}</strong><small>${dateText(p.created_at, true)}</small></td>
+      <td><strong>${escapeHtml(p.affiliate_name)}</strong><small>${escapeHtml(p.affiliate_code)} · ${escapeHtml(p.affiliate_whatsapp || p.affiliate_email)}</small></td>
+      <td><strong>${escapeHtml(p.bank_name)} · ${escapeHtml(p.bank_account_number)}</strong><small>a.n. ${escapeHtml(p.bank_account_name)}${p.affiliate_note ? ` · "${escapeHtml(p.affiliate_note)}"` : ''}</small></td>
+      <td><strong>${money(p.amount)}</strong>${p.transfer_reference ? `<small>Ref: ${escapeHtml(p.transfer_reference)}</small>` : ''}</td>
+      <td><span class="status-pill ${p.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(p.status === 'paid' ? 'Sudah Ditransfer' : p.status === 'rejected' ? 'Ditolak' : 'Menunggu')}</span>${p.admin_note ? `<small>${escapeHtml(p.admin_note)}</small>` : ''}</td>
+      <td>
+        ${p.status === 'pending' && can('affiliates.manage')
+          ? `<button type="button" class="table-action lime-action" data-approve-payout="${p.id}">Setujui &amp; Transfer</button> <button type="button" class="table-action danger-action" data-reject-payout="${p.id}">Tolak</button>`
+          : ''}
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="6" class="muted">Belum ada pengajuan pencairan komisi.</td></tr>';
+
+  $('#ma-aff-count').textContent = `${affiliates.length} affiliator`;
+  $('#ma-affiliates-table').innerHTML = affiliates.length ? affiliates.map((a) => `
+    <tr>
+      <td><strong>${escapeHtml(a.full_name)}</strong><small>Kode: <code>${escapeHtml(a.affiliate_code)}</code> · ${escapeHtml(a.email)}</small></td>
+      <td><strong>${a.total_clicks || 0} klik</strong><small>${a.total_leads || 0} leads · ${a.converted_leads || 0} bayar</small></td>
+      <td><strong>${money(a.available_balance)}</strong><small>Ditarik: ${money(a.total_withdrawn)}</small></td>
+      <td><strong>${money(a.total_earned)}</strong><small>Komisi ${Math.round(Number(a.commission_rate || 0.3) * 100)}%</small></td>
+      <td><span class="status-pill ${a.status === 'active' ? 'active' : 'disabled'}">${escapeHtml(a.status === 'active' ? 'Aktif' : 'Ditangguhkan')}</span></td>
+      <td>
+        ${can('affiliates.manage')
+          ? `<button type="button" class="table-action ${a.status === 'active' ? 'danger-action' : 'lime-action'}" data-toggle-affiliate="${a.id}" data-next-status="${a.status === 'active' ? 'suspended' : 'active'}">${a.status === 'active' ? 'Tangguhkan' : 'Aktifkan'}</button>`
+          : ''}
+      </td>
+    </tr>
+  `).join('') : '<tr><td colspan="6" class="muted">Belum ada affiliator terdaftar.</td></tr>';
+
+  $('#ma-comm-count').textContent = `${commissions.length} transaksi`;
+  $('#ma-commissions-table').innerHTML = commissions.length ? commissions.map((c) => `
+    <tr>
+      <td>${dateText(c.created_at, true)}</td>
+      <td><strong>${escapeHtml(c.affiliate_name)}</strong><small>${escapeHtml(c.affiliate_code)}</small></td>
+      <td><strong>${escapeHtml(c.seller_name)}</strong><small>${escapeHtml(partnerTypeLabel(c.partner_type))} · ${escapeHtml(c.seller_code)}</small></td>
+      <td><strong>${escapeHtml(planLabel(c.plan_code))}</strong><small>${money(c.original_amount)} - ${money(c.discount_amount)} = ${money(c.net_paid_amount)}</small></td>
+      <td><strong style="color:#14734c">+ ${money(c.commission_amount)}</strong><small>${Math.round(Number(c.commission_rate || 0.3) * 100)}% dari neto</small></td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="muted">Belum ada komisi referal yang tercatat.</td></tr>';
+}
+
 async function loadMasterData() {
   const requests = [];
   if (can('sellers.view')) {
@@ -1296,6 +1496,12 @@ async function loadMasterData() {
     requests.push(api('/master/platform-reviews').then((data) => {
       state.masterPlatformReviews = data.reviews || [];
       renderMasterPlatformReviews();
+    }).catch(() => {}));
+  }
+  if (can('affiliates.view')) {
+    requests.push(api('/master/affiliates').then((data) => {
+      state.masterAffiliatesData = data;
+      renderMasterAffiliates(data);
     }).catch(() => {}));
   }
   if (can('users.view')) requests.push(api('/users').then((data) => { state.users = data.users; renderUsers(); }));
@@ -1446,28 +1652,31 @@ function ensureSellerWorkspaceUI() {
     <section id="seller-subscription-view" class="view-section hidden">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Seller dashboard · Pembayaran QRIS</p>
-          <h2>Langganan Partner Seller</h2>
-          <p class="muted">Perpanjang atau upgrade paket langganan Asakisah.id Anda langsung via QRIS pada halaman pembayaran privat.</p>
+          <p class="eyebrow" id="sub-eyebrow">Dashboard Partner · Pembayaran QRIS</p>
+          <h2 id="sub-heading">Langganan Partner Asakisah.id</h2>
+          <p class="muted" id="sub-subtitle">Perpanjang atau aktifkan paket langganan Anda langsung via QRIS pada halaman pembayaran privat.</p>
         </div>
       </div>
       <div class="stats" id="seller-sub-stats">
-        <article><p>Status Langganan</p><strong id="sub-status-text">—</strong><span id="sub-cycle-text">Memuat paket…</span></article>
+        <article><p>Status &amp; Kategori</p><strong id="sub-status-text">—</strong><span id="sub-cycle-text">Memuat paket…</span></article>
         <article><p>Masa Aktif Hingga</p><strong id="sub-expiry-text">—</strong><span id="sub-days-text">—</span></article>
         <article><p>Metode Pembayaran</p><strong>QRIS Dinamis</strong><span>Dialihkan ke halaman pembayaran privat</span></article>
       </div>
-      <div class="panels" style="margin-bottom:1.25rem">
-        <article class="panel">
-          <div class="panel-title"><div><h2>Starter Bulanan</h2><span>Rp 150.000 / 30 hari · Subdomain gratis</span></div></div>
-          <p class="muted" style="margin:.75rem 0 1rem">Akses seluruh katalog template, Design Studio, etalase white-label, dan unlimited klien.</p>
-          <button type="button" class="accent-button" data-pay-seller-sub="monthly">Bayar Bulanan via QRIS →</button>
-        </article>
-        <article class="panel">
-          <div class="panel-title"><div><h2>Partner Tahunan (Hemat 33%)</h2><span>Rp 1.200.000 / 365 hari · Custom Domain Ready</span></div></div>
-          <p class="muted" style="margin:.75rem 0 1rem">Hemat Rp 600.000/tahun (setara Rp 100.000/bulan) + dukungan setup custom domain dan pembayaran QRIS mitra.</p>
-          <button type="button" class="accent-button" data-pay-seller-sub="yearly">Bayar Tahunan via QRIS →</button>
-        </article>
-      </div>
+      <article id="seller-sub-referral-box" class="panel" style="min-height:0;margin-bottom:1.15rem">
+        <div class="panel-title">
+          <div>
+            <h2>Kode Referal Affiliator (Diskon Rp 100.000)</h2>
+            <span id="sub-ref-desc">Berlaku satu kali untuk pembayaran langganan pertama (leads baru).</span>
+          </div>
+          <span id="sub-ref-badge" class="status-pill disabled">Opsional</span>
+        </div>
+        <div id="sub-ref-input-row" style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.85rem">
+          <input id="sub-referral-input" maxlength="32" placeholder="Masukkan kode referal (contoh: ASA-RINA99)" style="max-width:300px;text-transform:uppercase" />
+          <button type="button" id="sub-referral-apply-btn" class="secondary-button">Cek &amp; Terapkan Diskon</button>
+          <small id="sub-ref-feedback" class="muted" style="margin:0"></small>
+        </div>
+      </article>
+      <div id="seller-sub-plans-grid" class="panels" style="margin-bottom:1.25rem"></div>
       <article class="panel table-panel">
         <div class="panel-title"><div><h2>Riwayat Pembayaran Langganan QRIS</h2><span>Klik Bayar QRIS untuk melanjutkan transaksi pending</span></div></div>
         <div class="table-wrap">
@@ -1665,36 +1874,118 @@ async function loadSellerCatalog() {
   renderSellerClientReviews();
 }
 
+let sellerSubMeta = { plans: [], referral: null, appliedReferralCode: '', appliedDiscount: 0 };
+
+function renderSellerSubPlans() {
+  const grid = $('#seller-sub-plans-grid');
+  if (!grid) return;
+  const plans = sellerSubMeta.plans || [];
+  const discount = Number(sellerSubMeta.appliedDiscount || 0);
+  grid.innerHTML = plans.map((p) => {
+    const orig = Number(p.amount || 0);
+    const appliedDisc = discount > 0 && orig > 1000 ? Math.min(discount, orig - 1000) : 0;
+    const net = Math.max(1000, orig - appliedDisc);
+    const priceHtml = appliedDisc > 0
+      ? `<span style="text-decoration:line-through;opacity:.6;margin-right:.45rem">${money(orig)}</span><strong style="color:#14734c">${money(net)}</strong> <small style="color:#14734c">(Hemat ${money(appliedDisc)} · Pembayaran Pertama)</small>`
+      : `<strong>${money(orig)}</strong> / ${p.durationDays === 365 ? '365 hari' : '30 hari'}`;
+    return `
+      <article class="panel">
+        <div class="panel-title"><div><h2>${escapeHtml(p.name)}</h2><span>${priceHtml}</span></div></div>
+        <p class="muted" style="margin:.75rem 0 1rem">${escapeHtml(p.description || '')}</p>
+        <button type="button" class="accent-button" data-pay-seller-sub="${escapeHtml(p.code)}">Bayar ${money(net)} via QRIS →</button>
+      </article>
+    `;
+  }).join('');
+}
+
 async function loadSellerSubscription() {
   const data = await api('/seller/subscription');
   const s = data.seller || {};
-  $('#sub-status-text').textContent = statusText(s.status || 'active');
-  $('#sub-cycle-text').textContent = s.billing_cycle === 'yearly' ? 'Paket Partner Tahunan' : 'Paket Starter Bulanan';
+  const wo = s.partner_type === 'mitra_wo';
+  const ref = data.referral_eligibility || {};
+
+  $('#sub-eyebrow').textContent = wo ? 'Mitra Wedding Organizer · Pembayaran QRIS' : 'Reseller Dashboard · Pembayaran QRIS';
+  $('#sub-heading').textContent = wo ? 'Langganan Mitra Wedding Organizer' : 'Langganan Partner Reseller';
+  $('#sub-subtitle').textContent = wo
+    ? 'Paket tahunan khusus Mitra Wedding Organizer (tanpa landing page etalase, fokus operasional klien & Design Studio).'
+    : 'Perpanjang atau upgrade paket Reseller Asakisah.id Anda langsung via QRIS pada halaman pembayaran privat.';
+
+  $('#sub-status-text').textContent = `${statusText(s.status || 'active')} · ${wo ? 'Mitra WO' : 'Reseller'}`;
+  $('#sub-cycle-text').textContent = wo ? 'Mitra WO Tahunan (Rp 1.000.000/thn)' : (s.billing_cycle === 'yearly' ? 'Reseller Partner Tahunan' : 'Reseller Starter Bulanan');
   $('#sub-expiry-text').textContent = dateText(s.expiry_date);
   const days = Number(s.days_remaining);
   $('#sub-days-text').textContent = Number.isFinite(days)
     ? (days >= 0 ? `Tersisa ${days} hari` : `Lewat ${Math.abs(days)} hari`)
     : 'Belum diatur';
+
+  sellerSubMeta.plans = data.plans || [];
+  sellerSubMeta.referral = ref;
+  sellerSubMeta.appliedReferralCode = ref.referred_code_used || '';
+  sellerSubMeta.appliedDiscount = Number(ref.discount_amount || 0);
+
+  const refInput = $('#sub-referral-input');
+  const refBtn = $('#sub-referral-apply-btn');
+  const refBadge = $('#sub-ref-badge');
+  const refFeedback = $('#sub-ref-feedback');
+  const refRow = $('#sub-ref-input-row');
+
+  if (!ref.eligible_for_first_payment_discount) {
+    refBadge.className = 'status-pill disabled';
+    refBadge.textContent = 'Khusus Pembayaran Pertama';
+    $('#sub-ref-desc').textContent = 'Akun ini sudah pernah menyelesaikan langganan sebelumnya. Diskon referal Rp 100.000 hanya berlaku 1x untuk leads baru.';
+    refRow?.classList.add('hidden');
+  } else if (ref.referred_code_used) {
+    refBadge.className = 'status-pill active';
+    refBadge.textContent = `Aktif · -${money(ref.discount_amount || 100000)}`;
+    $('#sub-ref-desc').textContent = `Kode referal ${ref.referred_code_used}${ref.affiliate_name ? ` (${ref.affiliate_name})` : ''} sudah terpasang! Potongan ${money(ref.discount_amount || 100000)} otomatis diterapkan saat bayar pertama.`;
+    if (refInput) { refInput.value = ref.referred_code_used; refInput.disabled = true; }
+    if (refBtn) refBtn.classList.add('hidden');
+    if (refFeedback) { refFeedback.style.color = '#14734c'; refFeedback.textContent = '✓ Siap dipotong otomatis di QRIS checkout.'; }
+    refRow?.classList.remove('hidden');
+  } else {
+    refBadge.className = 'status-pill disabled';
+    refBadge.textContent = 'Potongan Rp 100.000';
+    $('#sub-ref-desc').textContent = 'Punya kode referal dari Affiliator? Masukkan di bawah untuk mendapat potongan Rp 100.000 pada pembayaran pertama Anda.';
+    if (refInput) {
+      refInput.disabled = false;
+      const saved = String(localStorage.getItem('asakisah_ref_code') || '').trim().toUpperCase();
+      if (saved && !refInput.value) refInput.value = saved;
+    }
+    if (refBtn) refBtn.classList.remove('hidden');
+    if (refFeedback) refFeedback.textContent = '';
+    refRow?.classList.remove('hidden');
+  }
+
+  renderSellerSubPlans();
+
   const rows = data.payments || [];
-  $('#seller-sub-history-table').innerHTML = rows.length ? rows.map((p) => `
+  $('#seller-sub-history-table').innerHTML = rows.length ? rows.map((p) => {
+    const discTag = Number(p.discount_amount || 0) > 0
+      ? `<small style="color:#14734c">Diskon -${money(p.discount_amount, p.currency)} (${escapeHtml(p.referral_code_used || 'REF')})</small>`
+      : '';
+    return `
     <tr>
       <td><strong>${escapeHtml(p.payment_ref)}</strong></td>
-      <td>${p.plan_code === 'yearly' ? 'Partner Tahunan' : 'Starter Bulanan'}</td>
-      <td>${money(p.amount, p.currency)}</td>
+      <td>${escapeHtml(planLabel(p.plan_code))}</td>
+      <td><strong>${money(p.amount, p.currency)}</strong>${discTag}</td>
       <td><span class="status-pill ${p.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(p.status)}</span></td>
       <td>${dateText(p.paid_at || p.created_at, true)}</td>
       <td>
         ${p.status === 'pending' ? `<a class="table-action lime-action" href="payment.html?type=seller_subscription&ref=${encodeURIComponent(p.payment_ref)}">Bayar QRIS →</a>` : ''}
       </td>
     </tr>
-  `).join('') : '<tr><td colspan="6" class="muted">Belum ada riwayat pembayaran langganan QRIS.</td></tr>';
+  `;
+  }).join('') : '<tr><td colspan="6" class="muted">Belum ada riwayat pembayaran langganan QRIS.</td></tr>';
 }
 
 async function startSellerSubscriptionQris(planCode) {
   try {
+    const referralCode = sellerSubMeta.referral?.eligible_for_first_payment_discount
+      ? String(sellerSubMeta.appliedReferralCode || $('#sub-referral-input')?.value || '').trim().toUpperCase()
+      : '';
     const res = await api('/seller/subscription/checkout-qris', {
       method: 'POST',
-      body: JSON.stringify({ planCode })
+      body: JSON.stringify({ planCode, referralCode: referralCode || undefined })
     });
     if (res?.paymentPageUrl) {
       location.href = res.paymentPageUrl;
@@ -2378,13 +2669,15 @@ function renderCheckoutTransactions() {
 }
 
 async function loadSellerData() {
+  const wo = isMitraWo();
+  syncPartnerTierVisibility();
   const [overview, clients, templates, topups, sfOrders, checkoutTx, myPlatformRev] = await Promise.all([
     api('/seller/overview'),
     api('/clients'),
     api('/client-templates'),
     api('/client-topups'),
-    api('/seller/storefront-orders').catch(() => ({ orders: [] })),
-    api('/seller/checkout-transactions').catch(() => ({ transactions: [] })),
+    wo ? Promise.resolve({ orders: [] }) : api('/seller/storefront-orders').catch(() => ({ orders: [] })),
+    wo ? Promise.resolve({ transactions: [] }) : api('/seller/checkout-transactions').catch(() => ({ transactions: [] })),
     api('/seller/platform-review').catch(() => ({ review: null, seller: null }))
   ]);
   renderSellerOverview(overview);
@@ -2393,7 +2686,7 @@ async function loadSellerData() {
     const sel = myPlatformRev?.seller;
     $('#spr-rating').value = String(rev?.rating || 5);
     $('#spr-name').value = rev?.author_name || state.profile?.name || '';
-    $('#spr-role').value = rev?.author_role || (sel?.seller_name ? `Owner · ${sel.seller_name}` : '');
+    $('#spr-role').value = rev?.author_role || (sel?.seller_name ? `${wo ? 'Mitra WO' : 'Owner'} · ${sel.seller_name}` : '');
     $('#spr-comment').value = rev?.comment || '';
   }
   state.clients = clients.clients;
@@ -2403,8 +2696,10 @@ async function loadSellerData() {
   state.checkoutTransactions = checkoutTx.transactions || [];
   renderClients();
   renderSellerTopups();
-  renderStorefrontOrders();
-  renderCheckoutTransactions();
+  if (!wo) {
+    renderStorefrontOrders();
+    renderCheckoutTransactions();
+  }
   $('#add-client-button').classList.toggle('hidden', !can('clients.manage'));
 }
 
@@ -2811,6 +3106,317 @@ async function loadClientPortalTemplates() {
 }
 
 // =============================================================================
+// AFFILIATOR DASHBOARD: REFERRAL CODE, CLICKS/LEADS, 30% COMMISSIONS & PAYOUTS
+// =============================================================================
+function ensureAffiliatePortalUI() {
+  if ($('#affiliate-overview-view')) return;
+  $('#client-nav').insertAdjacentHTML('afterend', `
+    <nav id="affiliate-nav" class="hidden">
+      <a class="active" href="#affiliate-overview" data-view="affiliate-overview">Ringkasan &amp; Referal</a>
+      <a href="#affiliate-commissions" data-view="affiliate-commissions">Leads &amp; Komisi 30%</a>
+      <a href="#affiliate-payouts" data-view="affiliate-payouts">Pencairan &amp; Rekening</a>
+    </nav>
+  `);
+
+  $('#client-templates-view').insertAdjacentHTML('afterend', `
+    <section id="affiliate-overview-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Affiliator Dashboard · Tanpa Landing Page</p>
+          <h2>Ringkasan Saldo &amp; Link Referal</h2>
+          <p class="muted">Bagikan kode atau link referal Anda ke Wedding Organizer &amp; calon Reseller. Leads baru mendapat <strong>diskon Rp 100.000</strong> pada pembayaran pertama dan Anda langsung mendapat <strong>komisi 30%</strong> (berlaku 1x per leads baru).</p>
+        </div>
+        <button type="button" class="accent-button" data-goto-view="affiliate-payouts">Tarik Komisi →</button>
+      </div>
+
+      <div class="stats">
+        <article><p>Saldo Siap Tarik</p><strong id="aff-available-balance">Rp0</strong><span id="aff-pending-payout-note">Pending withdraw: Rp0</span></article>
+        <article><p>Total Komisi Terkumpul</p><strong id="aff-total-earned">Rp0</strong><span id="aff-total-withdrawn-note">Sudah ditarik: Rp0</span></article>
+        <article><p>Performa Leads</p><strong id="aff-leads-ratio">0 / 0</strong><span id="aff-clicks-note">0 klik · Konversi 0%</span></article>
+      </div>
+
+      <div class="panels" style="margin-bottom:1.25rem">
+        <article class="panel">
+          <div class="panel-title">
+            <div><h2>Kode &amp; Link Referal Anda</h2><span>Tempel di bio IG, TikTok, atau kirim via WhatsApp</span></div>
+            <span id="aff-status-pill" class="status-pill active">Aktif</span>
+          </div>
+          <div style="display:grid;gap:.85rem;margin-top:1rem">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.9rem 1rem;border-radius:14px;background:#faf5e9;border:1.5px dashed #d4a24c;flex-wrap:wrap">
+              <div>
+                <small class="muted" style="display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em">Kode Referal Unik</small>
+                <strong id="aff-code-display" style="font-size:1.5rem;letter-spacing:.08em;color:#1c1510">—</strong>
+              </div>
+              <button type="button" id="aff-copy-code-btn" class="accent-button">Salin Kode</button>
+            </div>
+
+            <label style="display:grid;gap:.3rem;font-size:.8rem;font-weight:700">Link Landing Page (Rekomendasi — Lengkap Info &amp; Demo)
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <input id="aff-link-landing" readonly style="flex:1;min-width:220px" />
+                <button type="button" id="aff-copy-landing-btn" class="secondary-button">Salin Link</button>
+              </div>
+            </label>
+
+            <label style="display:grid;gap:.3rem;font-size:.8rem;font-weight:700">Link Daftar Langsung (Otomatis Terisi Kode Referal)
+              <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                <input id="aff-link-register" readonly style="flex:1;min-width:220px" />
+                <button type="button" id="aff-copy-register-btn" class="secondary-button">Salin Link</button>
+              </div>
+            </label>
+            <small id="aff-copy-feedback" class="muted" style="margin:0;color:#14734c;font-weight:600;min-height:1em"></small>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-title"><div><h2>Simulasi Komisi 30% (1x Leads Baru)</h2><span>Setelah potongan diskon Rp 100.000</span></div></div>
+          <div id="aff-commission-tiers" style="display:grid;gap:.65rem;margin-top:1rem"></div>
+          <p class="muted" style="margin:.9rem 0 0;font-size:.78rem">Catatan: Komisi dihitung <strong>satu kali</strong> saat Mitra WO / Reseller baru yang memakai kode Anda menyelesaikan pembayaran langganan pertamanya (bukan repetitif pada perpanjangan bulan/tahun berikutnya).</p>
+        </article>
+      </div>
+
+      <article class="panel" style="min-height:0">
+        <div class="panel-title"><div><h2>Kit Promosi &amp; Pesan WhatsApp Siap Kirim</h2><span>Otomatis menyisipkan kode &amp; link referal Anda</span></div></div>
+        <div style="display:grid;gap:.75rem;margin-top:1rem">
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <button type="button" class="table-action lime-action" data-aff-promo="wo">Template Prospek Wedding Organizer</button>
+            <button type="button" class="table-action" data-aff-promo="reseller">Template Calon Reseller</button>
+            <button type="button" class="table-action" data-aff-promo="story">Caption IG / TikTok / Threads</button>
+          </div>
+          <textarea id="aff-promo-text" rows="5" readonly style="width:100%;border:1px solid #dfd3be;border-radius:12px;padding:.8rem;font:inherit;font-size:.86rem;background:#faf8f4"></textarea>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button type="button" id="aff-copy-promo-btn" class="secondary-button">Salin Teks Promosi</button>
+            <a id="aff-share-wa-btn" class="accent-button template-preview-link" href="#" target="_blank" rel="noopener" style="padding:.75rem 1.05rem;border-radius:10px">Kirim via WhatsApp ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="affiliate-commissions-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Affiliator Dashboard · Tracking</p>
+          <h2>Daftar Leads &amp; Riwayat Komisi 30%</h2>
+          <p class="muted">Pantau setiap Mitra WO &amp; Reseller yang mendaftar lewat kode Anda beserta status pembayaran pertamanya.</p>
+        </div>
+      </div>
+
+      <article class="panel table-panel" style="margin-bottom:1.25rem">
+        <div class="panel-title"><div><h2>Leads Mendaftar Pakai Kode Anda</h2><span>Komisi otomatis masuk saldo saat leads menyelesaikan pembayaran pertama</span></div><span id="aff-leads-count">— leads</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Partner / Usaha</th><th>Kategori</th><th>Tanggal Daftar</th><th>Status Konversi</th><th>Komisi Anda</th></tr></thead>
+            <tbody id="aff-leads-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel table-panel">
+        <div class="panel-title"><div><h2>Riwayat Komisi Masuk (30%)</h2><span>Rincian harga paket, potongan Rp 100.000, bayar neto, dan komisi 30%</span></div><span id="aff-comm-count">— transaksi</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Partner Baru</th><th>Paket</th><th>Harga &amp; Potongan</th><th>Komisi 30%</th></tr></thead>
+            <tbody id="aff-commissions-table"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="affiliate-payouts-view" class="view-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Affiliator Dashboard · Withdraw</p>
+          <h2>Pencairan Saldo &amp; Pengaturan Rekening</h2>
+          <p class="muted">Minimal pencairan Rp 50.000. Pengajuan diverifikasi dan ditransfer ke Bank / E-Wallet Anda oleh tim Master Admin.</p>
+        </div>
+      </div>
+
+      <div class="panels" style="margin-bottom:1.25rem">
+        <article class="panel">
+          <div class="panel-title"><div><h2>Ajukan Pencairan (Withdraw)</h2><span id="aff-wd-balance-label">Saldo siap tarik: Rp0</span></div></div>
+          <form id="affiliate-payout-form" class="user-form" style="margin-top:1rem">
+            <label>Nominal Penarikan (IDR · Min. Rp 50.000)
+              <div style="display:flex;gap:.5rem">
+                <input id="aff-wd-amount" type="number" min="50000" step="1000" required placeholder="50000" />
+                <button type="button" id="aff-wd-max-btn" class="secondary-button" style="white-space:nowrap">Tarik Semua</button>
+              </div>
+            </label>
+            <label>Bank / E-Wallet Tujuan
+              <select id="aff-wd-bank" required>
+                <option value="">Pilih Bank / E-Wallet</option>
+                <option value="BCA">Bank BCA</option>
+                <option value="Mandiri">Bank Mandiri</option>
+                <option value="BRI">Bank BRI</option>
+                <option value="BNI">Bank BNI</option>
+                <option value="BSI">Bank Syariah Indonesia (BSI)</option>
+                <option value="CIMB Niaga">CIMB Niaga</option>
+                <option value="SeaBank">SeaBank</option>
+                <option value="Bank Jago">Bank Jago</option>
+                <option value="GoPay">GoPay</option>
+                <option value="OVO">OVO</option>
+                <option value="DANA">DANA</option>
+                <option value="ShopeePay">ShopeePay</option>
+              </select>
+            </label>
+            <label>Nomor Rekening / No. E-Wallet<input id="aff-wd-number" required maxlength="60" placeholder="Contoh: 1234567890" /></label>
+            <label>Nama Pemilik Rekening<input id="aff-wd-holder" required maxlength="160" placeholder="Sesuai buku tabungan / e-wallet" /></label>
+            <label style="grid-column:1/-1">Catatan (Opsional)<input id="aff-wd-note" maxlength="280" placeholder="Misal: Konfirmasi via WA jika sudah ditransfer" /></label>
+            <p id="aff-wd-status" class="form-error"></p>
+            <div class="form-actions"><button type="submit" id="aff-wd-submit">Ajukan Pencairan Saldo <span>→</span></button></div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-title"><div><h2>Profil, Kode Referal &amp; Rekening Default</h2><span>Simpan rekening agar tidak perlu mengisi ulang</span></div></div>
+          <form id="affiliate-profile-form" class="user-form" style="margin-top:1rem">
+            <label>Nama Lengkap<input id="aff-prof-name" required maxlength="160" /></label>
+            <label>No. WhatsApp<input id="aff-prof-wa" type="tel" maxlength="30" placeholder="081234567890" /></label>
+            <label>Kode Referal Unik (4–20 karakter)<input id="aff-prof-code" required minlength="4" maxlength="20" style="text-transform:uppercase" /></label>
+            <label>Bank / E-Wallet Default<input id="aff-prof-bank" maxlength="80" placeholder="BCA / Mandiri / GoPay / DANA" /></label>
+            <label>No. Rekening Default<input id="aff-prof-number" maxlength="60" placeholder="1234567890" /></label>
+            <label>Atas Nama Rekening<input id="aff-prof-holder" maxlength="160" placeholder="Nama pemilik rekening" /></label>
+            <p id="aff-prof-status" class="form-error"></p>
+            <div class="form-actions"><button type="submit">Simpan Profil &amp; Kode <span>→</span></button></div>
+          </form>
+        </article>
+      </div>
+
+      <article class="panel table-panel">
+        <div class="panel-title"><div><h2>Riwayat Pengajuan Pencairan</h2><span>Pantau status verifikasi &amp; referensi transfer dari Master Admin</span></div><span id="aff-payout-count">— pengajuan</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Referensi</th><th>Tujuan Transfer</th><th>Nominal</th><th>Status</th><th>Tanggal &amp; Bukti Ref</th></tr></thead>
+            <tbody id="aff-payouts-table"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  `);
+}
+
+function buildAffiliatePromoCopy(type, code, landingUrl) {
+  if (type === 'wo') {
+    return `Halo Kak! Untuk kebutuhan Wedding Organizer yang butuh undangan digital premium (220+ tema adat Nusantara, Modern, sampai Game 3D interaktif) buat semua klien mempelai tanpa ribet bikin landing page, bisa pakai Asakisah.id kategori *Mitra Wedding Organizer* (Rp 1.000.000/tahun, unlimited klien!).\n\nGunakan kode referal *${code}* saat daftar/bayar pertama untuk langsung dapat *potongan Rp 100.000* (jadi Rp 900.000 saja di tahun pertama):\n${landingUrl}`;
+  }
+  if (type === 'story') {
+    return `Mau buka jasa undangan digital (220+ tema termasuk Game 3D RPG) lengkap dengan website etalase atas nama brand sendiri, atau gabung jadi Mitra Wedding Organizer?\n\nPakai kode referal ${code} di Asakisah.id untuk diskon Rp 100.000 di pembayaran pertama!\nCek demonya di sini: ${landingUrl}`;
+  }
+  return `Halo Kak! Mau mulai bisnis undangan digital white-label dengan 220+ template siap jual (termasuk undangan Game 3D & Adat Nusantara) + website etalase sendiri tanpa bagi hasil?\n\nDaftar Reseller Asakisah.id pakai kode referal *${code}* dan dapatkan *potongan Rp 100.000* langsung pada pembayaran langganan pertama (uji coba 14 hari gratis!):\n${landingUrl}`;
+}
+
+function getAffiliatePublicOrigin() {
+  if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+    return location.origin && location.origin !== 'null' ? location.origin : 'https://asakisah.id';
+  }
+  return location.origin;
+}
+
+async function loadAffiliatePortal() {
+  ensureAffiliatePortalUI();
+  const data = await api('/affiliate/overview');
+  state.affiliateData = data;
+  state.affiliateProfile = data.profile;
+  renderAffiliatePortal(data);
+}
+
+function renderAffiliatePortal(data) {
+  const p = data?.profile || {};
+  const s = data?.summary || {};
+  const rules = data?.rules || {};
+  const leads = data?.leads || [];
+  const commissions = data?.commissions || [];
+  const payouts = data?.payouts || [];
+
+  const origin = getAffiliatePublicOrigin();
+  const code = p.affiliate_code || '';
+  const landingUrl = `${origin}/landing.html?ref=${encodeURIComponent(code)}`;
+  const registerUrl = `${origin}/index.html?mode=register&ref=${encodeURIComponent(code)}`;
+
+  $('#aff-available-balance').textContent = money(s.available_balance || 0);
+  $('#aff-pending-payout-note').textContent = `Sedang diproses withdraw: ${money(s.pending_payout_amount || 0)}`;
+  $('#aff-total-earned').textContent = money(s.total_earned || 0);
+  $('#aff-total-withdrawn-note').textContent = `Total sudah dicairkan: ${money(s.total_withdrawn || 0)}`;
+  $('#aff-leads-ratio').textContent = `${s.converted_leads || 0} bayar / ${s.total_leads || 0} leads`;
+  $('#aff-clicks-note').textContent = `${s.total_clicks || 0} klik (${s.unique_clicks || 0} unik) · Konversi ${s.conversion_rate || 0}%`;
+
+  const statusPill = $('#aff-status-pill');
+  if (statusPill) {
+    statusPill.className = `status-pill ${p.status === 'active' ? 'active' : 'disabled'}`;
+    statusPill.textContent = p.status === 'active' ? 'Kode Aktif' : 'Ditangguhkan';
+  }
+  $('#aff-code-display').textContent = code || '—';
+  $('#aff-link-landing').value = landingUrl;
+  $('#aff-link-register').value = registerUrl;
+
+  const tiers = rules.sample_commissions || [];
+  $('#aff-commission-tiers').innerHTML = tiers.map((t) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.7rem .85rem;border-radius:12px;background:#faf8f4;border:1px solid #e7decd">
+      <div>
+        <strong style="display:block;font-size:.86rem">${escapeHtml(t.label)}</strong>
+        <small class="muted">${money(t.original_price)} − ${money(t.discount)} = <strong>${money(t.net_paid)}</strong></small>
+      </div>
+      <div style="text-align:right;flex-shrink:0;white-space:nowrap">
+        <strong style="color:#14734c;font-size:.98rem">+ ${money(t.commission)}</strong>
+        <small class="muted" style="display:block">Komisi 30%</small>
+      </div>
+    </div>
+  `).join('');
+
+  const promoArea = $('#aff-promo-text');
+  if (promoArea) {
+    const activePromoType = promoArea.dataset.promoType || 'wo';
+    const text = buildAffiliatePromoCopy(activePromoType, code, landingUrl);
+    promoArea.value = text;
+    const waBtn = $('#aff-share-wa-btn');
+    if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  }
+
+  $('#aff-leads-count').textContent = `${leads.length} leads`;
+  $('#aff-leads-table').innerHTML = leads.length ? leads.map((l) => `
+    <tr>
+      <td><strong>${escapeHtml(l.seller_name)}</strong><small>${escapeHtml(l.seller_id)}</small></td>
+      <td><span class="status-pill ${l.partner_type === 'mitra_wo' ? 'disabled' : 'active'}">${escapeHtml(partnerTypeLabel(l.partner_type))}</span></td>
+      <td>${dateText(l.created_at, true)}</td>
+      <td><span class="status-pill ${l.commission_amount ? 'active' : 'disabled'}">${l.commission_amount ? 'Sudah Bayar Pertama ✓' : 'Trial / Belum Bayar'}</span></td>
+      <td>${l.commission_amount ? `<strong style="color:#14734c">+ ${money(l.commission_amount)}</strong><small>${escapeHtml(planLabel(l.paid_plan_code))}</small>` : '<span class="muted">Menunggu bayar pertama</span>'}</td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="muted">Belum ada Mitra WO atau Reseller yang mendaftar dengan kode Anda. Mulai bagikan link referal Anda!</td></tr>';
+
+  $('#aff-comm-count').textContent = `${commissions.length} komisi`;
+  $('#aff-commissions-table').innerHTML = commissions.length ? commissions.map((c) => `
+    <tr>
+      <td>${dateText(c.created_at, true)}</td>
+      <td><strong>${escapeHtml(c.seller_name)}</strong><small>${escapeHtml(partnerTypeLabel(c.partner_type))} · ${escapeHtml(c.seller_code)}</small></td>
+      <td>${escapeHtml(planLabel(c.plan_code))}</td>
+      <td><strong>${money(c.net_paid_amount)}</strong><small>Asli ${money(c.original_amount)} − Diskon ${money(c.discount_amount)}</small></td>
+      <td><strong style="color:#14734c">+ ${money(c.commission_amount)}</strong><small>${Math.round(Number(c.commission_rate || 0.3) * 100)}%</small></td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="muted">Belum ada komisi yang masuk.</td></tr>';
+
+  $('#aff-wd-balance-label').textContent = `Saldo siap tarik: ${money(s.available_balance || 0)} (Min. ${money(rules.min_withdraw_amount || 50000)})`;
+  if ($('#aff-wd-bank') && p.bank_name && !$('#aff-wd-bank').value) $('#aff-wd-bank').value = p.bank_name;
+  if ($('#aff-wd-number') && p.bank_account_number && !$('#aff-wd-number').value) $('#aff-wd-number').value = p.bank_account_number;
+  if ($('#aff-wd-holder') && p.bank_account_name && !$('#aff-wd-holder').value) $('#aff-wd-holder').value = p.bank_account_name;
+
+  $('#aff-prof-name').value = p.full_name || '';
+  $('#aff-prof-wa').value = p.whatsapp_number || '';
+  $('#aff-prof-code').value = p.affiliate_code || '';
+  $('#aff-prof-bank').value = p.bank_name || '';
+  $('#aff-prof-number').value = p.bank_account_number || '';
+  $('#aff-prof-holder').value = p.bank_account_name || '';
+
+  $('#aff-payout-count').textContent = `${payouts.length} pengajuan`;
+  $('#aff-payouts-table').innerHTML = payouts.length ? payouts.map((wd) => `
+    <tr>
+      <td><strong>${escapeHtml(wd.payout_ref)}</strong><small>${dateText(wd.created_at, true)}</small></td>
+      <td><strong>${escapeHtml(wd.bank_name)} · ${escapeHtml(wd.bank_account_number)}</strong><small>a.n. ${escapeHtml(wd.bank_account_name)}</small></td>
+      <td><strong>${money(wd.amount)}</strong></td>
+      <td><span class="status-pill ${wd.status === 'paid' ? 'active' : 'disabled'}">${escapeHtml(wd.status === 'paid' ? 'Sudah Ditransfer' : wd.status === 'rejected' ? 'Ditolak (Saldo Kembali)' : 'Menunggu Transfer')}</span></td>
+      <td>${wd.processed_at ? dateText(wd.processed_at, true) : '—'}${wd.transfer_reference ? `<small>Ref: ${escapeHtml(wd.transfer_reference)}</small>` : ''}${wd.admin_note ? `<small>${escapeHtml(wd.admin_note)}</small>` : ''}</td>
+    </tr>
+  `).join('') : '<tr><td colspan="5" class="muted">Belum ada riwayat pencairan komisi.</td></tr>';
+}
+
+// =============================================================================
 // SESSION BOOT & EVENT LISTENERS
 // =============================================================================
 async function openDashboard() {
@@ -2818,19 +3424,24 @@ async function openDashboard() {
     const session = await api('/auth/me');
     state.profile = session.admin;
     state.sellerWorkspace = session.sellerWorkspace;
+    state.affiliateProfile = session.affiliateProfile;
     $('#admin-name').textContent = state.profile.display_name || state.profile.email;
     document.querySelectorAll('[data-permission]').forEach((link) => {
       link.classList.toggle('hidden', !can(link.dataset.permission));
     });
-    const initial = location.hash.includes('client') && dashboardAccess('client')
-      ? 'client'
-      : location.hash.includes('seller') && dashboardAccess('seller')
-        ? 'seller'
-        : dashboardAccess('master')
-          ? 'master'
-          : dashboardAccess('seller')
-            ? 'seller'
-            : 'client';
+    const initial = location.hash.includes('affiliate') && dashboardAccess('affiliate')
+      ? 'affiliate'
+      : location.hash.includes('client') && dashboardAccess('client')
+        ? 'client'
+        : location.hash.includes('seller') && dashboardAccess('seller')
+          ? 'seller'
+          : dashboardAccess('master')
+            ? 'master'
+            : dashboardAccess('seller')
+              ? 'seller'
+              : dashboardAccess('affiliate')
+                ? 'affiliate'
+                : 'client';
     if (!dashboardAccess(initial)) throw new Error('Akun ini belum memiliki akses dashboard.');
     $('#login-view').classList.add('hidden');
     $('#dashboard-view').classList.remove('hidden');
@@ -2845,6 +3456,7 @@ async function openDashboard() {
 }
 
 ensureFinanceUI();
+ensureMasterAffiliatesUI();
 ensureMasterLeadsUI();
 ensureTemplateUI();
 ensureMasterAssetsAuditUI();
@@ -2853,6 +3465,7 @@ ensureSellerLockUI();
 ensureInvoiceDesignUI();
 ensureSellerWorkspaceUI();
 ensureClientPortalUI();
+ensureAffiliatePortalUI();
 
 $('#back-to-sellers').addEventListener('click', () => showView('sellers'));
 
@@ -2870,20 +3483,105 @@ $('#auth-tab-register')?.addEventListener('click', () => {
   $('#auth-login-pane').classList.add('hidden');
 });
 
+function syncIndexRegisterFormByPartner() {
+  const pt = $('#reg-partner-type')?.value || 'reseller';
+  const isWo = pt === 'mitra_wo';
+  const isAff = pt === 'affiliator';
+  $('#reg-domain-wrap')?.classList.toggle('hidden', isWo || isAff);
+  if ($('#reg-seller-domain')) $('#reg-seller-domain').required = !isWo && !isAff;
+  $('#reg-preferred-code-wrap')?.classList.toggle('hidden', !isAff);
+  $('#reg-referral-wrap')?.classList.toggle('hidden', isAff);
+  if ($('#reg-name-label')) {
+    $('#reg-name-label').textContent = isAff ? 'Nama Lengkap Affiliator' : (isWo ? 'Nama Wedding Organizer' : 'Nama Usaha / Brand');
+  }
+  if ($('#reg-seller-name')) {
+    $('#reg-seller-name').placeholder = isAff ? 'Contoh: Rina Kartika' : (isWo ? 'Contoh: Mahar Wedding Organizer' : 'Contoh: Studio Undangan Nusantara');
+  }
+  if ($('#reg-submit-btn')) {
+    $('#reg-submit-btn').innerHTML = isAff
+      ? 'Daftar Affiliator Gratis <span>→</span>'
+      : (isWo ? 'Daftar Mitra WO (Trial 14 Hari) <span>→</span>' : 'Daftar Reseller (Trial 14 Hari) <span>→</span>');
+  }
+}
+
+let indexRefTimer = null;
+async function validateIndexRegisterReferral() {
+  const hint = $('#reg-referral-hint');
+  const code = String($('#reg-referral-code')?.value || '').trim().toUpperCase();
+  if (!hint) return;
+  if (!code) {
+    hint.style.color = '';
+    hint.textContent = '';
+    return;
+  }
+  try {
+    const res = await fetch(`${API_URL}/public/referral/validate?code=${encodeURIComponent(code)}`);
+    const info = await res.json();
+    if (info?.valid) {
+      hint.style.color = '#14734c';
+      hint.textContent = `✓ ${info.message}`;
+      localStorage.setItem('asakisah_ref_code', info.affiliate_code);
+      localStorage.setItem('asakisah_ref_saved_at', String(Date.now()));
+    } else {
+      hint.style.color = '#b42318';
+      hint.textContent = info?.message || 'Kode referal tidak ditemukan.';
+    }
+  } catch { /* ignore */ }
+}
+
+$('#reg-partner-type')?.addEventListener('change', syncIndexRegisterFormByPartner);
+$('#reg-referral-code')?.addEventListener('input', () => {
+  clearTimeout(indexRefTimer);
+  indexRefTimer = setTimeout(validateIndexRegisterReferral, 380);
+});
+
+// Capture ?ref=KODE, ?mode=register, ?partner=mitra_wo|reseller|affiliator on index.html
+(() => {
+  const params = new URLSearchParams(location.search);
+  const incomingRef = String(params.get('ref') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+  if (incomingRef) {
+    localStorage.setItem('asakisah_ref_code', incomingRef);
+    localStorage.setItem('asakisah_ref_saved_at', String(Date.now()));
+    fetch(`${API_URL}/public/referral/track-click`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: incomingRef, landingPath: '/index.html' })
+    }).catch(() => {});
+  }
+  const savedRef = incomingRef || String(localStorage.getItem('asakisah_ref_code') || '').trim().toUpperCase();
+  if (savedRef && $('#reg-referral-code')) {
+    $('#reg-referral-code').value = savedRef;
+    validateIndexRegisterReferral();
+  }
+  const p = params.get('partner');
+  if (p && ['reseller', 'mitra_wo', 'affiliator'].includes(p) && $('#reg-partner-type')) {
+    $('#reg-partner-type').value = p;
+  }
+  syncIndexRegisterFormByPartner();
+  if (params.get('mode') === 'register' || incomingRef || p) {
+    $('#auth-tab-register')?.click();
+  }
+})();
+
 $('#register-seller-form')?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const btn = $('#register-seller-form button[type="submit"]');
   $('#register-error').textContent = '';
   btn.disabled = true;
   try {
+    const partnerType = $('#reg-partner-type')?.value || 'reseller';
     const result = await api('/auth/register-seller', {
       method: 'POST',
       body: JSON.stringify({
+        partnerType,
         sellerName: $('#reg-seller-name').value,
-        sellerDomain: $('#reg-seller-domain').value,
+        fullName: $('#reg-seller-name').value,
+        sellerDomain: partnerType === 'reseller' ? $('#reg-seller-domain').value : '',
+        preferredCode: partnerType === 'affiliator' ? ($('#reg-preferred-code')?.value || '') : '',
         whatsappNumber: $('#reg-seller-wa').value,
         email: $('#reg-seller-email').value,
-        password: $('#reg-seller-password').value
+        password: $('#reg-seller-password').value,
+        referralCode: partnerType === 'affiliator' ? '' : ($('#reg-referral-code')?.value || '')
       })
     });
     state.token = result.token;
@@ -3164,11 +3862,14 @@ $('#sellers-table').addEventListener('click', async (event) => {
   } catch (error) { showError(error); }
 });
 
+$('#seller-partner-type')?.addEventListener('change', syncMasterSellerFormByPartnerType);
+
 $('#seller-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const id = Number($('#editing-seller-id').value);
   const status = $('#seller-status').value;
   const body = {
+    partnerType: $('#seller-partner-type')?.value || 'reseller',
     sellerId: $('#seller-code').value,
     sellerName: $('#seller-name').value,
     sellerEmail: $('#seller-email').value,
@@ -4077,11 +4778,84 @@ document.addEventListener('click', async (event) => {
   const confirmSubBtn = event.target.closest('[data-confirm-sub-payment]');
   if (confirmSubBtn) {
     const paymentId = Number(confirmSubBtn.dataset.confirmSubPayment);
-    if (paymentId && confirm('Konfirmasi pembayaran langganan QRIS seller ini LUNAS? Paket seller akan langsung aktif/diperpanjang.')) {
+    if (paymentId && confirm('Konfirmasi pembayaran langganan QRIS partner ini LUNAS? Masa aktif akan langsung diperpanjang (dan komisi affiliator 30% otomatis dikreditkan jika ini pembayaran pertama leads baru).')) {
       try {
         const res = await api(`/master/subscription-payments/${paymentId}/confirm`, { method: 'POST' });
         await loadMasterData();
-        alert(res.message || 'Langganan seller berhasil diaktifkan.');
+        alert(res.message || 'Langganan partner berhasil diaktifkan.');
+      } catch (error) { showError(error); }
+    }
+    return;
+  }
+
+  const gotoViewBtn = event.target.closest('[data-goto-view]');
+  if (gotoViewBtn) {
+    showView(gotoViewBtn.dataset.gotoView);
+    return;
+  }
+
+  const affPromoBtn = event.target.closest('[data-aff-promo]');
+  if (affPromoBtn) {
+    const type = affPromoBtn.dataset.affPromo || 'wo';
+    const area = $('#aff-promo-text');
+    const code = state.affiliateProfile?.affiliate_code || '';
+    const landingUrl = $('#aff-link-landing')?.value || '';
+    if (area) {
+      area.dataset.promoType = type;
+      const text = buildAffiliatePromoCopy(type, code, landingUrl);
+      area.value = text;
+      const waBtn = $('#aff-share-wa-btn');
+      if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+    document.querySelectorAll('[data-aff-promo]').forEach((b) => b.classList.toggle('lime-action', b === affPromoBtn));
+    return;
+  }
+
+  const approvePayoutBtn = event.target.closest('[data-approve-payout]');
+  if (approvePayoutBtn) {
+    const payoutId = Number(approvePayoutBtn.dataset.approvePayout);
+    const transferRef = prompt('Masukkan nomor referensi transfer bank / e-wallet (opsional):', '');
+    if (transferRef === null) return;
+    const adminNote = prompt('Catatan untuk affiliator (opsional):', 'Transfer komisi berhasil dikirim.');
+    if (adminNote === null) return;
+    try {
+      const res = await api(`/master/affiliate-payouts/${payoutId}/approve`, {
+        method: 'POST',
+        body: JSON.stringify({ transferReference: transferRef, adminNote })
+      });
+      await loadMasterData();
+      alert(res.message || 'Pencairan ditandai sudah ditransfer.');
+    } catch (error) { showError(error); }
+    return;
+  }
+
+  const rejectPayoutBtn = event.target.closest('[data-reject-payout]');
+  if (rejectPayoutBtn) {
+    const payoutId = Number(rejectPayoutBtn.dataset.rejectPayout);
+    const reason = prompt('Alasan penolakan (saldo akan otomatis dikembalikan ke saldo affiliator):', 'Nomor rekening tidak sesuai.');
+    if (reason === null) return;
+    try {
+      const res = await api(`/master/affiliate-payouts/${payoutId}/reject`, {
+        method: 'POST',
+        body: JSON.stringify({ adminNote: reason })
+      });
+      await loadMasterData();
+      alert(res.message || 'Pengajuan pencairan ditolak dan saldo dikembalikan.');
+    } catch (error) { showError(error); }
+    return;
+  }
+
+  const toggleAffBtn = event.target.closest('[data-toggle-affiliate]');
+  if (toggleAffBtn) {
+    const affId = Number(toggleAffBtn.dataset.toggleAffiliate);
+    const nextStatus = toggleAffBtn.dataset.nextStatus;
+    if (confirm(`Ubah status affiliator ini menjadi ${nextStatus === 'active' ? 'Aktif' : 'Ditangguhkan'}?`)) {
+      try {
+        await api(`/master/affiliates/${affId}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: nextStatus })
+        });
+        await loadMasterData();
       } catch (error) { showError(error); }
     }
     return;
@@ -4132,10 +4906,126 @@ document.addEventListener('submit', async (event) => {
   }
 });
 
+$('#affiliate-nav')?.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-view]');
+  if (!link) return;
+  event.preventDefault();
+  showView(link.dataset.view);
+});
+
+$('#sub-referral-apply-btn')?.addEventListener('click', async () => {
+  const code = String($('#sub-referral-input')?.value || '').trim().toUpperCase();
+  const fb = $('#sub-ref-feedback');
+  if (!code) {
+    sellerSubMeta.appliedReferralCode = '';
+    sellerSubMeta.appliedDiscount = 0;
+    if (fb) { fb.style.color = '#667085'; fb.textContent = 'Kode referal dikosongkan.'; }
+    renderSellerSubPlans();
+    return;
+  }
+  try {
+    const res = await fetch(`${API_URL}/public/referral/validate?code=${encodeURIComponent(code)}`);
+    const info = await res.json();
+    if (info?.valid) {
+      sellerSubMeta.appliedReferralCode = info.affiliate_code;
+      sellerSubMeta.appliedDiscount = Number(info.discount_amount || 100000);
+      if (fb) { fb.style.color = '#14734c'; fb.textContent = `✓ ${info.message}`; }
+      const badge = $('#sub-ref-badge');
+      if (badge) { badge.className = 'status-pill active'; badge.textContent = `Aktif · -${money(sellerSubMeta.appliedDiscount)}`; }
+    } else {
+      sellerSubMeta.appliedReferralCode = '';
+      sellerSubMeta.appliedDiscount = 0;
+      if (fb) { fb.style.color = '#b42318'; fb.textContent = info?.message || 'Kode referal tidak ditemukan.'; }
+    }
+    renderSellerSubPlans();
+  } catch (err) {
+    if (fb) { fb.style.color = '#b42318'; fb.textContent = err.message || 'Gagal memeriksa kode referal.'; }
+  }
+});
+
+$('#aff-copy-code-btn')?.addEventListener('click', () => {
+  const code = state.affiliateProfile?.affiliate_code || '';
+  if (!code) return;
+  copyText(code, $('#aff-copy-feedback'), `Kode referal ${code} berhasil disalin!`);
+});
+$('#aff-copy-landing-btn')?.addEventListener('click', () => {
+  const val = $('#aff-link-landing')?.value || '';
+  if (!val) return;
+  copyText(val, $('#aff-copy-feedback'), 'Link Landing Page referal berhasil disalin!');
+});
+$('#aff-copy-register-btn')?.addEventListener('click', () => {
+  const val = $('#aff-link-register')?.value || '';
+  if (!val) return;
+  copyText(val, $('#aff-copy-feedback'), 'Link Daftar Langsung referal berhasil disalin!');
+});
+$('#aff-copy-promo-btn')?.addEventListener('click', () => {
+  const val = $('#aff-promo-text')?.value || '';
+  if (!val) return;
+  copyText(val, $('#aff-copy-feedback'), 'Teks promosi WhatsApp berhasil disalin!');
+});
+
+$('#aff-wd-max-btn')?.addEventListener('click', () => {
+  const avail = Math.floor(Number(state.affiliateData?.summary?.available_balance || 0));
+  if ($('#aff-wd-amount')) $('#aff-wd-amount').value = avail > 0 ? String(avail) : '';
+});
+
+$('#affiliate-payout-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const statusEl = $('#aff-wd-status');
+  const btn = $('#aff-wd-submit');
+  if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = ''; }
+  if (btn) btn.disabled = true;
+  try {
+    const res = await api('/affiliate/payouts', {
+      method: 'POST',
+      body: JSON.stringify({
+        amount: Number($('#aff-wd-amount').value || 0),
+        bankName: $('#aff-wd-bank').value,
+        bankAccountNumber: $('#aff-wd-number').value,
+        bankAccountName: $('#aff-wd-holder').value,
+        note: $('#aff-wd-note').value
+      })
+    });
+    if (statusEl) { statusEl.style.color = '#14734c'; statusEl.textContent = res.message || 'Pengajuan pencairan dikirim!'; }
+    $('#aff-wd-amount').value = '';
+    $('#aff-wd-note').value = '';
+    await loadAffiliatePortal();
+  } catch (error) {
+    if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = error.message; }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
+$('#affiliate-profile-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const statusEl = $('#aff-prof-status');
+  if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = ''; }
+  try {
+    const res = await api('/affiliate/profile', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        fullName: $('#aff-prof-name').value,
+        whatsappNumber: $('#aff-prof-wa').value,
+        affiliateCode: $('#aff-prof-code').value,
+        bankName: $('#aff-prof-bank').value,
+        bankAccountNumber: $('#aff-prof-number').value,
+        bankAccountName: $('#aff-prof-holder').value
+      })
+    });
+    if (statusEl) { statusEl.style.color = '#14734c'; statusEl.textContent = res.message || 'Profil berhasil disimpan.'; }
+    await loadAffiliatePortal();
+  } catch (error) {
+    if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = error.message; }
+  }
+});
+
 $('#logout-button').addEventListener('click', async () => {
   try { await api('/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
   localStorage.removeItem('admin_dashboard_token');
   state.token = null;
+  state.sellerWorkspace = null;
+  state.affiliateProfile = null;
   $('#dashboard-view').classList.add('hidden');
   $('#login-view').classList.remove('hidden');
   $('#login-form').reset();

@@ -29,24 +29,40 @@ import { config } from './config.js';
  *    - Order Client -> Mitra:       POST https://asakisah.id/api/payments/webhook/qris/partner/:sellerId
  */
 
+export const REFERRAL_DISCOUNT_IDR = 100000;
+export const AFFILIATE_COMMISSION_RATE = 0.30;
+export const AFFILIATE_MIN_WITHDRAW_IDR = 50000;
+
 export const SELLER_SUBSCRIPTION_PLANS = {
   monthly: {
     code: 'monthly',
-    name: 'Starter Bulanan',
+    partnerType: 'reseller',
+    name: 'Reseller Starter Bulanan',
     amount: 150000,
     currency: 'IDR',
     durationDays: 30,
     billingCycle: 'monthly',
-    description: 'Langganan Partner Seller Asakisah.id (1 Bulan · Subdomain Gratis)'
+    description: 'Langganan Reseller Asakisah.id (1 Bulan · Subdomain & Landing Page Etalase Gratis)'
   },
   yearly: {
     code: 'yearly',
-    name: 'Partner Tahunan',
+    partnerType: 'reseller',
+    name: 'Reseller Partner Tahunan',
     amount: 1200000,
     currency: 'IDR',
     durationDays: 365,
     billingCycle: 'yearly',
-    description: 'Langganan Partner Seller Asakisah.id (1 Tahun · Hemat 33% + Custom Domain Ready)'
+    description: 'Langganan Reseller Asakisah.id (1 Tahun · Hemat 33% + Custom Domain Ready)'
+  },
+  wo_yearly: {
+    code: 'wo_yearly',
+    partnerType: 'mitra_wo',
+    name: 'Mitra Wedding Organizer (Tahunan)',
+    amount: 1000000,
+    currency: 'IDR',
+    durationDays: 365,
+    billingCycle: 'yearly',
+    description: 'Langganan Mitra Wedding Organizer Asakisah.id (1 Tahun · Tanpa Landing Page, Fokus Klien & Studio)'
   }
 };
 

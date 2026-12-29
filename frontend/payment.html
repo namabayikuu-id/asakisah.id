@@ -494,25 +494,33 @@
 
       function renderSellerSubscription(payment) {
         currentAmount = Number(payment.amount || 0);
+        const isWo = payment.partner_type === 'mitra_wo';
+        const partnerLabel = isWo ? 'Mitra Wedding Organizer' : 'Reseller';
+        const discountAmt = Number(payment.discount_amount || 0);
+        const originalAmt = Number(payment.original_amount || payment.amount || 0);
+
         if (payment.status === 'paid') {
           clearInterval(pollTimer);
           clearInterval(countdownTimer);
           $('#paid-desc').textContent = `Langganan ${payment.plan_name} untuk ${payment.seller_name} berhasil dibayar via QRIS dan langsung aktif!`;
           renderMetaRows($('#paid-meta'), [
             ['Referensi', payment.payment_ref],
+            ['Kategori Partner', partnerLabel],
             ['Paket', payment.plan_name],
+            discountAmt > 0 ? ['Harga Normal', money(originalAmt)] : null,
+            discountAmt > 0 ? [`Diskon Referal (${payment.referral_code_used || 'REF'})`, `- ${money(discountAmt)}`] : null,
             ['Total Dibayar', money(payment.amount)],
             ['Masa Aktif Hingga', payment.current_expiry_date ? String(payment.current_expiry_date).slice(0, 10) : 'Aktif']
           ]);
           $('#paid-primary-cta').href = 'index.html';
-          $('#paid-primary-cta').textContent = 'Masuk Dashboard Seller →';
+          $('#paid-primary-cta').textContent = `Masuk Dashboard ${partnerLabel} →`;
           $('#paid-secondary-cta').classList.add('hidden');
           showState('#state-paid');
           return;
         }
 
-        $('#pay-kicker').textContent = 'Langganan Partner Seller · QRIS Asakisah.id';
-        $('#pay-title').textContent = `Bayar ${payment.plan_name || 'Langganan Seller'}`;
+        $('#pay-kicker').textContent = `Langganan ${partnerLabel} · QRIS Asakisah.id`;
+        $('#pay-title').textContent = `Bayar ${payment.plan_name || 'Langganan Partner'}`;
         $('#pay-ref').textContent = payment.payment_ref;
         $('#pay-amount').textContent = money(payment.amount);
         $('#btn-back').href = 'index.html';
@@ -523,11 +531,13 @@
           clearInterval(pollTimer);
           banner.className = 'status-banner status-expired';
           banner.textContent = payment.status === 'expired'
-            ? 'Sesi pembayaran QRIS telah kedaluwarsa. Buat transaksi baru dari Dashboard Seller.'
+            ? 'Sesi pembayaran QRIS telah kedaluwarsa. Buat transaksi baru dari Dashboard.'
             : 'Transaksi pembayaran dibatalkan atau gagal.';
         } else {
           banner.className = 'status-banner status-pending';
-          banner.textContent = 'Menunggu pembayaran QRIS — status diperbarui otomatis setelah Anda membayar.';
+          banner.textContent = discountAmt > 0
+            ? `Diskon Kode Referal ${payment.referral_code_used || ''} (-${money(discountAmt)}) diterapkan! Menunggu pembayaran QRIS.`
+            : 'Menunggu pembayaran QRIS — status diperbarui otomatis setelah Anda membayar.';
         }
 
         const hasQr = renderQrisVisual({
@@ -540,7 +550,7 @@
         if (!hasQr && !payment.gateway_checkout_url) {
           notice.innerHTML = '<strong>Endpoint QRIS Gateway sedang disiapkan.</strong> Pesanan langganan Anda sudah tercatat dengan referensi <code>'
             + esc(payment.payment_ref)
-            + '</code>. Begitu administrator menghubungkan <code>QRIS_CREATE_ENDPOINT</code> (atau mengonfirmasi pembayaran), akun seller Anda akan otomatis aktif.';
+            + '</code>. Begitu administrator menghubungkan <code>QRIS_CREATE_ENDPOINT</code> (atau mengonfirmasi pembayaran), akun Anda akan otomatis aktif.';
           notice.classList.remove('hidden');
         } else {
           notice.classList.add('hidden');
@@ -548,9 +558,12 @@
 
         $('#client-fallback-wrap').classList.add('hidden');
         renderMetaRows($('#pay-meta-list'), [
-          ['Nama Usaha / Seller', payment.seller_name],
-          ['Domain Etalase', payment.seller_domain],
+          ['Nama Usaha / Partner', payment.seller_name],
+          ['Kategori Kemitraan', partnerLabel],
+          !isWo ? ['Domain Etalase', payment.seller_domain] : null,
           ['Paket Langganan', payment.plan_name],
+          discountAmt > 0 ? ['Harga Paket Normal', money(originalAmt)] : null,
+          discountAmt > 0 ? [`Diskon Referal (${payment.referral_code_used || 'REF'})`, `- ${money(discountAmt)}`] : null,
           ['Metode Pembayaran', 'QRIS Dinamis'],
           ['Total Tagihan', money(payment.amount)]
         ]);

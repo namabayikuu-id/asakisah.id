@@ -33,11 +33,11 @@
       </div>
       <div class="auth-tabs">
         <button type="button" id="auth-tab-login" class="active">Masuk</button>
-        <button type="button" id="auth-tab-register">Daftar Seller</button>
+        <button type="button" id="auth-tab-register">Daftar Mitra</button>
       </div>
       <div id="auth-login-pane">
         <h2>Selamat datang</h2>
-        <p class="muted">Masuk ke Asakisah.id.</p>
+        <p class="muted">Masuk ke Asakisah.id (Master, Mitra WO, Reseller, Affiliator, atau Klien).</p>
         <form id="login-form">
           <label>Email <input id="email" type="email" required autocomplete="email" /></label>
           <label>Password <input id="password" type="password" required autocomplete="current-password" /></label>
@@ -46,16 +46,30 @@
         </form>
       </div>
       <div id="auth-register-pane" class="hidden">
-        <h2>Daftar Seller Baru</h2>
-        <p class="muted">Buka etalase undangan digital Anda sendiri (gratis uji coba 14 hari).</p>
+        <h2 id="reg-heading">Daftar Kemitraan Baru</h2>
+        <p id="reg-subtitle" class="muted">Pilih kategori kemitraan: Reseller (dengan Landing Page), Mitra WO (tanpa Landing Page), atau Affiliator (Gratis · Komisi 30%).</p>
         <form id="register-seller-form">
-          <label>Nama Usaha / Brand <input id="reg-seller-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
-          <label>Slug / Domain Etalase <input id="reg-seller-domain" required placeholder="contoh: undangan-nusantara" /></label>
-          <label>No. WhatsApp Bisnis <input id="reg-seller-wa" type="tel" required placeholder="081234567890" /></label>
+          <label>Kategori Kemitraan
+            <select id="reg-partner-type">
+              <option value="reseller">Reseller (+ Landing Page Etalase · Rp 150rb/bln atau Rp 1,2jt/thn)</option>
+              <option value="mitra_wo">Mitra Wedding Organizer (Tanpa Landing Page · Rp 1jt/thn)</option>
+              <option value="affiliator">Affiliator (Gratis · Komisi 30% · Tanpa Landing Page)</option>
+            </select>
+          </label>
+          <label><span id="reg-name-label">Nama Usaha / Brand</span> <input id="reg-seller-name" required placeholder="Contoh: Studio Undangan Nusantara" /></label>
+          <label id="reg-domain-wrap">Slug / Domain Etalase <input id="reg-seller-domain" required placeholder="contoh: undangan-nusantara" /></label>
+          <label id="reg-preferred-code-wrap" class="hidden">Kode Referal Kustom (Opsional) <input id="reg-preferred-code" maxlength="20" placeholder="Contoh: ASA-RINA99 (kosongkan = otomatis)" /></label>
+          <label>No. WhatsApp Aktif <input id="reg-seller-wa" type="tel" required placeholder="081234567890" /></label>
           <label>Email Login <input id="reg-seller-email" type="email" required autocomplete="email" /></label>
           <label>Password <input id="reg-seller-password" type="password" required minlength="8" autocomplete="new-password" placeholder="Minimal 8 karakter" /></label>
+          <div id="reg-referral-wrap">
+            <label>Kode Referal Affiliator (Opsional — Diskon Rp 100.000)
+              <input id="reg-referral-code" maxlength="32" placeholder="Masukkan kode referal jika ada" style="text-transform:uppercase" />
+            </label>
+            <small id="reg-referral-hint" class="muted" style="display:block;margin-top:.25rem"></small>
+          </div>
           <p id="register-error" class="form-error"></p>
-          <button type="submit">Daftar &amp; Masuk <span>→</span></button>
+          <button type="submit" id="reg-submit-btn">Daftar &amp; Masuk <span>→</span></button>
         </form>
       </div>
     </section>
@@ -75,7 +89,8 @@
           <a class="active" href="#master-overview" data-view="master-overview">Overview</a>
           <a href="#users" data-view="users" data-permission="users.view">User management</a>
           <a href="#roles" data-view="roles" data-permission="roles.view">Roles &amp; permissions</a>
-          <a href="#sellers" data-view="sellers" data-permission="sellers.view">Seller management</a>
+          <a href="#sellers" data-view="sellers" data-permission="sellers.view">Seller &amp; Mitra WO</a>
+          <a href="#master-affiliates" data-view="master-affiliates" data-permission="affiliates.view">Affiliator &amp; Payout <span id="nav-payout-badge" class="nav-pill-badge hidden">0</span></a>
           <a href="#master-leads" data-view="master-leads" data-permission="sellers.view">Leads &amp; Landing Page</a>
           <a href="#templates" data-view="templates" data-permission="templates.view">Template management</a>
           <a href="#master-assets" data-view="master-assets" data-permission="templates.view">Audit Foto AI <span id="nav-asset-badge" class="nav-pill-badge hidden">0</span></a>
@@ -153,37 +168,43 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">Master dashboard</p>
-            <h2>Seller management</h2>
-            <p class="muted">Kelola seller, domain, masa aktif, biaya langganan, etalase, dan invoice.</p>
+            <h2>Seller &amp; Mitra WO</h2>
+            <p class="muted">Kelola Reseller (dengan Landing Page) dan Mitra Wedding Organizer (tanpa Landing Page), masa aktif, tagihan, dan invoice.</p>
           </div>
-          <button id="add-seller-button" class="accent-button">Tambah seller <span>+</span></button>
+          <button id="add-seller-button" class="accent-button">Tambah partner <span>+</span></button>
         </div>
         <article id="seller-form-panel" class="panel user-form-panel hidden">
-          <div class="panel-title"><h2 id="seller-form-title">Tambah seller</h2><button id="close-seller-form" class="icon-button">×</button></div>
+          <div class="panel-title"><h2 id="seller-form-title">Tambah partner</h2><button id="close-seller-form" class="icon-button">×</button></div>
           <form id="seller-form" class="user-form">
             <input id="editing-seller-id" type="hidden" />
-            <label>Seller ID<input id="seller-code" required placeholder="SLR-001" /></label>
-            <label>Seller name<input id="seller-name" required placeholder="Nama bisnis" /></label>
-            <label>Seller email<input id="seller-email" type="email" required placeholder="owner@business.com" /></label>
-            <label>Seller domain<input id="seller-domain" required placeholder="business.com" /></label>
+            <label>Kategori Kemitraan
+              <select id="seller-partner-type">
+                <option value="reseller">Reseller (+ Landing Page Etalase)</option>
+                <option value="mitra_wo">Mitra Wedding Organizer (Tanpa Landing Page · Rp 1jt/thn)</option>
+              </select>
+            </label>
+            <label>Seller / Partner ID<input id="seller-code" required placeholder="SLR-001 / WO-001" /></label>
+            <label>Nama Usaha / Brand<input id="seller-name" required placeholder="Nama bisnis" /></label>
+            <label>Email Login<input id="seller-email" type="email" required placeholder="owner@business.com" /></label>
+            <label id="seller-domain-field">Domain / Slug Etalase<input id="seller-domain" placeholder="business.com (otomatis jika Mitra WO)" /></label>
             <label>Registered<input id="seller-registered" type="date" required /></label>
             <label>Expiry date<input id="seller-expiry" type="date" required /></label>
-            <label>Biaya langganan (IDR)<input id="seller-billing-amount" type="number" min="0" required placeholder="2500000" /></label>
+            <label>Biaya langganan (IDR)<input id="seller-billing-amount" type="number" min="0" required placeholder="1000000" /></label>
             <label>Siklus tagihan<select id="seller-billing-cycle"><option value="yearly">Tahunan</option><option value="monthly">Bulanan</option></select></label>
             <label>Status<select id="seller-status"><option value="active">Active</option><option value="suspended">Suspended</option><option value="expired">Expired</option></select></label>
             <label>Catatan<textarea id="seller-notes" rows="2" placeholder="Opsional"></textarea></label>
             <p id="seller-form-error" class="form-error"></p>
             <div class="form-actions">
               <button id="cancel-seller-form" type="button" class="secondary-button">Batal</button>
-              <button type="submit">Simpan seller <span>→</span></button>
+              <button type="submit">Simpan partner <span>→</span></button>
             </div>
           </form>
         </article>
         <article class="panel table-panel">
-          <div class="panel-title"><h2>Daftar seller</h2><span id="seller-total">— seller</span></div>
+          <div class="panel-title"><h2>Daftar Reseller &amp; Mitra WO</h2><span id="seller-total">— partner</span></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Seller</th><th>Domain &amp; Klien</th><th>Expiry</th><th>Tagihan</th><th>Status</th><th></th></tr></thead>
+              <thead><tr><th>Partner &amp; Kategori</th><th>Etalase &amp; Klien</th><th>Expiry</th><th>Tagihan</th><th>Status</th><th></th></tr></thead>
               <tbody id="sellers-table"></tbody>
             </table>
           </div>
@@ -285,7 +306,7 @@
       </form>
     </div>
   </div>
-  <script src="app.js?v=20261229-01"></script>
+  <script src="app.js?v=20261229-02"></script>
   <script>
     (() => {
       const btn = document.getElementById('sidebar-mobile-toggle');
