@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "standard": "game-3d-hd-16bit",
+  "assets": {
+    "hero-bg.jpg": {
+      "status": "custom_ready",
+      "target_width": 756,
+      "target_height": 1344,
+      "aspect_ratio": "9:16"
+    },
+    "groom.jpg": {
+      "status": "custom_ready",
+      "target_width": 720,
+      "target_height": 960,
+      "aspect_ratio": "3:4"
+    },
+    "bride.jpg": {
+      "status": "custom_ready",
+      "target_width": 720,
+      "target_height": 960,
+      "aspect_ratio": "3:4"
+    },
+    "gallery-1.jpg": {
+      "status": "custom_ready",
+      "target_width": 960,
+      "target_height": 720,
+      "aspect_ratio": "4:3"
+    },
+    "gallery-2.jpg": {
+      "status": "custom_ready",
+      "target_width": 960,
+      "target_height": 720,
+      "aspect_ratio": "4:3"
+    },
+    "sp-pelaminan.webp": {
+      "status": "custom_ready",
+      "target_width": 520
+    },
+    "sp-gapura.webp": {
+      "status": "custom_ready",
+      "target_width": 440
+    },
+    "sp-rumah.webp": {
+      "status": "custom_ready",
+      "target_width": 380
+    },
+    "sp-musik.webp": {
+      "status": "custom_ready",
+      "target_width": 400
+    },
+    "sp-sanggar.webp": {
+      "status": "custom_ready",
+      "target_width": 400
+    },
+    "sp-warung.webp": {
+      "status": "custom_ready",
+      "target_width": 400
+    },
+    "sp-taman.webp": {
+      "status": "custom_ready",
+      "target_width": 380
+    },
+    "sp-pohon1.webp": {
+      "status": "custom_ready",
+      "target_width": 260
+    },
+    "sp-pohon2.webp": {
+      "status": "custom_ready",
+      "target_width": 220
+    }
+  }
+}
