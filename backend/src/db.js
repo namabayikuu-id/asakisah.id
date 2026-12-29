@@ -152,7 +152,12 @@ export async function initializeDatabase() {
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS logo_url TEXT;
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS self_edit_price_delta NUMERIC(14, 2) NOT NULL DEFAULT 50000;
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS payment_config JSONB NOT NULL DEFAULT '{}'::jsonb;
+    ALTER TABLE sellers ADD COLUMN IF NOT EXISTS partner_type VARCHAR(30) NOT NULL DEFAULT 'reseller';
+    ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referred_code_used VARCHAR(40);
+    ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referral_reward_settled BOOLEAN NOT NULL DEFAULT FALSE;
+    ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referral_settled_at TIMESTAMPTZ;
     CREATE INDEX IF NOT EXISTS sellers_status_expiry_idx ON sellers (status, expiry_date);
+    CREATE INDEX IF NOT EXISTS sellers_partner_type_idx ON sellers (partner_type);
 
     CREATE TABLE IF NOT EXISTS seller_invoices (
       id SERIAL PRIMARY KEY,
@@ -179,7 +184,9 @@ export async function initializeDatabase() {
       seller_row_id INTEGER NOT NULL REFERENCES sellers(id) ON DELETE CASCADE,
       seller_admin_id INTEGER NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
       seller_invoice_id INTEGER REFERENCES seller_invoices(id) ON DELETE SET NULL,
-      plan_code VARCHAR(30) NOT NULL DEFAULT 'monthly' CHECK (plan_code IN ('monthly', 'yearly')),
+      plan_code VARCHAR(30) NOT NULL DEFAULT 'monthly' CHECK (plan_code IN ('monthly', 'yearly', 'wo_yearly')),
+      original_amount NUMERIC(14, 2),
+      discount_amount NUMERIC(14, 2) NOT NULL DEFAULT 0 CHECK (discount_amount >= 0),
       amount NUMERIC(14, 2) NOT NULL CHECK (amount > 0),
       currency CHAR(3) NOT NULL DEFAULT 'IDR',
       payment_method VARCHAR(30) NOT NULL DEFAULT 'qris',
@@ -189,12 +196,25 @@ export async function initializeDatabase() {
       qris_image_url TEXT,
       gateway_checkout_url TEXT,
       gateway_raw_response JSONB NOT NULL DEFAULT '{}'::jsonb,
+      referral_code_used VARCHAR(40),
       status VARCHAR(30) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'paid', 'expired', 'failed', 'cancelled')),
       expires_at TIMESTAMPTZ NOT NULL,
       paid_at TIMESTAMPTZ,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE seller_subscription_payments ADD COLUMN IF NOT EXISTS original_amount NUMERIC(14, 2);
+    ALTER TABLE seller_subscription_payments ADD COLUMN IF NOT EXISTS discount_amount NUMERIC(14, 2) NOT NULL DEFAULT 0;
+    ALTER TABLE seller_subscription_payments ADD COLUMN IF NOT EXISTS referral_code_used VARCHAR(40);
+    UPDATE seller_subscription_payments SET original_amount = amount WHERE original_amount IS NULL;
+    DO $$
+    BEGIN
+      ALTER TABLE seller_subscription_payments DROP CONSTRAINT IF EXISTS seller_subscription_payments_plan_code_check;
+      ALTER TABLE seller_subscription_payments
+        ADD CONSTRAINT seller_subscription_payments_plan_code_check
+        CHECK (plan_code IN ('monthly', 'yearly', 'wo_yearly'));
+    EXCEPTION WHEN duplicate_object THEN NULL;
+    END $$;
     CREATE INDEX IF NOT EXISTS seller_sub_payments_seller_status_idx
       ON seller_subscription_payments (seller_row_id, status, created_at DESC);
     CREATE INDEX IF NOT EXISTS seller_sub_payments_admin_idx
@@ -478,8 +498,89 @@ export async function initializeDatabase() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+    ALTER TABLE seller_leads ADD COLUMN IF NOT EXISTS partner_type VARCHAR(30) NOT NULL DEFAULT 'reseller';
+    ALTER TABLE seller_leads ADD COLUMN IF NOT EXISTS referral_code VARCHAR(40);
     CREATE INDEX IF NOT EXISTS seller_leads_status_created_idx
       ON seller_leads (status, created_at DESC);
+
+    -- =========================================================================
+    -- 5B. AFFILIATE PROGRAM, CLICKS, ONE-TIME COMMISSIONS & PAYOUTS
+    -- =========================================================================
+    CREATE TABLE IF NOT EXISTS affiliates (
+      id SERIAL PRIMARY KEY,
+      admin_id INTEGER UNIQUE NOT NULL REFERENCES admins(id) ON DELETE CASCADE,
+      affiliate_code VARCHAR(40) UNIQUE NOT NULL,
+      full_name VARCHAR(160) NOT NULL,
+      email VARCHAR(255) UNIQUE NOT NULL,
+      whatsapp_number VARCHAR(30),
+      bank_name VARCHAR(80),
+      bank_account_number VARCHAR(60),
+      bank_account_name VARCHAR(160),
+      commission_rate NUMERIC(5, 4) NOT NULL DEFAULT 0.3000 CHECK (commission_rate >= 0 AND commission_rate <= 1),
+      referral_discount_amount NUMERIC(14, 2) NOT NULL DEFAULT 100000 CHECK (referral_discount_amount >= 0),
+      available_balance NUMERIC(14, 2) NOT NULL DEFAULT 0 CHECK (available_balance >= 0),
+      total_earned NUMERIC(14, 2) NOT NULL DEFAULT 0 CHECK (total_earned >= 0),
+      total_withdrawn NUMERIC(14, 2) NOT NULL DEFAULT 0 CHECK (total_withdrawn >= 0),
+      status VARCHAR(20) NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'suspended')),
+      notes TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS affiliates_code_idx ON affiliates (UPPER(affiliate_code));
+    CREATE INDEX IF NOT EXISTS affiliates_status_idx ON affiliates (status);
+
+    ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referred_by_affiliate_id INTEGER REFERENCES affiliates(id) ON DELETE SET NULL;
+    CREATE INDEX IF NOT EXISTS sellers_referred_affiliate_idx ON sellers (referred_by_affiliate_id);
+    ALTER TABLE seller_subscription_payments ADD COLUMN IF NOT EXISTS referral_affiliate_id INTEGER REFERENCES affiliates(id) ON DELETE SET NULL;
+
+    CREATE TABLE IF NOT EXISTS affiliate_clicks (
+      id BIGSERIAL PRIMARY KEY,
+      affiliate_id INTEGER NOT NULL REFERENCES affiliates(id) ON DELETE CASCADE,
+      referral_code VARCHAR(40) NOT NULL,
+      landing_path VARCHAR(200) NOT NULL DEFAULT '/landing.html',
+      utm_source VARCHAR(120),
+      visitor_hash VARCHAR(64),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS affiliate_clicks_aff_created_idx ON affiliate_clicks (affiliate_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS affiliate_commissions (
+      id BIGSERIAL PRIMARY KEY,
+      affiliate_id INTEGER NOT NULL REFERENCES affiliates(id) ON DELETE CASCADE,
+      referred_seller_row_id INTEGER UNIQUE NOT NULL REFERENCES sellers(id) ON DELETE CASCADE,
+      subscription_payment_id INTEGER UNIQUE REFERENCES seller_subscription_payments(id) ON DELETE SET NULL,
+      referral_code_used VARCHAR(40) NOT NULL,
+      partner_type VARCHAR(30) NOT NULL DEFAULT 'reseller',
+      plan_code VARCHAR(30) NOT NULL,
+      original_amount NUMERIC(14, 2) NOT NULL CHECK (original_amount >= 0),
+      discount_amount NUMERIC(14, 2) NOT NULL DEFAULT 0 CHECK (discount_amount >= 0),
+      net_paid_amount NUMERIC(14, 2) NOT NULL CHECK (net_paid_amount >= 0),
+      commission_rate NUMERIC(5, 4) NOT NULL DEFAULT 0.3000,
+      commission_amount NUMERIC(14, 2) NOT NULL CHECK (commission_amount >= 0),
+      status VARCHAR(20) NOT NULL DEFAULT 'credited' CHECK (status IN ('credited', 'reversed')),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS affiliate_commissions_aff_created_idx ON affiliate_commissions (affiliate_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS affiliate_payouts (
+      id BIGSERIAL PRIMARY KEY,
+      payout_ref VARCHAR(60) UNIQUE NOT NULL,
+      affiliate_id INTEGER NOT NULL REFERENCES affiliates(id) ON DELETE CASCADE,
+      amount NUMERIC(14, 2) NOT NULL CHECK (amount >= 50000),
+      bank_name VARCHAR(80) NOT NULL,
+      bank_account_number VARCHAR(60) NOT NULL,
+      bank_account_name VARCHAR(160) NOT NULL,
+      status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'paid', 'rejected')),
+      affiliate_note VARCHAR(280) NOT NULL DEFAULT '',
+      admin_note VARCHAR(280) NOT NULL DEFAULT '',
+      transfer_reference VARCHAR(120),
+      processed_by INTEGER REFERENCES admins(id) ON DELETE SET NULL,
+      processed_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS affiliate_payouts_aff_status_idx ON affiliate_payouts (affiliate_id, status, created_at DESC);
+    CREATE INDEX IF NOT EXISTS affiliate_payouts_status_idx ON affiliate_payouts (status, created_at DESC);
 
     CREATE TABLE IF NOT EXISTS platform_reviews (
       id SERIAL PRIMARY KEY,
@@ -523,6 +624,8 @@ export async function initializeDatabase() {
       FOREACH tbl IN ARRAY ARRAY[
         'clients',
         'sellers',
+        'affiliates',
+        'affiliate_payouts',
         'invitation_templates',
         'client_template_workspaces',
         'seller_template_catalog',
@@ -620,13 +723,17 @@ export async function initializeDatabase() {
       ('seller_invoices.manage', 'Generate seller invoices', 'Seller invoicing'),
       ('templates.view', 'View invitation templates', 'Template management'),
       ('templates.manage', 'Create and manage invitation templates', 'Template management'),
-      ('client.portal.view', 'View client portal', 'Client portal')
+      ('client.portal.view', 'View client portal', 'Client portal'),
+      ('affiliate.portal.view', 'View affiliate portal', 'Affiliate portal'),
+      ('affiliates.view', 'View affiliates and commissions', 'Affiliate management'),
+      ('affiliates.manage', 'Manage affiliates and process payouts', 'Affiliate management')
     ON CONFLICT (permission_key) DO UPDATE SET label = EXCLUDED.label, area = EXCLUDED.area;
 
     INSERT INTO roles (role_key, name, description, is_system) VALUES
       ('master_admin', 'Master Administrator', 'Full access to every dashboard feature and permission.', TRUE),
-      ('seller', 'Seller', 'Manages assigned clients, template catalog, workspaces, revenue, deadlines, and invoices.', TRUE),
-      ('client', 'Client', 'Client portal access for assigned invitations, guests, RSVPs, and top ups.', TRUE)
+      ('seller', 'Seller', 'Manages assigned clients, template catalog, workspaces, revenue, deadlines, and invoices (Reseller & Mitra WO).', TRUE),
+      ('client', 'Client', 'Client portal access for assigned invitations, guests, RSVPs, and top ups.', TRUE),
+      ('affiliator', 'Affiliator', 'Promotes Asakisah.id with a unique referral code, tracks clicks & leads, earns 30% first-payment commission, and requests commission payouts.', TRUE)
     ON CONFLICT (role_key) DO UPDATE SET name = EXCLUDED.name, description = EXCLUDED.description;
 
     -- Master Administrator always receives all permissions (non-destructive).
@@ -649,6 +756,15 @@ export async function initializeDatabase() {
     FROM roles r
     JOIN permissions p ON p.permission_key IN ('client.portal.view')
     WHERE r.role_key = 'client'
+      AND NOT EXISTS (SELECT 1 FROM role_permissions rp WHERE rp.role_id = r.id)
+    ON CONFLICT DO NOTHING;
+
+    -- Seed Affiliator defaults ONLY if affiliator role has no permissions assigned yet.
+    INSERT INTO role_permissions (role_id, permission_id)
+    SELECT r.id, p.id
+    FROM roles r
+    JOIN permissions p ON p.permission_key IN ('affiliate.portal.view')
+    WHERE r.role_key = 'affiliator'
       AND NOT EXISTS (SELECT 1 FROM role_permissions rp WHERE rp.role_id = r.id)
     ON CONFLICT DO NOTHING;
 
@@ -933,8 +1049,15 @@ export async function getAdminAccess(adminId) {
 export async function getSellerWorkspaceStatus(adminId) {
   const { rows } = await pool.query(`
     SELECT id AS seller_row_id, seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
-      expiry_date, status, status AS effective_status,
-      (expiry_date - CURRENT_DATE)::int AS days_remaining
+      COALESCE(partner_type, 'reseller') AS partner_type,
+      referred_by_affiliate_id, referred_code_used, referral_reward_settled,
+      expiry_date, billing_cycle, billing_amount::float AS billing_amount,
+      status, status AS effective_status,
+      (expiry_date - CURRENT_DATE)::int AS days_remaining,
+      EXISTS(
+        SELECT 1 FROM seller_subscription_payments p
+        WHERE p.seller_row_id = sellers.id AND p.status = 'paid'
+      ) AS has_paid_subscription
     FROM sellers
     WHERE admin_id = $1
   `, [adminId]);
@@ -944,6 +1067,22 @@ export async function getSellerWorkspaceStatus(adminId) {
     ...seller,
     is_locked: seller.effective_status !== 'active'
   };
+}
+
+export async function getAffiliateProfile(adminId) {
+  const { rows } = await pool.query(`
+    SELECT id, admin_id, affiliate_code, full_name, email, whatsapp_number,
+      bank_name, bank_account_number, bank_account_name,
+      commission_rate::float AS commission_rate,
+      referral_discount_amount::float AS referral_discount_amount,
+      available_balance::float AS available_balance,
+      total_earned::float AS total_earned,
+      total_withdrawn::float AS total_withdrawn,
+      status, created_at, updated_at
+    FROM affiliates
+    WHERE admin_id = $1
+  `, [adminId]);
+  return rows[0] || null;
 }
 
 export async function expireDueSellers() {

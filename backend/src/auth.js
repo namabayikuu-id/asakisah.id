@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { config } from './config.js';
-import { expireDueSellers, getAdminAccess, getSellerWorkspaceStatus } from './db.js';
+import { expireDueSellers, getAdminAccess, getAffiliateProfile, getSellerWorkspaceStatus } from './db.js';
 
 export function createToken(admin) {
   return jwt.sign(
@@ -35,6 +35,7 @@ export async function requireAuth(req, res, next) {
     }
     req.admin = { ...claims, ...admin };
     req.sellerWorkspace = await getSellerWorkspaceStatus(admin.id);
+    req.affiliateProfile = await getAffiliateProfile(admin.id);
     return next();
   } catch {
     return res.status(401).json({ message: 'Your session has expired. Please sign in again.' });
@@ -49,6 +50,15 @@ export function requireActiveSeller(req, res, next) {
     message: `Akses seller dinonaktifkan. Masa aktif berakhir pada ${expiry}; selesaikan pembayaran langganan via QRIS untuk mengaktifkan kembali layanan.`,
     seller
   });
+}
+
+export function requireResellerStorefront(req, res, next) {
+  if (req.sellerWorkspace && req.sellerWorkspace.partner_type === 'mitra_wo') {
+    return res.status(403).json({
+      message: 'Fitur Landing Page & Etalase publik khusus untuk kategori Reseller. Akun Mitra Wedding Organizer berfokus langsung pada pengelolaan klien & Design Studio.'
+    });
+  }
+  return next();
 }
 
 export function requirePermission(permission) {

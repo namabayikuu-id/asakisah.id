@@ -8,8 +8,8 @@ import cors from 'cors';
 import bcrypt from 'bcryptjs';
 import PDFDocument from 'pdfkit';
 import { config, validateConfig } from './config.js';
-import { getAdminAccess, initializeDatabase, pool, writeAuditLog } from './db.js';
-import { createToken, requireActiveSeller, requireAuth, requirePermission } from './auth.js';
+import { getAdminAccess, getAffiliateProfile, initializeDatabase, pool, writeAuditLog } from './db.js';
+import { createToken, requireActiveSeller, requireAuth, requirePermission, requireResellerStorefront } from './auth.js';
 import {
   auditAllTemplateAssets,
   exportTemplateBundle,
@@ -24,6 +24,9 @@ import {
   updateTemplateAssetMark
 } from './templateSync.js';
 import {
+  AFFILIATE_COMMISSION_RATE,
+  AFFILIATE_MIN_WITHDRAW_IDR,
+  REFERRAL_DISCOUNT_IDR,
   SELLER_SUBSCRIPTION_PLANS,
   checkPartnerQrisStatus,
   checkPlatformQrisStatus,
@@ -334,7 +337,11 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
 
 app.get('/api/auth/me', requireAuth, async (req, res, next) => {
   try {
-    return res.json({ admin: req.admin, sellerWorkspace: req.sellerWorkspace });
+    return res.json({
+      admin: req.admin,
+      sellerWorkspace: req.sellerWorkspace,
+      affiliateProfile: req.affiliateProfile
+    });
   } catch (error) {
     next(error);
   }
@@ -372,7 +379,186 @@ app.post('/api/auth/change-password', requireAuth, async (req, res, next) => {
   }
 });
 
+function normalizePartnerType(raw) {
+  const val = String(raw || '').trim().toLowerCase();
+  if (val === 'mitra_wo' || val === 'wo' || val === 'wedding_organizer') return 'mitra_wo';
+  if (val === 'affiliator' || val === 'affiliate') return 'affiliator';
+  return 'reseller';
+}
+
+function normalizeReferralCode(raw) {
+  return String(raw || '')
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9_-]/g, '')
+    .slice(0, 32);
+}
+
+async function generateUniqueAffiliateCode(dbClient, baseName = 'PARTNER') {
+  const prefix = String(baseName || 'PARTNER')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 5) || 'MITRA';
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    const suffix = crypto.randomBytes(2).toString('hex').toUpperCase();
+    const candidate = `ASA-${prefix}${suffix}`.slice(0, 20);
+    const exists = await dbClient.query('SELECT 1 FROM affiliates WHERE UPPER(affiliate_code) = $1', [candidate]);
+    if (exists.rowCount === 0) return candidate;
+  }
+  return `ASA-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+}
+
+async function findActiveAffiliateByCode(dbClient, rawCode, { excludeEmail = null, excludeAdminId = null } = {}) {
+  const code = normalizeReferralCode(rawCode);
+  if (!code) return null;
+  const { rows } = await dbClient.query(`
+    SELECT id, admin_id, affiliate_code, full_name, email, commission_rate::float AS commission_rate,
+      referral_discount_amount::float AS referral_discount_amount, status
+    FROM affiliates
+    WHERE UPPER(affiliate_code) = $1 AND status = 'active'
+    LIMIT 1
+  `, [code]);
+  const aff = rows[0] || null;
+  if (!aff) return null;
+  if (excludeEmail && aff.email.toLowerCase() === String(excludeEmail).trim().toLowerCase()) return null;
+  if (excludeAdminId && Number(aff.admin_id) === Number(excludeAdminId)) return null;
+  return aff;
+}
+
+async function createLinkedAffiliate(dbClient, adminId, fullName, email, whatsappNumber = null, preferredCode = '') {
+  const cleanedPreferred = normalizeReferralCode(preferredCode);
+  let code = '';
+  if (cleanedPreferred && cleanedPreferred.length >= 4 && cleanedPreferred.length <= 20) {
+    const dup = await dbClient.query('SELECT 1 FROM affiliates WHERE UPPER(affiliate_code) = $1', [cleanedPreferred]);
+    if (dup.rowCount === 0) code = cleanedPreferred;
+  }
+  if (!code) code = await generateUniqueAffiliateCode(dbClient, fullName);
+  const { rows } = await dbClient.query(`
+    INSERT INTO affiliates (
+      admin_id, affiliate_code, full_name, email, whatsapp_number,
+      commission_rate, referral_discount_amount, status
+    )
+    VALUES ($1, $2, $3, $4, $5, $6, $7, 'active')
+    ON CONFLICT (admin_id) DO UPDATE SET
+      full_name = EXCLUDED.full_name,
+      email = EXCLUDED.email,
+      whatsapp_number = COALESCE(EXCLUDED.whatsapp_number, affiliates.whatsapp_number),
+      updated_at = NOW()
+    RETURNING *
+  `, [adminId, code, fullName, email, whatsappNumber, AFFILIATE_COMMISSION_RATE, REFERRAL_DISCOUNT_IDR]);
+  return rows[0];
+}
+
+app.get('/api/public/referral/validate', async (req, res, next) => {
+  try {
+    const code = normalizeReferralCode(req.query?.code);
+    if (!code) {
+      return res.json({ valid: false, message: 'Masukkan kode referal.' });
+    }
+    const aff = await findActiveAffiliateByCode(pool, code);
+    if (!aff) {
+      return res.json({ valid: false, message: 'Kode referal tidak ditemukan atau sudah tidak aktif.' });
+    }
+    return res.json({
+      valid: true,
+      affiliate_code: aff.affiliate_code,
+      affiliate_name: aff.full_name,
+      discount_amount: Number(aff.referral_discount_amount || REFERRAL_DISCOUNT_IDR),
+      commission_rate: Number(aff.commission_rate || AFFILIATE_COMMISSION_RATE),
+      message: `Kode referal ${aff.affiliate_code} (${aff.full_name}) aktif! Potongan Rp ${Number(aff.referral_discount_amount || REFERRAL_DISCOUNT_IDR).toLocaleString('id-ID')} untuk pembayaran langganan pertama.`
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/public/referral/track-click', publicWriteRateLimit, async (req, res, next) => {
+  try {
+    const code = normalizeReferralCode(req.body?.code);
+    if (!code) return res.status(204).end();
+    const aff = await findActiveAffiliateByCode(pool, code);
+    if (!aff) return res.status(204).end();
+    const landingPath = String(req.body?.landingPath || '/landing.html').trim().slice(0, 200);
+    const utmSource = String(req.body?.utmSource || '').trim().slice(0, 120) || null;
+    const rawVisitor = `${req.ip || ''}|${req.headers['user-agent'] || ''}|${new Date().toISOString().slice(0, 10)}`;
+    const visitorHash = crypto.createHash('sha256').update(rawVisitor).digest('hex');
+    await pool.query(`
+      INSERT INTO affiliate_clicks (affiliate_id, referral_code, landing_path, utm_source, visitor_hash)
+      VALUES ($1, $2, $3, $4, $5)
+    `, [aff.id, aff.affiliate_code, landingPath, utmSource, visitorHash]);
+    return res.status(201).json({ tracked: true, affiliate_code: aff.affiliate_code });
+  } catch (error) {
+    next(error);
+  }
+});
+
+async function handleRegisterAffiliate(req, res, next) {
+  const client = await pool.connect();
+  try {
+    const fullName = String(req.body?.fullName || req.body?.sellerName || '').trim().slice(0, 160);
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = String(req.body?.password || '');
+    const whatsappNumber = normalizePhoneDigits(req.body?.whatsappNumber);
+    const preferredCode = normalizeReferralCode(req.body?.preferredCode || '');
+
+    if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
+      return res.status(400).json({ message: 'Isi nama lengkap, email valid, dan password minimal 8 karakter.' });
+    }
+    if (preferredCode && (preferredCode.length < 4 || preferredCode.length > 20)) {
+      return res.status(400).json({ message: 'Kode referal kustom harus 4–20 karakter huruf/angka.' });
+    }
+
+    await client.query('BEGIN');
+    const roleRes = await client.query("SELECT id FROM roles WHERE role_key = 'affiliator'");
+    if (!roleRes.rows[0]) throw new Error('Role affiliator belum tersedia.');
+
+    const passwordHash = await bcrypt.hash(password, 12);
+    const adminRes = await client.query(
+      'INSERT INTO admins (email, display_name, password_hash) VALUES ($1, $2, $3) RETURNING id',
+      [email, fullName, passwordHash]
+    );
+    const adminId = adminRes.rows[0].id;
+    await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [adminId, roleRes.rows[0].id]);
+
+    const affiliate = await createLinkedAffiliate(client, adminId, fullName, email, whatsappNumber, preferredCode);
+    await client.query('COMMIT');
+    await writeAuditLog(adminId, 'affiliate_self_registered', { affiliateCode: affiliate.affiliate_code });
+
+    const access = await getAdminAccess(adminId);
+    const affiliateProfile = await getAffiliateProfile(adminId);
+    const token = createToken(access);
+    return res.status(201).json({
+      token,
+      partnerType: 'affiliator',
+      admin: {
+        id: access.id,
+        email: access.email,
+        name: access.display_name,
+        roles: access.roles,
+        role_keys: access.role_keys,
+        permissions: access.permissions
+      },
+      affiliate: affiliateProfile
+    });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (error.code === '23505') {
+      return res.status(409).json({ message: 'Email atau kode referal sudah terdaftar. Gunakan email/kode lain.' });
+    }
+    next(error);
+  } finally {
+    client.release();
+  }
+}
+
+app.post('/api/auth/register-affiliate', authRateLimit, handleRegisterAffiliate);
+
 app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
+  const partnerType = normalizePartnerType(req.body?.partnerType);
+  if (partnerType === 'affiliator') {
+    return handleRegisterAffiliate(req, res, next);
+  }
+
   const client = await pool.connect();
   try {
     const sellerName = String(req.body?.sellerName || '').trim().slice(0, 160);
@@ -380,14 +566,31 @@ app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
     const password = String(req.body?.password || '');
     const rawDomain = normalizeDomainHost(req.body?.sellerDomain);
     const strippedSubdomain = rawDomain.replace(/\.asakisah\.id$/i, '');
-    const sellerDomain = slugifyText(strippedSubdomain || sellerName, 'seller').slice(0, 80);
     const whatsappNumber = normalizePhoneDigits(req.body?.whatsappNumber);
+    const rawReferralCode = normalizeReferralCode(req.body?.referralCode);
 
-    if (!sellerName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8 || !sellerDomain) {
-      return res.status(400).json({ message: 'Isi nama usaha, email valid, domain/slug etalase, dan password minimal 8 karakter.' });
+    if (!sellerName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
+      return res.status(400).json({ message: 'Isi nama usaha/brand, email valid, dan password minimal 8 karakter.' });
+    }
+
+    let sellerDomain = '';
+    if (partnerType === 'reseller') {
+      sellerDomain = slugifyText(strippedSubdomain || sellerName, 'seller').slice(0, 80);
+      if (!sellerDomain) {
+        return res.status(400).json({ message: 'Isi slug/subdomain etalase untuk kategori Reseller.' });
+      }
     }
 
     await client.query('BEGIN');
+    let referredAffiliate = null;
+    if (rawReferralCode) {
+      referredAffiliate = await findActiveAffiliateByCode(client, rawReferralCode, { excludeEmail: email });
+      if (!referredAffiliate) {
+        await client.query('ROLLBACK');
+        return res.status(400).json({ message: `Kode referal "${rawReferralCode}" tidak valid atau tidak dapat digunakan.` });
+      }
+    }
+
     const roleRes = await client.query("SELECT id FROM roles WHERE role_key = 'seller'");
     if (!roleRes.rows[0]) throw new Error('Role seller belum tersedia.');
 
@@ -399,26 +602,50 @@ app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
     const adminId = adminRes.rows[0].id;
     await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [adminId, roleRes.rows[0].id]);
 
-    const sellerCode = `SLR-${String(adminId).padStart(4, '0')}`;
+    const sellerCode = partnerType === 'mitra_wo'
+      ? `WO-${String(adminId).padStart(4, '0')}`
+      : `SLR-${String(adminId).padStart(4, '0')}`;
+    if (partnerType === 'mitra_wo') {
+      sellerDomain = `wo-${slugifyText(sellerName, 'partner').slice(0, 48)}-${adminId}`;
+    }
+
+    const defaultPlan = partnerType === 'mitra_wo'
+      ? SELLER_SUBSCRIPTION_PLANS.wo_yearly
+      : SELLER_SUBSCRIPTION_PLANS.monthly;
     const trialExpiry = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
     const sellerRes = await client.query(`
       INSERT INTO sellers (
         admin_id, seller_id, seller_name, seller_email, seller_domain,
-        whatsapp_number, brand_tagline, expiry_date, billing_amount, billing_cycle, status
+        whatsapp_number, brand_tagline, expiry_date, billing_amount, billing_cycle, status,
+        partner_type, referred_by_affiliate_id, referred_code_used
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 150000, 'monthly', 'active')
-      RETURNING id, seller_id, seller_name, seller_domain, expiry_date
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'active', $11, $12, $13)
+      RETURNING id, seller_id, seller_name, seller_domain, partner_type, referred_code_used, expiry_date, billing_amount, billing_cycle
     `, [
       adminId, sellerCode, sellerName, email, sellerDomain, whatsappNumber,
-      `Katalog undangan digital resmi dari ${sellerName}.`, trialExpiry
+      partnerType === 'mitra_wo'
+        ? `Mitra Wedding Organizer resmi — ${sellerName}.`
+        : `Katalog undangan digital resmi dari ${sellerName}.`,
+      trialExpiry,
+      defaultPlan.amount,
+      defaultPlan.billingCycle,
+      partnerType,
+      referredAffiliate?.id || null,
+      referredAffiliate?.affiliate_code || null
     ]);
 
     await client.query('COMMIT');
-    await writeAuditLog(adminId, 'seller_self_registered', { sellerCode, sellerDomain });
+    await writeAuditLog(adminId, 'seller_self_registered', {
+      sellerCode,
+      sellerDomain,
+      partnerType,
+      referralCode: referredAffiliate?.affiliate_code || null
+    });
     const access = await getAdminAccess(adminId);
     const token = createToken(access);
     return res.status(201).json({
       token,
+      partnerType,
       admin: {
         id: access.id,
         email: access.email,
@@ -937,7 +1164,9 @@ async function resolveActiveSeller(req, explicitIdentifier = '') {
         office_address, logo_url, self_edit_price_delta::float AS self_edit_price_delta,
         COALESCE(payment_config, '{}'::jsonb) AS payment_config, status
       FROM sellers
-      WHERE (LOWER(seller_domain) = $1 OR LOWER(seller_id) = $1) AND status = 'active'
+      WHERE (LOWER(seller_domain) = $1 OR LOWER(seller_id) = $1)
+        AND status = 'active'
+        AND COALESCE(partner_type, 'reseller') = 'reseller'
       LIMIT 1
     `, [candidate]);
     if (res.rows[0]?.admin_id) return res.rows[0];
@@ -1077,7 +1306,7 @@ app.get('/api/public/tls-ask', async (req, res, next) => {
     const candidates = expandSellerDomainCandidates(domain, { allowPlatformRoot: false });
     if (!candidates.length) return res.status(403).send('forbidden');
     const check = await pool.query(
-      "SELECT 1 FROM sellers WHERE LOWER(seller_domain) = ANY($1::text[]) AND status = 'active' LIMIT 1",
+      "SELECT 1 FROM sellers WHERE LOWER(seller_domain) = ANY($1::text[]) AND status = 'active' AND COALESCE(partner_type, 'reseller') = 'reseller' LIMIT 1",
       [candidates]
     );
     if (check.rowCount > 0) return res.status(200).send('ok');
@@ -1512,11 +1741,27 @@ app.post('/api/public/checkout/:orderRef/simulate-paid', requireAuth, async (req
 // =============================================================================
 async function fulfillSellerSubscriptionPayment(connection, subPaymentRow, gatewayRef = null) {
   if (subPaymentRow.status === 'paid') {
-    const existingSeller = await connection.query('SELECT id, seller_id, seller_name, expiry_date, status, billing_cycle FROM sellers WHERE id = $1', [subPaymentRow.seller_row_id]);
-    return { payment: subPaymentRow, seller: existingSeller.rows[0] || null };
+    const existingSeller = await connection.query(
+      'SELECT id, seller_id, seller_name, partner_type, expiry_date, status, billing_cycle FROM sellers WHERE id = $1',
+      [subPaymentRow.seller_row_id]
+    );
+    return { payment: subPaymentRow, seller: existingSeller.rows[0] || null, commission: null };
   }
 
-  const intervalSql = subPaymentRow.plan_code === 'yearly' ? "INTERVAL '1 year'" : "INTERVAL '1 month'";
+  const sellerLockRes = await connection.query(
+    'SELECT * FROM sellers WHERE id = $1 FOR UPDATE',
+    [subPaymentRow.seller_row_id]
+  );
+  const sellerBefore = sellerLockRes.rows[0];
+  if (!sellerBefore) throw new Error('Seller tidak ditemukan saat aktivasi langganan.');
+
+  const plan = SELLER_SUBSCRIPTION_PLANS[subPaymentRow.plan_code] || SELLER_SUBSCRIPTION_PLANS.monthly;
+  const isYearly = plan.billingCycle === 'yearly' || subPaymentRow.plan_code === 'yearly' || subPaymentRow.plan_code === 'wo_yearly';
+  const intervalSql = isYearly ? "INTERVAL '1 year'" : "INTERVAL '1 month'";
+  const renewalCycle = isYearly ? 'yearly' : 'monthly';
+  // Restore normal (non-discounted) plan price as the recurring renewal billing_amount
+  const renewalAmount = Number(subPaymentRow.original_amount || plan.amount || subPaymentRow.amount);
+
   const sellerUpdate = await connection.query(`
     UPDATE sellers
     SET expiry_date = (GREATEST(COALESCE(expiry_date, CURRENT_DATE), CURRENT_DATE) + ${intervalSql})::date,
@@ -1525,10 +1770,12 @@ async function fulfillSellerSubscriptionPayment(connection, subPaymentRow, gatew
         status = 'active',
         access_override = FALSE,
         access_reactivated_at = NOW(),
+        referral_reward_settled = TRUE,
+        referral_settled_at = COALESCE(referral_settled_at, NOW()),
         updated_at = NOW()
     WHERE id = $3
-    RETURNING id, seller_id, seller_name, seller_domain, expiry_date, status, billing_cycle, billing_amount
-  `, [subPaymentRow.plan_code, subPaymentRow.amount, subPaymentRow.seller_row_id]);
+    RETURNING id, seller_id, seller_name, seller_domain, partner_type, expiry_date, status, billing_cycle, billing_amount, referral_reward_settled
+  `, [renewalCycle, renewalAmount, subPaymentRow.seller_row_id]);
 
   if (subPaymentRow.seller_invoice_id) {
     await connection.query(
@@ -1547,26 +1794,97 @@ async function fulfillSellerSubscriptionPayment(connection, subPaymentRow, gatew
     RETURNING *
   `, [gatewayRef || null, subPaymentRow.id]);
 
-  return { payment: paidPayment.rows[0], seller: sellerUpdate.rows[0] || null };
+  // ONE-TIME affiliate commission (30% of net paid after Rp 100,000 discount) ONLY for brand-new leads!
+  // Protected by both sellerBefore.referral_reward_settled === false AND UNIQUE(referred_seller_row_id).
+  let creditedCommission = null;
+  const affiliateId = subPaymentRow.referral_affiliate_id || sellerBefore.referred_by_affiliate_id;
+  if (!sellerBefore.referral_reward_settled && affiliateId) {
+    const affRes = await connection.query(
+      'SELECT * FROM affiliates WHERE id = $1 FOR UPDATE',
+      [affiliateId]
+    );
+    const aff = affRes.rows[0];
+    if (aff && aff.status === 'active' && Number(aff.admin_id) !== Number(sellerBefore.admin_id)) {
+      const netPaidAmount = Number(subPaymentRow.amount || 0);
+      const originalAmount = Number(subPaymentRow.original_amount || netPaidAmount);
+      const discountAmount = Number(subPaymentRow.discount_amount || 0);
+      const rate = Number(aff.commission_rate || AFFILIATE_COMMISSION_RATE);
+      const commissionAmount = Math.round(netPaidAmount * rate);
+      if (commissionAmount > 0) {
+        const commInsert = await connection.query(`
+          INSERT INTO affiliate_commissions (
+            affiliate_id, referred_seller_row_id, subscription_payment_id,
+            referral_code_used, partner_type, plan_code,
+            original_amount, discount_amount, net_paid_amount,
+            commission_rate, commission_amount, status
+          )
+          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'credited')
+          ON CONFLICT (referred_seller_row_id) DO NOTHING
+          RETURNING *
+        `, [
+          aff.id,
+          sellerBefore.id,
+          subPaymentRow.id,
+          subPaymentRow.referral_code_used || sellerBefore.referred_code_used || aff.affiliate_code,
+          sellerBefore.partner_type || 'reseller',
+          subPaymentRow.plan_code,
+          originalAmount,
+          discountAmount,
+          netPaidAmount,
+          rate,
+          commissionAmount
+        ]);
+        if (commInsert.rows[0]) {
+          creditedCommission = commInsert.rows[0];
+          await connection.query(`
+            UPDATE affiliates
+            SET available_balance = available_balance + $1,
+                total_earned = total_earned + $1,
+                updated_at = NOW()
+            WHERE id = $2
+          `, [commissionAmount, aff.id]);
+        }
+      }
+    }
+  }
+
+  return { payment: paidPayment.rows[0], seller: sellerUpdate.rows[0] || null, commission: creditedCommission };
+}
+
+function getPlansForPartnerType(partnerType) {
+  const type = partnerType === 'mitra_wo' ? 'mitra_wo' : 'reseller';
+  return Object.values(SELLER_SUBSCRIPTION_PLANS).filter((p) => p.partnerType === type);
 }
 
 // Accessible even when seller is expired/locked so sellers can always pay QRIS renewal!
 app.get('/api/seller/subscription', requireAuth, async (req, res, next) => {
   try {
     const sellerRes = await pool.query(`
-      SELECT id, admin_id, seller_id, seller_name, seller_email, seller_domain,
-        expiry_date, billing_amount::float AS billing_amount, billing_cycle, billing_currency, status,
-        (expiry_date - CURRENT_DATE)::int AS days_remaining
-      FROM sellers
-      WHERE admin_id = $1
-    `, [req.admin.id]);
+      SELECT s.id, s.admin_id, s.seller_id, s.seller_name, s.seller_email, s.seller_domain,
+        COALESCE(s.partner_type, 'reseller') AS partner_type,
+        s.referred_by_affiliate_id, s.referred_code_used, s.referral_reward_settled,
+        a.full_name AS referred_affiliate_name,
+        COALESCE(a.referral_discount_amount, $2)::float AS affiliate_discount_amount,
+        s.expiry_date, s.billing_amount::float AS billing_amount, s.billing_cycle, s.billing_currency, s.status,
+        (s.expiry_date - CURRENT_DATE)::int AS days_remaining,
+        EXISTS(
+          SELECT 1 FROM seller_subscription_payments p
+          WHERE p.seller_row_id = s.id AND p.status = 'paid'
+        ) AS has_paid_subscription
+      FROM sellers s
+      LEFT JOIN affiliates a ON a.id = s.referred_by_affiliate_id
+      WHERE s.admin_id = $1
+    `, [req.admin.id, REFERRAL_DISCOUNT_IDR]);
     const seller = sellerRes.rows[0];
     if (!seller) return res.status(404).json({ message: 'Profil langganan seller tidak ditemukan.' });
 
     const [paymentsRes, openInvoicesRes] = await Promise.all([
       pool.query(`
-        SELECT id, payment_ref, plan_code, amount::float AS amount, currency, payment_method,
-          gateway_provider, status, expires_at, paid_at, created_at
+        SELECT id, payment_ref, plan_code,
+          COALESCE(original_amount, amount)::float AS original_amount,
+          COALESCE(discount_amount, 0)::float AS discount_amount,
+          amount::float AS amount, currency, payment_method,
+          gateway_provider, referral_code_used, status, expires_at, paid_at, created_at
         FROM seller_subscription_payments
         WHERE seller_row_id = $1
         ORDER BY created_at DESC
@@ -1581,9 +1899,23 @@ app.get('/api/seller/subscription', requireAuth, async (req, res, next) => {
       `, [seller.id])
     ]);
 
+    const hasPaidBefore = Boolean(seller.referral_reward_settled || seller.has_paid_subscription);
+    const eligibleForFirstPaymentDiscount = !hasPaidBefore;
+    const activeDiscountAmount = eligibleForFirstPaymentDiscount && seller.referred_by_affiliate_id
+      ? Number(seller.affiliate_discount_amount || REFERRAL_DISCOUNT_IDR)
+      : 0;
+
     res.json({
       seller,
-      plans: Object.values(SELLER_SUBSCRIPTION_PLANS),
+      plans: getPlansForPartnerType(seller.partner_type),
+      referral_eligibility: {
+        eligible_for_first_payment_discount: eligibleForFirstPaymentDiscount,
+        has_paid_before: hasPaidBefore,
+        referred_code_used: seller.referred_code_used || null,
+        affiliate_name: seller.referred_affiliate_name || null,
+        discount_amount: activeDiscountAmount,
+        potential_discount_amount: eligibleForFirstPaymentDiscount ? REFERRAL_DISCOUNT_IDR : 0
+      },
       qris_gateway_configured: isConfiguredEndpoint(config.qris.createEndpoint) || Boolean(config.qris.staticPayload),
       open_invoices: openInvoicesRes.rows,
       payments: paymentsRes.rows
@@ -1593,15 +1925,25 @@ app.get('/api/seller/subscription', requireAuth, async (req, res, next) => {
 
 app.post('/api/seller/subscription/checkout-qris', requireAuth, async (req, res, next) => {
   try {
-    const sellerRes = await pool.query('SELECT * FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const sellerRes = await pool.query(`
+      SELECT s.*,
+        EXISTS(
+          SELECT 1 FROM seller_subscription_payments p
+          WHERE p.seller_row_id = s.id AND p.status = 'paid'
+        ) AS has_paid_subscription
+      FROM sellers s
+      WHERE s.admin_id = $1
+    `, [req.admin.id]);
     const seller = sellerRes.rows[0];
     if (!seller) return res.status(404).json({ message: 'Akun seller tidak ditemukan.' });
     if (seller.status === 'suspended') {
       return res.status(403).json({ message: 'Akun seller sedang ditangguhkan oleh administrator. Hubungi tim Asakisah.id.' });
     }
 
-    const rawPlan = String(req.body?.planCode || seller.billing_cycle || 'monthly').trim().toLowerCase();
-    const plan = SELLER_SUBSCRIPTION_PLANS[rawPlan] || SELLER_SUBSCRIPTION_PLANS.monthly;
+    const partnerType = seller.partner_type === 'mitra_wo' ? 'mitra_wo' : 'reseller';
+    const allowedPlans = getPlansForPartnerType(partnerType);
+    const rawPlan = String(req.body?.planCode || (partnerType === 'mitra_wo' ? 'wo_yearly' : (seller.billing_cycle || 'monthly'))).trim().toLowerCase();
+    const matchedPlan = allowedPlans.find((p) => p.code === rawPlan) || allowedPlans[0];
     const invoiceId = req.body?.sellerInvoiceId ? Number(req.body.sellerInvoiceId) : null;
 
     let linkedInvoice = null;
@@ -1615,8 +1957,51 @@ app.post('/api/seller/subscription/checkout-qris', requireAuth, async (req, res,
       if (!linkedInvoice) return res.status(404).json({ message: 'Invoice langganan tidak ditemukan atau sudah lunas.' });
     }
 
-    const planCode = linkedInvoice?.billing_cycle === 'yearly' ? 'yearly' : plan.code;
-    const amount = linkedInvoice ? Number(linkedInvoice.amount) : Number(plan.amount);
+    const planCode = linkedInvoice
+      ? (partnerType === 'mitra_wo' ? 'wo_yearly' : (linkedInvoice.billing_cycle === 'yearly' ? 'yearly' : 'monthly'))
+      : matchedPlan.code;
+    const planObj = SELLER_SUBSCRIPTION_PLANS[planCode] || matchedPlan;
+    const originalAmount = linkedInvoice ? Number(linkedInvoice.amount) : Number(planObj.amount);
+
+    // One-time referral discount Rp 100.000 ONLY on the seller's FIRST paid subscription (new lead)
+    const hasPaidBefore = Boolean(seller.referral_reward_settled || seller.has_paid_subscription);
+    const inputReferralCode = normalizeReferralCode(req.body?.referralCode);
+    let activeAffiliate = null;
+
+    if (!hasPaidBefore) {
+      if (seller.referred_by_affiliate_id) {
+        const affRes = await pool.query(
+          "SELECT id, admin_id, affiliate_code, full_name, commission_rate::float AS commission_rate, referral_discount_amount::float AS referral_discount_amount FROM affiliates WHERE id = $1 AND status = 'active'",
+          [seller.referred_by_affiliate_id]
+        );
+        if (affRes.rows[0] && Number(affRes.rows[0].admin_id) !== Number(seller.admin_id)) {
+          activeAffiliate = affRes.rows[0];
+        }
+      } else if (inputReferralCode) {
+        activeAffiliate = await findActiveAffiliateByCode(pool, inputReferralCode, {
+          excludeEmail: seller.seller_email,
+          excludeAdminId: seller.admin_id
+        });
+        if (!activeAffiliate) {
+          return res.status(400).json({ message: `Kode referal "${inputReferralCode}" tidak ditemukan atau tidak aktif.` });
+        }
+        // Save referral attribution onto this brand-new seller account
+        await pool.query(
+          'UPDATE sellers SET referred_by_affiliate_id = $1, referred_code_used = $2, updated_at = NOW() WHERE id = $3 AND referred_by_affiliate_id IS NULL',
+          [activeAffiliate.id, activeAffiliate.affiliate_code, seller.id]
+        );
+      }
+    } else if (inputReferralCode) {
+      return res.status(400).json({
+        message: 'Diskon kode referal Rp 100.000 hanya berlaku satu kali untuk pembayaran langganan pertama (leads baru).'
+      });
+    }
+
+    const rawDiscount = activeAffiliate ? Number(activeAffiliate.referral_discount_amount || REFERRAL_DISCOUNT_IDR) : 0;
+    const discountAmount = activeAffiliate && originalAmount > 1000
+      ? Math.min(rawDiscount, Math.max(0, originalAmount - 1000))
+      : 0;
+    const amount = Math.max(1000, originalAmount - discountAmount);
     const paymentRef = `SUB-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
 
     const charge = await createPlatformQrisCharge({
@@ -1625,7 +2010,7 @@ app.post('/api/seller/subscription/checkout-qris', requireAuth, async (req, res,
       currency: 'IDR',
       description: linkedInvoice
         ? `Pembayaran Invoice ${linkedInvoice.invoice_number} (${seller.seller_name})`
-        : `${SELLER_SUBSCRIPTION_PLANS[planCode].description} — ${seller.seller_name}`,
+        : `${planObj.description} — ${seller.seller_name}${discountAmount > 0 ? ` (Diskon Referal ${activeAffiliate.affiliate_code})` : ''}`,
       customerName: seller.seller_name,
       customerEmail: seller.seller_email,
       customerPhone: seller.whatsapp_number
@@ -1634,28 +2019,40 @@ app.post('/api/seller/subscription/checkout-qris', requireAuth, async (req, res,
     const { rows } = await pool.query(`
       INSERT INTO seller_subscription_payments (
         payment_ref, seller_row_id, seller_admin_id, seller_invoice_id,
-        plan_code, amount, currency, payment_method, gateway_provider,
+        plan_code, original_amount, discount_amount, amount, currency, payment_method, gateway_provider,
         gateway_reference, qris_payload, qris_image_url, gateway_checkout_url,
-        gateway_raw_response, status, expires_at
+        gateway_raw_response, referral_affiliate_id, referral_code_used, status, expires_at
       )
-      VALUES ($1,$2,$3,$4,$5,$6,'IDR','qris',$7,$8,$9,$10,$11,$12::jsonb,'pending',$13)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'IDR','qris',$9,$10,$11,$12,$13,$14::jsonb,$15,$16,'pending',$17)
       RETURNING *
     `, [
       paymentRef, seller.id, req.admin.id, linkedInvoice?.id || null,
-      planCode, amount, charge.provider, charge.gatewayReference,
+      planCode, originalAmount, discountAmount, amount, charge.provider, charge.gatewayReference,
       charge.qrisPayload, charge.qrisImageUrl, charge.checkoutUrl,
-      JSON.stringify(charge.rawResponse || {}), charge.expiresAt
+      JSON.stringify(charge.rawResponse || {}),
+      activeAffiliate?.id || null,
+      activeAffiliate?.affiliate_code || null,
+      charge.expiresAt
     ]);
 
     await writeAuditLog(req.admin.id, 'seller_subscription_qris_created', {
-      paymentRef, sellerId: seller.seller_id, planCode, amount, mode: charge.mode
+      paymentRef,
+      sellerId: seller.seller_id,
+      partnerType,
+      planCode,
+      originalAmount,
+      discountAmount,
+      amount,
+      referralCode: activeAffiliate?.affiliate_code || null,
+      mode: charge.mode
     });
 
     const { gateway_raw_response: _hidden, ...safePayment } = rows[0];
     res.status(201).json({
       payment: {
         ...safePayment,
-        plan_name: SELLER_SUBSCRIPTION_PLANS[planCode].name,
+        plan_name: planObj.name,
+        partner_type: partnerType,
         seller_name: seller.seller_name,
         seller_domain: seller.seller_domain,
         gateway_mode: charge.mode
@@ -1670,7 +2067,13 @@ app.get('/api/seller/subscription/payments/:paymentRef', requireAuth, async (req
     const paymentRef = String(req.params.paymentRef || '').trim().toUpperCase();
     const isMaster = req.admin.permissions?.includes('sellers.view');
     const { rows } = await pool.query(`
-      SELECT p.*, s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.expiry_date AS current_expiry_date
+      SELECT p.*,
+        COALESCE(p.original_amount, p.amount)::float AS original_amount,
+        COALESCE(p.discount_amount, 0)::float AS discount_amount,
+        p.amount::float AS amount,
+        s.seller_id AS seller_code, s.seller_name, s.seller_domain,
+        COALESCE(s.partner_type, 'reseller') AS partner_type,
+        s.expiry_date AS current_expiry_date
       FROM seller_subscription_payments p
       JOIN sellers s ON s.id = p.seller_row_id
       WHERE p.payment_ref = $1 AND ($2::boolean OR p.seller_admin_id = $3)
@@ -1721,10 +2124,16 @@ app.get('/api/seller/subscription/payments/:paymentRef', requireAuth, async (req
 app.get('/api/master/subscription-payments', requireAuth, requirePermission('sellers.view'), async (_req, res, next) => {
   try {
     const { rows } = await pool.query(`
-      SELECT p.id, p.payment_ref, p.plan_code, p.amount::float AS amount, p.currency,
-        p.payment_method, p.gateway_provider, p.gateway_reference, p.status,
+      SELECT p.id, p.payment_ref, p.plan_code,
+        COALESCE(p.original_amount, p.amount)::float AS original_amount,
+        COALESCE(p.discount_amount, 0)::float AS discount_amount,
+        p.amount::float AS amount, p.currency,
+        p.payment_method, p.gateway_provider, p.gateway_reference,
+        p.referral_code_used, p.status,
         p.expires_at, p.paid_at, p.created_at,
-        s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.expiry_date
+        s.seller_id AS seller_code, s.seller_name, s.seller_domain,
+        COALESCE(s.partner_type, 'reseller') AS partner_type,
+        s.expiry_date
       FROM seller_subscription_payments p
       JOIN sellers s ON s.id = p.seller_row_id
       ORDER BY (p.status = 'pending') DESC, p.created_at DESC
@@ -1756,12 +2165,444 @@ app.post('/api/master/subscription-payments/:id/confirm', requireAuth, requirePe
     const result = await fulfillSellerSubscriptionPayment(connection, payment, `MANUAL-${req.admin.id}`);
     await connection.query('COMMIT');
     await writeAuditLog(req.admin.id, 'master_confirmed_seller_qris_subscription', {
-      paymentRef: payment.payment_ref, sellerRowId: payment.seller_row_id, planCode: payment.plan_code, amount: payment.amount
+      paymentRef: payment.payment_ref,
+      sellerRowId: payment.seller_row_id,
+      planCode: payment.plan_code,
+      amount: payment.amount,
+      commissionCredited: result.commission ? Number(result.commission.commission_amount) : 0
+    });
+    const commNote = result.commission
+      ? ` Komisi affiliator Rp ${Number(result.commission.commission_amount).toLocaleString('id-ID')} otomatis dikreditkan!`
+      : '';
+    res.json({
+      message: `Pembayaran QRIS ${payment.payment_ref} dikonfirmasi lunas! Masa aktif partner diperpanjang.${commNote}`,
+      payment: result.payment,
+      seller: result.seller,
+      commission: result.commission
+    });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+// =============================================================================
+// AFFILIATOR PORTAL & MASTER AFFILIATE / PAYOUT MANAGEMENT
+// =============================================================================
+app.get('/api/affiliate/overview', requireAuth, requirePermission('affiliate.portal.view'), async (req, res, next) => {
+  try {
+    let profile = await getAffiliateProfile(req.admin.id);
+    if (!profile) {
+      await createLinkedAffiliate(pool, req.admin.id, req.admin.display_name || req.admin.email, req.admin.email);
+      profile = await getAffiliateProfile(req.admin.id);
+    }
+
+    const [clicksRes, leadsRes, commissionsRes, payoutsRes] = await Promise.all([
+      pool.query(`
+        SELECT
+          COUNT(*)::int AS total_clicks,
+          COUNT(DISTINCT visitor_hash)::int AS unique_clicks,
+          COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '30 days')::int AS clicks_30d
+        FROM affiliate_clicks
+        WHERE affiliate_id = $1
+      `, [profile.id]),
+      pool.query(`
+        SELECT s.id, s.seller_id, s.seller_name, COALESCE(s.partner_type, 'reseller') AS partner_type,
+          s.status, s.registered_on, s.expiry_date, s.referral_reward_settled, s.created_at,
+          ac.commission_amount::float AS commission_amount,
+          ac.net_paid_amount::float AS net_paid_amount,
+          ac.plan_code AS paid_plan_code,
+          ac.created_at AS converted_at
+        FROM sellers s
+        LEFT JOIN affiliate_commissions ac ON ac.referred_seller_row_id = s.id
+        WHERE s.referred_by_affiliate_id = $1
+        ORDER BY s.created_at DESC
+        LIMIT 100
+      `, [profile.id]),
+      pool.query(`
+        SELECT ac.id, ac.referral_code_used, ac.partner_type, ac.plan_code,
+          ac.original_amount::float AS original_amount,
+          ac.discount_amount::float AS discount_amount,
+          ac.net_paid_amount::float AS net_paid_amount,
+          ac.commission_rate::float AS commission_rate,
+          ac.commission_amount::float AS commission_amount,
+          ac.status, ac.created_at,
+          s.seller_name, s.seller_id AS seller_code
+        FROM affiliate_commissions ac
+        JOIN sellers s ON s.id = ac.referred_seller_row_id
+        WHERE ac.affiliate_id = $1
+        ORDER BY ac.created_at DESC
+        LIMIT 100
+      `, [profile.id]),
+      pool.query(`
+        SELECT id, payout_ref, amount::float AS amount, bank_name, bank_account_number, bank_account_name,
+          status, affiliate_note, admin_note, transfer_reference, processed_at, created_at
+        FROM affiliate_payouts
+        WHERE affiliate_id = $1
+        ORDER BY created_at DESC
+        LIMIT 60
+      `, [profile.id])
+    ]);
+
+    const clicks = clicksRes.rows[0] || { total_clicks: 0, unique_clicks: 0, clicks_30d: 0 };
+    const leads = leadsRes.rows;
+    const commissions = commissionsRes.rows;
+    const payouts = payoutsRes.rows;
+    const convertedLeads = leads.filter((l) => Boolean(l.commission_amount)).length;
+    const pendingLeads = leads.length - convertedLeads;
+    const pendingPayoutAmount = payouts
+      .filter((p) => p.status === 'pending')
+      .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const conversionRate = leads.length > 0 ? Number(((convertedLeads / leads.length) * 100).toFixed(1)) : 0;
+
+    res.json({
+      profile,
+      rules: {
+        discount_amount: Number(profile.referral_discount_amount || REFERRAL_DISCOUNT_IDR),
+        commission_rate: Number(profile.commission_rate || AFFILIATE_COMMISSION_RATE),
+        min_withdraw_amount: AFFILIATE_MIN_WITHDRAW_IDR,
+        sample_commissions: [
+          {
+            label: 'Reseller Partner Tahunan',
+            original_price: 1200000,
+            discount: 100000,
+            net_paid: 1100000,
+            commission: Math.round(1100000 * Number(profile.commission_rate || AFFILIATE_COMMISSION_RATE))
+          },
+          {
+            label: 'Mitra Wedding Organizer (Tahunan)',
+            original_price: 1000000,
+            discount: 100000,
+            net_paid: 900000,
+            commission: Math.round(900000 * Number(profile.commission_rate || AFFILIATE_COMMISSION_RATE))
+          },
+          {
+            label: 'Reseller Starter Bulanan',
+            original_price: 150000,
+            discount: 100000,
+            net_paid: 50000,
+            commission: Math.round(50000 * Number(profile.commission_rate || AFFILIATE_COMMISSION_RATE))
+          }
+        ]
+      },
+      summary: {
+        available_balance: Number(profile.available_balance || 0),
+        total_earned: Number(profile.total_earned || 0),
+        total_withdrawn: Number(profile.total_withdrawn || 0),
+        pending_payout_amount: pendingPayoutAmount,
+        total_clicks: Number(clicks.total_clicks || 0),
+        unique_clicks: Number(clicks.unique_clicks || 0),
+        clicks_30d: Number(clicks.clicks_30d || 0),
+        total_leads: leads.length,
+        pending_leads: pendingLeads,
+        converted_leads: convertedLeads,
+        conversion_rate: conversionRate
+      },
+      leads,
+      commissions,
+      payouts
+    });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/affiliate/profile', requireAuth, requirePermission('affiliate.portal.view'), async (req, res, next) => {
+  try {
+    const profile = await getAffiliateProfile(req.admin.id);
+    if (!profile) return res.status(404).json({ message: 'Profil affiliator tidak ditemukan.' });
+
+    const fullName = req.body?.fullName !== undefined ? String(req.body.fullName).trim().slice(0, 160) : profile.full_name;
+    const whatsappNumber = req.body?.whatsappNumber !== undefined ? normalizePhoneDigits(req.body.whatsappNumber) : profile.whatsapp_number;
+    const bankName = req.body?.bankName !== undefined ? String(req.body.bankName).trim().slice(0, 80) : profile.bank_name;
+    const bankAccountNumber = req.body?.bankAccountNumber !== undefined ? String(req.body.bankAccountNumber).replace(/[^0-9A-Za-z-]/g, '').slice(0, 60) : profile.bank_account_number;
+    const bankAccountName = req.body?.bankAccountName !== undefined ? String(req.body.bankAccountName).trim().slice(0, 160) : profile.bank_account_name;
+    const requestedCode = req.body?.affiliateCode !== undefined ? normalizeReferralCode(req.body.affiliateCode) : profile.affiliate_code;
+
+    if (!fullName) return res.status(400).json({ message: 'Nama lengkap tidak boleh kosong.' });
+    if (!requestedCode || requestedCode.length < 4 || requestedCode.length > 20) {
+      return res.status(400).json({ message: 'Kode referal harus 4–20 karakter huruf/angka/tanda hubung.' });
+    }
+
+    const { rows } = await pool.query(`
+      UPDATE affiliates
+      SET full_name = $1,
+          whatsapp_number = $2,
+          bank_name = $3,
+          bank_account_number = $4,
+          bank_account_name = $5,
+          affiliate_code = $6,
+          updated_at = NOW()
+      WHERE id = $7
+      RETURNING *
+    `, [fullName, whatsappNumber || null, bankName || null, bankAccountNumber || null, bankAccountName || null, requestedCode, profile.id]);
+
+    await pool.query('UPDATE admins SET display_name = $1 WHERE id = $2', [fullName, req.admin.id]);
+    await writeAuditLog(req.admin.id, 'affiliate_profile_updated', { affiliateCode: requestedCode, bankName });
+    res.json({
+      message: 'Profil & rekening pencairan Affiliator berhasil disimpan.',
+      profile: await getAffiliateProfile(req.admin.id) || rows[0]
+    });
+  } catch (error) {
+    if (error.code === '23505') {
+      return res.status(409).json({ message: 'Kode referal tersebut sudah dipakai affiliator lain. Pilih kode unik lainnya.' });
+    }
+    next(error);
+  }
+});
+
+app.post('/api/affiliate/payouts', requireAuth, requirePermission('affiliate.portal.view'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const amount = Math.floor(Number(req.body?.amount || 0));
+    const affiliateNote = String(req.body?.note || '').trim().slice(0, 280);
+    if (!Number.isFinite(amount) || amount < AFFILIATE_MIN_WITHDRAW_IDR) {
+      return res.status(400).json({
+        message: `Minimal pencairan komisi adalah Rp ${AFFILIATE_MIN_WITHDRAW_IDR.toLocaleString('id-ID')}.`
+      });
+    }
+
+    await connection.query('BEGIN');
+    const affRes = await connection.query('SELECT * FROM affiliates WHERE admin_id = $1 FOR UPDATE', [req.admin.id]);
+    const aff = affRes.rows[0];
+    if (!aff) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Profil affiliator tidak ditemukan.' }); }
+    if (aff.status !== 'active') {
+      await connection.query('ROLLBACK');
+      return res.status(403).json({ message: 'Akun affiliator sedang ditangguhkan. Hubungi administrator.' });
+    }
+
+    const bankName = String(req.body?.bankName || aff.bank_name || '').trim().slice(0, 80);
+    const bankAccountNumber = String(req.body?.bankAccountNumber || aff.bank_account_number || '').replace(/[^0-9A-Za-z-]/g, '').slice(0, 60);
+    const bankAccountName = String(req.body?.bankAccountName || aff.bank_account_name || '').trim().slice(0, 160);
+    if (!bankName || !bankAccountNumber || !bankAccountName) {
+      await connection.query('ROLLBACK');
+      return res.status(400).json({ message: 'Lengkapi Nama Bank/E-Wallet, Nomor Rekening, dan Nama Pemilik Rekening terlebih dahulu.' });
+    }
+
+    if (Number(aff.available_balance) < amount) {
+      await connection.query('ROLLBACK');
+      return res.status(400).json({
+        message: `Saldo tersedia Anda (Rp ${Number(aff.available_balance).toLocaleString('id-ID')}) tidak mencukupi.`
+      });
+    }
+
+    // Deduct immediately into pending escrow to guarantee zero double-withdrawal
+    await connection.query(`
+      UPDATE affiliates
+      SET available_balance = available_balance - $1,
+          bank_name = $2,
+          bank_account_number = $3,
+          bank_account_name = $4,
+          updated_at = NOW()
+      WHERE id = $5
+    `, [amount, bankName, bankAccountNumber, bankAccountName, aff.id]);
+
+    const payoutRef = `WD-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const payoutRes = await connection.query(`
+      INSERT INTO affiliate_payouts (
+        payout_ref, affiliate_id, amount, bank_name, bank_account_number, bank_account_name,
+        status, affiliate_note
+      )
+      VALUES ($1,$2,$3,$4,$5,$6,'pending',$7)
+      RETURNING *
+    `, [payoutRef, aff.id, amount, bankName, bankAccountNumber, bankAccountName, affiliateNote]);
+
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'affiliate_payout_requested', { payoutRef, amount, bankName });
+    res.status(201).json({
+      message: `Pengajuan pencairan ${payoutRef} sebesar Rp ${amount.toLocaleString('id-ID')} berhasil dikirim! Menunggu verifikasi transfer Master Admin.`,
+      payout: payoutRes.rows[0]
+    });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.get('/api/master/affiliates', requireAuth, requirePermission('affiliates.view'), async (_req, res, next) => {
+  try {
+    const [affiliatesRes, payoutsRes, commissionsRes] = await Promise.all([
+      pool.query(`
+        SELECT a.id, a.admin_id, a.affiliate_code, a.full_name, a.email, a.whatsapp_number,
+          a.bank_name, a.bank_account_number, a.bank_account_name,
+          a.commission_rate::float AS commission_rate,
+          a.referral_discount_amount::float AS referral_discount_amount,
+          a.available_balance::float AS available_balance,
+          a.total_earned::float AS total_earned,
+          a.total_withdrawn::float AS total_withdrawn,
+          a.status, a.notes, a.created_at,
+          (SELECT COUNT(*)::int FROM affiliate_clicks c WHERE c.affiliate_id = a.id) AS total_clicks,
+          (SELECT COUNT(*)::int FROM sellers s WHERE s.referred_by_affiliate_id = a.id) AS total_leads,
+          (SELECT COUNT(*)::int FROM affiliate_commissions ac WHERE ac.affiliate_id = a.id AND ac.status = 'credited') AS converted_leads
+        FROM affiliates a
+        ORDER BY a.total_earned DESC, a.created_at DESC
+      `),
+      pool.query(`
+        SELECT p.id, p.payout_ref, p.affiliate_id, p.amount::float AS amount,
+          p.bank_name, p.bank_account_number, p.bank_account_name,
+          p.status, p.affiliate_note, p.admin_note, p.transfer_reference,
+          p.processed_at, p.created_at,
+          a.full_name AS affiliate_name, a.affiliate_code, a.email AS affiliate_email, a.whatsapp_number AS affiliate_whatsapp
+        FROM affiliate_payouts p
+        JOIN affiliates a ON a.id = p.affiliate_id
+        ORDER BY (p.status = 'pending') DESC, p.created_at DESC
+        LIMIT 100
+      `),
+      pool.query(`
+        SELECT ac.id, ac.referral_code_used, ac.partner_type, ac.plan_code,
+          ac.original_amount::float AS original_amount,
+          ac.discount_amount::float AS discount_amount,
+          ac.net_paid_amount::float AS net_paid_amount,
+          ac.commission_rate::float AS commission_rate,
+          ac.commission_amount::float AS commission_amount,
+          ac.status, ac.created_at,
+          a.full_name AS affiliate_name, a.affiliate_code,
+          s.seller_name, s.seller_id AS seller_code
+        FROM affiliate_commissions ac
+        JOIN affiliates a ON a.id = ac.affiliate_id
+        JOIN sellers s ON s.id = ac.referred_seller_row_id
+        ORDER BY ac.created_at DESC
+        LIMIT 100
+      `)
+    ]);
+
+    const affiliates = affiliatesRes.rows;
+    const payouts = payoutsRes.rows;
+    const summary = {
+      total_affiliates: affiliates.length,
+      active_affiliates: affiliates.filter((a) => a.status === 'active').length,
+      total_leads: affiliates.reduce((s, a) => s + Number(a.total_leads || 0), 0),
+      converted_leads: affiliates.reduce((s, a) => s + Number(a.converted_leads || 0), 0),
+      total_commissions_earned: affiliates.reduce((s, a) => s + Number(a.total_earned || 0), 0),
+      total_available_balance: affiliates.reduce((s, a) => s + Number(a.available_balance || 0), 0),
+      total_withdrawn: affiliates.reduce((s, a) => s + Number(a.total_withdrawn || 0), 0),
+      pending_payouts_count: payouts.filter((p) => p.status === 'pending').length,
+      pending_payouts_amount: payouts.filter((p) => p.status === 'pending').reduce((s, p) => s + Number(p.amount || 0), 0)
+    };
+
+    res.json({ summary, affiliates, payouts, commissions: commissionsRes.rows });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/master/affiliates/:id', requireAuth, requirePermission('affiliates.manage'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID affiliator tidak valid.' });
+    const status = req.body?.status !== undefined ? String(req.body.status).trim() : null;
+    const notes = req.body?.notes !== undefined ? String(req.body.notes).trim().slice(0, 500) : null;
+    if (status !== null && !['active', 'suspended'].includes(status)) {
+      return res.status(400).json({ message: 'Status affiliator harus active atau suspended.' });
+    }
+    const { rows } = await pool.query(`
+      UPDATE affiliates
+      SET status = COALESCE($1, status),
+          notes = COALESCE($2, notes),
+          updated_at = NOW()
+      WHERE id = $3
+      RETURNING *
+    `, [status, notes, id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Affiliator tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'master_affiliate_updated', { affiliateId: id, status: rows[0].status });
+    res.json({ affiliate: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/master/affiliate-payouts/:id/approve', requireAuth, requirePermission('affiliates.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID pencairan tidak valid.' });
+    const transferReference = String(req.body?.transferReference || '').trim().slice(0, 120) || null;
+    const adminNote = String(req.body?.adminNote || '').trim().slice(0, 280);
+
+    await connection.query('BEGIN');
+    const payRes = await connection.query('SELECT * FROM affiliate_payouts WHERE id = $1 FOR UPDATE', [id]);
+    const payout = payRes.rows[0];
+    if (!payout) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Pengajuan pencairan tidak ditemukan.' }); }
+    if (payout.status !== 'pending') {
+      await connection.query('ROLLBACK');
+      return res.status(409).json({ message: `Pengajuan ini sudah diproses (${payout.status}).` });
+    }
+
+    const updated = await connection.query(`
+      UPDATE affiliate_payouts
+      SET status = 'paid',
+          transfer_reference = $1,
+          admin_note = $2,
+          processed_by = $3,
+          processed_at = NOW(),
+          updated_at = NOW()
+      WHERE id = $4
+      RETURNING *
+    `, [transferReference, adminNote, req.admin.id, id]);
+
+    await connection.query(`
+      UPDATE affiliates
+      SET total_withdrawn = total_withdrawn + $1,
+          updated_at = NOW()
+      WHERE id = $2
+    `, [payout.amount, payout.affiliate_id]);
+
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'master_affiliate_payout_approved', {
+      payoutRef: payout.payout_ref, amount: Number(payout.amount), transferReference
     });
     res.json({
-      message: `Pembayaran QRIS ${payment.payment_ref} dikonfirmasi lunas! Masa aktif seller diperpanjang.`,
-      payment: result.payment,
-      seller: result.seller
+      message: `Pencairan ${payout.payout_ref} sebesar Rp ${Number(payout.amount).toLocaleString('id-ID')} ditandai SUDAH DITRANSFER.`,
+      payout: updated.rows[0]
+    });
+  } catch (error) {
+    await connection.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+app.post('/api/master/affiliate-payouts/:id/reject', requireAuth, requirePermission('affiliates.manage'), async (req, res, next) => {
+  const connection = await pool.connect();
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) return res.status(400).json({ message: 'ID pencairan tidak valid.' });
+    const adminNote = String(req.body?.adminNote || 'Ditolak oleh administrator').trim().slice(0, 280);
+
+    await connection.query('BEGIN');
+    const payRes = await connection.query('SELECT * FROM affiliate_payouts WHERE id = $1 FOR UPDATE', [id]);
+    const payout = payRes.rows[0];
+    if (!payout) { await connection.query('ROLLBACK'); return res.status(404).json({ message: 'Pengajuan pencairan tidak ditemukan.' }); }
+    if (payout.status !== 'pending') {
+      await connection.query('ROLLBACK');
+      return res.status(409).json({ message: `Pengajuan ini sudah diproses (${payout.status}).` });
+    }
+
+    const updated = await connection.query(`
+      UPDATE affiliate_payouts
+      SET status = 'rejected',
+          admin_note = $1,
+          processed_by = $2,
+          processed_at = NOW(),
+          updated_at = NOW()
+      WHERE id = $3
+      RETURNING *
+    `, [adminNote, req.admin.id, id]);
+
+    // Refund escrowed balance back to affiliate
+    await connection.query(`
+      UPDATE affiliates
+      SET available_balance = available_balance + $1,
+          updated_at = NOW()
+      WHERE id = $2
+    `, [payout.amount, payout.affiliate_id]);
+
+    await connection.query('COMMIT');
+    await writeAuditLog(req.admin.id, 'master_affiliate_payout_rejected', {
+      payoutRef: payout.payout_ref, amount: Number(payout.amount), adminNote
+    });
+    res.json({
+      message: `Pencairan ${payout.payout_ref} ditolak & saldo Rp ${Number(payout.amount).toLocaleString('id-ID')} dikembalikan ke affiliator.`,
+      payout: updated.rows[0]
     });
   } catch (error) {
     await connection.query('ROLLBACK').catch(() => {});
@@ -2074,10 +2915,16 @@ app.get('/api/public/platform-landing', async (_req, res, next) => {
         published_invitations: Math.max(150, Number(countsRes.rows[0]?.published_invitations || 0))
       },
       plans: [
-        { id: 'monthly', name: 'Starter Bulanan', price: 150000, cycle: 'bulan', badge: 'Fleksibel', trial_days: 14 },
-        { id: 'yearly', name: 'Partner Tahunan', price: 1200000, cycle: 'tahun', badge: 'Hemat 33% · Populer', trial_days: 14 },
-        { id: 'enterprise', name: 'Event / Wedding Organizer', price: 0, price_min: 1000000, price_max: 3000000, cycle: 'tahun', badge: 'EO & WO · Negotiable', trial_days: 14 }
+        { id: 'wo_yearly', partner_type: 'mitra_wo', name: 'Mitra Wedding Organizer', price: 1000000, cycle: 'tahun', badge: 'Khusus WO · Tanpa Landing Page', trial_days: 14 },
+        { id: 'monthly', partner_type: 'reseller', name: 'Reseller Starter Bulanan', price: 150000, cycle: 'bulan', badge: 'Fleksibel · + Landing Page', trial_days: 14 },
+        { id: 'yearly', partner_type: 'reseller', name: 'Reseller Partner Tahunan', price: 1200000, cycle: 'tahun', badge: 'Hemat 33% · Populer', trial_days: 14 },
+        { id: 'affiliator', partner_type: 'affiliator', name: 'Affiliator Asakisah.id', price: 0, cycle: 'gratis', badge: 'Komisi 30% · Tanpa Modal', trial_days: 0 }
       ],
+      affiliate_program: {
+        referral_discount_idr: REFERRAL_DISCOUNT_IDR,
+        commission_rate: AFFILIATE_COMMISSION_RATE,
+        min_withdraw_idr: AFFILIATE_MIN_WITHDRAW_IDR
+      },
       contact: {
         whatsapp: config.platformWhatsapp || ''
       },
@@ -2334,8 +3181,12 @@ app.post('/api/public/seller-leads', publicWriteRateLimit, async (req, res, next
     const businessName = String(req.body?.businessName || '').trim().slice(0, 180);
     const whatsappNumber = normalizePhoneDigits(req.body?.whatsappNumber);
     const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 255) || null;
-    const allowedPlans = new Set(['trial', 'monthly', 'yearly', 'enterprise']);
+    const allowedPlans = new Set(['trial', 'monthly', 'yearly', 'wo_yearly', 'enterprise', 'affiliator']);
     const planInterest = allowedPlans.has(req.body?.planInterest) ? req.body.planInterest : 'monthly';
+    const partnerType = req.body?.partnerType
+      ? normalizePartnerType(req.body.partnerType)
+      : (planInterest === 'wo_yearly' || planInterest === 'enterprise' ? 'mitra_wo' : (planInterest === 'affiliator' ? 'affiliator' : 'reseller'));
+    const referralCode = normalizeReferralCode(req.body?.referralCode || '') || null;
     const estimatedMonthlyClients = String(req.body?.estimatedMonthlyClients || '5-15').trim().slice(0, 40);
     const notes = String(req.body?.notes || '').trim().slice(0, 1000);
     const source = String(req.body?.source || 'landing_page').trim().slice(0, 120) || 'landing_page';
@@ -2350,11 +3201,11 @@ app.post('/api/public/seller-leads', publicWriteRateLimit, async (req, res, next
     const { rows } = await pool.query(`
       INSERT INTO seller_leads (
         full_name, business_name, whatsapp_number, email,
-        plan_interest, estimated_monthly_clients, notes, source
+        plan_interest, partner_type, referral_code, estimated_monthly_clients, notes, source
       )
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
       RETURNING *
-    `, [fullName, businessName, whatsappNumber, email, planInterest, estimatedMonthlyClients, notes, source]);
+    `, [fullName, businessName, whatsappNumber, email, planInterest, partnerType, referralCode, estimatedMonthlyClients, notes, source]);
 
     res.status(201).json({
       lead: rows[0],
@@ -2425,17 +3276,23 @@ app.post('/api/master/seller-leads/:id/convert', requireAuth, requirePermission(
       return res.status(409).json({ message: 'Lead ini sudah dikonversi menjadi Seller.' });
     }
 
+    const partnerType = (req.body?.partnerType || lead.partner_type) === 'mitra_wo' || lead.plan_interest === 'wo_yearly' || lead.plan_interest === 'enterprise'
+      ? 'mitra_wo'
+      : 'reseller';
     const email = (String(req.body?.email || lead.email || '').trim().toLowerCase())
       || `${slugifyText(lead.business_name, 'seller')}.${lead.id}@partner.local`;
     const tempPassword = String(req.body?.password || '').trim() || `Seller#${crypto.randomBytes(3).toString('hex')}`;
-    const sellerDomain = slugifyText(req.body?.sellerDomain || lead.business_name, `seller-${lead.id}`).slice(0, 80);
-    const billingCycle = lead.plan_interest === 'yearly' ? 'yearly' : 'monthly';
-    const billingAmount = billingCycle === 'yearly' ? 1200000 : 150000;
-    const expiryDays = billingCycle === 'yearly' ? 365 : 30;
+    const billingCycle = partnerType === 'mitra_wo' || lead.plan_interest === 'yearly' ? 'yearly' : 'monthly';
+    const billingAmount = partnerType === 'mitra_wo' ? 1000000 : (billingCycle === 'yearly' ? 1200000 : 150000);
+    const expiryDays = 14;
     const expiryDate = new Date(Date.now() + expiryDays * 86400000).toISOString().slice(0, 10);
 
     const roleRes = await connection.query("SELECT id FROM roles WHERE role_key = 'seller'");
     if (!roleRes.rows[0]) throw new Error('Role seller belum tersedia.');
+
+    const referredAffiliate = lead.referral_code
+      ? await findActiveAffiliateByCode(connection, lead.referral_code, { excludeEmail: email })
+      : null;
 
     const passwordHash = await bcrypt.hash(tempPassword, 12);
     const adminRes = await connection.query(
@@ -2445,18 +3302,31 @@ app.post('/api/master/seller-leads/:id/convert', requireAuth, requirePermission(
     const adminId = adminRes.rows[0].id;
     await connection.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [adminId, roleRes.rows[0].id]);
 
-    const sellerCode = `SLR-${String(adminId).padStart(4, '0')}`;
+    const sellerCode = partnerType === 'mitra_wo'
+      ? `WO-${String(adminId).padStart(4, '0')}`
+      : `SLR-${String(adminId).padStart(4, '0')}`;
+    const sellerDomain = partnerType === 'mitra_wo'
+      ? `wo-${slugifyText(lead.business_name, 'partner').slice(0, 48)}-${adminId}`
+      : slugifyText(req.body?.sellerDomain || lead.business_name, `seller-${lead.id}`).slice(0, 80);
+
     const sellerRes = await connection.query(`
       INSERT INTO sellers (
         admin_id, seller_id, seller_name, seller_email, seller_domain,
-        whatsapp_number, brand_tagline, expiry_date, billing_amount, billing_cycle, status, notes
+        whatsapp_number, brand_tagline, expiry_date, billing_amount, billing_cycle, status, notes,
+        partner_type, referred_by_affiliate_id, referred_code_used
       )
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'active',$11)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'active',$11,$12,$13,$14)
       RETURNING *
     `, [
       adminId, sellerCode, lead.business_name, email, sellerDomain, lead.whatsapp_number,
-      `Studio undangan digital resmi dari ${lead.business_name}.`, expiryDate, billingAmount, billingCycle,
-      `Converted dari Lead #${lead.id} (${lead.full_name})`
+      partnerType === 'mitra_wo'
+        ? `Mitra Wedding Organizer resmi — ${lead.business_name}.`
+        : `Studio undangan digital resmi dari ${lead.business_name}.`,
+      expiryDate, billingAmount, billingCycle,
+      `Converted dari Lead #${lead.id} (${lead.full_name})`,
+      partnerType,
+      referredAffiliate?.id || null,
+      referredAffiliate?.affiliate_code || null
     ]);
 
     await connection.query(
@@ -2465,11 +3335,11 @@ app.post('/api/master/seller-leads/:id/convert', requireAuth, requirePermission(
     );
 
     await connection.query('COMMIT');
-    await writeAuditLog(req.admin.id, 'seller_lead_converted', { leadId: lead.id, sellerId: sellerCode });
+    await writeAuditLog(req.admin.id, 'seller_lead_converted', { leadId: lead.id, sellerId: sellerCode, partnerType });
     res.status(201).json({
       seller: sellerRes.rows[0],
-      credentials: { email, password: tempPassword, domain: sellerDomain },
-      message: `Lead #${lead.id} berhasil dikonversi menjadi Seller aktif (${sellerCode})!`
+      credentials: { email, password: tempPassword, domain: sellerDomain, partnerType },
+      message: `Lead #${lead.id} berhasil dikonversi menjadi ${partnerType === 'mitra_wo' ? 'Mitra WO' : 'Reseller'} aktif (${sellerCode})!`
     });
   } catch (error) {
     await connection.query('ROLLBACK').catch(() => {});
@@ -3456,7 +4326,7 @@ app.get('/api/seller/overview', requireAuth, requireActiveSeller, requirePermiss
   } catch (error) { next(error); }
 });
 
-app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.view'), async (req, res, next) => {
   try {
     await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
     const [sellerRow, templates] = await Promise.all([
@@ -3508,7 +4378,7 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requirePermissi
   } catch (error) { next(error); }
 });
 
-app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
   try {
     const templateId = Number(req.params.templateId);
     const isEnabled = Boolean(req.body?.isEnabled);
@@ -3545,7 +4415,7 @@ app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, req
   } catch (error) { next(error); }
 });
 
-app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
   try {
     const existingRes = await pool.query('SELECT payment_config FROM sellers WHERE admin_id = $1', [req.admin.id]);
     if (!existingRes.rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
@@ -4421,16 +5291,23 @@ function validateSeller(input) {
   const sellerId = String(input.sellerId || '').trim().toUpperCase();
   const sellerName = String(input.sellerName || '').trim();
   const sellerEmail = String(input.sellerEmail || '').trim().toLowerCase();
-  const sellerDomain = normalizeDomain(input.sellerDomain);
+  const partnerType = String(input.partnerType || 'reseller').trim().toLowerCase() === 'mitra_wo' ? 'mitra_wo' : 'reseller';
+  const rawDomain = normalizeDomain(input.sellerDomain);
+  const sellerDomain = partnerType === 'mitra_wo'
+    ? (rawDomain || `wo-${slugifyText(sellerName || sellerId, 'partner').slice(0, 48)}-${sellerId.toLowerCase()}`)
+    : rawDomain;
   const registered = input.registered || null;
   const expiryDate = input.expiryDate || null;
   const billingAmount = Number(input.billingAmount);
   const revenueAmount = Number(input.revenueAmount || 0);
-  const billingCycle = String(input.billingCycle || 'yearly');
+  const billingCycle = partnerType === 'mitra_wo' ? 'yearly' : String(input.billingCycle || 'yearly');
   const billingCurrency = String(input.billingCurrency || 'IDR').toUpperCase();
   const status = String(input.status || 'active');
-  if (!/^[A-Z0-9][A-Z0-9-]{1,48}$/.test(sellerId) || !sellerName || !/^\S+@\S+\.\S+$/.test(sellerEmail) || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(sellerDomain) || !registered || !Number.isFinite(billingAmount) || billingAmount < 0 || !Number.isFinite(revenueAmount) || revenueAmount < 0 || !['monthly', 'yearly'].includes(billingCycle) || !/^[A-Z]{3}$/.test(billingCurrency) || !['active', 'suspended', 'expired'].includes(status)) return null;
-  return { sellerId, sellerName, sellerEmail, sellerDomain, registered, expiryDate, billingAmount, revenueAmount, billingCycle, billingCurrency, status, notes: String(input.notes || '').trim() || null };
+  const domainOk = partnerType === 'mitra_wo'
+    ? /^[a-z0-9][a-z0-9.-]{1,120}$/i.test(sellerDomain)
+    : (/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(sellerDomain) || /^[a-z0-9][a-z0-9-]{1,78}$/i.test(sellerDomain));
+  if (!/^[A-Z0-9][A-Z0-9-]{1,48}$/.test(sellerId) || !sellerName || !/^\S+@\S+\.\S+$/.test(sellerEmail) || !domainOk || !registered || !Number.isFinite(billingAmount) || billingAmount < 0 || !Number.isFinite(revenueAmount) || revenueAmount < 0 || !['monthly', 'yearly'].includes(billingCycle) || !/^[A-Z]{3}$/.test(billingCurrency) || !['active', 'suspended', 'expired'].includes(status)) return null;
+  return { sellerId, sellerName, sellerEmail, sellerDomain, partnerType, registered, expiryDate, billingAmount, revenueAmount, billingCycle, billingCurrency, status, notes: String(input.notes || '').trim() || null };
 }
 
 async function createLinkedSeller(client, adminId, displayName, email) {
@@ -4439,8 +5316,8 @@ async function createLinkedSeller(client, adminId, displayName, email) {
   const duplicate = domain ? await client.query('SELECT id FROM sellers WHERE seller_domain = $1', [domain]) : { rowCount: 1 };
   if (duplicate.rowCount) domain = `${sellerCode.toLowerCase()}.local`;
   const { rows } = await client.query(`
-    INSERT INTO sellers (admin_id, seller_id, seller_name, seller_email, seller_domain, registered_on, billing_amount, revenue_amount, billing_cycle, billing_currency, status, notes)
-    VALUES ($1,$2,$3,$4,$5,CURRENT_DATE,0,0,'yearly','IDR','active','Created from User Management')
+    INSERT INTO sellers (admin_id, seller_id, seller_name, seller_email, seller_domain, partner_type, registered_on, billing_amount, revenue_amount, billing_cycle, billing_currency, status, notes)
+    VALUES ($1,$2,$3,$4,$5,'reseller',CURRENT_DATE,0,0,'yearly','IDR','active','Created from User Management')
     ON CONFLICT (admin_id) DO UPDATE SET seller_name = EXCLUDED.seller_name, seller_email = EXCLUDED.seller_email, updated_at = NOW()
     RETURNING *
   `, [adminId, sellerCode, displayName, email, domain]);
@@ -4451,6 +5328,8 @@ app.get('/api/sellers', requireAuth, requirePermission('sellers.view'), async (_
   try {
     const { rows } = await pool.query(`
       SELECT s.id, s.admin_id, s.seller_id, s.seller_name, s.seller_email, s.seller_domain, s.whatsapp_number,
+        COALESCE(s.partner_type, 'reseller') AS partner_type,
+        s.referred_code_used, s.referral_reward_settled,
         s.registered_on, s.expiry_date, s.billing_amount, s.revenue_amount, s.billing_cycle, s.billing_currency,
         s.status, s.notes, s.created_at, s.updated_at, s.status AS effective_status,
         (SELECT COUNT(*)::int FROM clients c WHERE c.seller_id = s.admin_id) AS client_count,
@@ -4505,11 +5384,11 @@ app.post('/api/sellers', requireAuth, requirePermission('sellers.manage'), async
     const admin = await client.query('INSERT INTO admins (email, display_name, password_hash) VALUES ($1,$2,$3) RETURNING id', [seller.sellerEmail, seller.sellerName, passwordHash]);
     await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1,$2)', [admin.rows[0].id, role.rows[0].id]);
     const { rows } = await client.query(`
-      INSERT INTO sellers (admin_id, seller_id, seller_name, seller_email, seller_domain, registered_on, expiry_date, billing_amount, revenue_amount, billing_cycle, billing_currency, status, notes)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *
-    `, [admin.rows[0].id, seller.sellerId, seller.sellerName, seller.sellerEmail, seller.sellerDomain, seller.registered, seller.expiryDate, seller.billingAmount, seller.revenueAmount, seller.billingCycle, seller.billingCurrency, seller.status, seller.notes]);
+      INSERT INTO sellers (admin_id, seller_id, seller_name, seller_email, seller_domain, partner_type, registered_on, expiry_date, billing_amount, revenue_amount, billing_cycle, billing_currency, status, notes)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *
+    `, [admin.rows[0].id, seller.sellerId, seller.sellerName, seller.sellerEmail, seller.sellerDomain, seller.partnerType, seller.registered, seller.expiryDate, seller.billingAmount, seller.revenueAmount, seller.billingCycle, seller.billingCurrency, seller.status, seller.notes]);
     await client.query('COMMIT');
-    await writeAuditLog(req.admin.id, 'seller_created', { sellerId: rows[0].seller_id });
+    await writeAuditLog(req.admin.id, 'seller_created', { sellerId: rows[0].seller_id, partnerType: seller.partnerType });
     res.status(201).json({ seller: rows[0] });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
@@ -4527,11 +5406,11 @@ app.patch('/api/sellers/:id', requireAuth, requirePermission('sellers.manage'), 
     const loginPassword = String(req.body.loginPassword || '');
     await client.query('BEGIN');
     const { rows } = await client.query(`
-      UPDATE sellers SET seller_id=$1, seller_name=$2, seller_email=$3, seller_domain=$4, registered_on=$5, expiry_date=$6, billing_amount=$7, revenue_amount=$8, billing_cycle=$9, billing_currency=$10, status=$11, notes=$12,
-        access_override = CASE WHEN $14::boolean AND $15 = 'active' THEN TRUE WHEN $15 <> 'active' THEN FALSE ELSE access_override END,
-        access_reactivated_at = CASE WHEN $14::boolean AND $15 = 'active' THEN NOW() WHEN $15 <> 'active' THEN NULL ELSE access_reactivated_at END, updated_at=NOW()
-      WHERE id=$13 RETURNING *
-    `, [seller.sellerId, seller.sellerName, seller.sellerEmail, seller.sellerDomain, seller.registered, seller.expiryDate, seller.billingAmount, seller.revenueAmount, seller.billingCycle, seller.billingCurrency, seller.status, seller.notes, id, Boolean(req.body.reactivateAccess), seller.status]);
+      UPDATE sellers SET seller_id=$1, seller_name=$2, seller_email=$3, seller_domain=$4, partner_type=$5, registered_on=$6, expiry_date=$7, billing_amount=$8, revenue_amount=$9, billing_cycle=$10, billing_currency=$11, status=$12, notes=$13,
+        access_override = CASE WHEN $15::boolean AND $16 = 'active' THEN TRUE WHEN $16 <> 'active' THEN FALSE ELSE access_override END,
+        access_reactivated_at = CASE WHEN $15::boolean AND $16 = 'active' THEN NOW() WHEN $16 <> 'active' THEN NULL ELSE access_reactivated_at END, updated_at=NOW()
+      WHERE id=$14 RETURNING *
+    `, [seller.sellerId, seller.sellerName, seller.sellerEmail, seller.sellerDomain, seller.partnerType, seller.registered, seller.expiryDate, seller.billingAmount, seller.revenueAmount, seller.billingCycle, seller.billingCurrency, seller.status, seller.notes, id, Boolean(req.body.reactivateAccess), seller.status]);
     if (!rows[0]) { await client.query('ROLLBACK'); return res.status(404).json({ message: 'Seller not found.' }); }
     if (!rows[0].admin_id) {
       if (loginPassword.length < 8) { await client.query('ROLLBACK'); return res.status(400).json({ message: 'A login password of at least 8 characters is required to link this seller account.' }); }
@@ -4544,7 +5423,7 @@ app.patch('/api/sellers/:id', requireAuth, requirePermission('sellers.manage'), 
       await client.query('UPDATE admins SET display_name = $1, email = $2 WHERE id = $3', [seller.sellerName, seller.sellerEmail, rows[0].admin_id]);
     }
     await client.query('COMMIT');
-    await writeAuditLog(req.admin.id, 'seller_updated', { sellerId: rows[0].seller_id });
+    await writeAuditLog(req.admin.id, 'seller_updated', { sellerId: rows[0].seller_id, partnerType: seller.partnerType });
     res.json({ seller: rows[0] });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
@@ -5098,6 +5977,7 @@ app.post('/api/users', requireAuth, requirePermission('users.manage'), async (re
     );
     await client.query('INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2)', [newUser.rows[0].id, roleId]);
     if (role.rows[0].role_key === 'seller') await createLinkedSeller(client, newUser.rows[0].id, displayName, email);
+    if (role.rows[0].role_key === 'affiliator') await createLinkedAffiliate(client, newUser.rows[0].id, displayName, email);
     await client.query('COMMIT');
     await writeAuditLog(req.admin.id, 'user_created', { userId: newUser.rows[0].id, role: role.rows[0].name });
     return res.status(201).json({ user: newUser.rows[0] });
@@ -5157,6 +6037,7 @@ app.patch('/api/users/:id', requireAuth, requirePermission('users.manage'), asyn
     const finalEmail = target.rows[0].email;
     const finalRoleKey = selectedRole?.role_key ?? target.rows[0].role_key;
     if (finalRoleKey === 'seller') await createLinkedSeller(client, userId, finalName, finalEmail);
+    if (finalRoleKey === 'affiliator') await createLinkedAffiliate(client, userId, finalName, finalEmail);
     if (target.rows[0].role_key === 'seller' && finalRoleKey === 'seller' && displayName !== null) {
       await client.query('UPDATE sellers SET seller_name = $1, updated_at = NOW() WHERE admin_id = $2', [finalName, userId]);
     }
