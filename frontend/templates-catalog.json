@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T17:10:33.534Z",
-  "total": 221,
+  "generated_at": "2026-12-29T17:40:48.067Z",
+  "total": 222,
   "categories": [
     {
       "category": "Tradisional",
@@ -36,7 +36,7 @@
     },
     {
       "category": "Game 3D",
-      "count": 2
+      "count": 3
     }
   ],
   "templates": [
@@ -1191,6 +1191,22 @@
       "has_files": true,
       "thumbnail_url": "templates/game-3d-keraton-jawa/assets/thumb.jpg",
       "updated_at": "2026-12-29T12:35:54.932Z"
+    },
+    {
+      "template_key": "GAME-3D-PURI-BALI",
+      "slug": "game-3d-puri-bali",
+      "name": "Puri Agung Bali 3D",
+      "category": "Game 3D",
+      "description": "Undangan pernikahan interaktif bergaya game RPG top-down 3D pixel ala Stardew Valley & Guardian Tales bertema Puri Agung Budaya Bali. Jelajahi bebas 4 arah melewati Candi Bentar & Penjor, Taman Tirta Gangga, Bale Gong Kebyar, Beringin Poleng, hingga Kori Agung Pelaminan.",
+      "primary_color": "#7d1f16",
+      "accent_color": "#f2c54c",
+      "font_pair": "Press Start 2P + Plus Jakarta Sans",
+      "base_price": 225000,
+      "status": "published",
+      "is_featured": true,
+      "has_files": true,
+      "thumbnail_url": "templates/game-3d-puri-bali/assets/thumb.jpg",
+      "updated_at": "2026-12-29T17:40:47.922Z"
     },
     {
       "template_key": "GORONTALO-BILIU",
