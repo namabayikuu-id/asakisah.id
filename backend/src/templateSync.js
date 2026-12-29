@@ -405,7 +405,7 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
           || entry.name === 'modern-citampi-story'
           || entry.name === 'game-2d-japanese-pixel'
           || entry.name === 'game-2d-china-pixel'
-          || entry.name === 'game-3d-keraton-jawa';
+          || entry.name.startsWith('game-3d-');
         const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isGameSeedSlug);
         if (canSafeUpdate) {
           fs.copyFileSync(sf, df);
@@ -425,7 +425,7 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
           || entry.name === 'modern-citampi-story'
           || entry.name === 'game-2d-japanese-pixel'
           || entry.name === 'game-2d-china-pixel'
-          || entry.name === 'game-3d-keraton-jawa';
+          || entry.name.startsWith('game-3d-');
         for (const aEntry of assetEntries) {
           if (!aEntry.isFile() || aEntry.name.startsWith('.')) continue;
           const sf = path.join(srcAssetsDir, aEntry.name);

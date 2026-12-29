@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T23:11:49.360Z",
-  "total": 220,
+  "generated_at": "2026-12-29T10:44:34.855Z",
+  "total": 221,
   "categories": [
     {
       "category": "Tradisional",
@@ -36,7 +36,7 @@
     },
     {
       "category": "Game 3D",
-      "count": 1
+      "count": 2
     }
   ],
   "templates": [
@@ -1161,6 +1161,22 @@
       "updated_at": "2026-12-27T22:49:02.037Z"
     },
     {
+      "template_key": "GAME-3D-KAMPUNG-BETAWI",
+      "slug": "game-3d-kampung-betawi",
+      "name": "Kampung Betawi 3D",
+      "category": "Game 3D",
+      "description": "Undangan pernikahan interaktif bergaya game RPG top-down 3D pixel ala Stardew Valley & Guardian Tales bertema Budaya Betawi Jakarta. Jelajahi bebas 4 arah melewati Gapura Ondel-Ondel, Setu Babakan, Rumah Kebaya Gigi Balang, Panggung Gambang Kromong, hingga Pelaminan Puade.",
+      "primary_color": "#165947",
+      "accent_color": "#f2c54c",
+      "font_pair": "Press Start 2P + Plus Jakarta Sans",
+      "base_price": 225000,
+      "status": "published",
+      "is_featured": true,
+      "has_files": true,
+      "thumbnail_url": "templates/game-3d-kampung-betawi/assets/thumb.jpg",
+      "updated_at": "2026-12-29T10:44:29.550Z"
+    },
+    {
       "template_key": "GAME-3D-KERATON-JAWA",
       "slug": "game-3d-keraton-jawa",
       "name": "Keraton Jawa 3D",
@@ -1174,7 +1190,7 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-3d-keraton-jawa/assets/thumb.jpg",
-      "updated_at": "2026-12-27T23:05:50.746Z"
+      "updated_at": "2026-12-29T03:25:04.343Z"
     },
     {
       "template_key": "GORONTALO-BILIU",
