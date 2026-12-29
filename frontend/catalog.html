@@ -167,23 +167,14 @@
     .tpl-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .tpl-card:hover .tpl-thumb img { transform: scale(1.05); }
     .tpl-thumb::after { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(28,21,16,.08) 0%, rgba(28,21,16,.28) 45%, rgba(28,21,16,.88) 100%); pointer-events: none; }
-    .tpl-thumb.has-live-preview::after { background: linear-gradient(180deg, rgba(16,12,8,0) 0%, rgba(16,12,8,.04) 48%, rgba(16,12,8,.76) 76%, rgba(16,12,8,.95) 100%); }
+    .tpl-thumb.has-live-preview::after { background: linear-gradient(180deg, rgba(14,12,10,0) 0%, rgba(14,12,10,0) 48%, rgba(14,12,10,.86) 69%, rgba(14,12,10,.98) 92%); }
     .tpl-live-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .tpl-live-frame {
-      position: absolute; top: 0; left: 0; width: 760px; height: 640px; border: 0;
+      position: absolute; top: 0; left: 0; width: 640px; height: 640px; border: 0;
       transform-origin: top left; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
     }
     .tpl-live-frame.is-ready { opacity: 1; }
-    .tpl-live-badge {
-      position: absolute; top: 0.72rem; right: 0.72rem; z-index: 3;
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.22rem 0.6rem; border-radius: 999px;
-      background: rgba(18, 28, 22, 0.86); border: 1px solid rgba(110, 236, 152, 0.52);
-      color: #b7f7cd; font: 600 0.62rem 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase;
-      backdrop-filter: blur(6px);
-    }
-    .tpl-live-badge i { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-    .tpl-thumb > :not(.tpl-live-stage):not(.tpl-live-badge):not(img) { position: relative; z-index: 2; }
+    .tpl-thumb > :not(.tpl-live-stage):not(img) { position: relative; z-index: 2; }
     .tpl-cat {
       align-self: flex-start; padding: 0.24rem 0.65rem; border-radius: 999px;
       background: rgba(28, 21, 16, 0.78); border: 1px solid rgba(212, 162, 76, 0.4);
@@ -587,7 +578,7 @@
         `).join('');
       }
 
-      const LIVE_PREVIEW_THUMB_SLUGS = new Set(['aceh-daro-baro']);
+      const LIVE_PREVIEW_THUMB_SLUGS = new Set(['modern-vinyl-playlist']);
       let liveThumbObserver = null;
       let liveResizeObserver = null;
 
@@ -595,8 +586,8 @@
         const frame = stage?.querySelector('.tpl-live-frame');
         if (!frame) return;
         const w = stage.clientWidth || 360;
-        const scale = w / 760;
-        frame.style.transform = `translate(0px, -6px) scale(${scale})`;
+        const scale = w / 640;
+        frame.style.transform = `translate(0px, -18px) scale(${scale})`;
       }
 
       function mountLiveThumbFrames() {
@@ -646,7 +637,7 @@
               <article class="tpl-card">
                 <div class="tpl-thumb ${useLiveThumb ? 'has-live-preview' : ''}" style="background:${esc(t.primary_color)}" ${t.has_files ? `data-preview-slug="${esc(t.slug)}" data-preview-name="${esc(t.name)}" data-preview-cat="${esc(t.category)}" title="Klik untuk pratinjau langsung"` : ''}>
                   ${useLiveThumb
-                    ? `<div class="tpl-live-stage"><iframe class="tpl-live-frame" data-live-src="${demoHref}" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div><span class="tpl-live-badge"><i></i>LIVE</span>`
+                    ? `<div class="tpl-live-stage"><iframe class="tpl-live-frame" data-live-src="${demoHref}" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>`
                     : (t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" />` : '')}
                   <span class="tpl-cat">${esc(t.category)}</span>
                   <h3>${esc(t.name)}</h3>
