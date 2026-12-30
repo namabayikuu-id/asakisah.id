@@ -418,7 +418,42 @@
       let pollTimer = null;
       let countdownTimer = null;
       let lastSvgMarkup = '';
+      let lastQrisImageKey = '';
+      let lastQrisImageBlob = null;
+      let lastQrisImageObjectUrl = '';
       let currentAmount = 0;
+
+      function resolveSellerLogoUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        if (/^\/api\/public\/sellers\/[^/]+\/logo(?:\?v=\d+)?$/i.test(val)) return `${API_ORIGIN}${val}`;
+        if (/^https?:\/\//i.test(val)) return val;
+        return '';
+      }
+
+      function applySellerPaymentBranding(ins) {
+        const logoUrl = resolveSellerLogoUrl(ins?.seller_logo_url);
+        if (ins?.seller_name) {
+          document.title = `${ins.seller_name} · Pembayaran QRIS`;
+          const brandSpan = document.querySelector('.topbar .brand span');
+          if (brandSpan) brandSpan.textContent = `${ins.seller_name} · Pembayaran`;
+        }
+        if (logoUrl) {
+          const brandImg = document.querySelector('.topbar .brand img');
+          if (brandImg) {
+            brandImg.src = logoUrl;
+            brandImg.alt = ins?.seller_name || 'Logo Mitra';
+          }
+          let iconLink = document.querySelector('link[rel="icon"]');
+          if (!iconLink) {
+            iconLink = document.createElement('link');
+            iconLink.rel = 'icon';
+            document.head.appendChild(iconLink);
+          }
+          iconLink.href = logoUrl;
+          iconLink.removeAttribute('type');
+        }
+      }
 
       function toast(msg) {
         const el = $('#toast');
@@ -460,12 +495,11 @@
         countdownTimer = setInterval(tick, 1000);
       }
 
-      function renderQrisVisual({ qrisPayload, qrisImageUrl, checkoutUrl }) {
+      async function renderQrisVisual({ qrisPayload, qrisImageUrl, checkoutUrl }) {
         const stage = $('#qris-stage');
         const target = $('#qris-render-target');
         const dlBtn = $('#btn-download-qr');
         const gwBtn = $('#btn-gateway-url');
-        target.innerHTML = '';
         lastSvgMarkup = '';
         dlBtn.classList.add('hidden');
 
@@ -488,15 +522,50 @@
             // fallback to image URL if SVG fails
           }
         }
-        if (qrisImageUrl && /^https?:\/\//i.test(qrisImageUrl)) {
+        const imgUrl = String(qrisImageUrl || '').trim();
+        if (imgUrl && imgUrl.startsWith('/api/')) {
+          try {
+            if (lastQrisImageKey !== imgUrl || !lastQrisImageObjectUrl) {
+              const res = await fetch(`${API_ORIGIN}${imgUrl}`, {
+                headers: { Authorization: `Bearer ${token}` },
+                cache: 'no-store'
+              });
+              if (!res.ok) throw new Error('QRIS belum tersedia.');
+              const blob = await res.blob();
+              if (lastQrisImageObjectUrl) URL.revokeObjectURL(lastQrisImageObjectUrl);
+              lastQrisImageBlob = blob;
+              lastQrisImageObjectUrl = URL.createObjectURL(blob);
+              lastQrisImageKey = imgUrl;
+            }
+            const existingImg = target.querySelector('img[data-qris-key]');
+            if (!existingImg || existingImg.dataset.qrisKey !== imgUrl) {
+              target.innerHTML = '';
+              const img = document.createElement('img');
+              img.src = lastQrisImageObjectUrl;
+              img.alt = 'Kode QRIS Pembayaran';
+              img.dataset.qrisKey = imgUrl;
+              target.appendChild(img);
+            }
+            dlBtn.classList.remove('hidden');
+            stage.classList.remove('hidden');
+            return true;
+          } catch {
+            target.innerHTML = '';
+            stage.classList.add('hidden');
+            return false;
+          }
+        }
+        if (imgUrl && /^https?:\/\//i.test(imgUrl)) {
+          target.innerHTML = '';
           const img = document.createElement('img');
-          img.src = qrisImageUrl;
+          img.src = imgUrl;
           img.alt = 'Kode QRIS Pembayaran';
           img.referrerPolicy = 'no-referrer';
           target.appendChild(img);
           stage.classList.remove('hidden');
           return true;
         }
+        target.innerHTML = '';
         stage.classList.add('hidden');
         return false;
       }
@@ -507,7 +576,7 @@
         `).join('');
       }
 
-      function renderSellerSubscription(payment) {
+      async function renderSellerSubscription(payment) {
         currentAmount = Number(payment.amount || 0);
         const isWo = payment.partner_type === 'mitra_wo';
         const partnerLabel = isWo ? 'Mitra Wedding Organizer' : 'Reseller';
@@ -555,7 +624,7 @@
             : 'Menunggu pembayaran QRIS — status diperbarui otomatis setelah Anda membayar.';
         }
 
-        const hasQr = renderQrisVisual({
+        const hasQr = await renderQrisVisual({
           qrisPayload: payment.qris_payload,
           qrisImageUrl: payment.qris_image_url,
           checkoutUrl: payment.gateway_checkout_url
@@ -585,9 +654,10 @@
         showState('#state-pay');
       }
 
-      function renderClientOrder(tx) {
+      async function renderClientOrder(tx) {
         currentAmount = Number(tx.total_amount || 0);
         const ins = tx.payment_instructions || {};
+        applySellerPaymentBranding(ins);
 
         if (tx.status === 'paid') {
           clearInterval(pollTimer);
@@ -641,7 +711,7 @@
           banner.textContent = 'Selesaikan pembayaran khusus pesanan ini agar undangan segera aktif.';
         }
 
-        const hasQr = renderQrisVisual({
+        const hasQr = await renderQrisVisual({
           qrisPayload: ins.qris_payload,
           qrisImageUrl: ins.qris_image_url,
           checkoutUrl: ins.gateway_checkout_url
@@ -660,10 +730,10 @@
 
         // Show private bank transfer fallback + proof upload ONLY on this authenticated payment page
         const fallbackWrap = $('#client-fallback-wrap');
-        if (ins.bank_account_no || !hasQr) {
+        if (ins.bank_account_no || !hasQr || ins.qris_mode === 'partner_qris_static') {
           const bankHtml = ins.bank_account_no
             ? `<div><strong>${esc(ins.bank_name || 'Transfer Bank')}</strong> · a.n. ${esc(ins.bank_account_name || ins.seller_name)}<br/><code style="font-family:'DM Mono',monospace;font-size:.96rem;font-weight:700">${esc(ins.bank_account_no)}</code></div>`
-            : `<div>${esc(ins.payment_note || 'Unggah bukti pembayaran Anda di sini untuk verifikasi cepat oleh mitra.')}</div>`;
+            : `<div>${esc(ins.qris_mode === 'partner_qris_static' ? 'Setelah scan QRIS manual di atas, unggah bukti pembayaran Anda agar mitra dapat segera memverifikasi pesanan.' : (ins.payment_note || 'Unggah bukti pembayaran Anda di sini untuk verifikasi cepat oleh mitra.'))}</div>`;
           $('#bank-fallback-info').innerHTML = bankHtml;
           fallbackWrap.classList.remove('hidden');
         } else {
@@ -692,10 +762,10 @@
         try {
           if (payType === 'seller_subscription') {
             const data = await apiFetch(`/api/seller/subscription/payments/${encodeURIComponent(payRef)}`);
-            renderSellerSubscription(data.payment);
+            await renderSellerSubscription(data.payment);
           } else {
             const data = await apiFetch(`/api/public/checkout/${encodeURIComponent(payRef)}`);
-            renderClientOrder(data.transaction);
+            await renderClientOrder(data.transaction);
           }
         } catch (err) {
           if (!silent) {
@@ -718,14 +788,25 @@
       });
 
       $('#btn-download-qr').addEventListener('click', () => {
-        if (!lastSvgMarkup) return;
-        const blob = new Blob([lastSvgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `QRIS-${payRef}.svg`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (lastSvgMarkup) {
+          const blob = new Blob([lastSvgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `QRIS-${payRef}.svg`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          return;
+        }
+        if (lastQrisImageBlob) {
+          const ext = lastQrisImageBlob.type === 'image/png' ? 'png' : lastQrisImageBlob.type === 'image/jpeg' ? 'jpg' : 'webp';
+          const url = URL.createObjectURL(lastQrisImageBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `QRIS-${payRef}.${ext}`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
       });
 
       $('#btn-check-status').addEventListener('click', async () => {

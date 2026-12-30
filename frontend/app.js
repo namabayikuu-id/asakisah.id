@@ -1746,16 +1746,29 @@ function ensureSellerWorkspaceUI() {
           <label>Nomor WhatsApp Bisnis<input id="sf-whatsapp" type="tel" placeholder="6281234567890" /></label>
           <label>Instagram (tanpa @)<input id="sf-instagram" maxlength="80" placeholder="undangan.nusantara" /></label>
           <label>Alamat Studio / Kota<input id="sf-address" maxlength="240" placeholder="Jakarta Selatan, Indonesia" /></label>
-          <label>URL Logo Studio (HTTPS, opsional)<input id="sf-logo-url" maxlength="600" placeholder="https://..." /></label>
           <label>Warna Utama Brand<input id="sf-brand-color" type="color" value="#1c1917" /></label>
           <label>Warna Aksen Brand<input id="sf-accent-color" type="color" value="#d4a84f" /></label>
+          <div class="seller-upload-field" style="grid-column:1/-1">
+            <span class="seller-upload-label">Logo Studio (Ditampilkan sebagai Logo Title &amp; Favicon Etalase)</span>
+            <div class="seller-upload-card">
+              <div id="sf-logo-preview" class="seller-upload-preview logo-preview"><span>Belum ada logo</span></div>
+              <div class="seller-upload-meta">
+                <div class="seller-upload-actions">
+                  <label class="table-action primary-action seller-file-trigger" for="sf-logo-file">Unggah Logo</label>
+                  <input id="sf-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <button id="sf-logo-delete" type="button" class="table-action hidden">Hapus Logo</button>
+                </div>
+                <small id="sf-logo-status" class="muted">Pilih file PNG/JPG/WebP. Otomatis dikompresi (maks 256×256 px, target &le; 45 KB) sebelum disimpan agar hemat server.</small>
+              </div>
+            </div>
+          </div>
           <label style="grid-column:1/-1">Tentang Studio / Company Profile<textarea id="sf-about" rows="3" maxlength="1200" placeholder="Ceritakan keunggulan dan gaya desain studio undangan Anda..."></textarea></label>
           <label>Selisih Harga Paket "Bebas Edit Sendiri" (IDR)<input id="sf-selfedit-delta" type="number" step="5000" value="50000" /><small>Contoh: 50000 (+Rp50rb untuk akses edit studio mandiri) atau -25000 (lebih hemat).</small></label>
           <label>Mode QRIS Client → Mitra (Setup Bareng Mitra)
             <select id="sf-qris-mode">
               <option value="pending_setup">Belum Diatur (Setup bersama Tim Asakisah.id nanti)</option>
               <option value="partner_gateway">Payment Gateway QRIS Dinamis Mitra (API Endpoint)</option>
-              <option value="partner_qris_static">QRIS Statis Mitra (Hanya muncul di halaman bayar privat)</option>
+              <option value="partner_qris_static">QRIS Manual / Statis Mitra (Hanya muncul di halaman bayar privat)</option>
             </select>
             <small>QRIS tidak pernah dipajang di halaman etalase umum; hanya muncul di halaman pembayaran privat setelah klien order.</small>
           </label>
@@ -1769,7 +1782,20 @@ function ensureSellerWorkspaceUI() {
           <label>Nama Bank Fallback (opsional)<input id="sf-bank-name" maxlength="80" placeholder="Bank BCA / Mandiri / BRI" /></label>
           <label>Nomor Rekening Fallback (hanya tampil di halaman bayar privat)<input id="sf-bank-no" maxlength="60" placeholder="1234567890" /></label>
           <label>Atas Nama Rekening<input id="sf-bank-owner" maxlength="120" placeholder="Nama pemilik rekening" /></label>
-          <label>URL Gambar QRIS Statis Mitra (HTTPS, opsional)<input id="sf-qris-url" maxlength="600" placeholder="https://.../qris.png" /></label>
+          <div class="seller-upload-field" style="grid-column:1/-1">
+            <span class="seller-upload-label">Upload Gambar QRIS Manual Mitra (Hanya Tampil di Halaman Bayar Privat)</span>
+            <div class="seller-upload-card">
+              <div id="sf-qris-preview" class="seller-upload-preview qris-preview"><span>Belum ada QRIS</span></div>
+              <div class="seller-upload-meta">
+                <div class="seller-upload-actions">
+                  <label class="table-action primary-action seller-file-trigger" for="sf-qris-file">Unggah QRIS Manual</label>
+                  <input id="sf-qris-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                  <button id="sf-qris-delete" type="button" class="table-action hidden">Hapus QRIS</button>
+                </div>
+                <small id="sf-qris-status" class="muted">Unggah gambar QRIS merchant Anda. Otomatis dikompresi tajam (maks 900×1200 px, target &le; 140 KB) agar mudah dipindai &amp; ringan di server.</small>
+              </div>
+            </div>
+          </div>
           <div class="form-actions"><button type="submit">Simpan Landing Page &amp; Pembayaran <span>→</span></button></div>
         </form>
         <p id="sf-profile-status" class="form-error" style="margin-top:.65rem;color:#14734c"></p>
@@ -2195,6 +2221,96 @@ function renderSellerCatalogGrid() {
   }).join('') || '<p class="muted">Tidak ada template yang cocok dengan filter saat ini.</p>';
 }
 
+let sellerQrisPreviewState = { cacheKey: '', objectUrl: '' };
+
+function resolveSellerPublicLogoUrl(rawUrl) {
+  const val = String(rawUrl || '').trim();
+  if (!val) return '';
+  if (val.startsWith('/api/')) return `${API_ORIGIN}${val}`;
+  if (/^https?:\/\//i.test(val)) return val;
+  return '';
+}
+
+async function renderSellerMediaPreviews(sf = {}) {
+  const pay = sf.payment_config || {};
+
+  // 1. Logo Studio Preview
+  const logoPreview = $('#sf-logo-preview');
+  const logoDeleteBtn = $('#sf-logo-delete');
+  const logoStatus = $('#sf-logo-status');
+  const logoSrc = resolveSellerPublicLogoUrl(sf.logo_url);
+  if (logoPreview) {
+    if (logoSrc) {
+      logoPreview.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Logo Studio" />`;
+      logoDeleteBtn?.classList.remove('hidden');
+      if (logoStatus && !logoStatus.dataset.busy) {
+        const sizeLabel = sf.logo_byte_size > 0 ? ` (${formatUploadBytes(sf.logo_byte_size)})` : '';
+        logoStatus.style.color = '#14734c';
+        logoStatus.textContent = `✓ Logo aktif${sizeLabel} · otomatis tampil sebagai logo title & favicon etalase.`;
+      }
+    } else {
+      logoPreview.innerHTML = '<span>Belum ada logo</span>';
+      logoDeleteBtn?.classList.add('hidden');
+      if (logoStatus && !logoStatus.dataset.busy) {
+        logoStatus.style.color = '';
+        logoStatus.textContent = 'Pilih file PNG/JPG/WebP. Otomatis dikompresi (maks 256×256 px, target ≤ 45 KB) sebelum disimpan agar hemat server.';
+      }
+    }
+  }
+
+  // 2. Manual QRIS Preview (authenticated fetch so QRIS never exposed publicly)
+  const qrisPreview = $('#sf-qris-preview');
+  const qrisDeleteBtn = $('#sf-qris-delete');
+  const qrisStatus = $('#sf-qris-status');
+  if (!qrisPreview) return;
+
+  if (pay.qris_image_uploaded) {
+    qrisDeleteBtn?.classList.remove('hidden');
+    if (qrisStatus && !qrisStatus.dataset.busy) {
+      const sizeLabel = pay.qris_image_byte_size > 0 ? ` (${formatUploadBytes(pay.qris_image_byte_size)})` : '';
+      qrisStatus.style.color = '#14734c';
+      qrisStatus.textContent = `✓ QRIS manual terunggah${sizeLabel} · hanya tampil di halaman pembayaran privat klien.`;
+    }
+    const cacheKey = `${sf.seller_id || ''}:${pay.qris_image_updated_at || pay.qris_image_byte_size || '1'}`;
+    if (sellerQrisPreviewState.cacheKey === cacheKey && sellerQrisPreviewState.objectUrl) {
+      qrisPreview.innerHTML = `<img src="${sellerQrisPreviewState.objectUrl}" alt="QRIS Manual Mitra" />`;
+      return;
+    }
+    try {
+      const res = await fetch(`${API_URL}/seller/assets/qris`, {
+        headers: { Authorization: `Bearer ${state.token}` },
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error('Gagal memuat pratinjau QRIS.');
+      const blob = await res.blob();
+      if (sellerQrisPreviewState.objectUrl) URL.revokeObjectURL(sellerQrisPreviewState.objectUrl);
+      const nextUrl = URL.createObjectURL(blob);
+      sellerQrisPreviewState = { cacheKey, objectUrl: nextUrl };
+      qrisPreview.innerHTML = `<img src="${nextUrl}" alt="QRIS Manual Mitra" />`;
+    } catch {
+      qrisPreview.innerHTML = '<span>QRIS tersimpan</span>';
+    }
+  } else if (pay.qris_image_url && /^https?:\/\//i.test(pay.qris_image_url)) {
+    qrisPreview.innerHTML = `<img src="${escapeHtml(pay.qris_image_url)}" alt="QRIS Manual Mitra" referrerpolicy="no-referrer" />`;
+    qrisDeleteBtn?.classList.remove('hidden');
+    if (qrisStatus && !qrisStatus.dataset.busy) {
+      qrisStatus.style.color = '#14734c';
+      qrisStatus.textContent = 'QRIS lama (dari tautan) masih aktif. Unggah gambar baru untuk menyimpannya terkompresi di server.';
+    }
+  } else {
+    if (sellerQrisPreviewState.objectUrl) {
+      URL.revokeObjectURL(sellerQrisPreviewState.objectUrl);
+      sellerQrisPreviewState = { cacheKey: '', objectUrl: '' };
+    }
+    qrisPreview.innerHTML = '<span>Belum ada QRIS</span>';
+    qrisDeleteBtn?.classList.add('hidden');
+    if (qrisStatus && !qrisStatus.dataset.busy) {
+      qrisStatus.style.color = '';
+      qrisStatus.textContent = 'Unggah gambar QRIS merchant Anda. Otomatis dikompresi tajam (maks 900×1200 px, target ≤ 140 KB) agar mudah dipindai & ringan di server.';
+    }
+  }
+}
+
 function renderSellerCatalog() {
   const sf = state.sellerStorefront || {};
   const pay = sf.payment_config || {};
@@ -2221,7 +2337,6 @@ function renderSellerCatalog() {
   $('#sf-whatsapp').value = sf.whatsapp_number || '';
   $('#sf-instagram').value = sf.instagram_handle || '';
   $('#sf-address').value = sf.office_address || '';
-  $('#sf-logo-url').value = sf.logo_url || '';
   $('#sf-brand-color').value = sf.brand_color || '#1c1917';
   $('#sf-accent-color').value = sf.accent_color || '#d4a84f';
   $('#sf-about').value = sf.about_text || '';
@@ -2242,7 +2357,7 @@ function renderSellerCatalog() {
   $('#sf-bank-name').value = pay.bank_name || '';
   $('#sf-bank-no').value = pay.bank_account_no || '';
   $('#sf-bank-owner').value = pay.bank_account_name || '';
-  $('#sf-qris-url').value = pay.qris_image_url || '';
+  renderSellerMediaPreviews(sf);
   if (identifier && !isMitraWo()) {
     $('#open-storefront-link').href = buildStorefrontUrl(identifier);
     resolveStorefrontLink(identifier).then((info) => {
@@ -4482,7 +4597,6 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
       qris_merchant_id: $('#sf-qris-merchant-id')?.value || '',
       qris_create_endpoint: $('#sf-qris-create-ep')?.value || '',
       qris_status_endpoint: $('#sf-qris-status-ep')?.value || '',
-      qris_image_url: $('#sf-qris-url').value,
       bank_name: $('#sf-bank-name').value,
       bank_account_no: $('#sf-bank-no').value,
       bank_account_name: $('#sf-bank-owner').value
@@ -4502,7 +4616,6 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
         whatsappNumber: $('#sf-whatsapp').value,
         instagramHandle: $('#sf-instagram').value,
         officeAddress: $('#sf-address').value,
-        logoUrl: $('#sf-logo-url').value,
         brandColor: $('#sf-brand-color').value,
         accentColor: $('#sf-accent-color').value,
         aboutText: $('#sf-about').value,
@@ -4515,6 +4628,215 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
     $('#sf-profile-status').textContent = 'Company profile, harga paket, dan setup pembayaran QRIS mitra berhasil disimpan!';
     setTimeout(() => { $('#sf-profile-status').textContent = ''; }, 3500);
   } catch (error) { showError(error); }
+});
+
+async function compressSellerAssetImage(file, {
+  maxWidth = 256,
+  maxHeight = 256,
+  targetBytes = 45 * 1024,
+  hardMaxBytes = 115 * 1024,
+  fillBackground = null,
+  qualities = [0.86, 0.78, 0.70, 0.62, 0.54],
+  fallbackScaleSteps = [0.82, 0.68],
+  defaultBaseName = 'asset'
+} = {}) {
+  if (!file?.type?.startsWith('image/')) {
+    throw new Error('Pilih file gambar yang valid (PNG, JPG, atau WebP).');
+  }
+  if (file.type === 'image/svg+xml') {
+    throw new Error('Gunakan gambar raster PNG, JPG, atau WebP (SVG tidak didukung).');
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    throw new Error('Ukuran file asli terlalu besar (maksimal 15 MB).');
+  }
+
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    const objUrl = URL.createObjectURL(file);
+    el.onload = () => { URL.revokeObjectURL(objUrl); resolve(el); };
+    el.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('File gambar tidak dapat dibaca.')); };
+    el.src = objUrl;
+  });
+
+  const toBlob = (canvas, mime, q) => new Promise((resolve) => canvas.toBlob((b) => resolve(b || null), mime, q));
+  const render = (limW, limH) => {
+    const srcW = Math.max(1, img.naturalWidth || 1);
+    const srcH = Math.max(1, img.naturalHeight || 1);
+    const scale = Math.min(1, limW / srcW, limH / srcH);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(srcW * scale));
+    canvas.height = Math.max(1, Math.round(srcH * scale));
+    const ctx = canvas.getContext('2d');
+    if (fillBackground) {
+      ctx.fillStyle = fillBackground;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  };
+  const encode = async (canvas, q) => {
+    const webp = await toBlob(canvas, 'image/webp', q);
+    if (webp && webp.type === 'image/webp') return { blob: webp, mimeType: 'image/webp' };
+    const fallbackMime = (!fillBackground && file.type === 'image/png') ? 'image/png' : 'image/jpeg';
+    const fb = await toBlob(canvas, fallbackMime, q);
+    if (!fb) throw new Error('Gambar gagal dikompresi oleh browser.');
+    return { blob: fb, mimeType: fb.type || fallbackMime };
+  };
+
+  let canvas = render(maxWidth, maxHeight);
+  let out = await encode(canvas, qualities[0]);
+  for (let i = 1; i < qualities.length && out.blob.size > targetBytes; i += 1) {
+    out = await encode(canvas, qualities[i]);
+  }
+  for (const factor of fallbackScaleSteps) {
+    if (out.blob.size <= hardMaxBytes) break;
+    canvas = render(Math.max(96, Math.round(maxWidth * factor)), Math.max(96, Math.round(maxHeight * factor)));
+    out = await encode(canvas, qualities[qualities.length - 1]);
+  }
+  if (out.blob.size > hardMaxBytes) {
+    throw new Error(`Ukuran gambar setelah kompresi (${formatUploadBytes(out.blob.size)}) masih melebihi batas ${formatUploadBytes(hardMaxBytes)}. Gunakan gambar yang lebih sederhana.`);
+  }
+
+  const contentBase64 = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+    reader.onerror = () => reject(new Error('Gagal membaca hasil kompresi gambar.'));
+    reader.readAsDataURL(out.blob);
+  });
+
+  const ext = out.mimeType === 'image/webp' ? '.webp' : out.mimeType === 'image/png' ? '.png' : '.jpg';
+  const originalName = `${String(file.name || defaultBaseName).replace(/\.[^.]+$/, '')}${ext}`;
+  return {
+    contentBase64,
+    mimeType: out.mimeType,
+    originalName,
+    originalBytes: file.size,
+    compressedBytes: out.blob.size
+  };
+}
+
+$('#sf-logo-file')?.addEventListener('change', async (event) => {
+  const input = event.target;
+  const file = input.files?.[0];
+  const statusEl = $('#sf-logo-status');
+  if (!file) return;
+  try {
+    if (statusEl) {
+      statusEl.dataset.busy = '1';
+      statusEl.style.color = '#8c5a12';
+      statusEl.textContent = 'Mengompresi & mengunggah logo studio…';
+    }
+    const compressed = await compressSellerAssetImage(file, {
+      maxWidth: 256,
+      maxHeight: 256,
+      targetBytes: 45 * 1024,
+      hardMaxBytes: 115 * 1024,
+      fillBackground: null,
+      qualities: [0.86, 0.78, 0.70, 0.62, 0.54],
+      fallbackScaleSteps: [0.75, 0.58],
+      defaultBaseName: 'logo-studio'
+    });
+    const res = await api('/seller/assets/logo', {
+      method: 'POST',
+      body: JSON.stringify({
+        originalName: compressed.originalName,
+        contentBase64: compressed.contentBase64
+      })
+    });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = `✓ Logo dikompresi (${formatUploadBytes(compressed.originalBytes)} → ${formatUploadBytes(compressed.compressedBytes)}) & tersimpan sebagai logo title!`;
+    }
+  } catch (error) {
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal mengunggah logo.';
+    }
+  } finally {
+    input.value = '';
+  }
+});
+
+$('#sf-logo-delete')?.addEventListener('click', async () => {
+  if (!confirm('Hapus logo studio saat ini? Etalase akan kembali memakai inisial nama studio.')) return;
+  const statusEl = $('#sf-logo-status');
+  try {
+    const res = await api('/seller/assets/logo', { method: 'DELETE' });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+  } catch (error) {
+    if (statusEl) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal menghapus logo.';
+    }
+  }
+});
+
+$('#sf-qris-file')?.addEventListener('change', async (event) => {
+  const input = event.target;
+  const file = input.files?.[0];
+  const statusEl = $('#sf-qris-status');
+  if (!file) return;
+  try {
+    if (statusEl) {
+      statusEl.dataset.busy = '1';
+      statusEl.style.color = '#8c5a12';
+      statusEl.textContent = 'Mengompresi & mengunggah QRIS manual…';
+    }
+    const compressed = await compressSellerAssetImage(file, {
+      maxWidth: 900,
+      maxHeight: 1200,
+      targetBytes: 140 * 1024,
+      hardMaxBytes: 240 * 1024,
+      fillBackground: '#ffffff',
+      qualities: [0.82, 0.74, 0.66, 0.58],
+      fallbackScaleSteps: [0.82, 0.68],
+      defaultBaseName: 'qris-manual'
+    });
+    const res = await api('/seller/assets/qris', {
+      method: 'POST',
+      body: JSON.stringify({
+        originalName: compressed.originalName,
+        contentBase64: compressed.contentBase64
+      })
+    });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = `✓ QRIS manual dikompresi (${formatUploadBytes(compressed.originalBytes)} → ${formatUploadBytes(compressed.compressedBytes)}) & tersimpan!`;
+    }
+  } catch (error) {
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal mengunggah gambar QRIS manual.';
+    }
+  } finally {
+    input.value = '';
+  }
+});
+
+$('#sf-qris-delete')?.addEventListener('click', async () => {
+  if (!confirm('Hapus gambar QRIS manual saat ini?')) return;
+  const statusEl = $('#sf-qris-status');
+  try {
+    const res = await api('/seller/assets/qris', { method: 'DELETE' });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+  } catch (error) {
+    if (statusEl) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal menghapus gambar QRIS.';
+    }
+  }
 });
 
 $('#seller-catalog-config-form')?.addEventListener('submit', async (event) => {
