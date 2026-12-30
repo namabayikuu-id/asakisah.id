@@ -19,7 +19,7 @@
   --pag-btn-text: #38060f;
   --pag-btn-border: color-mix(in srgb, #fde396 85%, transparent);
   --pag-input-bg: color-mix(in srgb, #34040e 90%, transparent);
-  --pag-nav-bg: color-mix(in srgb, #34040e 95%, transparent);
+  --pag-nav-bg: rgba(52, 4, 14, 0.95);
   --pag-cover-scrim: radial-gradient(circle at 50% 24%, rgba(243, 203, 99, 0.20), transparent 56%), linear-gradient(180deg, rgba(52, 4, 14, 0.62) 0%, rgba(102, 11, 28, 0.72) 52%, rgba(36, 3, 10, 0.90) 100%);
   --pag-hero-scrim: radial-gradient(circle at 50% 22%, rgba(243, 203, 99, 0.16), transparent 58%), linear-gradient(180deg, rgba(52, 4, 14, 0.56) 0%, rgba(102, 11, 28, 0.68) 54%, rgba(34, 3, 9, 0.88) 100%);
   --pag-hero-panel-bg: rgba(68, 7, 19, 0.80);

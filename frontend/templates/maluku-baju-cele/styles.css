@@ -19,7 +19,7 @@
   --mbc-btn-text: #30090c;
   --mbc-btn-border: color-mix(in srgb, #fce6a6 85%, transparent);
   --mbc-input-bg: color-mix(in srgb, #350a0d 92%, transparent);
-  --mbc-nav-bg: color-mix(in srgb, #350a0d 95%, transparent);
+  --mbc-nav-bg: rgba(53, 10, 13, 0.95);
   --mbc-cover-scrim: radial-gradient(circle at 50% 24%, rgba(240, 207, 125, 0.2), transparent 56%), linear-gradient(180deg, rgba(53, 10, 13, 0.66) 0%, rgba(110, 20, 28, 0.72) 52%, rgba(40, 7, 10, 0.91) 100%);
   --mbc-hero-scrim: radial-gradient(circle at 50% 22%, rgba(240, 207, 125, 0.16), transparent 58%), linear-gradient(180deg, rgba(53, 10, 13, 0.6) 0%, rgba(110, 20, 28, 0.68) 54%, rgba(40, 7, 10, 0.89) 100%);
   --mbc-hero-panel-bg: rgba(53, 10, 13, 0.82);

@@ -98,8 +98,16 @@ function extractCssColors(templateDir) {
 }
 
 function getTemplateThumbnailUrl(templateDir, slug) {
-  const encodeRelPath = (targetSlug, rel) =>
-    `templates/${encodeURIComponent(targetSlug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+  const encodeRelPath = (targetSlug, rel) => {
+    const encoded = `templates/${encodeURIComponent(targetSlug)}/${rel.split('/').map(encodeURIComponent).join('/')}`;
+    try {
+      const fullPath = path.join(TEMPLATES_DIR, targetSlug, rel);
+      const mtime = Math.floor(fs.statSync(fullPath).mtimeMs);
+      return `${encoded}?v=${mtime}`;
+    } catch {
+      return encoded;
+    }
+  };
 
   const resolveBestThumbInDir = (dirPath, targetSlug) => {
     const thumbPath = path.join(dirPath, 'assets/thumb.jpg');

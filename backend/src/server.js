@@ -2903,8 +2903,8 @@ app.get('/api/public/platform-landing', async (_req, res, next) => {
     }));
     // Prioritize templates with real raster cover thumbnails first for the showcase
     allTemplates.sort((a, b) => {
-      const aJpg = a.thumbnail_url && /\.(jpe?g|webp|png)$/i.test(a.thumbnail_url) ? 1 : 0;
-      const bJpg = b.thumbnail_url && /\.(jpe?g|webp|png)$/i.test(b.thumbnail_url) ? 1 : 0;
+      const aJpg = a.thumbnail_url && /\.(jpe?g|webp|png)(\?.*)?$/i.test(a.thumbnail_url) ? 1 : 0;
+      const bJpg = b.thumbnail_url && /\.(jpe?g|webp|png)(\?.*)?$/i.test(b.thumbnail_url) ? 1 : 0;
       return bJpg - aJpg;
     });
 

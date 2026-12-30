@@ -19,7 +19,7 @@
   --lsb-btn-text: #0d161f;
   --lsb-btn-border: color-mix(in srgb, #f5d890 85%, transparent);
   --lsb-input-bg: color-mix(in srgb, #0e1822 92%, transparent);
-  --lsb-nav-bg: color-mix(in srgb, #0e1822 95%, transparent);
+  --lsb-nav-bg: rgba(14, 24, 34, 0.95);
   --lsb-cover-scrim: radial-gradient(circle at 50% 24%, rgba(227, 186, 99, 0.2), transparent 56%), linear-gradient(180deg, rgba(14, 24, 34, 0.66) 0%, rgba(29, 50, 71, 0.72) 52%, rgba(10, 18, 26, 0.91) 100%);
   --lsb-hero-scrim: radial-gradient(circle at 50% 22%, rgba(227, 186, 99, 0.16), transparent 58%), linear-gradient(180deg, rgba(14, 24, 34, 0.6) 0%, rgba(29, 50, 71, 0.68) 54%, rgba(10, 18, 26, 0.89) 100%);
   --lsb-hero-panel-bg: rgba(14, 24, 34, 0.82);

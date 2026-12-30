@@ -19,7 +19,7 @@
   --pke-btn-text: #0e222a;
   --pke-btn-border: color-mix(in srgb, #f5cbcb 85%, transparent);
   --pke-input-bg: color-mix(in srgb, #0f252e 92%, transparent);
-  --pke-nav-bg: color-mix(in srgb, #0f252e 95%, transparent);
+  --pke-nav-bg: rgba(15, 37, 46, 0.95);
   --pke-cover-scrim: radial-gradient(circle at 50% 24%, rgba(231, 169, 169, 0.2), transparent 56%), linear-gradient(180deg, rgba(15, 37, 46, 0.66) 0%, rgba(31, 78, 95, 0.72) 52%, rgba(11, 28, 34, 0.91) 100%);
   --pke-hero-scrim: radial-gradient(circle at 50% 22%, rgba(231, 169, 169, 0.16), transparent 58%), linear-gradient(180deg, rgba(15, 37, 46, 0.6) 0%, rgba(31, 78, 95, 0.68) 54%, rgba(11, 28, 34, 0.89) 100%);
   --pke-hero-panel-bg: rgba(15, 37, 46, 0.82);

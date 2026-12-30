@@ -107,12 +107,75 @@
     })[c]);
   }
 
+  let _colorProbeCtx = null;
+  function parseCssColor(value) {
+    if (!value) return null;
+    const raw = String(value).trim();
+    if (!raw || raw === 'transparent' || raw === 'none') return null;
+    const hex3 = raw.match(/^#([0-9a-f]{3})$/i);
+    if (hex3) {
+      const h = hex3[1];
+      return { r: parseInt(h[0] + h[0], 16), g: parseInt(h[1] + h[1], 16), b: parseInt(h[2] + h[2], 16), a: 1 };
+    }
+    const hex6 = raw.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i);
+    if (hex6) {
+      const h = hex6[1];
+      const a = hex6[2] ? parseInt(hex6[2], 16) / 255 : 1;
+      return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16), a };
+    }
+    const srgb = raw.match(/^color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+%?))?\s*\)$/i);
+    if (srgb) {
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v * 255)));
+      let a = 1;
+      if (srgb[4] !== undefined) a = srgb[4].endsWith('%') ? parseFloat(srgb[4]) / 100 : parseFloat(srgb[4]);
+      return { r: clamp(parseFloat(srgb[1])), g: clamp(parseFloat(srgb[2])), b: clamp(parseFloat(srgb[3])), a };
+    }
+    const rgba = raw.match(/^rgba?\(\s*([\d.]+%?)[,\s]+([\d.]+%?)[,\s]+([\d.]+%?)(?:[,/\s]+([\d.]+%?))?\s*\)$/i);
+    if (rgba) {
+      const chan = (tok) => Math.max(0, Math.min(255, Math.round(tok.endsWith('%') ? (parseFloat(tok) / 100) * 255 : parseFloat(tok))));
+      let a = 1;
+      if (rgba[4] !== undefined) a = rgba[4].endsWith('%') ? parseFloat(rgba[4]) / 100 : parseFloat(rgba[4]);
+      return { r: chan(rgba[1]), g: chan(rgba[2]), b: chan(rgba[3]), a };
+    }
+    try {
+      if (!_colorProbeCtx) {
+        const c = document.createElement('canvas');
+        c.width = 1;
+        c.height = 1;
+        _colorProbeCtx = c.getContext('2d', { willReadFrequently: true });
+      }
+      if (_colorProbeCtx) {
+        _colorProbeCtx.clearRect(0, 0, 1, 1);
+        _colorProbeCtx.fillStyle = '#000000';
+        _colorProbeCtx.fillStyle = raw;
+        _colorProbeCtx.fillRect(0, 0, 1, 1);
+        const d = _colorProbeCtx.getImageData(0, 0, 1, 1).data;
+        return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
+      }
+    } catch { /* ignore */ }
+    return null;
+  }
+
+  function relativeLuminance(rgb) {
+    const ch = (v) => {
+      const s = Math.max(0, Math.min(1, v / 255));
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * ch(rgb.r) + 0.7152 * ch(rgb.g) + 0.0722 * ch(rgb.b);
+  }
+
+  function contrastRatio(rgb1, rgb2) {
+    const l1 = relativeLuminance(rgb1);
+    const l2 = relativeLuminance(rgb2);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
   function rgbToHex(value, fallback = '#111827') {
     if (!value) return fallback;
-    if (/^#[0-9a-f]{6}$/i.test(value.trim())) return value.trim();
-    const parts = String(value).match(/\d+/g)?.slice(0, 3).map(Number);
-    if (!parts || parts.length < 3) return fallback;
-    return `#${parts.map((n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0')).join('')}`;
+    if (/^#[0-9a-f]{6}$/i.test(String(value).trim())) return String(value).trim();
+    const parsed = parseCssColor(value);
+    if (!parsed) return fallback;
+    return `#${[parsed.r, parsed.g, parsed.b].map((n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0')).join('')}`;
   }
 
   function injectAssets() {
@@ -419,24 +482,27 @@
       const rawBorder = navStyle.borderTopColor || navStyle.borderColor;
       const rawInk = linkStyle?.color || '#f8e9c0';
 
-      if (rawBg && rawBg !== 'rgba(0, 0, 0, 0)' && rawBg !== 'transparent') {
-        const rgb = rawBg.match(/\d+/g);
-        if (rgb && rgb.length >= 3) {
-          nav.style.setProperty('--cs-dock-bg', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.9)`);
-        }
+      const parsedBg = parseCssColor(rawBg);
+      const effectiveBg = parsedBg && parsedBg.a > 0.05 ? parsedBg : { r: 16, g: 20, b: 28, a: 0.9 };
+      if (parsedBg && parsedBg.a > 0.05) {
+        nav.style.setProperty('--cs-dock-bg', `rgba(${parsedBg.r}, ${parsedBg.g}, ${parsedBg.b}, 0.92)`);
       }
-      if (rawBorder && rawBorder !== 'rgba(0, 0, 0, 0)' && rawBorder !== 'transparent') {
-        nav.style.setProperty('--cs-dock-border', rawBorder);
+      const parsedBorder = parseCssColor(rawBorder);
+      if (parsedBorder && parsedBorder.a > 0.05) {
+        const borderAlpha = Math.max(0.28, Math.min(0.65, parsedBorder.a));
+        nav.style.setProperty('--cs-dock-border', `rgba(${parsedBorder.r}, ${parsedBorder.g}, ${parsedBorder.b}, ${borderAlpha.toFixed(2)})`);
       }
-      if (rawInk) {
-        nav.style.setProperty('--cs-dock-ink', rawInk);
-        const inkRgb = rawInk.match(/\d+/g);
-        if (inkRgb && inkRgb.length >= 3) {
-          nav.style.setProperty('--cs-dock-hover-bg', `rgba(${inkRgb[0]}, ${inkRgb[1]}, ${inkRgb[2]}, 0.14)`);
-          nav.style.setProperty('--cs-dock-active-bg', `rgba(${inkRgb[0]}, ${inkRgb[1]}, ${inkRgb[2]}, 0.22)`);
-          nav.style.setProperty('--cs-dock-active-ring', `rgba(${inkRgb[0]}, ${inkRgb[1]}, ${inkRgb[2]}, 0.42)`);
-        }
+      let parsedInk = parseCssColor(rawInk) || { r: 248, g: 233, b: 192, a: 1 };
+      if (contrastRatio(effectiveBg, parsedInk) < 4.5) {
+        // Enforce crisp icon legibility against dock surface
+        parsedInk = relativeLuminance(effectiveBg) < 0.36
+          ? { r: 251, g: 245, b: 230, a: 1 }
+          : { r: 28, g: 21, b: 16, a: 1 };
       }
+      nav.style.setProperty('--cs-dock-ink', `rgb(${parsedInk.r}, ${parsedInk.g}, ${parsedInk.b})`);
+      nav.style.setProperty('--cs-dock-hover-bg', `rgba(${parsedInk.r}, ${parsedInk.g}, ${parsedInk.b}, 0.14)`);
+      nav.style.setProperty('--cs-dock-active-bg', `rgba(${parsedInk.r}, ${parsedInk.g}, ${parsedInk.b}, 0.22)`);
+      nav.style.setProperty('--cs-dock-active-ring', `rgba(${parsedInk.r}, ${parsedInk.g}, ${parsedInk.b}, 0.42)`);
 
       links.forEach((a, idx) => {
         const label = a.textContent.replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || `Bagian ${idx + 1}`;

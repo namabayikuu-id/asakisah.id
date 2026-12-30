@@ -182,6 +182,15 @@ def capture_screens(page, base_url: str, slug: str):
     url = f"{base_url.rstrip('/')}/templates/{slug}/index.html"
     page.goto(url, wait_until="domcontentloaded", timeout=20000)
     page.wait_for_timeout(450)
+    page.add_style_tag(content="""
+      .animate__animated {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+      }
+    """)
+    page.wait_for_timeout(80)
 
     screens = []
     # Screen 0: Opening cover (hero gate)
@@ -203,7 +212,8 @@ def capture_screens(page, base_url: str, slug: str):
     # Reveal all animated sections and clear any lingering full-screen cover gates
     page.add_style_tag(content="""
       * { animation-play-state: paused !important; transition: none !important; }
-      [class*="reveal"], section, article, .fade-in, .aos-init, [data-aos], .elementor-invisible {
+      .animate__animated, [class*="reveal"], section, article, .fade-in, .aos-init, [data-aos], .elementor-invisible {
+        animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         visibility: visible !important;
