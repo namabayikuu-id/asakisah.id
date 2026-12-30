@@ -3945,6 +3945,60 @@ $('#change-password-form')?.addEventListener('submit', async (event) => {
   }
 });
 
+const PORTAL_KEY_STORAGE = 'asakisah_portal_gate_key';
+const PORTAL_INTENT_STORAGE = 'asakisah_portal_gate_intent';
+let googleAdminState = { enabled: false, clientId: null, sdkLoaded: false, initialized: false, unlocked: false };
+
+function captureHiddenPortalHash() {
+  const rawHash = String(location.hash || '');
+  const match = rawHash.match(/^#portal(?:=(.*))?$/i);
+  if (!match) return;
+  let key = '';
+  if (match[1] !== undefined) {
+    try {
+      key = decodeURIComponent(match[1]).trim();
+    } catch {
+      key = String(match[1]).trim();
+    }
+  }
+  try {
+    sessionStorage.setItem(PORTAL_INTENT_STORAGE, '1');
+    if (key) sessionStorage.setItem(PORTAL_KEY_STORAGE, key);
+    else sessionStorage.removeItem(PORTAL_KEY_STORAGE);
+  } catch { /* ignore storage restrictions */ }
+  // Immediately scrub the hidden portal hash from the address bar
+  try {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+  } catch { /* ignore */ }
+}
+
+function getHiddenPortalHeaders() {
+  try {
+    const intent = sessionStorage.getItem(PORTAL_INTENT_STORAGE);
+    const key = sessionStorage.getItem(PORTAL_KEY_STORAGE) || '';
+    if (intent !== '1' && !key) return {};
+    const headers = { 'X-Admin-Portal-Intent': '1' };
+    if (key) headers['X-Admin-Portal-Key'] = key;
+    return headers;
+  } catch {
+    return {};
+  }
+}
+
+function clearHiddenPortalSession() {
+  googleAdminState.unlocked = false;
+  googleAdminState.enabled = false;
+  try {
+    sessionStorage.removeItem(PORTAL_KEY_STORAGE);
+    sessionStorage.removeItem(PORTAL_INTENT_STORAGE);
+  } catch { /* ignore */ }
+  const slot = $('#portal-ext-slot');
+  if (slot) {
+    slot.innerHTML = '';
+    slot.classList.add('hidden');
+  }
+}
+
 $('#login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = $('#login-form button');
@@ -3952,6 +4006,7 @@ $('#login-form').addEventListener('submit', async (event) => {
   try {
     const result = await api('/auth/login', {
       method: 'POST',
+      headers: getHiddenPortalHeaders(),
       body: JSON.stringify({ email: $('#email').value, password: $('#password').value })
     });
     state.token = result.token;
@@ -3964,11 +4019,9 @@ $('#login-form').addEventListener('submit', async (event) => {
   }
 });
 
-let googleAdminState = { enabled: false, clientId: null, sdkLoaded: false, initialized: false };
-
 function renderAdminGoogleButton() {
   const wrap = $('#google-admin-btn-wrap');
-  if (!wrap || !googleAdminState.initialized || !window.google?.accounts?.id) return;
+  if (!wrap || !googleAdminState.initialized || !googleAdminState.unlocked || !window.google?.accounts?.id) return;
   const availableWidth = wrap.clientWidth || wrap.parentElement?.clientWidth || 320;
   const width = Math.max(240, Math.min(360, Math.floor(availableWidth)));
   wrap.innerHTML = '';
@@ -3987,16 +4040,17 @@ function renderAdminGoogleButton() {
 async function handleGoogleAdminCredential(response) {
   const errorEl = $('#login-error');
   const statusEl = $('#google-admin-status');
-  const defaultNote = 'Login Google hanya berlaku untuk akun Master Administrator terdaftar.';
+  const defaultNote = 'Akses khusus Administrator terdaftar.';
   if (errorEl) errorEl.textContent = '';
   if (!response?.credential) {
     if (errorEl) errorEl.textContent = 'Autentikasi Google dibatalkan atau tidak mengembalikan kredensial.';
     return;
   }
-  if (statusEl) statusEl.textContent = 'Memverifikasi akun Google Administrator...';
+  if (statusEl) statusEl.textContent = 'Memverifikasi akun Google…';
   try {
     const result = await api('/auth/google', {
       method: 'POST',
+      headers: getHiddenPortalHeaders(),
       body: JSON.stringify({ credential: response.credential })
     });
     state.token = result.token;
@@ -4030,16 +4084,38 @@ function loadGoogleGsiScript() {
 }
 
 async function initAdminGoogleLogin() {
-  const container = $('#admin-google-auth');
-  if (!container) return;
+  captureHiddenPortalHash();
+  const slot = $('#portal-ext-slot');
+  const portalHeaders = getHiddenPortalHeaders();
+  if (!slot || !Object.keys(portalHeaders).length) return;
+
   try {
-    const res = await fetch(`${API_URL}/auth/google/config`, { cache: 'no-store' });
-    if (!res.ok) return;
+    const res = await fetch(`${API_URL}/auth/google/config`, {
+      cache: 'no-store',
+      headers: portalHeaders
+    });
+    if (!res.ok) {
+      clearHiddenPortalSession();
+      return;
+    }
     const cfg = await res.json();
-    if (!cfg?.enabled || !cfg?.clientId) return;
+    if (!cfg?.portalUnlocked) {
+      clearHiddenPortalSession();
+      return;
+    }
+    googleAdminState.unlocked = true;
+    if (!cfg.enabled || !cfg.clientId) return;
+
     googleAdminState.enabled = true;
     googleAdminState.clientId = cfg.clientId;
-    container.classList.remove('hidden');
+    slot.innerHTML = `
+      <div class="admin-google-auth">
+        <div class="auth-divider"><span>Akses Terverifikasi</span></div>
+        <div id="google-admin-btn-wrap" class="google-admin-btn-wrap"></div>
+        <p id="google-admin-status" class="admin-google-note">Akses khusus Administrator terdaftar.</p>
+      </div>
+    `;
+    slot.classList.remove('hidden');
 
     await loadGoogleGsiScript();
     if (!window.google?.accounts?.id) return;
@@ -4054,8 +4130,7 @@ async function initAdminGoogleLogin() {
     googleAdminState.initialized = true;
     renderAdminGoogleButton();
   } catch {
-    // Keep Google admin section hidden silently if unavailable
-    container.classList.add('hidden');
+    clearHiddenPortalSession();
   }
 }
 
@@ -5572,6 +5647,7 @@ $('#affiliate-profile-form')?.addEventListener('submit', async (event) => {
 $('#logout-button').addEventListener('click', async () => {
   try { await api('/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
   window.google?.accounts?.id?.disableAutoSelect?.();
+  clearHiddenPortalSession();
   localStorage.removeItem('admin_dashboard_token');
   state.token = null;
   state.sellerWorkspace = null;
@@ -5579,7 +5655,12 @@ $('#logout-button').addEventListener('click', async () => {
   $('#dashboard-view').classList.add('hidden');
   $('#login-view').classList.remove('hidden');
   $('#login-form').reset();
-  renderAdminGoogleButton();
+});
+
+window.addEventListener('hashchange', () => {
+  if (!state.token && /^#portal(?:=|$)/i.test(location.hash || '')) {
+    initAdminGoogleLogin();
+  }
 });
 
 initAdminGoogleLogin();

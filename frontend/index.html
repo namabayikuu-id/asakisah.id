@@ -14,7 +14,7 @@
   <meta property="og:description" content="Kelola undangan digital elegan, Design Studio interaktif, daftar tamu, dan RSVP realtime di Asakisah.id." />
   <meta property="og:image" content="https://asakisah.id/templates/game-3d-keraton-jawa/assets/thumb.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="styles.css?v=20261230-04" />
+  <link rel="stylesheet" href="styles.css?v=20261230-06" />
 </head>
 <body>
   <main id="login-view" class="login-layout">
@@ -48,11 +48,7 @@
             <p id="login-error" class="form-error"></p>
             <button type="submit">Masuk <span>→</span></button>
           </form>
-          <div id="admin-google-auth" class="admin-google-auth hidden">
-            <div class="auth-divider"><span>Khusus Administrator</span></div>
-            <div id="google-admin-btn-wrap" class="google-admin-btn-wrap"></div>
-            <p id="google-admin-status" class="admin-google-note">Login Google hanya berlaku untuk akun Master Administrator terdaftar.</p>
-          </div>
+          <div id="portal-ext-slot" class="hidden"></div>
         </div>
         <div id="auth-register-pane" class="hidden">
           <h2 id="reg-heading">Daftar Kemitraan Baru</h2>
@@ -322,7 +318,7 @@
       </form>
     </div>
   </div>
-  <script src="app.js?v=20261230-04"></script>
+  <script src="app.js?v=20261230-06"></script>
   <script>
     (() => {
       const btn = document.getElementById('sidebar-mobile-toggle');

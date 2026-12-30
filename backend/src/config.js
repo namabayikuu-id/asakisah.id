@@ -29,6 +29,9 @@ export function validateConfig() {
   } else if (secret.length < 32) {
     console.error('[Security] CRITICAL: JWT_SECRET is shorter than 32 characters. Rotate JWT_SECRET to >= 32 random chars in backend/.env.');
   }
+  if (isProduction && !String(process.env.ADMIN_PORTAL_KEY || '').trim()) {
+    console.warn('[Security] WARNING: ADMIN_PORTAL_KEY is not set. Set a random 32+ char ADMIN_PORTAL_KEY in .env to lock hidden administrator login.');
+  }
 }
 
 export const config = {
@@ -81,6 +84,8 @@ export const config = {
     process.env.ADMIN_GOOGLE_EMAILS || process.env.ADMIN_GOOGLE_EMAIL || '',
     DEFAULT_ADMIN_GOOGLE_EMAILS
   ),
+  adminPortalKey: String(process.env.ADMIN_PORTAL_KEY || '').trim(),
+  adminGoogleOnly: process.env.ADMIN_GOOGLE_ONLY === 'true',
   frontendOrigins: (process.env.FRONTEND_ORIGINS || '')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

@@ -45,7 +45,6 @@
         rewrite /landing /landing.html
         rewrite /karir /karir.html
         rewrite /storefront /storefront.html
-        rewrite /admin /index.html
         file_server
     }
 }

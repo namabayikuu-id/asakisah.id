@@ -10,7 +10,7 @@ import PDFDocument from 'pdfkit';
 import { config, validateConfig } from './config.js';
 import { getAdminAccess, getAffiliateProfile, initializeDatabase, pool, writeAuditLog } from './db.js';
 import { createToken, requireActiveSeller, requireAuth, requirePermission, requireResellerStorefront } from './auth.js';
-import { GoogleAuthError, isAllowedAdminGoogleEmail, verifyGoogleIdToken } from './googleAuth.js';
+import { GoogleAuthError, isAllowedAdminGoogleEmail, verifyAdminPortalGate, verifyGoogleIdToken } from './googleAuth.js';
 import {
   auditAllTemplateAssets,
   exportTemplateBundle,
@@ -385,6 +385,14 @@ app.post('/api/utils/resolve-map-link', requireAuth, async (req, res) => {
 // =============================================================================
 // AUTHENTICATION
 // =============================================================================
+function isAdminPortalAuthorized(req) {
+  return verifyAdminPortalGate({
+    configuredKey: config.adminPortalKey,
+    providedKey: req.get('x-admin-portal-key') || '',
+    providedIntent: req.get('x-admin-portal-intent') || ''
+  });
+}
+
 app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -401,9 +409,20 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
     }
     if (!admin.is_active) return res.status(403).json({ message: 'This account has been disabled.' });
 
+    const access = await getAdminAccess(admin.id);
+    if (access?.role_keys?.includes('master_admin')) {
+      if (config.adminGoogleOnly) {
+        await writeAuditLog(admin.id, 'login_admin_denied', { reason: 'google_only_enforced' }).catch(() => {});
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+      if (!isAdminPortalAuthorized(req)) {
+        await writeAuditLog(admin.id, 'login_admin_denied', { reason: 'public_login_blocked' }).catch(() => {});
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+    }
+
     await pool.query('UPDATE admins SET last_login_at = NOW() WHERE id = $1', [admin.id]);
     await writeAuditLog(admin.id, 'login');
-    const access = await getAdminAccess(admin.id);
     const token = createToken(access);
     return res.json({
       token,
@@ -421,16 +440,25 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   }
 });
 
-app.get('/api/auth/google/config', (_req, res) => {
+app.get('/api/auth/google/config', authRateLimit, (req, res) => {
+  if (!isAdminPortalAuthorized(req)) {
+    return res.status(404).json({ message: 'Not found.' });
+  }
   const enabled = Boolean(config.googleClientId && config.googleAdminEmails.length > 0);
   return res.json({
     enabled,
-    clientId: enabled ? config.googleClientId : null
+    clientId: enabled ? config.googleClientId : null,
+    portalUnlocked: true,
+    keyRequired: Boolean(config.adminPortalKey)
   });
 });
 
 app.post('/api/auth/google', authRateLimit, async (req, res, next) => {
   try {
+    if (!isAdminPortalAuthorized(req)) {
+      await writeAuditLog(null, 'login_google_denied', { reason: 'missing_portal_key' }).catch(() => {});
+      return res.status(404).json({ message: 'Not found.' });
+    }
     if (!config.googleClientId) {
       return res.status(503).json({ message: 'Login Google Administrator belum dikonfigurasi di server.' });
     }

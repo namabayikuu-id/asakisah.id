@@ -7,7 +7,8 @@ import {
   GoogleAuthError,
   createGoogleIdTokenVerifier,
   isAllowedAdminGoogleEmail,
-  parseAllowedAdminGoogleEmails
+  parseAllowedAdminGoogleEmails,
+  verifyAdminPortalGate
 } from './googleAuth.js';
 
 function createRsaFixture(kid) {
@@ -198,3 +199,14 @@ test('verifyGoogleIdToken refreshes JWKS on key rotation and rejects unknown key
     (err) => err instanceof GoogleAuthError && err.status === 401
   );
 });
+
+test('verifyAdminPortalGate enforces secret key in constant time when configured and intent fallback otherwise', () => {
+  const secret = '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08';
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: secret }), true);
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: `${secret}x` }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: 'wrong-key' }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: '', providedIntent: '1' }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKey: '', providedKey: '', providedIntent: '1' }), true);
+  assert.equal(verifyAdminPortalGate({ configuredKey: '', providedKey: '', providedIntent: '' }), false);
+});
+

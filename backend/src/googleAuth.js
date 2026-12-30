@@ -40,6 +40,24 @@ export function isAllowedAdminGoogleEmail(email, allowedEmails = DEFAULT_ADMIN_G
   return allowedEmails.some((allowed) => normalizeEmail(allowed) === normalized);
 }
 
+export function verifyAdminPortalGate({
+  configuredKey = '',
+  providedKey = '',
+  providedIntent = ''
+} = {}) {
+  const expected = String(configuredKey || '').trim();
+  if (expected) {
+    const candidate = String(providedKey || '').trim();
+    if (!candidate) return false;
+    const expectedDigest = crypto.createHash('sha256').update(expected, 'utf8').digest();
+    const candidateDigest = crypto.createHash('sha256').update(candidate, 'utf8').digest();
+    return crypto.timingSafeEqual(expectedDigest, candidateDigest);
+  }
+  // Transition fallback before ADMIN_PORTAL_KEY is configured in .env:
+  // still requires explicit hidden portal entry intent (never sent on public login).
+  return String(providedIntent || '').trim() === '1';
+}
+
 function parseCacheMaxAgeMs(cacheControlHeader) {
   const match = String(cacheControlHeader || '').match(/max-age=(\d+)/i);
   if (!match) return DEFAULT_CACHE_TTL_MS;
