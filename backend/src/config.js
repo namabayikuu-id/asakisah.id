@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { DEFAULT_ADMIN_GOOGLE_EMAILS, parseAllowedAdminGoogleEmails } from './googleAuth.js';
 
 const required = ['JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD'];
 
@@ -75,6 +76,11 @@ export const config = {
     const raw = String(process.env.PLATFORM_WHATSAPP || '').replace(/\D/g, '').slice(0, 25);
     return raw.startsWith('0') ? `62${raw.slice(1)}` : raw;
   })(),
+  googleClientId: String(process.env.GOOGLE_CLIENT_ID || '').trim(),
+  googleAdminEmails: parseAllowedAdminGoogleEmails(
+    process.env.ADMIN_GOOGLE_EMAILS || process.env.ADMIN_GOOGLE_EMAIL || '',
+    DEFAULT_ADMIN_GOOGLE_EMAILS
+  ),
   frontendOrigins: (process.env.FRONTEND_ORIGINS || '')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

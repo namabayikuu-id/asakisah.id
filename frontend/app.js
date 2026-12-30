@@ -3788,6 +3788,7 @@ $('#auth-tab-login')?.addEventListener('click', () => {
   $('#auth-tab-register').classList.remove('active');
   $('#auth-login-pane').classList.remove('hidden');
   $('#auth-register-pane').classList.add('hidden');
+  renderAdminGoogleButton();
 });
 
 $('#auth-tab-register')?.addEventListener('click', () => {
@@ -3962,6 +3963,101 @@ $('#login-form').addEventListener('submit', async (event) => {
     button.disabled = false;
   }
 });
+
+let googleAdminState = { enabled: false, clientId: null, sdkLoaded: false, initialized: false };
+
+function renderAdminGoogleButton() {
+  const wrap = $('#google-admin-btn-wrap');
+  if (!wrap || !googleAdminState.initialized || !window.google?.accounts?.id) return;
+  const availableWidth = wrap.clientWidth || wrap.parentElement?.clientWidth || 320;
+  const width = Math.max(240, Math.min(360, Math.floor(availableWidth)));
+  wrap.innerHTML = '';
+  window.google.accounts.id.renderButton(wrap, {
+    type: 'standard',
+    theme: 'outline',
+    size: 'large',
+    text: 'signin_with',
+    shape: 'rectangular',
+    logo_alignment: 'left',
+    locale: 'id',
+    width
+  });
+}
+
+async function handleGoogleAdminCredential(response) {
+  const errorEl = $('#login-error');
+  const statusEl = $('#google-admin-status');
+  const defaultNote = 'Login Google hanya berlaku untuk akun Master Administrator terdaftar.';
+  if (errorEl) errorEl.textContent = '';
+  if (!response?.credential) {
+    if (errorEl) errorEl.textContent = 'Autentikasi Google dibatalkan atau tidak mengembalikan kredensial.';
+    return;
+  }
+  if (statusEl) statusEl.textContent = 'Memverifikasi akun Google Administrator...';
+  try {
+    const result = await api('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ credential: response.credential })
+    });
+    state.token = result.token;
+    localStorage.setItem('admin_dashboard_token', state.token);
+    if (statusEl) statusEl.textContent = defaultNote;
+    await openDashboard();
+  } catch (error) {
+    if (errorEl) errorEl.textContent = error.message || 'Gagal masuk dengan Google.';
+    if (statusEl) statusEl.textContent = defaultNote;
+  }
+}
+
+function loadGoogleGsiScript() {
+  if (window.google?.accounts?.id) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-google-gsi="1"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener('error', () => reject(new Error('Gagal memuat SDK Google Sign-In.')), { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.dataset.googleGsi = '1';
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Gagal memuat SDK Google Sign-In.'));
+    document.head.appendChild(script);
+  });
+}
+
+async function initAdminGoogleLogin() {
+  const container = $('#admin-google-auth');
+  if (!container) return;
+  try {
+    const res = await fetch(`${API_URL}/auth/google/config`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const cfg = await res.json();
+    if (!cfg?.enabled || !cfg?.clientId) return;
+    googleAdminState.enabled = true;
+    googleAdminState.clientId = cfg.clientId;
+    container.classList.remove('hidden');
+
+    await loadGoogleGsiScript();
+    if (!window.google?.accounts?.id) return;
+    googleAdminState.sdkLoaded = true;
+    window.google.accounts.id.initialize({
+      client_id: cfg.clientId,
+      callback: handleGoogleAdminCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true,
+      ux_mode: 'popup'
+    });
+    googleAdminState.initialized = true;
+    renderAdminGoogleButton();
+  } catch {
+    // Keep Google admin section hidden silently if unavailable
+    container.classList.add('hidden');
+  }
+}
 
 document.querySelectorAll('[data-view]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -5475,6 +5571,7 @@ $('#affiliate-profile-form')?.addEventListener('submit', async (event) => {
 
 $('#logout-button').addEventListener('click', async () => {
   try { await api('/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
+  window.google?.accounts?.id?.disableAutoSelect?.();
   localStorage.removeItem('admin_dashboard_token');
   state.token = null;
   state.sellerWorkspace = null;
@@ -5482,6 +5579,8 @@ $('#logout-button').addEventListener('click', async () => {
   $('#dashboard-view').classList.add('hidden');
   $('#login-view').classList.remove('hidden');
   $('#login-form').reset();
+  renderAdminGoogleButton();
 });
 
+initAdminGoogleLogin();
 if (state.token) openDashboard();
