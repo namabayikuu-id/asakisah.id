@@ -2,12 +2,13 @@
   "template_key": "FLORAL-WHITE-GARDENIA",
   "name": "Floral White Gardenia",
   "slug": "floral-white-gardenia",
-  "category": "Floral",
+  "category": "Classic",
   "description": "Undangan pernikahan Floral White Gardenia bernuansa hijau daun gelap mewah (#22332a) dan gading emas halus (#e8e0cf) dengan bunga kaca piring putih bersih yang kontras dan anggun.",
   "primary_color": "#22332a",
   "accent_color": "#e8e0cf",
   "font_pair": "Cinzel + Plus Jakarta Sans",
   "base_price": 175000,
   "status": "published",
-  "is_featured": false
+  "is_featured": false,
+  "event_type": "pernikahan"
 }

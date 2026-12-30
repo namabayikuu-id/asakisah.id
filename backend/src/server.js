@@ -1263,6 +1263,48 @@ async function checkSellerSubdomainStatus(seller, { forceRefresh = false } = {})
   return result;
 }
 
+const INVITATION_EVENT_TYPES = ['pernikahan', 'aqiqah', 'ulang_tahun'];
+const INVITATION_EVENT_TYPE_LABELS = {
+  pernikahan: 'Undangan Pernikahan',
+  aqiqah: 'Undangan Aqiqah',
+  ulang_tahun: 'Undangan Ulang Tahun'
+};
+const INVITATION_STYLE_CATEGORIES = ['Adat', 'Classic', 'Luxury', 'Game 2D', 'Game 3D', 'Religion'];
+
+function normalizeEventType(value, fallback = 'pernikahan') {
+  const raw = String(value || '').trim().toLowerCase();
+  if (INVITATION_EVENT_TYPES.includes(raw)) return raw;
+  if (raw === 'wedding' || raw === 'undangan pernikahan') return 'pernikahan';
+  if (raw === 'khitanan' || raw === 'akikah' || raw === 'undangan aqiqah') return 'aqiqah';
+  if (raw === 'birthday' || raw === 'ulang-tahun' || raw === 'ulang tahun' || raw === 'undangan ulang tahun') return 'ulang_tahun';
+  return fallback;
+}
+
+function normalizeStyleCategory(value, fallback = 'Classic') {
+  const raw = String(value || '').trim();
+  const exact = INVITATION_STYLE_CATEGORIES.find((c) => c.toLowerCase() === raw.toLowerCase());
+  if (exact) return exact;
+  const low = raw.toLowerCase();
+  if (low === 'tradisional') return 'Adat';
+  if (low === 'islami' || low === 'religi') return 'Religion';
+  if (low === 'floral' || low === 'modern' || low === 'minimalis') return 'Classic';
+  return fallback;
+}
+
+function normalizeSellerCatalogConfig(rawConfig) {
+  const cfg = rawConfig && typeof rawConfig === 'object' && !Array.isArray(rawConfig) ? rawConfig : {};
+  const enabledEventTypes = Array.isArray(cfg.enabled_event_types)
+    ? INVITATION_EVENT_TYPES.filter((t) => cfg.enabled_event_types.includes(t))
+    : [...INVITATION_EVENT_TYPES];
+  const enabledCategories = Array.isArray(cfg.enabled_categories)
+    ? INVITATION_STYLE_CATEGORIES.filter((c) => cfg.enabled_categories.includes(c))
+    : [...INVITATION_STYLE_CATEGORIES];
+  return {
+    enabled_event_types: enabledEventTypes.length ? enabledEventTypes : [...INVITATION_EVENT_TYPES],
+    enabled_categories: enabledCategories.length ? enabledCategories : [...INVITATION_STYLE_CATEGORIES]
+  };
+}
+
 async function resolveActiveSeller(req, explicitIdentifier = '') {
   const cleanId = String(explicitIdentifier || '').trim().toLowerCase();
   const candidates = [];
@@ -1294,7 +1336,8 @@ async function resolveActiveSeller(req, explicitIdentifier = '') {
       SELECT id, admin_id, seller_id, seller_name, seller_domain, seller_email, whatsapp_number,
         brand_tagline, brand_color, accent_color, hero_title, about_text, instagram_handle,
         office_address, logo_url, self_edit_price_delta::float AS self_edit_price_delta,
-        COALESCE(payment_config, '{}'::jsonb) AS payment_config, status
+        COALESCE(payment_config, '{}'::jsonb) AS payment_config,
+        COALESCE(catalog_config, '{}'::jsonb) AS catalog_config, status
       FROM sellers
       WHERE (LOWER(seller_domain) = $1 OR LOWER(seller_id) = $1)
         AND status = 'active'
@@ -1308,9 +1351,12 @@ async function resolveActiveSeller(req, explicitIdentifier = '') {
 
 async function buildStorefrontPayload(seller) {
   await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
+  const catalogConfig = normalizeSellerCatalogConfig(seller.catalog_config);
   const [templatesRes, statsRes, reviewsRes] = await Promise.all([
     pool.query(`
-      SELECT t.id, t.template_key, t.slug, t.category, t.primary_color, t.accent_color, t.font_pair, t.is_featured,
+      SELECT t.id, t.template_key, t.slug, t.primary_color, t.accent_color, t.font_pair, t.is_featured,
+        COALESCE(NULLIF(cat.custom_event_type, ''), t.event_type, 'pernikahan') AS event_type,
+        COALESCE(NULLIF(cat.custom_category, ''), t.category, 'Classic') AS category,
         COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
         COALESCE(NULLIF(cat.custom_description, ''), t.description) AS description,
         COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
@@ -1334,6 +1380,16 @@ async function buildStorefrontPayload(seller) {
       LIMIT 24
     `, [seller.admin_id])
   ]);
+
+  const enabledEventSet = new Set(catalogConfig.enabled_event_types);
+  const enabledCatSet = new Set(catalogConfig.enabled_categories);
+  const visibleTemplates = templatesRes.rows
+    .map((t) => ({
+      ...t,
+      event_type: normalizeEventType(t.event_type, 'pernikahan'),
+      category: normalizeStyleCategory(t.category, 'Classic')
+    }))
+    .filter((t) => enabledEventSet.has(t.event_type) && enabledCatSet.has(t.category));
 
   const sellerReviews = reviewsRes.rows;
   const sellerAvgRating = sellerReviews.length
@@ -1363,6 +1419,7 @@ async function buildStorefrontPayload(seller) {
       office_address: seller.office_address || '',
       logo_url: seller.logo_url || '',
       self_edit_price_delta: delta,
+      catalog_config: catalogConfig,
       // SECURITY: QRIS & rekening pembayaran TIDAK PERNAH dikirim ke endpoint etalase publik.
       // Instruksi pembayaran & QRIS hanya tersedia pada halaman pembayaran privat setelah checkout.
       payment_capabilities: {
@@ -1372,7 +1429,7 @@ async function buildStorefrontPayload(seller) {
         bank_transfer_available: Boolean(partnerPay.bankAccountNo)
       },
       stats: {
-        template_count: templatesRes.rows.length,
+        template_count: visibleTemplates.length,
         total_clients: Math.max(25, Number(statsRes.rows[0]?.total_clients || 0)),
         published_invitations: Number(statsRes.rows[0]?.published_invitations || 0)
       }
@@ -1382,7 +1439,7 @@ async function buildStorefrontPayload(seller) {
       sandbox_instant_enabled: config.enablePaymentSimulation,
       dedicated_payment_page: 'payment.html'
     },
-    templates: templatesRes.rows.map((t) => {
+    templates: visibleTemplates.map((t) => {
       const managedPrice = Number(t.selling_price || 0);
       const selfEditPrice = t.custom_self_edit_price !== null && t.custom_self_edit_price !== undefined
         ? Number(t.custom_self_edit_price)
@@ -3243,7 +3300,10 @@ app.get('/api/public/catalog', async (req, res, next) => {
     const limit = Math.max(1, Math.min(24, Number.parseInt(String(req.query?.limit || '9'), 10) || 9));
     const offset = (page - 1) * limit;
     const q = String(req.query?.q || '').trim();
-    const category = String(req.query?.category || '').trim();
+    const rawEventType = String(req.query?.event_type || req.query?.type || '').trim();
+    const eventType = rawEventType ? normalizeEventType(rawEventType, '') : '';
+    const rawCategory = String(req.query?.category || '').trim();
+    const category = rawCategory ? normalizeStyleCategory(rawCategory, '') : '';
     const sort = String(req.query?.sort || 'featured').trim();
 
     const orderMap = {
@@ -3257,20 +3317,28 @@ app.get('/api/public/catalog', async (req, res, next) => {
 
     const whereParts = ["status = 'published'"];
     const params = [];
+    if (eventType) {
+      params.push(eventType);
+      whereParts.push(`event_type = $${params.length}`);
+    }
     if (category) {
       params.push(category);
       whereParts.push(`category = $${params.length}`);
     }
     if (q) {
       params.push(`%${q}%`);
-      whereParts.push(`(name ILIKE $${params.length} OR slug ILIKE $${params.length} OR category ILIKE $${params.length} OR description ILIKE $${params.length})`);
+      whereParts.push(`(name ILIKE $${params.length} OR slug ILIKE $${params.length} OR category ILIKE $${params.length} OR event_type ILIKE $${params.length} OR description ILIKE $${params.length})`);
     }
     const whereSql = whereParts.join(' AND ');
 
-    const [countRes, listRes, catsRes] = await Promise.all([
+    const catCountSql = eventType
+      ? `SELECT category, COUNT(*)::int AS count FROM invitation_templates WHERE status = 'published' AND event_type = $1 GROUP BY category`
+      : `SELECT category, COUNT(*)::int AS count FROM invitation_templates WHERE status = 'published' GROUP BY category`;
+
+    const [countRes, listRes, eventTypesRes, catsRes] = await Promise.all([
       pool.query(`SELECT COUNT(*)::int AS total FROM invitation_templates WHERE ${whereSql}`, params),
       pool.query(`
-        SELECT id, template_key, name, slug, category, description, primary_color, accent_color,
+        SELECT id, template_key, name, slug, event_type, category, description, primary_color, accent_color,
           font_pair, base_price::float AS base_price, is_featured, created_at
         FROM invitation_templates
         WHERE ${whereSql}
@@ -3278,22 +3346,35 @@ app.get('/api/public/catalog', async (req, res, next) => {
         LIMIT $${params.length + 1} OFFSET $${params.length + 2}
       `, [...params, limit, offset]),
       pool.query(`
-        SELECT category, COUNT(*)::int AS count
+        SELECT event_type, COUNT(*)::int AS count
         FROM invitation_templates
         WHERE status = 'published'
-        GROUP BY category
-        ORDER BY count DESC, category ASC
-      `)
+        GROUP BY event_type
+      `),
+      pool.query(catCountSql, eventType ? [eventType] : [])
     ]);
+
+    const eventMap = new Map(eventTypesRes.rows.map((r) => [r.event_type, Number(r.count || 0)]));
+    const catMap = new Map(catsRes.rows.map((r) => [r.category, Number(r.count || 0)]));
 
     const total = countRes.rows[0]?.total || 0;
     res.json({
       templates: listRes.rows.map((t) => ({
         ...t,
+        event_type: normalizeEventType(t.event_type, 'pernikahan'),
+        category: normalizeStyleCategory(t.category, 'Classic'),
         has_files: templateHasFiles(t.slug),
         thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
       })),
-      categories: catsRes.rows,
+      event_types: INVITATION_EVENT_TYPES.map((et) => ({
+        event_type: et,
+        label: INVITATION_EVENT_TYPE_LABELS[et],
+        count: eventMap.get(et) || 0
+      })),
+      categories: INVITATION_STYLE_CATEGORIES.map((c) => ({
+        category: c,
+        count: catMap.get(c) || 0
+      })),
       pagination: {
         page,
         limit,
@@ -3715,11 +3796,14 @@ app.get('/api/client-portal/templates', requireAuth, requirePermission('client.p
   try {
     await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
     const { rows } = await pool.query(`
-      SELECT t.id, t.slug, t.category, t.primary_color, t.accent_color,
+      SELECT t.id, t.slug, t.primary_color, t.accent_color,
+        COALESCE(NULLIF(cat.custom_event_type, ''), t.event_type, 'pernikahan') AS event_type,
+        COALESCE(NULLIF(cat.custom_category, ''), t.category, 'Classic') AS category,
         COALESCE(NULLIF(cat.custom_name, ''), t.name) AS name,
         COALESCE(NULLIF(cat.custom_description, ''), t.description) AS description,
         COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
-        s.seller_name, s.seller_domain
+        s.seller_name, s.seller_domain,
+        COALESCE(s.catalog_config, '{}'::jsonb) AS seller_catalog_config
       FROM (SELECT DISTINCT seller_id FROM clients WHERE client_admin_id = $1) cs
       JOIN sellers s ON s.admin_id = cs.seller_id AND s.status = 'active'
       CROSS JOIN invitation_templates t
@@ -3727,13 +3811,22 @@ app.get('/api/client-portal/templates', requireAuth, requirePermission('client.p
       WHERE t.status = 'published' AND COALESCE(cat.is_enabled, TRUE) = TRUE
       ORDER BY s.seller_name, COALESCE(cat.display_order, 0), t.is_featured DESC, t.name
     `, [req.admin.id]);
-    res.json({
-      templates: rows.map((t) => ({
+    const filtered = rows
+      .map((t) => ({
+        ...t,
+        event_type: normalizeEventType(t.event_type, 'pernikahan'),
+        category: normalizeStyleCategory(t.category, 'Classic')
+      }))
+      .filter((t) => {
+        const cfg = normalizeSellerCatalogConfig(t.seller_catalog_config);
+        return cfg.enabled_event_types.includes(t.event_type) && cfg.enabled_categories.includes(t.category);
+      })
+      .map(({ seller_catalog_config, ...t }) => ({
         ...t,
         has_files: templateHasFiles(t.slug),
         thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
-      }))
-    });
+      }));
+    res.json({ templates: filtered });
   } catch (error) { next(error); }
 });
 
@@ -4237,15 +4330,16 @@ function validateInvitationTemplate(input) {
   const templateKey = String(input.templateKey || '').trim().toUpperCase();
   const name = String(input.name || '').trim();
   const slug = String(input.slug || '').trim().toLowerCase();
-  const category = String(input.category || '').trim();
+  const eventType = normalizeEventType(input.eventType ?? input.event_type ?? 'pernikahan', '');
+  const category = normalizeStyleCategory(input.category || '', '');
   const description = String(input.description || '').trim();
   const primaryColor = String(input.primaryColor || '').trim();
   const accentColor = String(input.accentColor || '').trim();
   const fontPair = String(input.fontPair || '').trim();
   const basePrice = input.basePrice === undefined || input.basePrice === '' ? 150000 : Number(input.basePrice);
   const status = String(input.status || 'draft').trim();
-  if (!/^[A-Z0-9][A-Z0-9-]{1,78}$/.test(templateKey) || !name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !category || !/^#[0-9a-f]{6}$/i.test(primaryColor) || !/^#[0-9a-f]{6}$/i.test(accentColor) || !fontPair || !Number.isFinite(basePrice) || basePrice < 0 || !['draft', 'published', 'archived'].includes(status)) return null;
-  return { templateKey, name, slug, category, description, primaryColor, accentColor, fontPair, basePrice, status, isFeatured: Boolean(input.isFeatured) };
+  if (!/^[A-Z0-9][A-Z0-9-]{1,78}$/.test(templateKey) || !name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !eventType || !category || !/^#[0-9a-f]{6}$/i.test(primaryColor) || !/^#[0-9a-f]{6}$/i.test(accentColor) || !fontPair || !Number.isFinite(basePrice) || basePrice < 0 || !['draft', 'published', 'archived'].includes(status)) return null;
+  return { templateKey, name, slug, eventType, category, description, primaryColor, accentColor, fontPair, basePrice, status, isFeatured: Boolean(input.isFeatured) };
 }
 
 async function saveDesignRevision({ scope, templateId = null, clientId = null, savedBy, label = '', designJson }) {
@@ -4505,9 +4599,9 @@ app.post('/api/invitation-templates', requireAuth, requirePermission('templates.
     const template = validateInvitationTemplate(req.body);
     if (!template) return res.status(400).json({ message: 'Informasi template tidak valid.' });
     const { rows } = await pool.query(`
-      INSERT INTO invitation_templates (template_key, name, slug, category, description, primary_color, accent_color, font_pair, base_price, status, is_featured)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *
-    `, [template.templateKey, template.name, template.slug, template.category, template.description, template.primaryColor, template.accentColor, template.fontPair, template.basePrice, template.status, template.isFeatured]);
+      INSERT INTO invitation_templates (template_key, name, slug, event_type, category, description, primary_color, accent_color, font_pair, base_price, status, is_featured)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *
+    `, [template.templateKey, template.name, template.slug, template.eventType, template.category, template.description, template.primaryColor, template.accentColor, template.fontPair, template.basePrice, template.status, template.isFeatured]);
     await writeAuditLog(req.admin.id, 'invitation_template_created', { templateKey: template.templateKey });
     res.status(201).json({ template: { ...rows[0], has_files: templateHasFiles(rows[0].slug) } });
   } catch (error) {
@@ -4521,9 +4615,9 @@ app.patch('/api/invitation-templates/:id', requireAuth, requirePermission('templ
     const id = Number(req.params.id); const template = validateInvitationTemplate(req.body);
     if (!Number.isInteger(id) || !template) return res.status(400).json({ message: 'Informasi template tidak valid.' });
     const { rows } = await pool.query(`
-      UPDATE invitation_templates SET template_key=$1, name=$2, slug=$3, category=$4, description=$5, primary_color=$6, accent_color=$7, font_pair=$8, base_price=$9, status=$10, is_featured=$11, updated_at=NOW()
-      WHERE id=$12 RETURNING *
-    `, [template.templateKey, template.name, template.slug, template.category, template.description, template.primaryColor, template.accentColor, template.fontPair, template.basePrice, template.status, template.isFeatured, id]);
+      UPDATE invitation_templates SET template_key=$1, name=$2, slug=$3, event_type=$4, category=$5, description=$6, primary_color=$7, accent_color=$8, font_pair=$9, base_price=$10, status=$11, is_featured=$12, updated_at=NOW()
+      WHERE id=$13 RETURNING *
+    `, [template.templateKey, template.name, template.slug, template.eventType, template.category, template.description, template.primaryColor, template.accentColor, template.fontPair, template.basePrice, template.status, template.isFeatured, id]);
     if (!rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
     await writeAuditLog(req.admin.id, 'invitation_template_updated', { templateKey: template.templateKey });
     res.json({ template: { ...rows[0], has_files: templateHasFiles(rows[0].slug) } });
@@ -4576,7 +4670,7 @@ app.get('/api/seller/overview', requireAuth, requireActiveSeller, requirePermiss
   } catch (error) { next(error); }
 });
 
-app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.view'), async (req, res, next) => {
+app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
   try {
     await syncTemplatesFromDisk(FRONTEND_TEMPLATES_DIR);
     const [sellerRow, templates] = await Promise.all([
@@ -4584,11 +4678,20 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requireReseller
         SELECT seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
           brand_color, accent_color, hero_title, about_text, instagram_handle, office_address,
           logo_url, self_edit_price_delta::float AS self_edit_price_delta,
-          COALESCE(payment_config, '{}'::jsonb) AS payment_config
+          COALESCE(partner_type, 'reseller') AS partner_type,
+          COALESCE(payment_config, '{}'::jsonb) AS payment_config,
+          COALESCE(catalog_config, '{}'::jsonb) AS catalog_config
         FROM sellers WHERE admin_id = $1
       `, [req.admin.id]),
       pool.query(`
-        SELECT t.id, t.template_key, t.name, t.slug, t.category, t.description, t.primary_color, t.accent_color, t.font_pair,
+        SELECT t.id, t.template_key, t.name, t.slug,
+          COALESCE(t.event_type, 'pernikahan') AS default_event_type,
+          t.category AS default_category,
+          COALESCE(NULLIF(cat.custom_event_type, ''), t.event_type, 'pernikahan') AS event_type,
+          COALESCE(NULLIF(cat.custom_category, ''), t.category, 'Classic') AS category,
+          COALESCE(cat.custom_event_type, '') AS custom_event_type,
+          COALESCE(cat.custom_category, '') AS custom_category,
+          t.description, t.primary_color, t.accent_color, t.font_pair,
           t.base_price::float AS base_price, t.is_featured,
           COALESCE(cat.is_enabled, TRUE) AS is_enabled,
           COALESCE(cat.selling_price, t.base_price)::float AS selling_price,
@@ -4604,14 +4707,19 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requireReseller
       `, [req.admin.id])
     ]);
     const delta = Number(sellerRow.rows[0]?.self_edit_price_delta ?? 50000);
+    const catalogConfig = normalizeSellerCatalogConfig(sellerRow.rows[0]?.catalog_config);
     const storefrontOut = sellerRow.rows[0]
       ? {
           ...sellerRow.rows[0],
+          catalog_config: catalogConfig,
           payment_config: sanitizePartnerPaymentConfigForDashboard(sellerRow.rows[0].payment_config)
         }
       : null;
     res.json({
       storefront: storefrontOut,
+      catalog_config: catalogConfig,
+      event_types: INVITATION_EVENT_TYPES.map((et) => ({ value: et, label: INVITATION_EVENT_TYPE_LABELS[et] })),
+      style_categories: [...INVITATION_STYLE_CATEGORIES],
       templates: templates.rows.map((t) => {
         const sellingPrice = Number(t.selling_price || 0);
         const selfEditPrice = t.custom_self_edit_price !== null && t.custom_self_edit_price !== undefined
@@ -4619,6 +4727,10 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requireReseller
           : Math.max(0, sellingPrice + delta);
         return {
           ...t,
+          event_type: normalizeEventType(t.event_type, 'pernikahan'),
+          default_event_type: normalizeEventType(t.default_event_type, 'pernikahan'),
+          category: normalizeStyleCategory(t.category, 'Classic'),
+          default_category: normalizeStyleCategory(t.default_category, 'Classic'),
           self_edit_price: selfEditPrice,
           has_files: templateHasFiles(t.slug),
           thumbnail_url: getTemplateThumbnailUrl(FRONTEND_TEMPLATES_DIR, t.slug)
@@ -4628,7 +4740,7 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requireReseller
   } catch (error) { next(error); }
 });
 
-app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
+app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
   try {
     const templateId = Number(req.params.templateId);
     const isEnabled = Boolean(req.body?.isEnabled);
@@ -4639,29 +4751,142 @@ app.put('/api/seller/catalog/:templateId', requireAuth, requireActiveSeller, req
     const customDescription = String(req.body?.customDescription || '').trim().slice(0, 500);
     const displayOrder = Number.isInteger(Number(req.body?.displayOrder)) ? Number(req.body.displayOrder) : 0;
 
+    const rawEventType = String(req.body?.customEventType ?? req.body?.eventType ?? '').trim();
+    const customEventType = rawEventType ? normalizeEventType(rawEventType, '') : null;
+    if (rawEventType && !customEventType) {
+      return res.status(400).json({ message: 'Jenis undangan tidak valid. Pilih Pernikahan, Aqiqah, atau Ulang Tahun.' });
+    }
+
+    const rawCategory = String(req.body?.customCategory ?? req.body?.category ?? '').trim();
+    const customCategory = rawCategory ? normalizeStyleCategory(rawCategory, '') : null;
+    if (rawCategory && !customCategory) {
+      return res.status(400).json({ message: 'Kategori gaya tidak valid. Pilih Adat, Classic, Luxury, Game 2D, Game 3D, atau Religion.' });
+    }
+
     if (!Number.isInteger(templateId) || !Number.isFinite(sellingPrice) || sellingPrice < 0
       || (selfEditPrice !== null && (!Number.isFinite(selfEditPrice) || selfEditPrice < 0))) {
       return res.status(400).json({ message: 'Pengaturan katalog template tidak valid.' });
     }
-    const exists = await pool.query('SELECT id FROM invitation_templates WHERE id = $1 AND status = $2', [templateId, 'published']);
+    const exists = await pool.query('SELECT id, event_type, category FROM invitation_templates WHERE id = $1 AND status = $2', [templateId, 'published']);
     if (!exists.rows[0]) return res.status(404).json({ message: 'Template tidak ditemukan.' });
 
+    // Store NULL if matches platform default so future defaults stay clean; store explicit value when customized
+    const finalEventType = customEventType && customEventType !== exists.rows[0].event_type ? customEventType : (customEventType || null);
+    const finalCategory = customCategory && customCategory !== exists.rows[0].category ? customCategory : (customCategory || null);
+
     const { rows } = await pool.query(`
-      INSERT INTO seller_template_catalog (seller_id, template_id, is_enabled, selling_price, self_edit_price, custom_name, custom_description, display_order)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+      INSERT INTO seller_template_catalog (
+        seller_id, template_id, is_enabled, selling_price, self_edit_price,
+        custom_name, custom_description, custom_event_type, custom_category, display_order
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
       ON CONFLICT (seller_id, template_id) DO UPDATE SET
         is_enabled = EXCLUDED.is_enabled,
         selling_price = EXCLUDED.selling_price,
         self_edit_price = EXCLUDED.self_edit_price,
         custom_name = EXCLUDED.custom_name,
         custom_description = EXCLUDED.custom_description,
+        custom_event_type = EXCLUDED.custom_event_type,
+        custom_category = EXCLUDED.custom_category,
         display_order = EXCLUDED.display_order,
         updated_at = NOW()
       RETURNING *
-    `, [req.admin.id, templateId, isEnabled, sellingPrice, selfEditPrice, customName || null, customDescription || null, displayOrder]);
+    `, [
+      req.admin.id, templateId, isEnabled, sellingPrice, selfEditPrice,
+      customName || null, customDescription || null, finalEventType, finalCategory, displayOrder
+    ]);
 
-    await writeAuditLog(req.admin.id, 'seller_catalog_updated', { templateId, isEnabled, sellingPrice, selfEditPrice });
+    await writeAuditLog(req.admin.id, 'seller_catalog_updated', {
+      templateId, isEnabled, sellingPrice, selfEditPrice,
+      customEventType: finalEventType, customCategory: finalCategory
+    });
     res.json({ catalogItem: rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.patch('/api/seller/catalog-config', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const rawEventTypes = Array.isArray(req.body?.enabled_event_types) ? req.body.enabled_event_types : [];
+    const rawCategories = Array.isArray(req.body?.enabled_categories) ? req.body.enabled_categories : [];
+    const enabledEventTypes = INVITATION_EVENT_TYPES.filter((t) => rawEventTypes.includes(t));
+    const enabledCategories = INVITATION_STYLE_CATEGORIES.filter((c) => rawCategories.includes(c));
+    if (!enabledEventTypes.length) {
+      return res.status(400).json({ message: 'Minimal 1 jenis undangan utama harus aktif.' });
+    }
+    if (!enabledCategories.length) {
+      return res.status(400).json({ message: 'Minimal 1 kategori gaya harus aktif.' });
+    }
+    const nextConfig = {
+      enabled_event_types: enabledEventTypes,
+      enabled_categories: enabledCategories
+    };
+    const { rows } = await pool.query(`
+      UPDATE sellers
+      SET catalog_config = $1::jsonb, updated_at = NOW()
+      WHERE admin_id = $2
+      RETURNING catalog_config
+    `, [JSON.stringify(nextConfig), req.admin.id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+    await writeAuditLog(req.admin.id, 'seller_catalog_config_updated', nextConfig);
+    res.json({
+      catalog_config: normalizeSellerCatalogConfig(rows[0].catalog_config),
+      message: 'Pengaturan kategori etalase berhasil disimpan.'
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/seller/catalog/bulk-categorize', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const templateIds = Array.isArray(req.body?.templateIds)
+      ? [...new Set(req.body.templateIds.map((x) => Number(x)).filter((n) => Number.isInteger(n) && n > 0))]
+      : [];
+    if (!templateIds.length || templateIds.length > 250) {
+      return res.status(400).json({ message: 'Pilih minimal 1 template untuk diatur massal.' });
+    }
+    const rawEventType = String(req.body?.eventType || '').trim();
+    const rawCategory = String(req.body?.category || '').trim();
+    const eventType = rawEventType ? normalizeEventType(rawEventType, '') : null;
+    const category = rawCategory ? normalizeStyleCategory(rawCategory, '') : null;
+    const hasEnabled = typeof req.body?.isEnabled === 'boolean';
+    const isEnabledVal = hasEnabled ? req.body.isEnabled : null;
+
+    if (rawEventType && !eventType) {
+      return res.status(400).json({ message: 'Jenis undangan tidak valid.' });
+    }
+    if (rawCategory && !category) {
+      return res.status(400).json({ message: 'Kategori gaya tidak valid.' });
+    }
+    if (!eventType && !category && !hasEnabled) {
+      return res.status(400).json({ message: 'Pilih minimal 1 perubahan (jenis undangan, kategori gaya, atau status jual).' });
+    }
+
+    const { rows } = await pool.query(
+      'SELECT id, base_price::float AS base_price FROM invitation_templates WHERE id = ANY($1::int[]) AND status = $2',
+      [templateIds, 'published']
+    );
+    if (!rows.length) return res.status(404).json({ message: 'Template yang dipilih tidak ditemukan.' });
+
+    for (const tpl of rows) {
+      await pool.query(`
+        INSERT INTO seller_template_catalog (
+          seller_id, template_id, is_enabled, selling_price, custom_event_type, custom_category
+        )
+        VALUES ($1, $2, COALESCE($3, TRUE), $4, $5, $6)
+        ON CONFLICT (seller_id, template_id) DO UPDATE SET
+          is_enabled = COALESCE($3, seller_template_catalog.is_enabled),
+          custom_event_type = COALESCE($5, seller_template_catalog.custom_event_type),
+          custom_category = COALESCE($6, seller_template_catalog.custom_category),
+          updated_at = NOW()
+      `, [req.admin.id, tpl.id, isEnabledVal, tpl.base_price, eventType, category]);
+    }
+
+    await writeAuditLog(req.admin.id, 'seller_catalog_bulk_categorized', {
+      count: rows.length, eventType, category, isEnabled: isEnabledVal
+    });
+    res.json({
+      updated: rows.length,
+      message: `${rows.length} template berhasil diperbarui kategorinya.`
+    });
   } catch (error) { next(error); }
 });
 

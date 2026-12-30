@@ -2,12 +2,13 @@
   "template_key": "FLORAL-MAGNOLIA",
   "name": "Magnolia Cream Dusk",
   "slug": "floral-magnolia",
-  "category": "Floral",
+  "category": "Classic",
   "description": "Undangan pernikahan floral senja bernuansa plum espresso gelap hangat (#2e242a) dan krem magnolia (#f0c9c0) dengan ornamen ranting bunga senja, galeri, peta lokasi, dan RSVP.",
   "primary_color": "#2e242a",
   "accent_color": "#f0c9c0",
   "font_pair": "Cormorant Garamond + Manrope",
   "base_price": 175000,
   "status": "published",
-  "is_featured": false
+  "is_featured": false,
+  "event_type": "pernikahan"
 }

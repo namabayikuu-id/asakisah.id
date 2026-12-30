@@ -2,12 +2,13 @@
   "template_key": "BUGIS-BAJU-BODO",
   "name": "Bugis Baju Bodo Emerald",
   "slug": "bugis-baju-bodo",
-  "category": "Tradisional",
+  "category": "Adat",
   "description": "Undangan Walimatul Ursy adat Bugis Sengkang bernuansa hijau zamrud Baju Bodo (#0d4034) dan emas Saloko (#ecc566) dengan aksen sutera Sengkang dan layar Pinisi.",
   "primary_color": "#0d4034",
   "accent_color": "#ecc566",
   "font_pair": "Playfair Display + Plus Jakarta Sans",
   "base_price": 180000,
   "status": "published",
-  "is_featured": false
+  "is_featured": false,
+  "event_type": "pernikahan"
 }

@@ -5,7 +5,8 @@ import { pool } from './db.js';
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const STUDIO_SCRIPT_VERSION = '20261208-01';
-const ALLOWED_CATEGORIES = new Set(['Tradisional', 'Modern', 'Floral', 'Luxury', 'Islami', 'Khitanan', 'Ulang Tahun', 'Game 2D', 'Game 3D']);
+const ALLOWED_EVENT_TYPES = new Set(['pernikahan', 'aqiqah', 'ulang_tahun']);
+const ALLOWED_CATEGORIES = new Set(['Adat', 'Classic', 'Luxury', 'Game 2D', 'Game 3D', 'Religion']);
 const ALLOWED_BUNDLE_EXTS = new Set([
   '.html', '.css', '.js', '.json', '.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.woff', '.woff2', '.mp3', '.ogg'
 ]);
@@ -32,19 +33,23 @@ function normalizeHexColor(value, fallback) {
   return fallback;
 }
 
+function inferEventType(text) {
+  const hay = String(text || '').toLowerCase();
+  if (/(aqiqah|akikah|khitan|sunat)/.test(hay)) return 'aqiqah';
+  if (/(birthday|ulang tahun|sweet17|sweet seventeen)/.test(hay)) return 'ulang_tahun';
+  return 'pernikahan';
+}
+
 function inferCategory(text) {
   const hay = String(text || '').toLowerCase();
-  if (/(game-3d|game 3d|keraton-jawa)/.test(hay)) return 'Game 3D';
+  if (/(game-3d|game 3d)/.test(hay)) return 'Game 3D';
   if (/(game-2d|game 2d|pixel-quest|voxel-craft|citampi|8-bit|16-bit)/.test(hay)) return 'Game 2D';
-  if (/(khitan|sunat|aqiqah|akikah)/.test(hay)) return 'Khitanan';
-  if (/(birthday|ulang tahun|sweet seventeen)/.test(hay)) return 'Ulang Tahun';
-  if (/(islami|syar|maroko|arabesque|madinah|andalusia|ramadhan|hijau zamrud)/.test(hay)) return 'Islami';
-  if (/(floral|botanical|garden|sakura|melati|peony|lotus|rose|bunga|meadow)/.test(hay)) return 'Floral';
-  if (/(luxury|royal|gold|velvet|diamond|champagne|marble|art deco|noir|gatsby)/.test(hay)) return 'Luxury';
-  if (/(adat|jawa|bali|minang|sunda|bugis|palembang|toraja|batak|aceh|jogja|solo|imlek|dragon|phoenix|jade|ming|banjar|sasak|cirebon|melayu|betawi|sumba|papua|dayak|minahasa|maluku|lampung|keraton|songket|batik|wayang)/.test(hay)) {
-    return 'Tradisional';
+  if (/(islami|religion|syar|maroko|arabesque|madinah|andalusia|ramadhan|masjid|mosque|kristen|natal|hindu|buddha)/.test(hay)) return 'Religion';
+  if (/(luxury|royal|velvet|diamond|champagne|marble|art deco|noir|gatsby)/.test(hay)) return 'Luxury';
+  if (/(adat|tradisional|jawa|bali|minang|sunda|bugis|palembang|toraja|batak|aceh|jogja|solo|imlek|dragon|phoenix|jade|ming|banjar|sasak|cirebon|melayu|betawi|sumba|papua|dayak|minahasa|maluku|lampung|keraton|songket|batik|wayang)/.test(hay)) {
+    return 'Adat';
   }
-  return 'Modern';
+  return 'Classic';
 }
 
 function extractHtmlMeta(html, slug) {
@@ -113,6 +118,11 @@ function readTemplateManifest(templateDir, slug) {
     .replace(/^-+|-+$/g, '')
     .slice(0, 72) || slug.toUpperCase();
 
+  const rawEventType = String(manifest.event_type || manifest.eventType || '').trim().toLowerCase();
+  const eventType = ALLOWED_EVENT_TYPES.has(rawEventType)
+    ? rawEventType
+    : inferEventType(`${slug} ${name} ${manifest.category || ''} ${htmlMeta.description}`);
+
   const rawCategory = String(manifest.category || '').trim();
   const category = ALLOWED_CATEGORIES.has(rawCategory)
     ? rawCategory
@@ -140,6 +150,7 @@ function readTemplateManifest(templateDir, slug) {
     templateKey: rawKey,
     name,
     slug,
+    eventType,
     category,
     description,
     primaryColor,
@@ -533,14 +544,14 @@ export async function syncTemplatesFromDisk(templatesDir, { force = false, minIn
 
           const inserted = await pool.query(`
             INSERT INTO invitation_templates (
-              template_key, name, slug, category, description,
+              template_key, name, slug, event_type, category, description,
               primary_color, accent_color, font_pair, base_price, status, is_featured
             )
-            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+            VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
             ON CONFLICT (slug) DO NOTHING
-            RETURNING id, slug, name, category
+            RETURNING id, slug, name, event_type, category
           `, [
-            finalKey, meta.name, slug, meta.category, meta.description,
+            finalKey, meta.name, slug, meta.eventType, meta.category, meta.description,
             meta.primaryColor, meta.accentColor, meta.fontPair, meta.basePrice, meta.status, meta.isFeatured
           ]);
 

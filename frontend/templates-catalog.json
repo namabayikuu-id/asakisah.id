@@ -1,42 +1,30 @@
 {
-  "generated_at": "2026-12-30T02:14:04.242Z",
+  "generated_at": "2026-12-30T13:07:13.358193Z",
   "total": 222,
   "categories": [
     {
-      "category": "Tradisional",
+      "category": "Adat",
       "count": 93
     },
     {
+      "category": "Classic",
+      "count": 60
+    },
+    {
       "category": "Luxury",
-      "count": 32
-    },
-    {
-      "category": "Floral",
-      "count": 31
-    },
-    {
-      "category": "Modern",
-      "count": 24
-    },
-    {
-      "category": "Islami",
-      "count": 22
-    },
-    {
-      "category": "Khitanan",
-      "count": 8
+      "count": 30
     },
     {
       "category": "Game 2D",
       "count": 5
     },
     {
-      "category": "Ulang Tahun",
-      "count": 4
-    },
-    {
       "category": "Game 3D",
       "count": 3
+    },
+    {
+      "category": "Religion",
+      "count": 31
     }
   ],
   "templates": [
@@ -44,7 +32,7 @@
       "template_key": "ACEH-DARO-BARO",
       "slug": "aceh-daro-baro",
       "name": "Aceh Daro Baro Gold",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Intat Linto & Daro Baro adat Aceh bernuansa hijau zamrud gelap (#1f2b22) dan sulaman kasab emas (#e4bf62) dengan ornamen Pinto Aceh dan mahkota Patam Dhoe.",
       "primary_color": "#1f2b22",
       "accent_color": "#e4bf62",
@@ -54,13 +42,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/aceh-daro-baro/assets/showcase-thumb.jpg?v=1798564478395",
-      "updated_at": "2026-12-26T01:19:45.015Z"
+      "updated_at": "2026-12-26T01:19:45.015Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ACEH-PINTU",
       "slug": "aceh-pintu",
       "name": "Aceh Pintu Khop",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Aceh bernuansa merah rubi gelap dan sulaman Kasab emas dengan gerbang motif Pintu Khop Aceh, busana Daro Baro & Linto Baro, musik alunan Hijaz damai, RSVP buku tamu, serta tanda kasih digital.",
       "primary_color": "#4f1111",
       "accent_color": "#e8c474",
@@ -70,13 +59,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/aceh-pintu/assets/showcase-thumb.jpg?v=1798564478395",
-      "updated_at": "2026-12-26T01:19:45.031Z"
+      "updated_at": "2026-12-26T01:19:45.031Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ADAT-JAWA",
       "slug": "adat-jawa",
       "name": "Undangan Pernikahan Adat Jawa",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Template undangan digital Undangan Pernikahan Adat Jawa siap diedit penuh di Design Studio.",
       "primary_color": "#14110f",
       "accent_color": "#c59b48",
@@ -86,13 +76,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/adat-jawa/assets/showcase-thumb.jpg?v=1798564478399",
-      "updated_at": "2026-12-26T01:19:45.051Z"
+      "updated_at": "2026-12-26T01:19:45.051Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ADAT-SUNDA",
       "slug": "adat-sunda",
       "name": "Wedding - Adat Sunda",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "adat sunda kuning minimalist - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -102,13 +93,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/adat-sunda/assets/showcase-thumb.jpg?v=1798596772024",
-      "updated_at": "2026-12-30T02:08:50.017Z"
+      "updated_at": "2026-12-30T02:08:50.017Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "AQIQAH-BABY-PEACH",
       "slug": "aqiqah-baby-peach",
       "name": "Aqiqah Baby Girl Peach",
-      "category": "Khitanan",
+      "category": "Classic",
       "description": "Undangan Tasyakuran Aqiqah bayi perempuan bernuansa peach lembut (#fad7c8) dan rosewood (#7a4548) dengan ornamen bunga pastel, bulan sabit emas, kelopak lembut melayang, serta tipografi Playfair Display + Plus Jakarta Sans.",
       "primary_color": "#7a4548",
       "accent_color": "#fad7c8",
@@ -118,13 +110,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/aqiqah-baby-peach/assets/showcase-thumb.jpg?v=1798564478399",
-      "updated_at": "2026-12-26T01:19:45.183Z"
+      "updated_at": "2026-12-26T01:19:45.183Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "AQIQAH-BABY-SKY",
       "slug": "aqiqah-baby-sky",
       "name": "Aqiqah Baby Boy Sky",
-      "category": "Khitanan",
+      "category": "Classic",
       "description": "Undangan Tasyakuran Aqiqah bayi laki-laki bernuansa biru pastel lembut (#cde4f7) dan biru slate (#2b4d6e) dengan awan melayang, bulan sabit emas, ornamen bintang gantung islami, serta tipografi Playfair Display + Plus Jakarta Sans.",
       "primary_color": "#2b4d6e",
       "accent_color": "#cde4f7",
@@ -134,13 +127,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/aqiqah-baby-sky/assets/showcase-thumb.jpg?v=1798564478399",
-      "updated_at": "2026-12-26T01:19:45.203Z"
+      "updated_at": "2026-12-26T01:19:45.203Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "AQIQAH-ISLAMI-MINIMALIS",
       "slug": "aqiqah-islami-minimalis",
       "name": "Aqiqah Islami Minimalis",
-      "category": "Khitanan",
+      "category": "Religion",
       "description": "Undangan Tasyakuran Aqiqah Islami minimalis bernuansa hijau zaitun sage (#384a3d) dan krem emas lembut (#e5d3ad) dengan lengkungan kubah bersih, daun zaitun, tipografi Amiri + Cormorant Garamond, serta musik oud syahdu.",
       "primary_color": "#384a3d",
       "accent_color": "#e5d3ad",
@@ -150,13 +144,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/aqiqah-islami-minimalis/assets/showcase-thumb.jpg?v=1798564478399",
-      "updated_at": "2026-12-26T01:19:45.215Z"
+      "updated_at": "2026-12-26T01:19:45.215Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "BABEL-CUAL",
       "slug": "babel-cual",
       "name": "Bangka Belitung Cual",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Bangka Belitung bernuansa ruby marun (#5c1220) dan emas sampanye (#edd07b) dengan motif Kain Tenun Cual Bangka, mahkota Paksian, tipografi Playfair Display dan Plus Jakarta Sans, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#5c1220",
       "accent_color": "#edd07b",
@@ -166,13 +161,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/babel-cual/assets/showcase-thumb.jpg?v=1798564478399",
-      "updated_at": "2026-12-26T01:19:45.231Z"
+      "updated_at": "2026-12-26T01:19:45.231Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BALI-AGUNG",
       "slug": "bali-agung",
       "name": "Bali Agung Heritage",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Bali bernuansa merah marun agung dan emas Patra Bali dengan gerbang Candi Bentar berbelah, ukiran Bali klasik, animasi bunga Kamboja jatuh, dan angpao digital.",
       "primary_color": "#4d1912",
       "accent_color": "#e8b94c",
@@ -182,13 +178,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bali-agung/assets/showcase-thumb.jpg?v=1798564478399",
-      "updated_at": "2026-12-26T01:19:45.243Z"
+      "updated_at": "2026-12-26T01:19:45.243Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BALI-PAYAS-AGUNG",
       "slug": "bali-payas-agung",
       "name": "Bali Payas Agung",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pawiwahan adat Bali Payas Agung bernuansa merah prada tua (#5e1414) dan emas ukiran Barong (#f0c65d) dengan siluet Gelungan, kain prada, dan bunga kamboja.",
       "primary_color": "#5e1414",
       "accent_color": "#f0c65d",
@@ -198,13 +195,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bali-payas-agung/assets/showcase-thumb.jpg?v=1798564478403",
-      "updated_at": "2026-12-26T01:19:45.259Z"
+      "updated_at": "2026-12-26T01:19:45.259Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BALI-SINGARAJA",
       "slug": "bali-singaraja",
       "name": "Bali Singaraja Royal",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pawiwahan bangsawan Bali Utara bernuansa maroon songket Buleleng (#3b1826) dan emas jepun (#ecc462) dengan ornamen ukiran karang, lentera Singaraja berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#3b1826",
       "accent_color": "#ecc462",
@@ -214,13 +212,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bali-singaraja/assets/showcase-thumb.jpg?v=1798564478403",
-      "updated_at": "2026-12-26T01:19:45.275Z"
+      "updated_at": "2026-12-26T01:19:45.275Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BANJAR-BAAMAR-GALUNG",
       "slug": "banjar-baamar-galung",
       "name": "Banjar Baamar Galung",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Banjar Baamar Galung Pancar Matahari bernuansa cokelat soga keraton (#4a2b0d) dan kuning emas Sasirangan (#f2cd5c).",
       "primary_color": "#4a2b0d",
       "accent_color": "#f2cd5c",
@@ -230,13 +229,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banjar-baamar-galung/assets/showcase-thumb.jpg?v=1798596590247",
-      "updated_at": "2026-12-30T02:08:49.996Z"
+      "updated_at": "2026-12-30T02:08:49.996Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BANJAR-INTAN",
       "slug": "banjar-intan",
       "name": "Banjar Intan Kuning",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Banjar Kalimantan Selatan bernuansa cokelat kayu ulin (#2d2013) dan emas Intan kuning (#f0c44d) dengan siluet Rumah Bubungan Tinggi, motif Baamar Galung Pancar Matahari, kain Sasirangan, RSVP buku tamu, dan tanda kasih digital.",
       "primary_color": "#2d2013",
       "accent_color": "#f0c44d",
@@ -246,13 +246,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banjar-intan/assets/showcase-thumb.jpg?v=1798564478403",
-      "updated_at": "2026-12-26T01:19:45.307Z"
+      "updated_at": "2026-12-26T01:19:45.307Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BANTEN-SULTAN",
       "slug": "banten-sultan",
       "name": "Banten Kesultanan Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Kesultanan Banten bernuansa hijau zamrud (#1e3326) dan emas (#e3be62) dengan inspirasi Menara Masjid Agung Banten, tenun batik Baduy, arsitektur Surosowan, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#1e3326",
       "accent_color": "#e3be62",
@@ -262,13 +263,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banten-sultan/assets/showcase-thumb.jpg?v=1798564478403",
-      "updated_at": "2026-12-26T01:19:45.323Z"
+      "updated_at": "2026-12-26T01:19:45.323Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BANYUWANGI-OSING",
       "slug": "banyuwangi-osing",
       "name": "Banyuwangi Gandrung Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Osing Banyuwangi bernuansa merah burgundy (#3b1616) dan emas (#efc254) dengan inspirasi mahkota Omprog Gandrung emas dan batik Gajah Oling, tipografi Cinzel dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#3b1616",
       "accent_color": "#efc254",
@@ -278,13 +280,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/banyuwangi-osing/assets/showcase-thumb.jpg?v=1798564478403",
-      "updated_at": "2026-12-26T01:19:45.339Z"
+      "updated_at": "2026-12-26T01:19:45.339Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BATAK-KARO",
       "slug": "batak-karo",
       "name": "Batak Karo Uis Gara",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Batak Karo bernuansa merah Uis Gara (#6e0f12) dan emas antik (#e8c268) dengan motif Rumah Siwaluh Jabu, mahkota Sertali Karo, tipografi Cinzel dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#6e0f12",
       "accent_color": "#e8c268",
@@ -294,13 +297,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-karo/assets/showcase-thumb.jpg?v=1798564478403",
-      "updated_at": "2026-12-26T01:19:45.355Z"
+      "updated_at": "2026-12-26T01:19:45.355Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BATAK-MERAH",
       "slug": "batak-merah",
       "name": "Wedding - Batak Merah",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Tema adat batak warna merah maroon - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya.",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -310,13 +314,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-merah/assets/showcase-thumb.jpg?v=1798596771367",
-      "updated_at": "2026-12-30T02:08:50.018Z"
+      "updated_at": "2026-12-30T02:08:50.018Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BATAK-SIMALUNGUN",
       "slug": "batak-simalungun",
       "name": "Batak Simalungun Hiou",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Batak Simalungun bernuansa tenun Hiou merah marun gelap (#541315) dan emas tenun (#e8bd5c) dengan ornamen Gotong & Bulang, ukiran Pinar, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#541315",
       "accent_color": "#e8bd5c",
@@ -326,13 +331,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-simalungun/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.439Z"
+      "updated_at": "2026-12-26T01:19:45.439Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BATAK-TOBA-SORTALI",
       "slug": "batak-toba-sortali",
       "name": "Batak Toba Sortali",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Pesta Unjuk adat Batak Toba bernuansa merah ulos (#4a0f14), hitam arang, gading, dan emas Sortali (#e3b85b) dengan ukiran Gorga Batak khas Danau Toba.",
       "primary_color": "#4a0f14",
       "accent_color": "#e3b85b",
@@ -342,13 +348,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-toba-sortali/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.451Z"
+      "updated_at": "2026-12-26T01:19:45.451Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BATAK-ULOS",
       "slug": "batak-ulos",
       "name": "Batak Ulos Ragidup",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Batak Toba bernuansa merah marun Ulos Ragidup dan emas Gorga dengan siluet Rumah Bolon, mahkota Sortali, motif tenun geometris, fitur RSVP buku tamu, musik seruling Nusantara, dan tanda kasih digital.",
       "primary_color": "#5c080c",
       "accent_color": "#dca955",
@@ -358,13 +365,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/batak-ulos/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.467Z"
+      "updated_at": "2026-12-26T01:19:45.467Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BENGKULU-BESUREK",
       "slug": "bengkulu-besurek",
       "name": "Bengkulu Kain Besurek",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Bengkulu bernuansa burgundy anggur (#47161e) dan emas (#e6be6c) dengan motif Kain Besurek, bunga Rafflesia emas, tipografi Cormorant Garamond, Amiri, dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#47161e",
       "accent_color": "#e6be6c",
@@ -374,13 +382,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bengkulu-besurek/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.483Z"
+      "updated_at": "2026-12-26T01:19:45.483Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BETAWI-CARE-HAJI",
       "slug": "betawi-care-haji",
       "name": "Betawi Dandanan Care Haji",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Palang Pintu & Dandanan Care Haji adat Betawi bernuansa merah marun burgundy (#6b1222) dan emas kembang kelapa (#f1c966) dengan ornamen gigi balang dan mutiara Siangko.",
       "primary_color": "#6b1222",
       "accent_color": "#f1c966",
@@ -390,13 +399,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/betawi-care-haji/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.499Z"
+      "updated_at": "2026-12-26T01:19:45.499Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BETAWI-MINANG",
       "slug": "betawi-minang",
       "name": "Wedding - Betawi Minang",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "adat betawi dan minang merah maroon dan cream tanpa foto - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -406,13 +416,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/betawi-minang/assets/showcase-thumb.jpg?v=1798596838087",
-      "updated_at": "2026-12-26T01:19:45.591Z"
+      "updated_at": "2026-12-26T01:19:45.591Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BETAWI-ONDEL",
       "slug": "betawi-ondel",
       "name": "Betawi Gigi Balang",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Betawi bernuansa merah marun keraton (#631c14) dan emas Gigi Balang (#f0c154) lengkap dengan motif kembang kelapa, palang pintu, tipografi Playfair Display, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#631c14",
       "accent_color": "#f0c154",
@@ -422,13 +433,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/betawi-ondel/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.607Z"
+      "updated_at": "2026-12-26T01:19:45.607Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BIRTHDAY-KIDS-SAFARI",
       "slug": "birthday-kids-safari",
       "name": "Birthday Kids Safari Joy",
-      "category": "Ulang Tahun",
+      "category": "Classic",
       "description": "Undangan ulang tahun anak ceria bertema taman safari tropis dengan hijau hutan (#2d5233), kuning hangat (#f2c94c), daun monstera, animasi konfeti lembut, serta tipografi Fredoka + Plus Jakarta Sans.",
       "primary_color": "#2d5233",
       "accent_color": "#f2c94c",
@@ -438,13 +450,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/birthday-kids-safari/assets/showcase-thumb.jpg?v=1798564478407",
-      "updated_at": "2026-12-26T01:19:45.619Z"
+      "updated_at": "2026-12-26T01:19:45.619Z",
+      "event_type": "ulang_tahun"
     },
     {
       "template_key": "BIRTHDAY-MILESTONE-GOLD",
       "slug": "birthday-milestone-gold",
       "name": "Birthday Milestone Gold",
-      "category": "Ulang Tahun",
+      "category": "Luxury",
       "description": "Undangan pesta ulang tahun dewasa dan gala milestone bernuansa hitam obsidian (#1a1b24) dan emas champagne (#ecc862) dengan efek bokeh lembut, bingkai art-deco ganda, serta tipografi Cinzel + Plus Jakarta Sans.",
       "primary_color": "#1a1b24",
       "accent_color": "#ecc862",
@@ -454,13 +467,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/birthday-milestone-gold/assets/showcase-thumb.jpg?v=1798564478411",
-      "updated_at": "2026-12-26T01:19:45.631Z"
+      "updated_at": "2026-12-26T01:19:45.631Z",
+      "event_type": "ulang_tahun"
     },
     {
       "template_key": "BOTANICAL-EUCALYPTUS",
       "slug": "botanical-eucalyptus",
       "name": "Botanical Eucalyptus Mist",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Botanical Eucalyptus Mist bernuansa hijau hutan taman kaca (#2f4538) dan bingkai emas tipis (#d6c7a1) dengan aksen daun eucalyptus cat air lembut.",
       "primary_color": "#2f4538",
       "accent_color": "#d6c7a1",
@@ -470,13 +484,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/botanical-eucalyptus/assets/showcase-thumb.jpg?v=1798564478411",
-      "updated_at": "2026-12-26T01:19:45.647Z"
+      "updated_at": "2026-12-26T01:19:45.647Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BUGIS-BAJU-BODO",
       "slug": "bugis-baju-bodo",
       "name": "Bugis Baju Bodo Emerald",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Walimatul Ursy adat Bugis Sengkang bernuansa hijau zamrud Baju Bodo (#0d4034) dan emas Saloko (#ecc566) dengan aksen sutera Sengkang dan layar Pinisi.",
       "primary_color": "#0d4034",
       "accent_color": "#ecc566",
@@ -486,13 +501,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bugis-baju-bodo/assets/showcase-thumb.jpg?v=1798564478411",
-      "updated_at": "2026-12-26T01:19:45.659Z"
+      "updated_at": "2026-12-26T01:19:45.659Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BUGIS-GOLD",
       "slug": "bugis-gold",
       "name": "Bugis Bone Royal Gold",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Bugis Kerajaan Bone bernuansa cokelat marun (#471d0f) dan emas sutera (#f0c95e) dengan ornamen mahkota saloko, tenun lipa’ sabbe, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#471d0f",
       "accent_color": "#f0c95e",
@@ -502,13 +518,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bugis-gold/assets/showcase-thumb.jpg?v=1798564478411",
-      "updated_at": "2026-12-26T01:19:45.671Z"
+      "updated_at": "2026-12-26T01:19:45.671Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "BUGIS-MAKASSAR",
       "slug": "bugis-makassar",
       "name": "Bugis Makassar Silk",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Bugis Makassar bernuansa merah marun sutra Sengkang dan emas Kerajaan Gowa dengan siluet perahu Pinisi layar emas, motif tenun Lontara, animasi kelopak melati & benang sutra, dan angpao digital.",
       "primary_color": "#691022",
       "accent_color": "#e8c05f",
@@ -518,13 +535,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/bugis-makassar/assets/showcase-thumb.jpg?v=1798564478411",
-      "updated_at": "2026-12-26T01:19:45.683Z"
+      "updated_at": "2026-12-26T01:19:45.683Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "CHINESE-JAVA",
       "slug": "chinese-java",
       "name": "Wedding - Chinese Java",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "tema undangan pernikahan adat cina kombinasi jawa",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -534,13 +552,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/chinese-java/assets/showcase-thumb.jpg?v=1798596837155",
-      "updated_at": "2026-12-26T01:19:45.759Z"
+      "updated_at": "2026-12-26T01:19:45.759Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "CIREBON-KASEPUHAN",
       "slug": "cirebon-kasepuhan",
       "name": "Cirebon Keraton Kasepuhan",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Cirebon Keraton Kasepuhan bernuansa biru tua Mega Mendung (#1c3654) dan emas keraton (#e4c26b) dengan aksen gerbang bata klasik.",
       "primary_color": "#1c3654",
       "accent_color": "#e4c26b",
@@ -550,13 +569,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/cirebon-kasepuhan/assets/showcase-thumb.jpg?v=1798596588451",
-      "updated_at": "2026-12-30T02:08:49.997Z"
+      "updated_at": "2026-12-30T02:08:49.997Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "CIREBON-MEGA",
       "slug": "cirebon-mega",
       "name": "Cirebon Mega Mendung",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Keraton Kasepuhan Cirebon bernuansa biru royal (#1b3556) dan emas antik batik Mega Mendung dengan tipografi Playfair Display, gapura keraton klasik, musik gamelan, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#1b3556",
       "accent_color": "#d8b560",
@@ -566,13 +586,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/cirebon-mega/assets/showcase-thumb.jpg?v=1798564478411",
-      "updated_at": "2026-12-26T01:19:45.791Z"
+      "updated_at": "2026-12-26T01:19:45.791Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "CRIMSON-IMLEK",
       "slug": "crimson-imlek",
       "name": "Crimson Imlek",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Template undangan digital Crimson Imlek siap diedit penuh di Design Studio.",
       "primary_color": "#7d0a0a",
       "accent_color": "#d4a24c",
@@ -582,13 +603,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/crimson-imlek/assets/showcase-thumb.jpg?v=1798564478415",
-      "updated_at": "2026-12-26T01:19:45.803Z"
+      "updated_at": "2026-12-26T01:19:45.803Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "DAYAK-IBAN",
       "slug": "dayak-iban",
       "name": "Dayak Iban Tenun Pua",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Dayak Iban bernuansa merah marun Tenun Pua Kumbu (#471612) dan emas manik enggang (#e5b653) dengan bingkai geometris Kalimantan, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#471612",
       "accent_color": "#e5b653",
@@ -598,13 +620,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/dayak-iban/assets/showcase-thumb.jpg?v=1798564478415",
-      "updated_at": "2026-12-26T01:19:45.819Z"
+      "updated_at": "2026-12-26T01:19:45.819Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "DAYAK-KALBAR",
       "slug": "dayak-kalbar",
       "name": "Wedding - Dayak Kalbar",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "adat dayak kalbar warna merah maroon dan kombinasi cream tanpa foto - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -614,13 +637,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/dayak-kalbar/assets/showcase-thumb.jpg?v=1798596837423",
-      "updated_at": "2026-12-26T01:19:45.887Z"
+      "updated_at": "2026-12-26T01:19:45.887Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "DAYAK-KENYAH",
       "slug": "dayak-kenyah",
       "name": "Dayak Kenyah Borneo",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Dayak Kenyah Kalimantan bernuansa cokelat ulin gelap (#3b120e) dan emas hangat (#eab84c) dengan ukiran tameng kelawit, bulu Burung Enggang, manik-manik Dayak Kenyah, tipografi Cinzel dan Plus Jakarta Sans.",
       "primary_color": "#3b120e",
       "accent_color": "#eab84c",
@@ -630,13 +654,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/dayak-kenyah/assets/showcase-thumb.jpg?v=1798564478415",
-      "updated_at": "2026-12-26T01:19:45.899Z"
+      "updated_at": "2026-12-26T01:19:45.899Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "DAYAK-NGAJU-HERITAGE",
       "slug": "dayak-ngaju-heritage",
       "name": "Dayak Ngaju Heritage",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Dayak Ngaju bernuansa merah kayu ulin (#3b1512) dan emas manik (#e8be5a) dengan filosofi Batang Garing dan tameng Talawang.",
       "primary_color": "#3b1512",
       "accent_color": "#e8be5a",
@@ -646,13 +671,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/dayak-ngaju-heritage/assets/showcase-thumb.jpg?v=1798596588235",
-      "updated_at": "2026-12-30T02:08:49.998Z"
+      "updated_at": "2026-12-30T02:08:49.998Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "EVENT-AQIQAH",
       "slug": "event-aqiqah",
       "name": "Aqiqah Baby Cloud Pastel",
-      "category": "Khitanan",
+      "category": "Classic",
       "description": "Undangan Tasyakuran Aqiqah lembut bernuansa putih awan (#f2f7fb) dan biru langit pastel (#4b7ea8) dengan awan melayang, bintang kecil, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#f2f7fb",
       "accent_color": "#4b7ea8",
@@ -662,13 +688,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/event-aqiqah/assets/showcase-thumb.jpg?v=1798564478415",
-      "updated_at": "2026-12-26T01:19:45.923Z"
+      "updated_at": "2026-12-26T01:19:45.923Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "EVENT-BIRTHDAY",
       "slug": "event-birthday",
       "name": "Sweet Celebration Gala",
-      "category": "Ulang Tahun",
+      "category": "Luxury",
       "description": "Undangan ulang tahun & gala dinner mewah bernuansa midnight indigo (#1e1833) dan kilau emas (#f5c663) dengan ornamen art-deco berkilau, galeri, peta, amplop digital, dan RSVP.",
       "primary_color": "#1e1833",
       "accent_color": "#f5c663",
@@ -678,13 +705,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/event-birthday/assets/showcase-thumb.jpg?v=1798564478415",
-      "updated_at": "2026-12-26T01:19:45.935Z"
+      "updated_at": "2026-12-26T01:19:45.935Z",
+      "event_type": "ulang_tahun"
     },
     {
       "template_key": "EVENT-KHITANAN",
       "slug": "event-khitanan",
       "name": "Khitanan Ceria Nusantara",
-      "category": "Khitanan",
+      "category": "Classic",
       "description": "Undangan Walimatul Khitan bernuansa biru safir (#133a5c) dan emas hangat (#f4c84c) lengkap dengan ornamen lentera, bintang, hitung mundur, peta lokasi, amplop digital, dan RSVP.",
       "primary_color": "#133a5c",
       "accent_color": "#f4c84c",
@@ -694,13 +722,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/event-khitanan/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:45.947Z"
+      "updated_at": "2026-12-26T01:19:45.947Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "FLORAL-BLUEBELL-SPRING",
       "slug": "floral-bluebell-spring",
       "name": "Floral Bluebell Spring",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Bluebell Spring bernuansa biru slate sejuk (#243c5a) dan biru pastel bluebell (#c9dcf2) dengan rangkaian delphinium musim semi yang lembut dan tenang.",
       "primary_color": "#243c5a",
       "accent_color": "#c9dcf2",
@@ -710,13 +739,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-bluebell-spring/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:45.959Z"
+      "updated_at": "2026-12-26T01:19:45.959Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-CAMELLIA-BLUSH",
       "slug": "floral-camellia-blush",
       "name": "Floral Camellia Blush",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Camellia Blush bernuansa rosewood plum (#6e3b46) dan blush kamelia lembut (#f7d6d9) dengan bingkai oval klasik serta tekstur kertas linen halus.",
       "primary_color": "#6e3b46",
       "accent_color": "#f7d6d9",
@@ -726,13 +756,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-camellia-blush/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:45.971Z"
+      "updated_at": "2026-12-26T01:19:45.971Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-CHERRY-BLOSSOM",
       "slug": "floral-cherry-blossom",
       "name": "Floral Cherry Blossom Mist",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Cherry Blossom Mist bernuansa plum sakura (#633544) dan kabut merah muda sakura (#f8d7e0) dengan ranting bunga sakura yang melayang halus.",
       "primary_color": "#633544",
       "accent_color": "#f8d7e0",
@@ -742,13 +773,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-cherry-blossom/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:45.983Z"
+      "updated_at": "2026-12-26T01:19:45.983Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-DAHLIA-BURGUNDY",
       "slug": "floral-dahlia-burgundy",
       "name": "Floral Dahlia Burgundy",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Dahlia Burgundy bernuansa merah anggur pekat (#541624) dan emas antik (#e8c18b) dengan keanggunan bunga dahlia musim gugur dan nuansa mewah candlelit.",
       "primary_color": "#541624",
       "accent_color": "#e8c18b",
@@ -758,13 +790,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-dahlia-burgundy/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:45.995Z"
+      "updated_at": "2026-12-26T01:19:45.995Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-DRIED-PAMPAS",
       "slug": "floral-dried-pampas",
       "name": "Floral Dried Pampas Boho",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Dried Pampas Boho bernuansa cokelat bumi hangat (#664f3b) dan krem pasir (#e6d3b8) dengan estetika rumput pampas kering serta lengkungan rotan bohemian.",
       "primary_color": "#664f3b",
       "accent_color": "#e6d3b8",
@@ -774,13 +807,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-dried-pampas/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:46.007Z"
+      "updated_at": "2026-12-26T01:19:46.007Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-FERN-TERRARIUM",
       "slug": "floral-fern-terrarium",
       "name": "Floral Fern Greenhouse",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Fern Greenhouse bertema rumah kaca botani penuh pakis hijau tropis (#1d382a) dan cahaya sage lembut (#c9d9be) yang sejuk dan asri.",
       "primary_color": "#1d382a",
       "accent_color": "#c9d9be",
@@ -790,13 +824,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-fern-terrarium/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:46.019Z"
+      "updated_at": "2026-12-26T01:19:46.019Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-HYDRANGEA",
       "slug": "floral-hydrangea",
       "name": "Blue Hydrangea Sky",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral bernuansa hortensia biru langit lembut (#eef4fa) dan biru slate (#3b6291) dengan kelopak awan melayang, bingkai arch romantis, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#eef4fa",
       "accent_color": "#3b6291",
@@ -806,13 +841,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-hydrangea/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:46.031Z"
+      "updated_at": "2026-12-26T01:19:46.031Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-IRIS-ROYAL",
       "slug": "floral-iris-royal",
       "name": "Floral Iris Royal Violet",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Iris Royal Violet dengan palet ungu iris ningrat (#382452), lavender lembut (#dec7eb), kelopak beludru elegan, dan bingkai perak keemasan.",
       "primary_color": "#382452",
       "accent_color": "#dec7eb",
@@ -822,13 +858,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-iris-royal/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:46.043Z"
+      "updated_at": "2026-12-26T01:19:46.043Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-JASMINE-KRATON",
       "slug": "floral-jasmine-kraton",
       "name": "Floral Jasmine White",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Jasmine White bernuansa hijau daun sirih (#293d30) dan emas sampanye lembut (#e6d39c) dengan motif ronce melati putih segar yang sakral dan romantis.",
       "primary_color": "#293d30",
       "accent_color": "#e6d39c",
@@ -838,13 +875,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-jasmine-kraton/assets/showcase-thumb.jpg?v=1798564478419",
-      "updated_at": "2026-12-26T01:19:46.059Z"
+      "updated_at": "2026-12-26T01:19:46.059Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-LAVENDER",
       "slug": "floral-lavender",
       "name": "Provence Lavender Field",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan romantis bergaya kebun Provence bernuansa lavender lembut (#f5f1fa) dan ungu royal (#664c8c) dengan tangkai lavender cat air, aksen kupu-kupu, kelopak melayang, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#f5f1fa",
       "accent_color": "#664c8c",
@@ -854,13 +892,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-lavender/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.075Z"
+      "updated_at": "2026-12-26T01:19:46.075Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-LILY-VALLEY",
       "slug": "floral-lily-valley",
       "name": "Floral Lily of the Valley",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Lily of the Valley bernuansa hijau zamrud lembut (#2d4739) dan putih kabut botani (#edf2ea) dengan ilustrasi bunga lily lembah menjuntai yang anggun.",
       "primary_color": "#2d4739",
       "accent_color": "#edf2ea",
@@ -870,13 +909,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-lily-valley/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.083Z"
+      "updated_at": "2026-12-26T01:19:46.083Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-LOTUS-POND",
       "slug": "floral-lotus-pond",
       "name": "Floral Lotus Serenity",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Lotus Serenity bernuansa teal tenang kolam pagi (#1f4247) dan merah muda teratai (#f0c4cc) dengan nuansa damai, embun pagi, dan elegan.",
       "primary_color": "#1f4247",
       "accent_color": "#f0c4cc",
@@ -886,13 +926,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-lotus-pond/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.099Z"
+      "updated_at": "2026-12-26T01:19:46.099Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-MAGNOLIA",
       "slug": "floral-magnolia",
       "name": "Magnolia Cream Dusk",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral senja bernuansa plum espresso gelap hangat (#2e242a) dan krem magnolia (#f0c9c0) dengan ornamen ranting bunga senja, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#2e242a",
       "accent_color": "#f0c9c0",
@@ -902,13 +943,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-magnolia/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.111Z"
+      "updated_at": "2026-12-26T01:19:46.111Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-OLIVE-BRANCH",
       "slug": "floral-olive-branch",
       "name": "Floral Olive Branch Linen",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Olive Branch Linen bernuansa hijau zaitun Mediterania (#3d4a35) dan kertas kapas krem linen (#dfd2b5) dengan ilustrasi ranting zaitun yang tenang dan timeless.",
       "primary_color": "#3d4a35",
       "accent_color": "#dfd2b5",
@@ -918,13 +960,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-olive-branch/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.123Z"
+      "updated_at": "2026-12-26T01:19:46.123Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-ORCHID",
       "slug": "floral-orchid",
       "name": "White Orchid Elegance",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral anggrek bulan putih bernuansa porselen lembut (#f8f9f7), hijau moss (#5b6e58), bingkai emas tipis, animasi embun halus, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#f8f9f7",
       "accent_color": "#5b6e58",
@@ -934,13 +977,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-orchid/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.135Z"
+      "updated_at": "2026-12-26T01:19:46.135Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-PEONY",
       "slug": "floral-peony",
       "name": "Blush Peony Romance",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan romantis bertema bunga peony cat air bernuansa putih merona dan mawar dusty rose (#b04862) dengan tipografi Great Vibes elegan, kelopak merah muda jatuh lembut, RSVP buku tamu, piano romantis, dan tanda kasih digital.",
       "primary_color": "#fdf4f5",
       "accent_color": "#b04862",
@@ -950,13 +994,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-peony/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.151Z"
+      "updated_at": "2026-12-26T01:19:46.151Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-POPPY-CRIMSON",
       "slug": "floral-poppy-crimson",
       "name": "Floral Poppy Editorial",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Poppy Editorial bergaya majalah seni modern dengan bunga poppy merah artistik (#6e1920) di atas latar krem blush hangat (#f0cfc2).",
       "primary_color": "#6e1920",
       "accent_color": "#f0cfc2",
@@ -966,13 +1011,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-poppy-crimson/assets/showcase-thumb.jpg?v=1798564478423",
-      "updated_at": "2026-12-26T01:19:46.163Z"
+      "updated_at": "2026-12-26T01:19:46.163Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-PROTEA-SUNSET",
       "slug": "floral-protea-sunset",
       "name": "Floral Protea Sunset",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Protea Sunset bernuansa terakota senja (#783c2f) dan persik hangat (#ebb992) dengan motif bunga protea tropis dan daun palem kering eksotis.",
       "primary_color": "#783c2f",
       "accent_color": "#ebb992",
@@ -982,13 +1028,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-protea-sunset/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.175Z"
+      "updated_at": "2026-12-26T01:19:46.175Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-ROSE-VELVET",
       "slug": "floral-rose-velvet",
       "name": "Velvet Rose Burgundy",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan romantis mewah bernuansa mawar beludru burgundy (#4a0f1c) dan blush rose (#ebc0c8) dengan kelopak jatuh, kilau emas tipis, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#4a0f1c",
       "accent_color": "#ebc0c8",
@@ -998,13 +1045,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-rose-velvet/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.191Z"
+      "updated_at": "2026-12-26T01:19:46.191Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-SAGE",
       "slug": "floral-sage",
       "name": "Eucalyptus Sage Garden",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan botani segar bernuansa hijau sage lembut (#eef3ec) dan hijau hutan eucalyptus (#3d5a45) dengan ornamen daun eucalyptus bergoyang, bingkai cat air, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#eef3ec",
       "accent_color": "#3d5a45",
@@ -1014,13 +1062,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-sage/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.203Z"
+      "updated_at": "2026-12-26T01:19:46.203Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-SUNFLOWER-MEADOW",
       "slug": "floral-sunflower-meadow",
       "name": "Floral Sunflower Meadow",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Sunflower Meadow bernuansa madu hangat (#594218) dan kuning matahari keemasan (#f2c94c) dengan suasana ladang outdoor yang ceria dan penuh cahaya sore.",
       "primary_color": "#594218",
       "accent_color": "#f2c94c",
@@ -1030,13 +1079,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-sunflower-meadow/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.215Z"
+      "updated_at": "2026-12-26T01:19:46.215Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-TERRACOTTA",
       "slug": "floral-terracotta",
       "name": "Terracotta Dried Bloom",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral bohemian bernuansa krem pasir hangat (#faf2eb) dan terracotta (#a85232) dengan aksen pampas kering bergoyang lembut, bingkai lengkung arch, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#faf2eb",
       "accent_color": "#a85232",
@@ -1046,13 +1096,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-terracotta/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.223Z"
+      "updated_at": "2026-12-26T01:19:46.223Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-TULIP-AMSTERDAM",
       "slug": "floral-tulip-amsterdam",
       "name": "Floral Tulip Garden",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Tulip Garden bernuansa berry burgundy (#5e2c3e) dan pastel blush tulip (#f0c4c8) dengan motif buket tulip musim semi romantis dan pita sutra.",
       "primary_color": "#5e2c3e",
       "accent_color": "#f0c4c8",
@@ -1062,13 +1113,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-tulip-amsterdam/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.239Z"
+      "updated_at": "2026-12-26T01:19:46.239Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-WHITE-GARDENIA",
       "slug": "floral-white-gardenia",
       "name": "Floral White Gardenia",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral White Gardenia bernuansa hijau daun gelap mewah (#22332a) dan gading emas halus (#e8e0cf) dengan bunga kaca piring putih bersih yang kontras dan anggun.",
       "primary_color": "#22332a",
       "accent_color": "#e8e0cf",
@@ -1078,13 +1130,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-white-gardenia/assets/showcase-thumb.jpg?v=1798564478427",
-      "updated_at": "2026-12-26T01:19:46.255Z"
+      "updated_at": "2026-12-26T01:19:46.255Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-WILDFLOWER-PASTEL",
       "slug": "floral-wildflower-pastel",
       "name": "Floral Wildflower Pastel",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Floral Wildflower Pastel bernuansa hijau padang rumput lembut (#475242) dan cat air pastel merah muda (#e8c5d0) dengan aksen bunga liar dan kupu-kupu halus.",
       "primary_color": "#475242",
       "accent_color": "#e8c5d0",
@@ -1094,13 +1147,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-wildflower-pastel/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.263Z"
+      "updated_at": "2026-12-26T01:19:46.263Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORAL-WISTERIA",
       "slug": "floral-wisteria",
       "name": "Wisteria Hanging Dream",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral romantis bernuansa lavender pucat (#f6f2fb) dan ungu wisteria (#6e4d94) dengan untaian wisteria bergoyang lembut, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#f6f2fb",
       "accent_color": "#6e4d94",
@@ -1110,13 +1164,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/floral-wisteria/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.279Z"
+      "updated_at": "2026-12-26T01:19:46.279Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "FLORES-MANGGARAI",
       "slug": "flores-manggarai",
       "name": "Flores Songke Manggarai",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Flores Manggarai bernuansa hitam obsidian (#1b1b24) dan emas Songke (#e6b94c) dengan motif jaring laba-laba Lodok, tipografi Cinzel dan Plus Jakarta Sans, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#1b1b24",
       "accent_color": "#e6b94c",
@@ -1126,7 +1181,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/flores-manggarai/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.295Z"
+      "updated_at": "2026-12-26T01:19:46.295Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "GAME-2D-CHINA-PIXEL",
@@ -1142,7 +1198,8 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-2d-china-pixel/assets/thumb.jpg?v=1798411742037",
-      "updated_at": "2026-12-27T22:49:02.037Z"
+      "updated_at": "2026-12-27T22:49:02.037Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "GAME-2D-JAPANESE-PIXEL",
@@ -1158,7 +1215,8 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-2d-japanese-pixel/assets/thumb.jpg?v=1798341024785",
-      "updated_at": "2026-12-27T22:49:02.037Z"
+      "updated_at": "2026-12-27T22:49:02.037Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "GAME-3D-KAMPUNG-BETAWI",
@@ -1174,7 +1232,8 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-3d-kampung-betawi/assets/thumb.jpg?v=1798541920009",
-      "updated_at": "2026-12-29T12:35:54.932Z"
+      "updated_at": "2026-12-29T12:35:54.932Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "GAME-3D-KERATON-JAWA",
@@ -1190,7 +1249,8 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-3d-keraton-jawa/assets/thumb.jpg?v=1798413466537",
-      "updated_at": "2026-12-29T12:35:54.932Z"
+      "updated_at": "2026-12-29T12:35:54.932Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "GAME-3D-PURI-BALI",
@@ -1206,13 +1266,14 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/game-3d-puri-bali/assets/thumb.jpg?v=1798566197987",
-      "updated_at": "2026-12-29T17:43:17.987Z"
+      "updated_at": "2026-12-29T17:43:17.987Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "GORONTALO-BILIU",
       "slug": "gorontalo-biliu",
       "name": "Gorontalo Biliu Royal",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Gorontalo bernuansa ungu royal (#4a153b) dan emas (#f0c965) dengan inspirasi busana Biliu & Makuta, sulaman Karawo, tipografi Cinzel dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#4a153b",
       "accent_color": "#f0c965",
@@ -1222,7 +1283,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/gorontalo-biliu/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.311Z"
+      "updated_at": "2026-12-26T01:19:46.311Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "IMPERIAL-DRAGON",
@@ -1238,13 +1300,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/imperial-dragon/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.324Z"
+      "updated_at": "2026-12-26T01:19:46.324Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-ALHAMBRA",
       "slug": "islami-alhambra",
       "name": "Alhambra Royal Maroon",
-      "category": "Luxury",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami mewah bernuansa maroon Alhambra (#571019) dan emas antik (#e8c26d) dengan animasi gerbang istana pembuka, mozaik geometris Moorish, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#571019",
       "accent_color": "#e8c26d",
@@ -1254,13 +1317,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-alhambra/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.348Z"
+      "updated_at": "2026-12-26T01:19:46.348Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-ALHAMBRA-BLUSH",
       "slug": "islami-alhambra-blush",
       "name": "Islami Alhambra Blush",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Alhambra Blush bernuansa dusty rose anggur (#693c45) dan sampanye emas (#edd0b4) dengan lengkung istana Alhambra nan romantis.",
       "primary_color": "#693c45",
       "accent_color": "#edd0b4",
@@ -1270,13 +1334,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-alhambra-blush/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.336Z"
+      "updated_at": "2026-12-26T01:19:46.336Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-ANDALUSIA",
       "slug": "islami-andalusia",
       "name": "Andalusia Islamic Arch",
-      "category": "Luxury",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami mewah bertema arsitektur Alhambra Andalusia bernuansa hijau zamrud dalam dan emas antik dengan lengkung tapal kuda, kaligrafi Arab elegan, lentera Maroko berayun berpendar, dan tanda kasih digital.",
       "primary_color": "#14332a",
       "accent_color": "#e0be68",
@@ -1286,13 +1351,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-andalusia/assets/showcase-thumb.jpg?v=1798564478431",
-      "updated_at": "2026-12-26T01:19:46.360Z"
+      "updated_at": "2026-12-26T01:19:46.360Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-BAITULLAH-NOIR",
       "slug": "islami-baitullah-noir",
       "name": "Islami Baitullah Noir",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Baitullah Noir bernuansa hitam legam Kiswah (#141418) dengan sulaman garis emas mewah (#e8c468) yang minimalis dan sakral.",
       "primary_color": "#141418",
       "accent_color": "#e8c468",
@@ -1302,13 +1368,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-baitullah-noir/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.372Z"
+      "updated_at": "2026-12-26T01:19:46.372Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-CORDOBA-EMERALD",
       "slug": "islami-cordoba-emerald",
       "name": "Islami Cordoba Emerald",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Cordoba Emerald bernuansa hijau zamrud agung (#0e3b2e) dan emas tua (#e3c068) dengan lengkungan ganda Cordoba serta pola ubin Zellige.",
       "primary_color": "#0e3b2e",
       "accent_color": "#e3c068",
@@ -1318,13 +1385,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-cordoba-emerald/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.380Z"
+      "updated_at": "2026-12-26T01:19:46.380Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-DAMASCUS-IVORY",
       "slug": "islami-damascus-ivory",
       "name": "Islami Damascus Ivory",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Damascus Ivory bernuansa gading hangat (#594a3c) dan emas sampanye (#d8b779) dengan pola bintang Damaskus, lentera Fanoos kuningan, dan tekstur kertas halus.",
       "primary_color": "#594a3c",
       "accent_color": "#d8b779",
@@ -1334,13 +1402,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-damascus-ivory/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.392Z"
+      "updated_at": "2026-12-26T01:19:46.392Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-FAJAR-RAMADHAN",
       "slug": "islami-fajar-ramadhan",
       "name": "Islami Fajar Ramadhan",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Fajar Ramadhan bernuansa langit fajar ungu lembut (#242240) dengan bulan sabit emas (#f0cf7b) dan lentera gantung berkilau.",
       "primary_color": "#242240",
       "accent_color": "#f0cf7b",
@@ -1350,13 +1419,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-fajar-ramadhan/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.404Z"
+      "updated_at": "2026-12-26T01:19:46.404Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-FEZ-TERRACOTTA",
       "slug": "islami-fez-terracotta",
       "name": "Islami Fez Terracotta",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Fez Terracotta bernuansa gerbang riad Maroko terakota hangat (#7a3e2d) dan emas pasir (#ebd09a) dengan mosaik geometri Fez.",
       "primary_color": "#7a3e2d",
       "accent_color": "#ebd09a",
@@ -1366,13 +1436,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-fez-terracotta/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.416Z"
+      "updated_at": "2026-12-26T01:19:46.416Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-ISTANBUL-TULIP",
       "slug": "islami-istanbul-tulip",
       "name": "Islami Istanbul Tulip",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Istanbul Tulip bernuansa biru pirus keramik Iznik Turki (#1c3b4d) dan emas Ottoman (#e5b971) dengan motif bunga tulip elegan.",
       "primary_color": "#1c3b4d",
       "accent_color": "#e5b971",
@@ -1382,13 +1453,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-istanbul-tulip/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.428Z"
+      "updated_at": "2026-12-26T01:19:46.428Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-JASMINE",
       "slug": "islami-jasmine",
       "name": "Jasmine Syari White",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan walimatul ursy syari minimalis bernuansa putih melati (#faf8f3) dan hijau zaitun (#4e6b54) dengan bingkai lengkung arch Islami, kelopak melati lembut jatuh, kaligrafi Arab, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#faf8f3",
       "accent_color": "#4e6b54",
@@ -1398,13 +1470,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-jasmine/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.440Z"
+      "updated_at": "2026-12-26T01:19:46.440Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-KALIGRAFI-THULUTH",
       "slug": "islami-kaligrafi-thuluth",
       "name": "Islami Kaligrafi Thuluth",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Kaligrafi Thuluth bernuansa navy mihrab gelap (#1a2433) dan emas manuskrip (#e5c165) dengan bingkai ornamen klasik nan mewah.",
       "primary_color": "#1a2433",
       "accent_color": "#e5c165",
@@ -1414,13 +1487,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-kaligrafi-thuluth/assets/showcase-thumb.jpg?v=1798564478435",
-      "updated_at": "2026-12-26T01:19:46.452Z"
+      "updated_at": "2026-12-26T01:19:46.452Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-KUBAH-SAFIR",
       "slug": "islami-kubah-safir",
       "name": "Islami Kubah Safir",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Kubah Safir bernuansa biru safir Persia (#13284c) dan emas antik (#e6c675) dengan kubah mozaik serta bintang delapan sudut yang anggun.",
       "primary_color": "#13284c",
       "accent_color": "#e6c675",
@@ -1430,13 +1504,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-kubah-safir/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.464Z"
+      "updated_at": "2026-12-26T01:19:46.464Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-MAROKO",
       "slug": "islami-maroko",
       "name": "Moroccan Lantern Ivory",
-      "category": "Luxury",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami mewah bergaya riad Maroko bernuansa gading hangat (#f6f0e4) dan emas antik (#b3872e) dengan ornamen lengkung Zellige, lentera kuningan berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#f6f0e4",
       "accent_color": "#b3872e",
@@ -1446,13 +1521,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-maroko/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.476Z"
+      "updated_at": "2026-12-26T01:19:46.476Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-MARWAH-PEARL",
       "slug": "islami-marwah-pearl",
       "name": "Islami Marwah Pearl",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Marwah Pearl bernuansa putih mutiara dan abu kebiruan lembut (#3f4957) dengan kubah minimalis serta aksen garis emas (#e8d8b9).",
       "primary_color": "#3f4957",
       "accent_color": "#e8d8b9",
@@ -1462,13 +1538,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-marwah-pearl/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.488Z"
+      "updated_at": "2026-12-26T01:19:46.488Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-MEDINA",
       "slug": "islami-medina",
       "name": "Medina Emerald Gold",
-      "category": "Tradisional",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami bernuansa hijau zamrud Madinah (#0f3b2c) dan emas hangat (#ebd082) dengan siluet kubah hijau lembut, kaligrafi Bismillah Amiri, lentera berpendar, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#0f3b2c",
       "accent_color": "#ebd082",
@@ -1478,13 +1555,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-medina/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.500Z"
+      "updated_at": "2026-12-26T01:19:46.500Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-MIDNIGHT",
       "slug": "islami-midnight",
       "name": "Midnight Crescent Gold",
-      "category": "Luxury",
+      "category": "Religion",
       "description": "Undangan walimatul ursy islami mewah bernuansa biru malam surgawi (#111a2e) dan emas bulan sabit (#e8c56b) dengan lengkung masjid emas, lentera fanus berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#111a2e",
       "accent_color": "#e8c56b",
@@ -1494,13 +1572,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-midnight/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.512Z"
+      "updated_at": "2026-12-26T01:19:46.512Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-NABAWI-GOLD",
       "slug": "islami-nabawi-gold",
       "name": "Islami Nabawi Gold",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Nabawi Gold bernuansa hijau kubah zamrud (#143829) dan emas megah (#ebd07a) dengan inspirasi payung Masjid Nabawi dan kaligrafi halus.",
       "primary_color": "#143829",
       "accent_color": "#ebd07a",
@@ -1510,13 +1589,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-nabawi-gold/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.524Z"
+      "updated_at": "2026-12-26T01:19:46.524Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-NOOR-CHAMPAGNE",
       "slug": "islami-noor-champagne",
       "name": "Islami Noor Champagne",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Noor Champagne bernuansa perunggu hangat (#5c4b3b) dan cahaya sampanye (#f2dfc0) dengan kisi-kisi mashrabiya emas tipis yang mewah.",
       "primary_color": "#5c4b3b",
       "accent_color": "#f2dfc0",
@@ -1526,13 +1606,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-noor-champagne/assets/showcase-thumb.jpg?v=1798564478439",
-      "updated_at": "2026-12-26T01:19:46.536Z"
+      "updated_at": "2026-12-26T01:19:46.536Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-PEARL",
       "slug": "islami-pearl",
       "name": "Pearl Nikah Cream",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami minimalis bernuansa krem mutiara lembut (#f7f2ea) dan emas perunggu sampanye (#9a7b4f) dengan bingkai untaian mutiara, kaligrafi Arab, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#f7f2ea",
       "accent_color": "#9a7b4f",
@@ -1542,13 +1623,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-pearl/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.548Z"
+      "updated_at": "2026-12-26T01:19:46.548Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-QUBA-OLIVE",
       "slug": "islami-quba-olive",
       "name": "Islami Quba Olive",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Quba Olive bernuansa hijau zaitun lembut (#2d3f31) dan emas Arabesque (#dfc27c) dengan siluet kubah Masjid Quba dan daun zaitun.",
       "primary_color": "#2d3f31",
       "accent_color": "#dfc27c",
@@ -1558,13 +1640,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-quba-olive/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.560Z"
+      "updated_at": "2026-12-26T01:19:46.560Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-SAFA-DESERT",
       "slug": "islami-safa-desert",
       "name": "Islami Safa Desert Sand",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Safa Desert Sand bernuansa bukit pasir hangat senja (#735640) dan cahaya lentera lembut (#ecd3a0) dengan bingkai lengkungan pintu Arab.",
       "primary_color": "#735640",
       "accent_color": "#ecd3a0",
@@ -1574,13 +1657,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-safa-desert/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.568Z"
+      "updated_at": "2026-12-26T01:19:46.568Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-SAGE",
       "slug": "islami-sage",
       "name": "Sage Mosque Arch",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami minimalis bernuansa hijau sage tenang (#394d42) dan krem pasir (#e6d8be) dengan lengkung masjid modern, aksen daun zaitun berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#394d42",
       "accent_color": "#e6d8be",
@@ -1590,13 +1674,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-sage/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.580Z"
+      "updated_at": "2026-12-26T01:19:46.580Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-SAHARA",
       "slug": "islami-sahara",
       "name": "Sahara Sand Syari",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami syari minimalis tanpa foto mempelai bernuansa pasir gurun hangat (#efe6d8) dan perunggu lembut (#8c6a3b) dengan kaligrafi elegan, monogram inisial, lembaran doa, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#efe6d8",
       "accent_color": "#8c6a3b",
@@ -1606,13 +1691,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-sahara/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.592Z"
+      "updated_at": "2026-12-26T01:19:46.592Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-SYARI-MINIMALIS",
       "slug": "islami-syari-minimalis",
       "name": "Islami Syari Minimalis",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Syari Minimalis bernuansa hijau sage gelap (#2b3a36) dan krem emas (#d6c39c) tanpa foto mempelai, menampilkan ilustrasi floral, arsitektur Islami, dan tipografi bersih.",
       "primary_color": "#2b3a36",
       "accent_color": "#d6c39c",
@@ -1622,13 +1708,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-syari-minimalis/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.604Z"
+      "updated_at": "2026-12-26T01:19:46.604Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-TAJ-IVORY",
       "slug": "islami-taj-ivory",
       "name": "Islami Taj Ivory Marble",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Taj Ivory Marble bernuansa marmer putih Mughal (#3b3733) dan emas imperial (#e8cfa0) dengan tata letak simetris taman refleksi air nan megah.",
       "primary_color": "#3b3733",
       "accent_color": "#e8cfa0",
@@ -1638,13 +1725,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-taj-ivory/assets/showcase-thumb.jpg?v=1798564478443",
-      "updated_at": "2026-12-26T01:19:46.616Z"
+      "updated_at": "2026-12-26T01:19:46.616Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-TURKI",
       "slug": "islami-turki",
       "name": "Ottoman Tulip Navy",
-      "category": "Luxury",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami mewah bergaya istana Utsmaniyah bernuansa biru dongker (#152542) dan emas berkilau (#e6c36c) dengan motif Tulip Utsmaniyah, bingkai kaligrafi emas, bintang berkilau, RSVP, dan amplop digital.",
       "primary_color": "#152542",
       "accent_color": "#e6c36c",
@@ -1654,13 +1742,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-turki/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.632Z"
+      "updated_at": "2026-12-26T01:19:46.632Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-YASMIN-PUTIH",
       "slug": "islami-yasmin-putih",
       "name": "Islami Yasmin Putih",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Yasmin Putih bernuansa hijau sage kabut (#4d5c50) dan emas sampanye lembut (#dfc79a) dengan motif bunga melati putih bersih serta kubah kaca pagi yang syari dan elegan.",
       "primary_color": "#4d5c50",
       "accent_color": "#dfc79a",
@@ -1670,13 +1759,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-yasmin-putih/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.644Z"
+      "updated_at": "2026-12-26T01:19:46.644Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "ISLAMI-ZAITUN-GARDEN",
       "slug": "islami-zaitun-garden",
       "name": "Islami Zaitun Garden",
-      "category": "Islami",
+      "category": "Religion",
       "description": "Undangan pernikahan Islami Zaitun Garden bernuansa hijau zaitun alami (#354a36), putih gading taman, dan emas lembut (#e0c78b) dengan ornamen melati serta lengkungan sage.",
       "primary_color": "#354a36",
       "accent_color": "#e0c78b",
@@ -1686,13 +1776,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/islami-zaitun-garden/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.656Z"
+      "updated_at": "2026-12-26T01:19:46.656Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JADE-DYNASTY",
       "slug": "jade-dynasty",
       "name": "Jade Dynasty Emerald",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Template undangan digital Jade Dynasty Emerald siap diedit penuh di Design Studio.",
       "primary_color": "#0f3d33",
       "accent_color": "#d4a24c",
@@ -1702,13 +1793,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jade-dynasty/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.672Z"
+      "updated_at": "2026-12-26T01:19:46.672Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JAMBI-SEPIN",
       "slug": "jambi-sepin",
       "name": "Jambi Songket Melayu",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Melayu Jambi bernuansa merah anggur Songket (#590f18) dan emas (#ecc462) dengan inspirasi Candi Muaro Jambi, batik Angso Duo, mahkota Lacak, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#590f18",
       "accent_color": "#ecc462",
@@ -1718,13 +1810,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jambi-sepin/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.688Z"
+      "updated_at": "2026-12-26T01:19:46.688Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JAVA-PAES-PUTIH",
       "slug": "java-paes-putih",
       "name": "Jawa Paes Putih Suci",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan akad nikah adat Jawa putih gading suci (#f7f3eb) berpadu aksen sogan emas halus (#9c7a38) dengan ronce melati berayun, motif batik halus, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#f7f3eb",
       "accent_color": "#9c7a38",
@@ -1734,13 +1827,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/java-paes-putih/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.704Z"
+      "updated_at": "2026-12-26T01:19:46.704Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JAVA-YUMNA",
       "slug": "java-yumna",
       "name": "Wedding - Java Yumna",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "tema undangan pernikahan adat juawa biru dengan nuansa adat sumbawa dan jawa tanpa foto - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -1750,13 +1844,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/java-yumna/assets/showcase-thumb.jpg?v=1798596843188",
-      "updated_at": "2026-12-26T01:19:46.820Z"
+      "updated_at": "2026-12-26T01:19:46.820Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JAWA-BASAHAN-ROYAL",
       "slug": "jawa-basahan-royal",
       "name": "Jawa Basahan Royal",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Dodotan Basahan Solo bernuansa cokelat sogan (#3b2416), aksen hijau paes, dan emas prada (#e0b85c) dengan gunungan wayang dan ronce melati.",
       "primary_color": "#3b2416",
       "accent_color": "#e0b85c",
@@ -1766,7 +1861,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jawa-basahan-royal/assets/showcase-thumb.jpg?v=1798564478447",
-      "updated_at": "2026-12-26T01:19:46.836Z"
+      "updated_at": "2026-12-26T01:19:46.836Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JAWA-X-BETAWI",
@@ -1782,13 +1878,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jawa-x-betawi/assets/showcase-thumb.jpg?v=1798596843900",
-      "updated_at": "2026-12-26T01:19:46.868Z"
+      "updated_at": "2026-12-26T01:19:46.868Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JOGJA-KRATON",
       "slug": "jogja-kraton",
       "name": "Jogja Kraton Emerald",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Keraton Yogyakarta bernuansa hijau zamrud (#163628) dan emas batik Kawung dengan siluet Paes Ageng, pendopo kraton, ronce melati lembut, musik gamelan Jawa, RSVP buku tamu, dan tanda kasih digital.",
       "primary_color": "#163628",
       "accent_color": "#dfc068",
@@ -1798,13 +1895,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jogja-kraton/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.884Z"
+      "updated_at": "2026-12-26T01:19:46.884Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "JOGJA-PAES-AGENG",
       "slug": "jogja-paes-ageng",
       "name": "Jogja Paes Ageng",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Jogja Paes Ageng bernuansa ebony sogan (#241812) dan emas pradan (#d9b45a) dengan motif batik parang barong dan pendopo keraton.",
       "primary_color": "#241812",
       "accent_color": "#d9b45a",
@@ -1814,13 +1912,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/jogja-paes-ageng/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.896Z"
+      "updated_at": "2026-12-26T01:19:46.896Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "KENDARI-TOLAKI",
       "slug": "kendari-tolaki",
       "name": "Sultra Tolaki Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Tolaki Sulawesi Tenggara bernuansa merah marun Babu Nggawi (#4d141b) dan tenun emas (#e8c060) dengan simbol Kalosara, tipografi Marcellus dan Manrope, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#4d141b",
       "accent_color": "#e8c060",
@@ -1830,13 +1929,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/kendari-tolaki/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.916Z"
+      "updated_at": "2026-12-26T01:19:46.916Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "KERATON-SOLO",
       "slug": "keraton-solo",
       "name": "Keraton Solo Sogan",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Jawa Surakarta bernuansa cokelat sogan dan emas keraton dengan motif Gunungan Wayang, batik Parang Sogan, ukiran gebyok emas, dan animasi kelopak melati jatuh.",
       "primary_color": "#2c1a10",
       "accent_color": "#d6a94e",
@@ -1846,13 +1946,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/keraton-solo/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.928Z"
+      "updated_at": "2026-12-26T01:19:46.928Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "KHITANAN-MASJID-CERIA",
       "slug": "khitanan-masjid-ceria",
       "name": "Khitanan Masjid Biru Langit",
-      "category": "Khitanan",
+      "category": "Religion",
       "description": "Undangan Walimatul Khitan ceria bernuansa langit biru cerah dan biru royal (#1d446e) dengan aksen emas hangat (#f2cf66), siluet kubah masjid, awan lembut melayang, serta tipografi Playfair Display + Plus Jakarta Sans.",
       "primary_color": "#1d446e",
       "accent_color": "#f2cf66",
@@ -1862,13 +1963,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/khitanan-masjid-ceria/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.940Z"
+      "updated_at": "2026-12-26T01:19:46.940Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "KHITANAN-NUSANTARA-BATIK",
       "slug": "khitanan-nusantara-batik",
       "name": "Khitanan Nusantara Batik",
-      "category": "Khitanan",
+      "category": "Adat",
       "description": "Undangan Walimatul Khitan bernuansa Jawa klasik sogan cokelat hangat (#4a2b19) dan emas keraton (#e6c064) dengan motif batik parang halus, siluet gunungan, serta tipografi Cormorant Garamond + Plus Jakarta Sans.",
       "primary_color": "#4a2b19",
       "accent_color": "#e6c064",
@@ -1878,13 +1980,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/khitanan-nusantara-batik/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.952Z"
+      "updated_at": "2026-12-26T01:19:46.952Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "KHITANAN-PUTRA-EMERALD",
       "slug": "khitanan-putra-emerald",
       "name": "Khitanan Putra Saleh Emerald",
-      "category": "Khitanan",
+      "category": "Religion",
       "description": "Undangan Walimatul Khitan bernuansa hijau zamrud (#144535) dan emas hangat (#ebd071) dengan bingkai kubah masjid, lentera islami menggantung, tipografi Cinzel + Amiri + Plus Jakarta Sans, hitung mundur, peta lokasi, amplop digital, dan RSVP.",
       "primary_color": "#144535",
       "accent_color": "#ebd071",
@@ -1894,13 +1997,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/khitanan-putra-emerald/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.964Z"
+      "updated_at": "2026-12-26T01:19:46.964Z",
+      "event_type": "aqiqah"
     },
     {
       "template_key": "KUDUS-GEBYOK",
       "slug": "kudus-gebyok",
       "name": "Kudus Gebyok Pesisir",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Kudus bernuansa kayu jati gelap (#362112) dan emas ukiran (#dfba68) dengan inspirasi Menara Kudus, ukiran Gebyok Kudus, dan batik pesisir klasik, tipografi Cormorant Garamond dan Manrope, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#362112",
       "accent_color": "#dfba68",
@@ -1910,13 +2014,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/kudus-gebyok/assets/showcase-thumb.jpg?v=1798564478451",
-      "updated_at": "2026-12-26T01:19:46.984Z"
+      "updated_at": "2026-12-26T01:19:46.984Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "KUTAI-KARTANEGARA",
       "slug": "kutai-kartanegara",
       "name": "Kutai Kartanegara Royal",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan kerajaan Kutai Kartanegara bernuansa beludru hitam (#1e1812) dan sulaman pasmen emas (#f0c954) khas busana Kustin, tipografi Cinzel dan Manrope, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#1e1812",
       "accent_color": "#f0c954",
@@ -1926,13 +2031,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/kutai-kartanegara/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.000Z"
+      "updated_at": "2026-12-26T01:19:47.000Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LAMARAN-ROSE-PEARL",
       "slug": "lamaran-rose-pearl",
       "name": "Lamaran Rose Pearl",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan lamaran keluarga bernuansa rosewood hangat (#6b3a47) dan mutiara merah muda (#f3d8d6) dengan ornamen bunga mawar lembut, untaian mutiara putih, kelopak melayang, serta tipografi Playfair Display + Plus Jakarta Sans.",
       "primary_color": "#6b3a47",
       "accent_color": "#f3d8d6",
@@ -1942,13 +2048,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lamaran-rose-pearl/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.016Z"
+      "updated_at": "2026-12-26T01:19:47.016Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LAMARAN-SAGE-GOLD",
       "slug": "lamaran-sage-gold",
       "name": "Lamaran Sage & Gold",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pertunangan dan lamaran modern bernuansa hijau sage zamrud (#2d4739) dan emas antik (#e3c782) dengan bingkai oval emas elegan, ornamen cincin pertunangan, daun sage, serta tipografi Cormorant Garamond + Plus Jakarta Sans.",
       "primary_color": "#2d4739",
       "accent_color": "#e3c782",
@@ -1958,13 +2065,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lamaran-sage-gold/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.032Z"
+      "updated_at": "2026-12-26T01:19:47.032Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LAMPUNG-PEPADUN-IVORY",
       "slug": "lampung-pepadun-ivory",
       "name": "Lampung Pepadun Ivory",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Lampung Pepadun Ivory berhiaskan Siger Pepadun sembilan lekuk emas (#e8c774), kain Tapis gading, dan palet cokelat kayu (#4a3222).",
       "primary_color": "#4a3222",
       "accent_color": "#e8c774",
@@ -1974,13 +2082,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lampung-pepadun-ivory/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.044Z"
+      "updated_at": "2026-12-26T01:19:47.044Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LAMPUNG-SIGER",
       "slug": "lampung-siger",
       "name": "Lampung Siger Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Lampung bernuansa merah marun agung dan emas Siger Pepadun dengan siluet mahkota Siger Lampung sembilan ruji, motif tenun Tapis benang emas berkilau, animasi kelopak melati & bara emas, serta angpao digital.",
       "primary_color": "#5e0e14",
       "accent_color": "#f2ca5c",
@@ -1990,13 +2099,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lampung-siger/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.056Z"
+      "updated_at": "2026-12-26T01:19:47.056Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LANTERN-FESTIVAL",
       "slug": "lantern-festival",
       "name": "Lantern Festival Glow",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan bernuansa festival lampion merah marun (#7a0b0b) dan kilau emas hangat (#ffcb6b) dengan lampion berpendar gantung, kaligrafi oriental, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#7a0b0b",
       "accent_color": "#ffcb6b",
@@ -2006,13 +2116,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lantern-festival/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.072Z"
+      "updated_at": "2026-12-26T01:19:47.072Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LASEM-TIGA-NEGERI",
       "slug": "lasem-tiga-negeri",
       "name": "Lasem Batik Tiga Negeri",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan akulturasi Jawa-Tionghoa bernuansa merah getih pithik Lasem (#6e1216), indigo, sogan, dan emas (#e8c26d) dengan tipografi Cinzel, Cormorant Garamond, dan Manrope, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#6e1216",
       "accent_color": "#e8c26d",
@@ -2022,13 +2133,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lasem-tiga-negeri/assets/showcase-thumb.jpg?v=1798564478455",
-      "updated_at": "2026-12-26T01:19:47.088Z"
+      "updated_at": "2026-12-26T01:19:47.088Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LOMBOK-SUBAHNALE",
       "slug": "lombok-subahnale",
       "name": "Lombok Tenun Subahnale",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Lombok Tenun Subahnale bernuansa biru indigo tua (#1d3247) dan benang emas bintang tenun (#e3ba63) khas pengrajin Sukarara.",
       "primary_color": "#1d3247",
       "accent_color": "#e3ba63",
@@ -2038,7 +2150,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/lombok-subahnale/assets/showcase-thumb.jpg?v=1798596589227",
-      "updated_at": "2026-12-30T02:08:50.002Z"
+      "updated_at": "2026-12-30T02:08:50.002Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-AMALFI-GOLD",
@@ -2054,7 +2167,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-amalfi-gold/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.116Z"
+      "updated_at": "2026-12-26T01:19:47.116Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-ARTDECO",
@@ -2070,7 +2184,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-artdeco/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.128Z"
+      "updated_at": "2026-12-26T01:19:47.128Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-BAROQUE-IVORY",
@@ -2086,7 +2201,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-baroque-ivory/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.140Z"
+      "updated_at": "2026-12-26T01:19:47.140Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-BURGUNDY-VELVET",
@@ -2102,7 +2218,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-burgundy-velvet/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.152Z"
+      "updated_at": "2026-12-26T01:19:47.152Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-CHAMPAGNE",
@@ -2118,7 +2235,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-champagne/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.168Z"
+      "updated_at": "2026-12-26T01:19:47.168Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-CHATEAU-ROSE",
@@ -2134,7 +2252,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-chateau-rose/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.180Z"
+      "updated_at": "2026-12-26T01:19:47.180Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-CRYSTAL-BALLROOM",
@@ -2150,7 +2269,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-crystal-ballroom/assets/showcase-thumb.jpg?v=1798564478459",
-      "updated_at": "2026-12-26T01:19:47.192Z"
+      "updated_at": "2026-12-26T01:19:47.192Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-DIAMOND-DUST",
@@ -2166,7 +2286,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-diamond-dust/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.204Z"
+      "updated_at": "2026-12-26T01:19:47.204Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-EMERALD",
@@ -2182,7 +2303,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-emerald/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.220Z"
+      "updated_at": "2026-12-26T01:19:47.220Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-GATSBY-JAZZ",
@@ -2198,7 +2320,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-gatsby-jazz/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.232Z"
+      "updated_at": "2026-12-26T01:19:47.232Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-IVORY-WAX",
@@ -2214,7 +2337,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-ivory-wax/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.244Z"
+      "updated_at": "2026-12-26T01:19:47.244Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-MARBLE",
@@ -2230,7 +2354,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-marble/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.256Z"
+      "updated_at": "2026-12-26T01:19:47.256Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-MIDNIGHT-STARLIGHT",
@@ -2246,7 +2371,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-midnight-starlight/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.268Z"
+      "updated_at": "2026-12-26T01:19:47.268Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-MOCHA-SATIN",
@@ -2262,7 +2388,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-mocha-satin/assets/showcase-thumb.jpg?v=1798564478463",
-      "updated_at": "2026-12-26T01:19:47.276Z"
+      "updated_at": "2026-12-26T01:19:47.276Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-NOIR-GOLD",
@@ -2278,7 +2405,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-noir-gold/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.292Z"
+      "updated_at": "2026-12-26T01:19:47.292Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-OBSIDIAN-PLATINUM",
@@ -2294,7 +2422,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-obsidian-platinum/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.304Z"
+      "updated_at": "2026-12-26T01:19:47.304Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-PARISIAN-TOILE",
@@ -2310,7 +2439,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-parisian-toile/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.316Z"
+      "updated_at": "2026-12-26T01:19:47.316Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-ROSEGOLD",
@@ -2326,7 +2456,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-rosegold/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.328Z"
+      "updated_at": "2026-12-26T01:19:47.328Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-ROYAL-NAVY",
@@ -2342,7 +2473,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-royal-navy/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.340Z"
+      "updated_at": "2026-12-26T01:19:47.340Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-SAPPHIRE-CROWN",
@@ -2358,7 +2490,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-sapphire-crown/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.352Z"
+      "updated_at": "2026-12-26T01:19:47.352Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-SILK-PEARL",
@@ -2374,7 +2507,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-silk-pearl/assets/showcase-thumb.jpg?v=1798564478467",
-      "updated_at": "2026-12-26T01:19:47.364Z"
+      "updated_at": "2026-12-26T01:19:47.364Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-TUSCAN-VILLA",
@@ -2390,7 +2524,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-tuscan-villa/assets/showcase-thumb.jpg?v=1798564478471",
-      "updated_at": "2026-12-26T01:19:47.376Z"
+      "updated_at": "2026-12-26T01:19:47.376Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-VENETIAN-ARCH",
@@ -2406,7 +2541,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-venetian-arch/assets/showcase-thumb.jpg?v=1798564478471",
-      "updated_at": "2026-12-26T01:19:47.388Z"
+      "updated_at": "2026-12-26T01:19:47.388Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "LUXURY-VERSAILLES",
@@ -2422,13 +2558,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/luxury-versailles/assets/showcase-thumb.jpg?v=1798564478471",
-      "updated_at": "2026-12-26T01:19:47.400Z"
+      "updated_at": "2026-12-26T01:19:47.400Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MADURA-BATIK",
       "slug": "madura-batik",
       "name": "Madura Batik Gentongan",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Madura bernuansa merah marun Gentongan (#6b1414) dan emas antik (#e8c068) dengan ornamen Batik Gentongan, inspirasi busana Pesa'an & Kebaya Rancongan, tipografi Cormorant Garamond dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#6b1414",
       "accent_color": "#e8c068",
@@ -2438,13 +2575,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/madura-batik/assets/showcase-thumb.jpg?v=1798564478471",
-      "updated_at": "2026-12-26T01:19:47.416Z"
+      "updated_at": "2026-12-26T01:19:47.416Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MADURA-PESAAN-ROYAL",
       "slug": "madura-pesaan-royal",
       "name": "Madura Pesaan Royal",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Madura Pesaan Royal bernuansa merah marun Batik Gentongan Tanjung Bumi (#5e1116) dan emas keraton (#e6c064).",
       "primary_color": "#5e1116",
       "accent_color": "#e6c064",
@@ -2454,13 +2592,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/madura-pesaan-royal/assets/showcase-thumb.jpg?v=1798564478471",
-      "updated_at": "2026-12-26T01:19:47.432Z"
+      "updated_at": "2026-12-26T01:19:47.432Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MALUKU-BAJU-CELE",
       "slug": "maluku-baju-cele",
       "name": "Maluku Baju Cele",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Maluku Baju Cele bernuansa merah marun kotak putih (#6e141c) dan emas cengkih pala (#f0cf7d) dengan sentuhan ombak Laut Banda.",
       "primary_color": "#6e141c",
       "accent_color": "#f0cf7d",
@@ -2470,13 +2609,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/maluku-baju-cele/assets/showcase-thumb.jpg?v=1798596607742",
-      "updated_at": "2026-12-30T02:08:50.003Z"
+      "updated_at": "2026-12-30T02:08:50.003Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "AMBON-MALUKU",
       "slug": "maluku-nona",
       "name": "Maluku Nona Rok",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Maluku Ambon bernuansa maroon burgundy (#4d1c2e) dan emas hangat (#e8c170) dengan motif renda Kebaya Nona Rok, rempah cengkeh-pala emas, ombak laut Banda, tipografi Cormorant Garamond dan Plus Jakarta Sans.",
       "primary_color": "#4d1c2e",
       "accent_color": "#e8c170",
@@ -2486,13 +2626,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/maluku-nona/assets/showcase-thumb.jpg?v=1798564478471",
-      "updated_at": "2026-12-26T01:19:47.464Z"
+      "updated_at": "2026-12-26T01:19:47.464Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MANDAILING-BULANG",
       "slug": "mandailing-bulang",
       "name": "Mandailing Bulang Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Mandailing bernuansa burgundy merah tua (#520a0e) dan emas kerajaan (#f2c85b) dengan mahkota Bulang bertingkat, ornamen Gordang Sambilan, tipografi Cinzel, Playfair Display, dan Manrope.",
       "primary_color": "#520a0e",
       "accent_color": "#f2c85b",
@@ -2502,13 +2643,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/mandailing-bulang/assets/showcase-thumb.jpg?v=1798564478475",
-      "updated_at": "2026-12-26T01:19:47.480Z"
+      "updated_at": "2026-12-26T01:19:47.480Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MAROON-ACEH",
       "slug": "maroon-aceh",
       "name": "Wedding - Maroon Aceh",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "tema undangan adat betawi kombinasi adat jawa - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -2518,13 +2660,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/maroon-aceh/assets/showcase-thumb.jpg?v=1798596842548",
-      "updated_at": "2026-12-26T01:19:47.544Z"
+      "updated_at": "2026-12-26T01:19:47.544Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MELAYU-DELI",
       "slug": "melayu-deli",
       "name": "Melayu Deli Istana Maimun",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Melayu Deli bernuansa perunggu keemasan (#5c430d) dan kuning diraja Istana Maimun (#fae08c) dengan ornamen pucuk rebung, gantungan songket berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#5c430d",
       "accent_color": "#fae08c",
@@ -2534,13 +2677,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/melayu-deli/assets/showcase-thumb.jpg?v=1798564478475",
-      "updated_at": "2026-12-26T01:19:47.556Z"
+      "updated_at": "2026-12-26T01:19:47.556Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MELAYU-PADANG",
       "slug": "melayu-padang",
       "name": "Wedding - Melayu Padang",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Tema undangan adat melayu dan padang - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya.",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -2550,13 +2694,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/melayu-padang/assets/showcase-thumb.jpg?v=1798596775512",
-      "updated_at": "2026-12-30T02:08:50.020Z"
+      "updated_at": "2026-12-30T02:08:50.020Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MELAYU-RIAU",
       "slug": "melayu-riau",
       "name": "Melayu Riau Zamrud",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Melayu Riau bernuansa hijau zamrud (#144535) dan emas tenun Siak dengan ukiran Selembayung, tipografi Marcellus dan Great Vibes, seruling Melayu, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#144535",
       "accent_color": "#e7c462",
@@ -2566,13 +2711,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/melayu-riau/assets/showcase-thumb.jpg?v=1798564478475",
-      "updated_at": "2026-12-26T01:19:47.636Z"
+      "updated_at": "2026-12-26T01:19:47.636Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MINAHASA-KABASARAN",
       "slug": "minahasa-kabasaran",
       "name": "Minahasa Kabasaran",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Minahasa Kabasaran bernuansa merah tuah Bentenan (#631116) dan emas Manguni (#e6c36c) dengan keanggunan klasik Sulawesi Utara.",
       "primary_color": "#631116",
       "accent_color": "#e6c36c",
@@ -2582,13 +2728,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minahasa-kabasaran/assets/showcase-thumb.jpg?v=1798596604798",
-      "updated_at": "2026-12-30T02:08:50.007Z"
+      "updated_at": "2026-12-30T02:08:50.007Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MANADO-MINAHASA",
       "slug": "minahasa-waruga",
       "name": "Minahasa Waruga Gold",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Minahasa Manado bernuansa biru kerajaan (#223047) dan emas antik (#e3be68) dengan ornamen Burung Manguni, motif tenun Bentenan, tipografi Cinzel dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#223047",
       "accent_color": "#e3be68",
@@ -2598,13 +2745,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minahasa-waruga/assets/showcase-thumb.jpg?v=1798564478475",
-      "updated_at": "2026-12-26T01:19:47.672Z"
+      "updated_at": "2026-12-26T01:19:47.672Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MINANG-BUNDO",
       "slug": "minang-bundo",
       "name": "Minang Bundo Kanduang",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Minangkabau bernuansa merah marun agung dan emas songket dengan siluet atap Rumah Gadang bergonjong, mahkota Suntiang emas, tenun Songket Pandai Sikek, dan angpao digital.",
       "primary_color": "#6e0c0c",
       "accent_color": "#eab84b",
@@ -2614,13 +2762,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minang-bundo/assets/showcase-thumb.jpg?v=1798564478475",
-      "updated_at": "2026-12-26T01:19:47.688Z"
+      "updated_at": "2026-12-26T01:19:47.688Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MINANG-MARAPULAI",
       "slug": "minang-marapulai",
       "name": "Minang Marapulai Crimson",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Baralek Gadang adat Minangkabau bernuansa merah songket Pandai Sikek (#700c14) dan emas Suntiang Gadang (#efc55a) dengan siluet atap gonjong Rumah Gadang.",
       "primary_color": "#700c14",
       "accent_color": "#efc55a",
@@ -2630,13 +2779,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minang-marapulai/assets/showcase-thumb.jpg?v=1798564478475",
-      "updated_at": "2026-12-26T01:19:47.704Z"
+      "updated_at": "2026-12-26T01:19:47.704Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MINANG-SILVER",
       "slug": "minang-silver",
       "name": "Minang Koto Gadang Perak",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan baralek adat Minangkabau Koto Gadang bernuansa biru malam (#1e2430) dan sulaman perak songket (#d8dee9) dengan ornamen Tikuluak Talakuang, gonjong perak berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#1e2430",
       "accent_color": "#d8dee9",
@@ -2646,13 +2796,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/minang-silver/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.720Z"
+      "updated_at": "2026-12-26T01:19:47.720Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MING-PORCELAIN",
       "slug": "ming-porcelain",
       "name": "Ming Porcelain Blue",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Template undangan digital Ming Porcelain Blue siap diedit penuh di Design Studio.",
       "primary_color": "#17375e",
       "accent_color": "#d4a24c",
@@ -2662,13 +2813,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/ming-porcelain/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.732Z"
+      "updated_at": "2026-12-26T01:19:47.732Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-ARCHWAY-CLAY",
       "slug": "modern-archway-clay",
       "name": "Modern Archway Terracotta",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Archway Terracotta dengan lengkungan dinding plaster tanah liat hangat (#6e3f30), aksen pasir krem (#ebd3be), bayangan matahari sore estetik, dan tipografi Cormorant Garamond + Plus Jakarta Sans.",
       "primary_color": "#6e3f30",
       "accent_color": "#ebd3be",
@@ -2678,13 +2830,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-archway-clay/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.744Z"
+      "updated_at": "2026-12-26T01:19:47.744Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-BOHO",
       "slug": "modern-boho",
       "name": "Boho Arch Terracotta",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan minimalis Bohemian bernuansa krem hangat (#fbf3ec) dan terracotta senja (#b56042) dengan siluet lengkung arch, matahari lembut, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#fbf3ec",
       "accent_color": "#b56042",
@@ -2694,13 +2847,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-boho/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.756Z"
+      "updated_at": "2026-12-26T01:19:47.756Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-CINEMA",
       "slug": "modern-cinema",
       "name": "Cinema Film Reel",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan modern bernuansa bioskop analog 35mm hitam pekat (#141414) dan emas proyektor (#e8c566) dengan bingkai pita film, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#141414",
       "accent_color": "#e8c566",
@@ -2710,7 +2864,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-cinema/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.772Z"
+      "updated_at": "2026-12-26T01:19:47.772Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-CITAMPI-STORY",
@@ -2726,13 +2881,14 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/modern-citampi-story/assets/thumb.jpg?v=1798330928201",
-      "updated_at": "2026-12-27T03:10:24.785Z"
+      "updated_at": "2026-12-27T03:10:24.785Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-COASTAL",
       "slug": "modern-coastal",
       "name": "Amalfi Coastal Breeze",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan modern bernuansa biru laut Mediterania (#1e5785) dan putih ombak cerah (#f3f8fc) dengan motif ubin Amalfi, ilustrasi gelombang halus, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#f3f8fc",
       "accent_color": "#1e5785",
@@ -2742,13 +2898,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-coastal/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.788Z"
+      "updated_at": "2026-12-26T01:19:47.788Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-COQUETTE-RIBBON",
       "slug": "modern-coquette-ribbon",
       "name": "Modern Coquette Ribbon",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Coquette Ribbon bergaya romantis gen-Z dengan aksen pita satin merah muda (#f7d9e3), bingkai renda halus, tipografi Playfair Display + Plus Jakarta Sans, dan nuansa dusty berry lembut (#6e3d4b).",
       "primary_color": "#6e3d4b",
       "accent_color": "#f7d9e3",
@@ -2758,13 +2915,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-coquette-ribbon/assets/showcase-thumb.jpg?v=1798564478479",
-      "updated_at": "2026-12-26T01:19:47.800Z"
+      "updated_at": "2026-12-26T01:19:47.800Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-FILM-35MM",
       "slug": "modern-film-35mm",
       "name": "Modern 35mm Film Strip",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern 35mm Film Strip bernuansa dokumenter rol film analog 35mm hangat dengan lubang sprocket tepi, efek grain sinematik, serta tipografi Space Grotesk + Cormorant Garamond (#211f1d & #dfb984).",
       "primary_color": "#211f1d",
       "accent_color": "#dfb984",
@@ -2774,13 +2932,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-film-35mm/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.816Z"
+      "updated_at": "2026-12-26T01:19:47.816Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-FOREST",
       "slug": "modern-forest",
       "name": "Nordic Forest Mist",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan minimalis bernuansa hutan pinus berkabut (#1c2c24) dan kabut sage gading (#d7e2d5) dengan siluet dedaunan tenang, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#1c2c24",
       "accent_color": "#d7e2d5",
@@ -2790,13 +2949,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-forest/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.828Z"
+      "updated_at": "2026-12-26T01:19:47.828Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-GLASS",
       "slug": "modern-glass",
       "name": "Frosted Glass Aurora",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan modern bernuansa biru malam (#172033) dan aurora cyan (#9be7ff) dengan panel efek glassmorphism transparan, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#172033",
       "accent_color": "#9be7ff",
@@ -2806,13 +2966,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-glass/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.856Z"
+      "updated_at": "2026-12-26T01:19:47.856Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-GLASS-BOTANICAL",
       "slug": "modern-glass-botanical",
       "name": "Modern Glassmorphism Floral",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan modern bernuansa hijau teal botani (#1e3338) dan kaca buram pastel mint (#bfe0dc) dengan panel glassmorphism transparan berlapis, kilau embun lembut, serta tipografi Playfair Display + Plus Jakarta Sans.",
       "primary_color": "#1e3338",
       "accent_color": "#bfe0dc",
@@ -2822,13 +2983,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-glass-botanical/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.844Z"
+      "updated_at": "2026-12-26T01:19:47.844Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-JAPANESE-ZEN",
       "slug": "modern-japanese-zen",
       "name": "Modern Japanese Zen",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Japanese Zen bergaya minimalisme Wabi-Sabi Jepang dengan tekstur kertas washi hangat, aksen lingkaran enso, motif bambu lembut, serta tipografi Noto Serif + Plus Jakarta Sans dalam palet hijau lumut arang (#2c332d) dan pasir (#d9ceb8).",
       "primary_color": "#2c332d",
       "accent_color": "#d9ceb8",
@@ -2838,13 +3000,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-japanese-zen/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.864Z"
+      "updated_at": "2026-12-26T01:19:47.864Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-KINFOLK-LINEN",
       "slug": "modern-kinfolk-linen",
       "name": "Modern Kinfolk Linen",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Kinfolk Linen bergaya majalah slow-living tenang dengan tekstur tenun linen oatmeal, bayangan jendela matahari alami, serta tipografi Cormorant Garamond + Manrope bernuansa taupe (#4a453e) dan oatmeal (#dfd5c6).",
       "primary_color": "#4a453e",
       "accent_color": "#dfd5c6",
@@ -2854,13 +3017,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-kinfolk-linen/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.880Z"
+      "updated_at": "2026-12-26T01:19:47.880Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-KOREAN",
       "slug": "modern-korean",
       "name": "Seoul Pastel Minimal",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan minimalis estetika Korea bernuansa krem pastel hangat (#fdf8f5) dan taupe mocha (#7d6658) dengan bingkai kurva organik, aksen eukaliptus berayun, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#fdf8f5",
       "accent_color": "#7d6658",
@@ -2870,13 +3034,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-korean/assets/showcase-thumb.jpg?v=1798564478483",
-      "updated_at": "2026-12-26T01:19:47.896Z"
+      "updated_at": "2026-12-26T01:19:47.896Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-MAGAZINE-EDITORIAL",
       "slug": "modern-magazine-editorial",
       "name": "Modern Magazine Editorial",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Magazine Editorial bergaya sampul majalah mode high-fashion dengan tipografi Playfair Display + Manrope tegas, garis grid editorial bersih (#1a1a1a), dan aksen champagne taupe (#d8c5a8) di atas ruang putih lega.",
       "primary_color": "#1a1a1a",
       "accent_color": "#d8c5a8",
@@ -2886,13 +3051,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-magazine-editorial/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.908Z"
+      "updated_at": "2026-12-26T01:19:47.908Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-MONOLINE-SKETCH",
       "slug": "modern-monoline-sketch",
       "name": "Modern Monoline Sketch",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Monoline Sketch di atas kertas linen bertekstur halus (#f9f5ef) dengan ilustrasi garis tunggal minimalis (one-line art), aksen parchment tan (#d8c2a5), dan tipografi Cormorant Garamond yang puitis.",
       "primary_color": "#33302c",
       "accent_color": "#d8c2a5",
@@ -2902,13 +3068,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-monoline-sketch/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.920Z"
+      "updated_at": "2026-12-26T01:19:47.920Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-NEWSPAPER",
       "slug": "modern-newspaper",
       "name": "The Wedding Times",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan editorial bergaya koran klasik The Wedding Times bernuansa kertas krem hangat (#f4efe6) dan tinta arang (#1f1d1a) dengan garis pembatas ganda, kolom cerita cinta, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#f4efe6",
       "accent_color": "#1f1d1a",
@@ -2918,13 +3085,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-newspaper/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.936Z"
+      "updated_at": "2026-12-26T01:19:47.936Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-PASSPORT",
       "slug": "modern-passport",
       "name": "Boarding Pass Destination",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan modern destination wedding bertema paspor & tiket pesawat bernuansa biru navy penerbangan (#18324c) dan emas kuningan (#f2c864) dengan stempel kode bandara, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#18324c",
       "accent_color": "#f2c864",
@@ -2934,7 +3102,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-passport/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.948Z"
+      "updated_at": "2026-12-26T01:19:47.948Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-PIXEL-QUEST",
@@ -2950,13 +3119,14 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/modern-pixel-quest/assets/thumb.jpg?v=1798249466769",
-      "updated_at": "2026-12-27T00:22:08.201Z"
+      "updated_at": "2026-12-27T00:22:08.201Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-POLAROID-STORY",
       "slug": "modern-polaroid-story",
       "name": "Modern Polaroid Story",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Polaroid Story berlatar kertas krem hangat (#f8f2ea) dengan kolase bingkai foto polaroid estetik, aksen selotip kraft (#e5ccb0), dan tipografi Playfair Display bernuansa catatan cinta romantis.",
       "primary_color": "#2e2b28",
       "accent_color": "#e5ccb0",
@@ -2966,13 +3136,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-polaroid-story/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.960Z"
+      "updated_at": "2026-12-26T01:19:47.960Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-RUSTIC",
       "slug": "modern-rustic",
       "name": "Rustic Pine Cabin",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan rustic minimalis bernuansa kertas kraft krem hangat (#f3ece1) dan kayu pinus (#573e28) dengan ilustrasi ranting pinus, lampu string hangat, foto polaroid, peta lokasi, dan RSVP.",
       "primary_color": "#f3ece1",
       "accent_color": "#573e28",
@@ -2982,13 +3153,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-rustic/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.976Z"
+      "updated_at": "2026-12-26T01:19:47.976Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-SCANDI-WOOD",
       "slug": "modern-scandi-wood",
       "name": "Modern Scandinavian Warm",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Scandinavian Warm bergaya interior kayu ek Skandinavia yang hangat dan bersih dengan aksen kisi kayu vertikal, cahaya matahari alami, serta tipografi Plus Jakarta Sans + Cormorant Garamond (#3d362e & #d6bfa2).",
       "primary_color": "#3d362e",
       "accent_color": "#d6bfa2",
@@ -2998,13 +3170,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-scandi-wood/assets/showcase-thumb.jpg?v=1798564478487",
-      "updated_at": "2026-12-26T01:19:47.988Z"
+      "updated_at": "2026-12-26T01:19:47.988Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-SWISS-GRID",
       "slug": "modern-swiss-grid",
       "name": "Modern Swiss Minimalist",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Swiss Minimalist bergaya International Typographic Style ultra-bersih dengan garis grid arsitektural, kontras hitam putih tegas (#18181b), aksen slate lembut (#e2e8f0), dan tipografi Plus Jakarta Sans + Inter.",
       "primary_color": "#18181b",
       "accent_color": "#e2e8f0",
@@ -3014,13 +3187,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-swiss-grid/assets/showcase-thumb.jpg?v=1798564478491",
-      "updated_at": "2026-12-26T01:19:48.000Z"
+      "updated_at": "2026-12-26T01:19:48.000Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-VINYL-PLAYLIST",
       "slug": "modern-vinyl-playlist",
       "name": "Modern Vinyl Romance",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan Modern Vinyl Romance bernuansa hitam arang matte (#1c1d22) dan aksen kuningan turntable (#e0b872), terinspirasi dari estetika piringan hitam, daftar trek romantis, dan tipografi Space Grotesk modern.",
       "primary_color": "#1c1d22",
       "accent_color": "#e0b872",
@@ -3030,13 +3204,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-vinyl-playlist/assets/showcase-thumb.jpg?v=1798564478491",
-      "updated_at": "2026-12-26T01:19:48.012Z"
+      "updated_at": "2026-12-26T01:19:48.012Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-VOGUE",
       "slug": "modern-vogue",
       "name": "Vogue Editorial Magazine",
-      "category": "Modern",
+      "category": "Classic",
       "description": "Undangan pernikahan modern editorial bernuansa alabaster (#faf9f6) dan hitam obsidian (#141414) bergaya sampul majalah mewah dengan tipografi Playfair Display kontras tinggi, grid presisi, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#faf9f6",
       "accent_color": "#141414",
@@ -3046,7 +3221,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/modern-vogue/assets/showcase-thumb.jpg?v=1798564478491",
-      "updated_at": "2026-12-26T01:19:48.024Z"
+      "updated_at": "2026-12-26T01:19:48.024Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "MODERN-VOXEL-CRAFT",
@@ -3062,13 +3238,14 @@
       "is_featured": true,
       "has_files": true,
       "thumbnail_url": "templates/modern-voxel-craft/assets/thumb.jpg?v=1798330928209",
-      "updated_at": "2026-12-27T00:22:08.213Z"
+      "updated_at": "2026-12-27T00:22:08.213Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "NIAS-HOMBO",
       "slug": "nias-hombo",
       "name": "Nias Omo Sebua Gold",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Nias bernuansa merah mahoni (#4a1b10) dan emas antik (#eab949) dengan arsitektur rumah adat Omo Sebua, ornamen mahkota emas, warna merah-kuning-hitam, tipografi Cinzel dan Plus Jakarta Sans.",
       "primary_color": "#4a1b10",
       "accent_color": "#eab949",
@@ -3078,13 +3255,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/nias-hombo/assets/showcase-thumb.jpg?v=1798564478491",
-      "updated_at": "2026-12-26T01:19:48.040Z"
+      "updated_at": "2026-12-26T01:19:48.040Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PALEMBANG-AEK",
       "slug": "palembang-aek",
       "name": "Palembang Songket Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Palembang Sumatera Selatan bernuansa merah marun kesultanan dan emas Songket Lepus dengan mahkota Aesan Gede, siluet Jembatan Ampera, atap Rumah Limas, animasi kelopak melati & kilau benang emas, serta angpao digital.",
       "primary_color": "#5c0d14",
       "accent_color": "#f0c965",
@@ -3094,13 +3272,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palembang-aek/assets/showcase-thumb.jpg?v=1798564478491",
-      "updated_at": "2026-12-26T01:19:48.056Z"
+      "updated_at": "2026-12-26T01:19:48.056Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PALEMBANG-AESAN-GEDE",
       "slug": "palembang-aesan-gede",
       "name": "Palembang Aesan Gede",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Palembang Aesan Gede bernuansa merah marun songket Lepus (#660b1c) dan emas mahkota (#f3cb63) dengan aksen Jembatan Musi klasik.",
       "primary_color": "#660b1c",
       "accent_color": "#f3cb63",
@@ -3110,13 +3289,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palembang-aesan-gede/assets/showcase-thumb.jpg?v=1798596605090",
-      "updated_at": "2026-12-30T02:08:50.008Z"
+      "updated_at": "2026-12-30T02:08:50.008Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PALEMBANG-PASAN",
       "slug": "palembang-pasan",
       "name": "Palembang Aesan Paksangko",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Palembang bernuansa merah marun songket Lepus (#610b19) dan emas mahkota Aesan Paksangko (#f2cf70) dengan bingkai ukiran Limas, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#610b19",
       "accent_color": "#f2cf70",
@@ -3126,13 +3306,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palembang-pasan/assets/showcase-thumb.jpg?v=1798564478491",
-      "updated_at": "2026-12-26T01:19:48.084Z"
+      "updated_at": "2026-12-26T01:19:48.084Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PALU-KAILI",
       "slug": "palu-kaili",
       "name": "Sulteng Donggala Silk",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Kaili Sulawesi Tengah bernuansa merah anggur sutra (#521426) dan benang emas Sarung Tenun Donggala (#ecc268) khas busana Nggembe, tipografi Cormorant Garamond dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#521426",
       "accent_color": "#ecc268",
@@ -3142,13 +3323,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/palu-kaili/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.096Z"
+      "updated_at": "2026-12-26T01:19:48.096Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PAPUA-BATIK-CENDERAWASIH",
       "slug": "papua-batik-cenderawasih",
       "name": "Papua Batik Cenderawasih",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Papua Batik Cenderawasih bernuansa hijau hutan rimba (#263829) dan emas Cenderawasih (#eab949) dengan motif ukiran Asmat.",
       "primary_color": "#263829",
       "accent_color": "#eab949",
@@ -3158,13 +3340,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/papua-batik-cenderawasih/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.108Z"
+      "updated_at": "2026-12-26T01:19:48.108Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PAPUA-CENDERAWASIH",
       "slug": "papua-cenderawasih",
       "name": "Papua Cenderawasih Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Papua bernuansa cokelat espresso (#2b1e16) dan emas Cenderawasih (#e8b948) dengan ukiran Asmat, motif anyaman Noken, tipografi Cinzel elegan, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#2b1e16",
       "accent_color": "#e8b948",
@@ -3174,13 +3357,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/papua-cenderawasih/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.124Z"
+      "updated_at": "2026-12-26T01:19:48.124Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PEKALONGAN-JLAMPRANG",
       "slug": "pekalongan-jlamprang",
       "name": "Pekalongan Batik Jlamprang",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Pekalongan bernuansa indigo pesisir (#243547) dan emas antik (#e3be6b) dengan motif Batik Jlamprang simetris, aksen bunga pesisir, tipografi Playfair Display dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#243547",
       "accent_color": "#e3be6b",
@@ -3190,13 +3374,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/pekalongan-jlamprang/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.144Z"
+      "updated_at": "2026-12-26T01:19:48.144Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PEONY-BLOSSOM",
       "slug": "peony-blossom",
       "name": "Peony Blossom Imlek",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan Tionghoa floral nan mewah bernuansa merah imperial (#921224) dan emas sampanye (#f7d996) dengan motif bunga peony mekar, kisi jendela Tiongkok, kelopak jatuh, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#921224",
       "accent_color": "#f7d996",
@@ -3206,13 +3391,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/peony-blossom/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.160Z"
+      "updated_at": "2026-12-26T01:19:48.160Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PERANAKAN-KEBAYA-ENCIM",
       "slug": "peranakan-kebaya-encim",
       "name": "Peranakan Kebaya Encim",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Peranakan Kebaya Encim bernuansa biru porselen Nyonya (#1f4e5f) dan merah muda bordir pastel (#e7a9a9) dengan motif keramik peony dan phoenix.",
       "primary_color": "#1f4e5f",
       "accent_color": "#e7a9a9",
@@ -3222,13 +3408,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/peranakan-kebaya-encim/assets/showcase-thumb.jpg?v=1798596607722",
-      "updated_at": "2026-12-30T02:08:50.009Z"
+      "updated_at": "2026-12-30T02:08:50.009Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "PHOENIX-SILK",
       "slug": "phoenix-silk",
       "name": "Phoenix Silk Crimson",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Template undangan digital Phoenix Silk Crimson siap diedit penuh di Design Studio.",
       "primary_color": "#820911",
       "accent_color": "#d4a24c",
@@ -3238,13 +3425,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/phoenix-silk/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.184Z"
+      "updated_at": "2026-12-26T01:19:48.184Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "RIAU-TENUN-SIAK",
       "slug": "riau-tenun-siak",
       "name": "Riau Tenun Siak Royal",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Riau Tenun Siak Royal bernuansa hijau zamrud istana Melayu (#123d32) dan emas pucuk rebung (#ebd071).",
       "primary_color": "#123d32",
       "accent_color": "#ebd071",
@@ -3254,13 +3442,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/riau-tenun-siak/assets/showcase-thumb.jpg?v=1798564478495",
-      "updated_at": "2026-12-26T01:19:48.196Z"
+      "updated_at": "2026-12-26T01:19:48.196Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SAKURA-KYOTO",
       "slug": "sakura-kyoto",
       "name": "Sakura Kyoto Blush",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral Kyoto bernuansa merah plum lembut (#6e2a3b) dan merah muda kelopak sakura (#f6c8d3) dengan gerbang Torii, kipas lipat Jepang, galeri, peta lokasi, dan RSVP.",
       "primary_color": "#6e2a3b",
       "accent_color": "#f6c8d3",
@@ -3270,13 +3459,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sakura-kyoto/assets/showcase-thumb.jpg?v=1798564478499",
-      "updated_at": "2026-12-26T01:19:48.208Z"
+      "updated_at": "2026-12-26T01:19:48.208Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SAMBAS-LUNGGUK",
       "slug": "sambas-lungguk",
       "name": "Sambas Songket Borneo",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan Kesultanan Sambas bernuansa merah marun (#5c1018) dan benang emas Kain Lunggi Songket (#edd074), tipografi Cinzel dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#5c1018",
       "accent_color": "#edd074",
@@ -3286,13 +3476,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sambas-lungguk/assets/showcase-thumb.jpg?v=1798564478499",
-      "updated_at": "2026-12-26T01:19:48.220Z"
+      "updated_at": "2026-12-26T01:19:48.220Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SANGJIT-PEONY-GOLD",
       "slug": "sangjit-peony-gold",
       "name": "Sangjit Peony Gold",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Sangjit Peony Gold bernuansa merah crimson mewah (#8c0d14) dan emas baki seserahan (#f4d06f) dengan aksen kaligrafi Shuangxi, peony merah, dan kipas lipat.",
       "primary_color": "#8c0d14",
       "accent_color": "#f4d06f",
@@ -3302,7 +3493,8 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sangjit-peony-gold/assets/showcase-thumb.jpg?v=1798596624897",
-      "updated_at": "2026-12-30T02:08:50.011Z"
+      "updated_at": "2026-12-30T02:08:50.011Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SANGJIT-ROYAL",
@@ -3318,13 +3510,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sangjit-royal/assets/showcase-thumb.jpg?v=1798564478499",
-      "updated_at": "2026-12-26T01:19:48.248Z"
+      "updated_at": "2026-12-26T01:19:48.248Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SASAK-LAMBUNG-GOLD",
       "slug": "sasak-lambung-gold",
       "name": "Sasak Lambung Gold",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan begawe merariq adat Sasak Lombok bernuansa hitam plum obsidian (#26212b) dan emas tenun Subahnale (#e2b659) dengan siluet lumbung Sasak.",
       "primary_color": "#26212b",
       "accent_color": "#e2b659",
@@ -3334,13 +3527,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sasak-lambung-gold/assets/showcase-thumb.jpg?v=1798596620565",
-      "updated_at": "2026-12-30T02:08:50.012Z"
+      "updated_at": "2026-12-30T02:08:50.012Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SASAK-LOMBOK",
       "slug": "sasak-lombok",
       "name": "Sasak Lombok Tenun",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Sasak Lombok bernuansa cokelat terakota (#3b2316) dan emas tenun Songket Sade (#dfa84f) dengan siluet Lumbung adat Sasak, busana Lambung, musik saron Nusantara, RSVP buku tamu, dan tanda kasih digital.",
       "primary_color": "#3b2316",
       "accent_color": "#dfa84f",
@@ -3350,13 +3544,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sasak-lombok/assets/showcase-thumb.jpg?v=1798564478499",
-      "updated_at": "2026-12-26T01:19:48.280Z"
+      "updated_at": "2026-12-26T01:19:48.280Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SONGKET",
       "slug": "songket",
       "name": "Wedding - Songket",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "adat melayu warna maroon - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -3366,13 +3561,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/songket/assets/showcase-thumb.jpg?v=1798596843076",
-      "updated_at": "2026-12-26T01:19:48.336Z"
+      "updated_at": "2026-12-26T01:19:48.336Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SUMBA-IKAT",
       "slug": "sumba-ikat",
       "name": "Sumba Tenun Ikat",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Sumba Timur bernuansa cokelat tanah (#4a2515) dan emas antik tenun ikat (#e0a958) dengan siluet Uma Mbatangu, ornamen Mamuli emas, tipografi Cinzel dan Lora, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#4a2515",
       "accent_color": "#e0a958",
@@ -3382,13 +3578,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sumba-ikat/assets/showcase-thumb.jpg?v=1798564478499",
-      "updated_at": "2026-12-26T01:19:48.352Z"
+      "updated_at": "2026-12-26T01:19:48.352Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SUNDA-MINANG",
       "slug": "sunda-minang",
       "name": "Wedding - Sunda Minang",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangna adat sunda kombinasi adat minang anpa foto dengan warna maroon dan art style - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya.",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -3398,13 +3595,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-minang/assets/showcase-thumb.jpg?v=1798596771423",
-      "updated_at": "2026-12-30T02:08:50.021Z"
+      "updated_at": "2026-12-30T02:08:50.021Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SUNDA-PRIANGAN",
       "slug": "sunda-priangan",
       "name": "Sunda Priangan Siger",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Sunda Priangan bernuansa cokelat umber hangat dan emas Siger Sunda dengan mahkota Siger berkilau, untaian ronce melati jatuh lembut, kebaya Sunda & batik Mega, serta angpao digital.",
       "primary_color": "#3c2e1e",
       "accent_color": "#d9ab4e",
@@ -3414,13 +3612,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-priangan/assets/showcase-thumb.jpg?v=1798564478503",
-      "updated_at": "2026-12-26T01:19:48.412Z"
+      "updated_at": "2026-12-26T01:19:48.412Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SUNDA-PUTIH",
       "slug": "sunda-putih",
       "name": "Sunda Akad Putih Melati",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan akad nikah adat Sunda putih bersih (#f8f5ef) berpadu aksen perunggu emas (#6e5a38) dengan ronce melati berayun, ornamen siger Sunda halus, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#f8f5ef",
       "accent_color": "#6e5a38",
@@ -3430,13 +3629,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-putih/assets/showcase-thumb.jpg?v=1798564478503",
-      "updated_at": "2026-12-26T01:19:48.428Z"
+      "updated_at": "2026-12-26T01:19:48.428Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SUNDA-SIGER-EMAS",
       "slug": "sunda-siger-emas",
       "name": "Sunda Siger Emas",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Sunda Siger Emas bernuansa merah marun Priangan (#4f1e26) dan emas siger (#ebc872) lengkap dengan ronce melati, motif mega mendung, dan RSVP.",
       "primary_color": "#4f1e26",
       "accent_color": "#ebc872",
@@ -3446,13 +3646,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-siger-emas/assets/showcase-thumb.jpg?v=1798564478503",
-      "updated_at": "2026-12-26T01:19:48.444Z"
+      "updated_at": "2026-12-26T01:19:48.444Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SUNDA-X-ACEH",
       "slug": "sunda-x-aceh",
       "name": "Wedding - Sunda x Aceh",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "adat sunda dan adat aceh - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
       "primary_color": "#1c1510",
       "accent_color": "#d4a24c",
@@ -3462,13 +3663,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sunda-x-aceh/assets/showcase-thumb.jpg?v=1798596775908",
-      "updated_at": "2026-12-30T02:08:50.022Z"
+      "updated_at": "2026-12-30T02:08:50.022Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "SWEET17-SPARKLE-PINK",
       "slug": "sweet17-sparkle-pink",
       "name": "Sweet Seventeen Sparkle",
-      "category": "Ulang Tahun",
+      "category": "Classic",
       "description": "Undangan pesta Sweet Seventeen glamour bernuansa berry wine (#692145) dan glitter pastel pink (#f7c5df) dengan balon satin, kilau bokeh lembut, dresscode malam, galeri, peta lokasi, serta tipografi Playfair Display + Plus Jakarta Sans.",
       "primary_color": "#692145",
       "accent_color": "#f7c5df",
@@ -3478,13 +3680,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/sweet17-sparkle-pink/assets/showcase-thumb.jpg?v=1798564478503",
-      "updated_at": "2026-12-26T01:19:48.504Z"
+      "updated_at": "2026-12-26T01:19:48.504Z",
+      "event_type": "ulang_tahun"
     },
     {
       "template_key": "SYUKURAN-KELUARGA-ROYAL",
       "slug": "syukuran-keluarga-royal",
       "name": "Syukuran & Gala Keluarga",
-      "category": "Modern",
+      "category": "Luxury",
       "description": "Undangan formal hangat untuk syukuran, halal bihalal, atau gala keluarga bernuansa biru royal navy (#1f364d) dan emas champagne (#e4c373) dengan bingkai lengkung klasik, kilau hangat lampu gantung, serta tipografi Cormorant Garamond + Plus Jakarta Sans.",
       "primary_color": "#1f364d",
       "accent_color": "#e4c373",
@@ -3494,13 +3697,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/syukuran-keluarga-royal/assets/showcase-thumb.jpg?v=1798564478503",
-      "updated_at": "2026-12-26T01:19:48.516Z"
+      "updated_at": "2026-12-26T01:19:48.516Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "TEAPAI-CRIMSON-SILK",
       "slug": "teapai-crimson-silk",
       "name": "Tea Pai Crimson Silk",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan Tea Pai Crimson Silk bernuansa sutra merah gelap (#750c12) dan emas porselen (#e8c166) dengan aksen teapot upacara Tea Pai dan simpul keberuntungan Cina.",
       "primary_color": "#750c12",
       "accent_color": "#e8c166",
@@ -3510,13 +3714,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/teapai-crimson-silk/assets/showcase-thumb.jpg?v=1798596622117",
-      "updated_at": "2026-12-30T02:08:50.013Z"
+      "updated_at": "2026-12-30T02:08:50.013Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "TERNATE-KEDATON",
       "slug": "ternate-kedaton",
       "name": "Ternate Kedaton Sultan",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Ternate bernuansa biru safir (#1a2b45) dan emas (#e8c468) dengan inspirasi Kedaton Kesultanan Ternate, motif rempah & brokat kerajaan, tipografi Cinzel, Cormorant Garamond, dan Manrope, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#1a2b45",
       "accent_color": "#e8c468",
@@ -3526,13 +3731,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/ternate-kedaton/assets/showcase-thumb.jpg?v=1798564478503",
-      "updated_at": "2026-12-26T01:19:48.544Z"
+      "updated_at": "2026-12-26T01:19:48.544Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "TIMOR-TAIS",
       "slug": "timor-tais",
       "name": "Timor Tenun Buna",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Timor bernuansa merah marun (#591814) dan emas (#e8c064) dengan inspirasi geometris kain Tenun Buna Timor, tipografi Marcellus dan Manrope, peta lokasi, RSVP buku tamu, dan amplop digital.",
       "primary_color": "#591814",
       "accent_color": "#e8c064",
@@ -3542,13 +3748,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/timor-tais/assets/showcase-thumb.jpg?v=1798564478507",
-      "updated_at": "2026-12-26T01:19:48.560Z"
+      "updated_at": "2026-12-26T01:19:48.560Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "TORAJA-PAQTEDONG",
       "slug": "toraja-paqtedong",
       "name": "Toraja Paqtedong Crimson",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Toraja bernuansa merah crimson ukiran Paqtedong (#591614) dan emas tenun Sekomandi (#e5be6a) dengan siluet atap Tongkonan.",
       "primary_color": "#591614",
       "accent_color": "#e5be6a",
@@ -3558,13 +3765,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/toraja-paqtedong/assets/showcase-thumb.jpg?v=1798596624641",
-      "updated_at": "2026-12-30T02:08:50.016Z"
+      "updated_at": "2026-12-30T02:08:50.016Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "TORAJA-TONGKONAN",
       "slug": "toraja-tongkonan",
       "name": "Toraja Tongkonan",
-      "category": "Tradisional",
+      "category": "Adat",
       "description": "Undangan pernikahan adat Toraja bernuansa merah tanah liat Tongkonan, hitam arang, dan emas ukiran Paqtedong dengan siluet atap Tongkonan berhalus, animasi ukiran Passura' & kelopak edelweis emas, serta tanda kasih digital.",
       "primary_color": "#4a1410",
       "accent_color": "#e0b354",
@@ -3574,13 +3782,14 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/toraja-tongkonan/assets/showcase-thumb.jpg?v=1798564478507",
-      "updated_at": "2026-12-26T01:19:48.588Z"
+      "updated_at": "2026-12-26T01:19:48.588Z",
+      "event_type": "pernikahan"
     },
     {
       "template_key": "UBUD-TROPICAL",
       "slug": "ubud-tropical",
       "name": "Ubud Tropical Gold",
-      "category": "Floral",
+      "category": "Classic",
       "description": "Undangan pernikahan floral tropis Bali bernuansa hijau zamrud (#1e3a2b) dan emas (#e3c26e) dengan inspirasi pura taman Ubud, daun tropis, dan bunga Kamboja Frangipani, tipografi Playfair Display dan Plus Jakarta Sans, peta lokasi, RSVP, dan amplop digital.",
       "primary_color": "#1e3a2b",
       "accent_color": "#e3c26e",
@@ -3590,7 +3799,25 @@
       "is_featured": false,
       "has_files": true,
       "thumbnail_url": "templates/ubud-tropical/assets/showcase-thumb.jpg?v=1798564478507",
-      "updated_at": "2026-12-26T01:19:48.604Z"
+      "updated_at": "2026-12-26T01:19:48.604Z",
+      "event_type": "pernikahan"
+    }
+  ],
+  "event_types": [
+    {
+      "event_type": "pernikahan",
+      "label": "Undangan Pernikahan",
+      "count": 210
+    },
+    {
+      "event_type": "aqiqah",
+      "label": "Undangan Aqiqah",
+      "count": 8
+    },
+    {
+      "event_type": "ulang_tahun",
+      "label": "Undangan Ulang Tahun",
+      "count": 4
     }
   ]
 }
