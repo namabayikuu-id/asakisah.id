@@ -40,6 +40,74 @@ export function isAllowedAdminGoogleEmail(email, allowedEmails = DEFAULT_ADMIN_G
   return allowedEmails.some((allowed) => normalizeEmail(allowed) === normalized);
 }
 
+export function generateAdminPortalKey() {
+  return crypto.randomBytes(24).toString('base64url');
+}
+
+export function hashPortalKey(plainKey) {
+  return crypto.createHash('sha256').update(String(plainKey || '').trim(), 'utf8').digest('hex');
+}
+
+function derivePortalCipherKey(jwtSecret) {
+  return crypto.createHash('sha256').update(`asakisah:admin-portal-v1:${String(jwtSecret || '')}`, 'utf8').digest();
+}
+
+export function encryptPortalKey(plainKey, jwtSecret) {
+  const key = derivePortalCipherKey(jwtSecret);
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const encrypted = Buffer.concat([cipher.update(String(plainKey || ''), 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return {
+    iv: iv.toString('base64'),
+    tag: tag.toString('base64'),
+    data: encrypted.toString('base64')
+  };
+}
+
+export function decryptPortalKey(encryptedObj, jwtSecret) {
+  try {
+    if (!encryptedObj || typeof encryptedObj !== 'object') return '';
+    const key = derivePortalCipherKey(jwtSecret);
+    const iv = Buffer.from(String(encryptedObj.iv || ''), 'base64');
+    const tag = Buffer.from(String(encryptedObj.tag || ''), 'base64');
+    const data = Buffer.from(String(encryptedObj.data || ''), 'base64');
+    if (iv.length !== 12 || tag.length !== 16 || !data.length) return '';
+    const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+    decipher.setAuthTag(tag);
+    return Buffer.concat([decipher.update(data), decipher.final()]).toString('utf8');
+  } catch {
+    return '';
+  }
+}
+
+export function verifyAdminPortalGate({
+  configuredKey = '',
+  configuredKeyHash = '',
+  providedKey = '',
+  providedIntent = ''
+} = {}) {
+  const expected = String(configuredKey || '').trim();
+  const expectedHexHash = String(configuredKeyHash || '').trim().toLowerCase();
+  if (expected) {
+    const candidate = String(providedKey || '').trim();
+    if (!candidate) return false;
+    const expectedDigest = crypto.createHash('sha256').update(expected, 'utf8').digest();
+    const candidateDigest = crypto.createHash('sha256').update(candidate, 'utf8').digest();
+    return crypto.timingSafeEqual(expectedDigest, candidateDigest);
+  }
+  if (/^[0-9a-f]{64}$/.test(expectedHexHash)) {
+    const candidate = String(providedKey || '').trim();
+    if (!candidate) return false;
+    const expectedDigest = Buffer.from(expectedHexHash, 'hex');
+    const candidateDigest = crypto.createHash('sha256').update(candidate, 'utf8').digest();
+    return crypto.timingSafeEqual(expectedDigest, candidateDigest);
+  }
+  // Transition fallback before a custom portal key is activated in dashboard or .env:
+  // still requires explicit hidden portal entry intent (never sent on public login).
+  return String(providedIntent || '').trim() === '1';
+}
+
 function parseCacheMaxAgeMs(cacheControlHeader) {
   const match = String(cacheControlHeader || '').match(/max-age=(\d+)/i);
   if (!match) return DEFAULT_CACHE_TTL_MS;

@@ -6,8 +6,13 @@ import {
   DEFAULT_ADMIN_GOOGLE_EMAILS,
   GoogleAuthError,
   createGoogleIdTokenVerifier,
+  decryptPortalKey,
+  encryptPortalKey,
+  generateAdminPortalKey,
+  hashPortalKey,
   isAllowedAdminGoogleEmail,
-  parseAllowedAdminGoogleEmails
+  parseAllowedAdminGoogleEmails,
+  verifyAdminPortalGate
 } from './googleAuth.js';
 
 function createRsaFixture(kid) {
@@ -198,3 +203,32 @@ test('verifyGoogleIdToken refreshes JWKS on key rotation and rejects unknown key
     (err) => err instanceof GoogleAuthError && err.status === 401
   );
 });
+
+test('verifyAdminPortalGate enforces secret key in constant time when configured and intent fallback otherwise', () => {
+  const secret = '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08';
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: secret }), true);
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: `${secret}x` }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: 'wrong-key' }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKey: secret, providedKey: '', providedIntent: '1' }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKey: '', providedKey: '', providedIntent: '1' }), true);
+  assert.equal(verifyAdminPortalGate({ configuredKey: '', providedKey: '', providedIntent: '' }), false);
+});
+
+test('DB-backed portal key generation, AES-256-GCM encryption, and SHA-256 hash verification', () => {
+  const jwtSecret = 'test-super-secret-jwt-key-at-least-32-chars-long';
+  const generated = generateAdminPortalKey();
+  assert.equal(generated.length, 32);
+
+  const hash = hashPortalKey(generated);
+  assert.match(hash, /^[0-9a-f]{64}$/);
+  assert.equal(verifyAdminPortalGate({ configuredKeyHash: hash, providedKey: generated }), true);
+  assert.equal(verifyAdminPortalGate({ configuredKeyHash: hash, providedKey: 'wrong-key' }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKeyHash: hash, providedKey: '', providedIntent: '1' }), false);
+
+  const encrypted = encryptPortalKey(generated, jwtSecret);
+  assert.equal(decryptPortalKey(encrypted, jwtSecret), generated);
+  assert.equal(decryptPortalKey(encrypted, 'different-jwt-secret'), '');
+  assert.equal(decryptPortalKey({ ...encrypted, tag: Buffer.alloc(16).toString('base64') }, jwtSecret), '');
+});
+
+

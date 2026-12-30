@@ -10,7 +10,16 @@ import PDFDocument from 'pdfkit';
 import { config, validateConfig } from './config.js';
 import { getAdminAccess, getAffiliateProfile, initializeDatabase, pool, writeAuditLog } from './db.js';
 import { createToken, requireActiveSeller, requireAuth, requirePermission, requireResellerStorefront } from './auth.js';
-import { GoogleAuthError, isAllowedAdminGoogleEmail, verifyGoogleIdToken } from './googleAuth.js';
+import {
+  GoogleAuthError,
+  decryptPortalKey,
+  encryptPortalKey,
+  generateAdminPortalKey,
+  hashPortalKey,
+  isAllowedAdminGoogleEmail,
+  verifyAdminPortalGate,
+  verifyGoogleIdToken
+} from './googleAuth.js';
 import {
   auditAllTemplateAssets,
   exportTemplateBundle,
@@ -392,6 +401,176 @@ app.post('/api/utils/resolve-map-link', requireAuth, async (req, res) => {
 // =============================================================================
 // AUTHENTICATION
 // =============================================================================
+const ADMIN_PORTAL_SETTING_KEY = 'admin_portal_security';
+let adminPortalSettingsCache = { data: null, expiresAt: 0 };
+
+async function getAdminPortalSecuritySettings({ force = false } = {}) {
+  const now = Date.now();
+  if (!force && adminPortalSettingsCache.data && now < adminPortalSettingsCache.expiresAt) {
+    return adminPortalSettingsCache.data;
+  }
+  try {
+    const { rows } = await pool.query(
+      'SELECT setting_value, updated_at FROM platform_settings WHERE setting_key = $1',
+      [ADMIN_PORTAL_SETTING_KEY]
+    );
+    const val = rows[0]?.setting_value && typeof rows[0].setting_value === 'object'
+      ? rows[0].setting_value
+      : {};
+    const parsed = {
+      keyHash: String(val.key_hash || '').trim().toLowerCase(),
+      encryptedKey: val.encrypted_key && typeof val.encrypted_key === 'object' ? val.encrypted_key : null,
+      googleOnly: Boolean(val.google_only),
+      updatedAt: rows[0]?.updated_at || null
+    };
+    adminPortalSettingsCache = { data: parsed, expiresAt: now + 30_000 };
+    return parsed;
+  } catch {
+    return { keyHash: '', encryptedKey: null, googleOnly: false, updatedAt: null };
+  }
+}
+
+async function saveAdminPortalSecuritySettings(nextValue, adminId) {
+  const { rows } = await pool.query(
+    `INSERT INTO platform_settings (setting_key, setting_value, updated_by, updated_at)
+     VALUES ($1, $2::jsonb, $3, NOW())
+     ON CONFLICT (setting_key) DO UPDATE
+       SET setting_value = EXCLUDED.setting_value,
+           updated_by = EXCLUDED.updated_by,
+           updated_at = NOW()
+     RETURNING setting_value, updated_at`,
+    [ADMIN_PORTAL_SETTING_KEY, JSON.stringify(nextValue), adminId]
+  );
+  const val = rows[0]?.setting_value || {};
+  const parsed = {
+    keyHash: String(val.key_hash || '').trim().toLowerCase(),
+    encryptedKey: val.encrypted_key && typeof val.encrypted_key === 'object' ? val.encrypted_key : null,
+    googleOnly: Boolean(val.google_only),
+    updatedAt: rows[0]?.updated_at || null
+  };
+  adminPortalSettingsCache = { data: parsed, expiresAt: Date.now() + 30_000 };
+  return parsed;
+}
+
+function buildAdminPortalSecurityResponse(dbSettings) {
+  const envKeySet = Boolean(config.adminPortalKey);
+  const dbKeySet = Boolean(dbSettings.keyHash);
+  const keySource = envKeySet ? 'env' : (dbKeySet ? 'database' : 'none');
+  const decryptedKey = (!envKeySet && dbKeySet && dbSettings.encryptedKey)
+    ? decryptPortalKey(dbSettings.encryptedKey, config.jwtSecret)
+    : '';
+  return {
+    has_custom_key: envKeySet || dbKeySet,
+    key_source: keySource,
+    portal_key: keySource === 'database' ? (decryptedKey || null) : null,
+    google_only: config.adminGoogleOnly || Boolean(dbSettings.googleOnly),
+    google_only_env_forced: Boolean(config.adminGoogleOnly),
+    google_login_configured: Boolean(config.googleClientId && config.googleAdminEmails.length > 0),
+    allowed_google_emails: config.googleAdminEmails,
+    updated_at: dbSettings.updatedAt
+  };
+}
+
+function requireMasterAdminRole(req, res, next) {
+  if (!req.admin?.role_keys?.includes('master_admin')) {
+    return res.status(403).json({ message: 'Hanya Master Administrator yang dapat mengakses pengaturan ini.' });
+  }
+  return next();
+}
+
+async function isAdminPortalAuthorized(req) {
+  const dbSettings = await getAdminPortalSecuritySettings();
+  return verifyAdminPortalGate({
+    configuredKey: config.adminPortalKey,
+    configuredKeyHash: dbSettings.keyHash,
+    providedKey: req.get('x-admin-portal-key') || '',
+    providedIntent: req.get('x-admin-portal-intent') || ''
+  });
+}
+
+app.get('/api/master/security/admin-portal', requireAuth, requireMasterAdminRole, async (_req, res, next) => {
+  try {
+    const dbSettings = await getAdminPortalSecuritySettings({ force: true });
+    return res.json(buildAdminPortalSecurityResponse(dbSettings));
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/master/security/admin-portal/rotate-key', requireAuth, requireMasterAdminRole, async (req, res, next) => {
+  try {
+    if (config.adminPortalKey) {
+      return res.status(409).json({
+        message: 'Kunci portal saat ini dikunci melalui variabel environment server (ADMIN_PORTAL_KEY).'
+      });
+    }
+    const prev = await getAdminPortalSecuritySettings({ force: true });
+    const nextKey = generateAdminPortalKey();
+    const saved = await saveAdminPortalSecuritySettings({
+      key_hash: hashPortalKey(nextKey),
+      encrypted_key: encryptPortalKey(nextKey, config.jwtSecret),
+      google_only: prev.googleOnly
+    }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'admin_portal_key_rotated');
+    return res.json({
+      ...buildAdminPortalSecurityResponse(saved),
+      portal_key: nextKey,
+      message: 'Kunci rahasia portal Administrator berhasil dibuat. Simpan/bookmark link rahasia Anda sekarang.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.delete('/api/master/security/admin-portal/key', requireAuth, requireMasterAdminRole, async (req, res, next) => {
+  try {
+    if (config.adminPortalKey) {
+      return res.status(409).json({
+        message: 'Kunci portal saat ini dikunci melalui variabel environment server (ADMIN_PORTAL_KEY).'
+      });
+    }
+    const prev = await getAdminPortalSecuritySettings({ force: true });
+    const saved = await saveAdminPortalSecuritySettings({
+      key_hash: '',
+      encrypted_key: null,
+      google_only: prev.googleOnly
+    }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'admin_portal_key_cleared');
+    return res.json({
+      ...buildAdminPortalSecurityResponse(saved),
+      message: 'Kunci kustom dihapus. Akses login admin kembali memakai gerbang tersembunyi #portal.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.patch('/api/master/security/admin-portal', requireAuth, requireMasterAdminRole, async (req, res, next) => {
+  try {
+    const googleOnly = Boolean(req.body?.googleOnly);
+    if (googleOnly && (!config.googleClientId || !config.googleAdminEmails.length)) {
+      return res.status(400).json({
+        message: 'Login Google Administrator belum aktif di server sehingga login password tidak dapat dinonaktifkan.'
+      });
+    }
+    const prev = await getAdminPortalSecuritySettings({ force: true });
+    const saved = await saveAdminPortalSecuritySettings({
+      key_hash: prev.keyHash,
+      encrypted_key: prev.encryptedKey,
+      google_only: googleOnly
+    }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'admin_portal_settings_updated', { googleOnly });
+    return res.json({
+      ...buildAdminPortalSecurityResponse(saved),
+      message: googleOnly
+        ? 'Mode Google-Only aktif: login password untuk Master Administrator dinonaktifkan.'
+        : 'Mode Google-Only dinonaktifkan: Master Administrator dapat masuk via Google atau password di portal tersembunyi.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -408,9 +587,22 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
     }
     if (!admin.is_active) return res.status(403).json({ message: 'This account has been disabled.' });
 
+    const access = await getAdminAccess(admin.id);
+    if (access?.role_keys?.includes('master_admin')) {
+      const dbSettings = await getAdminPortalSecuritySettings();
+      const enforceGoogleOnly = config.adminGoogleOnly || Boolean(dbSettings.googleOnly);
+      if (enforceGoogleOnly) {
+        await writeAuditLog(admin.id, 'login_admin_denied', { reason: 'google_only_enforced' }).catch(() => {});
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+      if (!(await isAdminPortalAuthorized(req))) {
+        await writeAuditLog(admin.id, 'login_admin_denied', { reason: 'public_login_blocked' }).catch(() => {});
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+    }
+
     await pool.query('UPDATE admins SET last_login_at = NOW() WHERE id = $1', [admin.id]);
     await writeAuditLog(admin.id, 'login');
-    const access = await getAdminAccess(admin.id);
     const token = createToken(access);
     return res.json({
       token,
@@ -428,16 +620,30 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   }
 });
 
-app.get('/api/auth/google/config', (_req, res) => {
-  const enabled = Boolean(config.googleClientId && config.googleAdminEmails.length > 0);
-  return res.json({
-    enabled,
-    clientId: enabled ? config.googleClientId : null
-  });
+app.get('/api/auth/google/config', authRateLimit, async (req, res, next) => {
+  try {
+    if (!(await isAdminPortalAuthorized(req))) {
+      return res.status(404).json({ message: 'Not found.' });
+    }
+    const dbSettings = await getAdminPortalSecuritySettings();
+    const enabled = Boolean(config.googleClientId && config.googleAdminEmails.length > 0);
+    return res.json({
+      enabled,
+      clientId: enabled ? config.googleClientId : null,
+      portalUnlocked: true,
+      keyRequired: Boolean(config.adminPortalKey || dbSettings.keyHash)
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 app.post('/api/auth/google', authRateLimit, async (req, res, next) => {
   try {
+    if (!(await isAdminPortalAuthorized(req))) {
+      await writeAuditLog(null, 'login_google_denied', { reason: 'missing_portal_key' }).catch(() => {});
+      return res.status(404).json({ message: 'Not found.' });
+    }
     if (!config.googleClientId) {
       return res.status(503).json({ message: 'Login Google Administrator belum dikonfigurasi di server.' });
     }
