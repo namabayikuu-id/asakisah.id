@@ -166,6 +166,17 @@ export async function initializeDatabase() {
     CREATE INDEX IF NOT EXISTS sellers_status_expiry_idx ON sellers (status, expiry_date);
     CREATE INDEX IF NOT EXISTS sellers_partner_type_idx ON sellers (partner_type);
 
+    CREATE TABLE IF NOT EXISTS seller_media_assets (
+      seller_row_id INTEGER NOT NULL REFERENCES sellers(id) ON DELETE CASCADE,
+      asset_kind VARCHAR(30) NOT NULL CHECK (asset_kind IN ('logo', 'qris_manual')),
+      original_name VARCHAR(255) NOT NULL DEFAULT '',
+      mime_type VARCHAR(60) NOT NULL,
+      byte_size INTEGER NOT NULL CHECK (byte_size > 0 AND byte_size <= 262144),
+      file_data BYTEA NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (seller_row_id, asset_kind)
+    );
+
     CREATE TABLE IF NOT EXISTS seller_invoices (
       id SERIAL PRIMARY KEY,
       seller_row_id INTEGER NOT NULL REFERENCES sellers(id) ON DELETE CASCADE,
