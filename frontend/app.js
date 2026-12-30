@@ -547,7 +547,152 @@ function ensureFinanceUI() {
         <ul id="finance-upcoming" class="activity-list"></ul>
       </article>
     </div>
+    <article id="master-admin-portal-security" class="panel hidden" style="min-height:0;margin-top:1.25rem">
+      <div class="panel-title">
+        <div>
+          <h2>Keamanan Akses Login Administrator</h2>
+          <span>Rute publik <code>/admin</code> nonaktif (404) &amp; UI login admin tersembunyi dari halaman login umum.</span>
+        </div>
+        <span id="admin-sec-badge" class="pill-badge">Tersembunyi</span>
+      </div>
+      <div id="admin-sec-body" style="display:grid;gap:.85rem;margin-top:.85rem"></div>
+      <p id="admin-sec-status" class="muted" style="margin:.65rem 0 0;font-size:.82rem"></p>
+    </article>
   `;
+}
+
+let masterPortalSecurityState = null;
+
+function buildAdminPortalBookmarkUrl(portalKey) {
+  const base = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}index.html`;
+  return portalKey ? `${base}#portal=${encodeURIComponent(portalKey)}` : `${base}#portal`;
+}
+
+function renderMasterPortalSecurity(sec) {
+  ensureFinanceUI();
+  masterPortalSecurityState = sec;
+  const panel = $('#master-admin-portal-security');
+  const body = $('#admin-sec-body');
+  const badge = $('#admin-sec-badge');
+  if (!panel || !body) return;
+  panel.classList.remove('hidden');
+
+  const keySource = sec?.key_source || 'none';
+  const hasCustomKey = Boolean(sec?.has_custom_key);
+  const portalUrl = keySource === 'env'
+    ? '(Dikonfigurasi lewat variabel environment server ADMIN_PORTAL_KEY)'
+    : buildAdminPortalBookmarkUrl(sec?.portal_key || '');
+
+  if (badge) {
+    badge.textContent = hasCustomKey ? 'Kunci Rahasia Aktif' : 'Mode Tersembunyi (#portal)';
+    badge.style.background = hasCustomKey ? '#ecfdf3' : '#fef6e4';
+    badge.style.color = hasCustomKey ? '#14734c' : '#8c5a12';
+  }
+
+  const emailsText = Array.isArray(sec?.allowed_google_emails) && sec.allowed_google_emails.length
+    ? sec.allowed_google_emails.join(', ')
+    : 'samuelandi1403@gmail.com';
+
+  body.innerHTML = `
+    <div style="display:grid;gap:.45rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#faf7f1">
+      <div style="font-size:.78rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.05em">Link Rahasia Login Administrator (Simpan di Bookmark Pribadi)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
+        <code id="admin-sec-url-code" style="flex:1;min-width:220px;padding:.55rem .75rem;border-radius:8px;background:#fff;border:1px solid #e3dacb;font-size:.8rem;word-break:break-all">${escapeHtml(portalUrl)}</code>
+        ${keySource !== 'env' ? '<button type="button" id="btn-copy-admin-portal-url" class="table-action primary-action">Salin Link Rahasia</button>' : ''}
+      </div>
+      <small class="muted" style="margin:0;line-height:1.45">
+        ${hasCustomKey
+          ? 'Hanya link dengan kunci rahasia ini yang bisa membuka login Administrator. Tanpa kunci ini, <code>/admin</code> dan endpoint Google Login mengembalikan 404.'
+          : 'Saat ini akses admin tersembunyi via <code>#portal</code>. Klik <strong>Aktifkan Kunci Rahasia</strong> di bawah agar link memakai kunci acak 32 karakter (tanpa perlu kontak orang VPS).'}
+      </small>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.25rem">
+        ${keySource !== 'env' ? `<button type="button" id="btn-rotate-admin-portal-key" class="table-action accent-action">${hasCustomKey ? 'Ganti / Putar Kunci Rahasia Baru' : 'Aktifkan Kunci Rahasia Portal Admin'}</button>` : ''}
+        ${keySource === 'database' ? '<button type="button" id="btn-clear-admin-portal-key" class="table-action danger-action">Hapus Kunci Kustom</button>' : ''}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff">
+      <div style="min-width:220px;flex:1">
+        <strong style="display:block;font-size:.9rem">Wajibkan Login Google Saja untuk Master Admin</strong>
+        <small class="muted" style="margin:.2rem 0 0;display:block">Email Google resmi: <code>${escapeHtml(emailsText)}</code>. Jika aktif, login password untuk Master Admin dinonaktifkan sepenuhnya.</small>
+      </div>
+      <label class="switch-label" style="margin:0;white-space:nowrap">
+        <input type="checkbox" id="toggle-admin-google-only" ${sec?.google_only ? 'checked' : ''} ${sec?.google_only_env_forced || !sec?.google_login_configured ? 'disabled' : ''} />
+        <span>${sec?.google_only ? 'Aktif (Google Saja)' : 'Nonaktif'}</span>
+      </label>
+    </div>
+  `;
+
+  $('#btn-copy-admin-portal-url')?.addEventListener('click', () => {
+    copyText(portalUrl, null, 'Link rahasia login Administrator disalin! Simpan di bookmark pribadi Anda.');
+  });
+
+  $('#btn-rotate-admin-portal-key')?.addEventListener('click', async () => {
+    const promptMsg = hasCustomKey
+      ? 'Buat kunci rahasia baru? Link login admin yang lama akan langsung tidak berlaku (404).'
+      : 'Aktifkan kunci rahasia 32 karakter? Setelah aktif, hanya link rahasia baru yang bisa membuka login Administrator.';
+    if (!confirm(promptMsg)) return;
+    const statusEl = $('#admin-sec-status');
+    try {
+      const updated = await api('/master/security/admin-portal/rotate-key', { method: 'POST' });
+      if (updated?.portal_key) {
+        try {
+          sessionStorage.setItem(PORTAL_INTENT_STORAGE, '1');
+          sessionStorage.setItem(PORTAL_KEY_STORAGE, updated.portal_key);
+        } catch { /* ignore */ }
+      }
+      renderMasterPortalSecurity(updated);
+      if (statusEl) {
+        statusEl.style.color = '#14734c';
+        statusEl.textContent = `✓ ${updated.message || 'Kunci rahasia portal aktif! Segera salin & bookmark link di atas.'}`;
+      }
+    } catch (error) {
+      if (statusEl) {
+        statusEl.style.color = '#b42318';
+        statusEl.textContent = error.message;
+      }
+    }
+  });
+
+  $('#btn-clear-admin-portal-key')?.addEventListener('click', async () => {
+    if (!confirm('Hapus kunci rahasia kustom dan kembali ke mode #portal standar?')) return;
+    const statusEl = $('#admin-sec-status');
+    try {
+      const updated = await api('/master/security/admin-portal/key', { method: 'DELETE' });
+      try { sessionStorage.removeItem(PORTAL_KEY_STORAGE); } catch { /* ignore */ }
+      renderMasterPortalSecurity(updated);
+      if (statusEl) {
+        statusEl.style.color = '#14734c';
+        statusEl.textContent = `✓ ${updated.message || 'Kunci kustom dihapus.'}`;
+      }
+    } catch (error) {
+      if (statusEl) {
+        statusEl.style.color = '#b42318';
+        statusEl.textContent = error.message;
+      }
+    }
+  });
+
+  $('#toggle-admin-google-only')?.addEventListener('change', async (e) => {
+    const nextVal = Boolean(e.target.checked);
+    const statusEl = $('#admin-sec-status');
+    try {
+      const updated = await api('/master/security/admin-portal', {
+        method: 'PATCH',
+        body: JSON.stringify({ googleOnly: nextVal })
+      });
+      renderMasterPortalSecurity(updated);
+      if (statusEl) {
+        statusEl.style.color = '#14734c';
+        statusEl.textContent = `✓ ${updated.message || 'Pengaturan diperbarui.'}`;
+      }
+    } catch (error) {
+      e.target.checked = !nextVal;
+      if (statusEl) {
+        statusEl.style.color = '#b42318';
+        statusEl.textContent = error.message;
+      }
+    }
+  });
 }
 
 function renderFinance(data) {
@@ -1524,6 +1669,9 @@ function renderMasterAffiliates(data) {
 
 async function loadMasterData() {
   const requests = [];
+  if (state.profile?.role_keys?.includes('master_admin')) {
+    requests.push(api('/master/security/admin-portal').then(renderMasterPortalSecurity).catch(() => {}));
+  }
   if (can('sellers.view')) {
     requests.push(api('/master/finance').then(renderFinance));
     requests.push(api('/master/seller-leads').then((data) => {

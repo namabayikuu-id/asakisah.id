@@ -55,6 +55,13 @@ export async function initializeDatabase() {
     CREATE INDEX IF NOT EXISTS audit_logs_admin_created_idx ON audit_logs (admin_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS audit_logs_created_idx ON audit_logs (created_at DESC);
 
+    CREATE TABLE IF NOT EXISTS platform_settings (
+      setting_key VARCHAR(80) PRIMARY KEY,
+      setting_value JSONB NOT NULL DEFAULT '{}'::jsonb,
+      updated_by INTEGER REFERENCES admins(id) ON DELETE SET NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
     CREATE TABLE IF NOT EXISTS roles (
       id SERIAL PRIMARY KEY,
       role_key VARCHAR(80) UNIQUE NOT NULL,

@@ -6,6 +6,10 @@ import {
   DEFAULT_ADMIN_GOOGLE_EMAILS,
   GoogleAuthError,
   createGoogleIdTokenVerifier,
+  decryptPortalKey,
+  encryptPortalKey,
+  generateAdminPortalKey,
+  hashPortalKey,
   isAllowedAdminGoogleEmail,
   parseAllowedAdminGoogleEmails,
   verifyAdminPortalGate
@@ -209,4 +213,22 @@ test('verifyAdminPortalGate enforces secret key in constant time when configured
   assert.equal(verifyAdminPortalGate({ configuredKey: '', providedKey: '', providedIntent: '1' }), true);
   assert.equal(verifyAdminPortalGate({ configuredKey: '', providedKey: '', providedIntent: '' }), false);
 });
+
+test('DB-backed portal key generation, AES-256-GCM encryption, and SHA-256 hash verification', () => {
+  const jwtSecret = 'test-super-secret-jwt-key-at-least-32-chars-long';
+  const generated = generateAdminPortalKey();
+  assert.equal(generated.length, 32);
+
+  const hash = hashPortalKey(generated);
+  assert.match(hash, /^[0-9a-f]{64}$/);
+  assert.equal(verifyAdminPortalGate({ configuredKeyHash: hash, providedKey: generated }), true);
+  assert.equal(verifyAdminPortalGate({ configuredKeyHash: hash, providedKey: 'wrong-key' }), false);
+  assert.equal(verifyAdminPortalGate({ configuredKeyHash: hash, providedKey: '', providedIntent: '1' }), false);
+
+  const encrypted = encryptPortalKey(generated, jwtSecret);
+  assert.equal(decryptPortalKey(encrypted, jwtSecret), generated);
+  assert.equal(decryptPortalKey(encrypted, 'different-jwt-secret'), '');
+  assert.equal(decryptPortalKey({ ...encrypted, tag: Buffer.alloc(16).toString('base64') }, jwtSecret), '');
+});
+
 
