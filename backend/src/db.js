@@ -353,12 +353,20 @@ export async function initializeDatabase() {
     ALTER TABLE client_template_workspaces ADD COLUMN IF NOT EXISTS is_published BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE client_template_workspaces ADD COLUMN IF NOT EXISTS allow_client_edit BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE client_template_workspaces ADD COLUMN IF NOT EXISTS published_at TIMESTAMPTZ;
+    ALTER TABLE client_template_workspaces ADD COLUMN IF NOT EXISTS expires_at TIMESTAMPTZ;
+    ALTER TABLE client_template_workspaces ADD COLUMN IF NOT EXISTS expired_cleaned_at TIMESTAMPTZ;
     ALTER TABLE client_template_workspaces ADD COLUMN IF NOT EXISTS view_count INTEGER NOT NULL DEFAULT 0;
+
+    UPDATE client_template_workspaces
+    SET expires_at = COALESCE(published_at, created_at, NOW()) + INTERVAL '30 days'
+    WHERE expires_at IS NULL;
 
     CREATE UNIQUE INDEX IF NOT EXISTS client_template_workspaces_public_slug_unique
       ON client_template_workspaces (public_slug) WHERE public_slug IS NOT NULL;
     CREATE INDEX IF NOT EXISTS client_template_workspaces_seller_status_idx
       ON client_template_workspaces (seller_id, status);
+    CREATE INDEX IF NOT EXISTS client_template_workspaces_expires_at_idx
+      ON client_template_workspaces (expires_at) WHERE expires_at IS NOT NULL;
 
     CREATE TABLE IF NOT EXISTS workspace_uploads (
       id BIGSERIAL PRIMARY KEY,

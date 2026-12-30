@@ -40,14 +40,99 @@ import {
   sanitizePartnerPaymentConfigForDashboard,
   verifyQrisWebhookSignature
 } from './qrisGateway.js';
+import {
+  buildFullZipExport,
+  buildStandaloneHtmlExport
+} from './invitationExport.js';
 
 validateConfig();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const FRONTEND_DIR = path.resolve(__dirname, '../../frontend');
 const FRONTEND_TEMPLATES_DIR = path.resolve(__dirname, '../../frontend/templates');
 const TEMPLATES_SEED_DIR = path.resolve(__dirname, '../../templates-seed');
 const AUTOMATION_DIR = path.resolve(__dirname, '../../automation');
+
+const INVITATION_LIFETIME_DAYS = Math.max(1, Number(process.env.INVITATION_LIFETIME_DAYS || 30));
+const INVITATION_CLEANUP_GRACE_DAYS = Math.max(0, Number(process.env.INVITATION_CLEANUP_GRACE_DAYS || 7));
+
+function computeInvitationExpiryMeta(row) {
+  const rawExpiry = row?.expires_at
+    || (row?.published_at ? new Date(new Date(row.published_at).getTime() + INVITATION_LIFETIME_DAYS * 86400000) : null)
+    || (row?.workspace_created_at ? new Date(new Date(row.workspace_created_at).getTime() + INVITATION_LIFETIME_DAYS * 86400000) : null);
+  if (!rawExpiry) {
+    return {
+      expires_at: null,
+      is_expired: false,
+      days_remaining: INVITATION_LIFETIME_DAYS,
+      hours_remaining: INVITATION_LIFETIME_DAYS * 24,
+      can_export: Boolean(row?.template_slug)
+    };
+  }
+  const expMs = new Date(rawExpiry).getTime();
+  if (!Number.isFinite(expMs)) {
+    return {
+      expires_at: null,
+      is_expired: false,
+      days_remaining: INVITATION_LIFETIME_DAYS,
+      hours_remaining: INVITATION_LIFETIME_DAYS * 24,
+      can_export: Boolean(row?.template_slug)
+    };
+  }
+  const diffMs = expMs - Date.now();
+  const isExpired = diffMs <= 0;
+  const daysRemaining = isExpired ? 0 : Math.max(0, Math.ceil(diffMs / 86400000));
+  const hoursRemaining = isExpired ? 0 : Math.max(0, Math.ceil(diffMs / 3600000));
+  return {
+    expires_at: new Date(expMs).toISOString(),
+    is_expired: isExpired,
+    days_remaining: daysRemaining,
+    hours_remaining: hoursRemaining,
+    can_export: !isExpired && Boolean(row?.template_slug)
+  };
+}
+
+async function cleanupExpiredInvitations() {
+  try {
+    // 1. Auto-unpublish any invitation that passed its 30-day expires_at
+    const unpub = await pool.query(`
+      UPDATE client_template_workspaces
+      SET is_published = FALSE, updated_at = NOW()
+      WHERE is_published = TRUE AND expires_at IS NOT NULL AND expires_at <= NOW()
+      RETURNING client_id
+    `);
+
+    // 2. After grace period (default 7 days post-expiry), purge heavy binary uploads & design revisions to keep server lean
+    const stale = await pool.query(`
+      SELECT client_id FROM client_template_workspaces
+      WHERE expires_at IS NOT NULL
+        AND expires_at <= NOW() - make_interval(days => $1)
+        AND expired_cleaned_at IS NULL
+    `, [INVITATION_CLEANUP_GRACE_DAYS]);
+
+    let purgedUploads = 0;
+    let purgedRevisions = 0;
+    for (const row of stale.rows) {
+      const delUp = await pool.query('DELETE FROM workspace_uploads WHERE client_id = $1', [row.client_id]);
+      const delRev = await pool.query("DELETE FROM design_revisions WHERE scope = 'workspace' AND client_id = $1", [row.client_id]);
+      await pool.query(
+        'UPDATE client_template_workspaces SET is_published = FALSE, expired_cleaned_at = NOW(), updated_at = NOW() WHERE client_id = $1',
+        [row.client_id]
+      );
+      purgedUploads += delUp.rowCount || 0;
+      purgedRevisions += delRev.rowCount || 0;
+    }
+
+    if ((unpub.rowCount || 0) > 0 || stale.rows.length > 0) {
+      console.log(
+        `[InvitationExpiryCleanup] Unpublished=${unpub.rowCount || 0}, CleanedWorkspaces=${stale.rows.length}, PurgedUploads=${purgedUploads}, PurgedRevisions=${purgedRevisions}`
+      );
+    }
+  } catch (error) {
+    console.error('[InvitationExpiryCleanup] Error:', error.message);
+  }
+}
 
 function templateHasFiles(slug) {
   if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return false;
@@ -713,6 +798,7 @@ async function handlePublicInvitationSharePage(req, res, next) {
     }
     const { rows } = await pool.query(`
       SELECT w.client_id, w.public_slug, w.invitation_title, w.share_config,
+        w.is_published, w.published_at, w.expires_at, w.created_at AS workspace_created_at,
         c.company_name, t.name AS template_name, t.slug AS template_slug,
         s.seller_name,
         (
@@ -724,12 +810,36 @@ async function handlePublicInvitationSharePage(req, res, next) {
       JOIN clients c ON c.id = w.client_id
       JOIN invitation_templates t ON t.id = w.template_id
       LEFT JOIN sellers s ON s.admin_id = w.seller_id
-      WHERE w.public_slug = $1 AND w.is_published = TRUE
+      WHERE w.public_slug = $1
     `, [publicSlug]);
 
     const item = rows[0];
     if (!item) {
-      return res.status(404).send('<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Undangan Tidak Ditemukan</title></head><body style="font-family:sans-serif;text-align:center;padding:4rem"><h2>Undangan tidak ditemukan atau belum dipublikasikan.</h2></body></html>');
+      return res.status(404).send('<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan Tidak Ditemukan</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#1c1510;color:#fef8ea;text-align:center;padding:2rem"><div><h2 style="margin:0 0 .5rem">Undangan tidak ditemukan</h2><p style="opacity:.8;max-width:420px;line-height:1.6">Tautan undangan ini tidak ditemukan atau belum dipublikasikan.</p></div></body></html>');
+    }
+    const expiryMeta = computeInvitationExpiryMeta(item);
+    if (expiryMeta.is_expired) {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store');
+      return res.status(410).send(`<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masa Aktif Undangan Berakhir · ${escapeHtmlAttr(item.invitation_title || item.company_name || 'Undangan Digital')}</title>
+</head>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(155deg,#16100c,#2c2016);color:#fef8ea;text-align:center;padding:1.75rem">
+  <div style="max-width:460px;padding:2rem 1.6rem;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(212,162,76,.35);box-shadow:0 24px 60px rgba(0,0,0,.4)">
+    <div style="font-size:2rem;margin-bottom:.65rem">⏳</div>
+    <p style="margin:0 0 .35rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#f4d898;font-weight:700">Masa Aktif 30 Hari Selesai</p>
+    <h1 style="margin:0 0 .75rem;font-size:1.45rem;line-height:1.3">${escapeHtmlAttr(item.invitation_title || item.company_name || 'Undangan Digital')}</h1>
+    <p style="margin:0;color:#dfd4c2;font-size:.92rem;line-height:1.65">Masa tayang undangan digital ini (${INVITATION_LIFETIME_DAYS} hari) di server telah berakhir. Apabila Anda adalah pemilik undangan, hubungi ${escapeHtmlAttr(item.seller_name || 'penyedia undangan Anda')} untuk perpanjangan atau gunakan file arsip HTML/ZIP yang telah Anda unduh.</p>
+  </div>
+</body>
+</html>`);
+    }
+    if (!item.is_published) {
+      return res.status(404).send('<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan Belum Dipublikasikan</title></head><body style="margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#1c1510;color:#fef8ea;text-align:center;padding:2rem"><div><h2 style="margin:0 0 .5rem">Undangan belum dipublikasikan</h2><p style="opacity:.8;max-width:420px;line-height:1.6">Silakan hubungi pemilik undangan untuk tautan terbaru.</p></div></body></html>');
     }
 
     const cfg = item.share_config || {};
@@ -806,7 +916,7 @@ app.get('/api/public/invitations/:publicSlug', async (req, res, next) => {
     }
     const { rows } = await pool.query(`
       SELECT w.client_id, w.public_slug, w.invitation_title, w.design_data, w.asset_data, w.share_config,
-        w.is_published, w.published_at, w.view_count,
+        w.is_published, w.published_at, w.expires_at, w.created_at AS workspace_created_at, w.view_count,
         c.company_name, c.deadline,
         t.name AS template_name, t.slug AS template_slug,
         s.seller_name, s.seller_domain, s.whatsapp_number AS seller_whatsapp, s.status AS seller_status
@@ -818,7 +928,18 @@ app.get('/api/public/invitations/:publicSlug', async (req, res, next) => {
     `, [publicSlug]);
 
     const item = rows[0];
-    if (!item || !item.is_published) {
+    if (!item) {
+      return res.status(404).json({ message: 'Undangan belum dipublikasikan atau tidak ditemukan.' });
+    }
+    const expiryMeta = computeInvitationExpiryMeta(item);
+    if (expiryMeta.is_expired) {
+      return res.status(410).json({
+        code: 'INVITATION_EXPIRED',
+        expires_at: expiryMeta.expires_at,
+        message: `Masa aktif undangan digital (${INVITATION_LIFETIME_DAYS} hari) di server telah berakhir.`
+      });
+    }
+    if (!item.is_published) {
       return res.status(404).json({ message: 'Undangan belum dipublikasikan atau tidak ditemukan.' });
     }
     if (item.seller_status && item.seller_status !== 'active') {
@@ -871,6 +992,8 @@ app.get('/api/public/invitations/:publicSlug', async (req, res, next) => {
         share_config: item.share_config || {},
         guest_pass: guestPassRes.rows[0] || null,
         published_at: item.published_at,
+        expires_at: expiryMeta.expires_at,
+        days_remaining: expiryMeta.days_remaining,
         view_count: Number(item.view_count || 0) + 1,
         rsvp_summary: rsvpStats.rows[0]
       }
@@ -888,13 +1011,16 @@ app.get('/api/public/invitations/:publicSlug/assets/:uploadId', async (req, res,
       return res.status(400).json({ message: 'Permintaan aset tidak valid.' });
     }
     const { rows } = await pool.query(`
-      SELECT u.original_name, u.mime_type, u.file_data
+      SELECT u.original_name, u.mime_type, u.file_data, w.expires_at, w.published_at, w.created_at AS workspace_created_at
       FROM workspace_uploads u
       JOIN client_template_workspaces w ON w.client_id = u.client_id AND w.seller_id = u.seller_id
       WHERE w.public_slug = $1 AND w.is_published = TRUE AND u.id = $2
     `, [publicSlug, uploadId]);
     const upload = rows[0];
     if (!upload) return res.status(404).json({ message: 'Aset tidak ditemukan.' });
+    if (computeInvitationExpiryMeta(upload).is_expired) {
+      return res.status(410).json({ code: 'INVITATION_EXPIRED', message: 'Masa aktif undangan telah berakhir.' });
+    }
     res.setHeader('Content-Type', upload.mime_type);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
@@ -909,10 +1035,13 @@ app.get('/api/public/invitations/:publicSlug/rsvps', async (req, res, next) => {
   try {
     const publicSlug = String(req.params.publicSlug || '').trim().toLowerCase();
     const workspace = await pool.query(
-      'SELECT client_id FROM client_template_workspaces WHERE public_slug = $1 AND is_published = TRUE',
+      'SELECT client_id, expires_at, published_at, created_at AS workspace_created_at FROM client_template_workspaces WHERE public_slug = $1 AND is_published = TRUE',
       [publicSlug]
     );
     if (!workspace.rows[0]) return res.status(404).json({ message: 'Undangan tidak ditemukan.' });
+    if (computeInvitationExpiryMeta(workspace.rows[0]).is_expired) {
+      return res.status(410).json({ code: 'INVITATION_EXPIRED', message: 'Masa aktif undangan telah berakhir.' });
+    }
     const clientId = workspace.rows[0].client_id;
     const [list, summary] = await Promise.all([
       pool.query(
@@ -948,10 +1077,13 @@ app.post('/api/public/invitations/:publicSlug/rsvps', publicWriteRateLimit, asyn
     }
 
     const workspace = await pool.query(
-      'SELECT client_id FROM client_template_workspaces WHERE public_slug = $1 AND is_published = TRUE',
+      'SELECT client_id, expires_at, published_at, created_at AS workspace_created_at FROM client_template_workspaces WHERE public_slug = $1 AND is_published = TRUE',
       [publicSlug]
     );
     if (!workspace.rows[0]) return res.status(404).json({ message: 'Undangan tidak ditemukan.' });
+    if (computeInvitationExpiryMeta(workspace.rows[0]).is_expired) {
+      return res.status(410).json({ code: 'INVITATION_EXPIRED', message: 'Masa aktif undangan 30 hari telah berakhir sehingga RSVP ditutup.' });
+    }
 
     const { rows } = await pool.query(`
       INSERT INTO invitation_rsvps (client_id, guest_name, attendance, guest_count, message)
@@ -1475,10 +1607,10 @@ async function fulfillPaidTransaction(connection, txRow) {
   await connection.query(`
     INSERT INTO client_template_workspaces (
       client_id, seller_id, template_id, public_slug, invitation_title,
-      is_published, allow_client_edit, design_data, share_config, status
+      is_published, allow_client_edit, design_data, share_config, status, expires_at
     )
-    VALUES ($1,$2,$3,$4,$5,FALSE,$6,$7::jsonb,$8::jsonb,'in_progress')
-  `, [clientId, txRow.seller_id, txRow.template_id, publicSlug, txRow.couple_names, allowClientEdit, JSON.stringify(tpl?.design_data || {}), JSON.stringify(shareConfig)]);
+    VALUES ($1,$2,$3,$4,$5,FALSE,$6,$7::jsonb,$8::jsonb,'in_progress', NOW() + make_interval(days => $9))
+  `, [clientId, txRow.seller_id, txRow.template_id, publicSlug, txRow.couple_names, allowClientEdit, JSON.stringify(tpl?.design_data || {}), JSON.stringify(shareConfig), INVITATION_LIFETIME_DAYS]);
 
   await connection.query(
     "UPDATE payment_transactions SET status = 'paid', paid_at = NOW(), created_client_id = $1, updated_at = NOW() WHERE id = $2",
@@ -3394,25 +3526,139 @@ function sanitizeShareConfig(input = {}) {
 async function saveClientShareConfig(clientRow, shareConfig) {
   const defaultSlug = `${slugifyText(clientRow.company_name, 'undangan')}-${clientRow.id}`;
   const { rows } = await pool.query(`
-    INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, share_config, status)
-    VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'in_progress')
+    INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, share_config, status, expires_at)
+    VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'in_progress', NOW() + make_interval(days => $7))
     ON CONFLICT (client_id) DO UPDATE SET
       share_config = EXCLUDED.share_config,
+      expires_at = COALESCE(client_template_workspaces.expires_at, EXCLUDED.expires_at),
       updated_at = NOW()
-    RETURNING share_config, public_slug, is_published
-  `, [clientRow.id, clientRow.seller_id, clientRow.template_id, defaultSlug, clientRow.company_name, JSON.stringify(shareConfig)]);
+    RETURNING share_config, public_slug, is_published, expires_at
+  `, [clientRow.id, clientRow.seller_id, clientRow.template_id, defaultSlug, clientRow.company_name, JSON.stringify(shareConfig), INVITATION_LIFETIME_DAYS]);
   return rows[0];
+}
+
+async function handleInvitationExport(req, res, next, { clientId, sellerAdminId = null, clientAdminId = null }) {
+  try {
+    if (!Number.isInteger(clientId)) {
+      return res.status(400).json({ message: 'ID undangan klien tidak valid.' });
+    }
+    const format = String(req.query?.format || 'html').trim().toLowerCase();
+    if (!['html', 'zip'].includes(format)) {
+      return res.status(400).json({ message: 'Format unduh hanya mendukung "html" atau "zip".' });
+    }
+
+    const whereClause = clientAdminId
+      ? 'c.id = $1 AND c.client_admin_id = $2'
+      : 'c.id = $1 AND c.seller_id = $2';
+    const ownerId = clientAdminId || sellerAdminId;
+
+    const { rows } = await pool.query(`
+      SELECT c.id AS client_id, c.company_name, c.created_at AS client_created_at,
+        t.slug AS template_slug, t.name AS template_name, t.design_data AS template_design_data,
+        w.public_slug, w.invitation_title, w.is_published, w.published_at,
+        w.expires_at, COALESCE(w.created_at, c.created_at) AS workspace_created_at,
+        w.design_data, w.asset_data, w.share_config
+      FROM clients c
+      JOIN invitation_templates t ON t.id = c.template_id
+      LEFT JOIN client_template_workspaces w ON w.client_id = c.id
+      WHERE ${whereClause}
+    `, [clientId, ownerId]);
+
+    const item = rows[0];
+    if (!item || !item.template_slug) {
+      return res.status(404).json({ message: 'Undangan atau template tidak ditemukan.' });
+    }
+
+    const expiryMeta = computeInvitationExpiryMeta(item);
+    if (expiryMeta.is_expired) {
+      return res.status(410).json({
+        code: 'INVITATION_EXPIRED',
+        expires_at: expiryMeta.expires_at,
+        message: `Masa aktif ${INVITATION_LIFETIME_DAYS} hari untuk mengunduh undangan ini telah berakhir. Hubungi seller untuk perpanjangan.`
+      });
+    }
+
+    const templateDir = path.join(FRONTEND_TEMPLATES_DIR, item.template_slug);
+    if (!fs.existsSync(path.join(templateDir, 'index.html'))) {
+      return res.status(404).json({ message: 'Berkas template utama tidak ditemukan di server.' });
+    }
+
+    const [uploadsRes, rsvpsRes] = await Promise.all([
+      pool.query(
+        'SELECT id, file_type, original_name, mime_type, file_data FROM workspace_uploads WHERE client_id = $1 ORDER BY id ASC',
+        [clientId]
+      ),
+      pool.query(
+        'SELECT id, guest_name, attendance, guest_count, message, created_at FROM invitation_rsvps WHERE client_id = $1 ORDER BY created_at DESC LIMIT 120',
+        [clientId]
+      )
+    ]);
+
+    const designData = item.design_data && Object.keys(item.design_data).length
+      ? item.design_data
+      : (item.template_design_data || {});
+    const assetData = item.asset_data || {};
+    const presetTrack = assetData.backsound_preset ? MUSIC_LIBRARY_MAP.get(assetData.backsound_preset) : null;
+    const fileSlug = slugifyText(item.public_slug || item.invitation_title || item.company_name, `undangan-${clientId}`);
+    const publicBaseUrl = resolveFrontendBaseUrl(req);
+
+    if (format === 'zip') {
+      const zipBuf = buildFullZipExport({
+        templatesDir: FRONTEND_TEMPLATES_DIR,
+        frontendDir: FRONTEND_DIR,
+        templateSlug: item.template_slug,
+        templateName: item.template_name,
+        invitationTitle: item.invitation_title || item.company_name,
+        designData,
+        assetData,
+        shareConfig: item.share_config || {},
+        rsvps: rsvpsRes.rows,
+        uploads: uploadsRes.rows,
+        presetMusicFile: presetTrack ? presetTrack.file : null,
+        expiresAt: expiryMeta.expires_at
+      });
+      await writeAuditLog(req.admin.id, 'invitation_exported', { clientId, format: 'zip', bytes: zipBuf.length });
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', `attachment; filename="undangan-${fileSlug}-full.zip"`);
+      res.setHeader('Cache-Control', 'no-store');
+      return res.send(zipBuf);
+    }
+
+    const htmlBuf = buildStandaloneHtmlExport({
+      templateDir,
+      templateSlug: item.template_slug,
+      templateName: item.template_name,
+      publicBaseUrl,
+      invitationTitle: item.invitation_title || item.company_name,
+      designData,
+      assetData,
+      shareConfig: item.share_config || {},
+      rsvps: rsvpsRes.rows,
+      uploads: uploadsRes.rows,
+      presetMusicFile: presetTrack ? presetTrack.file : null,
+      expiresAt: expiryMeta.expires_at
+    });
+    await writeAuditLog(req.admin.id, 'invitation_exported', { clientId, format: 'html', bytes: htmlBuf.length });
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="undangan-${fileSlug}.html"`);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.send(htmlBuf);
+  } catch (error) {
+    return next(error);
+  }
 }
 
 async function portalOrders(adminId) {
   const { rows } = await pool.query(`
     SELECT c.id, c.client_code, c.company_name, c.project_name, c.revenue, c.currency, c.deadline, c.status,
-      c.seller_id, s.seller_name, s.seller_domain, s.whatsapp_number AS seller_whatsapp,
+      c.seller_id, c.created_at AS client_created_at,
+      s.seller_name, s.seller_domain, s.whatsapp_number AS seller_whatsapp,
       t.name AS template_name, t.slug AS template_slug,
       w.public_slug, w.invitation_title, COALESCE(w.is_published, FALSE) AS is_published,
       COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit,
       COALESCE(w.share_config, '{}'::jsonb) AS share_config,
       COALESCE(w.status, 'pending') AS workspace_status, COALESCE(w.view_count, 0)::int AS view_count,
+      w.published_at, w.expires_at, COALESCE(w.created_at, c.created_at) AS workspace_created_at,
       COALESCE(cw.balance, 0)::float AS balance,
       (SELECT COUNT(*)::int FROM invitation_rsvps r WHERE r.client_id = c.id) AS rsvp_count,
       (SELECT COUNT(*)::int FROM invitation_guests g WHERE g.client_id = c.id) AS guest_count,
@@ -3426,8 +3672,12 @@ async function portalOrders(adminId) {
     WHERE c.client_admin_id = $1
     ORDER BY c.created_at DESC
   `, [adminId]);
-  return rows;
+  return rows.map((row) => ({ ...row, ...computeInvitationExpiryMeta(row) }));
 }
+
+app.get('/api/client-portal/orders/:clientId/export', requireAuth, requirePermission('client.portal.view'), (req, res, next) => (
+  handleInvitationExport(req, res, next, { clientId: Number(req.params.clientId), clientAdminId: req.admin.id })
+));
 
 app.get('/api/client-portal/overview', requireAuth, requirePermission('client.portal.view'), async (req, res, next) => {
   try {
@@ -4693,11 +4943,13 @@ app.get('/api/client-workspace', requireAuth, requireActiveSeller, requirePermis
   try {
     const { rows } = await pool.query(`
       SELECT c.id AS client_id, c.company_name, c.client_code, c.deadline, c.status AS client_status,
+        c.created_at AS client_created_at,
         t.id AS template_id, t.name AS template_name, t.slug AS template_slug,
         COALESCE(w.status, 'pending') AS workspace_status, w.updated_at AS workspace_updated_at,
         w.public_slug, w.invitation_title, COALESCE(w.is_published, FALSE) AS is_published,
         COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit,
-        w.published_at, COALESCE(w.view_count, 0)::int AS view_count,
+        w.published_at, w.expires_at, COALESCE(w.created_at, c.created_at) AS workspace_created_at,
+        COALESCE(w.view_count, 0)::int AS view_count,
         (SELECT COUNT(*)::int FROM invitation_guests g WHERE g.client_id = c.id) AS guest_count,
         (SELECT COUNT(*)::int FROM invitation_rsvps r WHERE r.client_id = c.id) AS rsvp_count
       FROM clients c
@@ -4706,9 +4958,38 @@ app.get('/api/client-workspace', requireAuth, requireActiveSeller, requirePermis
       WHERE c.seller_id = $1
       ORDER BY (COALESCE(w.status, 'pending') = 'completed') ASC, c.deadline NULLS LAST, c.created_at DESC
     `, [req.admin.id]);
-    const tasks = rows.filter((row) => row.client_status !== 'completed' && row.workspace_status !== 'completed');
-    const completed = rows.filter((row) => row.client_status === 'completed' || row.workspace_status === 'completed');
+    const enriched = rows.map((row) => ({ ...row, ...computeInvitationExpiryMeta(row) }));
+    const tasks = enriched.filter((row) => row.client_status !== 'completed' && row.workspace_status !== 'completed');
+    const completed = enriched.filter((row) => row.client_status === 'completed' || row.workspace_status === 'completed');
     res.json({ tasks, completed });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/client-workspace/:clientId/export', requireAuth, requireActiveSeller, requirePermission('clients.view'), (req, res, next) => (
+  handleInvitationExport(req, res, next, { clientId: Number(req.params.clientId), sellerAdminId: req.admin.id })
+));
+
+app.post('/api/client-workspace/:clientId/extend-expiry', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const clientId = Number(req.params.clientId);
+    const days = Math.max(1, Math.min(365, Number(req.body?.days || INVITATION_LIFETIME_DAYS)));
+    if (!Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
+
+    const { rows } = await pool.query(`
+      UPDATE client_template_workspaces w
+      SET expires_at = GREATEST(NOW(), COALESCE(w.expires_at, NOW())) + make_interval(days => $1),
+          expired_cleaned_at = NULL,
+          updated_at = NOW()
+      WHERE w.client_id = $2 AND w.seller_id = $3
+      RETURNING w.client_id, w.public_slug, w.is_published, w.published_at, w.expires_at
+    `, [days, clientId, req.admin.id]);
+
+    if (!rows[0]) return res.status(404).json({ message: 'Workspace klien belum dibuat. Klik Kerjakan di Studio terlebih dahulu.' });
+    await writeAuditLog(req.admin.id, 'client_workspace_expiry_extended', { clientId, days, expires_at: rows[0].expires_at });
+    res.json({
+      message: `Masa aktif undangan diperpanjang +${days} hari.`,
+      workspace: { ...rows[0], ...computeInvitationExpiryMeta(rows[0]) }
+    });
   } catch (error) { next(error); }
 });
 
@@ -4727,19 +5008,20 @@ app.post('/api/client-workspace/:clientId/start', requireAuth, requireActiveSell
 
     const defaultSlug = `${slugifyText(info.company_name, 'undangan')}-${clientId}`;
     await pool.query(`
-      INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, design_data, status)
-      VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'in_progress')
+      INSERT INTO client_template_workspaces (client_id, seller_id, template_id, public_slug, invitation_title, design_data, status, expires_at)
+      VALUES ($1, $2, $3, $4, $5, $6::jsonb, 'in_progress', NOW() + make_interval(days => $7))
       ON CONFLICT (client_id) DO UPDATE SET
         template_id = EXCLUDED.template_id,
         public_slug = COALESCE(client_template_workspaces.public_slug, EXCLUDED.public_slug),
         invitation_title = COALESCE(client_template_workspaces.invitation_title, EXCLUDED.invitation_title),
+        expires_at = COALESCE(client_template_workspaces.expires_at, EXCLUDED.expires_at),
         status = 'in_progress',
         completed_at = NULL,
         updated_at = NOW()
-    `, [clientId, req.admin.id, info.template_id, defaultSlug, info.company_name, JSON.stringify(info.design_data || {})]);
+    `, [clientId, req.admin.id, info.template_id, defaultSlug, info.company_name, JSON.stringify(info.design_data || {}), INVITATION_LIFETIME_DAYS]);
 
     const { rows } = await pool.query(`
-      SELECT w.client_id, w.status, w.public_slug, w.invitation_title, w.is_published,
+      SELECT w.client_id, w.status, w.public_slug, w.invitation_title, w.is_published, w.expires_at,
         c.company_name, t.name AS template_name, t.slug AS template_slug
       FROM client_template_workspaces w
       JOIN clients c ON c.id = w.client_id
@@ -4839,11 +5121,17 @@ app.put('/api/client-workspace/:clientId/publish', requireAuth, requireActiveSel
           invitation_title = COALESCE(NULLIF($2, ''), w.invitation_title),
           is_published = $3,
           published_at = CASE WHEN $3 THEN COALESCE(w.published_at, NOW()) ELSE w.published_at END,
+          expires_at = CASE
+            WHEN $3 AND (w.expires_at IS NULL OR w.expires_at <= NOW() OR w.published_at IS NULL)
+              THEN NOW() + make_interval(days => $6)
+            ELSE w.expires_at
+          END,
+          expired_cleaned_at = CASE WHEN $3 THEN NULL ELSE w.expired_cleaned_at END,
           updated_at = NOW()
       FROM invitation_templates t
       WHERE w.client_id = $4 AND w.seller_id = $5 AND t.id = w.template_id
-      RETURNING w.client_id, w.public_slug, w.invitation_title, w.is_published, w.published_at, t.slug AS template_slug
-    `, [publicSlug, invitationTitle, isPublished, clientId, req.admin.id]);
+      RETURNING w.client_id, w.public_slug, w.invitation_title, w.is_published, w.published_at, w.expires_at, t.slug AS template_slug
+    `, [publicSlug, invitationTitle, isPublished, clientId, req.admin.id, INVITATION_LIFETIME_DAYS]);
 
     if (!rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
     await writeAuditLog(req.admin.id, 'client_workspace_published', { clientId, publicSlug, isPublished });
@@ -6070,6 +6358,8 @@ initializeDatabase()
     console.log(
       `[TemplateAutoSync] Ready (${syncInfo.totalOnDisk} templates on disk, ${syncInfo.added.length} newly registered)`
     );
+    await cleanupExpiredInvitations();
+    setInterval(() => { cleanupExpiredInvitations(); }, 6 * 60 * 60 * 1000).unref();
     app.listen(config.port, () => console.log(`API listening on http://localhost:${config.port}`));
   })
   .catch((error) => {

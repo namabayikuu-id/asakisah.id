@@ -2065,27 +2065,92 @@ function renderSellerCatalog() {
 // =============================================================================
 // WORKSPACE TASKS, GUESTS & RSVPS
 // =============================================================================
+async function downloadInvitationArchive(endpointPath, fallbackName, statusEl = null, buttonEl = null) {
+  const prevText = buttonEl?.textContent || '';
+  try {
+    if (buttonEl) {
+      buttonEl.disabled = true;
+      buttonEl.textContent = 'Menyiapkan…';
+    }
+    if (statusEl) {
+      statusEl.style.color = '#6e5f4f';
+      statusEl.textContent = 'Sedang mengemas file undangan Anda…';
+    }
+    const response = await fetch(`${API_URL}${endpointPath}`, {
+      headers: { Authorization: `Bearer ${state.token}` }
+    });
+    if (!response.ok) {
+      const errBody = await response.json().catch(() => ({}));
+      throw new Error(errBody?.message || 'Gagal mengunduh berkas undangan.');
+    }
+    const blob = await response.blob();
+    const disp = response.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="?([^";\n]+)"?/i);
+    const filename = match?.[1] || fallbackName;
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+    if (statusEl) {
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = `✓ Berhasil mengunduh ${filename}`;
+    }
+  } catch (error) {
+    if (statusEl) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal mengunduh berkas undangan.';
+    } else {
+      showError(error);
+    }
+  } finally {
+    if (buttonEl) {
+      buttonEl.disabled = false;
+      buttonEl.textContent = prevText;
+    }
+  }
+}
+
+function invitationExpiryBadge(item) {
+  if (item.is_expired) {
+    return '<span class="status-pill disabled">Kedaluwarsa (30 hari selesai)</span>';
+  }
+  const days = Number.isFinite(Number(item.days_remaining)) ? Number(item.days_remaining) : 30;
+  if (days <= 7) {
+    return `<span class="status-pill" style="background:#fef3c7;color:#92400e">Sisa ${days} hari · Segera arsipkan</span>`;
+  }
+  return `<span class="status-pill active">Masa Aktif: Sisa ${days} hari</span>`;
+}
+
 function renderWorkspaceCard(task) {
   const started = task.workspace_status === 'in_progress';
   const done = task.workspace_status === 'completed';
-  const pubUrl = task.public_slug ? buildPublicInvitationUrl(task.template_slug, task.public_slug) : '';
+  const expired = Boolean(task.is_expired);
+  const pubUrl = task.public_slug && !expired ? buildPublicInvitationUrl(task.template_slug, task.public_slug) : '';
   return `
     <article class="workspace-task">
       <div>
         <div class="workspace-badges">
           <span class="status-pill ${done ? 'active' : started ? 'active' : 'disabled'}">${done ? 'Selesai' : started ? 'Sedang dikerjakan' : 'Belum dimulai'}</span>
-          ${task.is_published ? `<span class="status-pill active">Publik · ${task.view_count || 0} views</span>` : '<span class="status-pill disabled">Draft</span>'}
+          ${task.is_published && !expired ? `<span class="status-pill active">Publik · ${task.view_count || 0} views</span>` : '<span class="status-pill disabled">Draft / Nonaktif</span>'}
+          ${invitationExpiryBadge(task)}
           ${task.allow_client_edit ? '<span class="status-pill active">Edit Klien: Aktif</span>' : ''}
           <span class="status-pill" style="background:#f0f2f5;color:#475467">${task.guest_count || 0} tamu · ${task.rsvp_count || 0} RSVP</span>
         </div>
         <h3>${escapeHtml(task.company_name)}</h3>
         <p>ID klien: ${escapeHtml(task.client_code || '-')} · Template: ${escapeHtml(task.template_name)}</p>
-        <small>Deadline: ${dateText(task.deadline)}${task.public_slug ? ` · Slug: ${escapeHtml(task.public_slug)}` : ''}</small>
+        <small>Deadline: ${dateText(task.deadline)}${task.expires_at ? ` · Aktif s/d: ${dateText(task.expires_at)}` : ''}${task.public_slug ? ` · Slug: ${escapeHtml(task.public_slug)}` : ''}</small>
       </div>
       <div class="workspace-task-actions">
         <button class="table-action primary-action" data-start-workspace="${task.client_id}">${started || done ? 'Buka Design Studio' : 'Kerjakan di Studio'}</button>
         <button class="table-action ${task.allow_client_edit ? 'lime-action' : ''}" data-toggle-client-edit="${task.client_id}" data-next-allow="${task.allow_client_edit ? '0' : '1'}">${task.allow_client_edit ? 'Kunci Edit Klien' : 'Izinkan Klien Edit'}</button>
         ${task.is_published && pubUrl ? `<button class="table-action lime-action" data-copy-public-link="${escapeHtml(pubUrl)}">Salin Link WA</button>` : ''}
+        ${!expired && task.template_slug ? `<button class="table-action" data-export-ws-html="${task.client_id}" title="Download 1 file HTML (aset dari server utama)">⬇ HTML</button>` : ''}
+        ${!expired && task.template_slug ? `<button class="table-action" data-export-ws-zip="${task.client_id}" title="Download paket ZIP mandiri lengkap">📦 ZIP</button>` : ''}
+        <button class="table-action" data-extend-ws-expiry="${task.client_id}" title="Perpanjang masa aktif +30 hari">+30 Hari</button>
         <button class="table-action" data-manage-guests="${task.client_id}">Tamu &amp; RSVP</button>
         ${started ? `<button class="table-action" data-complete-workspace="${task.client_id}">Tandai selesai</button>` : ''}
         ${done ? `<button class="table-action" data-reopen-workspace="${task.client_id}">Buka lagi</button>` : ''}
@@ -3003,8 +3068,8 @@ function ensureClientPortalUI() {
 }
 
 function clientShareText(order) {
-  const pubUrl = order.is_published && order.public_slug ? `\nLink Undangan: ${buildPublicInvitationUrl(order.template_slug, order.public_slug)}` : '';
-  return `Halo, berikut detail pesanan saya.\n\nKlien: ${order.company_name}\nKode: ${order.client_code}\nSeller: ${order.seller_name || '-'}\nTemplate: ${order.template_name || '-'}\nStatus: ${statusText(order.status)}\nDeadline: ${dateText(order.deadline)}\nNilai pesanan: ${money(order.revenue, order.currency)}\nSaldo: ${money(order.balance, order.currency)}${pubUrl}\n\nTerima kasih.`;
+  const pubUrl = order.is_published && order.public_slug && !order.is_expired ? `\nLink Undangan: ${buildPublicInvitationUrl(order.template_slug, order.public_slug)}` : '';
+  return `Halo, berikut detail pesanan saya.\n\nKlien: ${order.company_name}\nKode: ${order.client_code}\nSeller: ${order.seller_name || '-'}\nTemplate: ${order.template_name || '-'}\nStatus: ${order.is_expired ? 'Kedaluwarsa (30 hari selesai)' : statusText(order.status)}\nDeadline: ${dateText(order.deadline)}\nNilai pesanan: ${money(order.revenue, order.currency)}\nSaldo: ${money(order.balance, order.currency)}${pubUrl}\n\nTerima kasih.`;
 }
 
 function renderClientPortal() {
@@ -3023,26 +3088,43 @@ function renderClientPortal() {
     : '<li class="muted">Belum ada permintaan top up.</li>';
 
   $('#client-order-list').innerHTML = orders.length ? orders.map((order) => {
-    const pubUrl = order.is_published && order.public_slug ? buildPublicInvitationUrl(order.template_slug, order.public_slug) : '';
+    const expired = Boolean(order.is_expired);
+    const pubUrl = order.is_published && order.public_slug && !expired ? buildPublicInvitationUrl(order.template_slug, order.public_slug) : '';
+    const canExport = !expired && Boolean(order.template_slug);
+    const expirySummary = expired
+      ? `Berakhir${order.expires_at ? ` (${dateText(order.expires_at)})` : ''}`
+      : `Sisa ${order.days_remaining ?? 30} hari${order.expires_at ? ` · s/d ${dateText(order.expires_at)}` : ''}`;
+    const backupNotice = expired
+      ? `<p class="client-expiry-note is-expired">Masa aktif 30 hari undangan ini telah selesai. Link publik dan fitur unduh sudah dinonaktifkan otomatis untuk menjaga performa server. Hubungi seller bila ingin memperpanjang masa aktif.</p>`
+      : (canExport
+        ? `<p class="client-expiry-note">Undangan aktif selama <strong>30 hari</strong>${order.expires_at ? ` (s/d ${dateText(order.expires_at)})` : ''}. Selama masa aktif, Anda bisa mengunduh arsip: <strong>HTML 1 File</strong> (ringan, aset otomatis mengambil dari server utama) atau <strong>ZIP Lengkap</strong> (mandiri, siap upload ke Netlify/cPanel).</p>`
+        : '');
     return `
       <article class="panel client-order-card">
-        <div>
+        <div style="min-width:0;flex:1">
+          <div class="workspace-badges" style="margin-bottom:.45rem">
+            ${invitationExpiryBadge(order)}
+          </div>
           <p class="eyebrow">${escapeHtml(order.seller_name || 'Seller')}</p>
           <h3>${escapeHtml(order.company_name)}</h3>
           <p>${escapeHtml(order.client_code)} · ${escapeHtml(order.template_name || 'Template belum dipilih')}</p>
           <dl>
+            <div><dt>Masa Aktif (30 Hari)</dt><dd>${escapeHtml(expirySummary)}</dd></div>
             <div><dt>Deadline</dt><dd>${dateText(order.deadline)}</dd></div>
             <div><dt>Nilai pesanan</dt><dd>${money(order.revenue, order.currency)}</dd></div>
             <div><dt>Views / RSVP</dt><dd>${order.view_count || 0} views · ${order.rsvp_count || 0} RSVP</dd></div>
             <div><dt>Saldo</dt><dd>${money(order.balance, order.currency)}</dd></div>
           </dl>
+          ${backupNotice}
         </div>
         <div class="client-order-actions">
-          <span class="status-pill ${order.is_published ? 'active' : 'disabled'}">${order.is_published ? 'Undangan Publik' : statusText(order.status)}</span>
+          <span class="status-pill ${order.is_published && !expired ? 'active' : 'disabled'}">${expired ? 'Kedaluwarsa' : (order.is_published ? 'Undangan Publik' : statusText(order.status))}</span>
           <div style="display:flex;gap:.45rem;flex-wrap:wrap;justify-content:flex-end">
             ${pubUrl ? `<a class="table-action lime-action template-preview-link" href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener">Buka Undangan ↗</a>` : ''}
-            ${order.allow_client_edit && order.template_slug ? `<a class="table-action primary-action template-preview-link" href="templates/${encodeURIComponent(order.template_slug)}/index.html?edit=1&amp;clientId=${order.id}&amp;portal=client">Edit Desain</a>` : ''}
-            <button class="table-action primary-action" data-client-personalize="${order.id}">Personalisasi &amp; Font</button>
+            ${order.allow_client_edit && order.template_slug && !expired ? `<a class="table-action primary-action template-preview-link" href="templates/${encodeURIComponent(order.template_slug)}/index.html?edit=1&amp;clientId=${order.id}&amp;portal=client">Edit Desain</a>` : ''}
+            ${canExport ? `<button class="table-action" data-client-export-html="${order.id}" title="Download 1 file HTML ringan yang mereferensikan aset dari server utama Asakisah">⬇ Download HTML (1 File)</button>` : ''}
+            ${canExport ? `<button class="table-action" data-client-export-zip="${order.id}" title="Download arsip ZIP lengkap mandiri termasuk seluruh aset template dan foto Anda">📦 Download ZIP Lengkap</button>` : ''}
+            ${!expired ? `<button class="table-action primary-action" data-client-personalize="${order.id}">Personalisasi &amp; Font</button>` : ''}
             <button class="table-action" data-client-manage-guests="${order.id}">Tamu (${order.guest_count || 0}) &amp; Kirim</button>
             <button class="secondary-button" style="padding:.45rem .7rem;font-size:.74rem" data-share-client-order="${order.id}">Bagikan teks</button>
           </div>
@@ -4125,20 +4207,51 @@ $('#seller-catalog-grid').addEventListener('submit', async (event) => {
 
 // Seller: Workspace, Guests & RSVPs
 const handleWorkspaceClick = async (event) => {
-  const startId = Number(event.target.dataset.startWorkspace);
-  const completeId = Number(event.target.dataset.completeWorkspace);
-  const reopenId = Number(event.target.dataset.reopenWorkspace);
-  const toggleClientEditId = Number(event.target.dataset.toggleClientEdit);
-  const guestId = Number(event.target.dataset.manageGuests);
-  const copyUrl = event.target.dataset.copyPublicLink;
+  const btn = event.target.closest('button');
+  if (!btn) return;
+  const startId = Number(btn.dataset.startWorkspace);
+  const completeId = Number(btn.dataset.completeWorkspace);
+  const reopenId = Number(btn.dataset.reopenWorkspace);
+  const toggleClientEditId = Number(btn.dataset.toggleClientEdit);
+  const guestId = Number(btn.dataset.manageGuests);
+  const copyUrl = btn.dataset.copyPublicLink;
+  const exportHtmlId = Number(btn.dataset.exportWsHtml);
+  const exportZipId = Number(btn.dataset.exportWsZip);
+  const extendExpiryId = Number(btn.dataset.extendWsExpiry);
   try {
     if (copyUrl) return copyText(copyUrl, null, 'Link undangan publik (dengan preview WA) disalin!');
+    if (exportHtmlId) {
+      return await downloadInvitationArchive(
+        `/client-workspace/${exportHtmlId}/export?format=html`,
+        `undangan-${exportHtmlId}.html`,
+        null,
+        btn
+      );
+    }
+    if (exportZipId) {
+      return await downloadInvitationArchive(
+        `/client-workspace/${exportZipId}/export?format=zip`,
+        `undangan-${exportZipId}.zip`,
+        null,
+        btn
+      );
+    }
+    if (extendExpiryId) {
+      if (!confirm('Perpanjang masa aktif undangan ini selama +30 hari?')) return;
+      const result = await api(`/client-workspace/${extendExpiryId}/extend-expiry`, {
+        method: 'POST',
+        body: JSON.stringify({ days: 30 })
+      });
+      await loadClientWorkspace();
+      alert(result.message || 'Masa aktif undangan diperpanjang +30 hari.');
+      return;
+    }
     if (startId) {
       const result = await api(`/client-workspace/${startId}/start`, { method: 'POST' });
       window.location.assign(result.editorPath);
     }
     if (toggleClientEditId) {
-      const allowClientEdit = event.target.dataset.nextAllow === '1';
+      const allowClientEdit = btn.dataset.nextAllow === '1';
       const result = await api(`/client-workspace/${toggleClientEditId}`, {
         method: 'PATCH',
         body: JSON.stringify({ allowClientEdit })
@@ -4456,9 +4569,35 @@ $('#client-topup-form').addEventListener('submit', async (event) => {
 });
 
 $('#client-order-list').addEventListener('click', (event) => {
-  const shareId = Number(event.target.dataset.shareClientOrder);
-  const guestOrderId = Number(event.target.dataset.clientManageGuests);
-  const personalizeId = Number(event.target.dataset.clientPersonalize);
+  const btn = event.target.closest('button');
+  if (!btn) return;
+  const shareId = Number(btn.dataset.shareClientOrder);
+  const guestOrderId = Number(btn.dataset.clientManageGuests);
+  const personalizeId = Number(btn.dataset.clientPersonalize);
+  const exportHtmlId = Number(btn.dataset.clientExportHtml);
+  const exportZipId = Number(btn.dataset.clientExportZip);
+  if (exportHtmlId) {
+    const order = state.clientPortal?.orders?.find((item) => item.id === exportHtmlId);
+    const slug = (order?.public_slug || order?.client_code || `undangan-${exportHtmlId}`).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    downloadInvitationArchive(
+      `/client-portal/orders/${exportHtmlId}/export?format=html`,
+      `${slug}.html`,
+      $('#client-copy-status'),
+      btn
+    );
+    return;
+  }
+  if (exportZipId) {
+    const order = state.clientPortal?.orders?.find((item) => item.id === exportZipId);
+    const slug = (order?.public_slug || order?.client_code || `undangan-${exportZipId}`).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    downloadInvitationArchive(
+      `/client-portal/orders/${exportZipId}/export?format=zip`,
+      `${slug}.zip`,
+      $('#client-copy-status'),
+      btn
+    );
+    return;
+  }
   if (shareId) {
     const order = state.clientPortal?.orders?.find((item) => item.id === shareId);
     if (order) copyText(clientShareText(order), $('#client-copy-status'), 'Teks pesanan berhasil disalin.');
