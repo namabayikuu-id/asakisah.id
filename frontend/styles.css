@@ -902,3 +902,20 @@ input::placeholder {
 @media (max-width: 900px) {
   .dashboard { grid-template-rows: auto 1fr; }
 }
+
+.client-expiry-note {
+  margin: .95rem 0 0 !important;
+  padding: .68rem .85rem;
+  border-radius: 12px;
+  background: #f8f5ef;
+  border: 1px solid #e7decb;
+  color: #5b4d3c !important;
+  font-size: .76rem !important;
+  line-height: 1.5;
+}
+.client-expiry-note.is-expired {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b !important;
+}
+

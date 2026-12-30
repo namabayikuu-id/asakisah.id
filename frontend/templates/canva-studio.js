@@ -183,7 +183,7 @@
       const link = document.createElement('link');
       link.id = 'canva-studio-css';
       link.rel = 'stylesheet';
-      link.href = '../canva-studio.css?v=20261223-02';
+      link.href = window.__ASAKISAH_STATIC_SNAPSHOT__?.studioCssUrl || '../canva-studio.css?v=20261230-02';
       document.head.appendChild(link);
     }
     if (!document.querySelector('#canva-studio-fonts')) {
@@ -200,7 +200,12 @@
     if (requiresAuth && token()) headers.Authorization = `Bearer ${token()}`;
     const response = await fetch(`${apiUrl}${path}`, { ...options, headers });
     const data = response.status === 204 ? null : await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data?.message || 'Permintaan gagal diproses.');
+    if (!response.ok) {
+      const err = new Error(data?.message || 'Permintaan gagal diproses.');
+      err.status = response.status;
+      err.code = data?.code || null;
+      throw err;
+    }
     return data;
   }
 
@@ -3666,8 +3671,170 @@
         }
       });
     } catch (error) {
+      if (error?.status === 410 || error?.code === 'INVITATION_EXPIRED') {
+        renderExpiredInvitationScreen(error.message);
+        return;
+      }
       showToast(error.message || 'Undangan tidak ditemukan.');
     }
+  }
+
+  function renderExpiredInvitationScreen(message) {
+    document.querySelector('#cs-expired-overlay')?.remove();
+    const overlay = document.createElement('div');
+    overlay.id = 'cs-expired-overlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:1.5rem;background:linear-gradient(155deg,#16100c,#2c2016);color:#fef8ea;font-family:"Plus Jakarta Sans",system-ui,sans-serif;text-align:center;';
+    overlay.innerHTML = `
+      <div style="max-width:460px;padding:2rem 1.6rem;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(212,162,76,.35);box-shadow:0 24px 60px rgba(0,0,0,.45)">
+        <div style="font-size:2rem;margin-bottom:.65rem">⏳</div>
+        <p style="margin:0 0 .35rem;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#f4d898;font-weight:700">Masa Aktif 30 Hari Selesai</p>
+        <h1 style="margin:0 0 .75rem;font-size:1.4rem;line-height:1.3;color:#fef8ea">Undangan Digital Telah Berakhir</h1>
+        <p style="margin:0;color:#dfd4c2;font-size:.9rem;line-height:1.65">${escapeHtml(message || 'Masa tayang undangan digital ini (30 hari) di server telah berakhir. Hubungi penyedia undangan Anda untuk perpanjangan atau gunakan file arsip HTML/ZIP yang telah diunduh.')}</p>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function bootStaticExportMode(snap) {
+    if (!snap || typeof snap !== 'object') return;
+    if (snap.title) document.title = snap.title;
+    applySnapshot(snap.design || {});
+
+    if (guestParam) {
+      const sc = snap.share_config || {};
+      const guestFont = sc.guest_font_family || "'Cormorant Garamond', Georgia, serif";
+      const guestStyle = sc.guest_font_style || 'classic_serif';
+      const extraCss = guestStyle === 'royal_caps'
+        ? 'text-transform:uppercase;letter-spacing:0.12em;font-weight:700;'
+        : guestStyle === 'romantic_script'
+          ? 'font-size:24px;font-weight:500;'
+          : guestStyle === 'modern_clean'
+            ? 'font-weight:700;letter-spacing:0.01em;'
+            : 'font-style:italic;font-weight:600;font-size:20px;';
+
+      const guestSlots = document.querySelectorAll('#guestNameSlot, .guest-name, [data-guest-name]');
+      if (guestSlots.length) {
+        guestSlots.forEach((slot) => {
+          slot.textContent = guestParam;
+          if (sc.guest_font_family) slot.style.fontFamily = guestFont;
+        });
+      }
+      const banner = document.createElement('div');
+      banner.className = 'cs-guest-banner';
+      banner.innerHTML = `<span class="cs-guest-label">Kepada Yth.</span><span class="cs-guest-name-display" style="font-family:${escapeHtml(guestFont)};${extraCss}">${escapeHtml(guestParam)}</span>`;
+      document.body.appendChild(banner);
+    }
+
+    const backsoundSrc = snap.assets?.backsound_src || null;
+    const controls = document.createElement('div');
+    controls.className = 'cs-public-controls';
+    controls.innerHTML = `
+      ${backsoundSrc ? '<button type="button" id="cs-pub-music-btn" class="cs-public-fab">🎵 Putar Musik</button>' : ''}
+      <button type="button" id="cs-pub-rsvp-btn" class="cs-public-fab cs-fab-accent">✉ Ucapan &amp; RSVP</button>
+    `;
+    document.body.appendChild(controls);
+
+    if (backsoundSrc) {
+      const audio = document.createElement('audio');
+      audio.id = 'cs-public-audio';
+      audio.loop = true;
+      audio.src = backsoundSrc;
+      document.body.appendChild(audio);
+      const musicBtn = document.querySelector('#cs-pub-music-btn');
+      musicBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
+        } else {
+          audio.pause();
+          musicBtn.textContent = '🎵 Putar Musik';
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-open-invitation, #open-invitation, [data-open-invitation]')) {
+          if (audio.paused) audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
+        }
+      }, { once: true });
+    }
+
+    const localKey = `asakisah_offline_rsvp_${slug}_${(snap.title || '').slice(0, 24)}`;
+    const readLocalRsvps = () => {
+      try {
+        const stored = JSON.parse(localStorage.getItem(localKey) || '[]');
+        return Array.isArray(stored) ? stored : [];
+      } catch {
+        return [];
+      }
+    };
+    const baseRsvps = Array.isArray(snap.rsvps) ? snap.rsvps : [];
+
+    const drawer = document.createElement('div');
+    drawer.className = 'cs-rsvp-drawer is-hidden';
+    drawer.innerHTML = `
+      <div class="cs-rsvp-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <h3>Ucapan &amp; Doa Tamu</h3>
+          <button type="button" id="cs-rsvp-close" style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+        </div>
+        <p class="cs-rsvp-sub" id="cs-pub-rsvp-summary">Arsip ucapan tamu &amp; catatan kehadiran lokal.</p>
+        <form id="cs-pub-rsvp-form">
+          <label>Nama Anda <input id="cs-pub-rsvp-name" required maxlength="160" value="${escapeHtml(guestParam)}" placeholder="Nama lengkap" /></label>
+          <div style="display:grid;grid-template-columns:1fr 110px;gap:8px">
+            <label>Kehadiran
+              <select id="cs-pub-rsvp-att">
+                <option value="hadir">Hadir</option>
+                <option value="ragu">Masih Ragu</option>
+                <option value="tidak_hadir">Tidak Hadir</option>
+              </select>
+            </label>
+            <label>Jumlah Tamu <input id="cs-pub-rsvp-pax" type="number" min="1" max="20" value="1" /></label>
+          </div>
+          <label>Ucapan &amp; Doa <textarea id="cs-pub-rsvp-msg" rows="3" maxlength="1000" placeholder="Tuliskan doa dan ucapan hangat untuk mempelai..."></textarea></label>
+          <button type="submit" style="width:100%;padding:11px;border:0;border-radius:10px;background:#111827;color:#e6ff66;font-weight:700;cursor:pointer">Simpan Ucapan</button>
+        </form>
+        <div id="cs-pub-rsvp-list" class="cs-rsvp-list"></div>
+      </div>
+    `;
+    document.body.appendChild(drawer);
+
+    const renderOfflineRsvps = () => {
+      const merged = [...readLocalRsvps(), ...baseRsvps];
+      const attending = merged.filter((r) => r.attendance === 'hadir').length;
+      const totalPax = merged.reduce((sum, r) => sum + (r.attendance === 'hadir' ? Number(r.guest_count || 1) : 0), 0);
+      document.querySelector('#cs-pub-rsvp-summary').textContent = `${attending} tamu hadir (${totalPax} orang) · ${merged.length} ucapan`;
+      const labels = { hadir: 'Hadir', tidak_hadir: 'Tidak Hadir', ragu: 'Ragu' };
+      document.querySelector('#cs-pub-rsvp-list').innerHTML = merged.length
+        ? merged.map((r) => `
+          <div class="cs-rsvp-item">
+            <strong>${escapeHtml(r.guest_name)} <span class="cs-rsvp-badge ${r.attendance === 'tidak_hadir' ? 'is-no' : r.attendance === 'ragu' ? 'is-maybe' : ''}">${labels[r.attendance] || r.attendance}</span></strong>
+            <p style="margin:5px 0 0;color:#475467">${escapeHtml(r.message || 'Mengonfirmasi kehadiran.')}</p>
+          </div>
+        `).join('')
+        : '<p style="color:#667085;font-size:12px;margin:0">Belum ada ucapan tersimpan.</p>';
+    };
+
+    document.querySelector('#cs-pub-rsvp-btn').addEventListener('click', () => {
+      drawer.classList.remove('is-hidden');
+      renderOfflineRsvps();
+    });
+    document.querySelector('#cs-rsvp-close').addEventListener('click', () => drawer.classList.add('is-hidden'));
+    document.querySelector('#cs-pub-rsvp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entry = {
+        guest_name: document.querySelector('#cs-pub-rsvp-name').value.trim(),
+        attendance: document.querySelector('#cs-pub-rsvp-att').value,
+        guest_count: Number(document.querySelector('#cs-pub-rsvp-pax').value || 1),
+        message: document.querySelector('#cs-pub-rsvp-msg').value.trim(),
+        created_at: new Date().toISOString()
+      };
+      if (!entry.guest_name) return;
+      const list = readLocalRsvps();
+      list.unshift(entry);
+      try { localStorage.setItem(localKey, JSON.stringify(list.slice(0, 60))); } catch { /* ignore */ }
+      document.querySelector('#cs-pub-rsvp-msg').value = '';
+      showToast('Ucapan tersimpan di perangkat ini.');
+      renderOfflineRsvps();
+    });
   }
 
   // ===========================================================================
@@ -3717,6 +3884,11 @@
     discoverStageAndElements();
     initGalleryGrid();
     state.originalSnapshot = captureSnapshot();
+
+    if (window.__ASAKISAH_STATIC_SNAPSHOT__) {
+      bootStaticExportMode(window.__ASAKISAH_STATIC_SNAPSHOT__);
+      return;
+    }
 
     if (publicSlug) {
       await bootPublicGuestMode();
