@@ -2,12 +2,13 @@
   "template_key": "ISLAMI-CORDOBA-EMERALD",
   "name": "Islami Cordoba Emerald",
   "slug": "islami-cordoba-emerald",
-  "category": "Islami",
+  "category": "Religion",
   "description": "Undangan pernikahan Islami Cordoba Emerald bernuansa hijau zamrud agung (#0e3b2e) dan emas tua (#e3c068) dengan lengkungan ganda Cordoba serta pola ubin Zellige.",
   "primary_color": "#0e3b2e",
   "accent_color": "#e3c068",
   "font_pair": "Cinzel + Amiri + Plus Jakarta Sans",
   "base_price": 180000,
   "status": "published",
-  "is_featured": false
+  "is_featured": false,
+  "event_type": "pernikahan"
 }

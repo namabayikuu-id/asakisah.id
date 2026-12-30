@@ -919,3 +919,81 @@ input::placeholder {
   color: #991b1b !important;
 }
 
+.seller-cat-config-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.seller-cat-group {
+  display: grid;
+  gap: .5rem;
+}
+.seller-cat-group-title {
+  font-size: .78rem;
+  color: #5b4d3c;
+  letter-spacing: .01em;
+}
+.seller-cat-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.cat-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .48rem .78rem;
+  border-radius: 999px;
+  border: 1px solid #e2d6c0;
+  background: #fbf8f1;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #2c2016;
+  cursor: pointer;
+}
+.cat-check-pill input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #a87122;
+}
+.seller-cat-config-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+.seller-catalog-toolbar {
+  min-height: 0;
+  margin-bottom: 1.25rem;
+  display: grid;
+  gap: .85rem;
+}
+.seller-bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .55rem;
+  padding-top: .75rem;
+  border-top: 1px dashed #e6dcc8;
+}
+.seller-bulk-bar select {
+  padding: .52rem .75rem;
+  border-radius: 10px;
+  border: 1px solid #ddd2be;
+  background: #fff;
+  font-size: .8rem;
+  min-width: 150px;
+}
+@media (max-width: 720px) {
+  .seller-bulk-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .seller-bulk-bar select,
+  .seller-bulk-bar button {
+    width: 100%;
+  }
+}
+
+

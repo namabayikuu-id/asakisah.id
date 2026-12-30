@@ -416,18 +416,42 @@ function dashboardAccess(name) {
   return can('client.portal.view');
 }
 
+const EVENT_TYPE_OPTIONS = [
+  { value: 'pernikahan', label: 'Undangan Pernikahan', shortLabel: 'Pernikahan' },
+  { value: 'aqiqah', label: 'Undangan Aqiqah', shortLabel: 'Aqiqah' },
+  { value: 'ulang_tahun', label: 'Undangan Ulang Tahun', shortLabel: 'Ulang Tahun' }
+];
+const STYLE_CATEGORY_OPTIONS = ['Adat', 'Classic', 'Luxury', 'Game 2D', 'Game 3D', 'Religion'];
+
+function eventTypeLabel(value) {
+  return EVENT_TYPE_OPTIONS.find((item) => item.value === value)?.label || 'Undangan Pernikahan';
+}
+
 function syncPartnerTierVisibility() {
   const wo = isMitraWo();
   const lpNav = $('#seller-nav a[data-view="landingpages"]');
-  if (lpNav) lpNav.classList.toggle('hidden', wo || !can('clients.view'));
+  if (lpNav) {
+    lpNav.classList.toggle('hidden', !can('clients.view'));
+    lpNav.textContent = wo ? 'Katalog & Kategori' : 'Katalog & Etalase';
+  }
+  $('#seller-storefront-profile-panel')?.classList.toggle('hidden', wo);
+  $('#seller-storefront-actions')?.classList.toggle('hidden', wo);
+  $('#seller-client-reviews-panel')?.classList.toggle('hidden', wo);
   $('#seller-checkout-tx-panel')?.classList.toggle('hidden', wo);
   $('#seller-storefront-orders-panel')?.classList.toggle('hidden', wo);
+  if ($('#seller-catalog-heading-eyebrow')) {
+    $('#seller-catalog-heading-eyebrow').textContent = wo
+      ? 'Seller dashboard · Mitra WO'
+      : 'Seller dashboard · Reseller Storefront';
+  }
+  if ($('#seller-catalog-heading-title')) {
+    $('#seller-catalog-heading-title').textContent = wo
+      ? 'Katalog & Pengaturan Kategori Undangan'
+      : 'Katalog, Kategori & Etalase Seller';
+  }
 }
 
 function showView(view) {
-  if (view === 'landingpages' && isMitraWo()) {
-    view = 'seller-overview';
-  }
   document.querySelectorAll('.view-section').forEach((section) => section.classList.add('hidden'));
   const target = $(`#${view}-view`);
   if (!target) return;
@@ -622,9 +646,15 @@ function ensureTemplateUI() {
       </div>
       <div class="template-toolbar">
         <input id="template-search" placeholder="Cari nama atau slug template" />
+        <select id="template-event-filter">
+          <option value="">Semua jenis undangan</option>
+          <option value="pernikahan">Undangan Pernikahan</option>
+          <option value="aqiqah">Undangan Aqiqah</option>
+          <option value="ulang_tahun">Undangan Ulang Tahun</option>
+        </select>
         <select id="template-category-filter">
           <option value="">Semua kategori</option>
-          <option>Game 3D</option><option>Game 2D</option><option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option><option>Islami</option><option>Khitanan</option><option>Ulang Tahun</option>
+          <option>Adat</option><option>Classic</option><option>Luxury</option><option>Game 2D</option><option>Game 3D</option><option>Religion</option>
         </select>
         <select id="template-status-filter">
           <option value="">Semua status</option>
@@ -639,7 +669,8 @@ function ensureTemplateUI() {
           <label>Template key<input id="template-key" required placeholder="ETERNAL-BLOOM" /></label>
           <label>Nama template<input id="template-name" required placeholder="Eternal Bloom" /></label>
           <label>Slug URL<input id="template-slug" required placeholder="eternal-bloom" /></label>
-          <label>Kategori<select id="template-category"><option>Game 3D</option><option>Game 2D</option><option>Floral</option><option>Modern</option><option>Minimalis</option><option>Tradisional</option><option>Luxury</option><option>Islami</option><option>Khitanan</option><option>Ulang Tahun</option></select></label>
+          <label>Jenis Undangan<select id="template-event-type"><option value="pernikahan">Undangan Pernikahan</option><option value="aqiqah">Undangan Aqiqah</option><option value="ulang_tahun">Undangan Ulang Tahun</option></select></label>
+          <label>Kategori Gaya<select id="template-category"><option>Adat</option><option>Classic</option><option>Luxury</option><option>Game 2D</option><option>Game 3D</option><option>Religion</option></select></label>
           <label>Harga rekomendasi dasar (IDR)<input id="template-base-price" type="number" min="0" value="150000" required /></label>
           <label>Pasangan font<input id="template-font-pair" required placeholder="Cormorant Garamond + Manrope" /></label>
           <label>Primary color<input id="template-primary" type="color" value="#40263b" /></label>
@@ -664,10 +695,12 @@ function templateStatus(value) { return ({ published: 'Published', draft: 'Draft
 function renderInvitationTemplates() {
   if (!$('#template-grid')) return;
   const search = ($('#template-search')?.value || '').trim().toLowerCase();
+  const eventType = $('#template-event-filter')?.value || '';
   const category = $('#template-category-filter')?.value || '';
   const status = $('#template-status-filter')?.value || '';
   const templates = state.templates.filter((t) =>
-    (!search || `${t.name} ${t.slug} ${t.template_key}`.toLowerCase().includes(search))
+    (!search || `${t.name} ${t.slug} ${t.template_key} ${t.category || ''} ${eventTypeLabel(t.event_type)}`.toLowerCase().includes(search))
+    && (!eventType || (t.event_type || 'pernikahan') === eventType)
     && (!category || t.category === category)
     && (!status || t.status === status)
   );
@@ -679,6 +712,10 @@ function renderInvitationTemplates() {
         ${templatePreviewHtml(t, t.name, `${money(t.base_price || 0)} · ${t.usage_count || 0} klien`)}
         <div class="template-card-body">
           <div>
+            <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.35rem">
+              <span class="status-pill active" style="font-size:.66rem">${escapeHtml(eventTypeLabel(t.event_type))}</span>
+              <span class="status-pill" style="background:#f3efe6;color:#5b4d3c;font-size:.66rem">${escapeHtml(t.category || 'Classic')}</span>
+            </div>
             <h3>${escapeHtml(t.name)} ${t.is_featured ? '<span class="template-featured">Unggulan</span>' : ''}</h3>
             <p>${escapeHtml(t.description || 'Belum ada deskripsi.')}</p>
           </div>
@@ -708,7 +745,8 @@ function openTemplateForm(template = null) {
   $('#template-key').value = template?.template_key || '';
   $('#template-name').value = template?.name || '';
   $('#template-slug').value = template?.slug || '';
-  $('#template-category').value = template?.category || 'Tradisional';
+  $('#template-event-type').value = template?.event_type || 'pernikahan';
+  $('#template-category').value = template?.category || 'Adat';
   $('#template-base-price').value = template?.base_price ?? 150000;
   $('#template-primary').value = template?.primary_color || '#40263b';
   $('#template-accent').value = template?.accent_color || '#f5c8dc';
@@ -1691,16 +1729,16 @@ function ensureSellerWorkspaceUI() {
     <section id="landingpages-view" class="view-section hidden">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">Seller dashboard · Reseller Storefront</p>
-          <h2>Katalog &amp; Etalase Seller</h2>
-          <p class="muted">Pilih template dari platform yang ingin Anda jual, atur harga jual sendiri, dan bagikan link etalase ke calon klien Anda.</p>
+          <p id="seller-catalog-heading-eyebrow" class="eyebrow">Seller dashboard · Reseller Storefront</p>
+          <h2 id="seller-catalog-heading-title">Katalog, Kategori &amp; Etalase Seller</h2>
+          <p class="muted">Atur manual 3 klasifikasi utama (Pernikahan, Aqiqah, Ulang Tahun) dan 6 kategori gaya (Adat, Classic, Luxury, Game 2D, Game 3D, Religion), harga jual, serta template aktif Anda.</p>
         </div>
-        <div class="section-actions-group">
+        <div id="seller-storefront-actions" class="section-actions-group">
           <button id="copy-storefront-link" type="button" class="secondary-button">Salin Link Etalase</button>
           <a id="open-storefront-link" class="accent-button template-preview-link" style="padding:.85rem 1rem;border-radius:10px;font-weight:700" href="#" target="_blank" rel="noopener">Buka Etalase ↗</a>
         </div>
       </div>
-      <article class="panel" style="min-height:0;margin-bottom:1.25rem">
+      <article id="seller-storefront-profile-panel" class="panel" style="min-height:0;margin-bottom:1.25rem">
         <div class="panel-title"><div><h2>Company Profile, Harga Paket &amp; Setup Pembayaran QRIS Mitra</h2><span id="storefront-domain-label">Domain seller</span></div></div>
         <form id="storefront-profile-form" class="user-form" style="margin-top:1rem;margin-bottom:0">
           <label>Judul Hero Landing Page<input id="sf-hero-title" maxlength="200" placeholder="Wujudkan Undangan Digital Impian Anda" /></label>
@@ -1736,6 +1774,82 @@ function ensureSellerWorkspaceUI() {
         </form>
         <p id="sf-profile-status" class="form-error" style="margin-top:.65rem;color:#14734c"></p>
       </article>
+
+      <article id="seller-catalog-config-panel" class="panel" style="min-height:0;margin-bottom:1.25rem">
+        <div class="panel-title">
+          <div>
+            <h2>Pengaturan Kategori Etalase (Manual)</h2>
+            <span>Centang jenis undangan &amp; kategori gaya yang ingin ditampilkan di landing page &amp; portal klien Anda.</span>
+          </div>
+        </div>
+        <form id="seller-catalog-config-form" class="seller-cat-config-form">
+          <div class="seller-cat-group">
+            <strong class="seller-cat-group-title">1. Klasifikasi Utama (Jenis Undangan)</strong>
+            <div class="seller-cat-checks">
+              <label class="cat-check-pill"><input type="checkbox" name="enabledEventTypes" value="pernikahan" checked /> 💍 Undangan Pernikahan</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledEventTypes" value="aqiqah" checked /> 👶 Undangan Aqiqah</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledEventTypes" value="ulang_tahun" checked /> 🎂 Undangan Ulang Tahun</label>
+            </div>
+          </div>
+          <div class="seller-cat-group">
+            <strong class="seller-cat-group-title">2. Kategori Gaya Desain</strong>
+            <div class="seller-cat-checks">
+              <label class="cat-check-pill"><input type="checkbox" name="enabledCategories" value="Adat" checked /> Adat</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledCategories" value="Classic" checked /> Classic</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledCategories" value="Luxury" checked /> Luxury</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledCategories" value="Game 2D" checked /> Game 2D</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledCategories" value="Game 3D" checked /> Game 3D</label>
+              <label class="cat-check-pill"><input type="checkbox" name="enabledCategories" value="Religion" checked /> Religion</label>
+            </div>
+          </div>
+          <div class="seller-cat-config-actions">
+            <button type="submit" class="table-action primary-action" style="padding:.62rem 1rem">Simpan Kategori Aktif</button>
+            <span id="seller-cat-config-status" class="muted" style="font-size:.78rem"></span>
+          </div>
+        </form>
+      </article>
+
+      <div id="seller-catalog-toolbar" class="panel seller-catalog-toolbar">
+        <div class="template-toolbar" style="margin:0">
+          <input id="sc-search" type="search" placeholder="Cari nama, slug, atau kategori template..." />
+          <select id="sc-event-filter">
+            <option value="">Semua Jenis Undangan</option>
+            <option value="pernikahan">Undangan Pernikahan</option>
+            <option value="aqiqah">Undangan Aqiqah</option>
+            <option value="ulang_tahun">Undangan Ulang Tahun</option>
+          </select>
+          <select id="sc-cat-filter">
+            <option value="">Semua Kategori Gaya</option>
+            <option>Adat</option><option>Classic</option><option>Luxury</option><option>Game 2D</option><option>Game 3D</option><option>Religion</option>
+          </select>
+          <select id="sc-status-filter">
+            <option value="">Semua Status</option>
+            <option value="enabled">Aktif Dijual</option>
+            <option value="disabled">Disembunyikan</option>
+          </select>
+          <span id="sc-count" class="muted" style="font-size:.78rem;white-space:nowrap"></span>
+        </div>
+        <div class="seller-bulk-bar">
+          <label class="switch-label" style="margin:0;white-space:nowrap"><input id="sc-bulk-select-all" type="checkbox" /> Pilih semua hasil (<span id="sc-selected-count">0</span>)</label>
+          <select id="sc-bulk-event">
+            <option value="">— Ubah Jenis Undangan —</option>
+            <option value="pernikahan">Undangan Pernikahan</option>
+            <option value="aqiqah">Undangan Aqiqah</option>
+            <option value="ulang_tahun">Undangan Ulang Tahun</option>
+          </select>
+          <select id="sc-bulk-cat">
+            <option value="">— Ubah Kategori Gaya —</option>
+            <option>Adat</option><option>Classic</option><option>Luxury</option><option>Game 2D</option><option>Game 3D</option><option>Religion</option>
+          </select>
+          <select id="sc-bulk-status">
+            <option value="">— Status Jual —</option>
+            <option value="enable">Aktifkan (Jual)</option>
+            <option value="disable">Nonaktifkan</option>
+          </select>
+          <button id="sc-bulk-apply" type="button" class="table-action primary-action">Terapkan Massal</button>
+        </div>
+      </div>
+
       <div id="seller-catalog-grid" class="catalog-grid"></div>
       <article id="seller-client-reviews-panel" class="panel seller-topup-panel" style="margin-top:1.5rem">
         <div class="panel-title"><div><h2>Review Klien (Tampil di Landing Page Etalase Anda)</h2><span>Ulasan yang dikirim klien dari Client Portal.</span></div></div>
@@ -1868,7 +1982,12 @@ async function loadSellerCatalog() {
     api('/seller/client-reviews').catch(() => ({ reviews: [] }))
   ]);
   state.sellerStorefront = data.storefront;
+  state.sellerCatalogConfig = data.catalog_config || data.storefront?.catalog_config || {
+    enabled_event_types: EVENT_TYPE_OPTIONS.map((x) => x.value),
+    enabled_categories: [...STYLE_CATEGORY_OPTIONS]
+  };
   state.sellerCatalog = data.templates || [];
+  state.sellerCatalogSelected = new Set();
   state.sellerClientReviews = revData.reviews || [];
   renderSellerCatalog();
   renderSellerClientReviews();
@@ -1995,9 +2114,103 @@ async function startSellerSubscriptionQris(planCode) {
   }
 }
 
+function getFilteredSellerCatalog() {
+  const search = ($('#sc-search')?.value || '').trim().toLowerCase();
+  const eventFilter = $('#sc-event-filter')?.value || '';
+  const catFilter = $('#sc-cat-filter')?.value || '';
+  const statusFilter = $('#sc-status-filter')?.value || '';
+  return (state.sellerCatalog || []).filter((t) => {
+    const et = t.event_type || 'pernikahan';
+    const cat = t.category || 'Classic';
+    if (eventFilter && et !== eventFilter) return false;
+    if (catFilter && cat !== catFilter) return false;
+    if (statusFilter === 'enabled' && !t.is_enabled) return false;
+    if (statusFilter === 'disabled' && t.is_enabled) return false;
+    if (search) {
+      const hay = `${t.custom_name || ''} ${t.name || ''} ${t.slug || ''} ${cat} ${eventTypeLabel(et)}`.toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+}
+
+function updateSellerBulkSelectedCount() {
+  const selected = state.sellerCatalogSelected || new Set();
+  const el = $('#sc-selected-count');
+  if (el) el.textContent = String(selected.size);
+}
+
+function renderSellerCatalogGrid() {
+  const filtered = getFilteredSellerCatalog();
+  const selected = state.sellerCatalogSelected || new Set();
+  const countEl = $('#sc-count');
+  if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari ${(state.sellerCatalog || []).length} template`;
+  const selectAllEl = $('#sc-bulk-select-all');
+  if (selectAllEl) {
+    selectAllEl.checked = filtered.length > 0 && filtered.every((t) => selected.has(Number(t.id)));
+  }
+  updateSellerBulkSelectedCount();
+
+  $('#seller-catalog-grid').innerHTML = filtered.map((t) => {
+    const curEvent = t.event_type || 'pernikahan';
+    const curCat = t.category || 'Classic';
+    const isCustomized = Boolean(t.custom_event_type || t.custom_category);
+    const isChecked = selected.has(Number(t.id));
+    return `
+      <article class="catalog-card ${t.is_enabled ? '' : 'is-disabled'}" data-catalog-template="${t.id}">
+        ${templatePreviewHtml(t, t.custom_name || t.name, `Terima Beres: ${money(t.selling_price)} · Self-Edit: ${money(t.self_edit_price)}`, 'min-height:155px;')}
+        <form class="catalog-form" data-catalog-form="${t.id}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap">
+            <label class="switch-label" style="margin:0"><input type="checkbox" data-bulk-tpl-id="${t.id}" ${isChecked ? 'checked' : ''} /> Pilih massal</label>
+            <div style="display:flex;gap:.3rem;flex-wrap:wrap">
+              <span class="status-pill active" style="font-size:.64rem">${escapeHtml(eventTypeLabel(curEvent))}</span>
+              <span class="status-pill" style="background:#f3efe6;color:#5b4d3c;font-size:.64rem">${escapeHtml(curCat)}${isCustomized ? ' · Custom' : ''}</span>
+            </div>
+          </div>
+          <label class="switch-label"><input type="checkbox" name="isEnabled" ${t.is_enabled ? 'checked' : ''} /> Jual di etalase &amp; portal klien</label>
+          <div class="mobile-grid-2">
+            <label>Jenis Undangan
+              <select name="customEventType">
+                ${EVENT_TYPE_OPTIONS.map((opt) => `<option value="${opt.value}" ${curEvent === opt.value ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+              </select>
+            </label>
+            <label>Kategori Gaya
+              <select name="customCategory">
+                ${STYLE_CATEGORY_OPTIONS.map((cat) => `<option value="${escapeHtml(cat)}" ${curCat === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <div class="mobile-grid-2">
+            <label>Harga Terima Beres (IDR)<input type="number" name="sellingPrice" min="0" value="${Number(t.selling_price || 0)}" required /></label>
+            <label>Harga Self-Edit (IDR)<input type="number" name="selfEditPrice" min="0" value="${Number(t.self_edit_price ?? t.selling_price ?? 0)}" required /></label>
+          </div>
+          <label>Nama tampil kustom (opsional)<input type="text" name="customName" value="${escapeHtml(t.custom_name || '')}" placeholder="${escapeHtml(t.name)}" /></label>
+          <div class="catalog-card-actions">
+            ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Preview</a>` : ''}
+            <button type="submit" class="table-action primary-action">Simpan</button>
+          </div>
+        </form>
+      </article>
+    `;
+  }).join('') || '<p class="muted">Tidak ada template yang cocok dengan filter saat ini.</p>';
+}
+
 function renderSellerCatalog() {
   const sf = state.sellerStorefront || {};
   const pay = sf.payment_config || {};
+  const catCfg = state.sellerCatalogConfig || sf.catalog_config || {
+    enabled_event_types: EVENT_TYPE_OPTIONS.map((x) => x.value),
+    enabled_categories: [...STYLE_CATEGORY_OPTIONS]
+  };
+  const enabledEvents = new Set(catCfg.enabled_event_types || EVENT_TYPE_OPTIONS.map((x) => x.value));
+  const enabledCats = new Set(catCfg.enabled_categories || STYLE_CATEGORY_OPTIONS);
+  document.querySelectorAll('#seller-catalog-config-form input[name="enabledEventTypes"]').forEach((cb) => {
+    cb.checked = enabledEvents.has(cb.value);
+  });
+  document.querySelectorAll('#seller-catalog-config-form input[name="enabledCategories"]').forEach((cb) => {
+    cb.checked = enabledCats.has(cb.value);
+  });
+
   const identifier = sf.seller_domain || sf.seller_id || '';
   const targetHost = getCanonicalSellerHost(identifier);
   $('#storefront-domain-label').textContent = identifier
@@ -2030,7 +2243,7 @@ function renderSellerCatalog() {
   $('#sf-bank-no').value = pay.bank_account_no || '';
   $('#sf-bank-owner').value = pay.bank_account_name || '';
   $('#sf-qris-url').value = pay.qris_image_url || '';
-  if (identifier) {
+  if (identifier && !isMitraWo()) {
     $('#open-storefront-link').href = buildStorefrontUrl(identifier);
     resolveStorefrontLink(identifier).then((info) => {
       const currentId = state.sellerStorefront?.seller_domain || state.sellerStorefront?.seller_id || '';
@@ -2043,23 +2256,7 @@ function renderSellerCatalog() {
           : `Subdomain ${info.target_host || identifier} belum aktif · Fallback URL query aktif`);
     }).catch(() => {});
   }
-  $('#seller-catalog-grid').innerHTML = state.sellerCatalog.map((t) => `
-    <article class="catalog-card ${t.is_enabled ? '' : 'is-disabled'}" data-catalog-template="${t.id}">
-      ${templatePreviewHtml(t, t.custom_name || t.name, `Terima Beres: ${money(t.selling_price)} · Self-Edit: ${money(t.self_edit_price)}`, 'min-height:155px;')}
-      <form class="catalog-form" data-catalog-form="${t.id}">
-        <label class="switch-label"><input type="checkbox" name="isEnabled" ${t.is_enabled ? 'checked' : ''} /> Jual di etalase &amp; portal klien</label>
-        <div class="mobile-grid-2">
-          <label>Harga Terima Beres (IDR)<input type="number" name="sellingPrice" min="0" value="${Number(t.selling_price || 0)}" required /></label>
-          <label>Harga Self-Edit (IDR)<input type="number" name="selfEditPrice" min="0" value="${Number(t.self_edit_price ?? t.selling_price ?? 0)}" required /></label>
-        </div>
-        <label>Nama tampil kustom (opsional)<input type="text" name="customName" value="${escapeHtml(t.custom_name || '')}" placeholder="${escapeHtml(t.name)}" /></label>
-        <div class="catalog-card-actions">
-          ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Preview</a>` : ''}
-          <button type="submit" class="table-action primary-action">Simpan</button>
-        </div>
-      </form>
-    </article>
-  `).join('') || '<p class="muted">Belum ada template published dari platform.</p>';
+  renderSellerCatalogGrid();
 }
 
 // =============================================================================
@@ -3058,6 +3255,20 @@ function ensureClientPortalUI() {
 
     <section id="client-templates-view" class="view-section hidden">
       <div class="section-heading"><div><p class="eyebrow">Client portal</p><h2>Browse template</h2><p class="muted">Katalog template resmi yang ditawarkan oleh seller Anda.</p></div></div>
+      <div class="template-toolbar">
+        <input id="cp-tpl-search" type="search" placeholder="Cari tema undangan..." />
+        <select id="cp-tpl-event-filter">
+          <option value="">Semua Jenis Undangan</option>
+          <option value="pernikahan">Undangan Pernikahan</option>
+          <option value="aqiqah">Undangan Aqiqah</option>
+          <option value="ulang_tahun">Undangan Ulang Tahun</option>
+        </select>
+        <select id="cp-tpl-cat-filter">
+          <option value="">Semua Kategori Gaya</option>
+          <option>Adat</option><option>Classic</option><option>Luxury</option><option>Game 2D</option><option>Game 3D</option><option>Religion</option>
+        </select>
+        <span id="cp-tpl-count" class="muted"></span>
+      </div>
       <div id="client-template-catalog" class="template-grid"></div>
     </section>
   `);
@@ -3168,23 +3379,44 @@ async function loadClientPortal() {
   renderClientReviewPanel();
 }
 
-async function loadClientPortalTemplates() {
-  const data = await api('/client-portal/templates');
-  state.portalTemplates = data.templates || [];
-  $('#client-template-catalog').innerHTML = state.portalTemplates.length ? state.portalTemplates.map((t) => `
+function renderClientPortalTemplates() {
+  const all = state.portalTemplates || [];
+  const search = ($('#cp-tpl-search')?.value || '').trim().toLowerCase();
+  const eventType = $('#cp-tpl-event-filter')?.value || '';
+  const category = $('#cp-tpl-cat-filter')?.value || '';
+  const list = all.filter((t) =>
+    (!eventType || (t.event_type || 'pernikahan') === eventType)
+    && (!category || t.category === category)
+    && (!search || `${t.name} ${t.slug} ${t.category || ''} ${eventTypeLabel(t.event_type)} ${t.description || ''}`.toLowerCase().includes(search))
+  );
+  if ($('#cp-tpl-count')) $('#cp-tpl-count').textContent = `${list.length} dari ${all.length} template`;
+  $('#client-template-catalog').innerHTML = list.length ? list.map((t) => `
     <article class="template-card">
       <a class="template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">
         ${templatePreviewHtml(t, t.name, money(t.selling_price || 0))}
       </a>
       <div class="template-card-body">
-        <div><h3>${escapeHtml(t.name)}</h3><p>${escapeHtml(t.description || 'Template undangan dari seller Anda.')}</p></div>
+        <div>
+          <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.35rem">
+            <span class="status-pill active" style="font-size:.64rem">${escapeHtml(eventTypeLabel(t.event_type))}</span>
+            <span class="status-pill" style="background:#f3efe6;color:#5b4d3c;font-size:.64rem">${escapeHtml(t.category || 'Classic')}</span>
+          </div>
+          <h3>${escapeHtml(t.name)}</h3>
+          <p>${escapeHtml(t.description || 'Template undangan dari seller Anda.')}</p>
+        </div>
         <div class="template-meta">
           <span>${escapeHtml(t.seller_name)} · ${money(t.selling_price || 0)}</span>
           ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Lihat demo</a>` : ''}
         </div>
       </div>
     </article>
-  `).join('') : '<article class="panel workspace-empty"><h3>Katalog belum tersedia</h3><p class="muted">Belum ada template dari seller yang terhubung ke akun ini.</p></article>';
+  `).join('') : '<article class="panel workspace-empty"><h3>Katalog belum tersedia</h3><p class="muted">Tidak ada template yang cocok dengan filter saat ini.</p></article>';
+}
+
+async function loadClientPortalTemplates() {
+  const data = await api('/client-portal/templates');
+  state.portalTemplates = data.templates || [];
+  renderClientPortalTemplates();
 }
 
 // =============================================================================
@@ -3852,8 +4084,12 @@ $('#add-template-button').addEventListener('click', () => openTemplateForm());
 $('#close-template-form').addEventListener('click', () => $('#template-form-panel').classList.add('hidden'));
 $('#cancel-template-form').addEventListener('click', () => $('#template-form-panel').classList.add('hidden'));
 $('#template-search').addEventListener('input', renderInvitationTemplates);
+$('#template-event-filter')?.addEventListener('change', renderInvitationTemplates);
 $('#template-category-filter').addEventListener('change', renderInvitationTemplates);
 $('#template-status-filter').addEventListener('change', renderInvitationTemplates);
+$('#cp-tpl-search')?.addEventListener('input', renderClientPortalTemplates);
+$('#cp-tpl-event-filter')?.addEventListener('change', renderClientPortalTemplates);
+$('#cp-tpl-cat-filter')?.addEventListener('change', renderClientPortalTemplates);
 
 $('#template-grid').addEventListener('click', async (event) => {
   const editMetaId = Number(event.target.dataset.editTemplateMeta);
@@ -3877,6 +4113,7 @@ $('#template-form').addEventListener('submit', async (event) => {
     templateKey: $('#template-key').value,
     name: $('#template-name').value,
     slug: $('#template-slug').value,
+    eventType: $('#template-event-type')?.value || 'pernikahan',
     category: $('#template-category').value,
     basePrice: Number($('#template-base-price').value || 0),
     description: $('#template-description').value,
@@ -4184,6 +4421,81 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
   } catch (error) { showError(error); }
 });
 
+$('#seller-catalog-config-form')?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const statusEl = $('#seller-cat-config-status');
+  const enabledEventTypes = Array.from(document.querySelectorAll('#seller-catalog-config-form input[name="enabledEventTypes"]:checked')).map((el) => el.value);
+  const enabledCategories = Array.from(document.querySelectorAll('#seller-catalog-config-form input[name="enabledCategories"]:checked')).map((el) => el.value);
+  if (!enabledEventTypes.length) return alert('Pilih minimal 1 klasifikasi utama (jenis undangan).');
+  if (!enabledCategories.length) return alert('Pilih minimal 1 kategori gaya.');
+  try {
+    const res = await api('/seller/catalog-config', {
+      method: 'PATCH',
+      body: JSON.stringify({
+        enabled_event_types: enabledEventTypes,
+        enabled_categories: enabledCategories
+      })
+    });
+    state.sellerCatalogConfig = res.catalog_config;
+    if (statusEl) {
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = '✓ Pengaturan kategori etalase tersimpan!';
+      setTimeout(() => { statusEl.textContent = ''; }, 3500);
+    }
+  } catch (error) { showError(error); }
+});
+
+$('#sc-search')?.addEventListener('input', renderSellerCatalogGrid);
+$('#sc-event-filter')?.addEventListener('change', renderSellerCatalogGrid);
+$('#sc-cat-filter')?.addEventListener('change', renderSellerCatalogGrid);
+$('#sc-status-filter')?.addEventListener('change', renderSellerCatalogGrid);
+
+$('#sc-bulk-select-all')?.addEventListener('change', (event) => {
+  const checked = event.target.checked;
+  state.sellerCatalogSelected = state.sellerCatalogSelected || new Set();
+  for (const item of getFilteredSellerCatalog()) {
+    if (checked) state.sellerCatalogSelected.add(Number(item.id));
+    else state.sellerCatalogSelected.delete(Number(item.id));
+  }
+  renderSellerCatalogGrid();
+});
+
+$('#seller-catalog-grid').addEventListener('change', (event) => {
+  const bulkId = Number(event.target.dataset.bulkTplId);
+  if (!bulkId) return;
+  state.sellerCatalogSelected = state.sellerCatalogSelected || new Set();
+  if (event.target.checked) state.sellerCatalogSelected.add(bulkId);
+  else state.sellerCatalogSelected.delete(bulkId);
+  updateSellerBulkSelectedCount();
+});
+
+$('#sc-bulk-apply')?.addEventListener('click', async () => {
+  const ids = Array.from(state.sellerCatalogSelected || []);
+  if (!ids.length) return alert('Centang minimal 1 template terlebih dahulu.');
+  const eventType = $('#sc-bulk-event')?.value || '';
+  const category = $('#sc-bulk-cat')?.value || '';
+  const statusChoice = $('#sc-bulk-status')?.value || '';
+  const body = { templateIds: ids };
+  if (eventType) body.eventType = eventType;
+  if (category) body.category = category;
+  if (statusChoice === 'enable') body.isEnabled = true;
+  if (statusChoice === 'disable') body.isEnabled = false;
+  if (!body.eventType && !body.category && body.isEnabled === undefined) {
+    return alert('Pilih minimal 1 pengaturan (Jenis Undangan, Kategori Gaya, atau Status Jual) untuk diterapkan.');
+  }
+  try {
+    const res = await api('/seller/catalog/bulk-categorize', {
+      method: 'POST',
+      body: JSON.stringify(body)
+    });
+    $('#sc-bulk-event').value = '';
+    $('#sc-bulk-cat').value = '';
+    $('#sc-bulk-status').value = '';
+    await loadSellerCatalog();
+    alert(res.message || `${ids.length} template berhasil diperbarui.`);
+  } catch (error) { showError(error); }
+});
+
 $('#seller-catalog-grid').addEventListener('submit', async (event) => {
   const form = event.target.closest('[data-catalog-form]');
   if (!form) return;
@@ -4197,11 +4509,13 @@ $('#seller-catalog-grid').addEventListener('submit', async (event) => {
         isEnabled: form.querySelector('[name="isEnabled"]').checked,
         sellingPrice: Number(fd.get('sellingPrice') || 0),
         selfEditPrice: Number(fd.get('selfEditPrice') || 0),
-        customName: String(fd.get('customName') || '')
+        customName: String(fd.get('customName') || ''),
+        customEventType: String(fd.get('customEventType') || ''),
+        customCategory: String(fd.get('customCategory') || '')
       })
     });
     await loadSellerCatalog();
-    alert('Pengaturan template di etalase tersimpan.');
+    alert('Pengaturan kategori & harga template tersimpan.');
   } catch (error) { showError(error); }
 });
 

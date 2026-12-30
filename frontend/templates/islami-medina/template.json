@@ -2,12 +2,13 @@
   "template_key": "ISLAMI-MEDINA",
   "name": "Medina Emerald Gold",
   "slug": "islami-medina",
-  "category": "Tradisional",
+  "category": "Religion",
   "description": "Undangan pernikahan Islami bernuansa hijau zamrud Madinah (#0f3b2c) dan emas hangat (#ebd082) dengan siluet kubah hijau lembut, kaligrafi Bismillah Amiri, lentera berpendar, peta lokasi, RSVP, dan amplop digital.",
   "primary_color": "#0f3b2c",
   "accent_color": "#ebd082",
   "font_pair": "Cormorant Garamond + Amiri + Manrope",
   "base_price": 175000,
   "status": "published",
-  "is_featured": false
+  "is_featured": false,
+  "event_type": "pernikahan"
 }

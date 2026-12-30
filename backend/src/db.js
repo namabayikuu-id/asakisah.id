@@ -91,7 +91,8 @@ export async function initializeDatabase() {
       template_key VARCHAR(80) UNIQUE NOT NULL,
       name VARCHAR(160) NOT NULL,
       slug VARCHAR(120) UNIQUE NOT NULL,
-      category VARCHAR(60) NOT NULL DEFAULT 'Modern',
+      category VARCHAR(60) NOT NULL DEFAULT 'Classic',
+      event_type VARCHAR(40) NOT NULL DEFAULT 'pernikahan',
       description TEXT NOT NULL DEFAULT '',
       primary_color VARCHAR(7) NOT NULL DEFAULT '#1f2937',
       accent_color VARCHAR(7) NOT NULL DEFAULT '#e6ff66',
@@ -106,7 +107,9 @@ export async function initializeDatabase() {
 
     ALTER TABLE invitation_templates ADD COLUMN IF NOT EXISTS design_data JSONB NOT NULL DEFAULT '{}'::jsonb;
     ALTER TABLE invitation_templates ADD COLUMN IF NOT EXISTS base_price NUMERIC(14, 2) NOT NULL DEFAULT 150000;
+    ALTER TABLE invitation_templates ADD COLUMN IF NOT EXISTS event_type VARCHAR(40) NOT NULL DEFAULT 'pernikahan';
     CREATE INDEX IF NOT EXISTS invitation_templates_status_cat_idx ON invitation_templates (status, category);
+    CREATE INDEX IF NOT EXISTS invitation_templates_event_cat_idx ON invitation_templates (status, event_type, category);
 
     -- =========================================================================
     -- 3. SELLERS (B2B RESELLERS / TENANTS)
@@ -156,6 +159,7 @@ export async function initializeDatabase() {
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referred_code_used VARCHAR(40);
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referral_reward_settled BOOLEAN NOT NULL DEFAULT FALSE;
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS referral_settled_at TIMESTAMPTZ;
+    ALTER TABLE sellers ADD COLUMN IF NOT EXISTS catalog_config JSONB NOT NULL DEFAULT '{}'::jsonb;
     CREATE INDEX IF NOT EXISTS sellers_status_expiry_idx ON sellers (status, expiry_date);
     CREATE INDEX IF NOT EXISTS sellers_partner_type_idx ON sellers (partner_type);
 
@@ -249,6 +253,8 @@ export async function initializeDatabase() {
     ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS self_edit_price NUMERIC(14, 2);
     ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS custom_name VARCHAR(160);
     ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS custom_description TEXT;
+    ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS custom_event_type VARCHAR(40);
+    ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS custom_category VARCHAR(60);
     ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS display_order INTEGER NOT NULL DEFAULT 0;
     ALTER TABLE seller_template_catalog ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
 
@@ -809,207 +815,55 @@ export async function initializeDatabase() {
     UPDATE invitation_templates
     SET name = 'Java Yumna',
         slug = 'java-yumna',
-        category = 'Tradisional',
+        category = 'Adat',
         description = 'Undangan pernikahan Jawa dan Sumbawa bernuansa biru dengan ornamen wayang, bunga, dan bingkai klasik.',
         primary_color = '#3e6692',
         accent_color = '#83b2ec',
         font_pair = 'Google Sans + Instrument Serif + Lobster',
         status = 'published',
         updated_at = NOW()
-    WHERE template_key = 'JAVA-YUMNA';
-
-    UPDATE invitation_templates
-    SET name = 'Crimson Imlek',
-        slug = 'crimson-imlek',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Tionghoa bernuansa merah Imlek dan emas kekaisaran dengan animasi lampion berayun, simbol Shuangxi (囍), awan keberuntungan, kelopak bunga plum, dan angpao digital.',
-        primary_color = '#7d0a0a',
-        accent_color = '#e7c36a',
-        font_pair = 'Cinzel + Ma Shan Zheng + Plus Jakarta Sans',
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'CRIMSON-IMLEK';
-
-    UPDATE invitation_templates
-    SET name = 'Imperial Dragon Gold',
-        slug = 'imperial-dragon',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Tionghoa bertema Naga Emas Kekaisaran dengan gerbang istana ganda, medali naga emas, lampion berayun, bara emas melayang, awan keberuntungan, dan angpao digital.',
-        primary_color = '#6b0606',
-        accent_color = '#e8c266',
-        font_pair = 'Cinzel + Ma Shan Zheng + Plus Jakarta Sans',
-        base_price = 185000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'IMPERIAL-DRAGON';
-
-    UPDATE invitation_templates
-    SET name = 'Phoenix Silk Crimson',
-        slug = 'phoenix-silk',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Tionghoa bertema Burung Phoenix Sutra dan bunga Peony merah dengan animasi kipas lipat sutra, lambang phoenix emas, kelopak peony berjatuhan, dan angpao digital.',
-        primary_color = '#820911',
-        accent_color = '#f2d179',
-        font_pair = 'Cormorant Garamond + Ma Shan Zheng + Manrope',
-        base_price = 185000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'PHOENIX-SILK';
-
-    UPDATE invitation_templates
-    SET name = 'Jade Dynasty Emerald',
-        slug = 'jade-dynasty',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan oriental bernuansa giok zamrud dan emas dengan gerbang bulan melingkar, batang bambu bergoyang, stempel giok ukir, daun bambu melayang, dan angpao digital.',
-        primary_color = '#0f3d33',
-        accent_color = '#e2c16b',
-        font_pair = 'Cinzel + Noto Serif SC + Plus Jakarta Sans',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'JADE-DYNASTY';
-
-    UPDATE invitation_templates
-    SET name = 'Ming Porcelain Blue',
-        slug = 'ming-porcelain',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan klasik bertema porselen biru-putih Dinasti Ming (Qinghua) dengan pinggiran emas, motif bunga teratai biru kobalt, gelombang porselen, dan angpao digital.',
-        primary_color = '#17375e',
-        accent_color = '#d8b566',
-        font_pair = 'Playfair Display + Noto Serif SC + Manrope',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'MING-PORCELAIN';
-
-    UPDATE invitation_templates
-    SET name = 'Bali Agung Heritage',
-        slug = 'bali-agung',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Bali bernuansa merah marun agung dan emas Patra Bali dengan gerbang Candi Bentar berbelah, ukiran Bali klasik, animasi bunga Kamboja jatuh, dan angpao digital.',
-        primary_color = '#4d1912',
-        accent_color = '#e8b94c',
-        font_pair = 'Cinzel + Cormorant Garamond + Manrope',
-        base_price = 185000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'BALI-AGUNG';
-
-    UPDATE invitation_templates
-    SET name = 'Keraton Solo Sogan',
-        slug = 'keraton-solo',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Jawa Surakarta bernuansa cokelat sogan dan emas keraton dengan motif Gunungan Wayang, batik Parang Sogan, ukiran gebyok emas, dan animasi kelopak melati jatuh.',
-        primary_color = '#2c1a10',
-        accent_color = '#d6a94e',
-        font_pair = 'Cormorant Garamond + Plus Jakarta Sans',
-        base_price = 175000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'KERATON-SOLO';
-
-    UPDATE invitation_templates
-    SET name = 'Minang Bundo Kanduang',
-        slug = 'minang-bundo',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Minangkabau bernuansa merah marun agung dan emas songket dengan siluet atap Rumah Gadang bergonjong, mahkota Suntiang emas, tenun Songket Pandai Sikek, dan angpao digital.',
-        primary_color = '#6e0c0c',
-        accent_color = '#eab84b',
-        font_pair = 'Cinzel + Cormorant Garamond + Work Sans',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'MINANG-BUNDO';
-
-    UPDATE invitation_templates
-    SET name = 'Bugis Makassar Silk',
-        slug = 'bugis-makassar',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Bugis Makassar bernuansa merah marun sutra Sengkang dan emas Kerajaan Gowa dengan siluet perahu Pinisi layar emas, motif tenun Lontara, animasi kelopak melati & benang sutra, dan angpao digital.',
-        primary_color = '#691022',
-        accent_color = '#e8c05f',
-        font_pair = 'Cinzel + Manrope',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'BUGIS-MAKASSAR';
-
-    UPDATE invitation_templates
-    SET name = 'Palembang Songket Emas',
-        slug = 'palembang-aek',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Palembang Sumatera Selatan bernuansa merah marun kesultanan dan emas Songket Lepus dengan mahkota Aesan Gede, siluet Jembatan Ampera, atap Rumah Limas, animasi kelopak melati & kilau benang emas, serta angpao digital.',
-        primary_color = '#5c0d14',
-        accent_color = '#f0c965',
-        font_pair = 'Cinzel + Playfair Display + Manrope',
-        base_price = 185000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'PALEMBANG-AEK';
-
-    UPDATE invitation_templates
-    SET name = 'Toraja Tongkonan',
-        slug = 'toraja-tongkonan',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Toraja bernuansa merah tanah liat Tongkonan, hitam arang, dan emas ukiran Paqtedong dengan siluet atap Tongkonan berhalus, animasi ukiran Passura'' & kelopak edelweis emas, serta tanda kasih digital.',
-        primary_color = '#4a1410',
-        accent_color = '#e0b354',
-        font_pair = 'Cinzel + Manrope',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'TORAJA-TONGKONAN';
-
-    UPDATE invitation_templates
-    SET name = 'Sunda Priangan Siger',
-        slug = 'sunda-priangan',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Sunda Priangan bernuansa cokelat umber hangat dan emas Siger Sunda dengan mahkota Siger berkilau, untaian ronce melati jatuh lembut, kebaya Sunda & batik Mega, serta angpao digital.',
-        primary_color = '#3c2e1e',
-        accent_color = '#d9ab4e',
-        font_pair = 'Marcellus + Dancing Script + Manrope',
-        base_price = 175000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'SUNDA-PRIANGAN';
-
-    UPDATE invitation_templates
-    SET name = 'Andalusia Islamic Arch',
-        slug = 'islami-andalusia',
-        category = 'Luxury',
-        description = 'Undangan pernikahan Islami mewah bertema arsitektur Alhambra Andalusia bernuansa hijau zamrud dalam dan emas antik dengan lengkung tapal kuda, kaligrafi Arab elegan, lentera Maroko berayun berpendar, dan tanda kasih digital.',
-        primary_color = '#14332a',
-        accent_color = '#e0be68',
-        font_pair = 'Cinzel + Amiri + Plus Jakarta Sans',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'ISLAMI-ANDALUSIA';
-
-    UPDATE invitation_templates
-    SET name = 'Lampung Siger Emas',
-        slug = 'lampung-siger',
-        category = 'Tradisional',
-        description = 'Undangan pernikahan adat Lampung bernuansa merah marun agung dan emas Siger Pepadun dengan siluet mahkota Siger Lampung sembilan ruji, motif tenun Tapis benang emas berkilau, animasi kelopak melati & bara emas, serta angpao digital.',
-        primary_color = '#5e0e14',
-        accent_color = '#f2ca5c',
-        font_pair = 'Cinzel + Playfair Display + Manrope',
-        base_price = 180000,
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'LAMPUNG-SIGER';
+    WHERE template_key = 'JAVA-YUMNA' AND category = 'Tradisional';
 
     UPDATE invitation_templates
     SET category = 'Game 2D',
         updated_at = NOW()
-    WHERE slug IN ('modern-pixel-quest', 'modern-voxel-craft');
+    WHERE slug IN ('modern-pixel-quest', 'modern-voxel-craft') AND category NOT IN ('Game 2D', 'Game 3D');
 
     UPDATE invitation_templates
     SET name = 'Adat Jawa Pixel',
         category = 'Game 2D',
         description = 'Undangan pernikahan interaktif bergaya game 2D pixel khas Adat Jawa yang mewakili pesona seluruh Pulau Jawa — dari pesisir hingga keraton & pendopo asri. Gerakkan karakter busana batik & kebaya menyusuri kampung Jawa, kumpulkan hati cinta, sapa warga, hingga pelaminan janur kuning.',
         updated_at = NOW()
-    WHERE slug = 'modern-citampi-story';
+    WHERE slug = 'modern-citampi-story' AND category <> 'Game 2D';
+
+    -- Idempotent 3x6 Taxonomy Migration:
+    -- 3 Main Event Types: pernikahan | aqiqah | ulang_tahun
+    -- 6 Style Categories: Adat | Classic | Luxury | Game 2D | Game 3D | Religion
+    UPDATE invitation_templates
+    SET event_type = 'aqiqah'
+    WHERE (slug LIKE 'aqiqah-%' OR slug LIKE 'khitanan-%' OR slug IN ('event-aqiqah', 'event-khitanan') OR category IN ('Khitanan', 'Aqiqah'))
+      AND event_type = 'pernikahan';
+
+    UPDATE invitation_templates
+    SET event_type = 'ulang_tahun'
+    WHERE (slug LIKE 'birthday-%' OR slug LIKE 'sweet17-%' OR slug = 'event-birthday' OR category = 'Ulang Tahun')
+      AND event_type = 'pernikahan';
+
+    UPDATE invitation_templates
+    SET event_type = 'pernikahan'
+    WHERE event_type IS NULL OR event_type NOT IN ('pernikahan', 'aqiqah', 'ulang_tahun');
+
+    UPDATE invitation_templates
+    SET category = CASE
+      WHEN slug LIKE 'game-3d-%' OR category = 'Game 3D' THEN 'Game 3D'
+      WHEN slug LIKE 'game-2d-%' OR slug IN ('modern-pixel-quest', 'modern-voxel-craft', 'modern-citampi-story') OR category = 'Game 2D' THEN 'Game 2D'
+      WHEN category IN ('Islami', 'Religion') OR slug LIKE '%islami%' OR slug LIKE '%masjid%' OR slug = 'khitanan-putra-emerald' THEN 'Religion'
+      WHEN category IN ('Tradisional', 'Adat') OR slug LIKE '%batik%' OR slug LIKE '%nusantara%' THEN 'Adat'
+      WHEN category = 'Luxury' OR slug LIKE 'luxury-%' OR slug IN ('birthday-milestone-gold', 'event-birthday', 'syukuran-keluarga-royal') THEN 'Luxury'
+      ELSE 'Classic'
+    END
+    WHERE category NOT IN ('Adat', 'Classic', 'Luxury', 'Game 2D', 'Game 3D', 'Religion')
+       OR (slug LIKE 'islami-%' AND category IN ('Tradisional', 'Luxury', 'Minimalis'));
   `);
 
   const existing = await pool.query('SELECT id FROM admins WHERE email = $1', [config.adminEmail]);

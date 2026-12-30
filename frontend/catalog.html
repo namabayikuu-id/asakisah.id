@@ -172,6 +172,30 @@
       padding: 0.72rem 0.95rem; border: 1px solid #dfd3be; border-radius: 12px;
       font: 600 0.84rem inherit; background: #fff; color: var(--ink); min-height: 44px;
     }
+    .filter-step { display: grid; gap: 0.45rem; }
+    .filter-step-label { font: 600 0.7rem 'DM Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .event-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
+    .event-tab {
+      display: flex; align-items: center; justify-content: center; gap: 0.42rem;
+      padding: 0.72rem 0.9rem; border-radius: 13px; border: 1.5px solid #e3d7c3;
+      background: #fbf8f1; color: #3a2d21; font: 700 0.84rem inherit; cursor: pointer;
+      transition: all 0.16s ease; min-height: 46px; text-align: center;
+    }
+    .event-tab:hover { border-color: var(--gold); color: var(--gold-deep); background: #fff; }
+    .event-tab.active {
+      background: linear-gradient(135deg, #271d14 0%, #16100c 100%);
+      color: var(--gold-light); border-color: #271d14;
+      box-shadow: 0 8px 20px rgba(28, 21, 16, 0.16);
+    }
+    .event-tab .tab-cnt {
+      font: 600 0.72rem 'DM Mono', monospace; padding: 0.12rem 0.45rem; border-radius: 999px;
+      background: rgba(28, 21, 16, 0.08); color: inherit;
+    }
+    .event-tab.active .tab-cnt { background: rgba(244, 216, 152, 0.18); color: var(--gold-light); }
+    @media (max-width: 780px) {
+      .event-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .event-tab { font-size: 0.78rem; padding: 0.62rem 0.65rem; }
+    }
     .cat-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .cat-btn {
       padding: 0.48rem 0.92rem; border-radius: 999px; border: 1px solid #dfd3be;
@@ -180,6 +204,12 @@
     }
     .cat-btn:hover { border-color: var(--gold); color: var(--gold-deep); }
     .cat-btn.active { background: var(--dark); color: var(--gold-light); border-color: var(--dark); }
+    .cat-btn.is-empty { opacity: 0.62; }
+    .reset-filter-btn {
+      padding: 0.56rem 0.85rem; border-radius: 10px; border: 1px solid #e5c6c6;
+      background: #fef2f2; color: #991b1b; font: 700 0.78rem inherit; cursor: pointer;
+      white-space: nowrap; min-height: 44px;
+    }
     .count-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem; font-size: 0.84rem; color: var(--muted); flex-wrap: wrap; gap: 0.5rem 1rem; }
 
     /* Grid */
@@ -369,8 +399,16 @@
     </section>
 
     <div class="toolbar">
+      <div class="filter-step">
+        <span class="filter-step-label">1. Pilih Jenis Undangan</span>
+        <div id="event-tabs" class="event-tabs" role="tablist" aria-label="Filter jenis undangan"></div>
+      </div>
+      <div class="filter-step">
+        <span class="filter-step-label">2. Pilih Kategori Gaya</span>
+        <div id="cat-pills" class="cat-pills"></div>
+      </div>
       <div class="toolbar-top">
-        <input id="cat-search" class="search-box" type="search" placeholder="Cari tema undangan (contoh: Game 3D, Game 2D, Keraton Jawa, Betawi, Sakura, Imlek, Bali)..." />
+        <input id="cat-search" class="search-box" type="search" placeholder="Cari tema undangan (contoh: Adat, Classic, Luxury, Game 3D, Game 2D, Religion, Aqiqah, Ulang Tahun)..." />
         <select id="cat-sort" class="sort-select" aria-label="Urutkan template">
           <option value="featured">Urutkan: Unggulan</option>
           <option value="newest">Terbaru Ditambahkan</option>
@@ -378,8 +416,8 @@
           <option value="price_desc">Harga Tertinggi</option>
           <option value="name_asc">Nama A – Z</option>
         </select>
+        <button type="button" id="btn-reset-filter" class="reset-filter-btn hidden">Reset Filter</button>
       </div>
-      <div id="cat-pills" class="cat-pills"></div>
     </div>
 
     <div class="count-bar">
@@ -452,18 +490,31 @@
       const $ = (s) => document.querySelector(s);
 
       const urlParams = new URLSearchParams(location.search);
+      const EVENT_TYPES = [
+        { value: 'pernikahan', label: 'Undangan Pernikahan', icon: '💍' },
+        { value: 'aqiqah', label: 'Undangan Aqiqah', icon: '👶' },
+        { value: 'ulang_tahun', label: 'Undangan Ulang Tahun', icon: '🎂' }
+      ];
+      const STYLE_CATEGORIES = ['Adat', 'Classic', 'Luxury', 'Game 2D', 'Game 3D', 'Religion'];
+      const eventLabel = (val) => EVENT_TYPES.find((x) => x.value === val)?.label || 'Undangan Pernikahan';
+
       const ALLOWED_SORTS = new Set(['featured', 'newest', 'price_asc', 'price_desc', 'name_asc']);
       const initialSort = ALLOWED_SORTS.has(urlParams.get('sort')) ? urlParams.get('sort') : 'featured';
-      const initialCat = (urlParams.get('category') || urlParams.get('cat') || '').trim();
+      const rawInitialType = (urlParams.get('type') || urlParams.get('event_type') || '').trim().toLowerCase();
+      const initialEventType = EVENT_TYPES.some((e) => e.value === rawInitialType) ? rawInitialType : '';
+      const rawInitialCat = (urlParams.get('category') || urlParams.get('cat') || '').trim();
+      const initialCat = STYLE_CATEGORIES.find((c) => c.toLowerCase() === rawInitialCat.toLowerCase()) || '';
       const initialQ = (urlParams.get('q') || '').trim();
 
       const PAGE_SIZE = 12;
       const state = {
         page: 1,
         q: initialQ,
+        eventType: initialEventType,
         category: initialCat,
         sort: initialSort,
         items: [],
+        eventTypes: [],
         categories: [],
         total: 0,
         hasMore: false,
@@ -482,6 +533,7 @@
       function syncUrlState() {
         try {
           const next = new URLSearchParams();
+          if (state.eventType) next.set('type', state.eventType);
           if (state.category) next.set('category', state.category);
           if (state.q) next.set('q', state.q);
           if (state.sort && state.sort !== 'featured') next.set('sort', state.sort);
@@ -491,6 +543,8 @@
         } catch {
           // ignore restricted history environments
         }
+        const hasFilter = Boolean(state.eventType || state.category || state.q);
+        $('#btn-reset-filter')?.classList.toggle('hidden', !hasFilter);
       }
 
       async function loadStaticCatalog() {
@@ -504,10 +558,27 @@
       function queryStaticCatalog(catalog) {
         const all = Array.isArray(catalog?.templates) ? [...catalog.templates] : [];
         const qLower = state.q.toLowerCase();
+
+        const eventCountMap = new Map();
+        for (const item of all) {
+          const et = item.event_type || 'pernikahan';
+          eventCountMap.set(et, (eventCountMap.get(et) || 0) + 1);
+        }
+
+        const catCountMap = new Map();
+        for (const item of all) {
+          const et = item.event_type || 'pernikahan';
+          if (state.eventType && et !== state.eventType) continue;
+          const cat = item.category || 'Classic';
+          catCountMap.set(cat, (catCountMap.get(cat) || 0) + 1);
+        }
+
         let filtered = all.filter((item) => {
+          const et = item.event_type || 'pernikahan';
+          if (state.eventType && et !== state.eventType) return false;
           if (state.category && item.category !== state.category) return false;
           if (!qLower) return true;
-          const hay = `${item.name || ''} ${item.slug || ''} ${item.category || ''} ${item.description || ''}`.toLowerCase();
+          const hay = `${item.name || ''} ${item.slug || ''} ${item.category || ''} ${eventLabel(et)} ${item.description || ''}`.toLowerCase();
           return hay.includes(qLower);
         });
 
@@ -533,7 +604,15 @@
         const start = (state.page - 1) * PAGE_SIZE;
         const templates = filtered.slice(start, start + PAGE_SIZE);
         return {
-          categories: catalog.categories || [],
+          event_types: EVENT_TYPES.map((et) => ({
+            event_type: et.value,
+            label: et.label,
+            count: eventCountMap.get(et.value) || 0
+          })),
+          categories: STYLE_CATEGORIES.map((c) => ({
+            category: c,
+            count: catCountMap.get(c) || 0
+          })),
           templates,
           pagination: {
             page: state.page,
@@ -544,32 +623,52 @@
         };
       }
 
+      function renderEventTabs() {
+        const countByType = new Map((state.eventTypes || []).map((e) => [e.event_type, Number(e.count || 0)]));
+        const totalAll = EVENT_TYPES.reduce((sum, e) => sum + (countByType.get(e.value) || 0), 0);
+        const tabs = [
+          { value: '', label: 'Semua Undangan', icon: '✨', count: totalAll },
+          ...EVENT_TYPES.map((e) => ({ value: e.value, label: e.label, icon: e.icon, count: countByType.get(e.value) || 0 }))
+        ];
+        $('#event-tabs').innerHTML = tabs.map((t) => `
+          <button type="button" role="tab" aria-selected="${state.eventType === t.value}" class="event-tab ${state.eventType === t.value ? 'active' : ''}" data-event-type="${esc(t.value)}">
+            <span>${t.icon} ${esc(t.label)}</span>
+            <span class="tab-cnt">${t.count}</span>
+          </button>
+        `).join('');
+      }
+
       function renderCategories() {
-        const totalAll = state.categories.reduce((sum, c) => sum + Number(c.count || 0), 0);
-        const pills = [{ category: '', label: `Semua (${totalAll})` }, ...state.categories.map((c) => ({ category: c.category, label: `${c.category} (${c.count})` }))];
+        const countByCat = new Map((state.categories || []).map((c) => [c.category, Number(c.count || 0)]));
+        const totalInEvent = STYLE_CATEGORIES.reduce((sum, c) => sum + (countByCat.get(c) || 0), 0);
+        const pills = [
+          { category: '', label: `Semua Gaya (${totalInEvent})`, count: totalInEvent },
+          ...STYLE_CATEGORIES.map((c) => ({ category: c, label: `${c} (${countByCat.get(c) || 0})`, count: countByCat.get(c) || 0 }))
+        ];
         $('#cat-pills').innerHTML = pills.map((p) => `
-          <button type="button" class="cat-btn ${state.category === p.category ? 'active' : ''}" data-cat="${esc(p.category)}">${esc(p.label)}</button>
+          <button type="button" class="cat-btn ${state.category === p.category ? 'active' : ''} ${p.category && p.count === 0 ? 'is-empty' : ''}" data-cat="${esc(p.category)}">${esc(p.label)}</button>
         `).join('');
       }
 
       function renderGrid() {
         const grid = $('#cat-grid');
         if (!state.items.length && !state.loading) {
-          grid.innerHTML = '<div class="empty"><h3>Template tidak ditemukan</h3><p>Coba kata kunci atau kategori lain.</p></div>';
+          grid.innerHTML = '<div class="empty"><h3>Template tidak ditemukan</h3><p>Belum ada desain pada kombinasi filter ini. Coba ubah kategori gaya atau klik Reset Filter.</p></div>';
         } else {
           grid.innerHTML = state.items.map((t) => {
             const demoHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
             const isShowcase = Boolean(t.thumbnail_url && /showcase-thumb\.jpg/i.test(t.thumbnail_url));
             const thumbTag = t.has_files ? 'a' : 'div';
             const thumbHrefAttr = t.has_files ? ` href="${demoHref}" target="_blank" rel="noopener"` : '';
+            const badgeText = `${eventLabel(t.event_type)} · ${t.category || 'Classic'}`;
             return `
               <article class="tpl-card">
                 <${thumbTag} class="tpl-thumb ${isShowcase ? 'is-showcase' : ''}" style="background:${esc(t.primary_color)}"${thumbHrefAttr}>
                   ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" />` : ''}
-                  ${isShowcase ? '' : `<span class="tpl-cat">${esc(t.category)}</span><h3>${esc(t.name)}</h3>`}
+                  ${isShowcase ? '' : `<span class="tpl-cat">${esc(badgeText)}</span><h3>${esc(t.name)}</h3>`}
                 </${thumbTag}>
                 <div class="tpl-body">
-                  ${isShowcase ? `<div class="tpl-showcase-head"><span class="tpl-showcase-cat">${esc(t.category)}</span><h3 class="tpl-showcase-title">${esc(t.name)}</h3></div>` : ''}
+                  ${isShowcase ? `<div class="tpl-showcase-head"><span class="tpl-showcase-cat">${esc(badgeText)}</span><h3 class="tpl-showcase-title">${esc(t.name)}</h3></div>` : ''}
                   <p>${esc(t.description || 'Desain undangan digital siap custom penuh di Design Studio.')}</p>
                   <div class="tpl-meta">
                     <span style="color:var(--muted)">Rekomendasi jual</span>
@@ -585,9 +684,12 @@
           }).join('');
         }
 
+        const filterParts = [];
+        if (state.eventType) filterParts.push(eventLabel(state.eventType));
+        if (state.category) filterParts.push(`Gaya ${state.category}`);
         $('#cat-summary').textContent = state.total
-          ? `Menampilkan ${state.items.length} dari ${state.total} template${state.category ? ` · Kategori ${state.category}` : ''}`
-          : '0 template ditemukan';
+          ? `Menampilkan ${state.items.length} dari ${state.total} template${filterParts.length ? ` · ${filterParts.join(' · ')}` : ''}`
+          : `0 template ditemukan${filterParts.length ? ` (${filterParts.join(' · ')})` : ''}`;
 
         const moreWrap = $('#show-more-wrap');
         if (state.hasMore) {
@@ -620,6 +722,7 @@
                 sort: state.sort
               });
               if (state.q) params.set('q', state.q);
+              if (state.eventType) params.set('event_type', state.eventType);
               if (state.category) params.set('category', state.category);
               const controller = new AbortController();
               const timer = setTimeout(() => controller.abort(), 1500);
@@ -640,10 +743,12 @@
             data = queryStaticCatalog(catalog);
           }
 
+          state.eventTypes = data.event_types || [];
           state.categories = data.categories || [];
           state.items = reset ? (data.templates || []) : [...state.items, ...(data.templates || [])];
           state.total = Number(data.pagination?.total || 0);
           state.hasMore = Boolean(data.pagination?.hasMore);
+          renderEventTabs();
           renderCategories();
         } catch (err) {
           $('#cat-summary').textContent = err.message;
@@ -666,6 +771,13 @@
         fetchPage(true);
       });
 
+      $('#event-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-event-type]');
+        if (!btn) return;
+        state.eventType = btn.dataset.eventType || '';
+        fetchPage(true);
+      });
+
       $('#cat-pills').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-cat]');
         if (!btn) return;
@@ -673,8 +785,17 @@
         fetchPage(true);
       });
 
+      $('#btn-reset-filter')?.addEventListener('click', () => {
+        state.eventType = '';
+        state.category = '';
+        state.q = '';
+        $('#cat-search').value = '';
+        fetchPage(true);
+      });
+
       document.querySelectorAll('[data-quick-cat]').forEach((btn) => {
         btn.addEventListener('click', () => {
+          state.eventType = '';
           state.category = btn.dataset.quickCat || '';
           state.q = '';
           $('#cat-search').value = '';
