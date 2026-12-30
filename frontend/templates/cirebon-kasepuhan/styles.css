@@ -19,7 +19,7 @@
   --ckp-btn-text: #0c1825;
   --ckp-btn-border: color-mix(in srgb, #f5dc93 85%, transparent);
   --ckp-input-bg: color-mix(in srgb, #0d1a28 92%, transparent);
-  --ckp-nav-bg: color-mix(in srgb, #0d1a28 95%, transparent);
+  --ckp-nav-bg: rgba(13, 26, 40, 0.95);
   --ckp-cover-scrim: radial-gradient(circle at 50% 24%, rgba(228, 194, 107, 0.2), transparent 56%), linear-gradient(180deg, rgba(13, 26, 40, 0.66) 0%, rgba(28, 54, 84, 0.72) 52%, rgba(10, 19, 30, 0.91) 100%);
   --ckp-hero-scrim: radial-gradient(circle at 50% 22%, rgba(228, 194, 107, 0.16), transparent 58%), linear-gradient(180deg, rgba(13, 26, 40, 0.6) 0%, rgba(28, 54, 84, 0.68) 54%, rgba(10, 19, 30, 0.89) 100%);
   --ckp-hero-panel-bg: rgba(13, 26, 40, 0.82);

@@ -412,7 +412,8 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
           || entry.name === 'game-2d-japanese-pixel'
           || entry.name === 'game-2d-china-pixel'
           || entry.name.startsWith('game-3d-');
-        const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && isGameSeedSlug);
+        const isSafeCodePatch = codeFile === 'index.html' || codeFile === 'styles.css' || codeFile === 'editor.js';
+        const canSafeUpdate = (prevHash && dstHash === prevHash) || (!prevHash && (isGameSeedSlug || isSafeCodePatch));
         if (canSafeUpdate) {
           fs.copyFileSync(sf, df);
           manifest[relKey] = srcHash;
@@ -464,9 +465,23 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
         }
       }
     } else if (entry.isFile()) {
-      if (fs.existsSync(dstPath)) continue;
-      fs.copyFileSync(srcPath, dstPath);
-      seededFiles.push(entry.name);
+      const isSharedEngineFile = /\.(js|css)$/i.test(entry.name);
+      const srcHash = sha256File(srcPath);
+      const relKey = entry.name;
+      if (!fs.existsSync(dstPath)) {
+        fs.copyFileSync(srcPath, dstPath);
+        manifest[relKey] = srcHash;
+        manifestDirty = true;
+        seededFiles.push(relKey);
+      } else if (isSharedEngineFile) {
+        const dstHash = sha256File(dstPath);
+        if (dstHash !== srcHash) {
+          fs.copyFileSync(srcPath, dstPath);
+          manifest[relKey] = srcHash;
+          manifestDirty = true;
+          seededFiles.push(relKey);
+        }
+      }
     }
   }
 

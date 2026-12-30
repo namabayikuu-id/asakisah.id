@@ -19,7 +19,7 @@
   --spg-btn-text: #3e0609;
   --spg-btn-border: color-mix(in srgb, #fce59d 85%, transparent);
   --spg-input-bg: color-mix(in srgb, #43060a 92%, transparent);
-  --spg-nav-bg: color-mix(in srgb, #43060a 95%, transparent);
+  --spg-nav-bg: rgba(67, 6, 10, 0.95);
   --spg-cover-scrim: radial-gradient(circle at 50% 24%, rgba(244, 208, 111, 0.2), transparent 56%), linear-gradient(180deg, rgba(67, 6, 10, 0.66) 0%, rgba(140, 13, 20, 0.72) 52%, rgba(50, 5, 7, 0.91) 100%);
   --spg-hero-scrim: radial-gradient(circle at 50% 22%, rgba(244, 208, 111, 0.16), transparent 58%), linear-gradient(180deg, rgba(67, 6, 10, 0.6) 0%, rgba(140, 13, 20, 0.68) 54%, rgba(50, 5, 7, 0.89) 100%);
   --spg-hero-panel-bg: rgba(67, 6, 10, 0.82);

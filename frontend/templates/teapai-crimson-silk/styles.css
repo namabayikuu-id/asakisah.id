@@ -19,7 +19,7 @@
   --tcs-btn-text: #330508;
   --tcs-btn-border: color-mix(in srgb, #f7dc94 85%, transparent);
   --tcs-input-bg: color-mix(in srgb, #380609 92%, transparent);
-  --tcs-nav-bg: color-mix(in srgb, #380609 95%, transparent);
+  --tcs-nav-bg: rgba(56, 6, 9, 0.95);
   --tcs-cover-scrim: radial-gradient(circle at 50% 24%, rgba(232, 193, 102, 0.2), transparent 56%), linear-gradient(180deg, rgba(56, 6, 9, 0.66) 0%, rgba(117, 12, 18, 0.72) 52%, rgba(42, 4, 6, 0.91) 100%);
   --tcs-hero-scrim: radial-gradient(circle at 50% 22%, rgba(232, 193, 102, 0.16), transparent 58%), linear-gradient(180deg, rgba(56, 6, 9, 0.6) 0%, rgba(117, 12, 18, 0.68) 54%, rgba(42, 4, 6, 0.89) 100%);
   --tcs-hero-panel-bg: rgba(56, 6, 9, 0.82);

@@ -19,7 +19,7 @@
   --mkb-btn-text: #35080b;
   --mkb-btn-border: color-mix(in srgb, #f7dc92 85%, transparent);
   --mkb-input-bg: color-mix(in srgb, #33070a 90%, transparent);
-  --mkb-nav-bg: color-mix(in srgb, #33070a 95%, transparent);
+  --mkb-nav-bg: rgba(51, 7, 10, 0.95);
   --mkb-cover-scrim: radial-gradient(circle at 50% 28%, rgba(230, 195, 108, 0.22), transparent 58%), linear-gradient(180deg, rgba(51, 7, 10, 0.72) 0%, rgba(99, 17, 22, 0.80) 54%, rgba(34, 4, 7, 0.96) 100%);
   --mkb-hero-scrim: radial-gradient(circle at 50% 24%, rgba(230, 195, 108, 0.18), transparent 60%), linear-gradient(180deg, rgba(51, 7, 10, 0.68) 0%, rgba(99, 17, 22, 0.78) 54%, rgba(34, 4, 7, 0.94) 100%);
   --mkb-hero-panel-bg: rgba(68, 11, 15, 0.86);

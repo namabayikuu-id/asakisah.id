@@ -19,7 +19,7 @@
   --bbg-btn-text: #2c1705;
   --bbg-btn-border: color-mix(in srgb, #fbe38c 85%, transparent);
   --bbg-input-bg: color-mix(in srgb, #261404 90%, transparent);
-  --bbg-nav-bg: color-mix(in srgb, #261404 95%, transparent);
+  --bbg-nav-bg: rgba(38, 20, 4, 0.95);
   --bbg-cover-scrim: radial-gradient(circle at 50% 28%, rgba(242, 205, 92, 0.22), transparent 58%), linear-gradient(180deg, rgba(38, 20, 4, 0.72) 0%, rgba(74, 43, 13, 0.80) 54%, rgba(24, 12, 2, 0.95) 100%);
   --bbg-hero-scrim: radial-gradient(circle at 50% 24%, rgba(242, 205, 92, 0.20), transparent 60%), linear-gradient(180deg, rgba(38, 20, 4, 0.68) 0%, rgba(74, 43, 13, 0.78) 54%, rgba(24, 12, 2, 0.94) 100%);
   --bbg-hero-panel-bg: rgba(54, 30, 8, 0.86);

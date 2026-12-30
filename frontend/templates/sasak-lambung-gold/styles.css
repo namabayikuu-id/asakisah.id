@@ -19,7 +19,7 @@
   --slg-btn-text: #1f1924;
   --slg-btn-border: color-mix(in srgb, #f6d78a 85%, transparent);
   --slg-input-bg: color-mix(in srgb, #16131a 90%, transparent);
-  --slg-nav-bg: color-mix(in srgb, #16131a 95%, transparent);
+  --slg-nav-bg: rgba(22, 19, 26, 0.95);
   --slg-cover-scrim: radial-gradient(circle at 50% 28%, rgba(226, 182, 89, 0.20), transparent 56%), linear-gradient(180deg, rgba(22, 19, 26, 0.72) 0%, rgba(38, 33, 43, 0.82) 54%, rgba(16, 14, 20, 0.95) 100%);
   --slg-hero-scrim: radial-gradient(circle at 50% 24%, rgba(226, 182, 89, 0.18), transparent 60%), linear-gradient(180deg, rgba(22, 19, 26, 0.68) 0%, rgba(38, 33, 43, 0.78) 54%, rgba(16, 14, 20, 0.94) 100%);
   --slg-hero-panel-bg: rgba(38, 33, 43, 0.86);

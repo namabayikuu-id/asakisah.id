@@ -19,7 +19,7 @@
   --dnh-btn-text: #240b09;
   --dnh-btn-border: color-mix(in srgb, #f7d98c 85%, transparent);
   --dnh-input-bg: color-mix(in srgb, #1e0907 90%, transparent);
-  --dnh-nav-bg: color-mix(in srgb, #1e0907 95%, transparent);
+  --dnh-nav-bg: rgba(30, 9, 7, 0.95);
   --dnh-cover-scrim: radial-gradient(circle at 50% 26%, rgba(232, 190, 90, 0.20), transparent 58%), linear-gradient(180deg, rgba(30, 9, 7, 0.72) 0%, rgba(59, 21, 18, 0.82) 54%, rgba(20, 6, 5, 0.96) 100%);
   --dnh-hero-scrim: radial-gradient(circle at 50% 24%, rgba(232, 190, 90, 0.18), transparent 60%), linear-gradient(180deg, rgba(30, 9, 7, 0.68) 0%, rgba(59, 21, 18, 0.78) 54%, rgba(20, 6, 5, 0.94) 100%);
   --dnh-hero-panel-bg: rgba(44, 15, 13, 0.86);

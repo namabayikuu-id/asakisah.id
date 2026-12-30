@@ -3,7 +3,7 @@
   window.CANVA_STUDIO_CONFIG = { slug: 'palembang-aesan-gede', name: 'Palembang Aesan Gede' };
   if (document.querySelector('script[data-canva-studio]')) return;
   const script = document.createElement('script');
-  script.src = '../canva-studio.js?v=20261223-02';
+  script.src = '../canva-studio.js?v=20261230-01';
   script.dataset.canvaStudio = 'true';
   document.head.appendChild(script);
 })();
