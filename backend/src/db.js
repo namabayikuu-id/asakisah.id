@@ -41,6 +41,9 @@ export async function initializeDatabase() {
 
     ALTER TABLE admins ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;
     ALTER TABLE admins ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 1;
+    ALTER TABLE admins ADD COLUMN IF NOT EXISTS google_sub VARCHAR(255);
+    CREATE UNIQUE INDEX IF NOT EXISTS admins_google_sub_unique
+      ON admins (google_sub) WHERE google_sub IS NOT NULL;
 
     CREATE TABLE IF NOT EXISTS audit_logs (
       id BIGSERIAL PRIMARY KEY,

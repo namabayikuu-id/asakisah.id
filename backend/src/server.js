@@ -10,6 +10,7 @@ import PDFDocument from 'pdfkit';
 import { config, validateConfig } from './config.js';
 import { getAdminAccess, getAffiliateProfile, initializeDatabase, pool, writeAuditLog } from './db.js';
 import { createToken, requireActiveSeller, requireAuth, requirePermission, requireResellerStorefront } from './auth.js';
+import { GoogleAuthError, isAllowedAdminGoogleEmail, verifyGoogleIdToken } from './googleAuth.js';
 import {
   auditAllTemplateAssets,
   exportTemplateBundle,
@@ -420,6 +421,159 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   }
 });
 
+app.get('/api/auth/google/config', (_req, res) => {
+  const enabled = Boolean(config.googleClientId && config.googleAdminEmails.length > 0);
+  return res.json({
+    enabled,
+    clientId: enabled ? config.googleClientId : null
+  });
+});
+
+app.post('/api/auth/google', authRateLimit, async (req, res, next) => {
+  try {
+    if (!config.googleClientId) {
+      return res.status(503).json({ message: 'Login Google Administrator belum dikonfigurasi di server.' });
+    }
+
+    const credential = String(req.body?.credential || '').trim();
+    if (!credential) {
+      return res.status(400).json({ message: 'Token kredensial Google wajib disertakan.' });
+    }
+
+    let googleUser;
+    try {
+      googleUser = await verifyGoogleIdToken(credential, { clientId: config.googleClientId });
+    } catch (error) {
+      if (error instanceof GoogleAuthError) {
+        return res.status(error.status).json({ message: error.message });
+      }
+      throw error;
+    }
+
+    if (!isAllowedAdminGoogleEmail(googleUser.email, config.googleAdminEmails)) {
+      await writeAuditLog(null, 'login_google_denied', {
+        reason: 'email_not_allowed',
+        email: googleUser.email
+      }).catch(() => {});
+      return res.status(403).json({
+        message: 'Akses ditolak. Login Google hanya diizinkan untuk Administrator resmi.'
+      });
+    }
+
+    const client = await pool.connect();
+    let adminId;
+    try {
+      await client.query('BEGIN');
+      const existingRes = await client.query(
+        'SELECT id, email, display_name, is_active, google_sub FROM admins WHERE LOWER(email) = $1 FOR UPDATE',
+        [googleUser.email]
+      );
+
+      if (existingRes.rowCount > 0) {
+        const existing = existingRes.rows[0];
+        if (!existing.is_active) {
+          await client.query('ROLLBACK');
+          await writeAuditLog(existing.id, 'login_google_denied', {
+            reason: 'account_disabled',
+            email: googleUser.email
+          }).catch(() => {});
+          return res.status(403).json({ message: 'Akun administrator ini sedang dinonaktifkan.' });
+        }
+
+        if (existing.google_sub && existing.google_sub !== googleUser.sub) {
+          await client.query('ROLLBACK');
+          await writeAuditLog(existing.id, 'login_google_denied', {
+            reason: 'google_sub_mismatch',
+            email: googleUser.email
+          }).catch(() => {});
+          return res.status(403).json({
+            message: 'Identitas akun Google tidak cocok dengan akun administrator terdaftar.'
+          });
+        }
+
+        const rolesRes = await client.query(
+          `SELECT r.role_key
+           FROM admin_roles ar
+           JOIN roles r ON r.id = ar.role_id
+           WHERE ar.admin_id = $1`,
+          [existing.id]
+        );
+        const roleKeys = rolesRes.rows.map((row) => row.role_key);
+        if (!roleKeys.includes('master_admin')) {
+          await client.query('ROLLBACK');
+          await writeAuditLog(existing.id, 'login_google_denied', {
+            reason: 'not_master_admin',
+            email: googleUser.email
+          }).catch(() => {});
+          return res.status(403).json({
+            message: 'Akses ditolak. Login Google hanya berlaku untuk akun Master Administrator.'
+          });
+        }
+
+        await client.query(
+          `UPDATE admins
+           SET last_login_at = NOW(),
+               google_sub = COALESCE(google_sub, $2)
+           WHERE id = $1`,
+          [existing.id, googleUser.sub]
+        );
+        adminId = existing.id;
+      } else {
+        const masterRoleRes = await client.query(
+          "SELECT id FROM roles WHERE role_key = 'master_admin' LIMIT 1"
+        );
+        if (!masterRoleRes.rows[0]) {
+          throw new Error('Role master_admin tidak ditemukan di database.');
+        }
+
+        const randomPasswordHash = await bcrypt.hash(crypto.randomBytes(36).toString('base64url'), 12);
+        const displayName = googleUser.name || 'Master Administrator';
+        const insertRes = await client.query(
+          `INSERT INTO admins (email, password_hash, display_name, is_active, google_sub, last_login_at)
+           VALUES ($1, $2, $3, TRUE, $4, NOW())
+           RETURNING id`,
+          [googleUser.email, randomPasswordHash, displayName, googleUser.sub]
+        );
+        adminId = insertRes.rows[0].id;
+        await client.query(
+          'INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+          [adminId, masterRoleRes.rows[0].id]
+        );
+      }
+
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+
+    await writeAuditLog(adminId, 'login_google', { email: googleUser.email });
+    const access = await getAdminAccess(adminId);
+    if (!access || !access.is_active || !access.role_keys?.includes('master_admin')) {
+      return res.status(403).json({
+        message: 'Akses ditolak. Akun tidak memiliki hak Master Administrator.'
+      });
+    }
+
+    const token = createToken(access);
+    return res.json({
+      token,
+      admin: {
+        id: access.id,
+        email: access.email,
+        name: access.display_name,
+        roles: access.roles,
+        role_keys: access.role_keys,
+        permissions: access.permissions
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get('/api/auth/me', requireAuth, async (req, res, next) => {
   try {
     return res.json({
@@ -589,6 +743,9 @@ async function handleRegisterAffiliate(req, res, next) {
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       return res.status(400).json({ message: 'Isi nama lengkap, email valid, dan password minimal 8 karakter.' });
     }
+    if (isAllowedAdminGoogleEmail(email, config.googleAdminEmails)) {
+      return res.status(409).json({ message: 'Email ini sudah terdaftar atau tidak dapat digunakan untuk pendaftaran publik.' });
+    }
     if (preferredCode && (preferredCode.length < 4 || preferredCode.length > 20)) {
       return res.status(400).json({ message: 'Kode referal kustom harus 4–20 karakter huruf/angka.' });
     }
@@ -656,6 +813,9 @@ app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
 
     if (!sellerName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       return res.status(400).json({ message: 'Isi nama usaha/brand, email valid, dan password minimal 8 karakter.' });
+    }
+    if (isAllowedAdminGoogleEmail(email, config.googleAdminEmails)) {
+      return res.status(409).json({ message: 'Email ini sudah terdaftar atau tidak dapat digunakan untuk pendaftaran publik.' });
     }
 
     let sellerDomain = '';
@@ -1528,6 +1688,9 @@ app.post('/api/public/storefront/:identifier/auth/register', authRateLimit, asyn
     const password = String(req.body?.password || '');
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       return res.status(400).json({ message: 'Isi nama lengkap, email valid, dan password minimal 8 karakter.' });
+    }
+    if (isAllowedAdminGoogleEmail(email, config.googleAdminEmails)) {
+      return res.status(409).json({ message: 'Email ini sudah terdaftar atau tidak dapat digunakan untuk pendaftaran publik.' });
     }
 
     await connection.query('BEGIN');
