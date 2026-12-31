@@ -10,16 +10,14 @@ const OUTPUT_FILE = path.join(FRONTEND_DIR, 'templates-catalog.json');
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ALLOWED_CATEGORIES = new Set([
-  'Tradisional',
-  'Modern',
-  'Floral',
+  'Adat',
+  'Classic',
   'Luxury',
-  'Islami',
-  'Khitanan',
-  'Ulang Tahun',
+  'Religion',
   'Game 2D',
   'Game 3D'
 ]);
+const ALLOWED_EVENT_TYPES = new Set(['pernikahan', 'aqiqah', 'ulang_tahun']);
 
 function titleFromSlug(slug) {
   return String(slug || '')
@@ -38,23 +36,27 @@ function normalizeHexColor(value, fallback) {
   return fallback;
 }
 
+function inferEventType(text) {
+  const hay = String(text || '').toLowerCase();
+  if (/(aqiqah|akikah|khitan|sunat|walimatul khitan)/.test(hay)) return 'aqiqah';
+  if (/(birthday|ulang tahun|ulang-tahun|sweet17|sweet seventeen)/.test(hay)) return 'ulang_tahun';
+  return 'pernikahan';
+}
+
 function inferCategory(text) {
   const hay = String(text || '').toLowerCase();
   if (/(game-3d|game 3d|keraton-jawa)/.test(hay)) return 'Game 3D';
   if (/(game-2d|game 2d|pixel-quest|voxel-craft|citampi|8-bit|16-bit)/.test(hay)) return 'Game 2D';
-  if (/(khitan|sunat|aqiqah|akikah)/.test(hay)) return 'Khitanan';
-  if (/(birthday|ulang tahun|sweet seventeen)/.test(hay)) return 'Ulang Tahun';
-  if (/(islami|syar|maroko|arabesque|madinah|andalusia|ramadhan|hijau zamrud)/.test(hay)) return 'Islami';
-  if (/(floral|botanical|garden|sakura|melati|peony|lotus|rose|bunga|meadow)/.test(hay)) return 'Floral';
+  if (/(islami|syar|maroko|arabesque|madinah|andalusia|ramadhan|hijau zamrud|religion|masjid|gereja|kristen|katolik|hindu|buddha)/.test(hay)) return 'Religion';
   if (/(luxury|royal|gold|velvet|diamond|champagne|marble|art deco|noir|gatsby)/.test(hay)) return 'Luxury';
   if (
     /(adat|jawa|bali|minang|sunda|bugis|palembang|toraja|batak|aceh|jogja|solo|imlek|dragon|phoenix|jade|ming|banjar|sasak|cirebon|melayu|betawi|sumba|papua|dayak|minahasa|maluku|lampung|keraton|songket|batik|wayang)/.test(
       hay
     )
   ) {
-    return 'Tradisional';
+    return 'Adat';
   }
-  return 'Modern';
+  return 'Classic';
 }
 
 function extractHtmlMeta(html, slug) {
@@ -267,6 +269,11 @@ function readTemplateEntry(slug) {
     ? rawCategory
     : inferCategory(`${slug} ${name} ${manifest.motifs || ''} ${htmlMeta.description}`);
 
+  const rawEventType = String(manifest.event_type || manifest.eventType || '').trim().toLowerCase();
+  const event_type = ALLOWED_EVENT_TYPES.has(rawEventType)
+    ? rawEventType
+    : inferEventType(`${slug} ${name} ${htmlMeta.description}`);
+
   const description = String(manifest.description || htmlMeta.description).trim().slice(0, 500);
   const primary_color = normalizeHexColor(
     manifest.primary_color || manifest.primaryColor || htmlMeta.themeColor || cssColors.primary,
@@ -291,6 +298,7 @@ function readTemplateEntry(slug) {
     slug,
     name,
     category,
+    event_type,
     description,
     primary_color,
     accent_color,
@@ -348,15 +356,9 @@ function buildStaticCatalog() {
       .replace(/'/g, '&apos;');
 
   const urlEntries = [
-    { loc: `${SITE_ORIGIN}/landing.html`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_ORIGIN}/`, lastmod: today, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_ORIGIN}/catalog.html`, lastmod: today, changefreq: 'daily', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/karir.html`, lastmod: today, changefreq: 'weekly', priority: '0.8' },
-    ...categories.map((c) => ({
-      loc: `${SITE_ORIGIN}/catalog.html?category=${encodeURIComponent(c.category)}`,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: c.category === 'Game 3D' || c.category === 'Game 2D' ? '0.9' : '0.8'
-    })),
     ...templates.map((t) => ({
       loc: `${SITE_ORIGIN}/templates/${encodeURIComponent(t.slug)}/index.html`,
       lastmod: String(t.updated_at || today).slice(0, 10),

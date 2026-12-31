@@ -8,7 +8,11 @@
         -Server
     }
 
+    @www_asakisah host www.asakisah.id
+    redir @www_asakisah https://asakisah.id{uri} 301
+
     handle /api/* {
+        header X-Robots-Tag "noindex, nofollow"
         reverse_proxy api:4000
     }
     handle /u/* {
@@ -21,11 +25,24 @@
         root * /srv
         @platform_home {
             path /
-            host asakisah.id www.asakisah.id localhost 127.0.0.1 asakisah-web
+            host asakisah.id localhost 127.0.0.1 asakisah-web
+        }
+        @legacy_landing_q {
+            path /landing /landing.html
+            host asakisah.id localhost 127.0.0.1 asakisah-web
+            expression `{http.request.uri.query} != ""`
+        }
+        @legacy_landing {
+            path /landing /landing.html
+            host asakisah.id localhost 127.0.0.1 asakisah-web
+            expression `{http.request.uri.query} == ""`
         }
         @seller_home {
             path /
             not host asakisah.id www.asakisah.id localhost 127.0.0.1 asakisah-web
+        }
+        @noindex_pages {
+            path /index.html /payment.html
         }
         @static_media {
             path *.webp *.jpg *.jpeg *.png *.gif *.svg *.ico *.woff *.woff2
@@ -34,15 +51,17 @@
             path *.css *.js
         }
         @dynamic_pages {
-            path *.html /templates-catalog.json /sitemap.xml /robots.txt
+            path / *.html /templates-catalog.json /sitemap.xml /robots.txt
         }
+        header @noindex_pages X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
         header @static_media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
         header @static_code Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
         header @dynamic_pages Cache-Control "public, max-age=60, must-revalidate"
-        redir @platform_home /landing.html 302
+        redir @legacy_landing_q /?{http.request.uri.query} 301
+        redir @legacy_landing / 301
+        rewrite @platform_home /landing.html
         rewrite @seller_home /storefront.html
         rewrite /catalog /catalog.html
-        rewrite /landing /landing.html
         rewrite /karir /karir.html
         rewrite /storefront /storefront.html
         file_server
