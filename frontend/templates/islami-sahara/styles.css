@@ -1182,3 +1182,41 @@ main#app {
     animation: none !important;
   }
 }
+
+
+/* === Unlocked Syari Portrait & Photo Gallery (Toggleable via Mode Syari) === */
+.ss-portrait-frame {
+  width: 176px;
+  height: 224px;
+  margin: 0 auto 16px;
+  padding: 6px;
+  border-radius: 90px 90px 18px 18px;
+  border: 1.5px solid var(--ss-accent, #8c6a3b);
+  background: rgba(140, 106, 59, 0.08);
+  overflow: hidden;
+}
+.ss-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 84px 84px 12px 12px;
+  display: block;
+}
+.cs-syari-monogram-fallback { display: none !important; }
+body.cs-syari-hide-photos .cs-syari-photo-portrait { display: none !important; }
+body.cs-syari-hide-photos .cs-syari-monogram-fallback { display: grid !important; }
+.ss-gallery-photo-item {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--ss-border, rgba(140, 106, 59, 0.35));
+  background: var(--ss-card-bg, #fffaf2);
+  aspect-ratio: 4 / 3;
+}
+.ss-gallery-photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}

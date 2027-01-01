@@ -94,6 +94,7 @@
     backsoundUrl: null,
     revisions: [],
     gallery: null,
+    hidePhotos: false,
     theme: { primaryColor: '', accentColor: '', fontFamily: '' }
   };
 
@@ -1000,11 +1001,99 @@
   }
 
   // ===========================================================================
+  // MODE SYAR'I (HIDE PHOTOS) & FLOATING DECORATIONS RUNTIME
+  // ===========================================================================
+  function applySyariPhotoMode(enabled) {
+    const active = Boolean(enabled);
+    state.hidePhotos = active;
+    document.body.classList.toggle('cs-syari-hide-photos', active);
+
+    // Annotate generic portrait frames with calligraphic initials when template has no dedicated monogram fallback
+    const portraitSelectors = [
+      '[class*="portrait-frame"]',
+      '[class*="-frame"]',
+      '.as-spotlight-media',
+      '.as-host-thumb',
+      '.profile'
+    ];
+    document.querySelectorAll(portraitSelectors.join(',')).forEach((frame) => {
+      if (frame.classList.contains('cs-syari-photo-portrait') || frame.classList.contains('cs-syari-monogram-fallback')) return;
+      const img = frame.querySelector(':scope > img');
+      if (!img) return;
+      if (frame.closest('#galeri, [class*="gallery"]')) return;
+      frame.dataset.csSyariPortrait = 'true';
+      if (!frame.dataset.csSyariMonogram) {
+        const card = frame.closest('article, section, div');
+        const headingText = (card?.querySelector('h3, h2')?.textContent || '').trim();
+        const initials = headingText
+          .split(/\s+/)
+          .filter((w) => /^[A-Za-z]/.test(w))
+          .slice(0, 2)
+          .map((w) => w[0].toUpperCase())
+          .join('') || '✦';
+        frame.dataset.csSyariMonogram = initials;
+      }
+    });
+
+    // Collapse #galeri if it contains ONLY photos (preserve if it has calligraphic doa or SVG illustration cards)
+    const galSection = document.querySelector('#galeri');
+    if (galSection) {
+      const hasNonPhotoArt = Boolean(galSection.querySelector('.ss-art-card, .ism-illustration-card, [data-syari-keep]'));
+      galSection.classList.toggle('cs-syari-empty-gallery', active && !hasNonPhotoArt);
+      document.querySelectorAll('nav a[href="#galeri"]').forEach((link) => {
+        link.style.display = (active && !hasNonPhotoArt) ? 'none' : '';
+      });
+    }
+
+    const toggleEl = document.querySelector('#cs-hide-photos-toggle');
+    if (toggleEl && toggleEl.checked !== active) toggleEl.checked = active;
+  }
+
+  function mountFloatingDecorations() {
+    if (document.body.dataset.csDecoMounted === 'true') return;
+    document.body.dataset.csDecoMounted = 'true';
+
+    const heroTarget = document.querySelector('#sampul, .hero, section[class*="hero"], .satumomen_cover');
+    const midTarget = document.querySelector('#mempelai, #ananda, #bintang, #acara');
+
+    const attachDeco = (src, placements) => {
+      const probe = new Image();
+      probe.onload = () => {
+        if (!probe.naturalWidth || !probe.naturalHeight) return;
+        placements.forEach(({ target, posClass, alt }) => {
+          if (!target) return;
+          target.classList.add('cs-deco-host');
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = alt;
+          img.setAttribute('aria-hidden', 'true');
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = `cs-floating-deco ${posClass}`;
+          target.appendChild(img);
+        });
+      };
+      probe.onerror = () => { /* optional asset not yet uploaded */ };
+      probe.src = src;
+    };
+
+    attachDeco('assets/deco-1.webp', [
+      { target: heroTarget, posClass: 'is-tl', alt: '' },
+      { target: heroTarget, posClass: 'is-tr', alt: '' }
+    ]);
+    attachDeco('assets/deco-2.webp', [
+      { target: midTarget || heroTarget, posClass: 'is-bl', alt: '' },
+      { target: midTarget || heroTarget, posClass: 'is-br', alt: '' }
+    ]);
+  }
+
+  // ===========================================================================
   // SNAPSHOT & APPLY (Supports Legacy v1 AND Canva Studio v2 seamlessly!)
   // ===========================================================================
   function captureSnapshot() {
     return {
       version: 2,
+      hidePhotos: Boolean(state.hidePhotos),
       theme: { ...state.theme },
       elements: state.elements.map((el) => {
         const kind = el.dataset.csKind;
@@ -1154,6 +1243,9 @@
 
     if (design.theme && typeof design.theme === 'object') {
       state.theme = { ...state.theme, ...design.theme };
+    }
+    if (typeof design.hidePhotos === 'boolean') {
+      applySyariPhotoMode(design.hidePhotos);
     }
 
     if (design.gallery && typeof design.gallery === 'object') {
@@ -1873,6 +1965,119 @@
   // ===========================================================================
   // SAVE, REVISIONS & PUBLISH
   // ===========================================================================
+  async function autoRefreshMasterShowcaseThumb() {
+    if (clientId || !slug || !token()) return;
+    try {
+      const loadImg = (src) => new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+      const heroImg = await loadImg(`assets/hero-bg.jpg?v=${Date.now()}`);
+      const imgEls = [...document.querySelectorAll('img')].filter((i) => i.naturalWidth >= 180 && !i.classList.contains('cs-floating-deco'));
+      const p1 = imgEls[0] ? await loadImg(imgEls[0].currentSrc || imgEls[0].src) : null;
+      const p2 = imgEls[1] ? await loadImg(imgEls[1].currentSrc || imgEls[1].src) : null;
+      const p3 = imgEls[2] ? await loadImg(imgEls[2].currentSrc || imgEls[2].src) : null;
+      if (!heroImg && !p1) return;
+
+      const W = 1200;
+      const H = 900;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const primary = state.theme?.primaryColor || getComputedStyle(document.body).backgroundColor || '#1f2937';
+      const accent = state.theme?.accentColor || '#d4af37';
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#f8f5ef');
+      bg.addColorStop(1, '#eae3d6');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const drawCover = (im, x, y, w, h) => {
+        const sr = im.width / im.height;
+        const dr = w / h;
+        let sx = 0; let sy = 0; let sw = im.width; let sh = im.height;
+        if (sr > dr) { sw = im.height * dr; sx = (im.width - sw) / 2; }
+        else if (sr < dr) { sh = im.width / dr; sy = (im.height - sh) / 2; }
+        ctx.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+      };
+
+      const drawCard = (px, py, pw, ph, tilt, fn) => {
+        ctx.save();
+        ctx.translate(px + pw / 2, py + ph / 2);
+        ctx.rotate((tilt * Math.PI) / 180);
+        ctx.shadowColor = 'rgba(15,23,42,0.22)';
+        ctx.shadowBlur = 32;
+        ctx.shadowOffsetY = 16;
+        ctx.beginPath();
+        ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 32);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        const sx = -pw / 2 + 10; const sy = -ph / 2 + 10;
+        const sw = pw - 20; const sh = ph - 20;
+        ctx.beginPath();
+        ctx.roundRect(sx, sy, sw, sh, 24);
+        ctx.clip();
+        fn(sx, sy, sw, sh);
+        ctx.restore();
+      };
+
+      drawCard(102, 130, 320, 650, -5, (sx, sy, sw, sh) => {
+        ctx.fillStyle = primary;
+        ctx.fillRect(sx, sy, sw, sh);
+        if (p1) drawCover(p1, sx + 16, sy + 44, sw - 32, 260);
+        if (p2) drawCover(p2, sx + 16, sy + 324, sw - 32, 260);
+      });
+      drawCard(778, 130, 320, 650, 5, (sx, sy, sw, sh) => {
+        ctx.fillStyle = primary;
+        ctx.fillRect(sx, sy, sw, sh);
+        if (p3 || p2 || heroImg) drawCover(p3 || p2 || heroImg, sx + 16, sy + 54, sw - 32, 280);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 20px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Rangkaian Acara & RSVP', sx + sw / 2, sy + 410);
+      });
+      drawCard(410, 74, 380, 756, 0, (sx, sy, sw, sh) => {
+        ctx.fillStyle = primary;
+        ctx.fillRect(sx, sy, sw, sh);
+        if (heroImg || p1) {
+          drawCover(heroImg || p1, sx, sy, sw, sh);
+          const ov = ctx.createLinearGradient(sx, sy, sx, sy + sh);
+          ov.addColorStop(0, 'rgba(12,16,24,0.3)');
+          ov.addColorStop(1, 'rgba(12,16,24,0.74)');
+          ctx.fillStyle = ov;
+          ctx.fillRect(sx, sy, sw, sh);
+        }
+        const h1Text = (document.querySelector('h1, .font-latin')?.textContent || cfg.name || slug).trim().slice(0, 26);
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = '700 32px Georgia, serif';
+        ctx.fillText(h1Text, sx + sw / 2, sy + sh - 134);
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.roundRect(sx + sw / 2 - 90, sy + sh - 92, 180, 42, 21);
+        ctx.fill();
+        ctx.fillStyle = '#111827';
+        ctx.font = '700 15px sans-serif';
+        ctx.fillText('Buka Undangan →', sx + sw / 2, sy + sh - 66);
+      });
+
+      const imageDataUrl = canvas.toDataURL('image/jpeg', 0.84);
+      await apiRequest(`/master/template-assets/${encodeURIComponent(slug)}/upload`, {
+        method: 'POST',
+        body: JSON.stringify({ slotFile: 'showcase-thumb.jpg', imageDataUrl })
+      });
+    } catch {
+      // non-fatal background placeholder refresh
+    }
+  }
+
   async function saveDesignToServer(label = '') {
     const snap = captureSnapshot();
     const serialized = JSON.stringify(snap);
@@ -1886,6 +2091,7 @@
       setSaveStatus('Tersimpan', 'saved');
       showToast('Desain berhasil disimpan ke server');
       loadRevisions();
+      if (!clientId) autoRefreshMasterShowcaseThumb();
     } catch (error) {
       setSaveStatus('Draf lokal', 'error');
       showToast(`${error.message} (Draf tersimpan di browser)`);
@@ -2562,7 +2768,14 @@
     const body = document.querySelector('#cs-drawer-body');
     if (!body) return;
     body.innerHTML = `
-      <p style="margin:0 0 12px;color:var(--cs-muted);font-size:12px">Terapkan palet warna &amp; tipografi profesional dalam 1 klik, atau sesuaikan tiap elemen.</p>
+      <p style="margin:0 0 12px;color:var(--cs-muted);font-size:12px">Terapkan palet warna, tipografi, atau Mode Syar'i dalam 1 klik.</p>
+      <div class="cs-section">
+        <h4 class="cs-section-title">Privasi &amp; Mode Syar'i</h4>
+        <label style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.08);cursor:pointer;font-size:12px;line-height:1.45">
+          <input type="checkbox" id="cs-hide-photos-toggle" ${state.hidePhotos ? 'checked' : ''} style="margin-top:2px;width:16px;height:16px;accent-color:#10b981;flex-shrink:0" />
+          <span><strong>Sembunyikan Foto (Mode Syar'i)</strong><br/><span style="color:var(--cs-muted);font-size:11px">Ganti potret mempelai dengan monogram kaligrafi &amp; sembunyikan foto galeri tanpa menghapus aset asli.</span></span>
+        </label>
+      </div>
       <div class="cs-section">
         <h4 class="cs-section-title">Preset Palet Pernikahan</h4>
         ${PALETTES.map((p, idx) => `
@@ -2966,6 +3179,13 @@
           syncInspectorFromSelection();
           showToast(`Palet "${p.name}" diterapkan`);
         }
+        return;
+      }
+
+      if (event.target.id === 'cs-hide-photos-toggle') {
+        applySyariPhotoMode(Boolean(event.target.checked));
+        pushHistory();
+        showToast(event.target.checked ? "Mode Syar'i aktif — foto disembunyikan" : 'Galeri & foto undangan ditampilkan');
         return;
       }
 
@@ -3507,6 +3727,10 @@
       const { invitation } = await apiRequest(`/public/invitations/${encodeURIComponent(publicSlug)}${guestQuery}`, {}, false);
       if (invitation.title) document.title = invitation.title;
       applySnapshot(invitation.design);
+      const pubSc = invitation.share_config || {};
+      if (pubSc.hide_photos || invitation.design?.hidePhotos || params.get('syari') === '1' || params.get('hidePhotos') === '1') {
+        applySyariPhotoMode(true);
+      }
 
       // Personalize guest name if ?to=... is supplied using client's configured typography
       if (guestParam) {
@@ -3700,6 +3924,9 @@
     if (!snap || typeof snap !== 'object') return;
     if (snap.title) document.title = snap.title;
     applySnapshot(snap.design || {});
+    if (snap.share_config?.hide_photos || snap.design?.hidePhotos || params.get('syari') === '1' || params.get('hidePhotos') === '1') {
+      applySyariPhotoMode(true);
+    }
 
     if (guestParam) {
       const sc = snap.share_config || {};
@@ -3883,6 +4110,10 @@
     enhanceBottomNavbars();
     discoverStageAndElements();
     initGalleryGrid();
+    mountFloatingDecorations();
+    if (params.get('syari') === '1' || params.get('hidePhotos') === '1') {
+      applySyariPhotoMode(true);
+    }
     state.originalSnapshot = captureSnapshot();
 
     if (window.__ASAKISAH_STATIC_SNAPSHOT__) {

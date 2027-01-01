@@ -964,6 +964,7 @@ function ensureMasterAssetsAuditUI() {
           <span class="asset-spec-chip"><strong>Cover Hero:</strong> 1080×1920 (9:16)</span>
           <span class="asset-spec-chip"><strong>Mempelai:</strong> 900×1200 (3:4)</span>
           <span class="asset-spec-chip"><strong>Galeri:</strong> 1200×900 (4:3)</span>
+          <span class="asset-spec-chip" style="background:#eef2ff;color:#3730a3"><strong>Dekorasi 1–2:</strong> Auto Remove BG → WebP &le;640px</span>
         </div>
       </div>
       <div class="template-toolbar">
@@ -971,14 +972,49 @@ function ensureMasterAssetsAuditUI() {
         <select id="asset-audit-filter">
           <option value="modern">Semua Template Modern</option>
           <option value="needs_fix">Perlu Ganti Foto (Placeholder / Hilang)</option>
+          <option value="needs_deco">Belum Lengkap Dekorasi Melayang (&lt; 2)</option>
+          <option value="has_deco">Sudah Punya Dekorasi Melayang</option>
           <option value="has_pack">Memakai Asset Pack (Bisa Upgrade)</option>
           <option value="complete">Semua Foto Siap</option>
           <option value="all">Semua (Termasuk Legacy)</option>
         </select>
+        <button type="button" id="sync-stale-placeholders-btn" class="secondary-button" style="white-space:nowrap">🔄 Sinkronkan Placeholder Terbaru</button>
       </div>
       <p id="asset-audit-feedback" class="asset-upload-feedback hidden"></p>
       <div id="master-assets-list" class="asset-audit-list"></div>
       <input id="master-asset-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+      <div id="deco-bg-modal-backdrop" class="deco-bg-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Auto Remove Background & Kompresi Dekorasi">
+        <div class="deco-bg-modal">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+            <div>
+              <h3 id="deco-bg-modal-title" style="margin:0;font-size:1.05rem">Auto Remove Background &amp; Kompresi WebP</h3>
+              <small id="deco-bg-modal-sub" class="muted">Latar belakang dihapus otomatis &amp; dikompresi ringan sebelum masuk server.</small>
+            </div>
+            <button type="button" id="deco-bg-close-btn" class="secondary-button" style="padding:.35rem .7rem">✕</button>
+          </div>
+          <div class="deco-bg-preview-stage asset-slot-preview is-checkerboard">
+            <img id="deco-bg-preview-img" alt="Pratinjau Dekorasi Transparan" />
+          </div>
+          <div class="deco-bg-controls">
+            <label style="display:flex;align-items:center;gap:.55rem;cursor:pointer;margin:0">
+              <input id="deco-bg-enable" type="checkbox" checked style="width:16px;height:16px;accent-color:#4f46e5" />
+              <strong>Aktifkan Auto Remove Background (deteksi warna latar otomatis)</strong>
+            </label>
+            <label style="display:grid;gap:.3rem;margin:0">
+              <span>Toleransi Penghapusan Latar: <strong id="deco-bg-tol-val">38</strong> (naikkan jika masih ada sisa pinggiran putih)</span>
+              <input id="deco-bg-tolerance" type="range" min="14" max="85" value="38" />
+            </label>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;color:#334155">
+              <span id="deco-bg-size-info">Memproses...</span>
+              <span style="font-size:.74rem;color:#0f766e;font-weight:700">✓ Format WebP Transparan · Siap Melayang</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap">
+            <button type="button" id="deco-bg-cancel-btn" class="secondary-button">Batal</button>
+            <button type="button" id="deco-bg-confirm-btn" class="primary-action">Upload Dekorasi Terkompresi →</button>
+          </div>
+        </div>
+      </div>
     </section>
   `);
 }
@@ -1023,6 +1059,340 @@ function normalizeImageToExactDimensions(file, targetWidth, targetHeight) {
   });
 }
 
+function loadImageElement(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Gagal memuat gambar'));
+    img.src = src;
+  });
+}
+
+async function processDecorationImageAutoBgRemove(sourceImg, { removeBg = true, tolerance = 38, maxDim = 640 } = {}) {
+  const workMax = 960;
+  const workScale = Math.min(1, workMax / Math.max(sourceImg.width || 1, sourceImg.height || 1));
+  const w = Math.max(1, Math.round(sourceImg.width * workScale));
+  const h = Math.max(1, Math.round(sourceImg.height * workScale));
+
+  const work = document.createElement('canvas');
+  work.width = w;
+  work.height = h;
+  const wctx = work.getContext('2d', { willReadFrequently: true });
+  wctx.drawImage(sourceImg, 0, 0, w, h);
+
+  const imgData = wctx.getImageData(0, 0, w, h);
+  const data = imgData.data;
+
+  // Check if corners are already transparent (user uploaded pre-cut PNG/WebP)
+  const cornerIdx = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
+  const transparentCorners = cornerIdx.filter((idx) => data[idx + 3] < 24).length;
+
+  if (removeBg && transparentCorners < 3) {
+    // Estimate dominant background color from border pixels
+    let sumR = 0; let sumG = 0; let sumB = 0; let cnt = 0;
+    const sampleBorder = (x, y) => {
+      const i = (y * w + x) * 4;
+      if (data[i + 3] < 24) return;
+      sumR += data[i]; sumG += data[i + 1]; sumB += data[i + 2]; cnt += 1;
+    };
+    const stepX = Math.max(1, Math.floor(w / 24));
+    const stepY = Math.max(1, Math.floor(h / 24));
+    for (let x = 0; x < w; x += stepX) { sampleBorder(x, 0); sampleBorder(x, h - 1); }
+    for (let y = 0; y < h; y += stepY) { sampleBorder(0, y); sampleBorder(w - 1, y); }
+    const bgR = cnt ? sumR / cnt : 255;
+    const bgG = cnt ? sumG / cnt : 255;
+    const bgB = cnt ? sumB / cnt : 255;
+
+    const tolSq = tolerance * tolerance;
+    const softTol = tolerance + 28;
+    const softTolSq = softTol * softTol;
+    const visited = new Uint8Array(w * h);
+    const isBg = new Uint8Array(w * h);
+    const queue = new Int32Array(w * h);
+    let head = 0; let tail = 0;
+
+    const distSq = (pos) => {
+      const i = pos * 4;
+      const dr = data[i] - bgR;
+      const dg = data[i + 1] - bgG;
+      const db = data[i + 2] - bgB;
+      return dr * dr + dg * dg + db * db;
+    };
+
+    const seed = (x, y) => {
+      const pos = y * w + x;
+      if (visited[pos]) return;
+      if (data[pos * 4 + 3] < 24 || distSq(pos) <= tolSq) {
+        visited[pos] = 1;
+        isBg[pos] = 1;
+        queue[tail++] = pos;
+      }
+    };
+
+    for (let x = 0; x < w; x += 1) { seed(x, 0); seed(x, h - 1); }
+    for (let y = 0; y < h; y += 1) { seed(0, y); seed(w - 1, y); }
+
+    while (head < tail) {
+      const pos = queue[head++];
+      const x = pos % w;
+      const y = (pos - x) / w;
+      const neighbors = [];
+      if (x > 0) neighbors.push(pos - 1);
+      if (x + 1 < w) neighbors.push(pos + 1);
+      if (y > 0) neighbors.push(pos - w);
+      if (y + 1 < h) neighbors.push(pos + w);
+      for (let k = 0; k < neighbors.length; k += 1) {
+        const np = neighbors[k];
+        if (visited[np]) continue;
+        visited[np] = 1;
+        if (data[np * 4 + 3] < 24 || distSq(np) <= tolSq) {
+          isBg[np] = 1;
+          queue[tail++] = np;
+        }
+      }
+    }
+
+    // Apply alpha removal + gentle 1px feathering & edge halo decontamination
+    for (let pos = 0; pos < w * h; pos += 1) {
+      const i = pos * 4;
+      if (isBg[pos]) {
+        data[i + 3] = 0;
+        continue;
+      }
+      const x = pos % w;
+      const y = (pos - x) / w;
+      const touchesBg = (x > 0 && isBg[pos - 1])
+        || (x + 1 < w && isBg[pos + 1])
+        || (y > 0 && isBg[pos - w])
+        || (y + 1 < h && isBg[pos + w]);
+      if (touchesBg) {
+        const dSq = distSq(pos);
+        if (dSq < softTolSq) {
+          const d = Math.sqrt(dSq);
+          const ratio = Math.max(0, Math.min(1, (d - tolerance * 0.7) / Math.max(1, softTol - tolerance * 0.7)));
+          data[i + 3] = Math.round(data[i + 3] * ratio);
+        }
+      }
+    }
+    wctx.putImageData(imgData, 0, 0);
+  }
+
+  // Auto-trim transparent bounds with small breathing margin
+  let minX = w; let minY = h; let maxX = 0; let maxY = 0;
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      if (data[(y * w + x) * 4 + 3] > 18) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX <= minX || maxY <= minY) {
+    minX = 0; minY = 0; maxX = w - 1; maxY = h - 1;
+  }
+  const pad = 6;
+  const cx = Math.max(0, minX - pad);
+  const cy = Math.max(0, minY - pad);
+  const cw = Math.min(w - cx, (maxX - minX + 1) + pad * 2);
+  const ch = Math.min(h - cy, (maxY - minY + 1) + pad * 2);
+
+  const outScale = Math.min(1, maxDim / Math.max(cw, ch));
+  const outW = Math.max(32, Math.round(cw * outScale));
+  const outH = Math.max(32, Math.round(ch * outScale));
+
+  const out = document.createElement('canvas');
+  out.width = outW;
+  out.height = outH;
+  const octx = out.getContext('2d');
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = 'high';
+  octx.drawImage(work, cx, cy, cw, ch, 0, 0, outW, outH);
+
+  // Compress to lightweight transparent WebP (fallback PNG if browser lacks WebP encode)
+  let dataUrl = out.toDataURL('image/webp', 0.82);
+  if (!dataUrl.startsWith('data:image/webp')) {
+    dataUrl = out.toDataURL('image/png');
+  }
+  const approxKb = Math.max(1, Math.round(((dataUrl.length - dataUrl.indexOf(',') - 1) * 3) / 4 / 1024));
+  return { dataUrl, width: outW, height: outH, sizeKb: approxKb };
+}
+
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function drawCoverImg(ctx, img, x, y, w, h) {
+  const sr = img.width / img.height;
+  const dr = w / h;
+  let sx = 0; let sy = 0; let sw = img.width; let sh = img.height;
+  if (sr > dr) { sw = img.height * dr; sx = (img.width - sw) / 2; }
+  else if (sr < dr) { sh = img.width / dr; sy = (img.height - sh) / 2; }
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+}
+
+async function composeAndUploadShowcaseThumb(slug, meta = {}) {
+  const bust = Date.now();
+  const base = `templates/${encodeURIComponent(slug)}/assets`;
+  const tryLoad = (file) => loadImageElement(`${base}/${file}?v=${bust}`).catch(() => null);
+  const [heroImg, groomImg, brideImg, gal1Img, deco1Img, deco2Img] = await Promise.all([
+    tryLoad('hero-bg.jpg'),
+    tryLoad('groom.jpg'),
+    tryLoad('bride.jpg'),
+    tryLoad('gallery-1.jpg'),
+    tryLoad('deco-1.webp'),
+    tryLoad('deco-2.webp')
+  ]);
+  if (!heroImg && !groomImg && !gal1Img) return null;
+
+  const W = 1200;
+  const H = 900;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const primary = meta.primary_color || '#1f2937';
+  const accent = meta.accent_color || '#d4af37';
+
+  // Soft editorial gradient backdrop matching template palette
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#f8f5ef');
+  grad.addColorStop(0.5, '#f2ede3');
+  grad.addColorStop(1, '#eae3d6');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle accent radial glow
+  const glow = ctx.createRadialGradient(W * 0.5, H * 0.48, 40, W * 0.5, H * 0.48, 520);
+  glow.addColorStop(0, `${accent}33`);
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  const drawPhone = (px, py, pw, ph, tiltDeg, renderScreen) => {
+    ctx.save();
+    ctx.translate(px + pw / 2, py + ph / 2);
+    ctx.rotate((tiltDeg * Math.PI) / 180);
+    ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
+    ctx.shadowBlur = 34;
+    ctx.shadowOffsetY = 18;
+    drawRoundedRectPath(ctx, -pw / 2, -ph / 2, pw, ph, 34);
+    ctx.fillStyle = '#0f172a';
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.stroke();
+
+    const inset = 10;
+    const sx = -pw / 2 + inset;
+    const sy = -ph / 2 + inset;
+    const sw = pw - inset * 2;
+    const sh = ph - inset * 2;
+    drawRoundedRectPath(ctx, sx, sy, sw, sh, 26);
+    ctx.save();
+    ctx.clip();
+    renderScreen(sx, sy, sw, sh);
+    ctx.restore();
+    ctx.restore();
+  };
+
+  // Left Phone: Couple / Profile Showcase
+  drawPhone(102, 130, 320, 650, -5, (sx, sy, sw, sh) => {
+    ctx.fillStyle = primary;
+    ctx.fillRect(sx, sy, sw, sh);
+    if (groomImg) {
+      drawCoverImg(ctx, groomImg, sx + 18, sy + 56, sw - 36, 250);
+    }
+    if (brideImg) {
+      drawCoverImg(ctx, brideImg, sx + 18, sy + 324, sw - 36, 250);
+    }
+    ctx.fillStyle = accent;
+    ctx.font = '700 18px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText((meta.category || 'Undangan Digital').toUpperCase(), sx + sw / 2, sy + 36);
+  });
+
+  // Right Phone: Gallery & Event Detail Showcase
+  drawPhone(778, 130, 320, 650, 5, (sx, sy, sw, sh) => {
+    ctx.fillStyle = primary;
+    ctx.fillRect(sx, sy, sw, sh);
+    if (gal1Img) {
+      drawCoverImg(ctx, gal1Img, sx + 18, sy + 64, sw - 36, 240);
+    }
+    // Event card preview block
+    drawRoundedRectPath(ctx, sx + 22, sy + 332, sw - 44, 240, 18);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fill();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 20px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Rangkaian Acara', sx + sw / 2, sy + 392);
+    ctx.fillStyle = accent;
+    ctx.font = '600 14px sans-serif';
+    ctx.fillText('RSVP · Lokasi · Galeri · Amplop', sx + sw / 2, sy + 432);
+    if (deco2Img) {
+      ctx.drawImage(deco2Img, sx + sw - 104, sy + sh - 114, 92, 92);
+    }
+  });
+
+  // Center Hero Phone (prominent, front & crisp)
+  drawPhone(410, 74, 380, 756, 0, (sx, sy, sw, sh) => {
+    ctx.fillStyle = primary;
+    ctx.fillRect(sx, sy, sw, sh);
+    if (heroImg) {
+      drawCoverImg(ctx, heroImg, sx, sy, sw, sh);
+      const ov = ctx.createLinearGradient(sx, sy, sx, sy + sh);
+      ov.addColorStop(0, 'rgba(12,16,24,0.34)');
+      ov.addColorStop(0.55, 'rgba(12,16,24,0.22)');
+      ov.addColorStop(1, 'rgba(12,16,24,0.74)');
+      ctx.fillStyle = ov;
+      ctx.fillRect(sx, sy, sw, sh);
+    }
+    if (deco1Img) {
+      ctx.drawImage(deco1Img, sx + 8, sy + 12, 108, 108);
+      ctx.save();
+      ctx.translate(sx + sw - 8, sy + 12);
+      ctx.scale(-1, 1);
+      ctx.drawImage(deco1Img, 0, 0, 108, 108);
+      ctx.restore();
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = '700 14px sans-serif';
+    ctx.fillText((meta.category || 'ASAKISAH.ID').toUpperCase(), sx + sw / 2, sy + sh - 186);
+    ctx.font = '700 32px Georgia, serif';
+    const title = String(meta.name || slug).slice(0, 24);
+    ctx.fillText(title, sx + sw / 2, sy + sh - 142);
+
+    // CTA pill button
+    drawRoundedRectPath(ctx, sx + sw / 2 - 92, sy + sh - 96, 184, 44, 22);
+    ctx.fillStyle = accent;
+    ctx.fill();
+    ctx.fillStyle = '#111827';
+    ctx.font = '700 15px sans-serif';
+    ctx.fillText('Buka Undangan →', sx + sw / 2, sy + sh - 69);
+  });
+
+  const imageDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+  return api(`/master/template-assets/${encodeURIComponent(slug)}/upload`, {
+    method: 'POST',
+    body: JSON.stringify({ slotFile: 'showcase-thumb.jpg', imageDataUrl })
+  });
+}
+
 function showAssetAuditFeedback(message, isError = false) {
   const el = $('#asset-audit-feedback');
   if (!el) return;
@@ -1030,7 +1400,7 @@ function showAssetAuditFeedback(message, isError = false) {
   el.style.color = isError ? '#b91c1c' : '#15803d';
   el.classList.remove('hidden');
   clearTimeout(showAssetAuditFeedback._timer);
-  showAssetAuditFeedback._timer = setTimeout(() => el.classList.add('hidden'), 5000);
+  showAssetAuditFeedback._timer = setTimeout(() => el.classList.add('hidden'), 6000);
 }
 
 async function loadMasterAssetsAudit() {
@@ -1052,7 +1422,7 @@ function renderMasterAssetsAudit() {
   if (!$('#master-assets-list')) return;
 
   $('#asset-stat-total').textContent = summary.total_templates || 0;
-  $('#asset-stat-modern-caption').textContent = `${summary.modern_templates || 0} template modern`;
+  $('#asset-stat-modern-caption').textContent = `${summary.modern_templates || 0} modern · ${summary.decorations_ready_templates || 0} ada dekorasi`;
   $('#asset-stat-needs-fix').textContent = summary.needs_fix_count || 0;
   $('#asset-stat-pending-slots').textContent = summary.pending_slots_count || 0;
   $('#asset-stat-ready').textContent = summary.ready_count || 0;
@@ -1064,6 +1434,8 @@ function renderMasterAssetsAudit() {
     if (search && !`${item.name} ${item.slug} ${item.category}`.toLowerCase().includes(search)) return false;
     if (filter === 'modern') return item.architecture === 'modern';
     if (filter === 'needs_fix') return item.overall_status === 'needs_fix';
+    if (filter === 'needs_deco') return Number(item.decorations_ready_count || 0) < 2;
+    if (filter === 'has_deco') return Number(item.decorations_ready_count || 0) > 0;
     if (filter === 'has_pack') return item.architecture === 'modern' && item.pack_reused_count > 0;
     if (filter === 'complete') return item.architecture === 'modern' && item.overall_status === 'complete';
     return true;
@@ -1077,6 +1449,7 @@ function renderMasterAssetsAudit() {
   const slotStatusMeta = {
     placeholder: { label: 'Placeholder · Perlu Ganti', cls: 'is-placeholder' },
     missing: { label: 'File Hilang', cls: 'is-missing' },
+    optional_empty: { label: 'Dekorasi · Belum Upload', cls: 'is-optional' },
     pack_reused: { label: 'Asset Pack', cls: 'is-pack' },
     custom_ready: { label: 'Unik · Siap', cls: 'is-ready' }
   };
@@ -1084,25 +1457,41 @@ function renderMasterAssetsAudit() {
   $('#master-assets-list').innerHTML = filtered.map((item) => {
     const isNeedsFix = item.overall_status === 'needs_fix';
     const previewHref = `templates/${encodeURIComponent(item.slug)}/index.html`;
-    if (item.architecture === 'legacy') {
+    const decoCount = Number(item.decorations_ready_count || 0);
+    const renderSlotCards = (slots) => slots.map((slot) => {
+      const st = slotStatusMeta[slot.status] || slotStatusMeta.custom_ready;
+      const isPlaceholderOrMissing = slot.status === 'placeholder' || slot.status === 'missing';
+      const isDeco = Boolean(slot.is_decoration);
       return `
-        <article class="asset-audit-card">
-          <div class="asset-audit-head">
-            <div class="asset-audit-title">
-              <span class="asset-color-dot" style="background:linear-gradient(135deg,${escapeHtml(item.primary_color)},${escapeHtml(item.accent_color)})"></span>
-              <div>
-                <h3>${escapeHtml(item.name)}</h3>
-                <small>${escapeHtml(item.slug)} · ${escapeHtml(item.category)} · Template Legacy</small>
-              </div>
-            </div>
-            <div style="display:flex;gap:.5rem;align-items:center">
-              <span class="status-pill active">Legacy Aktif</span>
-              <a class="table-action template-preview-link" href="${previewHref}" target="_blank" rel="noopener">Preview ↗</a>
-            </div>
+        <div class="asset-slot-card ${st.cls} ${isDeco ? 'is-decoration' : ''}">
+          <div class="asset-slot-preview ${isDeco ? 'is-checkerboard' : ''}">
+            ${slot.current_url
+              ? `<img src="${escapeHtml(slot.current_url)}" alt="${escapeHtml(item.name)} - ${escapeHtml(slot.label)}" loading="lazy" />`
+              : `<div class="asset-slot-missing-box" style="${isDeco ? 'color:#4338ca' : ''}">${isDeco ? 'Belum ada dekorasi melayang' : 'File foto belum ada'}</div>`}
+            <span class="asset-status-tag ${st.cls}">${st.label}</span>
+            <span class="asset-size-tag">${isDeco ? 'Auto Remove BG · WebP' : `${slot.target_width}×${slot.target_height} · ${slot.aspect_ratio}`}</span>
           </div>
-        </article>
+          <div class="asset-slot-meta">
+            <strong>${escapeHtml(slot.label)}</strong>
+            <code>${escapeHtml(slot.file)}${slot.file_size_kb ? ` · ${slot.file_size_kb} KB` : ''}</code>
+          </div>
+          ${slot.status === 'placeholder' && slot.source_fallback
+            ? `<p class="asset-fallback-note">Sementara memakai: ${escapeHtml(slot.source_fallback)}${slot.reason ? ` (${escapeHtml(slot.reason)})` : ''}</p>`
+            : ''}
+          <label style="display:grid;gap:.25rem;margin:0">
+            <small style="font-size:.7rem;font-weight:700;color:${isDeco ? '#4338ca' : '#475569'}">${isDeco ? 'Prompt Gemini Nano Banana 3 (Dekorasi Melayang):' : `Referensi Prompt Nano Banana (${slot.aspect_ratio}):`}</small>
+            <textarea class="asset-prompt-box" readonly>${escapeHtml(slot.prompt)}</textarea>
+          </label>
+          <div class="asset-slot-actions">
+            <button type="button" class="secondary-button" data-copy-asset-prompt data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}">Salin Prompt</button>
+            ${can('templates.manage') ? `
+              <button type="button" class="primary-action" data-upload-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-w="${slot.target_width}" data-h="${slot.target_height}" data-is-deco="${isDeco ? '1' : '0'}">${isDeco ? 'Upload + Auto Remove BG' : 'Upload & Ganti'}</button>
+              ${!isDeco ? `<button type="button" class="table-action" data-toggle-asset-status data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-next-status="${isPlaceholderOrMissing ? 'custom_ready' : 'placeholder'}">${isPlaceholderOrMissing ? 'Tandai Oke' : 'Tandai Perlu Ganti'}</button>` : ''}
+            ` : ''}
+          </div>
+        </div>
       `;
-    }
+    }).join('');
 
     return `
       <article class="asset-audit-card ${isNeedsFix ? 'needs-fix' : ''}" data-audit-template="${escapeHtml(item.slug)}">
@@ -1111,50 +1500,21 @@ function renderMasterAssetsAudit() {
             <span class="asset-color-dot" style="background:linear-gradient(135deg,${escapeHtml(item.primary_color)},${escapeHtml(item.accent_color)})"></span>
             <div>
               <h3>${item.queue_index ? `#${item.queue_index} · ` : ''}${escapeHtml(item.name)}</h3>
-              <small>${escapeHtml(item.slug)} · ${escapeHtml(item.category)} · Unik: ${item.custom_ready_count}/5 · Asset Pack: ${item.pack_reused_count}</small>
+              <small>${escapeHtml(item.slug)} · ${escapeHtml(item.category)}${item.architecture === 'legacy' ? ' · Legacy' : ` · Unik: ${item.custom_ready_count}/5 · Asset Pack: ${item.pack_reused_count}`} · Dekorasi: ${decoCount}/2</small>
             </div>
           </div>
           <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
             ${isNeedsFix
               ? `<span class="template-placeholder-badge">Perlu Ganti ${item.pending_count} Foto</span>`
-              : '<span class="status-pill active">Semua Foto Siap</span>'}
+              : `<span class="status-pill active">${item.architecture === 'legacy' ? 'Legacy Aktif' : 'Semua Foto Siap'}</span>`}
+            ${can('templates.manage') && item.architecture === 'modern'
+              ? `<button type="button" class="secondary-button" data-refresh-placeholder-thumb="${escapeHtml(item.slug)}" style="font-size:.76rem;padding:.38rem .68rem">🔄 Perbarui Placeholder</button>`
+              : ''}
             <a class="table-action template-preview-link" href="${previewHref}" target="_blank" rel="noopener">Preview Template ↗</a>
           </div>
         </div>
         <div class="asset-slots-grid">
-          ${item.slots.map((slot) => {
-            const st = slotStatusMeta[slot.status] || slotStatusMeta.custom_ready;
-            const isPlaceholderOrMissing = slot.status === 'placeholder' || slot.status === 'missing';
-            return `
-              <div class="asset-slot-card ${st.cls}">
-                <div class="asset-slot-preview">
-                  ${slot.current_url
-                    ? `<img src="${escapeHtml(slot.current_url)}" alt="${escapeHtml(item.name)} - ${escapeHtml(slot.label)}" loading="lazy" />`
-                    : '<div class="asset-slot-missing-box">File foto belum ada</div>'}
-                  <span class="asset-status-tag ${st.cls}">${st.label}</span>
-                  <span class="asset-size-tag">${slot.target_width}×${slot.target_height} · ${slot.aspect_ratio}</span>
-                </div>
-                <div class="asset-slot-meta">
-                  <strong>${escapeHtml(slot.label)}</strong>
-                  <code>${escapeHtml(slot.file)}${slot.file_size_kb ? ` · ${slot.file_size_kb} KB` : ''}</code>
-                </div>
-                ${slot.status === 'placeholder' && slot.source_fallback
-                  ? `<p class="asset-fallback-note">Sementara memakai: ${escapeHtml(slot.source_fallback)}${slot.reason ? ` (${escapeHtml(slot.reason)})` : ''}</p>`
-                  : ''}
-                <label style="display:grid;gap:.25rem;margin:0">
-                  <small style="font-size:.7rem;font-weight:700;color:#475569">Referensi Prompt Nano Banana (${slot.aspect_ratio}):</small>
-                  <textarea class="asset-prompt-box" readonly>${escapeHtml(slot.prompt)}</textarea>
-                </label>
-                <div class="asset-slot-actions">
-                  <button type="button" class="secondary-button" data-copy-asset-prompt data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}">Salin Prompt</button>
-                  ${can('templates.manage') ? `
-                    <button type="button" class="primary-action" data-upload-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-w="${slot.target_width}" data-h="${slot.target_height}">Upload &amp; Ganti</button>
-                    <button type="button" class="table-action" data-toggle-asset-status data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-next-status="${isPlaceholderOrMissing ? 'custom_ready' : 'placeholder'}">${isPlaceholderOrMissing ? 'Tandai Oke' : 'Tandai Perlu Ganti'}</button>
-                  ` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
+          ${renderSlotCards(item.slots || [])}
         </div>
       </article>
     `;
@@ -1162,9 +1522,48 @@ function renderMasterAssetsAudit() {
 }
 
 let pendingAssetUploadTarget = null;
+let decoModalState = null;
+
+async function rerenderDecorationModalPreview() {
+  if (!decoModalState?.sourceImg) return;
+  const removeBg = Boolean($('#deco-bg-enable')?.checked);
+  const tolerance = Number($('#deco-bg-tolerance')?.value || 38);
+  if ($('#deco-bg-tol-val')) $('#deco-bg-tol-val').textContent = String(tolerance);
+  if ($('#deco-bg-size-info')) $('#deco-bg-size-info').textContent = 'Menghapus latar & mengompresi WebP...';
+  const result = await processDecorationImageAutoBgRemove(decoModalState.sourceImg, { removeBg, tolerance, maxDim: 640 });
+  decoModalState.processed = result;
+  if ($('#deco-bg-preview-img')) $('#deco-bg-preview-img').src = result.dataUrl;
+  if ($('#deco-bg-size-info')) {
+    $('#deco-bg-size-info').textContent = `Hasil: ${result.width}×${result.height} px · ${result.sizeKb} KB (ringan & transparan)`;
+  }
+}
+
+async function openDecorationBgRemoverModal(file, target) {
+  const reader = new FileReader();
+  const dataUrl = await new Promise((resolve, reject) => {
+    reader.onerror = () => reject(new Error('Gagal membaca file dekorasi.'));
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(file);
+  });
+  const sourceImg = await loadImageElement(dataUrl);
+  decoModalState = { ...target, sourceImg, processed: null };
+  if ($('#deco-bg-modal-title')) $('#deco-bg-modal-title').textContent = `Dekorasi Melayang · ${target.slug}/${target.slotFile}`;
+  if ($('#deco-bg-enable')) $('#deco-bg-enable').checked = true;
+  if ($('#deco-bg-tolerance')) $('#deco-bg-tolerance').value = '38';
+  $('#deco-bg-modal-backdrop')?.classList.remove('hidden');
+  await rerenderDecorationModalPreview();
+}
+
+function closeDecorationBgRemoverModal() {
+  decoModalState = null;
+  $('#deco-bg-modal-backdrop')?.classList.add('hidden');
+}
 
 document.addEventListener('input', (event) => {
   if (event.target.id === 'asset-audit-search') renderMasterAssetsAudit();
+  if (event.target.id === 'deco-bg-tolerance') {
+    rerenderDecorationModalPreview().catch(() => {});
+  }
 });
 
 document.addEventListener('change', async (event) => {
@@ -1172,12 +1571,25 @@ document.addEventListener('change', async (event) => {
     renderMasterAssetsAudit();
     return;
   }
+  if (event.target.id === 'deco-bg-enable') {
+    rerenderDecorationModalPreview().catch(() => {});
+    return;
+  }
   if (event.target.id === 'master-asset-file-input') {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file || !pendingAssetUploadTarget) return;
-    const { slug, slotFile, targetWidth, targetHeight } = pendingAssetUploadTarget;
+    const target = pendingAssetUploadTarget;
     pendingAssetUploadTarget = null;
+    if (target.isDecoration) {
+      try {
+        await openDecorationBgRemoverModal(file, target);
+      } catch (error) {
+        showAssetAuditFeedback(error.message || 'Gagal membuka editor Auto Remove BG.', true);
+      }
+      return;
+    }
+    const { slug, slotFile, targetWidth, targetHeight } = target;
     try {
       showAssetAuditFeedback(`Memproses & menyesuaikan ukuran ${slotFile} ke ${targetWidth}×${targetHeight} px...`);
       const imageDataUrl = await normalizeImageToExactDimensions(file, targetWidth, targetHeight);
@@ -1185,7 +1597,11 @@ document.addEventListener('change', async (event) => {
         method: 'POST',
         body: JSON.stringify({ slotFile, imageDataUrl })
       });
-      showAssetAuditFeedback(res.message || `Foto ${slotFile} berhasil diganti (${targetWidth}×${targetHeight} px).`);
+      // Auto-regenerate showcase-thumb.jpg so catalog & storefront placeholders stay fresh automatically!
+      const tplMeta = (state.templateAssetsAudit?.templates || []).find((t) => t.slug === slug) || {};
+      showAssetAuditFeedback(`${slotFile} tersimpan — memperbarui placeholder katalog otomatis...`);
+      await composeAndUploadShowcaseThumb(slug, tplMeta).catch(() => null);
+      showAssetAuditFeedback(res.message || `Foto ${slotFile} berhasil diganti & placeholder katalog otomatis diperbarui!`);
       await Promise.all([
         loadMasterAssetsAudit(),
         api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
@@ -1197,12 +1613,104 @@ document.addEventListener('change', async (event) => {
 });
 
 document.addEventListener('click', async (event) => {
+  if (event.target.id === 'deco-bg-close-btn' || event.target.id === 'deco-bg-cancel-btn') {
+    closeDecorationBgRemoverModal();
+    return;
+  }
+
+  if (event.target.id === 'deco-bg-confirm-btn') {
+    if (!decoModalState?.processed) return;
+    const btn = event.target;
+    const { slug, slotFile, processed } = decoModalState;
+    btn.disabled = true;
+    btn.textContent = 'Mengunggah WebP...';
+    try {
+      await api(`/master/template-assets/${encodeURIComponent(slug)}/upload`, {
+        method: 'POST',
+        body: JSON.stringify({ slotFile, imageDataUrl: processed.dataUrl })
+      });
+      const tplMeta = (state.templateAssetsAudit?.templates || []).find((t) => t.slug === slug) || {};
+      closeDecorationBgRemoverModal();
+      showAssetAuditFeedback(`Dekorasi ${slotFile} (${processed.sizeKb} KB WebP) terunggah — memperbarui placeholder otomatis...`);
+      if (tplMeta.architecture === 'modern') {
+        await composeAndUploadShowcaseThumb(slug, tplMeta).catch(() => null);
+      }
+      showAssetAuditFeedback(`Dekorasi melayang ${slotFile} (${processed.sizeKb} KB WebP) aktif & placeholder diperbarui!`);
+      await Promise.all([
+        loadMasterAssetsAudit(),
+        api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
+      ]);
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal mengunggah dekorasi.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Upload Dekorasi Terkompresi →';
+    }
+    return;
+  }
+
+  if (event.target.id === 'sync-stale-placeholders-btn') {
+    const btn = event.target;
+    const allModern = (state.templateAssetsAudit?.templates || []).filter((t) => t.architecture === 'modern');
+    const staleList = allModern.filter((t) => t.placeholder_stale);
+    const targets = staleList.length ? staleList : allModern.slice(0, 12);
+    if (!targets.length) {
+      showAssetAuditFeedback('Tidak ada template modern yang perlu disinkronkan.');
+      return;
+    }
+    const orig = btn.textContent;
+    btn.disabled = true;
+    try {
+      let done = 0;
+      for (const item of targets) {
+        btn.textContent = `Memperbarui ${done + 1}/${targets.length}...`;
+        showAssetAuditFeedback(`Memperbarui placeholder ${item.name} (${done + 1}/${targets.length})...`);
+        await composeAndUploadShowcaseThumb(item.slug, item).catch(() => null);
+        done += 1;
+      }
+      showAssetAuditFeedback(`Selesai! ${done} placeholder showcase berhasil diperbarui ke versi terbaru.`);
+      await Promise.all([
+        loadMasterAssetsAudit(),
+        api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
+      ]);
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal menyinkronkan placeholder.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = orig;
+    }
+    return;
+  }
+
+  const refreshThumbBtn = event.target.closest('[data-refresh-placeholder-thumb]');
+  if (refreshThumbBtn) {
+    const slug = refreshThumbBtn.dataset.refreshPlaceholderThumb;
+    const tplMeta = (state.templateAssetsAudit?.templates || []).find((t) => t.slug === slug) || {};
+    const orig = refreshThumbBtn.textContent;
+    refreshThumbBtn.disabled = true;
+    refreshThumbBtn.textContent = 'Memperbarui...';
+    try {
+      await composeAndUploadShowcaseThumb(slug, tplMeta);
+      showAssetAuditFeedback(`Placeholder showcase untuk ${slug} berhasil diperbarui!`);
+      await Promise.all([
+        loadMasterAssetsAudit(),
+        api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
+      ]);
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal memperbarui placeholder.', true);
+    } finally {
+      refreshThumbBtn.disabled = false;
+      refreshThumbBtn.textContent = orig;
+    }
+    return;
+  }
+
   const jumpBtn = event.target.closest('[data-jump-asset-audit]');
   if (jumpBtn) {
     const slug = jumpBtn.dataset.jumpAssetAudit;
     showView('master-assets');
     if ($('#asset-audit-search')) $('#asset-audit-search').value = slug;
-    if ($('#asset-audit-filter')) $('#asset-audit-filter').value = 'needs_fix';
+    if ($('#asset-audit-filter')) $('#asset-audit-filter').value = 'all';
     renderMasterAssetsAudit();
     return;
   }
@@ -1211,7 +1719,7 @@ document.addEventListener('click', async (event) => {
     try {
       showAssetAuditFeedback('Memindai ulang seluruh folder template...');
       await loadMasterAssetsAudit();
-      showAssetAuditFeedback('Audit foto Nano Banana diperbarui.');
+      showAssetAuditFeedback('Audit foto & dekorasi Nano Banana diperbarui.');
     } catch (error) {
       showAssetAuditFeedback(error.message || 'Gagal memuat audit.', true);
     }
@@ -1241,7 +1749,8 @@ document.addEventListener('click', async (event) => {
       slug: uploadBtn.dataset.slug,
       slotFile: uploadBtn.dataset.slot,
       targetWidth: Number(uploadBtn.dataset.w) || 1080,
-      targetHeight: Number(uploadBtn.dataset.h) || 1920
+      targetHeight: Number(uploadBtn.dataset.h) || 1920,
+      isDecoration: uploadBtn.dataset.isDeco === '1'
     };
     $('#master-asset-file-input')?.click();
     return;
@@ -2888,7 +3397,8 @@ function readClientShareForm() {
     guest_font_family: $('#cp-guest-font')?.value || "'Cormorant Garamond', Georgia, serif",
     guest_font_style: $('#cp-guest-font-style')?.value || 'classic_serif',
     message_preset: $('#cp-msg-preset')?.value || 'formal_islami',
-    message_template: $('#cp-msg-template')?.value || MESSAGE_PRESETS.formal_islami
+    message_template: $('#cp-msg-template')?.value || MESSAGE_PRESETS.formal_islami,
+    hide_photos: Boolean($('#cp-hide-photos')?.checked)
   };
 }
 
@@ -2904,6 +3414,7 @@ function fillClientShareForm(cfg) {
   $('#cp-guest-font-style').value = cfg.guest_font_style || 'classic_serif';
   $('#cp-msg-preset').value = cfg.message_preset || 'formal_islami';
   $('#cp-msg-template').value = cfg.message_template || MESSAGE_PRESETS.formal_islami;
+  if ($('#cp-hide-photos')) $('#cp-hide-photos').checked = Boolean(cfg.hide_photos);
   updateClientPersonalizationPreview();
 }
 
@@ -3504,6 +4015,13 @@ function ensureClientPortalUI() {
                 </div>
                 <textarea id="cp-msg-template" rows="11" style="width:100%;font-size:.8rem;line-height:1.55" required></textarea>
               </div>
+              <label style="grid-column:1/-1;display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .9rem;border:1px solid var(--border);border-radius:12px;background:rgba(16,185,129,.08);cursor:pointer;text-transform:none;letter-spacing:0">
+                <input id="cp-hide-photos" type="checkbox" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#0f766e" />
+                <span style="font-size:.82rem;line-height:1.45;font-weight:500">
+                  <strong style="display:block;font-size:.85rem">Mode Syar'i · Sembunyikan Foto Mempelai &amp; Galeri</strong>
+                  <span class="muted" style="font-size:.76rem">Aktifkan jika ingin undangan tampil tanpa foto (diganti monogram kaligrafi). Nonaktifkan kapan saja untuk menampilkan kembali galeri foto.</span>
+                </span>
+              </label>
               <p id="cp-share-status" class="form-error" style="grid-column:1/-1;color:#14734c"></p>
               <div class="form-actions">
                 <button type="submit">Simpan Personalisasi <span>→</span></button>

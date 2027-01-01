@@ -161,6 +161,23 @@
   const lightboxBody = document.querySelector('#ss-lightbox-body');
   const lightboxClose = document.querySelector('#ss-lightbox-close');
   if (!isEditMode && lightbox && lightboxBody) {
+    document.querySelectorAll('img.lightbox').forEach((img) => {
+      img.addEventListener('click', () => {
+        if (!lightbox) return;
+        let imgEl = lightbox.querySelector('#ss-lightbox-img-photo');
+        if (!imgEl) {
+          imgEl = document.createElement('img');
+          imgEl.id = 'ss-lightbox-img-photo';
+          imgEl.style.cssText = 'max-width:92vw;max-height:82vh;border-radius:14px;display:block;margin:0 auto;';
+          lightbox.appendChild(imgEl);
+        }
+        const artBody = lightbox.querySelector('#ss-lightbox-content, .ss-lightbox-body');
+        if (artBody) artBody.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.src = img.src;
+        lightbox.showModal();
+      });
+    });
     document.querySelectorAll('.ss-art-card').forEach((card) => {
       card.addEventListener('click', () => {
         lightboxBody.innerHTML = card.innerHTML;

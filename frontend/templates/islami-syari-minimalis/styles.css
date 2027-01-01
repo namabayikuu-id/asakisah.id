@@ -1181,3 +1181,17 @@ main#app {
     animation: none !important;
   }
 }
+
+
+/* === Unlocked Syari Portrait & Photo Gallery (Toggleable via Mode Syari) === */
+.cs-syari-monogram-fallback { display: none !important; }
+body.cs-syari-hide-photos .cs-syari-photo-portrait { display: none !important; }
+body.cs-syari-hide-photos .cs-syari-monogram-fallback { display: block !important; }
+.ism-gallery-item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
