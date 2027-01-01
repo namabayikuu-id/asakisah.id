@@ -996,4 +996,28 @@ input::placeholder {
   }
 }
 
+.template-thumb-img {
+  transition: opacity .24s ease;
+}
+.template-thumb-img.is-lazy-pending {
+  opacity: 0;
+}
+.template-thumb-img.is-loaded {
+  opacity: 1;
+}
+.catalog-card,
+.template-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 320px 420px;
+}
+.sc-load-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+
 

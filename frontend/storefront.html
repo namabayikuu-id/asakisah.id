@@ -265,20 +265,36 @@
     .card {
       background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
       display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; min-width: 0;
+      content-visibility: auto; contain-intrinsic-size: 360px 440px;
     }
     .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(28, 25, 23, 0.1); }
     .preview {
       aspect-ratio: 4 / 3; min-height: 220px; padding: 1.25rem; display: flex; flex-direction: column;
       justify-content: flex-end; align-items: flex-start; text-align: left; position: relative; overflow: hidden;
     }
+    .preview.is-img-loading::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(110deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.16) 45%, rgba(255,255,255,0.04) 65%);
+      background-size: 220% 100%; animation: sfShimmer 1.3s ease-in-out infinite;
+    }
+    @keyframes sfShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
     .preview-img {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-      transition: transform 0.4s ease;
+      transition: transform 0.4s ease, opacity 0.26s ease;
     }
+    .preview-img.is-lazy-pending { opacity: 0; }
+    .preview-img.is-loaded { opacity: 1; }
     .card:hover .preview-img { transform: scale(1.05); }
     .preview-scrim {
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.26) 45%, rgba(15, 23, 42, 0.88) 100%);
+    }
+    .sf-load-more-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 0.55rem;
+      margin-top: 1.75rem; text-align: center;
     }
     .preview small, .preview h3 { position: relative; z-index: 2; }
     .preview.has-thumb { color: #fff !important; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
@@ -609,6 +625,10 @@
         <span id="sf-filter-summary" class="sf-filter-summary"></span>
       </div>
       <div id="sf-grid" class="grid"></div>
+      <div id="sf-load-more-wrap" class="sf-load-more-wrap hidden">
+        <button type="button" id="sf-load-more-btn" class="btn btn-primary">Tampilkan Lebih Banyak ↓</button>
+        <small id="sf-load-more-hint" class="sf-filter-summary"></small>
+      </div>
     </div>
   </section>
 
@@ -853,10 +873,13 @@
       const initialTypeParam = (params.get('type') || params.get('event_type') || '').trim().toLowerCase();
       const initialCatParam = (params.get('category') || params.get('cat') || '').trim();
 
+      const SF_PAGE_SIZE = 12;
       const app = {
         seller: null,
         gateway: null,
         templates: [],
+        filteredTemplates: [],
+        visibleCount: SF_PAGE_SIZE,
         activeEventType: SF_EVENT_TYPES.some((e) => e.value === initialTypeParam) ? initialTypeParam : '',
         activeCategory: SF_STYLE_CATS.find((c) => c.toLowerCase() === initialCatParam.toLowerCase()) || '',
         token: localStorage.getItem('admin_dashboard_token') || '',
@@ -972,7 +995,7 @@
         const picks = deckItems.length === 3 ? deckItems : app.templates.slice(0, 3);
         $('#hero-deck').innerHTML = picks.map((t) => `
           <div class="deck-card" style="background:${esc(t.primary_color)}">
-            ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" />` : ''}
+            ${t.thumbnail_url ? `<img src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" decoding="async" fetchpriority="high" />` : ''}
             <div class="deck-cap">${esc(t.name)}</div>
           </div>
         `).join('');
@@ -1052,7 +1075,95 @@
         `).join('');
       }
 
-      function renderCatalog() {
+      // True viewport-gated lazy image loader: never downloads catalog thumbnails until near viewport!
+      function hydrateLazyImg(img) {
+        if (!img || !img.dataset.lazySrc) return;
+        const src = img.dataset.lazySrc;
+        delete img.dataset.lazySrc;
+        const done = () => {
+          img.classList.remove('is-lazy-pending');
+          img.classList.add('is-loaded');
+          img.closest('.preview')?.classList.remove('is-img-loading');
+        };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        img.src = src;
+        if (img.complete) done();
+      }
+
+      const sfImgObserver = ('IntersectionObserver' in window)
+        ? new IntersectionObserver((entries, obs) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            hydrateLazyImg(entry.target);
+            obs.unobserve(entry.target);
+          }
+        }, { rootMargin: '220px 0px', threshold: 0.01 })
+        : null;
+
+      function observeLazyImages(rootEl) {
+        const imgs = (rootEl || document).querySelectorAll('img[data-lazy-src]');
+        imgs.forEach((img) => {
+          if (sfImgObserver) sfImgObserver.observe(img);
+          else hydrateLazyImg(img);
+        });
+      }
+
+      function renderSfCardHtml(t) {
+        const previewHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
+        const minPrice = Math.min(t.managed_price, t.self_edit_price);
+        const isShowcase = Boolean(t.thumbnail_url && /showcase-thumb\.jpg/i.test(t.thumbnail_url));
+        const previewTag = t.has_files ? 'a' : 'div';
+        const previewHrefAttr = t.has_files ? ` href="${previewHref}" target="_blank" rel="noopener"` : '';
+        const badgeText = `${sfEventLabel(t.event_type)} · ${t.category || 'Classic'}`;
+        return `
+          <article class="card">
+            <${previewTag} class="preview ${t.thumbnail_url ? 'has-thumb is-img-loading' : ''} ${isShowcase ? 'is-showcase' : ''}" style="background:${esc(t.primary_color)};color:${esc(t.accent_color)}"${previewHrefAttr}>
+              ${t.thumbnail_url ? `<img class="preview-img is-lazy-pending" data-lazy-src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" fetchpriority="low" /><span class="preview-scrim" aria-hidden="true"></span>` : ''}
+              ${isShowcase ? '' : `<small class="cat-pill">${esc(badgeText)}</small><h3>${esc(t.name)}</h3>`}
+            </${previewTag}>
+            <div class="card-body">
+              ${isShowcase ? `<div class="sf-showcase-head"><span class="sf-showcase-cat">${esc(badgeText)}</span><h3 class="sf-showcase-title">${esc(t.name)}</h3></div>` : ''}
+              <div class="price-row">
+                <span class="price-main">Mulai ${money(minPrice)}</span>
+                <span class="price-sub">Self-Edit: ${money(t.self_edit_price)}</span>
+              </div>
+              <p>${esc(t.description || 'Desain undangan digital elegan siap custom penuh.')}</p>
+              <div class="card-actions">
+                ${t.has_files ? `<a class="btn btn-outline btn-sm" href="${previewHref}" target="_blank" rel="noopener">Lihat Demo</a>` : '<span></span>'}
+                <button type="button" class="btn btn-primary btn-sm" data-buy-template="${t.id}">Beli Sekarang</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function updateSfCatalogFooter() {
+        const list = app.filteredTemplates || [];
+        const shown = Math.min(app.visibleCount, list.length);
+        const remaining = Math.max(0, list.length - shown);
+        const parts = [];
+        if (app.activeEventType) parts.push(sfEventLabel(app.activeEventType));
+        if (app.activeCategory) parts.push(`Gaya ${app.activeCategory}`);
+        const sumEl = $('#sf-filter-summary');
+        if (sumEl) {
+          sumEl.textContent = list.length
+            ? `Menampilkan ${shown} dari ${list.length} desain${parts.length ? ` · ${parts.join(' · ')}` : ''}`
+            : `0 desain ditemukan${parts.length ? ` · ${parts.join(' · ')}` : ''}`;
+        }
+        const wrap = $('#sf-load-more-wrap');
+        if (wrap) {
+          if (remaining > 0) {
+            wrap.classList.remove('hidden');
+            $('#sf-load-more-btn').textContent = `Tampilkan Lebih Banyak (${Math.min(SF_PAGE_SIZE, remaining)} lagi) ↓`;
+            $('#sf-load-more-hint').textContent = `Tersisa ${remaining} desain lagi · Dimuat bertahap agar halaman tetap cepat & hemat kuota`;
+          } else {
+            wrap.classList.add('hidden');
+          }
+        }
+      }
+
+      function renderCatalog(reset = true) {
         const q = ($('#sf-search').value || '').trim().toLowerCase();
         const hasFilter = Boolean(app.activeEventType || app.activeCategory || q);
         $('#sf-reset-filter')?.classList.toggle('hidden', !hasFilter);
@@ -1064,48 +1175,32 @@
           if (!q) return true;
           return `${t.name} ${t.description} ${t.category} ${sfEventLabel(et)}`.toLowerCase().includes(q);
         });
-
-        const parts = [];
-        if (app.activeEventType) parts.push(sfEventLabel(app.activeEventType));
-        if (app.activeCategory) parts.push(`Gaya ${app.activeCategory}`);
-        const sumEl = $('#sf-filter-summary');
-        if (sumEl) {
-          sumEl.textContent = `Menampilkan ${list.length} dari ${app.templates.length} desain${parts.length ? ` · ${parts.join(' · ')}` : ''}`;
-        }
+        app.filteredTemplates = list;
+        if (reset) app.visibleCount = SF_PAGE_SIZE;
 
         const grid = $('#sf-grid');
         if (!list.length) {
           grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><h3>Template tidak ditemukan</h3><p>Belum ada desain pada kombinasi filter ini. Coba kategori gaya lain atau klik Reset Filter.</p></div>';
+          updateSfCatalogFooter();
           return;
         }
-        grid.innerHTML = list.map((t) => {
-          const previewHref = `templates/${encodeURIComponent(t.slug)}/index.html`;
-          const minPrice = Math.min(t.managed_price, t.self_edit_price);
-          const isShowcase = Boolean(t.thumbnail_url && /showcase-thumb\.jpg/i.test(t.thumbnail_url));
-          const previewTag = t.has_files ? 'a' : 'div';
-          const previewHrefAttr = t.has_files ? ` href="${previewHref}" target="_blank" rel="noopener"` : '';
-          const badgeText = `${sfEventLabel(t.event_type)} · ${t.category || 'Classic'}`;
-          return `
-            <article class="card">
-              <${previewTag} class="preview ${t.thumbnail_url ? 'has-thumb' : ''} ${isShowcase ? 'is-showcase' : ''}" style="background:${esc(t.primary_color)};color:${esc(t.accent_color)}"${previewHrefAttr}>
-                ${t.thumbnail_url ? `<img class="preview-img" src="${esc(t.thumbnail_url)}" alt="${esc(t.name)}" loading="lazy" decoding="async" /><span class="preview-scrim" aria-hidden="true"></span>` : ''}
-                ${isShowcase ? '' : `<small class="cat-pill">${esc(badgeText)}</small><h3>${esc(t.name)}</h3>`}
-              </${previewTag}>
-              <div class="card-body">
-                ${isShowcase ? `<div class="sf-showcase-head"><span class="sf-showcase-cat">${esc(badgeText)}</span><h3 class="sf-showcase-title">${esc(t.name)}</h3></div>` : ''}
-                <div class="price-row">
-                  <span class="price-main">Mulai ${money(minPrice)}</span>
-                  <span class="price-sub">Self-Edit: ${money(t.self_edit_price)}</span>
-                </div>
-                <p>${esc(t.description || 'Desain undangan digital elegan siap custom penuh.')}</p>
-                <div class="card-actions">
-                  ${t.has_files ? `<a class="btn btn-outline btn-sm" href="${previewHref}" target="_blank" rel="noopener">Lihat Demo</a>` : '<span></span>'}
-                  <button type="button" class="btn btn-primary btn-sm" data-buy-template="${t.id}">Beli Sekarang</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
+        const slice = list.slice(0, app.visibleCount);
+        grid.innerHTML = slice.map(renderSfCardHtml).join('');
+        observeLazyImages(grid);
+        updateSfCatalogFooter();
+      }
+
+      function appendMoreCatalogCards() {
+        const list = app.filteredTemplates || [];
+        const prevCount = app.visibleCount;
+        if (prevCount >= list.length) return;
+        const nextCount = Math.min(list.length, prevCount + SF_PAGE_SIZE);
+        const batch = list.slice(prevCount, nextCount);
+        app.visibleCount = nextCount;
+        const grid = $('#sf-grid');
+        grid.insertAdjacentHTML('beforeend', batch.map(renderSfCardHtml).join(''));
+        observeLazyImages(grid);
+        updateSfCatalogFooter();
       }
 
       function openAuthModal(defaultTab = 'register') {
@@ -1191,27 +1286,32 @@
       }
 
       // Event Bindings
-      $('#sf-search').addEventListener('input', renderCatalog);
+      let sfSearchTimer = null;
+      $('#sf-search').addEventListener('input', () => {
+        clearTimeout(sfSearchTimer);
+        sfSearchTimer = setTimeout(() => renderCatalog(true), 180);
+      });
+      $('#sf-load-more-btn')?.addEventListener('click', appendMoreCatalogCards);
       $('#sf-event-tabs').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-sf-event]');
         if (!btn) return;
         app.activeEventType = btn.dataset.sfEvent || '';
         renderSfFilterBars();
-        renderCatalog();
+        renderCatalog(true);
       });
       $('#sf-cat-pills').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-cat]');
         if (!btn) return;
         app.activeCategory = btn.dataset.cat || '';
         renderSfFilterBars();
-        renderCatalog();
+        renderCatalog(true);
       });
       $('#sf-reset-filter')?.addEventListener('click', () => {
         app.activeEventType = '';
         app.activeCategory = '';
         $('#sf-search').value = '';
         renderSfFilterBars();
-        renderCatalog();
+        renderCatalog(true);
       });
       $('#sf-grid').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-buy-template]');
