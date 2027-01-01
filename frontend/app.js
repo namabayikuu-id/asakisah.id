@@ -121,11 +121,43 @@ function buildPublicInvitationUrl(_templateSlug, publicSlug, guestName = '') {
   return base.toString();
 }
 
+function hydrateDashboardLazyImg(img) {
+  if (!img || !img.dataset.lazySrc) return;
+  const src = img.dataset.lazySrc;
+  delete img.dataset.lazySrc;
+  const finish = () => {
+    img.classList.remove('is-lazy-pending');
+    img.classList.add('is-loaded');
+  };
+  img.addEventListener('load', finish, { once: true });
+  img.addEventListener('error', finish, { once: true });
+  img.src = src;
+  if (img.complete) finish();
+}
+
+const dashboardImgObserver = (typeof IntersectionObserver !== 'undefined')
+  ? new IntersectionObserver((entries, obs) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      hydrateDashboardLazyImg(entry.target);
+      obs.unobserve(entry.target);
+    }
+  }, { rootMargin: '220px 0px', threshold: 0.01 })
+  : null;
+
+function observeDashboardLazyImages(rootEl) {
+  const imgs = (rootEl || document).querySelectorAll('img[data-lazy-src]');
+  imgs.forEach((img) => {
+    if (dashboardImgObserver) dashboardImgObserver.observe(img);
+    else hydrateDashboardLazyImg(img);
+  });
+}
+
 function templatePreviewHtml(t, titleText, subtitleHtml, extraStyle = '') {
   const hasThumb = Boolean(t.thumbnail_url);
   return `
     <div class="template-preview ${hasThumb ? 'has-thumb' : ''}" style="${extraStyle}--template-primary:${escapeHtml(t.primary_color)};--template-accent:${escapeHtml(t.accent_color)};">
-      ${hasThumb ? `<img class="template-thumb-img" src="${escapeHtml(t.thumbnail_url)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" /><span class="template-thumb-scrim" aria-hidden="true"></span>` : ''}
+      ${hasThumb ? `<img class="template-thumb-img is-lazy-pending" data-lazy-src="${escapeHtml(t.thumbnail_url)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" fetchpriority="low" /><span class="template-thumb-scrim" aria-hidden="true"></span>` : ''}
       <p>${escapeHtml(t.category)}</p>
       <h3>${escapeHtml(titleText)}</h3>
       <small>${subtitleHtml}</small>
@@ -881,6 +913,7 @@ function renderInvitationTemplates() {
       </article>
     `;
   }).join('') : '<p class="muted">Template tidak ditemukan.</p>';
+  observeDashboardLazyImages($('#template-grid'));
 }
 
 function openTemplateForm(template = null) {
@@ -2025,6 +2058,10 @@ function ensureSellerWorkspaceUI() {
       </div>
 
       <div id="seller-catalog-grid" class="catalog-grid"></div>
+      <div id="sc-load-more-wrap" class="sc-load-more-wrap hidden">
+        <button type="button" id="sc-load-more-btn" class="secondary-button">Tampilkan Lebih Banyak ↓</button>
+        <small id="sc-load-more-hint" class="muted"></small>
+      </div>
       <article id="seller-client-reviews-panel" class="panel seller-topup-panel" style="margin-top:1.5rem">
         <div class="panel-title"><div><h2>Review Klien (Tampil di Landing Page Etalase Anda)</h2><span>Ulasan yang dikirim klien dari Client Portal.</span></div></div>
         <div id="seller-client-reviews-list"></div>
@@ -2314,59 +2351,99 @@ function updateSellerBulkSelectedCount() {
   if (el) el.textContent = String(selected.size);
 }
 
-function renderSellerCatalogGrid() {
+const SELLER_CATALOG_PAGE_SIZE = 18;
+
+function renderSellerCatalogCardHtml(t) {
+  const selected = state.sellerCatalogSelected || new Set();
+  const curEvent = t.event_type || 'pernikahan';
+  const curCat = t.category || 'Classic';
+  const isCustomized = Boolean(t.custom_event_type || t.custom_category);
+  const isChecked = selected.has(Number(t.id));
+  return `
+    <article class="catalog-card ${t.is_enabled ? '' : 'is-disabled'}" data-catalog-template="${t.id}">
+      ${templatePreviewHtml(t, t.custom_name || t.name, `Terima Beres: ${money(t.selling_price)} · Self-Edit: ${money(t.self_edit_price)}`, 'min-height:155px;')}
+      <form class="catalog-form" data-catalog-form="${t.id}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap">
+          <label class="switch-label" style="margin:0"><input type="checkbox" data-bulk-tpl-id="${t.id}" ${isChecked ? 'checked' : ''} /> Pilih massal</label>
+          <div style="display:flex;gap:.3rem;flex-wrap:wrap">
+            <span class="status-pill active" style="font-size:.64rem">${escapeHtml(eventTypeLabel(curEvent))}</span>
+            <span class="status-pill" style="background:#f3efe6;color:#5b4d3c;font-size:.64rem">${escapeHtml(curCat)}${isCustomized ? ' · Custom' : ''}</span>
+          </div>
+        </div>
+        <label class="switch-label"><input type="checkbox" name="isEnabled" ${t.is_enabled ? 'checked' : ''} /> Jual di etalase &amp; portal klien</label>
+        <div class="mobile-grid-2">
+          <label>Jenis Undangan
+            <select name="customEventType">
+              ${EVENT_TYPE_OPTIONS.map((opt) => `<option value="${opt.value}" ${curEvent === opt.value ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+            </select>
+          </label>
+          <label>Kategori Gaya
+            <select name="customCategory">
+              ${STYLE_CATEGORY_OPTIONS.map((cat) => `<option value="${escapeHtml(cat)}" ${curCat === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+        <div class="mobile-grid-2">
+          <label>Harga Terima Beres (IDR)<input type="number" name="sellingPrice" min="0" value="${Number(t.selling_price || 0)}" required /></label>
+          <label>Harga Self-Edit (IDR)<input type="number" name="selfEditPrice" min="0" value="${Number(t.self_edit_price ?? t.selling_price ?? 0)}" required /></label>
+        </div>
+        <label>Nama tampil kustom (opsional)<input type="text" name="customName" value="${escapeHtml(t.custom_name || '')}" placeholder="${escapeHtml(t.name)}" /></label>
+        <div class="catalog-card-actions">
+          ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Preview</a>` : ''}
+          <button type="submit" class="table-action primary-action">Simpan</button>
+        </div>
+      </form>
+    </article>
+  `;
+}
+
+function updateSellerCatalogFooter(filtered) {
+  const shown = Math.min(state.sellerCatalogVisibleCount || SELLER_CATALOG_PAGE_SIZE, filtered.length);
+  const remaining = Math.max(0, filtered.length - shown);
+  const countEl = $('#sc-count');
+  if (countEl) countEl.textContent = `Menampilkan ${shown} dari ${filtered.length} hasil (${(state.sellerCatalog || []).length} total)`;
+  const wrap = $('#sc-load-more-wrap');
+  if (wrap) {
+    if (remaining > 0) {
+      wrap.classList.remove('hidden');
+      $('#sc-load-more-btn').textContent = `Tampilkan Lebih Banyak (${Math.min(SELLER_CATALOG_PAGE_SIZE, remaining)} lagi) ↓`;
+      $('#sc-load-more-hint').textContent = `Tersisa ${remaining} template lagi · Dimuat bertahap agar dashboard tetap ringan`;
+    } else {
+      wrap.classList.add('hidden');
+    }
+  }
+}
+
+function renderSellerCatalogGrid(resetPage = true) {
   const filtered = getFilteredSellerCatalog();
   const selected = state.sellerCatalogSelected || new Set();
-  const countEl = $('#sc-count');
-  if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari ${(state.sellerCatalog || []).length} template`;
+  if (resetPage || !state.sellerCatalogVisibleCount) {
+    state.sellerCatalogVisibleCount = SELLER_CATALOG_PAGE_SIZE;
+  }
   const selectAllEl = $('#sc-bulk-select-all');
   if (selectAllEl) {
     selectAllEl.checked = filtered.length > 0 && filtered.every((t) => selected.has(Number(t.id)));
   }
   updateSellerBulkSelectedCount();
 
-  $('#seller-catalog-grid').innerHTML = filtered.map((t) => {
-    const curEvent = t.event_type || 'pernikahan';
-    const curCat = t.category || 'Classic';
-    const isCustomized = Boolean(t.custom_event_type || t.custom_category);
-    const isChecked = selected.has(Number(t.id));
-    return `
-      <article class="catalog-card ${t.is_enabled ? '' : 'is-disabled'}" data-catalog-template="${t.id}">
-        ${templatePreviewHtml(t, t.custom_name || t.name, `Terima Beres: ${money(t.selling_price)} · Self-Edit: ${money(t.self_edit_price)}`, 'min-height:155px;')}
-        <form class="catalog-form" data-catalog-form="${t.id}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap">
-            <label class="switch-label" style="margin:0"><input type="checkbox" data-bulk-tpl-id="${t.id}" ${isChecked ? 'checked' : ''} /> Pilih massal</label>
-            <div style="display:flex;gap:.3rem;flex-wrap:wrap">
-              <span class="status-pill active" style="font-size:.64rem">${escapeHtml(eventTypeLabel(curEvent))}</span>
-              <span class="status-pill" style="background:#f3efe6;color:#5b4d3c;font-size:.64rem">${escapeHtml(curCat)}${isCustomized ? ' · Custom' : ''}</span>
-            </div>
-          </div>
-          <label class="switch-label"><input type="checkbox" name="isEnabled" ${t.is_enabled ? 'checked' : ''} /> Jual di etalase &amp; portal klien</label>
-          <div class="mobile-grid-2">
-            <label>Jenis Undangan
-              <select name="customEventType">
-                ${EVENT_TYPE_OPTIONS.map((opt) => `<option value="${opt.value}" ${curEvent === opt.value ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
-              </select>
-            </label>
-            <label>Kategori Gaya
-              <select name="customCategory">
-                ${STYLE_CATEGORY_OPTIONS.map((cat) => `<option value="${escapeHtml(cat)}" ${curCat === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
-              </select>
-            </label>
-          </div>
-          <div class="mobile-grid-2">
-            <label>Harga Terima Beres (IDR)<input type="number" name="sellingPrice" min="0" value="${Number(t.selling_price || 0)}" required /></label>
-            <label>Harga Self-Edit (IDR)<input type="number" name="selfEditPrice" min="0" value="${Number(t.self_edit_price ?? t.selling_price ?? 0)}" required /></label>
-          </div>
-          <label>Nama tampil kustom (opsional)<input type="text" name="customName" value="${escapeHtml(t.custom_name || '')}" placeholder="${escapeHtml(t.name)}" /></label>
-          <div class="catalog-card-actions">
-            ${t.has_files ? `<a class="table-action template-preview-link" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Preview</a>` : ''}
-            <button type="submit" class="table-action primary-action">Simpan</button>
-          </div>
-        </form>
-      </article>
-    `;
-  }).join('') || '<p class="muted">Tidak ada template yang cocok dengan filter saat ini.</p>';
+  const grid = $('#seller-catalog-grid');
+  const slice = filtered.slice(0, state.sellerCatalogVisibleCount);
+  grid.innerHTML = slice.map(renderSellerCatalogCardHtml).join('') || '<p class="muted">Tidak ada template yang cocok dengan filter saat ini.</p>';
+  observeDashboardLazyImages(grid);
+  updateSellerCatalogFooter(filtered);
+}
+
+function appendMoreSellerCatalogCards() {
+  const filtered = getFilteredSellerCatalog();
+  const prev = state.sellerCatalogVisibleCount || SELLER_CATALOG_PAGE_SIZE;
+  if (prev >= filtered.length) return;
+  const next = Math.min(filtered.length, prev + SELLER_CATALOG_PAGE_SIZE);
+  const batch = filtered.slice(prev, next);
+  state.sellerCatalogVisibleCount = next;
+  const grid = $('#seller-catalog-grid');
+  grid.insertAdjacentHTML('beforeend', batch.map(renderSellerCatalogCardHtml).join(''));
+  observeDashboardLazyImages(grid);
+  updateSellerCatalogFooter(filtered);
 }
 
 let sellerQrisPreviewState = { cacheKey: '', objectUrl: '' };
@@ -3674,6 +3751,7 @@ function renderClientPortalTemplates() {
       </div>
     </article>
   `).join('') : '<article class="panel workspace-empty"><h3>Katalog belum tersedia</h3><p class="muted">Tidak ada template yang cocok dengan filter saat ini.</p></article>';
+  observeDashboardLazyImages($('#client-template-catalog'));
 }
 
 async function loadClientPortalTemplates() {
@@ -5086,10 +5164,15 @@ $('#seller-catalog-config-form')?.addEventListener('submit', async (event) => {
   } catch (error) { showError(error); }
 });
 
-$('#sc-search')?.addEventListener('input', renderSellerCatalogGrid);
-$('#sc-event-filter')?.addEventListener('change', renderSellerCatalogGrid);
-$('#sc-cat-filter')?.addEventListener('change', renderSellerCatalogGrid);
-$('#sc-status-filter')?.addEventListener('change', renderSellerCatalogGrid);
+let scSearchTimer = null;
+$('#sc-search')?.addEventListener('input', () => {
+  clearTimeout(scSearchTimer);
+  scSearchTimer = setTimeout(() => renderSellerCatalogGrid(true), 180);
+});
+$('#sc-event-filter')?.addEventListener('change', () => renderSellerCatalogGrid(true));
+$('#sc-cat-filter')?.addEventListener('change', () => renderSellerCatalogGrid(true));
+$('#sc-status-filter')?.addEventListener('change', () => renderSellerCatalogGrid(true));
+$('#sc-load-more-btn')?.addEventListener('click', appendMoreSellerCatalogCards);
 
 $('#sc-bulk-select-all')?.addEventListener('change', (event) => {
   const checked = event.target.checked;
@@ -5098,7 +5181,7 @@ $('#sc-bulk-select-all')?.addEventListener('change', (event) => {
     if (checked) state.sellerCatalogSelected.add(Number(item.id));
     else state.sellerCatalogSelected.delete(Number(item.id));
   }
-  renderSellerCatalogGrid();
+  renderSellerCatalogGrid(false);
 });
 
 $('#seller-catalog-grid').addEventListener('change', (event) => {
