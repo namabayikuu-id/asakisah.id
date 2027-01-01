@@ -41,6 +41,9 @@ export async function initializeDatabase() {
 
     ALTER TABLE admins ADD COLUMN IF NOT EXISTS is_active BOOLEAN NOT NULL DEFAULT TRUE;
     ALTER TABLE admins ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAULT 1;
+    ALTER TABLE admins ADD COLUMN IF NOT EXISTS google_sub VARCHAR(255);
+    CREATE UNIQUE INDEX IF NOT EXISTS admins_google_sub_unique
+      ON admins (google_sub) WHERE google_sub IS NOT NULL;
 
     CREATE TABLE IF NOT EXISTS audit_logs (
       id BIGSERIAL PRIMARY KEY,
@@ -51,6 +54,13 @@ export async function initializeDatabase() {
     );
     CREATE INDEX IF NOT EXISTS audit_logs_admin_created_idx ON audit_logs (admin_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS audit_logs_created_idx ON audit_logs (created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS platform_settings (
+      setting_key VARCHAR(80) PRIMARY KEY,
+      setting_value JSONB NOT NULL DEFAULT '{}'::jsonb,
+      updated_by INTEGER REFERENCES admins(id) ON DELETE SET NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
 
     CREATE TABLE IF NOT EXISTS roles (
       id SERIAL PRIMARY KEY,
@@ -162,6 +172,17 @@ export async function initializeDatabase() {
     ALTER TABLE sellers ADD COLUMN IF NOT EXISTS catalog_config JSONB NOT NULL DEFAULT '{}'::jsonb;
     CREATE INDEX IF NOT EXISTS sellers_status_expiry_idx ON sellers (status, expiry_date);
     CREATE INDEX IF NOT EXISTS sellers_partner_type_idx ON sellers (partner_type);
+
+    CREATE TABLE IF NOT EXISTS seller_media_assets (
+      seller_row_id INTEGER NOT NULL REFERENCES sellers(id) ON DELETE CASCADE,
+      asset_kind VARCHAR(30) NOT NULL CHECK (asset_kind IN ('logo', 'qris_manual')),
+      original_name VARCHAR(255) NOT NULL DEFAULT '',
+      mime_type VARCHAR(60) NOT NULL,
+      byte_size INTEGER NOT NULL CHECK (byte_size > 0 AND byte_size <= 262144),
+      file_data BYTEA NOT NULL,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (seller_row_id, asset_kind)
+    );
 
     CREATE TABLE IF NOT EXISTS seller_invoices (
       id SERIAL PRIMARY KEY,

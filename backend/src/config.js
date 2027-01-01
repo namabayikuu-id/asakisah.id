@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { DEFAULT_ADMIN_GOOGLE_EMAILS, parseAllowedAdminGoogleEmails } from './googleAuth.js';
 
 const required = ['JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD'];
 
@@ -27,6 +28,9 @@ export function validateConfig() {
     console.warn('[Security] WARNING: JWT_SECRET uses a placeholder value. Generate a strong secret before production deploy.');
   } else if (secret.length < 32) {
     console.error('[Security] CRITICAL: JWT_SECRET is shorter than 32 characters. Rotate JWT_SECRET to >= 32 random chars in backend/.env.');
+  }
+  if (isProduction && !String(process.env.ADMIN_PORTAL_KEY || '').trim()) {
+    console.warn('[Security] WARNING: ADMIN_PORTAL_KEY is not set. Set a random 32+ char ADMIN_PORTAL_KEY in .env to lock hidden administrator login.');
   }
 }
 
@@ -75,6 +79,13 @@ export const config = {
     const raw = String(process.env.PLATFORM_WHATSAPP || '').replace(/\D/g, '').slice(0, 25);
     return raw.startsWith('0') ? `62${raw.slice(1)}` : raw;
   })(),
+  googleClientId: String(process.env.GOOGLE_CLIENT_ID || '').trim(),
+  googleAdminEmails: parseAllowedAdminGoogleEmails(
+    process.env.ADMIN_GOOGLE_EMAILS || process.env.ADMIN_GOOGLE_EMAIL || '',
+    DEFAULT_ADMIN_GOOGLE_EMAILS
+  ),
+  adminPortalKey: String(process.env.ADMIN_PORTAL_KEY || '').trim(),
+  adminGoogleOnly: process.env.ADMIN_GOOGLE_ONLY === 'true',
   frontendOrigins: (process.env.FRONTEND_ORIGINS || '')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

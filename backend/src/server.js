@@ -11,6 +11,16 @@ import { config, validateConfig } from './config.js';
 import { getAdminAccess, getAffiliateProfile, initializeDatabase, pool, writeAuditLog } from './db.js';
 import { createToken, requireActiveSeller, requireAuth, requirePermission, requireResellerStorefront } from './auth.js';
 import {
+  GoogleAuthError,
+  decryptPortalKey,
+  encryptPortalKey,
+  generateAdminPortalKey,
+  hashPortalKey,
+  isAllowedAdminGoogleEmail,
+  verifyAdminPortalGate,
+  verifyGoogleIdToken
+} from './googleAuth.js';
+import {
   auditAllTemplateAssets,
   exportTemplateBundle,
   getTemplateAssetSummary,
@@ -44,6 +54,13 @@ import {
   buildFullZipExport,
   buildStandaloneHtmlExport
 } from './invitationExport.js';
+import {
+  SellerMediaError,
+  buildCheckoutQrisImagePath,
+  buildSellerLogoPublicUrl,
+  isInternalSellerLogoUrl,
+  parseSellerMediaUpload
+} from './sellerMedia.js';
 
 validateConfig();
 
@@ -384,6 +401,176 @@ app.post('/api/utils/resolve-map-link', requireAuth, async (req, res) => {
 // =============================================================================
 // AUTHENTICATION
 // =============================================================================
+const ADMIN_PORTAL_SETTING_KEY = 'admin_portal_security';
+let adminPortalSettingsCache = { data: null, expiresAt: 0 };
+
+async function getAdminPortalSecuritySettings({ force = false } = {}) {
+  const now = Date.now();
+  if (!force && adminPortalSettingsCache.data && now < adminPortalSettingsCache.expiresAt) {
+    return adminPortalSettingsCache.data;
+  }
+  try {
+    const { rows } = await pool.query(
+      'SELECT setting_value, updated_at FROM platform_settings WHERE setting_key = $1',
+      [ADMIN_PORTAL_SETTING_KEY]
+    );
+    const val = rows[0]?.setting_value && typeof rows[0].setting_value === 'object'
+      ? rows[0].setting_value
+      : {};
+    const parsed = {
+      keyHash: String(val.key_hash || '').trim().toLowerCase(),
+      encryptedKey: val.encrypted_key && typeof val.encrypted_key === 'object' ? val.encrypted_key : null,
+      googleOnly: Boolean(val.google_only),
+      updatedAt: rows[0]?.updated_at || null
+    };
+    adminPortalSettingsCache = { data: parsed, expiresAt: now + 30_000 };
+    return parsed;
+  } catch {
+    return { keyHash: '', encryptedKey: null, googleOnly: false, updatedAt: null };
+  }
+}
+
+async function saveAdminPortalSecuritySettings(nextValue, adminId) {
+  const { rows } = await pool.query(
+    `INSERT INTO platform_settings (setting_key, setting_value, updated_by, updated_at)
+     VALUES ($1, $2::jsonb, $3, NOW())
+     ON CONFLICT (setting_key) DO UPDATE
+       SET setting_value = EXCLUDED.setting_value,
+           updated_by = EXCLUDED.updated_by,
+           updated_at = NOW()
+     RETURNING setting_value, updated_at`,
+    [ADMIN_PORTAL_SETTING_KEY, JSON.stringify(nextValue), adminId]
+  );
+  const val = rows[0]?.setting_value || {};
+  const parsed = {
+    keyHash: String(val.key_hash || '').trim().toLowerCase(),
+    encryptedKey: val.encrypted_key && typeof val.encrypted_key === 'object' ? val.encrypted_key : null,
+    googleOnly: Boolean(val.google_only),
+    updatedAt: rows[0]?.updated_at || null
+  };
+  adminPortalSettingsCache = { data: parsed, expiresAt: Date.now() + 30_000 };
+  return parsed;
+}
+
+function buildAdminPortalSecurityResponse(dbSettings) {
+  const envKeySet = Boolean(config.adminPortalKey);
+  const dbKeySet = Boolean(dbSettings.keyHash);
+  const keySource = envKeySet ? 'env' : (dbKeySet ? 'database' : 'none');
+  const decryptedKey = (!envKeySet && dbKeySet && dbSettings.encryptedKey)
+    ? decryptPortalKey(dbSettings.encryptedKey, config.jwtSecret)
+    : '';
+  return {
+    has_custom_key: envKeySet || dbKeySet,
+    key_source: keySource,
+    portal_key: keySource === 'database' ? (decryptedKey || null) : null,
+    google_only: config.adminGoogleOnly || Boolean(dbSettings.googleOnly),
+    google_only_env_forced: Boolean(config.adminGoogleOnly),
+    google_login_configured: Boolean(config.googleClientId && config.googleAdminEmails.length > 0),
+    allowed_google_emails: config.googleAdminEmails,
+    updated_at: dbSettings.updatedAt
+  };
+}
+
+function requireMasterAdminRole(req, res, next) {
+  if (!req.admin?.role_keys?.includes('master_admin')) {
+    return res.status(403).json({ message: 'Hanya Master Administrator yang dapat mengakses pengaturan ini.' });
+  }
+  return next();
+}
+
+async function isAdminPortalAuthorized(req) {
+  const dbSettings = await getAdminPortalSecuritySettings();
+  return verifyAdminPortalGate({
+    configuredKey: config.adminPortalKey,
+    configuredKeyHash: dbSettings.keyHash,
+    providedKey: req.get('x-admin-portal-key') || '',
+    providedIntent: req.get('x-admin-portal-intent') || ''
+  });
+}
+
+app.get('/api/master/security/admin-portal', requireAuth, requireMasterAdminRole, async (_req, res, next) => {
+  try {
+    const dbSettings = await getAdminPortalSecuritySettings({ force: true });
+    return res.json(buildAdminPortalSecurityResponse(dbSettings));
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/master/security/admin-portal/rotate-key', requireAuth, requireMasterAdminRole, async (req, res, next) => {
+  try {
+    if (config.adminPortalKey) {
+      return res.status(409).json({
+        message: 'Kunci portal saat ini dikunci melalui variabel environment server (ADMIN_PORTAL_KEY).'
+      });
+    }
+    const prev = await getAdminPortalSecuritySettings({ force: true });
+    const nextKey = generateAdminPortalKey();
+    const saved = await saveAdminPortalSecuritySettings({
+      key_hash: hashPortalKey(nextKey),
+      encrypted_key: encryptPortalKey(nextKey, config.jwtSecret),
+      google_only: prev.googleOnly
+    }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'admin_portal_key_rotated');
+    return res.json({
+      ...buildAdminPortalSecurityResponse(saved),
+      portal_key: nextKey,
+      message: 'Kunci rahasia portal Administrator berhasil dibuat. Simpan/bookmark link rahasia Anda sekarang.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.delete('/api/master/security/admin-portal/key', requireAuth, requireMasterAdminRole, async (req, res, next) => {
+  try {
+    if (config.adminPortalKey) {
+      return res.status(409).json({
+        message: 'Kunci portal saat ini dikunci melalui variabel environment server (ADMIN_PORTAL_KEY).'
+      });
+    }
+    const prev = await getAdminPortalSecuritySettings({ force: true });
+    const saved = await saveAdminPortalSecuritySettings({
+      key_hash: '',
+      encrypted_key: null,
+      google_only: prev.googleOnly
+    }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'admin_portal_key_cleared');
+    return res.json({
+      ...buildAdminPortalSecurityResponse(saved),
+      message: 'Kunci kustom dihapus. Akses login admin kembali memakai gerbang tersembunyi #portal.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.patch('/api/master/security/admin-portal', requireAuth, requireMasterAdminRole, async (req, res, next) => {
+  try {
+    const googleOnly = Boolean(req.body?.googleOnly);
+    if (googleOnly && (!config.googleClientId || !config.googleAdminEmails.length)) {
+      return res.status(400).json({
+        message: 'Login Google Administrator belum aktif di server sehingga login password tidak dapat dinonaktifkan.'
+      });
+    }
+    const prev = await getAdminPortalSecuritySettings({ force: true });
+    const saved = await saveAdminPortalSecuritySettings({
+      key_hash: prev.keyHash,
+      encrypted_key: prev.encryptedKey,
+      google_only: googleOnly
+    }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'admin_portal_settings_updated', { googleOnly });
+    return res.json({
+      ...buildAdminPortalSecurityResponse(saved),
+      message: googleOnly
+        ? 'Mode Google-Only aktif: login password untuk Master Administrator dinonaktifkan.'
+        : 'Mode Google-Only dinonaktifkan: Master Administrator dapat masuk via Google atau password di portal tersembunyi.'
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -400,9 +587,189 @@ app.post('/api/auth/login', authRateLimit, async (req, res, next) => {
     }
     if (!admin.is_active) return res.status(403).json({ message: 'This account has been disabled.' });
 
+    const access = await getAdminAccess(admin.id);
+    if (access?.role_keys?.includes('master_admin')) {
+      const dbSettings = await getAdminPortalSecuritySettings();
+      const enforceGoogleOnly = config.adminGoogleOnly || Boolean(dbSettings.googleOnly);
+      if (enforceGoogleOnly) {
+        await writeAuditLog(admin.id, 'login_admin_denied', { reason: 'google_only_enforced' }).catch(() => {});
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+      if (!(await isAdminPortalAuthorized(req))) {
+        await writeAuditLog(admin.id, 'login_admin_denied', { reason: 'public_login_blocked' }).catch(() => {});
+        return res.status(401).json({ message: 'Invalid email or password.' });
+      }
+    }
+
     await pool.query('UPDATE admins SET last_login_at = NOW() WHERE id = $1', [admin.id]);
     await writeAuditLog(admin.id, 'login');
-    const access = await getAdminAccess(admin.id);
+    const token = createToken(access);
+    return res.json({
+      token,
+      admin: {
+        id: access.id,
+        email: access.email,
+        name: access.display_name,
+        roles: access.roles,
+        role_keys: access.role_keys,
+        permissions: access.permissions
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.get('/api/auth/google/config', authRateLimit, async (req, res, next) => {
+  try {
+    if (!(await isAdminPortalAuthorized(req))) {
+      return res.status(404).json({ message: 'Not found.' });
+    }
+    const dbSettings = await getAdminPortalSecuritySettings();
+    const enabled = Boolean(config.googleClientId && config.googleAdminEmails.length > 0);
+    return res.json({
+      enabled,
+      clientId: enabled ? config.googleClientId : null,
+      portalUnlocked: true,
+      keyRequired: Boolean(config.adminPortalKey || dbSettings.keyHash)
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+app.post('/api/auth/google', authRateLimit, async (req, res, next) => {
+  try {
+    if (!(await isAdminPortalAuthorized(req))) {
+      await writeAuditLog(null, 'login_google_denied', { reason: 'missing_portal_key' }).catch(() => {});
+      return res.status(404).json({ message: 'Not found.' });
+    }
+    if (!config.googleClientId) {
+      return res.status(503).json({ message: 'Login Google Administrator belum dikonfigurasi di server.' });
+    }
+
+    const credential = String(req.body?.credential || '').trim();
+    if (!credential) {
+      return res.status(400).json({ message: 'Token kredensial Google wajib disertakan.' });
+    }
+
+    let googleUser;
+    try {
+      googleUser = await verifyGoogleIdToken(credential, { clientId: config.googleClientId });
+    } catch (error) {
+      if (error instanceof GoogleAuthError) {
+        return res.status(error.status).json({ message: error.message });
+      }
+      throw error;
+    }
+
+    if (!isAllowedAdminGoogleEmail(googleUser.email, config.googleAdminEmails)) {
+      await writeAuditLog(null, 'login_google_denied', {
+        reason: 'email_not_allowed',
+        email: googleUser.email
+      }).catch(() => {});
+      return res.status(403).json({
+        message: 'Akses ditolak. Login Google hanya diizinkan untuk Administrator resmi.'
+      });
+    }
+
+    const client = await pool.connect();
+    let adminId;
+    try {
+      await client.query('BEGIN');
+      const existingRes = await client.query(
+        'SELECT id, email, display_name, is_active, google_sub FROM admins WHERE LOWER(email) = $1 FOR UPDATE',
+        [googleUser.email]
+      );
+
+      if (existingRes.rowCount > 0) {
+        const existing = existingRes.rows[0];
+        if (!existing.is_active) {
+          await client.query('ROLLBACK');
+          await writeAuditLog(existing.id, 'login_google_denied', {
+            reason: 'account_disabled',
+            email: googleUser.email
+          }).catch(() => {});
+          return res.status(403).json({ message: 'Akun administrator ini sedang dinonaktifkan.' });
+        }
+
+        if (existing.google_sub && existing.google_sub !== googleUser.sub) {
+          await client.query('ROLLBACK');
+          await writeAuditLog(existing.id, 'login_google_denied', {
+            reason: 'google_sub_mismatch',
+            email: googleUser.email
+          }).catch(() => {});
+          return res.status(403).json({
+            message: 'Identitas akun Google tidak cocok dengan akun administrator terdaftar.'
+          });
+        }
+
+        const rolesRes = await client.query(
+          `SELECT r.role_key
+           FROM admin_roles ar
+           JOIN roles r ON r.id = ar.role_id
+           WHERE ar.admin_id = $1`,
+          [existing.id]
+        );
+        const roleKeys = rolesRes.rows.map((row) => row.role_key);
+        if (!roleKeys.includes('master_admin')) {
+          await client.query('ROLLBACK');
+          await writeAuditLog(existing.id, 'login_google_denied', {
+            reason: 'not_master_admin',
+            email: googleUser.email
+          }).catch(() => {});
+          return res.status(403).json({
+            message: 'Akses ditolak. Login Google hanya berlaku untuk akun Master Administrator.'
+          });
+        }
+
+        await client.query(
+          `UPDATE admins
+           SET last_login_at = NOW(),
+               google_sub = COALESCE(google_sub, $2)
+           WHERE id = $1`,
+          [existing.id, googleUser.sub]
+        );
+        adminId = existing.id;
+      } else {
+        const masterRoleRes = await client.query(
+          "SELECT id FROM roles WHERE role_key = 'master_admin' LIMIT 1"
+        );
+        if (!masterRoleRes.rows[0]) {
+          throw new Error('Role master_admin tidak ditemukan di database.');
+        }
+
+        const randomPasswordHash = await bcrypt.hash(crypto.randomBytes(36).toString('base64url'), 12);
+        const displayName = googleUser.name || 'Master Administrator';
+        const insertRes = await client.query(
+          `INSERT INTO admins (email, password_hash, display_name, is_active, google_sub, last_login_at)
+           VALUES ($1, $2, $3, TRUE, $4, NOW())
+           RETURNING id`,
+          [googleUser.email, randomPasswordHash, displayName, googleUser.sub]
+        );
+        adminId = insertRes.rows[0].id;
+        await client.query(
+          'INSERT INTO admin_roles (admin_id, role_id) VALUES ($1, $2) ON CONFLICT DO NOTHING',
+          [adminId, masterRoleRes.rows[0].id]
+        );
+      }
+
+      await client.query('COMMIT');
+    } catch (error) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw error;
+    } finally {
+      client.release();
+    }
+
+    await writeAuditLog(adminId, 'login_google', { email: googleUser.email });
+    const access = await getAdminAccess(adminId);
+    if (!access || !access.is_active || !access.role_keys?.includes('master_admin')) {
+      return res.status(403).json({
+        message: 'Akses ditolak. Akun tidak memiliki hak Master Administrator.'
+      });
+    }
+
     const token = createToken(access);
     return res.json({
       token,
@@ -589,6 +956,9 @@ async function handleRegisterAffiliate(req, res, next) {
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       return res.status(400).json({ message: 'Isi nama lengkap, email valid, dan password minimal 8 karakter.' });
     }
+    if (isAllowedAdminGoogleEmail(email, config.googleAdminEmails)) {
+      return res.status(409).json({ message: 'Email ini sudah terdaftar atau tidak dapat digunakan untuk pendaftaran publik.' });
+    }
     if (preferredCode && (preferredCode.length < 4 || preferredCode.length > 20)) {
       return res.status(400).json({ message: 'Kode referal kustom harus 4–20 karakter huruf/angka.' });
     }
@@ -656,6 +1026,9 @@ app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
 
     if (!sellerName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       return res.status(400).json({ message: 'Isi nama usaha/brand, email valid, dan password minimal 8 karakter.' });
+    }
+    if (isAllowedAdminGoogleEmail(email, config.googleAdminEmails)) {
+      return res.status(409).json({ message: 'Email ini sudah terdaftar atau tidak dapat digunakan untuk pendaftaran publik.' });
     }
 
     let sellerDomain = '';
@@ -1401,7 +1774,7 @@ async function buildStorefrontPayload(seller) {
   const isMidtrans = config.paymentGateway === 'midtrans' && Boolean(config.midtransServerKey);
   const partnerQrisReady = partnerPay.qris_mode === 'partner_gateway'
     ? isConfiguredEndpoint(partnerPay.createEndpoint)
-    : partnerPay.qris_mode === 'partner_qris_static' && Boolean(partnerPay.staticPayload || partnerPay.qrisImageUrl);
+    : partnerPay.qris_mode === 'partner_qris_static' && Boolean(partnerPay.staticPayload || partnerPay.hasUploadedQrisImage || partnerPay.qrisImageUrl);
 
   return {
     seller: {
@@ -1459,6 +1832,30 @@ async function buildStorefrontPayload(seller) {
     }
   };
 }
+
+app.get('/api/public/sellers/:sellerId/logo', async (req, res, next) => {
+  try {
+    const rawId = String(req.params.sellerId || '').trim().slice(0, 120);
+    if (!rawId) return res.status(404).end();
+    const { rows } = await pool.query(`
+      SELECT a.mime_type, a.file_data, a.updated_at
+      FROM seller_media_assets a
+      JOIN sellers s ON s.id = a.seller_row_id
+      WHERE a.asset_kind = 'logo'
+        AND (UPPER(s.seller_id) = UPPER($1) OR LOWER(s.seller_domain) = LOWER($1))
+      LIMIT 1
+    `, [rawId]);
+    const asset = rows[0];
+    if (!asset) return res.status(404).end();
+    res.setHeader('Content-Type', asset.mime_type);
+    res.setHeader('Cache-Control', req.query.v ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+    return res.send(asset.file_data);
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.get('/api/public/storefront/resolve', async (req, res, next) => {
   try {
@@ -1528,6 +1925,9 @@ app.post('/api/public/storefront/:identifier/auth/register', authRateLimit, asyn
     const password = String(req.body?.password || '');
     if (!fullName || !/^\S+@\S+\.\S+$/.test(email) || password.length < 8) {
       return res.status(400).json({ message: 'Isi nama lengkap, email valid, dan password minimal 8 karakter.' });
+    }
+    if (isAllowedAdminGoogleEmail(email, config.googleAdminEmails)) {
+      return res.status(409).json({ message: 'Email ini sudah terdaftar atau tidak dapat digunakan untuk pendaftaran publik.' });
     }
 
     await connection.query('BEGIN');
@@ -1703,19 +2103,26 @@ function detectAudioMagicMime(buffer) {
 
 function buildPrivateClientPaymentInstructions(tx, sellerRow) {
   const partnerCfg = resolvePartnerQrisConfig(sellerRow);
+  const uploadedQrisFallback = partnerCfg.qris_mode === 'partner_qris_static'
+    && partnerCfg.hasUploadedQrisImage
+    && tx?.order_ref
+    ? buildCheckoutQrisImagePath(tx.order_ref)
+    : null;
+  const effectiveQrisImageUrl = tx.qris_image_url || uploadedQrisFallback || null;
   return {
     qris_mode: partnerCfg.qris_mode,
     qris_payload: tx.qris_payload || null,
-    qris_image_url: tx.qris_image_url || null,
+    qris_image_url: effectiveQrisImageUrl,
     gateway_checkout_url: tx.gateway_redirect_url || null,
-    partner_pending_setup: partnerCfg.qris_mode === 'pending_setup' && !tx.qris_payload && !tx.qris_image_url,
+    partner_pending_setup: partnerCfg.qris_mode === 'pending_setup' && !tx.qris_payload && !effectiveQrisImageUrl,
     bank_name: partnerCfg.bankName || null,
     bank_account_no: partnerCfg.bankAccountNo || null,
     bank_account_name: partnerCfg.bankAccountName || sellerRow?.seller_name || null,
     payment_note: partnerCfg.paymentNote || 'Selesaikan pembayaran QRIS sesuai nominal sebelum batas waktu berakhir.',
     seller_name: sellerRow?.seller_name || 'Mitra Asakisah.id',
     seller_domain: sellerRow?.seller_domain || '',
-    seller_whatsapp: sellerRow?.whatsapp_number || ''
+    seller_whatsapp: sellerRow?.whatsapp_number || '',
+    seller_logo_url: sellerRow?.logo_url || ''
   };
 }
 
@@ -1811,7 +2218,7 @@ app.get('/api/public/checkout/:orderRef', requireAuth, async (req, res, next) =>
     const { rows } = await pool.query(`
       SELECT pt.*, t.name AS template_name, t.slug AS template_slug,
         w.public_slug, COALESCE(w.allow_client_edit, FALSE) AS allow_client_edit,
-        s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.whatsapp_number,
+        s.seller_id AS seller_code, s.seller_name, s.seller_domain, s.whatsapp_number, s.logo_url,
         COALESCE(s.payment_config, '{}'::jsonb) AS seller_payment_config
       FROM payment_transactions pt
       JOIN invitation_templates t ON t.id = pt.template_id
@@ -1827,6 +2234,7 @@ app.get('/api/public/checkout/:orderRef', requireAuth, async (req, res, next) =>
       seller_name: row.seller_name,
       seller_domain: row.seller_domain,
       whatsapp_number: row.whatsapp_number,
+      logo_url: row.logo_url,
       payment_config: row.seller_payment_config
     };
 
@@ -1862,6 +2270,31 @@ app.get('/api/public/checkout/:orderRef', requireAuth, async (req, res, next) =>
         payment_instructions: buildPrivateClientPaymentInstructions(row, sellerForGateway)
       }
     });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/public/checkout/:orderRef/qris-image', requireAuth, async (req, res, next) => {
+  try {
+    const orderRef = String(req.params.orderRef || '').trim().toUpperCase();
+    const { rows } = await pool.query(`
+      SELECT pt.client_admin_id, pt.seller_id, a.mime_type, a.file_data
+      FROM payment_transactions pt
+      JOIN sellers s ON s.admin_id = pt.seller_id
+      JOIN seller_media_assets a ON a.seller_row_id = s.id AND a.asset_kind = 'qris_manual'
+      WHERE pt.order_ref = $1
+      LIMIT 1
+    `, [orderRef]);
+    const row = rows[0];
+    if (!row) return res.status(404).json({ message: 'Gambar QRIS manual tidak ditemukan.' });
+    const allowed = row.client_admin_id === req.admin.id
+      || row.seller_id === req.admin.id
+      || req.admin.permissions?.includes('sellers.view');
+    if (!allowed) return res.status(403).json({ message: 'Anda tidak memiliki akses ke QRIS transaksi ini.' });
+    res.setHeader('Content-Type', row.mime_type);
+    res.setHeader('Cache-Control', 'private, max-age=300');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+    return res.send(row.file_data);
   } catch (error) { next(error); }
 });
 
@@ -4677,7 +5110,9 @@ app.get('/api/seller/catalog', requireAuth, requireActiveSeller, requirePermissi
       pool.query(`
         SELECT seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
           brand_color, accent_color, hero_title, about_text, instagram_handle, office_address,
-          logo_url, self_edit_price_delta::float AS self_edit_price_delta,
+          logo_url,
+          COALESCE((SELECT byte_size FROM seller_media_assets sma WHERE sma.seller_row_id = sellers.id AND sma.asset_kind = 'logo'), 0)::int AS logo_byte_size,
+          self_edit_price_delta::float AS self_edit_price_delta,
           COALESCE(partner_type, 'reseller') AS partner_type,
           COALESCE(payment_config, '{}'::jsonb) AS payment_config,
           COALESCE(catalog_config, '{}'::jsonb) AS catalog_config
@@ -4892,10 +5327,11 @@ app.post('/api/seller/catalog/bulk-categorize', requireAuth, requireActiveSeller
 
 app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
   try {
-    const existingRes = await pool.query('SELECT payment_config FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const existingRes = await pool.query('SELECT id, seller_id, logo_url, payment_config FROM sellers WHERE admin_id = $1', [req.admin.id]);
     if (!existingRes.rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
-    const prevPay = existingRes.rows[0].payment_config && typeof existingRes.rows[0].payment_config === 'object'
-      ? existingRes.rows[0].payment_config
+    const existingSeller = existingRes.rows[0];
+    const prevPay = existingSeller.payment_config && typeof existingSeller.payment_config === 'object'
+      ? existingSeller.payment_config
       : {};
 
     const whatsappNumber = String(req.body?.whatsappNumber || '').replace(/\D/g, '').slice(0, 25);
@@ -4907,10 +5343,19 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
     const aboutText = String(req.body?.aboutText || '').trim().slice(0, 1200);
     const instagramHandle = String(req.body?.instagramHandle || '').trim().replace(/^@+/, '').slice(0, 80);
     const officeAddress = String(req.body?.officeAddress || '').trim().slice(0, 240);
-    const rawLogoUrl = String(req.body?.logoUrl || '').trim().slice(0, 600);
-    if (rawLogoUrl && !isValidExternalHttpsUrl(rawLogoUrl)) {
-      return res.status(400).json({ message: 'URL logo studio harus menggunakan protokol HTTPS publik yang valid.' });
+
+    let nextLogoUrl = existingSeller.logo_url || null;
+    if (req.body?.logoUrl !== undefined) {
+      const rawLogoUrl = String(req.body.logoUrl || '').trim().slice(0, 600);
+      if (!rawLogoUrl) {
+        nextLogoUrl = null;
+      } else if (isInternalSellerLogoUrl(rawLogoUrl, existingSeller.seller_id) || isValidExternalHttpsUrl(rawLogoUrl)) {
+        nextLogoUrl = rawLogoUrl;
+      } else {
+        return res.status(400).json({ message: 'Logo studio tidak valid. Unggah file logo langsung dari perangkat Anda.' });
+      }
     }
+
     const parsedDelta = Number(req.body?.selfEditPriceDelta ?? 50000);
     const selfEditPriceDelta = Number.isFinite(parsedDelta) ? Math.max(-500000, Math.min(5000000, parsedDelta)) : 50000;
 
@@ -4921,7 +5366,9 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
     const qrisProvider = String(rawPay.qris_provider ?? prevPay.qris_provider ?? 'custom_qris').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || 'custom_qris';
     const qrisCreateEndpoint = String(rawPay.qris_create_endpoint ?? prevPay.qris_create_endpoint ?? '').trim().slice(0, 500);
     const qrisStatusEndpoint = String(rawPay.qris_status_endpoint ?? prevPay.qris_status_endpoint ?? '').trim().slice(0, 500);
-    const qrisImageUrl = String(rawPay.qris_image_url ?? prevPay.qris_image_url ?? '').trim().slice(0, 600);
+    const qrisImageUrl = rawPay.qris_image_url !== undefined
+      ? String(rawPay.qris_image_url || '').trim().slice(0, 600)
+      : String(prevPay.qris_image_url || '').trim().slice(0, 600);
     if (qrisCreateEndpoint && !isValidExternalHttpsUrl(qrisCreateEndpoint)) {
       return res.status(400).json({ message: 'Endpoint QRIS Create harus berupa URL HTTPS publik yang valid.' });
     }
@@ -4952,6 +5399,10 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
       qris_api_key: nextApiKey ? nextApiKey.slice(0, 400) : (prevPay.qris_api_key || ''),
       qris_webhook_secret: nextWebhookSecret ? nextWebhookSecret.slice(0, 400) : (prevPay.qris_webhook_secret || ''),
       qris_static_payload: nextStaticPayload ? nextStaticPayload.slice(0, 1200) : (prevPay.qris_static_payload || ''),
+      qris_image_uploaded: Boolean(prevPay.qris_image_uploaded),
+      qris_image_updated_at: prevPay.qris_image_updated_at || '',
+      qris_image_byte_size: Number(prevPay.qris_image_byte_size || 0),
+      qris_image_mime: prevPay.qris_image_mime || '',
       qris_image_url: qrisImageUrl,
       bank_name: String(rawPay.bank_name ?? prevPay.bank_name ?? '').trim().slice(0, 80),
       bank_account_no: String(rawPay.bank_account_no ?? prevPay.bank_account_no ?? '').trim().slice(0, 60),
@@ -4967,11 +5418,13 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
       WHERE admin_id = $12
       RETURNING seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
         brand_color, accent_color, hero_title, about_text, instagram_handle, office_address,
-        logo_url, self_edit_price_delta::float AS self_edit_price_delta, payment_config
+        logo_url,
+        COALESCE((SELECT byte_size FROM seller_media_assets sma WHERE sma.seller_row_id = sellers.id AND sma.asset_kind = 'logo'), 0)::int AS logo_byte_size,
+        self_edit_price_delta::float AS self_edit_price_delta, payment_config
     `, [
       normalizedWa || null, brandTagline || null, brandColor, accentColor,
       heroTitle || null, aboutText || null, instagramHandle || null, officeAddress || null,
-      rawLogoUrl || null, selfEditPriceDelta, JSON.stringify(paymentConfig), req.admin.id
+      nextLogoUrl, selfEditPriceDelta, JSON.stringify(paymentConfig), req.admin.id
     ]);
     if (!rows[0]) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
     await writeAuditLog(req.admin.id, 'seller_storefront_updated', { qrisMode });
@@ -4981,6 +5434,213 @@ app.patch('/api/seller/storefront-profile', requireAuth, requireActiveSeller, re
         payment_config: sanitizePartnerPaymentConfigForDashboard(rows[0].payment_config)
       }
     });
+  } catch (error) { next(error); }
+});
+
+async function fetchSellerStorefrontSummary(adminId) {
+  const { rows } = await pool.query(`
+    SELECT seller_id, seller_name, seller_domain, whatsapp_number, brand_tagline,
+      brand_color, accent_color, hero_title, about_text, instagram_handle, office_address,
+      logo_url,
+      COALESCE((SELECT byte_size FROM seller_media_assets sma WHERE sma.seller_row_id = sellers.id AND sma.asset_kind = 'logo'), 0)::int AS logo_byte_size,
+      self_edit_price_delta::float AS self_edit_price_delta,
+      COALESCE(partner_type, 'reseller') AS partner_type,
+      COALESCE(payment_config, '{}'::jsonb) AS payment_config,
+      COALESCE(catalog_config, '{}'::jsonb) AS catalog_config
+    FROM sellers WHERE admin_id = $1
+  `, [adminId]);
+  if (!rows[0]) return null;
+  return {
+    ...rows[0],
+    catalog_config: normalizeSellerCatalogConfig(rows[0].catalog_config),
+    payment_config: sanitizePartnerPaymentConfigForDashboard(rows[0].payment_config)
+  };
+}
+
+app.post('/api/seller/assets/logo', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    let media;
+    try {
+      media = parseSellerMediaUpload('logo', req.body || {});
+    } catch (err) {
+      if (err instanceof SellerMediaError) return res.status(err.status).json({ message: err.message });
+      throw err;
+    }
+
+    const sellerRes = await pool.query('SELECT id, seller_id FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+
+    const logoUrl = buildSellerLogoPublicUrl(seller.seller_id, Date.now());
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query(`
+        INSERT INTO seller_media_assets (seller_row_id, asset_kind, original_name, mime_type, byte_size, file_data, updated_at)
+        VALUES ($1, 'logo', $2, $3, $4, $5, NOW())
+        ON CONFLICT (seller_row_id, asset_kind) DO UPDATE
+          SET original_name = EXCLUDED.original_name,
+              mime_type = EXCLUDED.mime_type,
+              byte_size = EXCLUDED.byte_size,
+              file_data = EXCLUDED.file_data,
+              updated_at = NOW()
+      `, [seller.id, media.originalName, media.mimeType, media.byteSize, media.fileData]);
+      await client.query('UPDATE sellers SET logo_url = $1, updated_at = NOW() WHERE id = $2', [logoUrl, seller.id]);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+
+    await writeAuditLog(req.admin.id, 'seller_logo_uploaded', { byteSize: media.byteSize, mimeType: media.mimeType });
+    const storefront = await fetchSellerStorefrontSummary(req.admin.id);
+    return res.status(201).json({
+      logo_url: logoUrl,
+      byte_size: media.byteSize,
+      mime_type: media.mimeType,
+      storefront
+    });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/seller/assets/logo', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const sellerRes = await pool.query('SELECT id FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query("DELETE FROM seller_media_assets WHERE seller_row_id = $1 AND asset_kind = 'logo'", [seller.id]);
+      await client.query('UPDATE sellers SET logo_url = NULL, updated_at = NOW() WHERE id = $1', [seller.id]);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+
+    await writeAuditLog(req.admin.id, 'seller_logo_deleted');
+    const storefront = await fetchSellerStorefrontSummary(req.admin.id);
+    return res.json({ logo_url: '', storefront });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/seller/assets/qris', requireAuth, requireActiveSeller, requirePermission('clients.view'), async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT a.mime_type, a.file_data
+      FROM seller_media_assets a
+      JOIN sellers s ON s.id = a.seller_row_id
+      WHERE s.admin_id = $1 AND a.asset_kind = 'qris_manual'
+      LIMIT 1
+    `, [req.admin.id]);
+    const asset = rows[0];
+    if (!asset) return res.status(404).json({ message: 'Belum ada gambar QRIS manual yang diunggah.' });
+    res.setHeader('Content-Type', asset.mime_type);
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; sandbox");
+    return res.send(asset.file_data);
+  } catch (error) { next(error); }
+});
+
+app.post('/api/seller/assets/qris', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    let media;
+    try {
+      media = parseSellerMediaUpload('qris_manual', req.body || {});
+    } catch (err) {
+      if (err instanceof SellerMediaError) return res.status(err.status).json({ message: err.message });
+      throw err;
+    }
+
+    const sellerRes = await pool.query('SELECT id, payment_config FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+
+    const prevPay = seller.payment_config && typeof seller.payment_config === 'object' ? seller.payment_config : {};
+    const updatedAtIso = new Date().toISOString();
+    const nextPay = {
+      ...prevPay,
+      qris_mode: prevPay.qris_mode === 'partner_gateway' ? 'partner_gateway' : 'partner_qris_static',
+      qris_image_uploaded: true,
+      qris_image_updated_at: updatedAtIso,
+      qris_image_byte_size: media.byteSize,
+      qris_image_mime: media.mimeType,
+      qris_image_url: ''
+    };
+
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query(`
+        INSERT INTO seller_media_assets (seller_row_id, asset_kind, original_name, mime_type, byte_size, file_data, updated_at)
+        VALUES ($1, 'qris_manual', $2, $3, $4, $5, NOW())
+        ON CONFLICT (seller_row_id, asset_kind) DO UPDATE
+          SET original_name = EXCLUDED.original_name,
+              mime_type = EXCLUDED.mime_type,
+              byte_size = EXCLUDED.byte_size,
+              file_data = EXCLUDED.file_data,
+              updated_at = NOW()
+      `, [seller.id, media.originalName, media.mimeType, media.byteSize, media.fileData]);
+      await client.query('UPDATE sellers SET payment_config = $1::jsonb, updated_at = NOW() WHERE id = $2', [JSON.stringify(nextPay), seller.id]);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+
+    await writeAuditLog(req.admin.id, 'seller_qris_manual_uploaded', { byteSize: media.byteSize, mimeType: media.mimeType });
+    const storefront = await fetchSellerStorefrontSummary(req.admin.id);
+    return res.status(201).json({
+      has_qris_image: true,
+      byte_size: media.byteSize,
+      mime_type: media.mimeType,
+      updated_at: updatedAtIso,
+      storefront
+    });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/seller/assets/qris', requireAuth, requireActiveSeller, requireResellerStorefront, requirePermission('clients.manage'), async (req, res, next) => {
+  try {
+    const sellerRes = await pool.query('SELECT id, payment_config FROM sellers WHERE admin_id = $1', [req.admin.id]);
+    const seller = sellerRes.rows[0];
+    if (!seller) return res.status(404).json({ message: 'Profil seller tidak ditemukan.' });
+
+    const prevPay = seller.payment_config && typeof seller.payment_config === 'object' ? seller.payment_config : {};
+    const nextPay = {
+      ...prevPay,
+      qris_image_uploaded: false,
+      qris_image_updated_at: '',
+      qris_image_byte_size: 0,
+      qris_image_mime: '',
+      qris_image_url: ''
+    };
+
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      await client.query("DELETE FROM seller_media_assets WHERE seller_row_id = $1 AND asset_kind = 'qris_manual'", [seller.id]);
+      await client.query('UPDATE sellers SET payment_config = $1::jsonb, updated_at = NOW() WHERE id = $2', [JSON.stringify(nextPay), seller.id]);
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
+
+    await writeAuditLog(req.admin.id, 'seller_qris_manual_deleted');
+    const storefront = await fetchSellerStorefrontSummary(req.admin.id);
+    return res.json({ has_qris_image: false, storefront });
   } catch (error) { next(error); }
 });
 

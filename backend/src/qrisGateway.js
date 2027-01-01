@@ -385,7 +385,19 @@ async function executeQrisCreateCharge(endpointConfig, chargeInput) {
     }
   }
 
-  // 3. Static QRIS image URL (private, only shown on payment.html for this order)
+  // 3. Static / manual QRIS image (uploaded asset preferred, legacy HTTPS URL fallback; private only on payment.html)
+  if (endpointConfig.hasUploadedQrisImage && endpointConfig.uploadedQrisPath) {
+    return {
+      mode: 'static_image_qris',
+      provider: 'qris_image_upload',
+      gatewayReference: chargeInput.orderRef,
+      qrisPayload: null,
+      qrisImageUrl: endpointConfig.uploadedQrisPath,
+      checkoutUrl: null,
+      expiresAt: fallbackExpiresAt,
+      rawResponse: { mode: 'static_image_qris', source: 'uploaded' }
+    };
+  }
   if (endpointConfig.qrisImageUrl && isValidExternalHttpsUrl(endpointConfig.qrisImageUrl)) {
     return {
       mode: 'static_image_qris',
@@ -464,11 +476,12 @@ export function resolvePartnerQrisConfig(sellerRow) {
   const cfg = sellerRow?.payment_config && typeof sellerRow.payment_config === 'object'
     ? sellerRow.payment_config
     : {};
+  const hasUploadedQrisImage = Boolean(cfg.qris_image_uploaded);
   const qrisMode = ['partner_gateway', 'partner_qris_static', 'pending_setup'].includes(cfg.qris_mode)
     ? cfg.qris_mode
     : (isConfiguredEndpoint(cfg.qris_create_endpoint)
       ? 'partner_gateway'
-      : ((cfg.qris_static_payload || cfg.qris_image_url) ? 'partner_qris_static' : 'pending_setup'));
+      : ((cfg.qris_static_payload || hasUploadedQrisImage || cfg.qris_image_url) ? 'partner_qris_static' : 'pending_setup'));
 
   return {
     qris_mode: qrisMode,
@@ -480,6 +493,9 @@ export function resolvePartnerQrisConfig(sellerRow) {
     authScheme: String(cfg.qris_auth_scheme || 'bearer').trim().toLowerCase(),
     webhookSecret: String(cfg.qris_webhook_secret || '').trim(),
     staticPayload: String(cfg.qris_static_payload || '').trim(),
+    hasUploadedQrisImage,
+    qrisImageByteSize: Number(cfg.qris_image_byte_size || 0),
+    qrisImageUpdatedAt: String(cfg.qris_image_updated_at || '').trim(),
     qrisImageUrl: String(cfg.qris_image_url || '').trim(),
     bankName: String(cfg.bank_name || '').trim(),
     bankAccountNo: String(cfg.bank_account_no || '').trim(),
@@ -515,6 +531,10 @@ export async function createPartnerQrisCharge(sellerRow, chargeInput) {
       apiKey: partnerCfg.apiKey,
       authScheme: partnerCfg.authScheme,
       staticPayload: partnerCfg.staticPayload,
+      hasUploadedQrisImage: partnerCfg.hasUploadedQrisImage,
+      uploadedQrisPath: chargeInput?.orderRef
+        ? `/api/public/checkout/${encodeURIComponent(chargeInput.orderRef)}/qris-image`
+        : '',
       qrisImageUrl: partnerCfg.qrisImageUrl,
       expiryMinutes: 60
     },
@@ -560,6 +580,7 @@ function maskSecret(val) {
  */
 export function sanitizePartnerPaymentConfigForDashboard(rawCfg = {}) {
   const cfg = rawCfg && typeof rawCfg === 'object' ? rawCfg : {};
+  const qrisImageUploaded = Boolean(cfg.qris_image_uploaded);
   return {
     qris_mode: cfg.qris_mode || 'pending_setup',
     qris_provider: cfg.qris_provider || 'custom_qris',
@@ -572,6 +593,10 @@ export function sanitizePartnerPaymentConfigForDashboard(rawCfg = {}) {
     has_qris_webhook_secret: Boolean(cfg.qris_webhook_secret),
     qris_webhook_secret_masked: maskSecret(cfg.qris_webhook_secret),
     has_qris_static_payload: Boolean(cfg.qris_static_payload),
+    has_qris_image: Boolean(qrisImageUploaded || cfg.qris_image_url),
+    qris_image_uploaded: qrisImageUploaded,
+    qris_image_byte_size: Number(cfg.qris_image_byte_size || 0),
+    qris_image_updated_at: cfg.qris_image_updated_at || '',
     qris_image_url: cfg.qris_image_url || '',
     bank_name: cfg.bank_name || '',
     bank_account_no: cfg.bank_account_no || '',

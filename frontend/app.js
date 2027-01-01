@@ -579,7 +579,152 @@ function ensureFinanceUI() {
         <ul id="finance-upcoming" class="activity-list"></ul>
       </article>
     </div>
+    <article id="master-admin-portal-security" class="panel hidden" style="min-height:0;margin-top:1.25rem">
+      <div class="panel-title">
+        <div>
+          <h2>Keamanan Akses Login Administrator</h2>
+          <span>Rute publik <code>/admin</code> nonaktif (404) &amp; UI login admin tersembunyi dari halaman login umum.</span>
+        </div>
+        <span id="admin-sec-badge" class="pill-badge">Tersembunyi</span>
+      </div>
+      <div id="admin-sec-body" style="display:grid;gap:.85rem;margin-top:.85rem"></div>
+      <p id="admin-sec-status" class="muted" style="margin:.65rem 0 0;font-size:.82rem"></p>
+    </article>
   `;
+}
+
+let masterPortalSecurityState = null;
+
+function buildAdminPortalBookmarkUrl(portalKey) {
+  const base = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}index.html`;
+  return portalKey ? `${base}#portal=${encodeURIComponent(portalKey)}` : `${base}#portal`;
+}
+
+function renderMasterPortalSecurity(sec) {
+  ensureFinanceUI();
+  masterPortalSecurityState = sec;
+  const panel = $('#master-admin-portal-security');
+  const body = $('#admin-sec-body');
+  const badge = $('#admin-sec-badge');
+  if (!panel || !body) return;
+  panel.classList.remove('hidden');
+
+  const keySource = sec?.key_source || 'none';
+  const hasCustomKey = Boolean(sec?.has_custom_key);
+  const portalUrl = keySource === 'env'
+    ? '(Dikonfigurasi lewat variabel environment server ADMIN_PORTAL_KEY)'
+    : buildAdminPortalBookmarkUrl(sec?.portal_key || '');
+
+  if (badge) {
+    badge.textContent = hasCustomKey ? 'Kunci Rahasia Aktif' : 'Mode Tersembunyi (#portal)';
+    badge.style.background = hasCustomKey ? '#ecfdf3' : '#fef6e4';
+    badge.style.color = hasCustomKey ? '#14734c' : '#8c5a12';
+  }
+
+  const emailsText = Array.isArray(sec?.allowed_google_emails) && sec.allowed_google_emails.length
+    ? sec.allowed_google_emails.join(', ')
+    : 'samuelandi1403@gmail.com';
+
+  body.innerHTML = `
+    <div style="display:grid;gap:.45rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#faf7f1">
+      <div style="font-size:.78rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.05em">Link Rahasia Login Administrator (Simpan di Bookmark Pribadi)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center">
+        <code id="admin-sec-url-code" style="flex:1;min-width:220px;padding:.55rem .75rem;border-radius:8px;background:#fff;border:1px solid #e3dacb;font-size:.8rem;word-break:break-all">${escapeHtml(portalUrl)}</code>
+        ${keySource !== 'env' ? '<button type="button" id="btn-copy-admin-portal-url" class="table-action primary-action">Salin Link Rahasia</button>' : ''}
+      </div>
+      <small class="muted" style="margin:0;line-height:1.45">
+        ${hasCustomKey
+          ? 'Hanya link dengan kunci rahasia ini yang bisa membuka login Administrator. Tanpa kunci ini, <code>/admin</code> dan endpoint Google Login mengembalikan 404.'
+          : 'Saat ini akses admin tersembunyi via <code>#portal</code>. Klik <strong>Aktifkan Kunci Rahasia</strong> di bawah agar link memakai kunci acak 32 karakter (tanpa perlu kontak orang VPS).'}
+      </small>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.25rem">
+        ${keySource !== 'env' ? `<button type="button" id="btn-rotate-admin-portal-key" class="table-action accent-action">${hasCustomKey ? 'Ganti / Putar Kunci Rahasia Baru' : 'Aktifkan Kunci Rahasia Portal Admin'}</button>` : ''}
+        ${keySource === 'database' ? '<button type="button" id="btn-clear-admin-portal-key" class="table-action danger-action">Hapus Kunci Kustom</button>' : ''}
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:#fff">
+      <div style="min-width:220px;flex:1">
+        <strong style="display:block;font-size:.9rem">Wajibkan Login Google Saja untuk Master Admin</strong>
+        <small class="muted" style="margin:.2rem 0 0;display:block">Email Google resmi: <code>${escapeHtml(emailsText)}</code>. Jika aktif, login password untuk Master Admin dinonaktifkan sepenuhnya.</small>
+      </div>
+      <label class="switch-label" style="margin:0;white-space:nowrap">
+        <input type="checkbox" id="toggle-admin-google-only" ${sec?.google_only ? 'checked' : ''} ${sec?.google_only_env_forced || !sec?.google_login_configured ? 'disabled' : ''} />
+        <span>${sec?.google_only ? 'Aktif (Google Saja)' : 'Nonaktif'}</span>
+      </label>
+    </div>
+  `;
+
+  $('#btn-copy-admin-portal-url')?.addEventListener('click', () => {
+    copyText(portalUrl, null, 'Link rahasia login Administrator disalin! Simpan di bookmark pribadi Anda.');
+  });
+
+  $('#btn-rotate-admin-portal-key')?.addEventListener('click', async () => {
+    const promptMsg = hasCustomKey
+      ? 'Buat kunci rahasia baru? Link login admin yang lama akan langsung tidak berlaku (404).'
+      : 'Aktifkan kunci rahasia 32 karakter? Setelah aktif, hanya link rahasia baru yang bisa membuka login Administrator.';
+    if (!confirm(promptMsg)) return;
+    const statusEl = $('#admin-sec-status');
+    try {
+      const updated = await api('/master/security/admin-portal/rotate-key', { method: 'POST' });
+      if (updated?.portal_key) {
+        try {
+          sessionStorage.setItem(PORTAL_INTENT_STORAGE, '1');
+          sessionStorage.setItem(PORTAL_KEY_STORAGE, updated.portal_key);
+        } catch { /* ignore */ }
+      }
+      renderMasterPortalSecurity(updated);
+      if (statusEl) {
+        statusEl.style.color = '#14734c';
+        statusEl.textContent = `✓ ${updated.message || 'Kunci rahasia portal aktif! Segera salin & bookmark link di atas.'}`;
+      }
+    } catch (error) {
+      if (statusEl) {
+        statusEl.style.color = '#b42318';
+        statusEl.textContent = error.message;
+      }
+    }
+  });
+
+  $('#btn-clear-admin-portal-key')?.addEventListener('click', async () => {
+    if (!confirm('Hapus kunci rahasia kustom dan kembali ke mode #portal standar?')) return;
+    const statusEl = $('#admin-sec-status');
+    try {
+      const updated = await api('/master/security/admin-portal/key', { method: 'DELETE' });
+      try { sessionStorage.removeItem(PORTAL_KEY_STORAGE); } catch { /* ignore */ }
+      renderMasterPortalSecurity(updated);
+      if (statusEl) {
+        statusEl.style.color = '#14734c';
+        statusEl.textContent = `✓ ${updated.message || 'Kunci kustom dihapus.'}`;
+      }
+    } catch (error) {
+      if (statusEl) {
+        statusEl.style.color = '#b42318';
+        statusEl.textContent = error.message;
+      }
+    }
+  });
+
+  $('#toggle-admin-google-only')?.addEventListener('change', async (e) => {
+    const nextVal = Boolean(e.target.checked);
+    const statusEl = $('#admin-sec-status');
+    try {
+      const updated = await api('/master/security/admin-portal', {
+        method: 'PATCH',
+        body: JSON.stringify({ googleOnly: nextVal })
+      });
+      renderMasterPortalSecurity(updated);
+      if (statusEl) {
+        statusEl.style.color = '#14734c';
+        statusEl.textContent = `✓ ${updated.message || 'Pengaturan diperbarui.'}`;
+      }
+    } catch (error) {
+      e.target.checked = !nextVal;
+      if (statusEl) {
+        statusEl.style.color = '#b42318';
+        statusEl.textContent = error.message;
+      }
+    }
+  });
 }
 
 function renderFinance(data) {
@@ -1557,6 +1702,9 @@ function renderMasterAffiliates(data) {
 
 async function loadMasterData() {
   const requests = [];
+  if (state.profile?.role_keys?.includes('master_admin')) {
+    requests.push(api('/master/security/admin-portal').then(renderMasterPortalSecurity).catch(() => {}));
+  }
   if (can('sellers.view')) {
     requests.push(api('/master/finance').then(renderFinance));
     requests.push(api('/master/seller-leads').then((data) => {
@@ -1779,16 +1927,29 @@ function ensureSellerWorkspaceUI() {
           <label>Nomor WhatsApp Bisnis<input id="sf-whatsapp" type="tel" placeholder="6281234567890" /></label>
           <label>Instagram (tanpa @)<input id="sf-instagram" maxlength="80" placeholder="undangan.nusantara" /></label>
           <label>Alamat Studio / Kota<input id="sf-address" maxlength="240" placeholder="Jakarta Selatan, Indonesia" /></label>
-          <label>URL Logo Studio (HTTPS, opsional)<input id="sf-logo-url" maxlength="600" placeholder="https://..." /></label>
           <label>Warna Utama Brand<input id="sf-brand-color" type="color" value="#1c1917" /></label>
           <label>Warna Aksen Brand<input id="sf-accent-color" type="color" value="#d4a84f" /></label>
+          <div class="seller-upload-field" style="grid-column:1/-1">
+            <span class="seller-upload-label">Logo Studio (Ditampilkan sebagai Logo Title &amp; Favicon Etalase)</span>
+            <div class="seller-upload-card">
+              <div id="sf-logo-preview" class="seller-upload-preview logo-preview"><span>Belum ada logo</span></div>
+              <div class="seller-upload-meta">
+                <div class="seller-upload-actions">
+                  <label class="table-action primary-action seller-file-trigger" for="sf-logo-file">Unggah Logo</label>
+                  <input id="sf-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <button id="sf-logo-delete" type="button" class="table-action hidden">Hapus Logo</button>
+                </div>
+                <small id="sf-logo-status" class="muted">Pilih file PNG/JPG/WebP. Otomatis dikompresi (maks 256×256 px, target &le; 45 KB) sebelum disimpan agar hemat server.</small>
+              </div>
+            </div>
+          </div>
           <label style="grid-column:1/-1">Tentang Studio / Company Profile<textarea id="sf-about" rows="3" maxlength="1200" placeholder="Ceritakan keunggulan dan gaya desain studio undangan Anda..."></textarea></label>
           <label>Selisih Harga Paket "Bebas Edit Sendiri" (IDR)<input id="sf-selfedit-delta" type="number" step="5000" value="50000" /><small>Contoh: 50000 (+Rp50rb untuk akses edit studio mandiri) atau -25000 (lebih hemat).</small></label>
           <label>Mode QRIS Client → Mitra (Setup Bareng Mitra)
             <select id="sf-qris-mode">
               <option value="pending_setup">Belum Diatur (Setup bersama Tim Asakisah.id nanti)</option>
               <option value="partner_gateway">Payment Gateway QRIS Dinamis Mitra (API Endpoint)</option>
-              <option value="partner_qris_static">QRIS Statis Mitra (Hanya muncul di halaman bayar privat)</option>
+              <option value="partner_qris_static">QRIS Manual / Statis Mitra (Hanya muncul di halaman bayar privat)</option>
             </select>
             <small>QRIS tidak pernah dipajang di halaman etalase umum; hanya muncul di halaman pembayaran privat setelah klien order.</small>
           </label>
@@ -1802,7 +1963,20 @@ function ensureSellerWorkspaceUI() {
           <label>Nama Bank Fallback (opsional)<input id="sf-bank-name" maxlength="80" placeholder="Bank BCA / Mandiri / BRI" /></label>
           <label>Nomor Rekening Fallback (hanya tampil di halaman bayar privat)<input id="sf-bank-no" maxlength="60" placeholder="1234567890" /></label>
           <label>Atas Nama Rekening<input id="sf-bank-owner" maxlength="120" placeholder="Nama pemilik rekening" /></label>
-          <label>URL Gambar QRIS Statis Mitra (HTTPS, opsional)<input id="sf-qris-url" maxlength="600" placeholder="https://.../qris.png" /></label>
+          <div class="seller-upload-field" style="grid-column:1/-1">
+            <span class="seller-upload-label">Upload Gambar QRIS Manual Mitra (Hanya Tampil di Halaman Bayar Privat)</span>
+            <div class="seller-upload-card">
+              <div id="sf-qris-preview" class="seller-upload-preview qris-preview"><span>Belum ada QRIS</span></div>
+              <div class="seller-upload-meta">
+                <div class="seller-upload-actions">
+                  <label class="table-action primary-action seller-file-trigger" for="sf-qris-file">Unggah QRIS Manual</label>
+                  <input id="sf-qris-file" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                  <button id="sf-qris-delete" type="button" class="table-action hidden">Hapus QRIS</button>
+                </div>
+                <small id="sf-qris-status" class="muted">Unggah gambar QRIS merchant Anda. Otomatis dikompresi tajam (maks 900×1200 px, target &le; 140 KB) agar mudah dipindai &amp; ringan di server.</small>
+              </div>
+            </div>
+          </div>
           <div class="form-actions"><button type="submit">Simpan Landing Page &amp; Pembayaran <span>→</span></button></div>
         </form>
         <p id="sf-profile-status" class="form-error" style="margin-top:.65rem;color:#14734c"></p>
@@ -2272,6 +2446,96 @@ function appendMoreSellerCatalogCards() {
   updateSellerCatalogFooter(filtered);
 }
 
+let sellerQrisPreviewState = { cacheKey: '', objectUrl: '' };
+
+function resolveSellerPublicLogoUrl(rawUrl) {
+  const val = String(rawUrl || '').trim();
+  if (!val) return '';
+  if (val.startsWith('/api/')) return `${API_ORIGIN}${val}`;
+  if (/^https?:\/\//i.test(val)) return val;
+  return '';
+}
+
+async function renderSellerMediaPreviews(sf = {}) {
+  const pay = sf.payment_config || {};
+
+  // 1. Logo Studio Preview
+  const logoPreview = $('#sf-logo-preview');
+  const logoDeleteBtn = $('#sf-logo-delete');
+  const logoStatus = $('#sf-logo-status');
+  const logoSrc = resolveSellerPublicLogoUrl(sf.logo_url);
+  if (logoPreview) {
+    if (logoSrc) {
+      logoPreview.innerHTML = `<img src="${escapeHtml(logoSrc)}" alt="Logo Studio" />`;
+      logoDeleteBtn?.classList.remove('hidden');
+      if (logoStatus && !logoStatus.dataset.busy) {
+        const sizeLabel = sf.logo_byte_size > 0 ? ` (${formatUploadBytes(sf.logo_byte_size)})` : '';
+        logoStatus.style.color = '#14734c';
+        logoStatus.textContent = `✓ Logo aktif${sizeLabel} · otomatis tampil sebagai logo title & favicon etalase.`;
+      }
+    } else {
+      logoPreview.innerHTML = '<span>Belum ada logo</span>';
+      logoDeleteBtn?.classList.add('hidden');
+      if (logoStatus && !logoStatus.dataset.busy) {
+        logoStatus.style.color = '';
+        logoStatus.textContent = 'Pilih file PNG/JPG/WebP. Otomatis dikompresi (maks 256×256 px, target ≤ 45 KB) sebelum disimpan agar hemat server.';
+      }
+    }
+  }
+
+  // 2. Manual QRIS Preview (authenticated fetch so QRIS never exposed publicly)
+  const qrisPreview = $('#sf-qris-preview');
+  const qrisDeleteBtn = $('#sf-qris-delete');
+  const qrisStatus = $('#sf-qris-status');
+  if (!qrisPreview) return;
+
+  if (pay.qris_image_uploaded) {
+    qrisDeleteBtn?.classList.remove('hidden');
+    if (qrisStatus && !qrisStatus.dataset.busy) {
+      const sizeLabel = pay.qris_image_byte_size > 0 ? ` (${formatUploadBytes(pay.qris_image_byte_size)})` : '';
+      qrisStatus.style.color = '#14734c';
+      qrisStatus.textContent = `✓ QRIS manual terunggah${sizeLabel} · hanya tampil di halaman pembayaran privat klien.`;
+    }
+    const cacheKey = `${sf.seller_id || ''}:${pay.qris_image_updated_at || pay.qris_image_byte_size || '1'}`;
+    if (sellerQrisPreviewState.cacheKey === cacheKey && sellerQrisPreviewState.objectUrl) {
+      qrisPreview.innerHTML = `<img src="${sellerQrisPreviewState.objectUrl}" alt="QRIS Manual Mitra" />`;
+      return;
+    }
+    try {
+      const res = await fetch(`${API_URL}/seller/assets/qris`, {
+        headers: { Authorization: `Bearer ${state.token}` },
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error('Gagal memuat pratinjau QRIS.');
+      const blob = await res.blob();
+      if (sellerQrisPreviewState.objectUrl) URL.revokeObjectURL(sellerQrisPreviewState.objectUrl);
+      const nextUrl = URL.createObjectURL(blob);
+      sellerQrisPreviewState = { cacheKey, objectUrl: nextUrl };
+      qrisPreview.innerHTML = `<img src="${nextUrl}" alt="QRIS Manual Mitra" />`;
+    } catch {
+      qrisPreview.innerHTML = '<span>QRIS tersimpan</span>';
+    }
+  } else if (pay.qris_image_url && /^https?:\/\//i.test(pay.qris_image_url)) {
+    qrisPreview.innerHTML = `<img src="${escapeHtml(pay.qris_image_url)}" alt="QRIS Manual Mitra" referrerpolicy="no-referrer" />`;
+    qrisDeleteBtn?.classList.remove('hidden');
+    if (qrisStatus && !qrisStatus.dataset.busy) {
+      qrisStatus.style.color = '#14734c';
+      qrisStatus.textContent = 'QRIS lama (dari tautan) masih aktif. Unggah gambar baru untuk menyimpannya terkompresi di server.';
+    }
+  } else {
+    if (sellerQrisPreviewState.objectUrl) {
+      URL.revokeObjectURL(sellerQrisPreviewState.objectUrl);
+      sellerQrisPreviewState = { cacheKey: '', objectUrl: '' };
+    }
+    qrisPreview.innerHTML = '<span>Belum ada QRIS</span>';
+    qrisDeleteBtn?.classList.add('hidden');
+    if (qrisStatus && !qrisStatus.dataset.busy) {
+      qrisStatus.style.color = '';
+      qrisStatus.textContent = 'Unggah gambar QRIS merchant Anda. Otomatis dikompresi tajam (maks 900×1200 px, target ≤ 140 KB) agar mudah dipindai & ringan di server.';
+    }
+  }
+}
+
 function renderSellerCatalog() {
   const sf = state.sellerStorefront || {};
   const pay = sf.payment_config || {};
@@ -2298,7 +2562,6 @@ function renderSellerCatalog() {
   $('#sf-whatsapp').value = sf.whatsapp_number || '';
   $('#sf-instagram').value = sf.instagram_handle || '';
   $('#sf-address').value = sf.office_address || '';
-  $('#sf-logo-url').value = sf.logo_url || '';
   $('#sf-brand-color').value = sf.brand_color || '#1c1917';
   $('#sf-accent-color').value = sf.accent_color || '#d4a84f';
   $('#sf-about').value = sf.about_text || '';
@@ -2319,7 +2582,7 @@ function renderSellerCatalog() {
   $('#sf-bank-name').value = pay.bank_name || '';
   $('#sf-bank-no').value = pay.bank_account_no || '';
   $('#sf-bank-owner').value = pay.bank_account_name || '';
-  $('#sf-qris-url').value = pay.qris_image_url || '';
+  renderSellerMediaPreviews(sf);
   if (identifier && !isMitraWo()) {
     $('#open-storefront-link').href = buildStorefrontUrl(identifier);
     resolveStorefrontLink(identifier).then((info) => {
@@ -3866,6 +4129,7 @@ $('#auth-tab-login')?.addEventListener('click', () => {
   $('#auth-tab-register').classList.remove('active');
   $('#auth-login-pane').classList.remove('hidden');
   $('#auth-register-pane').classList.add('hidden');
+  renderAdminGoogleButton();
 });
 
 $('#auth-tab-register')?.addEventListener('click', () => {
@@ -4022,6 +4286,60 @@ $('#change-password-form')?.addEventListener('submit', async (event) => {
   }
 });
 
+const PORTAL_KEY_STORAGE = 'asakisah_portal_gate_key';
+const PORTAL_INTENT_STORAGE = 'asakisah_portal_gate_intent';
+let googleAdminState = { enabled: false, clientId: null, sdkLoaded: false, initialized: false, unlocked: false };
+
+function captureHiddenPortalHash() {
+  const rawHash = String(location.hash || '');
+  const match = rawHash.match(/^#portal(?:=(.*))?$/i);
+  if (!match) return;
+  let key = '';
+  if (match[1] !== undefined) {
+    try {
+      key = decodeURIComponent(match[1]).trim();
+    } catch {
+      key = String(match[1]).trim();
+    }
+  }
+  try {
+    sessionStorage.setItem(PORTAL_INTENT_STORAGE, '1');
+    if (key) sessionStorage.setItem(PORTAL_KEY_STORAGE, key);
+    else sessionStorage.removeItem(PORTAL_KEY_STORAGE);
+  } catch { /* ignore storage restrictions */ }
+  // Immediately scrub the hidden portal hash from the address bar
+  try {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+  } catch { /* ignore */ }
+}
+
+function getHiddenPortalHeaders() {
+  try {
+    const intent = sessionStorage.getItem(PORTAL_INTENT_STORAGE);
+    const key = sessionStorage.getItem(PORTAL_KEY_STORAGE) || '';
+    if (intent !== '1' && !key) return {};
+    const headers = { 'X-Admin-Portal-Intent': '1' };
+    if (key) headers['X-Admin-Portal-Key'] = key;
+    return headers;
+  } catch {
+    return {};
+  }
+}
+
+function clearHiddenPortalSession() {
+  googleAdminState.unlocked = false;
+  googleAdminState.enabled = false;
+  try {
+    sessionStorage.removeItem(PORTAL_KEY_STORAGE);
+    sessionStorage.removeItem(PORTAL_INTENT_STORAGE);
+  } catch { /* ignore */ }
+  const slot = $('#portal-ext-slot');
+  if (slot) {
+    slot.innerHTML = '';
+    slot.classList.add('hidden');
+  }
+}
+
 $('#login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const button = $('#login-form button');
@@ -4029,6 +4347,7 @@ $('#login-form').addEventListener('submit', async (event) => {
   try {
     const result = await api('/auth/login', {
       method: 'POST',
+      headers: getHiddenPortalHeaders(),
       body: JSON.stringify({ email: $('#email').value, password: $('#password').value })
     });
     state.token = result.token;
@@ -4040,6 +4359,121 @@ $('#login-form').addEventListener('submit', async (event) => {
     button.disabled = false;
   }
 });
+
+function renderAdminGoogleButton() {
+  const wrap = $('#google-admin-btn-wrap');
+  if (!wrap || !googleAdminState.initialized || !googleAdminState.unlocked || !window.google?.accounts?.id) return;
+  const availableWidth = wrap.clientWidth || wrap.parentElement?.clientWidth || 320;
+  const width = Math.max(240, Math.min(360, Math.floor(availableWidth)));
+  wrap.innerHTML = '';
+  window.google.accounts.id.renderButton(wrap, {
+    type: 'standard',
+    theme: 'outline',
+    size: 'large',
+    text: 'signin_with',
+    shape: 'rectangular',
+    logo_alignment: 'left',
+    locale: 'id',
+    width
+  });
+}
+
+async function handleGoogleAdminCredential(response) {
+  const errorEl = $('#login-error');
+  const statusEl = $('#google-admin-status');
+  const defaultNote = 'Akses khusus Administrator terdaftar.';
+  if (errorEl) errorEl.textContent = '';
+  if (!response?.credential) {
+    if (errorEl) errorEl.textContent = 'Autentikasi Google dibatalkan atau tidak mengembalikan kredensial.';
+    return;
+  }
+  if (statusEl) statusEl.textContent = 'Memverifikasi akun Google…';
+  try {
+    const result = await api('/auth/google', {
+      method: 'POST',
+      headers: getHiddenPortalHeaders(),
+      body: JSON.stringify({ credential: response.credential })
+    });
+    state.token = result.token;
+    localStorage.setItem('admin_dashboard_token', state.token);
+    if (statusEl) statusEl.textContent = defaultNote;
+    await openDashboard();
+  } catch (error) {
+    if (errorEl) errorEl.textContent = error.message || 'Gagal masuk dengan Google.';
+    if (statusEl) statusEl.textContent = defaultNote;
+  }
+}
+
+function loadGoogleGsiScript() {
+  if (window.google?.accounts?.id) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[data-google-gsi="1"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(), { once: true });
+      existing.addEventListener('error', () => reject(new Error('Gagal memuat SDK Google Sign-In.')), { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.dataset.googleGsi = '1';
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Gagal memuat SDK Google Sign-In.'));
+    document.head.appendChild(script);
+  });
+}
+
+async function initAdminGoogleLogin() {
+  captureHiddenPortalHash();
+  const slot = $('#portal-ext-slot');
+  const portalHeaders = getHiddenPortalHeaders();
+  if (!slot || !Object.keys(portalHeaders).length) return;
+
+  try {
+    const res = await fetch(`${API_URL}/auth/google/config`, {
+      cache: 'no-store',
+      headers: portalHeaders
+    });
+    if (!res.ok) {
+      clearHiddenPortalSession();
+      return;
+    }
+    const cfg = await res.json();
+    if (!cfg?.portalUnlocked) {
+      clearHiddenPortalSession();
+      return;
+    }
+    googleAdminState.unlocked = true;
+    if (!cfg.enabled || !cfg.clientId) return;
+
+    googleAdminState.enabled = true;
+    googleAdminState.clientId = cfg.clientId;
+    slot.innerHTML = `
+      <div class="admin-google-auth">
+        <div class="auth-divider"><span>Akses Terverifikasi</span></div>
+        <div id="google-admin-btn-wrap" class="google-admin-btn-wrap"></div>
+        <p id="google-admin-status" class="admin-google-note">Akses khusus Administrator terdaftar.</p>
+      </div>
+    `;
+    slot.classList.remove('hidden');
+
+    await loadGoogleGsiScript();
+    if (!window.google?.accounts?.id) return;
+    googleAdminState.sdkLoaded = true;
+    window.google.accounts.id.initialize({
+      client_id: cfg.clientId,
+      callback: handleGoogleAdminCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true,
+      ux_mode: 'popup'
+    });
+    googleAdminState.initialized = true;
+    renderAdminGoogleButton();
+  } catch {
+    clearHiddenPortalSession();
+  }
+}
 
 document.querySelectorAll('[data-view]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -4464,7 +4898,6 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
       qris_merchant_id: $('#sf-qris-merchant-id')?.value || '',
       qris_create_endpoint: $('#sf-qris-create-ep')?.value || '',
       qris_status_endpoint: $('#sf-qris-status-ep')?.value || '',
-      qris_image_url: $('#sf-qris-url').value,
       bank_name: $('#sf-bank-name').value,
       bank_account_no: $('#sf-bank-no').value,
       bank_account_name: $('#sf-bank-owner').value
@@ -4484,7 +4917,6 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
         whatsappNumber: $('#sf-whatsapp').value,
         instagramHandle: $('#sf-instagram').value,
         officeAddress: $('#sf-address').value,
-        logoUrl: $('#sf-logo-url').value,
         brandColor: $('#sf-brand-color').value,
         accentColor: $('#sf-accent-color').value,
         aboutText: $('#sf-about').value,
@@ -4497,6 +4929,215 @@ $('#storefront-profile-form').addEventListener('submit', async (event) => {
     $('#sf-profile-status').textContent = 'Company profile, harga paket, dan setup pembayaran QRIS mitra berhasil disimpan!';
     setTimeout(() => { $('#sf-profile-status').textContent = ''; }, 3500);
   } catch (error) { showError(error); }
+});
+
+async function compressSellerAssetImage(file, {
+  maxWidth = 256,
+  maxHeight = 256,
+  targetBytes = 45 * 1024,
+  hardMaxBytes = 115 * 1024,
+  fillBackground = null,
+  qualities = [0.86, 0.78, 0.70, 0.62, 0.54],
+  fallbackScaleSteps = [0.82, 0.68],
+  defaultBaseName = 'asset'
+} = {}) {
+  if (!file?.type?.startsWith('image/')) {
+    throw new Error('Pilih file gambar yang valid (PNG, JPG, atau WebP).');
+  }
+  if (file.type === 'image/svg+xml') {
+    throw new Error('Gunakan gambar raster PNG, JPG, atau WebP (SVG tidak didukung).');
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    throw new Error('Ukuran file asli terlalu besar (maksimal 15 MB).');
+  }
+
+  const img = await new Promise((resolve, reject) => {
+    const el = new Image();
+    const objUrl = URL.createObjectURL(file);
+    el.onload = () => { URL.revokeObjectURL(objUrl); resolve(el); };
+    el.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('File gambar tidak dapat dibaca.')); };
+    el.src = objUrl;
+  });
+
+  const toBlob = (canvas, mime, q) => new Promise((resolve) => canvas.toBlob((b) => resolve(b || null), mime, q));
+  const render = (limW, limH) => {
+    const srcW = Math.max(1, img.naturalWidth || 1);
+    const srcH = Math.max(1, img.naturalHeight || 1);
+    const scale = Math.min(1, limW / srcW, limH / srcH);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(srcW * scale));
+    canvas.height = Math.max(1, Math.round(srcH * scale));
+    const ctx = canvas.getContext('2d');
+    if (fillBackground) {
+      ctx.fillStyle = fillBackground;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  };
+  const encode = async (canvas, q) => {
+    const webp = await toBlob(canvas, 'image/webp', q);
+    if (webp && webp.type === 'image/webp') return { blob: webp, mimeType: 'image/webp' };
+    const fallbackMime = (!fillBackground && file.type === 'image/png') ? 'image/png' : 'image/jpeg';
+    const fb = await toBlob(canvas, fallbackMime, q);
+    if (!fb) throw new Error('Gambar gagal dikompresi oleh browser.');
+    return { blob: fb, mimeType: fb.type || fallbackMime };
+  };
+
+  let canvas = render(maxWidth, maxHeight);
+  let out = await encode(canvas, qualities[0]);
+  for (let i = 1; i < qualities.length && out.blob.size > targetBytes; i += 1) {
+    out = await encode(canvas, qualities[i]);
+  }
+  for (const factor of fallbackScaleSteps) {
+    if (out.blob.size <= hardMaxBytes) break;
+    canvas = render(Math.max(96, Math.round(maxWidth * factor)), Math.max(96, Math.round(maxHeight * factor)));
+    out = await encode(canvas, qualities[qualities.length - 1]);
+  }
+  if (out.blob.size > hardMaxBytes) {
+    throw new Error(`Ukuran gambar setelah kompresi (${formatUploadBytes(out.blob.size)}) masih melebihi batas ${formatUploadBytes(hardMaxBytes)}. Gunakan gambar yang lebih sederhana.`);
+  }
+
+  const contentBase64 = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+    reader.onerror = () => reject(new Error('Gagal membaca hasil kompresi gambar.'));
+    reader.readAsDataURL(out.blob);
+  });
+
+  const ext = out.mimeType === 'image/webp' ? '.webp' : out.mimeType === 'image/png' ? '.png' : '.jpg';
+  const originalName = `${String(file.name || defaultBaseName).replace(/\.[^.]+$/, '')}${ext}`;
+  return {
+    contentBase64,
+    mimeType: out.mimeType,
+    originalName,
+    originalBytes: file.size,
+    compressedBytes: out.blob.size
+  };
+}
+
+$('#sf-logo-file')?.addEventListener('change', async (event) => {
+  const input = event.target;
+  const file = input.files?.[0];
+  const statusEl = $('#sf-logo-status');
+  if (!file) return;
+  try {
+    if (statusEl) {
+      statusEl.dataset.busy = '1';
+      statusEl.style.color = '#8c5a12';
+      statusEl.textContent = 'Mengompresi & mengunggah logo studio…';
+    }
+    const compressed = await compressSellerAssetImage(file, {
+      maxWidth: 256,
+      maxHeight: 256,
+      targetBytes: 45 * 1024,
+      hardMaxBytes: 115 * 1024,
+      fillBackground: null,
+      qualities: [0.86, 0.78, 0.70, 0.62, 0.54],
+      fallbackScaleSteps: [0.75, 0.58],
+      defaultBaseName: 'logo-studio'
+    });
+    const res = await api('/seller/assets/logo', {
+      method: 'POST',
+      body: JSON.stringify({
+        originalName: compressed.originalName,
+        contentBase64: compressed.contentBase64
+      })
+    });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = `✓ Logo dikompresi (${formatUploadBytes(compressed.originalBytes)} → ${formatUploadBytes(compressed.compressedBytes)}) & tersimpan sebagai logo title!`;
+    }
+  } catch (error) {
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal mengunggah logo.';
+    }
+  } finally {
+    input.value = '';
+  }
+});
+
+$('#sf-logo-delete')?.addEventListener('click', async () => {
+  if (!confirm('Hapus logo studio saat ini? Etalase akan kembali memakai inisial nama studio.')) return;
+  const statusEl = $('#sf-logo-status');
+  try {
+    const res = await api('/seller/assets/logo', { method: 'DELETE' });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+  } catch (error) {
+    if (statusEl) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal menghapus logo.';
+    }
+  }
+});
+
+$('#sf-qris-file')?.addEventListener('change', async (event) => {
+  const input = event.target;
+  const file = input.files?.[0];
+  const statusEl = $('#sf-qris-status');
+  if (!file) return;
+  try {
+    if (statusEl) {
+      statusEl.dataset.busy = '1';
+      statusEl.style.color = '#8c5a12';
+      statusEl.textContent = 'Mengompresi & mengunggah QRIS manual…';
+    }
+    const compressed = await compressSellerAssetImage(file, {
+      maxWidth: 900,
+      maxHeight: 1200,
+      targetBytes: 140 * 1024,
+      hardMaxBytes: 240 * 1024,
+      fillBackground: '#ffffff',
+      qualities: [0.82, 0.74, 0.66, 0.58],
+      fallbackScaleSteps: [0.82, 0.68],
+      defaultBaseName: 'qris-manual'
+    });
+    const res = await api('/seller/assets/qris', {
+      method: 'POST',
+      body: JSON.stringify({
+        originalName: compressed.originalName,
+        contentBase64: compressed.contentBase64
+      })
+    });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#14734c';
+      statusEl.textContent = `✓ QRIS manual dikompresi (${formatUploadBytes(compressed.originalBytes)} → ${formatUploadBytes(compressed.compressedBytes)}) & tersimpan!`;
+    }
+  } catch (error) {
+    if (statusEl) {
+      delete statusEl.dataset.busy;
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal mengunggah gambar QRIS manual.';
+    }
+  } finally {
+    input.value = '';
+  }
+});
+
+$('#sf-qris-delete')?.addEventListener('click', async () => {
+  if (!confirm('Hapus gambar QRIS manual saat ini?')) return;
+  const statusEl = $('#sf-qris-status');
+  try {
+    const res = await api('/seller/assets/qris', { method: 'DELETE' });
+    if (res?.storefront) state.sellerStorefront = res.storefront;
+    renderSellerCatalog();
+  } catch (error) {
+    if (statusEl) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = error.message || 'Gagal menghapus gambar QRIS.';
+    }
+  }
 });
 
 $('#seller-catalog-config-form')?.addEventListener('submit', async (event) => {
@@ -5558,6 +6199,8 @@ $('#affiliate-profile-form')?.addEventListener('submit', async (event) => {
 
 $('#logout-button').addEventListener('click', async () => {
   try { await api('/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
+  window.google?.accounts?.id?.disableAutoSelect?.();
+  clearHiddenPortalSession();
   localStorage.removeItem('admin_dashboard_token');
   state.token = null;
   state.sellerWorkspace = null;
@@ -5567,4 +6210,11 @@ $('#logout-button').addEventListener('click', async () => {
   $('#login-form').reset();
 });
 
+window.addEventListener('hashchange', () => {
+  if (!state.token && /^#portal(?:=|$)/i.test(location.hash || '')) {
+    initAdminGoogleLogin();
+  }
+});
+
+initAdminGoogleLogin();
 if (state.token) openDashboard();

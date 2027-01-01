@@ -1,8 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /admin
-Disallow: /index.html
-Disallow: /payment.html
 
 Sitemap: https://asakisah.id/sitemap.xml
