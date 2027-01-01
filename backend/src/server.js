@@ -2048,6 +2048,8 @@ async function fulfillPaidTransaction(connection, txRow) {
   `, [clientId, `INV-${txRow.order_ref}`, txRow.total_amount, `Pembayaran checkout ${txRow.payment_method.toUpperCase()} · Paket ${allowClientEdit ? 'Bebas Edit Sendiri' : 'Terima Beres'}`]);
 
   const publicSlug = `${slugifyText(txRow.couple_names, 'undangan')}-${clientId}`;
+  const hidePhotos = Boolean(txRow.gateway_raw_response?.order_options?.hide_photos)
+    || /mode syar['’]?i.*sembunyikan foto/i.test(String(txRow.notes || ''));
   const shareConfig = {
     couple_names: txRow.couple_names,
     event_title: 'Pernikahan',
@@ -2058,8 +2060,10 @@ async function fulfillPaidTransaction(connection, txRow) {
     guest_font_family: "'Cormorant Garamond', Georgia, serif",
     guest_font_style: 'classic_serif',
     message_preset: 'formal_islami',
-    message_template: ''
+    message_template: '',
+    hide_photos: hidePhotos
   };
+  const initialDesign = { ...(tpl?.design_data || {}), ...(hidePhotos ? { hidePhotos: true } : {}) };
 
   await connection.query(`
     INSERT INTO client_template_workspaces (
@@ -2067,7 +2071,7 @@ async function fulfillPaidTransaction(connection, txRow) {
       is_published, allow_client_edit, design_data, share_config, status, expires_at
     )
     VALUES ($1,$2,$3,$4,$5,FALSE,$6,$7::jsonb,$8::jsonb,'in_progress', NOW() + make_interval(days => $9))
-  `, [clientId, txRow.seller_id, txRow.template_id, publicSlug, txRow.couple_names, allowClientEdit, JSON.stringify(tpl?.design_data || {}), JSON.stringify(shareConfig), INVITATION_LIFETIME_DAYS]);
+  `, [clientId, txRow.seller_id, txRow.template_id, publicSlug, txRow.couple_names, allowClientEdit, JSON.stringify(initialDesign), JSON.stringify(shareConfig), INVITATION_LIFETIME_DAYS]);
 
   await connection.query(
     "UPDATE payment_transactions SET status = 'paid', paid_at = NOW(), created_client_id = $1, updated_at = NOW() WHERE id = $2",
@@ -2138,7 +2142,11 @@ app.post('/api/public/storefront/:identifier/checkout', requireAuth, async (req,
     const buyerPhone = normalizePhoneDigits(req.body?.buyerPhone);
     const rawDate = String(req.body?.eventDate || '').trim();
     const eventDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : null;
-    const notes = String(req.body?.notes || '').trim().slice(0, 1000);
+    const hidePhotos = Boolean(req.body?.hidePhotos);
+    const rawNotes = String(req.body?.notes || '').trim().slice(0, 920);
+    const notes = hidePhotos
+      ? [rawNotes, "Mode Syar'i: Sembunyikan Foto Mempelai & Galeri"].filter(Boolean).join(' · ').slice(0, 1000)
+      : rawNotes;
     const allowedMethods = new Set(['qris', 'va_bca', 'va_mandiri', 'va_bri', 'va_bni', 'ewallet']);
     const paymentMethod = allowedMethods.has(req.body?.paymentMethod) ? req.body.paymentMethod : 'qris';
 
@@ -2194,7 +2202,7 @@ app.post('/api/public/storefront/:identifier/checkout', requireAuth, async (req,
       buyerName, buyerPhone, eventDate, notes, baseAmount, tierAdjustment,
       uniqueCode, totalAmount, paymentMethod, qrisCharge.provider,
       qrisCharge.gatewayReference, qrisCharge.checkoutUrl, qrisCharge.qrisPayload, qrisCharge.qrisImageUrl,
-      JSON.stringify(qrisCharge.rawResponse || {}), qrisCharge.expiresAt
+      JSON.stringify({ ...(qrisCharge.rawResponse || {}), order_options: { hide_photos: hidePhotos } }), qrisCharge.expiresAt
     ]);
 
     await writeAuditLog(req.admin.id, 'checkout_transaction_created', { orderRef, sellerId: seller.seller_id, packageTier, totalAmount });
@@ -4033,7 +4041,8 @@ function sanitizeShareConfig(input = {}) {
     guest_font_family: clean(input.guest_font_family, 120) || "'Cormorant Garamond', Georgia, serif",
     guest_font_style: style,
     message_preset: preset,
-    message_template: clean(input.message_template, 2500)
+    message_template: clean(input.message_template, 2500),
+    hide_photos: Boolean(input.hide_photos)
   };
 }
 

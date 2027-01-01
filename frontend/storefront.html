@@ -791,6 +791,13 @@
           <label>Tanggal Acara<input id="co-event-date" type="date" /></label>
         </div>
         <label>Catatan (opsional)<textarea id="co-notes" rows="2" placeholder="Nuansa warna atau permintaan khusus..."></textarea></label>
+        <label style="display:flex;align-items:flex-start;gap:.65rem;padding:.72rem .88rem;border:1px solid var(--border);border-radius:12px;background:rgba(16,185,129,.07);cursor:pointer;text-transform:none;letter-spacing:0">
+          <input id="co-hide-photos" type="checkbox" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#0f766e" />
+          <span style="font-size:.82rem;line-height:1.45;font-weight:500">
+            <strong style="display:block;font-size:.84rem;color:var(--ink)">Mode Syar'i · Sembunyikan Foto Mempelai &amp; Galeri</strong>
+            <span style="color:var(--muted);font-size:.76rem">Centang bila ingin undangan tampil tanpa foto (otomatis diganti monogram kaligrafi). Bisa diubah kapan saja di Portal Klien.</span>
+          </span>
+        </label>
         <div>
           <label style="margin-bottom:.45rem">2. Metode Pembayaran</label>
           <div class="pay-methods" id="co-pay-methods">
@@ -1466,6 +1473,7 @@
               coupleNames: $('#co-couple-names').value,
               eventDate: $('#co-event-date').value,
               notes: $('#co-notes').value,
+              hidePhotos: Boolean($('#co-hide-photos')?.checked),
               paymentMethod: app.selectedMethod
             })
           });

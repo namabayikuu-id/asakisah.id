@@ -816,16 +816,16 @@ var openInvitation = function openInvitation(event) {
   }
 
   // play music
-  playMusic(true);
-  playInvitation();
+  try { playMusic(true); } catch (_e) {}
+  try { playInvitation(); } catch (_e) {}
 
   // check fullscreen
   if (navigator.userAgent.indexOf("UCBrowser") != -1 || navigator.userAgent.indexOf("MiuiBrowser") != -1 || navigator.userAgent.includes("OppoBrowser") || navigator.userAgent.includes("HeyTapBrowser")) {
     console.log("Browser not support portrait full screen mode");
   } else {
-    openFullScreen();
+    try { var _fs = openFullScreen(); if (_fs && _fs.catch) _fs.catch(function(){}); } catch (_e) {}
   }
-  document.querySelector(".not-open").classList.remove("not-open");
+  var _notOpenEl = document.querySelector(".not-open"); if (_notOpenEl) _notOpenEl.classList.remove("not-open");
 
   // start event gesture
   window.addEventListener(events[deviceType].down, eventDown, false);
@@ -834,6 +834,8 @@ var openInvitation = function openInvitation(event) {
 
 // buka undangan
 var btnOpenInvitation = document.getElementsByClassName("btn-open-invitation");
+var _asakisahInitGuard = true;
+for (var _k = 0; _k < btnOpenInvitation.length; _k++) { btnOpenInvitation[_k].classList.remove("d-none"); }
 for (var _i2 = 0; _i2 < btnOpenInvitation.length; _i2++) {
   btnOpenInvitation[_i2].addEventListener("click", openInvitation, false);
 }

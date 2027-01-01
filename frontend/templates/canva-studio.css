@@ -1806,3 +1806,117 @@ body.canva-studio-active .cs-gallery-tile:has([data-cs-selected="true"]) .cs-til
 .cs-lightbox-close-btn:hover {
   background: rgba(239, 68, 68, 0.85);
 }
+
+/* ============================================================================
+ * MODE SYAR'I — OPTIONAL HIDE PHOTOS (Client / Studio Toggle)
+ * ============================================================================ */
+body.cs-syari-hide-photos .cs-syari-photo-block,
+body.cs-syari-hide-photos .cs-syari-photo-portrait,
+body.cs-syari-hide-photos #galeri .image-editable,
+body.cs-syari-hide-photos [class*="gallery-grid"] .image-editable,
+body.cs-syari-hide-photos .gallery button,
+body.cs-syari-hide-photos .cs-syari-empty-gallery {
+  display: none !important;
+}
+
+body.cs-syari-hide-photos .cs-syari-monogram-fallback {
+  display: grid !important;
+}
+
+body.cs-syari-hide-photos [data-cs-syari-portrait="true"] {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  background: radial-gradient(circle at 35% 30%, rgba(212, 175, 55, 0.16), rgba(17, 24, 39, 0.08)) !important;
+  border: 1.5px solid rgba(180, 146, 86, 0.55) !important;
+  min-height: 148px;
+}
+
+body.cs-syari-hide-photos [data-cs-syari-portrait="true"] > img {
+  display: none !important;
+}
+
+body.cs-syari-hide-photos [data-cs-syari-portrait="true"]::after {
+  content: attr(data-cs-syari-monogram);
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(180, 146, 86, 0.72);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: currentColor;
+  opacity: 0.88;
+}
+
+/* ============================================================================
+ * FLOATING TEMPLATE DECORATIONS (assets/deco-1.webp & assets/deco-2.webp)
+ * ============================================================================ */
+@keyframes csDecoFloatA {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(2.2deg); }
+}
+
+@keyframes csDecoFloatB {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 8px, 0) rotate(-2.2deg); }
+}
+
+@keyframes csDecoFloatAMirror {
+  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: scaleX(-1) translate3d(0, -8px, 0) rotate(2.2deg); }
+}
+
+.cs-deco-host {
+  position: relative;
+  overflow-x: clip;
+}
+
+.cs-floating-deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+  width: clamp(74px, 16vw, 152px);
+  height: auto;
+  max-height: 180px;
+  object-fit: contain;
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.16));
+  will-change: transform;
+}
+
+.cs-floating-deco.is-tl {
+  top: 8px;
+  left: 6px;
+  animation: csDecoFloatA 6.4s ease-in-out infinite;
+}
+
+.cs-floating-deco.is-tr {
+  top: 8px;
+  right: 6px;
+  animation: csDecoFloatAMirror 6.8s ease-in-out infinite;
+}
+
+.cs-floating-deco.is-bl {
+  bottom: 14px;
+  left: 8px;
+  width: clamp(66px, 14vw, 134px);
+  animation: csDecoFloatB 7.2s ease-in-out infinite;
+}
+
+.cs-floating-deco.is-br {
+  bottom: 14px;
+  right: 8px;
+  width: clamp(66px, 14vw, 134px);
+  animation: csDecoFloatB 7.6s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-floating-deco {
+    animation: none !important;
+  }
+}

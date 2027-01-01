@@ -413,3 +413,183 @@ main#app {
 @media (prefers-reduced-motion: reduce) {
   .abp-blossom, .abp-music-btn.is-playing .abp-music-icon { animation: none !important; }
 }
+
+
+/* === Authentic Non-Wedding Event Spotlight Layout (Khitanan / Aqiqah / Birthday) === */
+.as-spotlight-wrap {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.as-spotlight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+  padding: clamp(20px, 4vw, 32px) !important;
+}
+.as-spotlight-media {
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}
+.as-spotlight-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+.as-spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.as-spotlight-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  opacity: 0.92;
+}
+.as-spotlight-name {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.8vw, 2.25rem);
+  line-height: 1.15;
+}
+.as-spotlight-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+.as-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.as-fact-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.28);
+  background: rgba(128, 128, 128, 0.08);
+}
+.as-fact-item small {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 3px;
+}
+.as-fact-item strong {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+.as-host-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  text-align: left;
+  padding: clamp(16px, 3vw, 24px) !important;
+}
+.as-host-thumb {
+  width: 112px;
+  height: 112px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.as-host-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.as-host-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.as-host-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.as-host-names {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  line-height: 1.3;
+}
+.as-host-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  opacity: 0.84;
+}
+.as-party-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+.as-party-chip {
+  padding: 16px 18px !important;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.as-party-chip small {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+.as-party-chip strong {
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.as-party-chip p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+@media (max-width: 680px) {
+  .as-spotlight-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .as-spotlight-pill {
+    align-self: center;
+  }
+  .as-spotlight-media {
+    max-width: 210px;
+  }
+  .as-host-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .as-party-chip {
+    text-align: center;
+  }
+}

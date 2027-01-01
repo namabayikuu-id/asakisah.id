@@ -747,10 +747,47 @@ export const TEMPLATE_ASSET_SLOTS = [
     aspect_ratio: '4:3',
     orientation: 'Landscape',
     required_unique: false
+  },
+  {
+    file: 'deco-1.webp',
+    label: 'Dekorasi Melayang 1 (Pojok Atas)',
+    target_width: 640,
+    target_height: 640,
+    aspect_ratio: '1:1',
+    orientation: 'Square Transparan · Auto Remove BG',
+    required_unique: false,
+    is_decoration: true,
+    optional_slot: true
+  },
+  {
+    file: 'deco-2.webp',
+    label: 'Dekorasi Melayang 2 (Aksen Seksi)',
+    target_width: 640,
+    target_height: 640,
+    aspect_ratio: '1:1',
+    orientation: 'Square Transparan · Auto Remove BG',
+    required_unique: false,
+    is_decoration: true,
+    optional_slot: true
   }
 ];
 
-const ALLOWED_ASSET_SLOT_MAP = new Map(TEMPLATE_ASSET_SLOTS.map((slot) => [slot.file, slot]));
+const INTERNAL_UPLOAD_SLOTS = [
+  {
+    file: 'showcase-thumb.jpg',
+    label: 'Placeholder Showcase Katalog',
+    target_width: 1200,
+    target_height: 900,
+    aspect_ratio: '4:3',
+    orientation: 'Landscape',
+    required_unique: false,
+    is_internal: true
+  }
+];
+
+const ALLOWED_ASSET_SLOT_MAP = new Map(
+  [...TEMPLATE_ASSET_SLOTS, ...INTERNAL_UPLOAD_SLOTS].map((slot) => [slot.file, slot])
+);
 
 function sha256File(filePath) {
   try {
@@ -813,6 +850,40 @@ export function buildDefaultNanoBananaPrompt(slot, meta) {
   if (slot.file === 'bride.jpg') {
     return `Vertical 3:4 (${slot.target_width}x${slot.target_height}px) luxury editorial wedding portrait of an Indonesian bride wearing authentic traditional bridal attire and headpiece inspired by "${name}" (${motifs}), harmonious palette of ${primary} and ${accent} gold accents, graceful radiant expression, soft cinematic golden hour lighting, waist-up centered composition, ultra-realistic photography, NO text, NO watermark.`;
   }
+  if (slot.file === 'deco-1.webp') {
+    const slugLower = String(meta.slug || '').toLowerCase();
+    const isKhitan = /khitan|sunat/.test(slugLower);
+    const isAqiqah = /aqiqah|baby/.test(slugLower);
+    const isBirthday = /birthday|sweet17|ulang/.test(slugLower);
+    const isIslami = /islami|arabesque|maroko|madinah|andalusia|syari/.test(slugLower);
+    const subject = isKhitan
+      ? `ornate hanging Islamic golden lantern, crescent moon, and festive floral corner flourish tailored for "${name}"`
+      : isAqiqah
+        ? `delicate pastel crescent moon, baby floral wreath branch, and twinkling golden stars corner ornament tailored for "${name}"`
+        : isBirthday
+          ? `festive luxury floating balloon bouquet, silk ribbon curl, and golden confetti sparkle corner ornament tailored for "${name}"`
+          : isIslami
+            ? `intricate Islamic arabesque filigree corner floral spray with olive leaves, white jasmine blooms, and subtle gold lantern accent tailored for "${name}"`
+            : `exquisite floating corner floral & traditional heritage ornament inspired by "${name}" (${motifs})`;
+    return `[Gemini Nano Banana 3 · Floating Corner Decoration 1] Single isolated ${subject}. Color harmony matching ${primary} and luminous ${accent} gold accents. Painterly ultra-crisp 2D/3D editorial botanical & cultural illustration with clean sharp outer silhouette. Centered with generous empty margin around all edges on a PURE SOLID FLAT #FFFFFF WHITE BACKGROUND (no gradient background, no drop shadow cast onto background, no rectangular border, no frame box, no text, no watermark) so automatic background removal produces a clean floating transparent decoration.`;
+  }
+  if (slot.file === 'deco-2.webp') {
+    const slugLower = String(meta.slug || '').toLowerCase();
+    const isKhitan = /khitan|sunat/.test(slugLower);
+    const isAqiqah = /aqiqah|baby/.test(slugLower);
+    const isBirthday = /birthday|sweet17|ulang/.test(slugLower);
+    const isIslami = /islami|arabesque|maroko|madinah|andalusia|syari/.test(slugLower);
+    const subject = isKhitan
+      ? `distinct symmetrical Islamic geometric rosette, glowing brass star accent, and palm leaf botanical sprig for "${name}"`
+      : isAqiqah
+        ? `soft floating cloud, hanging golden stars, and delicate floral blossom spray for "${name}"`
+        : isBirthday
+          ? `festive floating party confetti swirl, sparkling champagne gold star cluster, and silk bow accent for "${name}"`
+          : isIslami
+            ? `delicate crescent & arabesque medallion paired with blooming white floral stem and gold leaf filigree for "${name}"`
+            : `distinct secondary floating heritage motif & floral accent bouquet inspired by "${name}" (${motifs}), different composition from corner ornament 1`;
+    return `[Gemini Nano Banana 3 · Floating Section Decoration 2] Single isolated ${subject}. Harmonious palette of ${primary} and ${accent} metallic highlights. Fine-art crisp silhouette with rich detail, floating gracefully with generous empty padding on all four sides on a PURE SOLID FLAT #FFFFFF WHITE BACKGROUND (no background gradient, no cast shadow on background, no border box, no text, no watermark) ready for instant automatic background removal.`;
+  }
   if (slot.file === 'gallery-1.jpg') {
     return `Horizontal 4:3 (${slot.target_width}x${slot.target_height}px) romantic luxury Indonesian prewedding photograph styled for "${name}" (${motifs}), couple standing gracefully in an ornate heritage venue with palette ${primary} and ${accent}, cinematic warm lighting, magazine-grade composition, sharp focus, NO text, NO watermark.`;
   }
@@ -861,6 +932,7 @@ export function getTemplateAssetSummary(templatesDir, slug) {
   const placeholderFiles = [];
   const missingFiles = [];
   for (const slot of TEMPLATE_ASSET_SLOTS) {
+    if (slot.optional_slot) continue;
     const filePath = path.join(assetsDir, slot.file);
     const exists = fs.existsSync(filePath);
     const recorded = statusDoc?.assets?.[slot.file];
@@ -903,27 +975,11 @@ export function auditAllTemplateAssets(templatesDir, automationDir = null) {
       motifs: queueItem?.motifs || manifest.description
     };
 
-    if (!hasModernLayout) {
-      items.push({
-        slug,
-        name: mergedMeta.name,
-        category: mergedMeta.category,
-        primary_color: mergedMeta.primaryColor,
-        accent_color: mergedMeta.accentColor,
-        queue_index: null,
-        architecture: 'legacy',
-        overall_status: 'legacy_ok',
-        pending_count: 0,
-        pack_reused_count: 0,
-        custom_ready_count: 0,
-        thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
-        updated_at: null,
-        slots: []
-      });
-      continue;
-    }
+    const targetSlots = hasModernLayout
+      ? TEMPLATE_ASSET_SLOTS
+      : TEMPLATE_ASSET_SLOTS.filter((s) => s.is_decoration);
 
-    const slots = TEMPLATE_ASSET_SLOTS.map((slot) => {
+    const slots = targetSlots.map((slot) => {
       const filePath = path.join(assetsDir, slot.file);
       const exists = fs.existsSync(filePath);
       const recorded = statusDoc?.assets?.[slot.file] || null;
@@ -950,8 +1006,8 @@ export function auditAllTemplateAssets(templatesDir, automationDir = null) {
       let sourceFallback = recorded?.source_fallback || matchedPack || null;
 
       if (!exists) {
-        status = 'missing';
-        reason = reason || 'file_missing';
+        status = slot.optional_slot ? 'optional_empty' : 'missing';
+        reason = slot.optional_slot ? 'decoration_not_uploaded' : (reason || 'file_missing');
       } else if (recorded?.status && ['placeholder', 'pack_reused', 'custom_ready'].includes(recorded.status)) {
         status = recorded.status;
       } else if (slot.required_unique && matchedPack) {
@@ -967,7 +1023,9 @@ export function auditAllTemplateAssets(templatesDir, automationDir = null) {
         file: slot.file,
         label: slot.label,
         status,
-        required_unique: slot.required_unique,
+        required_unique: Boolean(slot.required_unique),
+        is_decoration: Boolean(slot.is_decoration),
+        optional_slot: Boolean(slot.optional_slot),
         target_width: Number(recorded?.target_width) || slot.target_width,
         target_height: Number(recorded?.target_height) || slot.target_height,
         aspect_ratio: recorded?.aspect_ratio || slot.aspect_ratio,
@@ -983,10 +1041,20 @@ export function auditAllTemplateAssets(templatesDir, automationDir = null) {
       };
     });
 
-    const pendingCount = slots.filter((s) => s.status === 'placeholder' || s.status === 'missing').length;
+    const pendingCount = slots.filter((s) => !s.optional_slot && (s.status === 'placeholder' || s.status === 'missing')).length;
     const packReusedCount = slots.filter((s) => s.status === 'pack_reused').length;
-    const customReadyCount = slots.filter((s) => s.status === 'custom_ready').length;
-    const overallStatus = pendingCount > 0 ? 'needs_fix' : 'complete';
+    const customReadyCount = slots.filter((s) => !s.is_decoration && s.status === 'custom_ready').length;
+    const decorationsReadyCount = slots.filter((s) => s.is_decoration && s.status === 'custom_ready').length;
+    const overallStatus = !hasModernLayout ? 'legacy_ok' : (pendingCount > 0 ? 'needs_fix' : 'complete');
+
+    const showcasePath = path.join(assetsDir, 'showcase-thumb.jpg');
+    const showcaseMtime = fs.existsSync(showcasePath) ? Math.floor(fs.statSync(showcasePath).mtimeMs) : 0;
+    const newestAssetMtime = slots.reduce((max, s) => {
+      if (!s.current_url) return max;
+      const m = Number((s.current_url.match(/\?v=(\d+)/) || [])[1] || 0);
+      return Math.max(max, m);
+    }, 0);
+    const placeholderStale = hasModernLayout && newestAssetMtime > showcaseMtime + 2000;
 
     items.push({
       slug,
@@ -996,11 +1064,14 @@ export function auditAllTemplateAssets(templatesDir, automationDir = null) {
       accent_color: mergedMeta.accentColor,
       motifs: mergedMeta.motifs,
       queue_index: queueItem?.index || null,
-      architecture: 'modern',
+      architecture: hasModernLayout ? 'modern' : 'legacy',
       overall_status: overallStatus,
       pending_count: pendingCount,
       pack_reused_count: packReusedCount,
       custom_ready_count: customReadyCount,
+      decorations_ready_count: decorationsReadyCount,
+      decorations_total: 2,
+      placeholder_stale: placeholderStale,
       thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
       updated_at: statusDoc?.updated_at || null,
       slots
@@ -1022,6 +1093,8 @@ export function auditAllTemplateAssets(templatesDir, automationDir = null) {
     needs_fix_count: items.filter((i) => i.overall_status === 'needs_fix').length,
     ready_count: items.filter((i) => i.overall_status !== 'needs_fix').length,
     pending_slots_count: items.reduce((sum, i) => sum + i.pending_count, 0),
+    decorations_ready_templates: items.filter((i) => i.decorations_ready_count > 0).length,
+    stale_placeholders_count: items.filter((i) => i.placeholder_stale).length,
     slot_specs: TEMPLATE_ASSET_SLOTS
   };
 
@@ -1075,21 +1148,44 @@ export async function saveTemplateAssetUpload(templatesDir, slug, slotFile, imag
     motifs: queueItem?.motifs || manifest.description
   };
 
-  const existing = readTemplateAssetStatus(templateDir) || { version: 1, assets: {} };
-  const prevSlot = existing.assets?.[slot.file] || {};
-  existing.assets = existing.assets || {};
-  existing.assets[slot.file] = {
-    ...prevSlot,
-    status: 'custom_ready',
-    target_width: slot.target_width,
-    target_height: slot.target_height,
-    aspect_ratio: slot.aspect_ratio,
-    prompt: prevSlot.prompt || buildDefaultNanoBananaPrompt(slot, mergedMeta),
-    source_fallback: null,
-    reason: null,
-    uploaded_at: new Date().toISOString()
-  };
-  writeTemplateAssetStatus(templateDir, existing);
+  if (!slot.is_internal) {
+    const existing = readTemplateAssetStatus(templateDir) || { version: 1, assets: {} };
+    const prevSlot = existing.assets?.[slot.file] || {};
+    existing.assets = existing.assets || {};
+    existing.assets[slot.file] = {
+      ...prevSlot,
+      status: 'custom_ready',
+      target_width: slot.target_width,
+      target_height: slot.target_height,
+      aspect_ratio: slot.aspect_ratio,
+      prompt: prevSlot.prompt || buildDefaultNanoBananaPrompt(slot, mergedMeta),
+      source_fallback: null,
+      reason: null,
+      uploaded_at: new Date().toISOString()
+    };
+    writeTemplateAssetStatus(templateDir, existing);
+  }
+
+  // Keep static fallback templates-catalog.json thumbnail_url fresh immediately
+  const freshThumbnailUrl = getTemplateThumbnailUrl(templatesDir, slug);
+  if (slot.file === 'showcase-thumb.jpg' || slot.file === 'hero-bg.jpg') {
+    const catalogJsonPath = path.resolve(templatesDir, '..', 'templates-catalog.json');
+    if (fs.existsSync(catalogJsonPath) && freshThumbnailUrl) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(catalogJsonPath, 'utf8'));
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.templates) ? parsed.templates : null);
+        if (list) {
+          const hit = list.find((t) => t?.slug === slug);
+          if (hit) {
+            hit.thumbnail_url = freshThumbnailUrl;
+            fs.writeFileSync(catalogJsonPath, `${JSON.stringify(parsed, null, 2)}\n`, 'utf8');
+          }
+        }
+      } catch {
+        // ignore catalog cache sync errors
+      }
+    }
+  }
 
   await syncTemplatesFromDisk(templatesDir, { force: true });
   const stat = fs.statSync(targetPath);
@@ -1099,7 +1195,7 @@ export async function saveTemplateAssetUpload(templatesDir, slug, slotFile, imag
     status: 'custom_ready',
     file_size_kb: Math.max(1, Math.round(stat.size / 1024)),
     current_url: `templates/${encodeURIComponent(slug)}/assets/${encodeURIComponent(slot.file)}?v=${Math.floor(stat.mtimeMs)}`,
-    thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
+    thumbnail_url: freshThumbnailUrl,
     summary: getTemplateAssetSummary(templatesDir, slug)
   };
 }
