@@ -154,14 +154,30 @@
   background-size:18px 18px;
   background-position:0 0, 0 9px, 9px -9px, -9px 0;
 }
-.asset-slot-preview.is-checkerboard img { object-fit:contain; padding:10px; }
+.asset-slot-preview.is-checkerboard-dark {
+  background-color:#111827;
+  background-image:
+    linear-gradient(45deg, #1f2937 25%, transparent 25%),
+    linear-gradient(-45deg, #1f2937 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1f2937 75%),
+    linear-gradient(-45deg, transparent 75%, #1f2937 75%);
+  background-size:18px 18px;
+  background-position:0 0, 0 9px, 9px -9px, -9px 0;
+}
+.asset-slot-preview.is-checkerboard img,
+.asset-slot-preview.is-checkerboard-dark img { object-fit:contain; padding:10px; }
 .asset-status-tag.is-optional { background:#e0e7ff; color:#3730a3; }
 .deco-bg-modal-backdrop { position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,.62); backdrop-filter:blur(6px); display:grid; place-items:center; padding:16px; }
 .deco-bg-modal-backdrop.hidden { display:none; }
-.deco-bg-modal { width:min(540px, 100%); max-height:92vh; overflow:auto; background:#ffffff; border-radius:18px; border:1px solid #e2e8f0; box-shadow:0 24px 60px rgba(15,23,42,.28); padding:1.25rem; display:grid; gap:.9rem; }
+.deco-bg-modal { width:min(560px, 100%); max-height:92vh; overflow:auto; background:#ffffff; border-radius:18px; border:1px solid #e2e8f0; box-shadow:0 24px 60px rgba(15,23,42,.28); padding:1.25rem; display:grid; gap:.9rem; }
 .deco-bg-preview-stage { width:100%; height:260px; border-radius:14px; border:1px solid #cbd5e1; display:grid; place-items:center; overflow:hidden; position:relative; }
-.deco-bg-preview-stage img { max-width:92%; max-height:240px; object-fit:contain; filter:drop-shadow(0 8px 16px rgba(15,23,42,.18)); }
+.deco-bg-preview-stage img { max-width:92%; max-height:240px; object-fit:contain; filter:drop-shadow(0 8px 16px rgba(15,23,42,.22)); }
+.deco-bg-stage-toggle { position:absolute; top:8px; right:8px; z-index:3; display:inline-flex; gap:4px; padding:3px; border-radius:999px; background:rgba(15,23,42,.72); backdrop-filter:blur(6px); }
+.deco-bg-stage-toggle button { border:0; border-radius:999px; padding:.22rem .58rem; font-size:.7rem; font-weight:700; cursor:pointer; background:transparent; color:#cbd5e1; }
+.deco-bg-stage-toggle button.is-active { background:#ffffff; color:#0f172a; }
 .deco-bg-controls { display:grid; gap:.65rem; padding:.8rem; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; font-size:.82rem; }
+.asset-slot-actions .danger-action { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; font-weight:700; }
+.asset-slot-actions .danger-action:hover { background:#fecaca; color:#991b1b; }
 .asset-upload-feedback { margin:.5rem 0 0; font-size:.82rem; font-weight:600; color:#15803d; }
 @media (max-width:720px) { .asset-slots-grid { grid-template-columns:1fr; } }
 

@@ -765,7 +765,7 @@ export const TEMPLATE_ASSET_SLOTS = [
   },
   {
     file: 'deco-1.webp',
-    label: 'Dekorasi Melayang 1 (Pojok Atas)',
+    label: 'Dekorasi Melayang 1 (Halaman 2 · Pojok Atas)',
     target_width: 640,
     target_height: 640,
     aspect_ratio: '1:1',
@@ -776,7 +776,7 @@ export const TEMPLATE_ASSET_SLOTS = [
   },
   {
     file: 'deco-2.webp',
-    label: 'Dekorasi Melayang 2 (Aksen Seksi)',
+    label: 'Dekorasi Melayang 2 (Halaman 2 · Pojok Bawah)',
     target_width: 640,
     target_height: 640,
     aspect_ratio: '1:1',
@@ -1266,3 +1266,42 @@ export function updateTemplateAssetMark(templatesDir, slug, slotFile, { status, 
     summary: getTemplateAssetSummary(templatesDir, slug)
   };
 }
+
+export async function deleteTemplateDecorationAsset(templatesDir, slug, slotFile) {
+  if (!SLUG_REGEX.test(slug)) {
+    throw Object.assign(new Error('Slug template tidak valid.'), { status: 400 });
+  }
+  const slot = ALLOWED_ASSET_SLOT_MAP.get(slotFile);
+  if (!slot || !slot.is_decoration) {
+    throw Object.assign(new Error(`Hanya slot dekorasi melayang yang dapat dihapus: ${slotFile}`), { status: 400 });
+  }
+  const templateDir = path.resolve(templatesDir, slug);
+  if (!fs.existsSync(path.join(templateDir, 'index.html'))) {
+    throw Object.assign(new Error('Folder template tidak ditemukan.'), { status: 404 });
+  }
+
+  const assetsDir = path.join(templateDir, 'assets');
+  const targetPath = path.join(assetsDir, slot.file);
+  let existed = false;
+  if (fs.existsSync(targetPath)) {
+    existed = true;
+    fs.unlinkSync(targetPath);
+  }
+
+  const existing = readTemplateAssetStatus(templateDir);
+  if (existing && existing.assets && Object.prototype.hasOwnProperty.call(existing.assets, slot.file)) {
+    delete existing.assets[slot.file];
+    writeTemplateAssetStatus(templateDir, existing);
+  }
+
+  await syncTemplatesFromDisk(templatesDir, { force: true });
+  return {
+    slug,
+    slot_file: slot.file,
+    deleted: existed,
+    status: 'optional_empty',
+    thumbnail_url: getTemplateThumbnailUrl(templatesDir, slug),
+    summary: getTemplateAssetSummary(templatesDir, slug)
+  };
+}
+
