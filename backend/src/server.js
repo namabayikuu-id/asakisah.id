@@ -34,6 +34,13 @@ import {
   updateTemplateAssetMark
 } from './templateSync.js';
 import {
+  buildR2PublicUrl,
+  deleteR2Object,
+  normalizeR2Config,
+  putR2Object,
+  testR2Connection
+} from './r2Storage.js';
+import {
   AFFILIATE_COMMISSION_RATE,
   AFFILIATE_MIN_WITHDRAW_IDR,
   REFERRAL_DISCOUNT_IDR,
@@ -1126,20 +1133,468 @@ app.post('/api/auth/register-seller', authRateLimit, async (req, res, next) => {
 });
 
 // =============================================================================
-// CURATED BUILT-IN MUSIC LIBRARY
+// CURATED BUILT-IN MUSIC LIBRARY + CLOUDFLARE R2 STORAGE + YOUTUBE/SOUNDCLOUD
 // =============================================================================
 const MUSIC_LIBRARY = [
-  { id: 'gamelan-jawa', title: 'Gamelan Slendro Lembut', theme: 'Adat Jawa / Solo / Jogja', mood: 'Sakral & Hangat', file: 'assets/music/gamelan-jawa.wav' },
-  { id: 'bali-saron', title: 'Harmoni Pelog Bali', theme: 'Adat Bali & Nusantara', mood: 'Agung & Eksotis', file: 'assets/music/bali-saron.wav' },
-  { id: 'mandarin-guzheng', title: 'Guzheng Pentatonik Emas', theme: 'Imlek & Tionghoa', mood: 'Elegan & Klasik', file: 'assets/music/mandarin-guzheng.wav' },
-  { id: 'islami-oud', title: 'Alunan Hijaz Damai', theme: 'Islami & Syar\'i', mood: 'Khidmat & Tenang', file: 'assets/music/islami-oud.wav' },
-  { id: 'romantis-piano', title: 'Piano Romantis Lembut', theme: 'Modern & Floral', mood: 'Romantis & Intim', file: 'assets/music/romantis-piano.wav' },
-  { id: 'minang-seruling', title: 'Seruling & Talempong Nusantara', theme: 'Minang / Melayu / Adat', mood: 'Meriah & Tradisional', file: 'assets/music/minang-seruling.wav' }
+  { id: 'gamelan-jawa', title: 'Gamelan Slendro Lembut', theme: 'Adat Jawa / Solo / Jogja', mood: 'Sakral & Hangat', file: 'assets/music/gamelan-jawa.wav', builtin: true },
+  { id: 'bali-saron', title: 'Harmoni Pelog Bali', theme: 'Adat Bali & Nusantara', mood: 'Agung & Eksotis', file: 'assets/music/bali-saron.wav', builtin: true },
+  { id: 'mandarin-guzheng', title: 'Guzheng Pentatonik Emas', theme: 'Imlek & Tionghoa', mood: 'Elegan & Klasik', file: 'assets/music/mandarin-guzheng.wav', builtin: true },
+  { id: 'islami-oud', title: 'Alunan Hijaz Damai', theme: 'Islami & Syar\'i', mood: 'Khidmat & Tenang', file: 'assets/music/islami-oud.wav', builtin: true },
+  { id: 'romantis-piano', title: 'Piano Romantis Lembut', theme: 'Modern & Floral', mood: 'Romantis & Intim', file: 'assets/music/romantis-piano.wav', builtin: true },
+  { id: 'minang-seruling', title: 'Seruling & Talempong Nusantara', theme: 'Minang / Melayu / Adat', mood: 'Meriah & Tradisional', file: 'assets/music/minang-seruling.wav', builtin: true }
 ];
 const MUSIC_LIBRARY_MAP = new Map(MUSIC_LIBRARY.map((t) => [t.id, t]));
+const R2_STORAGE_SETTING_KEY = 'cloudflare_r2_storage';
+const CUSTOM_MUSIC_SETTING_KEY = 'custom_music_library';
 
-app.get('/api/music-library', (_req, res) => {
-  res.json({ tracks: MUSIC_LIBRARY });
+let r2SettingsCache = { data: null, expiresAt: 0 };
+let customMusicCache = { data: null, expiresAt: 0 };
+
+function parseExternalBacksound(input) {
+  if (!input || typeof input !== 'object') return null;
+  const rawUrl = String(input.url || '').trim();
+  if (!rawUrl) return null;
+  let parsed;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    throw Object.assign(new Error('URL backsound tidak valid. Masukkan tautan YouTube atau SoundCloud yang benar.'), { status: 400 });
+  }
+  if (!['http:', 'https:'].includes(parsed.protocol)) {
+    throw Object.assign(new Error('URL backsound harus menggunakan protokol https://.'), { status: 400 });
+  }
+  const host = parsed.hostname.toLowerCase();
+  const startRaw = Number(input.startSeconds ?? input.start_seconds ?? 0);
+  const startSeconds = Number.isFinite(startRaw) ? Math.max(0, Math.min(3600, Math.floor(startRaw))) : 0;
+  const customTitle = String(input.title || '').trim().slice(0, 120);
+
+  // YouTube (youtube.com, m.youtube.com, music.youtube.com, youtu.be)
+  if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/i.test(host)) {
+    let videoId = '';
+    if (host.includes('youtu.be')) {
+      videoId = parsed.pathname.split('/').filter(Boolean)[0] || '';
+    } else if (parsed.pathname.startsWith('/shorts/')) {
+      videoId = parsed.pathname.split('/')[2] || '';
+    } else if (parsed.pathname.startsWith('/embed/')) {
+      videoId = parsed.pathname.split('/')[2] || '';
+    } else {
+      videoId = parsed.searchParams.get('v') || '';
+    }
+    videoId = String(videoId).trim();
+    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+      throw Object.assign(new Error('ID video YouTube tidak dikenali. Gunakan link seperti https://youtu.be/xxxx atau https://www.youtube.com/watch?v=xxxx'), { status: 400 });
+    }
+    let resolvedStart = startSeconds;
+    if (resolvedStart === 0) {
+      const tParam = String(parsed.searchParams.get('t') || parsed.searchParams.get('start') || '').trim();
+      if (/^\d+s?$/i.test(tParam)) {
+        resolvedStart = Math.min(7200, Number.parseInt(tParam, 10) || 0);
+      } else {
+        const tm = tParam.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);
+        if (tm && (tm[1] || tm[2] || tm[3])) {
+          resolvedStart = Math.min(7200, (Number(tm[1] || 0) * 3600) + (Number(tm[2] || 0) * 60) + Number(tm[3] || 0));
+        }
+      }
+    }
+    return {
+      provider: 'youtube',
+      video_id: videoId,
+      url: `https://www.youtube.com/watch?v=${videoId}`,
+      start_seconds: resolvedStart,
+      title: customTitle || `YouTube Audio (${videoId})`
+    };
+  }
+
+  // SoundCloud (soundcloud.com, m.soundcloud.com)
+  if (/(^|\.)soundcloud\.com$/i.test(host)) {
+    const cleanPath = parsed.pathname.replace(/\/+$/, '');
+    if (!cleanPath || cleanPath.split('/').filter(Boolean).length < 2) {
+      throw Object.assign(new Error('Tautan SoundCloud harus mengarah langsung ke lagu (contoh: https://soundcloud.com/artis/judul-lagu).'), { status: 400 });
+    }
+    const cleanUrl = `https://soundcloud.com${cleanPath}`;
+    return {
+      provider: 'soundcloud',
+      video_id: null,
+      url: cleanUrl,
+      start_seconds: startSeconds,
+      title: customTitle || decodeURIComponent(cleanPath.split('/').pop() || 'SoundCloud Audio').replace(/[-_]+/g, ' ').slice(0, 90)
+    };
+  }
+
+  throw Object.assign(new Error('Hanya tautan YouTube atau SoundCloud yang didukung untuk backsound eksternal.'), { status: 400 });
+}
+
+async function getCloudflareR2Config({ force = false } = {}) {
+  const now = Date.now();
+  if (!force && r2SettingsCache.data && now < r2SettingsCache.expiresAt) {
+    return r2SettingsCache.data;
+  }
+  const envCfg = normalizeR2Config(config.r2);
+  let dbVal = null;
+  let updatedAt = null;
+  try {
+    const { rows } = await pool.query(
+      'SELECT setting_value, updated_at FROM platform_settings WHERE setting_key = $1',
+      [R2_STORAGE_SETTING_KEY]
+    );
+    if (rows[0]?.setting_value && typeof rows[0].setting_value === 'object') {
+      dbVal = rows[0].setting_value;
+      updatedAt = rows[0].updated_at || null;
+    }
+  } catch {
+    // fallback to env config
+  }
+
+  let effective;
+  let source = 'none';
+  if (dbVal && (dbVal.account_id || dbVal.bucket_name || dbVal.public_base_url)) {
+    const decryptedSecret = dbVal.encrypted_secret
+      ? decryptPortalKey(dbVal.encrypted_secret, config.jwtSecret)
+      : '';
+    effective = normalizeR2Config({
+      accountId: dbVal.account_id || envCfg.accountId,
+      bucketName: dbVal.bucket_name || envCfg.bucketName,
+      accessKeyId: dbVal.access_key_id || envCfg.accessKeyId,
+      secretAccessKey: decryptedSecret || envCfg.secretAccessKey,
+      publicBaseUrl: dbVal.public_base_url || envCfg.publicBaseUrl,
+      enabled: dbVal.enabled !== undefined ? Boolean(dbVal.enabled) : envCfg.enabled
+    });
+    source = 'database';
+  } else if (envCfg.configured) {
+    effective = envCfg;
+    source = 'env';
+  } else {
+    effective = normalizeR2Config({ enabled: false });
+    source = 'none';
+  }
+
+  const wrapped = { ...effective, source, updatedAt };
+  r2SettingsCache = { data: wrapped, expiresAt: now + 30_000 };
+  return wrapped;
+}
+
+async function saveCloudflareR2Config(input, adminId) {
+  const existing = await getCloudflareR2Config({ force: true });
+  const nextSecret = String(input.secretAccessKey || '').trim() || existing.secretAccessKey || '';
+  const encryptedSecret = nextSecret ? encryptPortalKey(nextSecret, config.jwtSecret) : null;
+  const payload = {
+    account_id: String(input.accountId ?? existing.accountId ?? '').trim().slice(0, 120),
+    bucket_name: String(input.bucketName ?? existing.bucketName ?? '').trim().slice(0, 120),
+    access_key_id: String(input.accessKeyId ?? existing.accessKeyId ?? '').trim().slice(0, 160),
+    encrypted_secret: encryptedSecret,
+    public_base_url: String(input.publicBaseUrl ?? existing.publicBaseUrl ?? '').trim().replace(/\/+$/, '').slice(0, 260),
+    enabled: Boolean(input.enabled)
+  };
+  await pool.query(
+    `INSERT INTO platform_settings (setting_key, setting_value, updated_by, updated_at)
+     VALUES ($1, $2::jsonb, $3, NOW())
+     ON CONFLICT (setting_key) DO UPDATE
+       SET setting_value = EXCLUDED.setting_value,
+           updated_by = EXCLUDED.updated_by,
+           updated_at = NOW()`,
+    [R2_STORAGE_SETTING_KEY, JSON.stringify(payload), adminId]
+  );
+  return getCloudflareR2Config({ force: true });
+}
+
+function sanitizeR2ConfigForResponse(cfg) {
+  return {
+    account_id: cfg.accountId || '',
+    bucket_name: cfg.bucketName || '',
+    access_key_id: cfg.accessKeyId || '',
+    has_secret_key: Boolean(cfg.secretAccessKey),
+    public_base_url: cfg.publicBaseUrl || '',
+    enabled: Boolean(cfg.enabled),
+    configured: Boolean(cfg.configured),
+    active: Boolean(cfg.active),
+    source: cfg.source || 'none',
+    updated_at: cfg.updatedAt || null
+  };
+}
+
+async function getCustomMusicLibraryState({ force = false } = {}) {
+  const now = Date.now();
+  if (!force && customMusicCache.data && now < customMusicCache.expiresAt) {
+    return customMusicCache.data;
+  }
+  try {
+    const { rows } = await pool.query(
+      'SELECT setting_value FROM platform_settings WHERE setting_key = $1',
+      [CUSTOM_MUSIC_SETTING_KEY]
+    );
+    const val = rows[0]?.setting_value && typeof rows[0].setting_value === 'object' ? rows[0].setting_value : {};
+    const stateObj = {
+      tracks: Array.isArray(val.tracks) ? val.tracks : [],
+      builtinR2Urls: val.builtin_r2_urls && typeof val.builtin_r2_urls === 'object' ? val.builtin_r2_urls : {}
+    };
+    customMusicCache = { data: stateObj, expiresAt: now + 30_000 };
+    return stateObj;
+  } catch {
+    return { tracks: [], builtinR2Urls: {} };
+  }
+}
+
+async function saveCustomMusicLibraryState(nextState, adminId) {
+  const payload = {
+    tracks: Array.isArray(nextState.tracks) ? nextState.tracks : [],
+    builtin_r2_urls: nextState.builtinR2Urls && typeof nextState.builtinR2Urls === 'object' ? nextState.builtinR2Urls : {}
+  };
+  await pool.query(
+    `INSERT INTO platform_settings (setting_key, setting_value, updated_by, updated_at)
+     VALUES ($1, $2::jsonb, $3, NOW())
+     ON CONFLICT (setting_key) DO UPDATE
+       SET setting_value = EXCLUDED.setting_value,
+           updated_by = EXCLUDED.updated_by,
+           updated_at = NOW()`,
+    [CUSTOM_MUSIC_SETTING_KEY, JSON.stringify(payload), adminId]
+  );
+  customMusicCache = { data: { tracks: payload.tracks, builtinR2Urls: payload.builtin_r2_urls }, expiresAt: Date.now() + 30_000 };
+  return customMusicCache.data;
+}
+
+async function getEffectiveMusicLibrary({ force = false } = {}) {
+  const [customState, r2Cfg] = await Promise.all([
+    getCustomMusicLibraryState({ force }),
+    getCloudflareR2Config({ force })
+  ]);
+  const builtinTracks = MUSIC_LIBRARY.map((t) => {
+    const r2Url = customState.builtinR2Urls?.[t.id] || null;
+    return {
+      ...t,
+      url: r2Url || null,
+      storage: r2Url ? 'r2' : 'local'
+    };
+  });
+  const customTracks = (customState.tracks || []).map((t) => ({
+    ...t,
+    builtin: false,
+    storage: t.url && /^https?:\/\//i.test(t.url) ? 'r2' : 'local'
+  }));
+  return {
+    tracks: [...customTracks, ...builtinTracks],
+    r2_active: Boolean(r2Cfg.active)
+  };
+}
+
+async function findMusicTrackById(trackId) {
+  if (!trackId) return null;
+  const { tracks } = await getEffectiveMusicLibrary();
+  return tracks.find((t) => t.id === trackId) || null;
+}
+
+app.get('/api/music-library', async (_req, res, next) => {
+  try {
+    const lib = await getEffectiveMusicLibrary();
+    res.json(lib);
+  } catch (error) { next(error); }
+});
+
+app.get('/api/master/storage/r2', requireAuth, requirePermission('templates.manage'), async (_req, res, next) => {
+  try {
+    const [r2Cfg, lib] = await Promise.all([
+      getCloudflareR2Config({ force: true }),
+      getEffectiveMusicLibrary({ force: true })
+    ]);
+    res.json({
+      r2: sanitizeR2ConfigForResponse(r2Cfg),
+      music_stats: {
+        total: lib.tracks.length,
+        on_r2: lib.tracks.filter((t) => t.storage === 'r2').length,
+        custom: lib.tracks.filter((t) => !t.builtin).length
+      },
+      tracks: lib.tracks
+    });
+  } catch (error) { next(error); }
+});
+
+app.put('/api/master/storage/r2', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const saved = await saveCloudflareR2Config(req.body || {}, req.admin.id);
+    await writeAuditLog(req.admin.id, 'r2_storage_settings_updated', {
+      enabled: saved.enabled,
+      configured: saved.configured,
+      bucket: saved.bucketName
+    });
+    res.json({
+      r2: sanitizeR2ConfigForResponse(saved),
+      message: saved.active
+        ? 'Konfigurasi Cloudflare R2 tersimpan & AKTIF (egress gratis CDN).'
+        : 'Konfigurasi Cloudflare R2 tersimpan.'
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/master/storage/r2/test', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const stored = await getCloudflareR2Config({ force: true });
+    const candidate = normalizeR2Config({
+      accountId: req.body?.accountId || stored.accountId,
+      bucketName: req.body?.bucketName || stored.bucketName,
+      accessKeyId: req.body?.accessKeyId || stored.accessKeyId,
+      secretAccessKey: req.body?.secretAccessKey || stored.secretAccessKey,
+      publicBaseUrl: req.body?.publicBaseUrl || stored.publicBaseUrl,
+      enabled: true
+    });
+    const result = await testR2Connection(candidate);
+    res.json({
+      ok: true,
+      ...result,
+      message: result.publicReachable
+        ? 'Koneksi tulis & domain publik Cloudflare R2 berhasil terverifikasi!'
+        : 'Upload ke bucket R2 berhasil, namun URL publik belum dapat diakses (pastikan Public Access / Custom Domain aktif di dashboard R2).'
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/master/storage/r2/migrate-music', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const r2Cfg = await getCloudflareR2Config({ force: true });
+    if (!r2Cfg.active) {
+      return res.status(400).json({ message: 'Aktifkan dan lengkapi konfigurasi Cloudflare R2 terlebih dahulu sebelum migrasi musik.' });
+    }
+    const customState = await getCustomMusicLibraryState({ force: true });
+    const nextBuiltinUrls = { ...(customState.builtinR2Urls || {}) };
+    let migrated = 0;
+
+    for (const track of MUSIC_LIBRARY) {
+      const localPath = path.join(FRONTEND_DIR, track.file);
+      if (!fs.existsSync(localPath)) continue;
+      const buf = fs.readFileSync(localPath);
+      const ext = path.extname(localPath).toLowerCase();
+      const mime = ext === '.mp3' ? 'audio/mpeg' : ext === '.ogg' ? 'audio/ogg' : 'audio/wav';
+      const uploaded = await putR2Object(r2Cfg, {
+        key: `musics/builtin/${path.basename(localPath)}`,
+        body: buf,
+        contentType: mime
+      });
+      nextBuiltinUrls[track.id] = uploaded.publicUrl;
+      migrated += 1;
+    }
+
+    const nextCustomTracks = [];
+    for (const track of customState.tracks || []) {
+      if (track.storage !== 'r2' && track.file) {
+        const localPath = path.join(FRONTEND_DIR, track.file);
+        if (fs.existsSync(localPath)) {
+          const buf = fs.readFileSync(localPath);
+          const ext = path.extname(localPath).toLowerCase();
+          const mime = ext === '.mp3' ? 'audio/mpeg' : ext === '.ogg' ? 'audio/ogg' : 'audio/wav';
+          const uploaded = await putR2Object(r2Cfg, {
+            key: `musics/custom/${path.basename(localPath)}`,
+            body: buf,
+            contentType: mime
+          });
+          nextCustomTracks.push({ ...track, url: uploaded.publicUrl, storage_key: uploaded.key, storage: 'r2' });
+          migrated += 1;
+          continue;
+        }
+      }
+      nextCustomTracks.push(track);
+    }
+
+    await saveCustomMusicLibraryState({ tracks: nextCustomTracks, builtinR2Urls: nextBuiltinUrls }, req.admin.id);
+    const lib = await getEffectiveMusicLibrary({ force: true });
+    await writeAuditLog(req.admin.id, 'r2_music_library_migrated', { migrated });
+    res.json({
+      migrated,
+      tracks: lib.tracks,
+      message: `${migrated} file musik berhasil dipindahkan ke Cloudflare R2 CDN!`
+    });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/master/music-library', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const title = String(req.body?.title || '').trim().slice(0, 120);
+    const theme = String(req.body?.theme || 'Custom Koleksi').trim().slice(0, 80);
+    const mood = String(req.body?.mood || 'Elegan & Romantis').trim().slice(0, 80);
+    const originalName = String(req.body?.originalName || 'track.mp3').trim();
+    const contentBase64 = String(req.body?.contentBase64 || '').replace(/^data:[^;]+;base64,/i, '').replace(/\s+/g, '');
+    if (!title || !contentBase64) {
+      return res.status(400).json({ message: 'Judul lagu dan file audio wajib diisi.' });
+    }
+    const buf = Buffer.from(contentBase64, 'base64');
+    if (!buf.length || buf.length > 10 * 1024 * 1024) {
+      return res.status(400).json({ message: 'Ukuran file musik maksimal 10 MB.' });
+    }
+    const rawExt = path.extname(originalName).toLowerCase();
+    const ext = ['.mp3', '.ogg', '.wav', '.m4a'].includes(rawExt) ? rawExt : '.mp3';
+    const mime = ext === '.mp3' ? 'audio/mpeg' : ext === '.ogg' ? 'audio/ogg' : ext === '.m4a' ? 'audio/mp4' : 'audio/wav';
+    const slugId = `custom-${slugifyText(title, 'track')}-${Date.now().toString(36)}`.slice(0, 64);
+    const fileName = `${slugId}${ext}`;
+
+    const r2Cfg = await getCloudflareR2Config({ force: true });
+    let publicUrl = null;
+    let storageKey = null;
+    let localRelFile = null;
+
+    if (r2Cfg.active) {
+      const uploaded = await putR2Object(r2Cfg, {
+        key: `musics/custom/${fileName}`,
+        body: buf,
+        contentType: mime
+      });
+      publicUrl = uploaded.publicUrl;
+      storageKey = uploaded.key;
+    } else {
+      const musicDir = path.join(FRONTEND_DIR, 'assets', 'music');
+      fs.mkdirSync(musicDir, { recursive: true });
+      fs.writeFileSync(path.join(musicDir, fileName), buf);
+      localRelFile = `assets/music/${fileName}`;
+    }
+
+    const customState = await getCustomMusicLibraryState({ force: true });
+    const newTrack = {
+      id: slugId,
+      title,
+      theme,
+      mood,
+      file: localRelFile,
+      url: publicUrl,
+      storage_key: storageKey,
+      storage: publicUrl ? 'r2' : 'local',
+      byte_size: buf.length,
+      uploaded_at: new Date().toISOString()
+    };
+    const nextTracks = [newTrack, ...(customState.tracks || [])];
+    await saveCustomMusicLibraryState({ ...customState, tracks: nextTracks }, req.admin.id);
+    await writeAuditLog(req.admin.id, 'music_library_track_uploaded', { id: slugId, storage: newTrack.storage, bytes: buf.length });
+    const lib = await getEffectiveMusicLibrary({ force: true });
+    res.status(201).json({
+      track: newTrack,
+      tracks: lib.tracks,
+      message: publicUrl
+        ? `Lagu "${title}" berhasil diunggah ke Cloudflare R2 CDN (${Math.ceil(buf.length / 1024)} KB)!`
+        : `Lagu "${title}" tersimpan di katalog musik lokal (${Math.ceil(buf.length / 1024)} KB). Aktifkan R2 kapan saja untuk migrasi otomatis.`
+    });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/master/music-library/:trackId', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const trackId = String(req.params.trackId || '').trim();
+    const customState = await getCustomMusicLibraryState({ force: true });
+    const target = (customState.tracks || []).find((t) => t.id === trackId);
+    if (!target) {
+      return res.status(404).json({ message: 'Lagu kustom tidak ditemukan (lagu bawaan tidak dapat dihapus).' });
+    }
+    if (target.storage_key) {
+      const r2Cfg = await getCloudflareR2Config({ force: true });
+      if (r2Cfg.configured) {
+        await deleteR2Object(r2Cfg, target.storage_key).catch(() => {});
+      }
+    }
+    if (target.file) {
+      const localPath = path.join(FRONTEND_DIR, target.file);
+      if (fs.existsSync(localPath)) {
+        try { fs.unlinkSync(localPath); } catch { /* ignore */ }
+      }
+    }
+    const nextTracks = (customState.tracks || []).filter((t) => t.id !== trackId);
+    await saveCustomMusicLibraryState({ ...customState, tracks: nextTracks }, req.admin.id);
+    const lib = await getEffectiveMusicLibrary({ force: true });
+    res.json({ tracks: lib.tracks, message: `Lagu "${target.title}" dihapus dari katalog.` });
+  } catch (error) { next(error); }
 });
 
 // =============================================================================
@@ -1345,7 +1800,7 @@ app.get('/api/public/invitations/:publicSlug', async (req, res, next) => {
     ]);
 
     const presetId = item.asset_data?.backsound_preset;
-    const presetTrack = presetId ? MUSIC_LIBRARY_MAP.get(presetId) : null;
+    const presetTrack = presetId ? await findMusicTrackById(presetId) : null;
 
     res.json({
       invitation: {
@@ -1359,7 +1814,8 @@ app.get('/api/public/invitations/:publicSlug', async (req, res, next) => {
         design: item.design_data || {},
         assets: {
           ...(item.asset_data || {}),
-          backsound_preset_file: presetTrack ? presetTrack.file : null,
+          backsound_preset_file: presetTrack ? (presetTrack.file || null) : null,
+          backsound_preset_url: presetTrack ? (presetTrack.url || null) : null,
           backsound_preset_title: presetTrack ? presetTrack.title : null
         },
         share_config: item.share_config || {},
@@ -1384,7 +1840,7 @@ app.get('/api/public/invitations/:publicSlug/assets/:uploadId', async (req, res,
       return res.status(400).json({ message: 'Permintaan aset tidak valid.' });
     }
     const { rows } = await pool.query(`
-      SELECT u.original_name, u.mime_type, u.file_data, w.expires_at, w.published_at, w.created_at AS workspace_created_at
+      SELECT u.original_name, u.mime_type, u.file_data, u.public_url, w.expires_at, w.published_at, w.created_at AS workspace_created_at
       FROM workspace_uploads u
       JOIN client_template_workspaces w ON w.client_id = u.client_id AND w.seller_id = u.seller_id
       WHERE w.public_slug = $1 AND w.is_published = TRUE AND u.id = $2
@@ -1393,6 +1849,9 @@ app.get('/api/public/invitations/:publicSlug/assets/:uploadId', async (req, res,
     if (!upload) return res.status(404).json({ message: 'Aset tidak ditemukan.' });
     if (computeInvitationExpiryMeta(upload).is_expired) {
       return res.status(410).json({ code: 'INVITATION_EXPIRED', message: 'Masa aktif undangan telah berakhir.' });
+    }
+    if (upload.public_url && /^https?:\/\//i.test(upload.public_url)) {
+      return res.redirect(302, upload.public_url);
     }
     res.setHeader('Content-Type', upload.mime_type);
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -4108,7 +4567,7 @@ async function handleInvitationExport(req, res, next, { clientId, sellerAdminId 
 
     const [uploadsRes, rsvpsRes] = await Promise.all([
       pool.query(
-        'SELECT id, file_type, original_name, mime_type, file_data FROM workspace_uploads WHERE client_id = $1 ORDER BY id ASC',
+        'SELECT id, file_type, original_name, mime_type, file_data, public_url FROM workspace_uploads WHERE client_id = $1 ORDER BY id ASC',
         [clientId]
       ),
       pool.query(
@@ -4121,7 +4580,12 @@ async function handleInvitationExport(req, res, next, { clientId, sellerAdminId 
       ? item.design_data
       : (item.template_design_data || {});
     const assetData = item.asset_data || {};
-    const presetTrack = assetData.backsound_preset ? MUSIC_LIBRARY_MAP.get(assetData.backsound_preset) : null;
+    const presetTrack = assetData.backsound_preset ? await findMusicTrackById(assetData.backsound_preset) : null;
+    const enrichedAssetData = {
+      ...assetData,
+      backsound_preset_url: presetTrack?.url || null,
+      backsound_preset_title: presetTrack?.title || null
+    };
     const fileSlug = slugifyText(item.public_slug || item.invitation_title || item.company_name, `undangan-${clientId}`);
     const publicBaseUrl = resolveFrontendBaseUrl(req);
 
@@ -4133,7 +4597,7 @@ async function handleInvitationExport(req, res, next, { clientId, sellerAdminId 
         templateName: item.template_name,
         invitationTitle: item.invitation_title || item.company_name,
         designData,
-        assetData,
+        assetData: enrichedAssetData,
         shareConfig: item.share_config || {},
         rsvps: rsvpsRes.rows,
         uploads: uploadsRes.rows,
@@ -4154,7 +4618,7 @@ async function handleInvitationExport(req, res, next, { clientId, sellerAdminId 
       publicBaseUrl,
       invitationTitle: item.invitation_title || item.company_name,
       designData,
-      assetData,
+      assetData: enrichedAssetData,
       shareConfig: item.share_config || {},
       rsvps: rsvpsRes.rows,
       uploads: uploadsRes.rows,
@@ -4505,12 +4969,13 @@ app.put('/api/client-portal/orders/:clientId/assets', requireAuth, requirePermis
     const clientId = Number(req.params.clientId);
     const ws = await getEditableClientWorkspace(clientId, req.admin.id);
     if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
+    const externalBacksound = req.body?.externalBacksound ? parseExternalBacksound(req.body.externalBacksound) : null;
     const hasPreset = req.body?.backsoundPreset !== undefined;
-    const presetId = hasPreset && req.body.backsoundPreset ? String(req.body.backsoundPreset).trim() : null;
-    if (presetId && !MUSIC_LIBRARY_MAP.has(presetId)) {
+    const presetId = (!externalBacksound && hasPreset && req.body.backsoundPreset) ? String(req.body.backsoundPreset).trim() : null;
+    if (presetId && !(await findMusicTrackById(presetId))) {
       return res.status(400).json({ message: 'Musik perpustakaan tidak ditemukan.' });
     }
-    const backsoundUploadId = (req.body?.backsoundUploadId === null || req.body?.backsoundUploadId === undefined || presetId)
+    const backsoundUploadId = (req.body?.backsoundUploadId === null || req.body?.backsoundUploadId === undefined || presetId || externalBacksound)
       ? null
       : Number(req.body.backsoundUploadId);
     if (backsoundUploadId !== null && !Number.isInteger(backsoundUploadId)) {
@@ -4521,15 +4986,22 @@ app.put('/api/client-portal/orders/:clientId/assets', requireAuth, requirePermis
       if (!upload.rows[0]) return res.status(404).json({ message: 'File musik tidak ditemukan.' });
     }
     const nextAssets = { ...(ws.asset_data || {}) };
-    if (presetId) {
+    if (externalBacksound) {
+      nextAssets.backsound_external = externalBacksound;
+      delete nextAssets.backsound_preset;
+      delete nextAssets.backsound_upload_id;
+    } else if (presetId) {
       nextAssets.backsound_preset = presetId;
       delete nextAssets.backsound_upload_id;
+      delete nextAssets.backsound_external;
     } else if (backsoundUploadId !== null) {
       nextAssets.backsound_upload_id = backsoundUploadId;
       delete nextAssets.backsound_preset;
+      delete nextAssets.backsound_external;
     } else {
       delete nextAssets.backsound_upload_id;
       delete nextAssets.backsound_preset;
+      delete nextAssets.backsound_external;
     }
     const { rows } = await pool.query(
       'UPDATE client_template_workspaces SET asset_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2 RETURNING asset_data',
@@ -4545,7 +5017,7 @@ app.get('/api/client-portal/orders/:clientId/uploads', requireAuth, requirePermi
     const ws = await getEditableClientWorkspace(clientId, req.admin.id);
     if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
     const { rows } = await pool.query(`
-      SELECT id, client_id, file_type, original_name, mime_type, byte_size, created_at
+      SELECT id, client_id, file_type, original_name, mime_type, byte_size, public_url, created_at
       FROM workspace_uploads WHERE client_id = $1 ORDER BY created_at DESC
     `, [clientId]);
     res.json({ uploads: rows });
@@ -4559,10 +5031,25 @@ app.post('/api/client-portal/orders/:clientId/uploads', requireAuth, requirePerm
     if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
     const upload = parseWorkspaceUpload({ ...(req.body || {}), clientId });
     if (!upload) return res.status(400).json({ message: 'File tidak valid. Gunakan gambar atau musik hingga 3 MB.' });
+    let storageKey = null;
+    let publicUrl = null;
+    let dbFileData = upload.fileData;
+    const r2Cfg = await getCloudflareR2Config();
+    if (r2Cfg.active) {
+      const safeFile = upload.originalName.replace(/[^a-z0-9._-]+/gi, '-').slice(0, 80) || 'file';
+      const uploaded = await putR2Object(r2Cfg, {
+        key: `workspaces/client-${clientId}/${Date.now()}-${safeFile}`,
+        body: upload.fileData,
+        contentType: upload.mimeType
+      });
+      storageKey = uploaded.key;
+      publicUrl = uploaded.publicUrl;
+      dbFileData = Buffer.alloc(0);
+    }
     const { rows } = await pool.query(`
-      INSERT INTO workspace_uploads (seller_id, client_id, file_type, original_name, mime_type, byte_size, file_data)
-      VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id, client_id, file_type, original_name, mime_type, byte_size, created_at
-    `, [ws.seller_id, clientId, upload.fileType, upload.originalName, upload.mimeType, upload.fileData.length, upload.fileData]);
+      INSERT INTO workspace_uploads (seller_id, client_id, file_type, original_name, mime_type, byte_size, file_data, storage_key, public_url)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id, client_id, file_type, original_name, mime_type, byte_size, public_url, created_at
+    `, [ws.seller_id, clientId, upload.fileType, upload.originalName, upload.mimeType, upload.fileData.length, dbFileData, storageKey, publicUrl]);
     res.status(201).json({ upload: rows[0] });
   } catch (error) { next(error); }
 });
@@ -4573,8 +5060,11 @@ app.get('/api/client-portal/orders/:clientId/uploads/:uploadId/download', requir
     const uploadId = Number(req.params.uploadId);
     const ws = await getEditableClientWorkspace(clientId, req.admin.id);
     if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
-    const { rows } = await pool.query('SELECT original_name, mime_type, file_data FROM workspace_uploads WHERE id = $1 AND client_id = $2', [uploadId, clientId]);
+    const { rows } = await pool.query('SELECT original_name, mime_type, file_data, public_url FROM workspace_uploads WHERE id = $1 AND client_id = $2', [uploadId, clientId]);
     if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
+    if (rows[0].public_url && /^https?:\/\//i.test(rows[0].public_url)) {
+      return res.redirect(302, rows[0].public_url);
+    }
     const filename = rows[0].original_name.replace(/[\r\n"]/g, '_');
     res.setHeader('Content-Type', rows[0].mime_type);
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -4590,8 +5080,12 @@ app.delete('/api/client-portal/orders/:clientId/uploads/:uploadId', requireAuth,
     const uploadId = Number(req.params.uploadId);
     const ws = await getEditableClientWorkspace(clientId, req.admin.id);
     if (!ws || !ws.allow_client_edit) return res.status(403).json({ message: 'Akses edit mandiri tidak aktif.' });
-    const { rows } = await pool.query('DELETE FROM workspace_uploads WHERE id = $1 AND client_id = $2 RETURNING id', [uploadId, clientId]);
+    const { rows } = await pool.query('DELETE FROM workspace_uploads WHERE id = $1 AND client_id = $2 RETURNING id, storage_key', [uploadId, clientId]);
     if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
+    if (rows[0].storage_key) {
+      const r2Cfg = await getCloudflareR2Config();
+      if (r2Cfg.configured) await deleteR2Object(r2Cfg, rows[0].storage_key).catch(() => {});
+    }
     res.status(204).end();
   } catch (error) { next(error); }
 });
@@ -6090,12 +6584,13 @@ app.get('/api/client-workspace/:clientId/assets', requireAuth, requireActiveSell
 app.put('/api/client-workspace/:clientId/assets', requireAuth, requireActiveSeller, requirePermission('clients.manage'), async (req, res, next) => {
   try {
     const clientId = Number(req.params.clientId);
+    const externalBacksound = req.body?.externalBacksound ? parseExternalBacksound(req.body.externalBacksound) : null;
     const hasPreset = req.body?.backsoundPreset !== undefined;
-    const presetId = hasPreset && req.body.backsoundPreset ? String(req.body.backsoundPreset).trim() : null;
-    if (presetId && !MUSIC_LIBRARY_MAP.has(presetId)) {
+    const presetId = (!externalBacksound && hasPreset && req.body.backsoundPreset) ? String(req.body.backsoundPreset).trim() : null;
+    if (presetId && !(await findMusicTrackById(presetId))) {
       return res.status(400).json({ message: 'Musik perpustakaan tidak ditemukan.' });
     }
-    const backsoundUploadId = (req.body?.backsoundUploadId === null || req.body?.backsoundUploadId === undefined || presetId)
+    const backsoundUploadId = (req.body?.backsoundUploadId === null || req.body?.backsoundUploadId === undefined || presetId || externalBacksound)
       ? null
       : Number(req.body.backsoundUploadId);
     if (!Number.isInteger(clientId) || (backsoundUploadId !== null && !Number.isInteger(backsoundUploadId))) {
@@ -6114,21 +6609,33 @@ app.put('/api/client-workspace/:clientId/assets', requireAuth, requireActiveSell
     );
     if (!current.rows[0]) return res.status(404).json({ message: 'Workspace klien tidak ditemukan.' });
     const nextAssets = { ...(current.rows[0].asset_data || {}) };
-    if (presetId) {
+    if (externalBacksound) {
+      nextAssets.backsound_external = externalBacksound;
+      delete nextAssets.backsound_preset;
+      delete nextAssets.backsound_upload_id;
+    } else if (presetId) {
       nextAssets.backsound_preset = presetId;
       delete nextAssets.backsound_upload_id;
+      delete nextAssets.backsound_external;
     } else if (backsoundUploadId !== null) {
       nextAssets.backsound_upload_id = backsoundUploadId;
       delete nextAssets.backsound_preset;
+      delete nextAssets.backsound_external;
     } else {
       delete nextAssets.backsound_upload_id;
       delete nextAssets.backsound_preset;
+      delete nextAssets.backsound_external;
     }
     const { rows } = await pool.query(
       'UPDATE client_template_workspaces SET asset_data = $1::jsonb, updated_at = NOW() WHERE client_id = $2 AND seller_id = $3 RETURNING asset_data',
       [JSON.stringify(nextAssets), clientId, req.admin.id]
     );
-    await writeAuditLog(req.admin.id, 'workspace_backsound_updated', { clientId, uploadId: backsoundUploadId, presetId });
+    await writeAuditLog(req.admin.id, 'workspace_backsound_updated', {
+      clientId,
+      uploadId: backsoundUploadId,
+      presetId,
+      externalProvider: externalBacksound?.provider || null
+    });
     res.json({ assets: rows[0].asset_data });
   } catch (error) { next(error); }
 });
@@ -6357,7 +6864,7 @@ app.get('/api/workspace-uploads', requireAuth, requireActiveSeller, requirePermi
     if (clientId !== null && !Number.isInteger(clientId)) return res.status(400).json({ message: 'ID klien tidak valid.' });
     const { rows } = await pool.query(`
       SELECT u.id, u.client_id, c.company_name AS client_name, c.client_code, u.file_type,
-        u.original_name, u.mime_type, u.byte_size, u.created_at
+        u.original_name, u.mime_type, u.byte_size, u.public_url, u.created_at
       FROM workspace_uploads u
       JOIN clients c ON c.id = u.client_id AND c.seller_id = u.seller_id
       WHERE u.seller_id = $1 AND ($2::int IS NULL OR u.client_id = $2)
@@ -6373,11 +6880,26 @@ app.post('/api/workspace-uploads', requireAuth, requireActiveSeller, requirePerm
     if (!upload) return res.status(400).json({ message: 'File tidak valid. Gunakan gambar atau musik hingga 3 MB.' });
     const client = await pool.query('SELECT id, company_name FROM clients WHERE id = $1 AND seller_id = $2', [upload.clientId, req.admin.id]);
     if (!client.rows[0]) return res.status(404).json({ message: 'Klien tidak ditemukan pada workspace Anda.' });
+    let storageKey = null;
+    let publicUrl = null;
+    let dbFileData = upload.fileData;
+    const r2Cfg = await getCloudflareR2Config();
+    if (r2Cfg.active) {
+      const safeFile = upload.originalName.replace(/[^a-z0-9._-]+/gi, '-').slice(0, 80) || 'file';
+      const uploaded = await putR2Object(r2Cfg, {
+        key: `workspaces/client-${upload.clientId}/${Date.now()}-${safeFile}`,
+        body: upload.fileData,
+        contentType: upload.mimeType
+      });
+      storageKey = uploaded.key;
+      publicUrl = uploaded.publicUrl;
+      dbFileData = Buffer.alloc(0);
+    }
     const { rows } = await pool.query(`
-      INSERT INTO workspace_uploads (seller_id, client_id, file_type, original_name, mime_type, byte_size, file_data)
-      VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id, client_id, file_type, original_name, mime_type, byte_size, created_at
-    `, [req.admin.id, upload.clientId, upload.fileType, upload.originalName, upload.mimeType, upload.fileData.length, upload.fileData]);
-    await writeAuditLog(req.admin.id, 'workspace_file_uploaded', { uploadId: rows[0].id, clientId: upload.clientId, fileType: upload.fileType });
+      INSERT INTO workspace_uploads (seller_id, client_id, file_type, original_name, mime_type, byte_size, file_data, storage_key, public_url)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id, client_id, file_type, original_name, mime_type, byte_size, public_url, created_at
+    `, [req.admin.id, upload.clientId, upload.fileType, upload.originalName, upload.mimeType, upload.fileData.length, dbFileData, storageKey, publicUrl]);
+    await writeAuditLog(req.admin.id, 'workspace_file_uploaded', { uploadId: rows[0].id, clientId: upload.clientId, fileType: upload.fileType, storage: publicUrl ? 'r2' : 'db' });
     res.status(201).json({ upload: { ...rows[0], client_name: client.rows[0].company_name } });
   } catch (error) { next(error); }
 });
@@ -6387,13 +6909,16 @@ app.get('/api/workspace-uploads/:id/download', requireAuth, requireActiveSeller,
     const uploadId = Number(req.params.id);
     if (!Number.isInteger(uploadId)) return res.status(400).json({ message: 'ID file tidak valid.' });
     const { rows } = await pool.query(`
-      SELECT u.original_name, u.mime_type, u.file_data
+      SELECT u.original_name, u.mime_type, u.file_data, u.public_url
       FROM workspace_uploads u
       JOIN clients c ON c.id = u.client_id AND c.seller_id = u.seller_id
       WHERE u.id = $1 AND u.seller_id = $2
     `, [uploadId, req.admin.id]);
     const upload = rows[0];
     if (!upload) return res.status(404).json({ message: 'File tidak ditemukan di workspace Anda.' });
+    if (upload.public_url && /^https?:\/\//i.test(upload.public_url)) {
+      return res.redirect(302, upload.public_url);
+    }
     const filename = upload.original_name.replace(/[\r\n"]/g, '_');
     res.setHeader('Content-Type', upload.mime_type);
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -6408,10 +6933,14 @@ app.delete('/api/workspace-uploads/:id', requireAuth, requireActiveSeller, requi
     const uploadId = Number(req.params.id);
     if (!Number.isInteger(uploadId)) return res.status(400).json({ message: 'ID file tidak valid.' });
     const { rows } = await pool.query(
-      'DELETE FROM workspace_uploads WHERE id = $1 AND seller_id = $2 RETURNING id, client_id',
+      'DELETE FROM workspace_uploads WHERE id = $1 AND seller_id = $2 RETURNING id, client_id, storage_key',
       [uploadId, req.admin.id]
     );
     if (!rows[0]) return res.status(404).json({ message: 'File tidak ditemukan.' });
+    if (rows[0].storage_key) {
+      const r2Cfg = await getCloudflareR2Config();
+      if (r2Cfg.configured) await deleteR2Object(r2Cfg, rows[0].storage_key).catch(() => {});
+    }
     await writeAuditLog(req.admin.id, 'workspace_file_deleted', { uploadId, clientId: rows[0].client_id });
     res.status(204).end();
   } catch (error) { next(error); }

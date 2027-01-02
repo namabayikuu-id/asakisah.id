@@ -410,6 +410,8 @@ export async function initializeDatabase() {
       ON workspace_uploads (seller_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS workspace_uploads_seller_client_idx
       ON workspace_uploads (seller_id, client_id);
+    ALTER TABLE workspace_uploads ADD COLUMN IF NOT EXISTS storage_key TEXT;
+    ALTER TABLE workspace_uploads ADD COLUMN IF NOT EXISTS public_url TEXT;
 
     CREATE TABLE IF NOT EXISTS design_revisions (
       id BIGSERIAL PRIMARY KEY,

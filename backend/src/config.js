@@ -86,6 +86,14 @@ export const config = {
   ),
   adminPortalKey: String(process.env.ADMIN_PORTAL_KEY || '').trim(),
   adminGoogleOnly: process.env.ADMIN_GOOGLE_ONLY === 'true',
+  r2: {
+    accountId: String(process.env.R2_ACCOUNT_ID || '').trim(),
+    bucketName: String(process.env.R2_BUCKET_NAME || '').trim(),
+    accessKeyId: String(process.env.R2_ACCESS_KEY_ID || '').trim(),
+    secretAccessKey: String(process.env.R2_SECRET_ACCESS_KEY || '').trim(),
+    publicBaseUrl: String(process.env.R2_PUBLIC_BASE_URL || '').trim().replace(/\/+$/, ''),
+    enabled: process.env.R2_ENABLED !== 'false'
+  },
   frontendOrigins: (process.env.FRONTEND_ORIGINS || '')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

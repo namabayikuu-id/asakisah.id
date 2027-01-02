@@ -590,6 +590,16 @@ function ensureFinanceUI() {
       <div id="admin-sec-body" style="display:grid;gap:.85rem;margin-top:.85rem"></div>
       <p id="admin-sec-status" class="muted" style="margin:.65rem 0 0;font-size:.82rem"></p>
     </article>
+    <article id="master-r2-storage-panel" class="panel hidden" style="min-height:0;margin-top:1.25rem">
+      <div class="panel-title">
+        <div>
+          <h2>Cloudflare R2 Storage (Egress Gratis) &amp; Katalog Musik MP3</h2>
+          <span>Simpan musik MP3 global &amp; upload klien di Cloudflare R2 (0 Rupiah bandwidth keluar) tanpa membebani VPS. Klien juga bisa memakai link YouTube/SoundCloud (0 KB).</span>
+        </div>
+        <span id="master-r2-badge" class="pill-badge">Belum Aktif</span>
+      </div>
+      <div id="master-r2-body" style="display:grid;gap:1rem;margin-top:.85rem"></div>
+    </article>
   `;
 }
 
@@ -724,6 +734,270 @@ function renderMasterPortalSecurity(sec) {
         statusEl.textContent = error.message;
       }
     }
+  });
+}
+
+let masterR2StorageState = null;
+
+function renderMasterR2Storage(payload) {
+  ensureFinanceUI();
+  masterR2StorageState = payload;
+  const panel = $('#master-r2-storage-panel');
+  const body = $('#master-r2-body');
+  const badge = $('#master-r2-badge');
+  if (!panel || !body) return;
+  panel.classList.remove('hidden');
+
+  const r2 = payload?.r2 || {};
+  const tracks = Array.isArray(payload?.tracks) ? payload.tracks : [];
+  const stats = payload?.music_stats || {
+    total: tracks.length,
+    on_r2: tracks.filter((t) => t.storage === 'r2').length,
+    custom: tracks.filter((t) => !t.builtin).length
+  };
+
+  if (badge) {
+    if (r2.active) {
+      badge.textContent = `R2 Aktif · ${stats.on_r2}/${stats.total} Musik di CDN`;
+      badge.style.background = '#ecfdf3';
+      badge.style.color = '#14734c';
+    } else if (r2.configured) {
+      badge.textContent = 'Terkonfigurasi (Nonaktif)';
+      badge.style.background = '#fef6e4';
+      badge.style.color = '#8c5a12';
+    } else {
+      badge.textContent = 'Penyimpanan Lokal';
+      badge.style.background = '#f1f5f9';
+      badge.style.color = '#475569';
+    }
+  }
+
+  const secretPlaceholder = r2.has_secret_key
+    ? 'Tersimpan terenkripsi (kosongkan jika tidak diubah)'
+    : 'Masukkan Secret Access Key dari Cloudflare R2';
+
+  body.innerHTML = `
+    <div style="display:grid;gap:.85rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:#faf7f1">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem">
+        <div>
+          <strong style="font-size:.95rem;display:block">1. Kredensial Cloudflare R2 (Zero-Egress CDN)</strong>
+          <small class="muted" style="display:block;margin-top:.15rem">Buat bucket di Cloudflare Dashboard → R2 → aktifkan Public Access / Custom Domain, lalu buat R2 API Token (Object Read &amp; Write). Secret key dienkripsi AES-256-GCM di database.</small>
+        </div>
+        ${r2.source === 'env' ? '<span class="pill-badge" style="background:#dbeafe;color:#1d4ed8">Dari ENV Server</span>' : ''}
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.65rem">
+        <label style="display:grid;gap:.25rem;font-size:.82rem;font-weight:600">
+          Cloudflare Account ID
+          <input id="r2-account-id" type="text" placeholder="32 karakter Account ID" value="${escapeHtml(r2.account_id || '')}" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.82rem;font-weight:600">
+          Nama Bucket R2
+          <input id="r2-bucket-name" type="text" placeholder="contoh: asakisah-assets" value="${escapeHtml(r2.bucket_name || '')}" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.82rem;font-weight:600">
+          Access Key ID
+          <input id="r2-access-key-id" type="text" placeholder="R2 Access Key ID" value="${escapeHtml(r2.access_key_id || '')}" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.82rem;font-weight:600">
+          Secret Access Key
+          <input id="r2-secret-access-key" type="password" autocomplete="new-password" placeholder="${escapeHtml(secretPlaceholder)}" value="" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.82rem;font-weight:600;grid-column:1 / -1">
+          Public CDN Base URL (Custom Domain atau pub-xxxx.r2.dev)
+          <input id="r2-public-base-url" type="url" placeholder="https://assets.asakisah.id atau https://pub-xxxxxxxx.r2.dev" value="${escapeHtml(r2.public_base_url || '')}" style="width:100%;min-width:0" />
+        </label>
+      </div>
+      <label class="switch-label" style="margin:0">
+        <input type="checkbox" id="r2-enabled" ${r2.enabled ? 'checked' : ''} />
+        <span>Aktifkan Cloudflare R2 untuk Katalog Musik Global &amp; Upload Media Workspace Klien</span>
+      </label>
+      <div style="display:flex;flex-wrap:wrap;gap:.5rem">
+        <button type="button" id="btn-r2-save" class="table-action primary-action">Simpan Pengaturan R2</button>
+        <button type="button" id="btn-r2-test" class="table-action accent-action">Uji Koneksi R2</button>
+        <button type="button" id="btn-r2-migrate-music" class="table-action" ${r2.active ? '' : 'disabled title="Aktifkan dan simpan R2 terlebih dahulu"'}>🚀 Migrasi Semua Musik Lokal ke R2</button>
+      </div>
+      <p id="r2-config-status" class="muted" style="margin:0;font-size:.82rem"></p>
+    </div>
+
+    <div style="display:grid;gap:.85rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:#fff">
+      <div>
+        <strong style="font-size:.95rem;display:block">2. Katalog Musik MP3 Global (${tracks.length} Lagu · ${stats.on_r2} di R2 CDN)</strong>
+        <small class="muted" style="display:block;margin-top:.15rem">Unggah koleksi lagu MP3/WAV/OGG/M4A (maks 10 MB) agar bisa dipilih 1 klik oleh seluruh seller &amp; klien di Design Studio. Otomatis diunggah ke Cloudflare R2 bila aktif.</small>
+      </div>
+      <form id="form-master-music-upload" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem;align-items:end;padding:.85rem;border:1px dashed #d4cbb8;border-radius:12px;background:#fcfaf5">
+        <label style="display:grid;gap:.25rem;font-size:.8rem;font-weight:600">
+          Judul Lagu
+          <input id="mm-title" type="text" required maxlength="120" placeholder="contoh: Gending Kasmaran" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.8rem;font-weight:600">
+          Tema / Adat
+          <input id="mm-theme" type="text" maxlength="80" placeholder="contoh: Adat Jawa / Islami" value="Custom Koleksi" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.8rem;font-weight:600">
+          Mood
+          <input id="mm-mood" type="text" maxlength="80" placeholder="contoh: Khidmat & Syahdu" value="Elegan & Romantis" style="width:100%;min-width:0" />
+        </label>
+        <label style="display:grid;gap:.25rem;font-size:.8rem;font-weight:600">
+          File Audio (MP3/WAV/OGG)
+          <input id="mm-file" type="file" accept=".mp3,.wav,.ogg,.m4a,audio/*" required style="width:100%;min-width:0;font-size:.78rem" />
+        </label>
+        <button type="submit" id="btn-mm-upload" class="table-action primary-action" style="height:38px">⬆ Unggah Lagu</button>
+      </form>
+      <p id="mm-upload-status" class="muted" style="margin:0;font-size:.82rem"></p>
+      <div style="display:grid;gap:.5rem;max-height:360px;overflow:auto;padding-right:2px">
+        ${tracks.length ? tracks.map((t) => {
+          const playSrc = t.url || t.file || '';
+          return `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem;padding:.65rem .8rem;border:1px solid var(--line);border-radius:10px;background:#fff">
+              <div style="min-width:180px;flex:1">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem">
+                  <strong style="font-size:.86rem">${escapeHtml(t.title)}</strong>
+                  <span style="font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;background:${t.storage === 'r2' ? '#dbeafe' : '#fef3c7'};color:${t.storage === 'r2' ? '#1d4ed8' : '#92400e'}">${t.storage === 'r2' ? 'R2 CDN' : 'Lokal'}</span>
+                  ${t.builtin ? '<span style="font-size:.68rem;font-weight:600;padding:2px 6px;border-radius:999px;background:#f1f5f9;color:#475569">Bawaan</span>' : '<span style="font-size:.68rem;font-weight:600;padding:2px 6px;border-radius:999px;background:#ecfdf3;color:#14734c">Kustom</span>'}
+                </div>
+                <small class="muted" style="display:block;margin-top:.15rem">${escapeHtml(t.theme || '')} · ${escapeHtml(t.mood || '')}${t.byte_size ? ` · ${Math.ceil(t.byte_size / 1024)} KB` : ''}</small>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.45rem">
+                ${playSrc ? `<audio controls preload="none" src="${escapeHtml(playSrc)}" style="height:32px;max-width:210px"></audio>` : ''}
+                ${!t.builtin ? `<button type="button" class="table-action danger-action" data-mm-delete="${escapeHtml(t.id)}">Hapus</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('') : '<p class="muted" style="margin:0;font-size:.84rem">Belum ada lagu di katalog musik.</p>'}
+      </div>
+    </div>
+  `;
+
+  const collectR2Payload = () => ({
+    accountId: $('#r2-account-id')?.value?.trim() || '',
+    bucketName: $('#r2-bucket-name')?.value?.trim() || '',
+    accessKeyId: $('#r2-access-key-id')?.value?.trim() || '',
+    secretAccessKey: $('#r2-secret-access-key')?.value?.trim() || '',
+    publicBaseUrl: $('#r2-public-base-url')?.value?.trim() || '',
+    enabled: Boolean($('#r2-enabled')?.checked)
+  });
+
+  const setR2Status = (msg, ok = true) => {
+    const el = $('#r2-config-status');
+    if (!el) return;
+    el.style.color = ok ? '#14734c' : '#b42318';
+    el.textContent = msg;
+  };
+
+  $('#btn-r2-save')?.addEventListener('click', async () => {
+    const btn = $('#btn-r2-save');
+    btn.disabled = true;
+    setR2Status('Menyimpan pengaturan Cloudflare R2…', true);
+    try {
+      const res = await api('/master/storage/r2', {
+        method: 'PUT',
+        body: JSON.stringify(collectR2Payload())
+      });
+      const refreshed = await api('/master/storage/r2');
+      renderMasterR2Storage(refreshed);
+      setR2Status(`✓ ${res.message || 'Pengaturan R2 tersimpan.'}`, true);
+    } catch (error) {
+      btn.disabled = false;
+      setR2Status(error.message, false);
+    }
+  });
+
+  $('#btn-r2-test')?.addEventListener('click', async () => {
+    const btn = $('#btn-r2-test');
+    btn.disabled = true;
+    setR2Status('Menguji upload & akses publik ke Cloudflare R2…', true);
+    try {
+      const res = await api('/master/storage/r2/test', {
+        method: 'POST',
+        body: JSON.stringify(collectR2Payload())
+      });
+      setR2Status(`✓ ${res.message}`, Boolean(res.publicReachable));
+    } catch (error) {
+      setR2Status(error.message, false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $('#btn-r2-migrate-music')?.addEventListener('click', async () => {
+    if (!confirm('Unggah & migrasikan semua musik lokal ke bucket Cloudflare R2 CDN sekarang?')) return;
+    const btn = $('#btn-r2-migrate-music');
+    btn.disabled = true;
+    setR2Status('Sedang memigrasi seluruh file musik ke Cloudflare R2 CDN…', true);
+    try {
+      const res = await api('/master/storage/r2/migrate-music', { method: 'POST' });
+      const refreshed = await api('/master/storage/r2');
+      renderMasterR2Storage(refreshed);
+      setR2Status(`✓ ${res.message || 'Migrasi musik selesai!'}`, true);
+    } catch (error) {
+      btn.disabled = false;
+      setR2Status(error.message, false);
+    }
+  });
+
+  $('#form-master-music-upload')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const statusEl = $('#mm-upload-status');
+    const btn = $('#btn-mm-upload');
+    const file = $('#mm-file')?.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = 'Ukuran file musik maksimal 10 MB.'; }
+      return;
+    }
+    btn.disabled = true;
+    if (statusEl) { statusEl.style.color = '#475569'; statusEl.textContent = `Mengunggah "${file.name}"…`; }
+    try {
+      const contentBase64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+        reader.onerror = () => reject(new Error('Gagal membaca file audio.'));
+        reader.readAsDataURL(file);
+      });
+      const res = await api('/master/music-library', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: $('#mm-title')?.value?.trim() || file.name.replace(/\.[^.]+$/, ''),
+          theme: $('#mm-theme')?.value?.trim() || 'Custom Koleksi',
+          mood: $('#mm-mood')?.value?.trim() || 'Elegan & Romantis',
+          originalName: file.name,
+          mimeType: file.type || 'audio/mpeg',
+          contentBase64
+        })
+      });
+      const refreshed = await api('/master/storage/r2');
+      renderMasterR2Storage(refreshed);
+      const nextStatus = $('#mm-upload-status');
+      if (nextStatus) {
+        nextStatus.style.color = '#14734c';
+        nextStatus.textContent = `✓ ${res.message || 'Lagu berhasil diunggah.'}`;
+      }
+    } catch (error) {
+      btn.disabled = false;
+      if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = error.message; }
+    }
+  });
+
+  body.querySelectorAll('[data-mm-delete]').forEach((delBtn) => {
+    delBtn.addEventListener('click', async () => {
+      const trackId = delBtn.dataset.mmDelete;
+      if (!confirm('Hapus lagu kustom ini dari katalog global?')) return;
+      delBtn.disabled = true;
+      try {
+        const res = await api(`/master/music-library/${encodeURIComponent(trackId)}`, { method: 'DELETE' });
+        const refreshed = await api('/master/storage/r2');
+        renderMasterR2Storage(refreshed);
+        const nextStatus = $('#mm-upload-status');
+        if (nextStatus) {
+          nextStatus.style.color = '#14734c';
+          nextStatus.textContent = `✓ ${res.message || 'Lagu dihapus.'}`;
+        }
+      } catch (error) {
+        delBtn.disabled = false;
+        const statusEl = $('#mm-upload-status');
+        if (statusEl) { statusEl.style.color = '#b42318'; statusEl.textContent = error.message; }
+      }
+    });
   });
 }
 
@@ -2213,6 +2487,9 @@ async function loadMasterData() {
   const requests = [];
   if (state.profile?.role_keys?.includes('master_admin')) {
     requests.push(api('/master/security/admin-portal').then(renderMasterPortalSecurity).catch(() => {}));
+  }
+  if (can('templates.manage')) {
+    requests.push(api('/master/storage/r2').then(renderMasterR2Storage).catch(() => {}));
   }
   if (can('sellers.view')) {
     requests.push(api('/master/finance').then(renderFinance));

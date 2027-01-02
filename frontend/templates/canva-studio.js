@@ -92,6 +92,8 @@
     backsoundUploadId: null,
     backsoundPreset: null,
     backsoundUrl: null,
+    backsoundExternal: null,
+    externalAudioCtrl: null,
     revisions: [],
     gallery: null,
     hidePhotos: false,
@@ -1774,10 +1776,13 @@
       state.musicLibrary = libRes.tracks || [];
       state.backsoundUploadId = Number(assetRes?.assets?.backsound_upload_id) || null;
       state.backsoundPreset = assetRes?.assets?.backsound_preset || null;
+      state.backsoundExternal = assetRes?.assets?.backsound_external || null;
       await hydrateImageThumbnails();
       renderUploadsTab();
       renderAudioTab();
-      if (state.backsoundPreset) {
+      if (state.backsoundExternal) {
+        prepareExternalBacksound(state.backsoundExternal, false);
+      } else if (state.backsoundPreset) {
         preparePresetBacksound(state.backsoundPreset, false);
       } else if (state.backsoundUploadId) {
         await prepareStudioBacksound(state.backsoundUploadId, false).catch(() => {});
@@ -1896,7 +1901,282 @@
     }
   }
 
+  let ytApiPromise = null;
+  function ensureYouTubeIframeApi() {
+    if (window.YT && typeof window.YT.Player === 'function') return Promise.resolve(window.YT);
+    if (ytApiPromise) return ytApiPromise;
+    ytApiPromise = new Promise((resolve, reject) => {
+      const prevReady = window.onYouTubeIframeAPIReady;
+      const timer = setTimeout(() => reject(new Error('YouTube Player API timeout')), 12000);
+      window.onYouTubeIframeAPIReady = () => {
+        clearTimeout(timer);
+        if (typeof prevReady === 'function') {
+          try { prevReady(); } catch { /* ignore */ }
+        }
+        resolve(window.YT);
+      };
+      if (!document.querySelector('script[data-asakisah-yt-api]')) {
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.async = true;
+        s.dataset.asakisahYtApi = '1';
+        s.onerror = () => { clearTimeout(timer); reject(new Error('Gagal memuat YouTube API')); };
+        document.head.appendChild(s);
+      }
+    }).catch((err) => {
+      ytApiPromise = null;
+      throw err;
+    });
+    return ytApiPromise;
+  }
+
+  let scApiPromise = null;
+  function ensureSoundCloudWidgetApi() {
+    if (window.SC && typeof window.SC.Widget === 'function') return Promise.resolve(window.SC);
+    if (scApiPromise) return scApiPromise;
+    scApiPromise = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('SoundCloud Widget API timeout')), 12000);
+      const existing = document.querySelector('script[data-asakisah-sc-api]');
+      if (existing) {
+        const poll = setInterval(() => {
+          if (window.SC && typeof window.SC.Widget === 'function') {
+            clearInterval(poll);
+            clearTimeout(timer);
+            resolve(window.SC);
+          }
+        }, 120);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://w.soundcloud.com/player/api.js';
+      s.async = true;
+      s.dataset.asakisahScApi = '1';
+      s.onload = () => {
+        clearTimeout(timer);
+        if (window.SC && typeof window.SC.Widget === 'function') resolve(window.SC);
+        else reject(new Error('SoundCloud Widget tidak tersedia'));
+      };
+      s.onerror = () => { clearTimeout(timer); reject(new Error('Gagal memuat SoundCloud API')); };
+      document.head.appendChild(s);
+    }).catch((err) => {
+      scApiPromise = null;
+      throw err;
+    });
+    return scApiPromise;
+  }
+
+  function createExternalAudioController(ext, { onStateChange } = {}) {
+    if (!ext || typeof ext !== 'object') return null;
+    const provider = String(ext.provider || '').toLowerCase();
+    const startSec = Math.max(0, Math.min(7200, Math.floor(Number(ext.start_seconds || 0) || 0)));
+    const host = document.createElement('div');
+    host.className = 'cs-ext-audio-host';
+    host.setAttribute('aria-hidden', 'true');
+    host.dataset.provider = provider;
+    host.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;';
+    document.body.appendChild(host);
+
+    let destroyed = false;
+    let playing = false;
+    let ready = false;
+    let pendingPlay = false;
+    let ytPlayer = null;
+    let scWidget = null;
+
+    const notify = () => {
+      if (!destroyed && typeof onStateChange === 'function') {
+        try { onStateChange(playing); } catch { /* ignore */ }
+      }
+    };
+
+    if (provider === 'youtube' && ext.video_id) {
+      const mountEl = document.createElement('div');
+      host.appendChild(mountEl);
+      ensureYouTubeIframeApi().then((YT) => {
+        if (destroyed) return;
+        ytPlayer = new YT.Player(mountEl, {
+          width: '1',
+          height: '1',
+          videoId: String(ext.video_id),
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            loop: 1,
+            playlist: String(ext.video_id),
+            start: startSec,
+            playsinline: 1,
+            modestbranding: 1,
+            rel: 0
+          },
+          events: {
+            onReady: (ev) => {
+              if (destroyed) return;
+              ready = true;
+              try { ev.target.setVolume(85); } catch { /* ignore */ }
+              if (pendingPlay) {
+                pendingPlay = false;
+                try {
+                  if (startSec > 0) ev.target.seekTo(startSec, true);
+                  ev.target.playVideo();
+                } catch { /* ignore */ }
+              }
+            },
+            onStateChange: (ev) => {
+              if (destroyed) return;
+              const PS = YT.PlayerState || {};
+              if (ev.data === PS.PLAYING) {
+                playing = true;
+                notify();
+              } else if (ev.data === PS.PAUSED || ev.data === PS.CUED) {
+                playing = false;
+                notify();
+              } else if (ev.data === PS.ENDED) {
+                try {
+                  ev.target.seekTo(startSec, true);
+                  ev.target.playVideo();
+                } catch {
+                  playing = false;
+                  notify();
+                }
+              }
+            }
+          }
+        });
+      }).catch(() => { /* offline or blocked */ });
+    } else if (provider === 'soundcloud' && ext.url) {
+      const iframe = document.createElement('iframe');
+      iframe.width = '1';
+      iframe.height = '1';
+      iframe.allow = 'autoplay';
+      iframe.frameBorder = '0';
+      iframe.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(ext.url)}&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false`;
+      host.appendChild(iframe);
+      ensureSoundCloudWidgetApi().then((SC) => {
+        if (destroyed) return;
+        scWidget = SC.Widget(iframe);
+        scWidget.bind(SC.Widget.Events.READY, () => {
+          if (destroyed) return;
+          ready = true;
+          try { scWidget.setVolume(85); } catch { /* ignore */ }
+          if (pendingPlay) {
+            pendingPlay = false;
+            try {
+              if (startSec > 0) scWidget.seekTo(startSec * 1000);
+              scWidget.play();
+            } catch { /* ignore */ }
+          }
+        });
+        scWidget.bind(SC.Widget.Events.PLAY, () => { playing = true; notify(); });
+        scWidget.bind(SC.Widget.Events.PAUSE, () => { playing = false; notify(); });
+        scWidget.bind(SC.Widget.Events.FINISH, () => {
+          if (destroyed) return;
+          try {
+            scWidget.seekTo(startSec * 1000);
+            scWidget.play();
+          } catch {
+            playing = false;
+            notify();
+          }
+        });
+      }).catch(() => { /* offline or blocked */ });
+    }
+
+    return {
+      provider,
+      play() {
+        if (destroyed) return;
+        if (!ready) {
+          pendingPlay = true;
+          playing = true;
+          notify();
+          return;
+        }
+        try {
+          if (ytPlayer) {
+            ytPlayer.playVideo();
+            playing = true;
+            notify();
+          } else if (scWidget) {
+            scWidget.play();
+            playing = true;
+            notify();
+          }
+        } catch { /* ignore */ }
+      },
+      pause() {
+        if (destroyed) return;
+        pendingPlay = false;
+        playing = false;
+        try {
+          if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+          if (scWidget && typeof scWidget.pause === 'function') scWidget.pause();
+        } catch { /* ignore */ }
+        notify();
+      },
+      isPlaying() {
+        return playing;
+      },
+      destroy() {
+        destroyed = true;
+        playing = false;
+        pendingPlay = false;
+        try {
+          if (ytPlayer && typeof ytPlayer.destroy === 'function') ytPlayer.destroy();
+          if (scWidget && typeof scWidget.pause === 'function') scWidget.pause();
+        } catch { /* ignore */ }
+        ytPlayer = null;
+        scWidget = null;
+        host.remove();
+      }
+    };
+  }
+
+  function destroyStudioExternalAudio() {
+    if (state.externalAudioCtrl) {
+      state.externalAudioCtrl.destroy();
+      state.externalAudioCtrl = null;
+    }
+  }
+
+  function prepareExternalBacksound(ext, shouldPlay = false) {
+    destroyStudioExternalAudio();
+    const audio = document.querySelector('#cs-backsound-audio');
+    if (audio) { audio.pause(); audio.removeAttribute('src'); }
+    state.backsoundExternal = ext || null;
+    state.backsoundPreset = null;
+    state.backsoundUploadId = null;
+    if (ext) {
+      state.externalAudioCtrl = createExternalAudioController(ext, {
+        onStateChange: () => renderAudioTab()
+      });
+      if (shouldPlay && state.externalAudioCtrl) state.externalAudioCtrl.play();
+    }
+    renderAudioTab();
+  }
+
+  async function setActiveExternalBacksound({ url, startSeconds = 0, title = '' }) {
+    const cleanUrl = String(url || '').trim();
+    if (!cleanUrl) throw new Error('Masukkan tautan YouTube atau SoundCloud terlebih dahulu.');
+    const res = await apiRequest(assetsPath, {
+      method: 'PUT',
+      body: JSON.stringify({
+        externalBacksound: {
+          url: cleanUrl,
+          startSeconds: Math.max(0, Math.min(7200, Math.floor(Number(startSeconds || 0) || 0))),
+          title: String(title || '').trim()
+        }
+      })
+    });
+    const savedExt = res?.assets?.backsound_external || null;
+    prepareExternalBacksound(savedExt, true);
+    showToast(`Backsound ${savedExt?.provider === 'soundcloud' ? 'SoundCloud' : 'YouTube'} disimpan (0 KB beban server)`);
+  }
+
   async function prepareStudioBacksound(uploadId, shouldPlay = false) {
+    destroyStudioExternalAudio();
+    state.backsoundExternal = null;
     const res = await fetch(uploadDownloadUrl(uploadId), {
       headers: { Authorization: `Bearer ${token()}` }
     });
@@ -1920,6 +2200,8 @@
   function preparePresetBacksound(presetId, shouldPlay = false) {
     const track = state.musicLibrary.find((t) => t.id === presetId);
     if (!track) return;
+    destroyStudioExternalAudio();
+    state.backsoundExternal = null;
     let audio = document.querySelector('#cs-backsound-audio');
     if (!audio) {
       audio = document.createElement('audio');
@@ -1927,7 +2209,7 @@
       audio.loop = true;
       document.body.appendChild(audio);
     }
-    audio.src = `../../${track.file}`;
+    audio.src = track.url || `../../${track.file}`;
     state.backsoundPreset = presetId;
     state.backsoundUploadId = null;
     renderAudioTab();
@@ -1937,7 +2219,7 @@
   async function setActivePresetBacksound(presetId) {
     await apiRequest(assetsPath, {
       method: 'PUT',
-      body: JSON.stringify({ backsoundPreset: presetId, backsoundUploadId: null })
+      body: JSON.stringify({ backsoundPreset: presetId, backsoundUploadId: null, externalBacksound: null })
     });
     preparePresetBacksound(presetId, true);
     showToast('Musik perpustakaan aktif sebagai backsound');
@@ -1946,9 +2228,11 @@
   async function setActiveBacksound(uploadId) {
     await apiRequest(assetsPath, {
       method: 'PUT',
-      body: JSON.stringify({ backsoundUploadId: uploadId, backsoundPreset: null })
+      body: JSON.stringify({ backsoundUploadId: uploadId, backsoundPreset: null, externalBacksound: null })
     });
     if (uploadId === null) {
+      destroyStudioExternalAudio();
+      state.backsoundExternal = null;
       state.backsoundUploadId = null;
       state.backsoundPreset = null;
       const audio = document.querySelector('#cs-backsound-audio');
@@ -1958,6 +2242,7 @@
       return;
     }
     state.backsoundPreset = null;
+    state.backsoundExternal = null;
     await prepareStudioBacksound(uploadId, true);
     showToast('Backsound disimpan & diputar');
   }
@@ -2832,8 +3117,9 @@
     if (!body) return;
     const tracks = state.uploads.filter((u) => u.file_type === 'music');
     const audio = document.querySelector('#cs-backsound-audio');
-    const playing = audio && !audio.paused;
-    const hasActive = Boolean(state.backsoundUploadId || state.backsoundPreset);
+    const ext = state.backsoundExternal;
+    const playing = state.externalAudioCtrl ? state.externalAudioCtrl.isPlaying() : Boolean(audio && !audio.paused);
+    const hasActive = Boolean(ext || state.backsoundUploadId || state.backsoundPreset);
     body.innerHTML = clientId ? `
       <div style="display:flex;gap:6px;margin-bottom:12px">
         <button type="button" id="cs-audio-play-toggle" class="cs-btn cs-btn-primary" style="flex:1">${playing ? '⏸ Jeda Backsound' : '▶ Putar Pratinjau'}</button>
@@ -2841,11 +3127,33 @@
       </div>
 
       <div class="cs-section">
+        <h4 class="cs-section-title">🔗 Link YouTube / SoundCloud (0 KB Beban Server)</h4>
+        <p style="margin:0 0 8px;color:var(--cs-muted);font-size:11.5px;line-height:1.5">Tempel tautan lagu dari YouTube atau SoundCloud. Audio diputar langsung dari server mereka tanpa memakan kuota penyimpanan atau bandwidth Asakisah.</p>
+        ${ext ? `
+          <div class="cs-audio-item is-active" style="margin-bottom:8px">
+            <div style="min-width:0">
+              <strong>${ext.provider === 'soundcloud' ? '☁️ SoundCloud' : '▶ YouTube'} Aktif${ext.title ? ` · ${escapeHtml(ext.title)}` : ''}</strong>
+              <small style="color:var(--cs-muted);font-size:10.5px;word-break:break-all;display:block">${escapeHtml(ext.url)}${ext.start_seconds ? ` · Mulai ${ext.start_seconds} dtk` : ''}</small>
+            </div>
+            <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:#dcfce7;color:#15803d;white-space:nowrap">0 KB</span>
+          </div>
+        ` : ''}
+        <div style="display:grid;gap:6px">
+          <input id="cs-ext-audio-url" type="url" class="cs-input" placeholder="https://youtu.be/... atau https://soundcloud.com/..." value="${escapeHtml(ext?.url || '')}" />
+          <div style="display:grid;grid-template-columns:1fr 96px;gap:6px">
+            <input id="cs-ext-audio-title" type="text" class="cs-input" placeholder="Label lagu (opsional)" value="${escapeHtml(ext?.title || '')}" maxlength="120" />
+            <input id="cs-ext-audio-start" type="number" class="cs-input" min="0" max="7200" placeholder="Detik" title="Mulai dari detik ke-" value="${Number(ext?.start_seconds || 0)}" />
+          </div>
+          <button type="button" id="cs-ext-audio-save" class="cs-btn cs-btn-primary" style="width:100%">Simpan &amp; Putar Link Eksternal</button>
+        </div>
+      </div>
+
+      <div class="cs-section">
         <h4 class="cs-section-title">Perpustakaan Musik Bawaan (1 Klik)</h4>
         ${state.musicLibrary.length ? state.musicLibrary.map((m) => `
           <div class="cs-audio-item ${m.id === state.backsoundPreset ? 'is-active' : ''}">
             <div>
-              <strong>${escapeHtml(m.title)}</strong>
+              <strong>${escapeHtml(m.title)} ${m.storage === 'r2' ? '<span style="font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:999px;background:#dbeafe;color:#1d4ed8;vertical-align:middle">R2 CDN</span>' : ''}</strong>
               <small style="color:var(--cs-muted);font-size:10.5px">${escapeHtml(m.theme)} · ${escapeHtml(m.mood)}</small>
             </div>
             <button type="button" class="cs-btn" data-cs-set-preset="${escapeHtml(m.id)}">${m.id === state.backsoundPreset ? 'Aktif ✓' : 'Pilih'}</button>
@@ -2864,7 +3172,7 @@
           ${tracks.length ? tracks.map((t) => `
             <div class="cs-audio-item ${Number(t.id) === state.backsoundUploadId ? 'is-active' : ''}">
               <div>
-                <strong>${escapeHtml(t.original_name)}</strong>
+                <strong>${escapeHtml(t.original_name)} ${t.public_url ? '<span style="font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:999px;background:#dbeafe;color:#1d4ed8;vertical-align:middle">R2</span>' : ''}</strong>
                 <small style="color:var(--cs-muted);font-size:10.5px">${Math.ceil(t.byte_size / 1024)} KB</small>
               </div>
               <button type="button" class="cs-btn" data-cs-set-audio="${t.id}">${Number(t.id) === state.backsoundUploadId ? 'Aktif ✓' : 'Pilih'}</button>
@@ -3248,9 +3556,28 @@
         try { await setActiveBacksound(Number(setAudio.dataset.csSetAudio)); } catch (e) { showToast(e.message); }
         return;
       }
+      if (event.target.id === 'cs-ext-audio-save') {
+        const urlInput = document.querySelector('#cs-ext-audio-url');
+        const titleInput = document.querySelector('#cs-ext-audio-title');
+        const startInput = document.querySelector('#cs-ext-audio-start');
+        try {
+          await setActiveExternalBacksound({
+            url: urlInput?.value || '',
+            title: titleInput?.value || '',
+            startSeconds: Number(startInput?.value || 0)
+          });
+        } catch (e) { showToast(e.message); }
+        return;
+      }
       if (event.target.id === 'cs-audio-play-toggle') {
+        if (state.externalAudioCtrl) {
+          if (state.externalAudioCtrl.isPlaying()) state.externalAudioCtrl.pause();
+          else state.externalAudioCtrl.play();
+          renderAudioTab();
+          return;
+        }
         const audio = document.querySelector('#cs-backsound-audio');
-        if (!audio || !audio.src) return showToast('Pilih file musik terlebih dahulu.');
+        if (!audio || !audio.src) return showToast('Pilih file musik atau tautan YouTube/SoundCloud terlebih dahulu.');
         if (audio.paused) await audio.play().catch(() => {});
         else audio.pause();
         renderAudioTab();
@@ -3759,17 +4086,23 @@
       }
 
       // Mount public Music + QR Pass + RSVP floating controls
+      const backsoundExternal = invitation.assets?.backsound_external || null;
       const backsoundId = Number(invitation.assets?.backsound_upload_id) || null;
+      const backsoundPresetUrl = invitation.assets?.backsound_preset_url || null;
       const backsoundPresetFile = invitation.assets?.backsound_preset_file || null;
-      const backsoundSrc = backsoundPresetFile
-        ? `../../${backsoundPresetFile}`
-        : (backsoundId ? `${apiUrl}/public/invitations/${encodeURIComponent(publicSlug)}/assets/${backsoundId}` : null);
+      const backsoundSrc = backsoundExternal
+        ? null
+        : (backsoundPresetUrl
+          || (backsoundPresetFile
+            ? `../../${backsoundPresetFile}`
+            : (backsoundId ? `${apiUrl}/public/invitations/${encodeURIComponent(publicSlug)}/assets/${backsoundId}` : null)));
+      const hasMusic = Boolean(backsoundExternal || backsoundSrc);
       const guestPass = invitation.guest_pass || null;
 
       const controls = document.createElement('div');
       controls.className = 'cs-public-controls';
       controls.innerHTML = `
-        ${backsoundSrc ? '<button type="button" id="cs-pub-music-btn" class="cs-public-fab">🎵 Putar Musik</button>' : ''}
+        ${hasMusic ? '<button type="button" id="cs-pub-music-btn" class="cs-public-fab">🎵 Putar Musik</button>' : ''}
         ${guestPass?.checkin_code ? '<button type="button" id="cs-pub-qr-btn" class="cs-public-fab">🎟 Tiket QR</button>' : ''}
         <button type="button" id="cs-pub-rsvp-btn" class="cs-public-fab cs-fab-accent">✉ RSVP &amp; Ucapan</button>
       `;
@@ -3799,28 +4132,12 @@
         document.querySelector('#cs-qr-close').addEventListener('click', () => qrDrawer.classList.add('is-hidden'));
       }
 
-      if (backsoundSrc) {
-        const audio = document.createElement('audio');
-        audio.id = 'cs-public-audio';
-        audio.loop = true;
-        audio.src = backsoundSrc;
-        document.body.appendChild(audio);
-        const musicBtn = document.querySelector('#cs-pub-music-btn');
-        const toggleAudio = () => {
-          if (audio.paused) {
-            audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
-          } else {
-            audio.pause();
-            musicBtn.textContent = '🎵 Putar Musik';
-          }
-        };
-        musicBtn.addEventListener('click', toggleAudio);
-        // Auto-start when user clicks cover "Buka Undangan" button
-        document.addEventListener('click', (e) => {
-          if (e.target.closest('.btn-open-invitation, #open-invitation, [data-open-invitation]')) {
-            if (audio.paused) audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
-          }
-        }, { once: true });
+      if (hasMusic) {
+        mountPublicBacksoundPlayer({
+          backsoundSrc,
+          backsoundExternal,
+          musicBtn: document.querySelector('#cs-pub-music-btn')
+        });
       }
 
       // RSVP Modal Drawer
@@ -3920,6 +4237,71 @@
     document.body.style.overflow = 'hidden';
   }
 
+  function mountPublicBacksoundPlayer({ backsoundSrc, backsoundExternal, musicBtn }) {
+    if (!musicBtn) return;
+    const silenceTemplateDefaultAudio = () => {
+      document.querySelectorAll('audio:not(#cs-public-audio):not(#cs-backsound-audio)').forEach((el) => {
+        try {
+          el.pause();
+          el.muted = true;
+        } catch { /* ignore */ }
+      });
+    };
+
+    if (backsoundExternal && (backsoundExternal.provider === 'youtube' || backsoundExternal.provider === 'soundcloud')) {
+      const updateBtn = (isPlaying) => {
+        musicBtn.textContent = isPlaying ? '⏸ Jeda Musik' : '🎵 Putar Musik';
+      };
+      const ctrl = createExternalAudioController(backsoundExternal, {
+        onStateChange: updateBtn
+      });
+      if (!ctrl) return;
+      musicBtn.addEventListener('click', () => {
+        if (ctrl.isPlaying()) {
+          ctrl.pause();
+        } else {
+          silenceTemplateDefaultAudio();
+          ctrl.play();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-open-invitation, #open-invitation, [data-open-invitation]')) {
+          if (!ctrl.isPlaying()) {
+            silenceTemplateDefaultAudio();
+            ctrl.play();
+          }
+        }
+      }, { once: true });
+      return;
+    }
+
+    if (backsoundSrc) {
+      const audio = document.createElement('audio');
+      audio.id = 'cs-public-audio';
+      audio.loop = true;
+      audio.src = backsoundSrc;
+      document.body.appendChild(audio);
+      const toggleAudio = () => {
+        if (audio.paused) {
+          silenceTemplateDefaultAudio();
+          audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
+        } else {
+          audio.pause();
+          musicBtn.textContent = '🎵 Putar Musik';
+        }
+      };
+      musicBtn.addEventListener('click', toggleAudio);
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-open-invitation, #open-invitation, [data-open-invitation]')) {
+          if (audio.paused) {
+            silenceTemplateDefaultAudio();
+            audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
+          }
+        }
+      }, { once: true });
+    }
+  }
+
   function bootStaticExportMode(snap) {
     if (!snap || typeof snap !== 'object') return;
     if (snap.title) document.title = snap.title;
@@ -3953,35 +4335,23 @@
       document.body.appendChild(banner);
     }
 
-    const backsoundSrc = snap.assets?.backsound_src || null;
+    const backsoundExternal = snap.assets?.backsound_external || null;
+    const backsoundSrc = backsoundExternal ? null : (snap.assets?.backsound_src || null);
+    const hasMusic = Boolean(backsoundExternal || backsoundSrc);
     const controls = document.createElement('div');
     controls.className = 'cs-public-controls';
     controls.innerHTML = `
-      ${backsoundSrc ? '<button type="button" id="cs-pub-music-btn" class="cs-public-fab">🎵 Putar Musik</button>' : ''}
+      ${hasMusic ? '<button type="button" id="cs-pub-music-btn" class="cs-public-fab">🎵 Putar Musik</button>' : ''}
       <button type="button" id="cs-pub-rsvp-btn" class="cs-public-fab cs-fab-accent">✉ Ucapan &amp; RSVP</button>
     `;
     document.body.appendChild(controls);
 
-    if (backsoundSrc) {
-      const audio = document.createElement('audio');
-      audio.id = 'cs-public-audio';
-      audio.loop = true;
-      audio.src = backsoundSrc;
-      document.body.appendChild(audio);
-      const musicBtn = document.querySelector('#cs-pub-music-btn');
-      musicBtn.addEventListener('click', () => {
-        if (audio.paused) {
-          audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
-        } else {
-          audio.pause();
-          musicBtn.textContent = '🎵 Putar Musik';
-        }
+    if (hasMusic) {
+      mountPublicBacksoundPlayer({
+        backsoundSrc,
+        backsoundExternal,
+        musicBtn: document.querySelector('#cs-pub-music-btn')
       });
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('.btn-open-invitation, #open-invitation, [data-open-invitation]')) {
-          if (audio.paused) audio.play().then(() => { musicBtn.textContent = '⏸ Jeda Musik'; }).catch(() => {});
-        }
-      }, { once: true });
     }
 
     const localKey = `asakisah_offline_rsvp_${slug}_${(snap.title || '').slice(0, 24)}`;

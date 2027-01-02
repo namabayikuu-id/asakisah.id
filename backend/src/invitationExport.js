@@ -287,12 +287,16 @@ export function buildStandaloneHtmlExport({
   const baseOrigin = String(publicBaseUrl || 'https://asakisah.id').replace(/\/+$/, '');
   const templateBaseUrl = `${baseOrigin}/templates/${encodeURIComponent(templateSlug)}/`;
 
-  // Map client uploads -> inline data URIs so personal photos survive after 30-day server cleanup
+  // Map client uploads -> inline data URIs (or R2 CDN URL when offloaded)
   const uploadMap = new Map();
   for (const u of uploads || []) {
+    if (u?.public_url && /^https?:\/\//i.test(u.public_url)) {
+      uploadMap.set(Number(u.id), u.public_url);
+      continue;
+    }
     if (!u?.file_data) continue;
     const buf = Buffer.isBuffer(u.file_data) ? u.file_data : Buffer.from(u.file_data);
-    if (buf.length <= 3_800_000) {
+    if (buf.length > 0 && buf.length <= 3_800_000) {
       uploadMap.set(Number(u.id), `data:${u.mime_type || 'application/octet-stream'};base64,${buf.toString('base64')}`);
     }
   }
@@ -303,7 +307,9 @@ export function buildStandaloneHtmlExport({
 
   const backsoundId = Number(assetData?.backsound_upload_id) || null;
   let backsoundSrc = null;
-  if (presetMusicFile) {
+  if (assetData?.backsound_preset_url && /^https?:\/\//i.test(assetData.backsound_preset_url)) {
+    backsoundSrc = assetData.backsound_preset_url;
+  } else if (presetMusicFile) {
     backsoundSrc = `${baseOrigin}/${String(presetMusicFile).replace(/^\/+/, '')}`;
   } else if (backsoundId && uploadMap.has(backsoundId)) {
     backsoundSrc = uploadMap.get(backsoundId);
@@ -385,21 +391,24 @@ export function buildFullZipExport({
     }
   }
 
-  // 3. Bundle client uploads into uploads/<id>-<filename>
+  // 3. Bundle client uploads into uploads/<id>-<filename> (or keep R2 CDN public_url)
   const uploadMap = new Map();
   for (const u of uploads || []) {
-    if (!u?.file_data) continue;
-    const buf = Buffer.isBuffer(u.file_data) ? u.file_data : Buffer.from(u.file_data);
-    const localRel = `uploads/${u.id}-${safeFileSegment(u.original_name, 'media')}`;
-    pushEntry(localRel, buf);
-    uploadMap.set(Number(u.id), localRel);
+    if (u?.file_data && u.file_data.length > 0) {
+      const buf = Buffer.isBuffer(u.file_data) ? u.file_data : Buffer.from(u.file_data);
+      const localRel = `uploads/${u.id}-${safeFileSegment(u.original_name, 'media')}`;
+      pushEntry(localRel, buf);
+      uploadMap.set(Number(u.id), localRel);
+    } else if (u?.public_url) {
+      uploadMap.set(Number(u.id), String(u.public_url));
+    }
   }
   const resolveUpload = (id) => uploadMap.get(Number(id)) || null;
 
   const rewrittenDesign = rewriteUploadUrlsDeep(designData || {}, resolveUpload);
   const rewrittenAssets = rewriteUploadUrlsDeep(assetData || {}, resolveUpload);
 
-  // 4. Bundle selected preset music (if any) and template default ../../assets/music/* audio
+  // 4. Bundle selected preset music (if local) or reference R2 CDN URL, plus template default audio
   const backsoundId = Number(assetData?.backsound_upload_id) || null;
   let backsoundSrc = null;
   if (presetMusicFile) {
@@ -409,7 +418,11 @@ export function buildFullZipExport({
       const targetRel = `music/${path.basename(musicAbs)}`;
       pushEntry(targetRel, fs.readFileSync(musicAbs));
       backsoundSrc = targetRel;
+    } else if (assetData?.backsound_preset_url) {
+      backsoundSrc = String(assetData.backsound_preset_url);
     }
+  } else if (assetData?.backsound_preset_url) {
+    backsoundSrc = String(assetData.backsound_preset_url);
   } else if (backsoundId && uploadMap.has(backsoundId)) {
     backsoundSrc = uploadMap.get(backsoundId);
   }
