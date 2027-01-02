@@ -4,6 +4,11 @@ import path from 'node:path';
 import { pool } from './db.js';
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const REMOVED_LEGACY_TEMPLATE_SLUGS = new Set([
+  'adat-sunda', 'batak-merah', 'betawi-minang', 'chinese-java',
+  'dayak-kalbar', 'java-yumna', 'jawa-x-betawi', 'maroon-aceh',
+  'melayu-padang', 'songket', 'sunda-minang', 'sunda-x-aceh'
+]);
 const STUDIO_SCRIPT_VERSION = '20261208-01';
 const ALLOWED_EVENT_TYPES = new Set(['pernikahan', 'aqiqah', 'ulang_tahun']);
 const ALLOWED_CATEGORIES = new Set(['Adat', 'Classic', 'Luxury', 'Game 2D', 'Game 3D', 'Religion']);
@@ -211,7 +216,7 @@ export function listTemplateSlugsOnDisk(templatesDir) {
   if (!fs.existsSync(templatesDir)) return [];
   const entries = fs.readdirSync(templatesDir, { withFileTypes: true });
   return entries
-    .filter((entry) => entry.isDirectory() && SLUG_REGEX.test(entry.name))
+    .filter((entry) => entry.isDirectory() && SLUG_REGEX.test(entry.name) && !REMOVED_LEGACY_TEMPLATE_SLUGS.has(entry.name))
     .map((entry) => entry.name)
     .filter((slug) => fs.existsSync(path.join(templatesDir, slug, 'index.html')))
     .sort();
@@ -354,6 +359,16 @@ export function seedMissingTemplatesFromDir(seedDir, targetDir) {
   }
 
   fs.mkdirSync(resolvedTarget, { recursive: true });
+  for (const deprecatedSlug of REMOVED_LEGACY_TEMPLATE_SLUGS) {
+    const deprecatedDir = path.join(resolvedTarget, deprecatedSlug);
+    if (fs.existsSync(deprecatedDir)) {
+      try {
+        fs.rmSync(deprecatedDir, { recursive: true, force: true });
+      } catch {
+        // ignore volume cleanup error
+      }
+    }
+  }
   const manifestPath = path.join(resolvedTarget, '.seed-manifest.json');
   let manifest = {};
   if (fs.existsSync(manifestPath)) {

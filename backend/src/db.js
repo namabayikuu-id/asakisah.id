@@ -804,19 +804,7 @@ export async function initializeDatabase() {
     ON CONFLICT DO NOTHING;
 
     INSERT INTO invitation_templates (template_key, name, slug, category, description, primary_color, accent_color, font_pair, status, is_featured) VALUES
-      ('MELAYU-PADANG', 'Melayu Padang', 'melayu-padang', 'Tradisional', 'Undangan adat Melayu dan Padang dengan nuansa hijau serta aksen emas.', '#83a192', '#ceab2c', 'English111 Vivace BT + Montserrat', 'published', FALSE),
-      ('SONGKET', 'Songket', 'songket', 'Tradisional', 'Undangan adat Melayu bernuansa maroon dengan detail songket dan aksen emas.', '#802e32', '#deb55b', 'Cinzel + Playfair Display', 'published', FALSE),
-      ('MAROON-ACEH', 'Maroon Aceh', 'maroon-aceh', 'Tradisional', 'Undangan adat Aceh bernuansa maroon dengan ornamen klasik dan aksen emas.', '#771916', '#ebc790', 'CRONDE + Open Sans', 'published', FALSE),
-      ('CHINESE-JAVA', 'Chinese Java', 'chinese-java', 'Tradisional', 'Undangan perpaduan nuansa Tionghoa dan Jawa dengan palet krem, maroon, dan emas.', '#573e28', '#d1a046', 'Baskervville + Grenze Gotisch', 'published', FALSE),
-      ('SUNDA-X-ACEH', 'Sunda x Aceh', 'sunda-x-aceh', 'Tradisional', 'Undangan perpaduan adat Sunda dan Aceh dengan ornamen hangat dan bingkai klasik.', '#956032', '#956032', 'Montserrat + English111 Vivace BT', 'published', FALSE),
-      ('SUNDA-MINANG', 'Sunda Minang', 'sunda-minang', 'Tradisional', 'Undangan perpaduan adat Sunda dan Minang tanpa foto dengan palet maroon dan ilustrasi artistik.', '#49312b', '#b29157', 'Work Sans + Laraboyok', 'published', FALSE),
       ('ADAT-JAWA', 'Adat Jawa', 'adat-jawa', 'Tradisional', 'Undangan pernikahan adat Jawa dengan palet sogan, emas antik, dan ornamen gunungan.', '#14110f', '#c59b48', 'Cormorant Garamond + Plus Jakarta Sans', 'published', FALSE),
-      ('ADAT-SUNDA', 'Adat Sunda', 'adat-sunda', 'Tradisional', 'Undangan adat Sunda dengan ornamen wayang, bingkai klasik, dan palet hangat.', '#483e26', '#ae7400', 'Marcellus + Gwendolyn', 'published', FALSE),
-      ('BATAK-MERAH', 'Batak Merah', 'batak-merah', 'Tradisional', 'Undangan adat Batak dengan palet merah maroon, ornamen klasik, dan aksen emas.', '#620404', '#bc9a53', 'Modern Antiqua + Carattere', 'published', FALSE),
-      ('BETAWI-MINANG', 'Betawi Minang', 'betawi-minang', 'Tradisional', 'Undangan perpaduan adat Betawi dan Minang bernuansa maroon dan krem dengan ornamen klasik.', '#351610', '#861300', 'Playfair + Brigesta', 'published', FALSE),
-      ('JAWA-X-BETAWI', 'Jawa x Betawi', 'jawa-x-betawi', 'Tradisional', 'Undangan perpaduan adat Jawa dan Betawi dengan latar hitam serta ornamen emas.', '#202020', '#fee17e', 'Modern Antiqua + Playfair Display', 'published', FALSE),
-      ('DAYAK-KALBAR', 'Dayak Kalbar', 'dayak-kalbar', 'Tradisional', 'Undangan adat Dayak Kalbar bernuansa maroon dan krem dengan ornamen tradisional.', '#2b0001', '#f1b33d', 'Playfair + Brigesta', 'published', FALSE),
-      ('JAVA-YUMNA', 'Java Yumna', 'java-yumna', 'Tradisional', 'Undangan pernikahan Jawa dan Sumbawa bernuansa biru dengan ornamen wayang, bunga, dan bingkai klasik.', '#3e6692', '#83b2ec', 'Google Sans + Instrument Serif + Lobster', 'published', FALSE),
       ('CRIMSON-IMLEK', 'Crimson Imlek', 'crimson-imlek', 'Tradisional', 'Undangan pernikahan adat Tionghoa bernuansa merah Imlek dan emas kekaisaran dengan animasi lampion berayun, simbol Shuangxi (囍), awan keberuntungan, kelopak bunga plum, dan angpao digital.', '#7d0a0a', '#e7c36a', 'Cinzel + Ma Shan Zheng + Plus Jakarta Sans', 'published', TRUE),
       ('IMPERIAL-DRAGON', 'Imperial Dragon Gold', 'imperial-dragon', 'Tradisional', 'Undangan pernikahan adat Tionghoa bertema Naga Emas Kekaisaran dengan gerbang istana ganda, medali naga emas, lampion berayun, bara emas melayang, awan keberuntungan, dan angpao digital.', '#6b0606', '#e8c266', 'Cinzel + Ma Shan Zheng + Plus Jakarta Sans', 'published', FALSE),
       ('PHOENIX-SILK', 'Phoenix Silk Crimson', 'phoenix-silk', 'Tradisional', 'Undangan pernikahan adat Tionghoa bertema Burung Phoenix Sutra dan bunga Peony merah dengan animasi kipas lipat sutra, lambang phoenix emas, kelopak peony berjatuhan, dan angpao digital.', '#820911', '#f2d179', 'Cormorant Garamond + Ma Shan Zheng + Manrope', 'published', FALSE),
@@ -833,17 +821,35 @@ export async function initializeDatabase() {
       ('LAMPUNG-SIGER', 'Lampung Siger Emas', 'lampung-siger', 'Tradisional', 'Undangan pernikahan adat Lampung bernuansa merah marun agung dan emas Siger Pepadun dengan siluet mahkota Siger Lampung sembilan ruji, motif tenun Tapis benang emas berkilau, animasi kelopak melati & bara emas, serta angpao digital.', '#5e0e14', '#f2ca5c', 'Cinzel + Playfair Display + Manrope', 'published', FALSE)
     ON CONFLICT (template_key) DO NOTHING;
 
+    -- Remove deprecated 12 legacy scraped templates from seller catalogs and DB
+    DELETE FROM seller_template_catalog
+    WHERE template_id IN (
+      SELECT id FROM invitation_templates
+      WHERE slug IN (
+        'adat-sunda','batak-merah','betawi-minang','chinese-java',
+        'dayak-kalbar','java-yumna','jawa-x-betawi','maroon-aceh',
+        'melayu-padang','songket','sunda-minang','sunda-x-aceh'
+      )
+    );
+
     UPDATE invitation_templates
-    SET name = 'Java Yumna',
-        slug = 'java-yumna',
-        category = 'Adat',
-        description = 'Undangan pernikahan Jawa dan Sumbawa bernuansa biru dengan ornamen wayang, bunga, dan bingkai klasik.',
-        primary_color = '#3e6692',
-        accent_color = '#83b2ec',
-        font_pair = 'Google Sans + Instrument Serif + Lobster',
-        status = 'published',
-        updated_at = NOW()
-    WHERE template_key = 'JAVA-YUMNA' AND category = 'Tradisional';
+    SET status = 'archived', is_featured = FALSE, updated_at = NOW()
+    WHERE slug IN (
+      'adat-sunda','batak-merah','betawi-minang','chinese-java',
+      'dayak-kalbar','java-yumna','jawa-x-betawi','maroon-aceh',
+      'melayu-padang','songket','sunda-minang','sunda-x-aceh'
+    );
+
+    DELETE FROM invitation_templates t
+    WHERE t.slug IN (
+      'adat-sunda','batak-merah','betawi-minang','chinese-java',
+      'dayak-kalbar','java-yumna','jawa-x-betawi','maroon-aceh',
+      'melayu-padang','songket','sunda-minang','sunda-x-aceh'
+    )
+      AND NOT EXISTS (SELECT 1 FROM clients c WHERE c.template_id = t.id)
+      AND NOT EXISTS (SELECT 1 FROM client_template_workspaces w WHERE w.template_id = t.id)
+      AND NOT EXISTS (SELECT 1 FROM storefront_orders o WHERE o.template_id = t.id)
+      AND NOT EXISTS (SELECT 1 FROM payment_transactions p WHERE p.template_id = t.id);
 
     UPDATE invitation_templates
     SET category = 'Game 2D',

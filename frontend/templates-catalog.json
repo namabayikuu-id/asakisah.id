@@ -1,10 +1,10 @@
 {
-  "generated_at": "2027-01-01T23:53:56.381Z",
-  "total": 222,
+  "generated_at": "2027-01-02T00:55:15.704Z",
+  "total": 210,
   "categories": [
     {
       "category": "Adat",
-      "count": 93
+      "count": 82
     },
     {
       "category": "Classic",
@@ -16,7 +16,7 @@
     },
     {
       "category": "Luxury",
-      "count": 30
+      "count": 29
     },
     {
       "category": "Game 2D",
@@ -80,23 +80,6 @@
       "updated_at": "2026-12-26T01:19:45.051Z"
     },
     {
-      "template_key": "ADAT-SUNDA",
-      "slug": "adat-sunda",
-      "name": "Wedding - Adat Sunda",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "adat sunda kuning minimalist - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/adat-sunda/assets/showcase-thumb.jpg?v=1798847525525",
-      "updated_at": "2027-01-01T23:39:10.970Z"
-    },
-    {
       "template_key": "AQIQAH-BABY-PEACH",
       "slug": "aqiqah-baby-peach",
       "name": "Aqiqah Baby Girl Peach",
@@ -110,8 +93,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/aqiqah-baby-peach/assets/showcase-thumb.jpg?v=1798847591080",
-      "updated_at": "2027-01-01T23:41:39.305Z"
+      "thumbnail_url": "templates/aqiqah-baby-peach/assets/showcase-thumb.jpg?v=1798847805037",
+      "updated_at": "2027-01-01T23:56:45.037Z"
     },
     {
       "template_key": "AQIQAH-BABY-SKY",
@@ -127,8 +110,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/aqiqah-baby-sky/assets/showcase-thumb.jpg?v=1798847582979",
-      "updated_at": "2027-01-01T23:41:39.306Z"
+      "thumbnail_url": "templates/aqiqah-baby-sky/assets/showcase-thumb.jpg?v=1798847805037",
+      "updated_at": "2027-01-01T23:56:45.037Z"
     },
     {
       "template_key": "AQIQAH-ISLAMI-MINIMALIS",
@@ -144,8 +127,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/aqiqah-islami-minimalis/assets/showcase-thumb.jpg?v=1798847582867",
-      "updated_at": "2027-01-01T23:41:39.310Z"
+      "thumbnail_url": "templates/aqiqah-islami-minimalis/assets/showcase-thumb.jpg?v=1798847805037",
+      "updated_at": "2027-01-01T23:56:45.037Z"
     },
     {
       "template_key": "BABEL-CUAL",
@@ -301,23 +284,6 @@
       "updated_at": "2026-12-26T01:19:45.355Z"
     },
     {
-      "template_key": "BATAK-MERAH",
-      "slug": "batak-merah",
-      "name": "Wedding - Batak Merah",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "Tema adat batak warna merah maroon - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya.",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/batak-merah/assets/showcase-thumb.jpg?v=1798847525029",
-      "updated_at": "2027-01-01T23:39:10.973Z"
-    },
-    {
       "template_key": "BATAK-SIMALUNGUN",
       "slug": "batak-simalungun",
       "name": "Batak Simalungun Hiou",
@@ -403,23 +369,6 @@
       "updated_at": "2026-12-26T01:19:45.499Z"
     },
     {
-      "template_key": "BETAWI-MINANG",
-      "slug": "betawi-minang",
-      "name": "Wedding - Betawi Minang",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "adat betawi dan minang merah maroon dan cream tanpa foto - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/betawi-minang/assets/showcase-thumb.jpg?v=1798847524929",
-      "updated_at": "2027-01-01T23:39:10.977Z"
-    },
-    {
       "template_key": "BETAWI-ONDEL",
       "slug": "betawi-ondel",
       "name": "Betawi Gigi Balang",
@@ -450,8 +399,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/birthday-kids-safari/assets/showcase-thumb.jpg?v=1798847606395",
-      "updated_at": "2027-01-01T23:41:39.312Z"
+      "thumbnail_url": "templates/birthday-kids-safari/assets/showcase-thumb.jpg?v=1798847805041",
+      "updated_at": "2027-01-01T23:56:45.041Z"
     },
     {
       "template_key": "BIRTHDAY-MILESTONE-GOLD",
@@ -467,8 +416,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/birthday-milestone-gold/assets/showcase-thumb.jpg?v=1798847599150",
-      "updated_at": "2027-01-01T23:41:39.313Z"
+      "thumbnail_url": "templates/birthday-milestone-gold/assets/showcase-thumb.jpg?v=1798847805045",
+      "updated_at": "2027-01-01T23:56:45.045Z"
     },
     {
       "template_key": "BOTANICAL-EUCALYPTUS",
@@ -539,23 +488,6 @@
       "updated_at": "2026-12-26T01:19:45.683Z"
     },
     {
-      "template_key": "CHINESE-JAVA",
-      "slug": "chinese-java",
-      "name": "Wedding - Chinese Java",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "tema undangan pernikahan adat cina kombinasi jawa",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/chinese-java/assets/showcase-thumb.jpg?v=1798847523381",
-      "updated_at": "2027-01-01T23:39:10.979Z"
-    },
-    {
       "template_key": "CIREBON-KASEPUHAN",
       "slug": "cirebon-kasepuhan",
       "name": "Cirebon Keraton Kasepuhan",
@@ -620,25 +552,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/dayak-iban/assets/showcase-thumb.jpg?v=1798847520672",
+      "thumbnail_url": "templates/dayak-iban/assets/showcase-thumb.jpg?v=1798847805049",
       "updated_at": "2026-12-26T01:19:45.819Z"
-    },
-    {
-      "template_key": "DAYAK-KALBAR",
-      "slug": "dayak-kalbar",
-      "name": "Wedding - Dayak Kalbar",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "adat dayak kalbar warna merah maroon dan kombinasi cream tanpa foto - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/dayak-kalbar/assets/showcase-thumb.jpg?v=1798847536443",
-      "updated_at": "2027-01-01T23:39:10.980Z"
     },
     {
       "template_key": "DAYAK-KENYAH",
@@ -654,7 +569,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/dayak-kenyah/assets/showcase-thumb.jpg?v=1798847525593",
+      "thumbnail_url": "templates/dayak-kenyah/assets/showcase-thumb.jpg?v=1798847805049",
       "updated_at": "2026-12-26T01:19:45.899Z"
     },
     {
@@ -671,7 +586,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/dayak-ngaju-heritage/assets/showcase-thumb.jpg?v=1798847505990",
+      "thumbnail_url": "templates/dayak-ngaju-heritage/assets/showcase-thumb.jpg?v=1798847805049",
       "updated_at": "2026-12-30T02:16:10.543Z"
     },
     {
@@ -688,8 +603,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/event-aqiqah/assets/showcase-thumb.jpg?v=1798847600994",
-      "updated_at": "2027-01-01T23:41:39.305Z"
+      "thumbnail_url": "templates/event-aqiqah/assets/showcase-thumb.jpg?v=1798847805049",
+      "updated_at": "2027-01-01T23:56:45.053Z"
     },
     {
       "template_key": "EVENT-BIRTHDAY",
@@ -705,8 +620,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/event-birthday/assets/showcase-thumb.jpg?v=1798847620089",
-      "updated_at": "2027-01-01T23:41:39.311Z"
+      "thumbnail_url": "templates/event-birthday/assets/showcase-thumb.jpg?v=1798847805053",
+      "updated_at": "2027-01-01T23:56:45.053Z"
     },
     {
       "template_key": "EVENT-KHITANAN",
@@ -722,8 +637,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/event-khitanan/assets/showcase-thumb.jpg?v=1798847580398",
-      "updated_at": "2027-01-01T23:41:39.302Z"
+      "thumbnail_url": "templates/event-khitanan/assets/showcase-thumb.jpg?v=1798847805053",
+      "updated_at": "2027-01-01T23:56:45.053Z"
     },
     {
       "template_key": "FLORAL-BLUEBELL-SPRING",
@@ -739,7 +654,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-bluebell-spring/assets/showcase-thumb.jpg?v=1798847530674",
+      "thumbnail_url": "templates/floral-bluebell-spring/assets/showcase-thumb.jpg?v=1798847805053",
       "updated_at": "2026-12-26T01:19:45.959Z"
     },
     {
@@ -756,7 +671,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-camellia-blush/assets/showcase-thumb.jpg?v=1798847568436",
+      "thumbnail_url": "templates/floral-camellia-blush/assets/showcase-thumb.jpg?v=1798847805053",
       "updated_at": "2026-12-26T01:19:45.971Z"
     },
     {
@@ -773,7 +688,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-cherry-blossom/assets/showcase-thumb.jpg?v=1798847528978",
+      "thumbnail_url": "templates/floral-cherry-blossom/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:45.983Z"
     },
     {
@@ -790,7 +705,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-dahlia-burgundy/assets/showcase-thumb.jpg?v=1798847574545",
+      "thumbnail_url": "templates/floral-dahlia-burgundy/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:45.995Z"
     },
     {
@@ -807,7 +722,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-dried-pampas/assets/showcase-thumb.jpg?v=1798847553758",
+      "thumbnail_url": "templates/floral-dried-pampas/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:46.007Z"
     },
     {
@@ -824,7 +739,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-fern-terrarium/assets/showcase-thumb.jpg?v=1798847591932",
+      "thumbnail_url": "templates/floral-fern-terrarium/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:46.019Z"
     },
     {
@@ -841,7 +756,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-hydrangea/assets/showcase-thumb.jpg?v=1798847550613",
+      "thumbnail_url": "templates/floral-hydrangea/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:46.031Z"
     },
     {
@@ -858,7 +773,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-iris-royal/assets/showcase-thumb.jpg?v=1798847597393",
+      "thumbnail_url": "templates/floral-iris-royal/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:46.043Z"
     },
     {
@@ -875,7 +790,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-jasmine-kraton/assets/showcase-thumb.jpg?v=1798847577010",
+      "thumbnail_url": "templates/floral-jasmine-kraton/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:46.059Z"
     },
     {
@@ -892,7 +807,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-lavender/assets/showcase-thumb.jpg?v=1798847609823",
+      "thumbnail_url": "templates/floral-lavender/assets/showcase-thumb.jpg?v=1798847805057",
       "updated_at": "2026-12-26T01:19:46.075Z"
     },
     {
@@ -909,7 +824,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-lily-valley/assets/showcase-thumb.jpg?v=1798847573949",
+      "thumbnail_url": "templates/floral-lily-valley/assets/showcase-thumb.jpg?v=1798847805061",
       "updated_at": "2026-12-26T01:19:46.083Z"
     },
     {
@@ -926,7 +841,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-lotus-pond/assets/showcase-thumb.jpg?v=1798847615092",
+      "thumbnail_url": "templates/floral-lotus-pond/assets/showcase-thumb.jpg?v=1798847805061",
       "updated_at": "2026-12-26T01:19:46.099Z"
     },
     {
@@ -943,7 +858,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-magnolia/assets/showcase-thumb.jpg?v=1798847600174",
+      "thumbnail_url": "templates/floral-magnolia/assets/showcase-thumb.jpg?v=1798847805061",
       "updated_at": "2026-12-26T01:19:46.111Z"
     },
     {
@@ -960,7 +875,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-olive-branch/assets/showcase-thumb.jpg?v=1798847627486",
+      "thumbnail_url": "templates/floral-olive-branch/assets/showcase-thumb.jpg?v=1798847805061",
       "updated_at": "2026-12-26T01:19:46.123Z"
     },
     {
@@ -977,7 +892,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-orchid/assets/showcase-thumb.jpg?v=1798847595325",
+      "thumbnail_url": "templates/floral-orchid/assets/showcase-thumb.jpg?v=1798847805061",
       "updated_at": "2026-12-26T01:19:46.135Z"
     },
     {
@@ -994,7 +909,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-peony/assets/showcase-thumb.jpg?v=1798847632055",
+      "thumbnail_url": "templates/floral-peony/assets/showcase-thumb.jpg?v=1798847805061",
       "updated_at": "2026-12-26T01:19:46.151Z"
     },
     {
@@ -1011,7 +926,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-poppy-crimson/assets/showcase-thumb.jpg?v=1798847618589",
+      "thumbnail_url": "templates/floral-poppy-crimson/assets/showcase-thumb.jpg?v=1798847805065",
       "updated_at": "2026-12-26T01:19:46.163Z"
     },
     {
@@ -1028,7 +943,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-protea-sunset/assets/showcase-thumb.jpg?v=1798564478427",
+      "thumbnail_url": "templates/floral-protea-sunset/assets/showcase-thumb.jpg?v=1798847805065",
       "updated_at": "2026-12-26T01:19:46.175Z"
     },
     {
@@ -1045,7 +960,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-rose-velvet/assets/showcase-thumb.jpg?v=1798847614924",
+      "thumbnail_url": "templates/floral-rose-velvet/assets/showcase-thumb.jpg?v=1798847805065",
       "updated_at": "2026-12-26T01:19:46.191Z"
     },
     {
@@ -1062,7 +977,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-sage/assets/showcase-thumb.jpg?v=1798564478427",
+      "thumbnail_url": "templates/floral-sage/assets/showcase-thumb.jpg?v=1798847805065",
       "updated_at": "2026-12-26T01:19:46.203Z"
     },
     {
@@ -1079,7 +994,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-sunflower-meadow/assets/showcase-thumb.jpg?v=1798847634868",
+      "thumbnail_url": "templates/floral-sunflower-meadow/assets/showcase-thumb.jpg?v=1798847805069",
       "updated_at": "2026-12-26T01:19:46.215Z"
     },
     {
@@ -1096,7 +1011,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-terracotta/assets/showcase-thumb.jpg?v=1798564478427",
+      "thumbnail_url": "templates/floral-terracotta/assets/showcase-thumb.jpg?v=1798847805069",
       "updated_at": "2026-12-26T01:19:46.223Z"
     },
     {
@@ -1113,7 +1028,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-tulip-amsterdam/assets/showcase-thumb.jpg?v=1798847630683",
+      "thumbnail_url": "templates/floral-tulip-amsterdam/assets/showcase-thumb.jpg?v=1798847805069",
       "updated_at": "2026-12-26T01:19:46.239Z"
     },
     {
@@ -1130,7 +1045,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-white-gardenia/assets/showcase-thumb.jpg?v=1798564478427",
+      "thumbnail_url": "templates/floral-white-gardenia/assets/showcase-thumb.jpg?v=1798847805069",
       "updated_at": "2026-12-26T01:19:46.255Z"
     },
     {
@@ -1147,7 +1062,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-wildflower-pastel/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/floral-wildflower-pastel/assets/showcase-thumb.jpg?v=1798847805069",
       "updated_at": "2026-12-26T01:19:46.263Z"
     },
     {
@@ -1164,7 +1079,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/floral-wisteria/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/floral-wisteria/assets/showcase-thumb.jpg?v=1798847805073",
       "updated_at": "2026-12-26T01:19:46.279Z"
     },
     {
@@ -1181,7 +1096,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/flores-manggarai/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/flores-manggarai/assets/showcase-thumb.jpg?v=1798847805073",
       "updated_at": "2026-12-26T01:19:46.295Z"
     },
     {
@@ -1283,7 +1198,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/gorontalo-biliu/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/gorontalo-biliu/assets/showcase-thumb.jpg?v=1798847805073",
       "updated_at": "2026-12-26T01:19:46.311Z"
     },
     {
@@ -1317,7 +1232,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-alhambra/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/islami-alhambra/assets/showcase-thumb.jpg?v=1798847805073",
       "updated_at": "2026-12-26T01:19:46.348Z"
     },
     {
@@ -1334,7 +1249,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-alhambra-blush/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/islami-alhambra-blush/assets/showcase-thumb.jpg?v=1798847801592",
       "updated_at": "2026-12-26T01:19:46.336Z"
     },
     {
@@ -1351,7 +1266,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-andalusia/assets/showcase-thumb.jpg?v=1798564478431",
+      "thumbnail_url": "templates/islami-andalusia/assets/showcase-thumb.jpg?v=1798847805073",
       "updated_at": "2026-12-26T01:19:46.360Z"
     },
     {
@@ -1368,7 +1283,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-baitullah-noir/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-baitullah-noir/assets/showcase-thumb.jpg?v=1798847801596",
       "updated_at": "2026-12-26T01:19:46.372Z"
     },
     {
@@ -1385,7 +1300,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-cordoba-emerald/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-cordoba-emerald/assets/showcase-thumb.jpg?v=1798847801600",
       "updated_at": "2026-12-26T01:19:46.380Z"
     },
     {
@@ -1402,7 +1317,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-damascus-ivory/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-damascus-ivory/assets/showcase-thumb.jpg?v=1798847801600",
       "updated_at": "2026-12-26T01:19:46.392Z"
     },
     {
@@ -1419,7 +1334,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-fajar-ramadhan/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-fajar-ramadhan/assets/showcase-thumb.jpg?v=1798847801608",
       "updated_at": "2026-12-26T01:19:46.404Z"
     },
     {
@@ -1436,7 +1351,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-fez-terracotta/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-fez-terracotta/assets/showcase-thumb.jpg?v=1798847801608",
       "updated_at": "2026-12-26T01:19:46.416Z"
     },
     {
@@ -1453,7 +1368,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-istanbul-tulip/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-istanbul-tulip/assets/showcase-thumb.jpg?v=1798847801608",
       "updated_at": "2026-12-26T01:19:46.428Z"
     },
     {
@@ -1470,7 +1385,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-jasmine/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-jasmine/assets/showcase-thumb.jpg?v=1798847801616",
       "updated_at": "2026-12-26T01:19:46.440Z"
     },
     {
@@ -1487,7 +1402,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-kaligrafi-thuluth/assets/showcase-thumb.jpg?v=1798564478435",
+      "thumbnail_url": "templates/islami-kaligrafi-thuluth/assets/showcase-thumb.jpg?v=1798847801616",
       "updated_at": "2026-12-26T01:19:46.452Z"
     },
     {
@@ -1504,7 +1419,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-kubah-safir/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-kubah-safir/assets/showcase-thumb.jpg?v=1798847801616",
       "updated_at": "2026-12-26T01:19:46.464Z"
     },
     {
@@ -1521,7 +1436,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-maroko/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-maroko/assets/showcase-thumb.jpg?v=1798847801624",
       "updated_at": "2026-12-26T01:19:46.476Z"
     },
     {
@@ -1538,7 +1453,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-marwah-pearl/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-marwah-pearl/assets/showcase-thumb.jpg?v=1798847801628",
       "updated_at": "2026-12-26T01:19:46.488Z"
     },
     {
@@ -1555,7 +1470,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-medina/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-medina/assets/showcase-thumb.jpg?v=1798847801636",
       "updated_at": "2026-12-26T01:19:46.500Z"
     },
     {
@@ -1572,7 +1487,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-midnight/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-midnight/assets/showcase-thumb.jpg?v=1798847801636",
       "updated_at": "2026-12-26T01:19:46.512Z"
     },
     {
@@ -1589,7 +1504,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-nabawi-gold/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-nabawi-gold/assets/showcase-thumb.jpg?v=1798847801644",
       "updated_at": "2026-12-26T01:19:46.524Z"
     },
     {
@@ -1606,7 +1521,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-noor-champagne/assets/showcase-thumb.jpg?v=1798564478439",
+      "thumbnail_url": "templates/islami-noor-champagne/assets/showcase-thumb.jpg?v=1798847801644",
       "updated_at": "2026-12-26T01:19:46.536Z"
     },
     {
@@ -1623,7 +1538,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-pearl/assets/showcase-thumb.jpg?v=1798564478443",
+      "thumbnail_url": "templates/islami-pearl/assets/showcase-thumb.jpg?v=1798847801648",
       "updated_at": "2026-12-26T01:19:46.548Z"
     },
     {
@@ -1640,7 +1555,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-quba-olive/assets/showcase-thumb.jpg?v=1798564478443",
+      "thumbnail_url": "templates/islami-quba-olive/assets/showcase-thumb.jpg?v=1798847801648",
       "updated_at": "2026-12-26T01:19:46.560Z"
     },
     {
@@ -1657,7 +1572,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-safa-desert/assets/showcase-thumb.jpg?v=1798564478443",
+      "thumbnail_url": "templates/islami-safa-desert/assets/showcase-thumb.jpg?v=1798847801652",
       "updated_at": "2026-12-26T01:19:46.568Z"
     },
     {
@@ -1674,7 +1589,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-sage/assets/showcase-thumb.jpg?v=1798564478443",
+      "thumbnail_url": "templates/islami-sage/assets/showcase-thumb.jpg?v=1798847801652",
       "updated_at": "2026-12-26T01:19:46.580Z"
     },
     {
@@ -1691,8 +1606,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-sahara/assets/showcase-thumb.jpg?v=1798847635376",
-      "updated_at": "2027-01-01T23:42:32.458Z"
+      "thumbnail_url": "templates/islami-sahara/assets/showcase-thumb.jpg?v=1798847805077",
+      "updated_at": "2027-01-01T23:56:45.077Z"
     },
     {
       "template_key": "ISLAMI-SYARI-MINIMALIS",
@@ -1708,8 +1623,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-syari-minimalis/assets/showcase-thumb.jpg?v=1798847624150",
-      "updated_at": "2027-01-01T23:42:32.459Z"
+      "thumbnail_url": "templates/islami-syari-minimalis/assets/showcase-thumb.jpg?v=1798847805077",
+      "updated_at": "2027-01-01T23:56:45.077Z"
     },
     {
       "template_key": "ISLAMI-TAJ-IVORY",
@@ -1725,7 +1640,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-taj-ivory/assets/showcase-thumb.jpg?v=1798564478443",
+      "thumbnail_url": "templates/islami-taj-ivory/assets/showcase-thumb.jpg?v=1798847801672",
       "updated_at": "2026-12-26T01:19:46.616Z"
     },
     {
@@ -1742,7 +1657,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-turki/assets/showcase-thumb.jpg?v=1798564478447",
+      "thumbnail_url": "templates/islami-turki/assets/showcase-thumb.jpg?v=1798847801680",
       "updated_at": "2026-12-26T01:19:46.632Z"
     },
     {
@@ -1759,7 +1674,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-yasmin-putih/assets/showcase-thumb.jpg?v=1798564478447",
+      "thumbnail_url": "templates/islami-yasmin-putih/assets/showcase-thumb.jpg?v=1798847801680",
       "updated_at": "2026-12-26T01:19:46.644Z"
     },
     {
@@ -1776,7 +1691,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/islami-zaitun-garden/assets/showcase-thumb.jpg?v=1798564478447",
+      "thumbnail_url": "templates/islami-zaitun-garden/assets/showcase-thumb.jpg?v=1798847801684",
       "updated_at": "2026-12-26T01:19:46.656Z"
     },
     {
@@ -1810,7 +1725,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/jambi-sepin/assets/showcase-thumb.jpg?v=1798564478447",
+      "thumbnail_url": "templates/jambi-sepin/assets/showcase-thumb.jpg?v=1798847801692",
       "updated_at": "2026-12-26T01:19:46.688Z"
     },
     {
@@ -1827,25 +1742,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/java-paes-putih/assets/showcase-thumb.jpg?v=1798564478447",
+      "thumbnail_url": "templates/java-paes-putih/assets/showcase-thumb.jpg?v=1798847801696",
       "updated_at": "2026-12-26T01:19:46.704Z"
-    },
-    {
-      "template_key": "JAVA-YUMNA",
-      "slug": "java-yumna",
-      "name": "Wedding - Java Yumna",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "tema undangan pernikahan adat juawa biru dengan nuansa adat sumbawa dan jawa tanpa foto - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/java-yumna/assets/showcase-thumb.jpg?v=1798847543680",
-      "updated_at": "2027-01-01T23:39:10.990Z"
     },
     {
       "template_key": "JAWA-BASAHAN-ROYAL",
@@ -1861,25 +1759,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/jawa-basahan-royal/assets/showcase-thumb.jpg?v=1798564478447",
+      "thumbnail_url": "templates/jawa-basahan-royal/assets/showcase-thumb.jpg?v=1798847801704",
       "updated_at": "2026-12-26T01:19:46.836Z"
-    },
-    {
-      "template_key": "JAWA-X-BETAWI",
-      "slug": "jawa-x-betawi",
-      "name": "Wedding - Jawa x Betawi",
-      "category": "Luxury",
-      "event_type": "pernikahan",
-      "description": "adat jawa dan adat betawi hitam dan gold - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/jawa-x-betawi/assets/showcase-thumb.jpg?v=1798847535727",
-      "updated_at": "2027-01-01T23:39:10.983Z"
     },
     {
       "template_key": "JOGJA-KRATON",
@@ -1895,7 +1776,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/jogja-kraton/assets/showcase-thumb.jpg?v=1798564478451",
+      "thumbnail_url": "templates/jogja-kraton/assets/showcase-thumb.jpg?v=1798847801704",
       "updated_at": "2026-12-26T01:19:46.884Z"
     },
     {
@@ -1912,7 +1793,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/jogja-paes-ageng/assets/showcase-thumb.jpg?v=1798564478451",
+      "thumbnail_url": "templates/jogja-paes-ageng/assets/showcase-thumb.jpg?v=1798847801712",
       "updated_at": "2026-12-26T01:19:46.896Z"
     },
     {
@@ -1929,7 +1810,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/kendari-tolaki/assets/showcase-thumb.jpg?v=1798564478451",
+      "thumbnail_url": "templates/kendari-tolaki/assets/showcase-thumb.jpg?v=1798847801712",
       "updated_at": "2026-12-26T01:19:46.916Z"
     },
     {
@@ -1946,7 +1827,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/keraton-solo/assets/showcase-thumb.jpg?v=1798564478451",
+      "thumbnail_url": "templates/keraton-solo/assets/showcase-thumb.jpg?v=1798847801716",
       "updated_at": "2026-12-26T01:19:46.928Z"
     },
     {
@@ -1963,8 +1844,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/khitanan-masjid-ceria/assets/showcase-thumb.jpg?v=1798847573197",
-      "updated_at": "2027-01-01T23:41:39.303Z"
+      "thumbnail_url": "templates/khitanan-masjid-ceria/assets/showcase-thumb.jpg?v=1798847805085",
+      "updated_at": "2027-01-01T23:56:45.085Z"
     },
     {
       "template_key": "KHITANAN-NUSANTARA-BATIK",
@@ -1980,8 +1861,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/khitanan-nusantara-batik/assets/showcase-thumb.jpg?v=1798847565332",
-      "updated_at": "2027-01-01T23:41:39.303Z"
+      "thumbnail_url": "templates/khitanan-nusantara-batik/assets/showcase-thumb.jpg?v=1798847805085",
+      "updated_at": "2027-01-01T23:56:45.085Z"
     },
     {
       "template_key": "KHITANAN-PUTRA-EMERALD",
@@ -1997,8 +1878,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/khitanan-putra-emerald/assets/showcase-thumb.jpg?v=1798847565728",
-      "updated_at": "2027-01-01T23:41:39.304Z"
+      "thumbnail_url": "templates/khitanan-putra-emerald/assets/showcase-thumb.jpg?v=1798849408516",
+      "updated_at": "2027-01-01T23:56:45.089Z"
     },
     {
       "template_key": "KUDUS-GEBYOK",
@@ -2014,7 +1895,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/kudus-gebyok/assets/showcase-thumb.jpg?v=1798564478451",
+      "thumbnail_url": "templates/kudus-gebyok/assets/showcase-thumb.jpg?v=1798847801720",
       "updated_at": "2026-12-26T01:19:46.984Z"
     },
     {
@@ -2031,7 +1912,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/kutai-kartanegara/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/kutai-kartanegara/assets/showcase-thumb.jpg?v=1798849408516",
       "updated_at": "2026-12-26T01:19:47.000Z"
     },
     {
@@ -2048,7 +1929,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lamaran-rose-pearl/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/lamaran-rose-pearl/assets/showcase-thumb.jpg?v=1798847801728",
       "updated_at": "2026-12-26T01:19:47.016Z"
     },
     {
@@ -2065,7 +1946,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lamaran-sage-gold/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/lamaran-sage-gold/assets/showcase-thumb.jpg?v=1798849408520",
       "updated_at": "2026-12-26T01:19:47.032Z"
     },
     {
@@ -2082,7 +1963,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lampung-pepadun-ivory/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/lampung-pepadun-ivory/assets/showcase-thumb.jpg?v=1798849408520",
       "updated_at": "2026-12-26T01:19:47.044Z"
     },
     {
@@ -2099,7 +1980,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lampung-siger/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/lampung-siger/assets/showcase-thumb.jpg?v=1798849408520",
       "updated_at": "2026-12-26T01:19:47.056Z"
     },
     {
@@ -2116,7 +1997,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lantern-festival/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/lantern-festival/assets/showcase-thumb.jpg?v=1798847801728",
       "updated_at": "2026-12-26T01:19:47.072Z"
     },
     {
@@ -2133,7 +2014,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lasem-tiga-negeri/assets/showcase-thumb.jpg?v=1798564478455",
+      "thumbnail_url": "templates/lasem-tiga-negeri/assets/showcase-thumb.jpg?v=1798849408520",
       "updated_at": "2026-12-26T01:19:47.088Z"
     },
     {
@@ -2150,7 +2031,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/lombok-subahnale/assets/showcase-thumb.jpg?v=1798596970543",
+      "thumbnail_url": "templates/lombok-subahnale/assets/showcase-thumb.jpg?v=1798849408520",
       "updated_at": "2026-12-30T02:16:10.547Z"
     },
     {
@@ -2167,7 +2048,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-amalfi-gold/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-amalfi-gold/assets/showcase-thumb.jpg?v=1798849408520",
       "updated_at": "2026-12-26T01:19:47.116Z"
     },
     {
@@ -2184,7 +2065,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-artdeco/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-artdeco/assets/showcase-thumb.jpg?v=1798849408524",
       "updated_at": "2026-12-26T01:19:47.128Z"
     },
     {
@@ -2201,7 +2082,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-baroque-ivory/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-baroque-ivory/assets/showcase-thumb.jpg?v=1798849408524",
       "updated_at": "2026-12-26T01:19:47.140Z"
     },
     {
@@ -2218,7 +2099,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-burgundy-velvet/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-burgundy-velvet/assets/showcase-thumb.jpg?v=1798849408524",
       "updated_at": "2026-12-26T01:19:47.152Z"
     },
     {
@@ -2235,7 +2116,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-champagne/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-champagne/assets/showcase-thumb.jpg?v=1798849408524",
       "updated_at": "2026-12-26T01:19:47.168Z"
     },
     {
@@ -2252,7 +2133,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-chateau-rose/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-chateau-rose/assets/showcase-thumb.jpg?v=1798849408524",
       "updated_at": "2026-12-26T01:19:47.180Z"
     },
     {
@@ -2269,7 +2150,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-crystal-ballroom/assets/showcase-thumb.jpg?v=1798564478459",
+      "thumbnail_url": "templates/luxury-crystal-ballroom/assets/showcase-thumb.jpg?v=1798849408524",
       "updated_at": "2026-12-26T01:19:47.192Z"
     },
     {
@@ -2286,7 +2167,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-diamond-dust/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-diamond-dust/assets/showcase-thumb.jpg?v=1798849408528",
       "updated_at": "2026-12-26T01:19:47.204Z"
     },
     {
@@ -2303,7 +2184,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-emerald/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-emerald/assets/showcase-thumb.jpg?v=1798849408528",
       "updated_at": "2026-12-26T01:19:47.220Z"
     },
     {
@@ -2320,7 +2201,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-gatsby-jazz/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-gatsby-jazz/assets/showcase-thumb.jpg?v=1798849408528",
       "updated_at": "2026-12-26T01:19:47.232Z"
     },
     {
@@ -2337,7 +2218,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-ivory-wax/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-ivory-wax/assets/showcase-thumb.jpg?v=1798849408528",
       "updated_at": "2026-12-26T01:19:47.244Z"
     },
     {
@@ -2354,7 +2235,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-marble/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-marble/assets/showcase-thumb.jpg?v=1798849408528",
       "updated_at": "2026-12-26T01:19:47.256Z"
     },
     {
@@ -2371,7 +2252,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-midnight-starlight/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-midnight-starlight/assets/showcase-thumb.jpg?v=1798849408528",
       "updated_at": "2026-12-26T01:19:47.268Z"
     },
     {
@@ -2388,7 +2269,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-mocha-satin/assets/showcase-thumb.jpg?v=1798564478463",
+      "thumbnail_url": "templates/luxury-mocha-satin/assets/showcase-thumb.jpg?v=1798849408532",
       "updated_at": "2026-12-26T01:19:47.276Z"
     },
     {
@@ -2405,7 +2286,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-noir-gold/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-noir-gold/assets/showcase-thumb.jpg?v=1798849408532",
       "updated_at": "2026-12-26T01:19:47.292Z"
     },
     {
@@ -2422,7 +2303,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-obsidian-platinum/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-obsidian-platinum/assets/showcase-thumb.jpg?v=1798849408532",
       "updated_at": "2026-12-26T01:19:47.304Z"
     },
     {
@@ -2439,7 +2320,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-parisian-toile/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-parisian-toile/assets/showcase-thumb.jpg?v=1798849408532",
       "updated_at": "2026-12-26T01:19:47.316Z"
     },
     {
@@ -2456,7 +2337,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-rosegold/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-rosegold/assets/showcase-thumb.jpg?v=1798849408532",
       "updated_at": "2026-12-26T01:19:47.328Z"
     },
     {
@@ -2473,7 +2354,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-royal-navy/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-royal-navy/assets/showcase-thumb.jpg?v=1798849408532",
       "updated_at": "2026-12-26T01:19:47.340Z"
     },
     {
@@ -2490,7 +2371,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-sapphire-crown/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-sapphire-crown/assets/showcase-thumb.jpg?v=1798849408536",
       "updated_at": "2026-12-26T01:19:47.352Z"
     },
     {
@@ -2507,7 +2388,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-silk-pearl/assets/showcase-thumb.jpg?v=1798564478467",
+      "thumbnail_url": "templates/luxury-silk-pearl/assets/showcase-thumb.jpg?v=1798849408536",
       "updated_at": "2026-12-26T01:19:47.364Z"
     },
     {
@@ -2524,7 +2405,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-tuscan-villa/assets/showcase-thumb.jpg?v=1798564478471",
+      "thumbnail_url": "templates/luxury-tuscan-villa/assets/showcase-thumb.jpg?v=1798849408536",
       "updated_at": "2026-12-26T01:19:47.376Z"
     },
     {
@@ -2541,7 +2422,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-venetian-arch/assets/showcase-thumb.jpg?v=1798564478471",
+      "thumbnail_url": "templates/luxury-venetian-arch/assets/showcase-thumb.jpg?v=1798849408536",
       "updated_at": "2026-12-26T01:19:47.388Z"
     },
     {
@@ -2558,7 +2439,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/luxury-versailles/assets/showcase-thumb.jpg?v=1798564478471",
+      "thumbnail_url": "templates/luxury-versailles/assets/showcase-thumb.jpg?v=1798849408536",
       "updated_at": "2026-12-26T01:19:47.400Z"
     },
     {
@@ -2575,7 +2456,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/madura-batik/assets/showcase-thumb.jpg?v=1798564478471",
+      "thumbnail_url": "templates/madura-batik/assets/showcase-thumb.jpg?v=1798849408536",
       "updated_at": "2026-12-26T01:19:47.416Z"
     },
     {
@@ -2592,7 +2473,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/madura-pesaan-royal/assets/showcase-thumb.jpg?v=1798564478471",
+      "thumbnail_url": "templates/madura-pesaan-royal/assets/showcase-thumb.jpg?v=1798849408540",
       "updated_at": "2026-12-26T01:19:47.432Z"
     },
     {
@@ -2609,7 +2490,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/maluku-baju-cele/assets/showcase-thumb.jpg?v=1798596970547",
+      "thumbnail_url": "templates/maluku-baju-cele/assets/showcase-thumb.jpg?v=1798849408540",
       "updated_at": "2026-12-30T02:16:10.547Z"
     },
     {
@@ -2626,7 +2507,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/maluku-nona/assets/showcase-thumb.jpg?v=1798564478471",
+      "thumbnail_url": "templates/maluku-nona/assets/showcase-thumb.jpg?v=1798849408540",
       "updated_at": "2026-12-26T01:19:47.464Z"
     },
     {
@@ -2643,25 +2524,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/mandailing-bulang/assets/showcase-thumb.jpg?v=1798564478475",
+      "thumbnail_url": "templates/mandailing-bulang/assets/showcase-thumb.jpg?v=1798849408540",
       "updated_at": "2026-12-26T01:19:47.480Z"
-    },
-    {
-      "template_key": "MAROON-ACEH",
-      "slug": "maroon-aceh",
-      "name": "Wedding - Maroon Aceh",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "tema undangan adat betawi kombinasi adat jawa - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/maroon-aceh/assets/showcase-thumb.jpg?v=1798847534279",
-      "updated_at": "2027-01-01T23:39:10.984Z"
     },
     {
       "template_key": "MELAYU-DELI",
@@ -2677,25 +2541,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/melayu-deli/assets/showcase-thumb.jpg?v=1798564478475",
+      "thumbnail_url": "templates/melayu-deli/assets/showcase-thumb.jpg?v=1798849408548",
       "updated_at": "2026-12-26T01:19:47.556Z"
-    },
-    {
-      "template_key": "MELAYU-PADANG",
-      "slug": "melayu-padang",
-      "name": "Wedding - Melayu Padang",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "Tema undangan adat melayu dan padang - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya.",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/melayu-padang/assets/showcase-thumb.jpg?v=1798847555550",
-      "updated_at": "2027-01-01T23:39:10.990Z"
     },
     {
       "template_key": "MELAYU-RIAU",
@@ -2711,7 +2558,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/melayu-riau/assets/showcase-thumb.jpg?v=1798564478475",
+      "thumbnail_url": "templates/melayu-riau/assets/showcase-thumb.jpg?v=1798849408560",
       "updated_at": "2026-12-26T01:19:47.636Z"
     },
     {
@@ -2728,7 +2575,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/minahasa-kabasaran/assets/showcase-thumb.jpg?v=1798596970547",
+      "thumbnail_url": "templates/minahasa-kabasaran/assets/showcase-thumb.jpg?v=1798849408560",
       "updated_at": "2026-12-30T02:16:10.547Z"
     },
     {
@@ -2745,7 +2592,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/minahasa-waruga/assets/showcase-thumb.jpg?v=1798564478475",
+      "thumbnail_url": "templates/minahasa-waruga/assets/showcase-thumb.jpg?v=1798849408560",
       "updated_at": "2026-12-26T01:19:47.672Z"
     },
     {
@@ -2762,7 +2609,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/minang-bundo/assets/showcase-thumb.jpg?v=1798564478475",
+      "thumbnail_url": "templates/minang-bundo/assets/showcase-thumb.jpg?v=1798849408560",
       "updated_at": "2026-12-26T01:19:47.688Z"
     },
     {
@@ -2779,7 +2626,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/minang-marapulai/assets/showcase-thumb.jpg?v=1798564478475",
+      "thumbnail_url": "templates/minang-marapulai/assets/showcase-thumb.jpg?v=1798849408560",
       "updated_at": "2026-12-26T01:19:47.704Z"
     },
     {
@@ -2796,7 +2643,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/minang-silver/assets/showcase-thumb.jpg?v=1798564478479",
+      "thumbnail_url": "templates/minang-silver/assets/showcase-thumb.jpg?v=1798849408560",
       "updated_at": "2026-12-26T01:19:47.720Z"
     },
     {
@@ -2830,7 +2677,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-archway-clay/assets/showcase-thumb.jpg?v=1798564478479",
+      "thumbnail_url": "templates/modern-archway-clay/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.744Z"
     },
     {
@@ -2847,7 +2694,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-boho/assets/showcase-thumb.jpg?v=1798564478479",
+      "thumbnail_url": "templates/modern-boho/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.756Z"
     },
     {
@@ -2864,7 +2711,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-cinema/assets/showcase-thumb.jpg?v=1798564478479",
+      "thumbnail_url": "templates/modern-cinema/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.772Z"
     },
     {
@@ -2898,7 +2745,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-coastal/assets/showcase-thumb.jpg?v=1798564478479",
+      "thumbnail_url": "templates/modern-coastal/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.788Z"
     },
     {
@@ -2915,7 +2762,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-coquette-ribbon/assets/showcase-thumb.jpg?v=1798564478479",
+      "thumbnail_url": "templates/modern-coquette-ribbon/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.800Z"
     },
     {
@@ -2932,7 +2779,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-film-35mm/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-film-35mm/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.816Z"
     },
     {
@@ -2949,7 +2796,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-forest/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-forest/assets/showcase-thumb.jpg?v=1798849408564",
       "updated_at": "2026-12-26T01:19:47.828Z"
     },
     {
@@ -2966,7 +2813,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-glass/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-glass/assets/showcase-thumb.jpg?v=1798849408568",
       "updated_at": "2026-12-26T01:19:47.856Z"
     },
     {
@@ -2983,7 +2830,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-glass-botanical/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-glass-botanical/assets/showcase-thumb.jpg?v=1798849408568",
       "updated_at": "2026-12-26T01:19:47.844Z"
     },
     {
@@ -3000,7 +2847,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-japanese-zen/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-japanese-zen/assets/showcase-thumb.jpg?v=1798849408568",
       "updated_at": "2026-12-26T01:19:47.864Z"
     },
     {
@@ -3017,7 +2864,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-kinfolk-linen/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-kinfolk-linen/assets/showcase-thumb.jpg?v=1798849408568",
       "updated_at": "2026-12-26T01:19:47.880Z"
     },
     {
@@ -3034,7 +2881,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-korean/assets/showcase-thumb.jpg?v=1798564478483",
+      "thumbnail_url": "templates/modern-korean/assets/showcase-thumb.jpg?v=1798849408568",
       "updated_at": "2026-12-26T01:19:47.896Z"
     },
     {
@@ -3051,7 +2898,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-magazine-editorial/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-magazine-editorial/assets/showcase-thumb.jpg?v=1798849408568",
       "updated_at": "2026-12-26T01:19:47.908Z"
     },
     {
@@ -3068,7 +2915,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-monoline-sketch/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-monoline-sketch/assets/showcase-thumb.jpg?v=1798849408572",
       "updated_at": "2026-12-26T01:19:47.920Z"
     },
     {
@@ -3085,7 +2932,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-newspaper/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-newspaper/assets/showcase-thumb.jpg?v=1798849408572",
       "updated_at": "2026-12-26T01:19:47.936Z"
     },
     {
@@ -3102,7 +2949,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-passport/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-passport/assets/showcase-thumb.jpg?v=1798849408572",
       "updated_at": "2026-12-26T01:19:47.948Z"
     },
     {
@@ -3136,7 +2983,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-polaroid-story/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-polaroid-story/assets/showcase-thumb.jpg?v=1798849408572",
       "updated_at": "2026-12-26T01:19:47.960Z"
     },
     {
@@ -3153,7 +3000,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-rustic/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-rustic/assets/showcase-thumb.jpg?v=1798849408572",
       "updated_at": "2026-12-26T01:19:47.976Z"
     },
     {
@@ -3170,7 +3017,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-scandi-wood/assets/showcase-thumb.jpg?v=1798564478487",
+      "thumbnail_url": "templates/modern-scandi-wood/assets/showcase-thumb.jpg?v=1798849408572",
       "updated_at": "2026-12-26T01:19:47.988Z"
     },
     {
@@ -3187,7 +3034,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-swiss-grid/assets/showcase-thumb.jpg?v=1798564478491",
+      "thumbnail_url": "templates/modern-swiss-grid/assets/showcase-thumb.jpg?v=1798849408576",
       "updated_at": "2026-12-26T01:19:48.000Z"
     },
     {
@@ -3204,7 +3051,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-vinyl-playlist/assets/showcase-thumb.jpg?v=1798564478491",
+      "thumbnail_url": "templates/modern-vinyl-playlist/assets/showcase-thumb.jpg?v=1798849408576",
       "updated_at": "2026-12-26T01:19:48.012Z"
     },
     {
@@ -3221,7 +3068,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/modern-vogue/assets/showcase-thumb.jpg?v=1798564478491",
+      "thumbnail_url": "templates/modern-vogue/assets/showcase-thumb.jpg?v=1798849408576",
       "updated_at": "2026-12-26T01:19:48.024Z"
     },
     {
@@ -3255,7 +3102,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/nias-hombo/assets/showcase-thumb.jpg?v=1798564478491",
+      "thumbnail_url": "templates/nias-hombo/assets/showcase-thumb.jpg?v=1798849408576",
       "updated_at": "2026-12-26T01:19:48.040Z"
     },
     {
@@ -3272,7 +3119,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/palembang-aek/assets/showcase-thumb.jpg?v=1798564478491",
+      "thumbnail_url": "templates/palembang-aek/assets/showcase-thumb.jpg?v=1798849408576",
       "updated_at": "2026-12-26T01:19:48.056Z"
     },
     {
@@ -3289,7 +3136,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/palembang-aesan-gede/assets/showcase-thumb.jpg?v=1798596970551",
+      "thumbnail_url": "templates/palembang-aesan-gede/assets/showcase-thumb.jpg?v=1798849408576",
       "updated_at": "2026-12-30T02:16:10.551Z"
     },
     {
@@ -3306,7 +3153,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/palembang-pasan/assets/showcase-thumb.jpg?v=1798564478491",
+      "thumbnail_url": "templates/palembang-pasan/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-26T01:19:48.084Z"
     },
     {
@@ -3323,7 +3170,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/palu-kaili/assets/showcase-thumb.jpg?v=1798564478495",
+      "thumbnail_url": "templates/palu-kaili/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-26T01:19:48.096Z"
     },
     {
@@ -3340,7 +3187,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/papua-batik-cenderawasih/assets/showcase-thumb.jpg?v=1798564478495",
+      "thumbnail_url": "templates/papua-batik-cenderawasih/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-26T01:19:48.108Z"
     },
     {
@@ -3357,7 +3204,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/papua-cenderawasih/assets/showcase-thumb.jpg?v=1798564478495",
+      "thumbnail_url": "templates/papua-cenderawasih/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-26T01:19:48.124Z"
     },
     {
@@ -3374,7 +3221,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/pekalongan-jlamprang/assets/showcase-thumb.jpg?v=1798564478495",
+      "thumbnail_url": "templates/pekalongan-jlamprang/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-26T01:19:48.144Z"
     },
     {
@@ -3391,7 +3238,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/peony-blossom/assets/showcase-thumb.jpg?v=1798564478495",
+      "thumbnail_url": "templates/peony-blossom/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-26T01:19:48.160Z"
     },
     {
@@ -3408,7 +3255,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/peranakan-kebaya-encim/assets/showcase-thumb.jpg?v=1798596970551",
+      "thumbnail_url": "templates/peranakan-kebaya-encim/assets/showcase-thumb.jpg?v=1798849408580",
       "updated_at": "2026-12-30T02:16:10.551Z"
     },
     {
@@ -3442,7 +3289,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/riau-tenun-siak/assets/showcase-thumb.jpg?v=1798564478495",
+      "thumbnail_url": "templates/riau-tenun-siak/assets/showcase-thumb.jpg?v=1798849408584",
       "updated_at": "2026-12-26T01:19:48.196Z"
     },
     {
@@ -3459,7 +3306,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sakura-kyoto/assets/showcase-thumb.jpg?v=1798564478499",
+      "thumbnail_url": "templates/sakura-kyoto/assets/showcase-thumb.jpg?v=1798849408584",
       "updated_at": "2026-12-26T01:19:48.208Z"
     },
     {
@@ -3476,7 +3323,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sambas-lungguk/assets/showcase-thumb.jpg?v=1798564478499",
+      "thumbnail_url": "templates/sambas-lungguk/assets/showcase-thumb.jpg?v=1798849408584",
       "updated_at": "2026-12-26T01:19:48.220Z"
     },
     {
@@ -3493,7 +3340,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sangjit-peony-gold/assets/showcase-thumb.jpg?v=1798596970551",
+      "thumbnail_url": "templates/sangjit-peony-gold/assets/showcase-thumb.jpg?v=1798849408584",
       "updated_at": "2026-12-30T02:16:10.551Z"
     },
     {
@@ -3510,7 +3357,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sangjit-royal/assets/showcase-thumb.jpg?v=1798564478499",
+      "thumbnail_url": "templates/sangjit-royal/assets/showcase-thumb.jpg?v=1798849408584",
       "updated_at": "2026-12-26T01:19:48.248Z"
     },
     {
@@ -3527,7 +3374,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sasak-lambung-gold/assets/showcase-thumb.jpg?v=1798596970551",
+      "thumbnail_url": "templates/sasak-lambung-gold/assets/showcase-thumb.jpg?v=1798849408584",
       "updated_at": "2026-12-30T02:16:10.551Z"
     },
     {
@@ -3544,25 +3391,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sasak-lombok/assets/showcase-thumb.jpg?v=1798564478499",
+      "thumbnail_url": "templates/sasak-lombok/assets/showcase-thumb.jpg?v=1798849408588",
       "updated_at": "2026-12-26T01:19:48.280Z"
-    },
-    {
-      "template_key": "SONGKET",
-      "slug": "songket",
-      "name": "Wedding - Songket",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "adat melayu warna maroon - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/songket/assets/showcase-thumb.jpg?v=1798847554634",
-      "updated_at": "2027-01-01T23:39:10.985Z"
     },
     {
       "template_key": "SUMBA-IKAT",
@@ -3578,25 +3408,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sumba-ikat/assets/showcase-thumb.jpg?v=1798564478499",
+      "thumbnail_url": "templates/sumba-ikat/assets/showcase-thumb.jpg?v=1798849408596",
       "updated_at": "2026-12-26T01:19:48.352Z"
-    },
-    {
-      "template_key": "SUNDA-MINANG",
-      "slug": "sunda-minang",
-      "name": "Wedding - Sunda Minang",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "Undangna adat sunda kombinasi adat minang anpa foto dengan warna maroon dan art style - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya.",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/sunda-minang/assets/showcase-thumb.jpg?v=1798847545248",
-      "updated_at": "2027-01-01T23:39:10.987Z"
     },
     {
       "template_key": "SUNDA-PRIANGAN",
@@ -3612,7 +3425,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sunda-priangan/assets/showcase-thumb.jpg?v=1798564478503",
+      "thumbnail_url": "templates/sunda-priangan/assets/showcase-thumb.jpg?v=1798849408608",
       "updated_at": "2026-12-26T01:19:48.412Z"
     },
     {
@@ -3629,7 +3442,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sunda-putih/assets/showcase-thumb.jpg?v=1798564478503",
+      "thumbnail_url": "templates/sunda-putih/assets/showcase-thumb.jpg?v=1798849408608",
       "updated_at": "2026-12-26T01:19:48.428Z"
     },
     {
@@ -3646,25 +3459,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sunda-siger-emas/assets/showcase-thumb.jpg?v=1798564478503",
+      "thumbnail_url": "templates/sunda-siger-emas/assets/showcase-thumb.jpg?v=1798849408608",
       "updated_at": "2026-12-26T01:19:48.444Z"
-    },
-    {
-      "template_key": "SUNDA-X-ACEH",
-      "slug": "sunda-x-aceh",
-      "name": "Wedding - Sunda x Aceh",
-      "category": "Adat",
-      "event_type": "pernikahan",
-      "description": "adat sunda dan adat aceh - Undangan Online: Undangan digital modern untuk pernikahan dan acara spesial lainnya. Gratis coba dulu, bayar belakangan!",
-      "primary_color": "#1c1510",
-      "accent_color": "#d4a24c",
-      "font_pair": "Cormorant Garamond + Plus Jakarta Sans",
-      "base_price": 175000,
-      "status": "published",
-      "is_featured": false,
-      "has_files": true,
-      "thumbnail_url": "templates/sunda-x-aceh/assets/showcase-thumb.jpg?v=1798847544332",
-      "updated_at": "2027-01-01T23:39:10.988Z"
     },
     {
       "template_key": "SWEET17-SPARKLE-PINK",
@@ -3680,8 +3476,8 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/sweet17-sparkle-pink/assets/showcase-thumb.jpg?v=1798847599810",
-      "updated_at": "2027-01-01T23:41:39.314Z"
+      "thumbnail_url": "templates/sweet17-sparkle-pink/assets/showcase-thumb.jpg?v=1798849408616",
+      "updated_at": "2027-01-01T23:56:45.093Z"
     },
     {
       "template_key": "SYUKURAN-KELUARGA-ROYAL",
@@ -3697,7 +3493,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/syukuran-keluarga-royal/assets/showcase-thumb.jpg?v=1798564478503",
+      "thumbnail_url": "templates/syukuran-keluarga-royal/assets/showcase-thumb.jpg?v=1798849408616",
       "updated_at": "2026-12-26T01:19:48.516Z"
     },
     {
@@ -3714,7 +3510,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/teapai-crimson-silk/assets/showcase-thumb.jpg?v=1798596970559",
+      "thumbnail_url": "templates/teapai-crimson-silk/assets/showcase-thumb.jpg?v=1798849408620",
       "updated_at": "2026-12-30T02:16:10.559Z"
     },
     {
@@ -3731,7 +3527,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/ternate-kedaton/assets/showcase-thumb.jpg?v=1798564478503",
+      "thumbnail_url": "templates/ternate-kedaton/assets/showcase-thumb.jpg?v=1798849408620",
       "updated_at": "2026-12-26T01:19:48.544Z"
     },
     {
@@ -3748,7 +3544,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/timor-tais/assets/showcase-thumb.jpg?v=1798564478507",
+      "thumbnail_url": "templates/timor-tais/assets/showcase-thumb.jpg?v=1798849408620",
       "updated_at": "2026-12-26T01:19:48.560Z"
     },
     {
@@ -3765,7 +3561,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/toraja-paqtedong/assets/showcase-thumb.jpg?v=1798596970559",
+      "thumbnail_url": "templates/toraja-paqtedong/assets/showcase-thumb.jpg?v=1798849408620",
       "updated_at": "2026-12-30T02:16:10.559Z"
     },
     {
@@ -3782,7 +3578,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/toraja-tongkonan/assets/showcase-thumb.jpg?v=1798564478507",
+      "thumbnail_url": "templates/toraja-tongkonan/assets/showcase-thumb.jpg?v=1798849408620",
       "updated_at": "2026-12-26T01:19:48.588Z"
     },
     {
@@ -3799,7 +3595,7 @@
       "status": "published",
       "is_featured": false,
       "has_files": true,
-      "thumbnail_url": "templates/ubud-tropical/assets/showcase-thumb.jpg?v=1798564478507",
+      "thumbnail_url": "templates/ubud-tropical/assets/showcase-thumb.jpg?v=1798849408620",
       "updated_at": "2026-12-26T01:19:48.604Z"
     }
   ]
