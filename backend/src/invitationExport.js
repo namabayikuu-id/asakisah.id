@@ -117,7 +117,7 @@ export function createZipBuffer(entries) {
 // =============================================================================
 // INVITATION EXPORT HELPERS (1-FILE HTML & FULL SELF-HOSTED ZIP)
 // =============================================================================
-const STUDIO_EXPORT_VERSION = '20261230-02';
+const STUDIO_EXPORT_VERSION = '20270102-02';
 const SKIP_TEMPLATE_FILES = new Set([
   'editor.js',
   'editor.css',

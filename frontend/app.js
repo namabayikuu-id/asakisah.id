@@ -1962,7 +1962,7 @@ function renderMasterAssetsAudit() {
             <button type="button" class="secondary-button" data-copy-asset-prompt data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}">Salin Prompt</button>
             ${can('templates.manage') ? `
               <button type="button" class="primary-action" data-upload-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-w="${slot.target_width}" data-h="${slot.target_height}" data-is-deco="${isDeco ? '1' : '0'}">${isDeco ? 'Upload + Auto Remove BG' : 'Upload & Ganti'}</button>
-              ${isDeco && slot.current_url ? `<button type="button" class="table-action danger-action" data-delete-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-label="${escapeHtml(slot.label)}">Hapus Dekorasi</button>` : ''}
+              ${isDeco && (slot.current_url || slot.status === 'custom_ready') ? `<button type="button" class="table-action danger-action" data-delete-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-label="${escapeHtml(slot.label)}">🗑 Hapus Dekorasi</button>` : ''}
               ${!isDeco ? `<button type="button" class="table-action" data-toggle-asset-status data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-next-status="${isPlaceholderOrMissing ? 'custom_ready' : 'placeholder'}">${isPlaceholderOrMissing ? 'Tandai Oke' : 'Tandai Perlu Ganti'}</button>` : ''}
             ` : ''}
           </div>
