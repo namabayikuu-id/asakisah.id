@@ -22,6 +22,7 @@ import {
 } from './googleAuth.js';
 import {
   auditAllTemplateAssets,
+  deleteTemplateDecorationAsset,
   exportTemplateBundle,
   getTemplateAssetSummary,
   getTemplateThumbnailUrl,
@@ -5404,6 +5405,27 @@ app.patch('/api/master/template-assets/:slug/mark', requireAuth, requirePermissi
     });
     res.json({
       message: `Status foto ${slotFile} pada template ${slug} diperbarui.`,
+      ...result
+    });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/master/template-assets/:slug/:slotFile', requireAuth, requirePermission('templates.manage'), async (req, res, next) => {
+  try {
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const slotFile = String(req.params.slotFile || '').trim();
+    const result = await deleteTemplateDecorationAsset(
+      FRONTEND_TEMPLATES_DIR,
+      slug,
+      slotFile
+    );
+    await writeAuditLog(req.admin.id, 'template_decoration_deleted', {
+      slug,
+      slotFile,
+      existed: result.deleted
+    });
+    res.json({
+      message: `Dekorasi ${slotFile} pada template ${slug} berhasil dihapus.`,
       ...result
     });
   } catch (error) { next(error); }

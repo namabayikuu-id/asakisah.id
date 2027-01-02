@@ -1262,25 +1262,37 @@ function ensureMasterAssetsAuditUI() {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
             <div>
               <h3 id="deco-bg-modal-title" style="margin:0;font-size:1.05rem">Auto Remove Background &amp; Kompresi WebP</h3>
-              <small id="deco-bg-modal-sub" class="muted">Latar belakang dihapus otomatis &amp; dikompresi ringan sebelum masuk server.</small>
+              <small id="deco-bg-modal-sub" class="muted">Latar putih, celah dalam, &amp; pinggiran halus dibersihkan otomatis sebelum upload ke Halaman 2.</small>
             </div>
             <button type="button" id="deco-bg-close-btn" class="secondary-button" style="padding:.35rem .7rem">✕</button>
           </div>
-          <div class="deco-bg-preview-stage asset-slot-preview is-checkerboard">
+          <div id="deco-bg-preview-stage" class="deco-bg-preview-stage asset-slot-preview is-checkerboard-dark">
+            <div class="deco-bg-stage-toggle" role="group" aria-label="Warna latar pratinjau">
+              <button type="button" class="is-active" data-deco-stage-bg="dark">Latar Gelap</button>
+              <button type="button" data-deco-stage-bg="light">Latar Terang</button>
+            </div>
             <img id="deco-bg-preview-img" alt="Pratinjau Dekorasi Transparan" />
           </div>
           <div class="deco-bg-controls">
             <label style="display:flex;align-items:center;gap:.55rem;cursor:pointer;margin:0">
               <input id="deco-bg-enable" type="checkbox" checked style="width:16px;height:16px;accent-color:#4f46e5" />
-              <strong>Aktifkan Auto Remove Background (deteksi warna latar otomatis)</strong>
+              <strong>Aktifkan Auto Remove Background (deteksi warna latar &amp; bayangan lembut)</strong>
+            </label>
+            <label style="display:flex;align-items:center;gap:.55rem;cursor:pointer;margin:0">
+              <input id="deco-bg-interior" type="checkbox" checked style="width:16px;height:16px;accent-color:#4f46e5" />
+              <span>Hapus celah putih di dalam objek (lubang di antara daun, bunga, atau bingkai)</span>
             </label>
             <label style="display:grid;gap:.3rem;margin:0">
-              <span>Toleransi Penghapusan Latar: <strong id="deco-bg-tol-val">38</strong> (naikkan jika masih ada sisa pinggiran putih)</span>
-              <input id="deco-bg-tolerance" type="range" min="14" max="85" value="38" />
+              <span>Toleransi Penghapusan Latar: <strong id="deco-bg-tol-val">44</strong> (naikkan jika masih ada sisa putih/abu-abu lembut)</span>
+              <input id="deco-bg-tolerance" type="range" min="5" max="120" value="44" />
+            </label>
+            <label style="display:grid;gap:.3rem;margin:0">
+              <span>Bersihkan Pinggiran Putih (Anti-Halo): <strong id="deco-bg-edge-val">1 px (Halus)</strong></span>
+              <input id="deco-bg-edge" type="range" min="0" max="3" step="1" value="1" />
             </label>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;color:#334155">
               <span id="deco-bg-size-info">Memproses...</span>
-              <span style="font-size:.74rem;color:#0f766e;font-weight:700">✓ Format WebP Transparan · Siap Melayang</span>
+              <span style="font-size:.74rem;color:#0f766e;font-weight:700">✓ Format WebP Transparan · Tampil di Halaman 2</span>
             </div>
           </div>
           <div style="display:flex;gap:.6rem;justify-content:flex-end;flex-wrap:wrap">
@@ -1343,7 +1355,10 @@ function loadImageElement(src) {
   });
 }
 
-async function processDecorationImageAutoBgRemove(sourceImg, { removeBg = true, tolerance = 38, maxDim = 640 } = {}) {
+async function processDecorationImageAutoBgRemove(
+  sourceImg,
+  { removeBg = true, tolerance = 44, removeInterior = true, edgeCleanup = 1, maxDim = 640 } = {}
+) {
   const workMax = 960;
   const workScale = Math.min(1, workMax / Math.max(sourceImg.width || 1, sourceImg.height || 1));
   const w = Math.max(1, Math.round(sourceImg.width * workScale));
@@ -1357,47 +1372,108 @@ async function processDecorationImageAutoBgRemove(sourceImg, { removeBg = true, 
 
   const imgData = wctx.getImageData(0, 0, w, h);
   const data = imgData.data;
+  const total = w * h;
 
   // Check if corners are already transparent (user uploaded pre-cut PNG/WebP)
   const cornerIdx = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h - 1) * w + (w - 1)) * 4];
   const transparentCorners = cornerIdx.filter((idx) => data[idx + 3] < 24).length;
 
   if (removeBg && transparentCorners < 3) {
-    // Estimate dominant background color from border pixels
-    let sumR = 0; let sumG = 0; let sumB = 0; let cnt = 0;
+    // 1. Robust median sampling of border & corner pixels (resistant to subject touching one edge)
+    const rs = [];
+    const gs = [];
+    const bs = [];
     const sampleBorder = (x, y) => {
       const i = (y * w + x) * 4;
       if (data[i + 3] < 24) return;
-      sumR += data[i]; sumG += data[i + 1]; sumB += data[i + 2]; cnt += 1;
+      rs.push(data[i]);
+      gs.push(data[i + 1]);
+      bs.push(data[i + 2]);
     };
-    const stepX = Math.max(1, Math.floor(w / 24));
-    const stepY = Math.max(1, Math.floor(h / 24));
+    const stepX = Math.max(1, Math.floor(w / 32));
+    const stepY = Math.max(1, Math.floor(h / 32));
     for (let x = 0; x < w; x += stepX) { sampleBorder(x, 0); sampleBorder(x, h - 1); }
     for (let y = 0; y < h; y += stepY) { sampleBorder(0, y); sampleBorder(w - 1, y); }
-    const bgR = cnt ? sumR / cnt : 255;
-    const bgG = cnt ? sumG / cnt : 255;
-    const bgB = cnt ? sumB / cnt : 255;
-
-    const tolSq = tolerance * tolerance;
-    const softTol = tolerance + 28;
-    const softTolSq = softTol * softTol;
-    const visited = new Uint8Array(w * h);
-    const isBg = new Uint8Array(w * h);
-    const queue = new Int32Array(w * h);
-    let head = 0; let tail = 0;
-
-    const distSq = (pos) => {
-      const i = pos * 4;
-      const dr = data[i] - bgR;
-      const dg = data[i + 1] - bgG;
-      const db = data[i + 2] - bgB;
-      return dr * dr + dg * dg + db * db;
+    // Extra corner weight
+    const padCorner = Math.min(6, Math.floor(Math.min(w, h) / 10));
+    for (let dy = 0; dy <= padCorner; dy += 2) {
+      for (let dx = 0; dx <= padCorner; dx += 2) {
+        sampleBorder(dx, dy);
+        sampleBorder(w - 1 - dx, dy);
+        sampleBorder(dx, h - 1 - dy);
+        sampleBorder(w - 1 - dx, h - 1 - dy);
+      }
+    }
+    const median = (arr, fallback) => {
+      if (!arr.length) return fallback;
+      arr.sort((a, b) => a - b);
+      return arr[Math.floor(arr.length / 2)];
     };
+    const bgR = median(rs, 255);
+    const bgG = median(gs, 255);
+    const bgB = median(bs, 255);
+    const bgMax = Math.max(bgR, bgG, bgB);
+    const bgMin = Math.min(bgR, bgG, bgB);
+    const bgChroma = bgMax - bgMin;
+    const bgLum = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB;
+    const isLightNeutralBg = bgLum >= 200 && bgChroma <= 34;
+
+    const tol = Math.max(5, Math.min(120, Number(tolerance) || 44));
+    const cleanupPx = Math.max(0, Math.min(3, Math.round(Number(edgeCleanup) || 0)));
+
+    // Per-channel RMS color distance (1 unit = 1 RGB level per channel, much stronger than raw 3D Euclidean)
+    const pixelBgMetrics = (pos) => {
+      const i = pos * 4;
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const dr = r - bgR;
+      const dg = g - bgG;
+      const db = b - bgB;
+      const rmsBg = Math.sqrt((dr * dr + dg * dg + db * db) / 3);
+      const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+      const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+      const chroma = maxC - minC;
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (!isLightNeutralBg) {
+        return { d: rmsBg, chroma, lum };
+      }
+      const wr = 255 - r;
+      const wg = 255 - g;
+      const wb = 255 - b;
+      const rmsWhite = Math.sqrt((wr * wr + wg * wg + wb * wb) / 3);
+      return { d: Math.min(rmsBg, rmsWhite), chroma, lum };
+    };
+
+    const matchesBg = (pos, isInteriorPass) => {
+      const a = data[pos * 4 + 3];
+      if (a < 24) return true;
+      const { d, chroma, lum } = pixelBgMetrics(pos);
+      if (isLightNeutralBg) {
+        const maxChroma = isInteriorPass ? (16 + tol * 0.22) : (20 + tol * 0.30);
+        if (d <= tol && chroma <= maxChroma) return true;
+        // Neutral soft white/light-gray shadows cast onto white background
+        const shadowChroma = Math.max(14, maxChroma * 0.72);
+        const minShadowLum = isInteriorPass
+          ? Math.max(135, 255 - tol * 1.25)
+          : Math.max(105, 255 - tol * 1.58);
+        if (chroma <= shadowChroma && lum >= minShadowLum) return true;
+        return false;
+      }
+      return d <= (isInteriorPass ? tol * 0.85 : tol);
+    };
+
+    // 2. Outer border flood-fill (4-connected BFS)
+    const visited = new Uint8Array(total);
+    const isBg = new Uint8Array(total);
+    const queue = new Int32Array(total);
+    let head = 0;
+    let tail = 0;
 
     const seed = (x, y) => {
       const pos = y * w + x;
       if (visited[pos]) return;
-      if (data[pos * 4 + 3] < 24 || distSq(pos) <= tolSq) {
+      if (matchesBg(pos, false)) {
         visited[pos] = 1;
         isBg[pos] = 1;
         queue[tail++] = pos;
@@ -1411,24 +1487,92 @@ async function processDecorationImageAutoBgRemove(sourceImg, { removeBg = true, 
       const pos = queue[head++];
       const x = pos % w;
       const y = (pos - x) / w;
-      const neighbors = [];
-      if (x > 0) neighbors.push(pos - 1);
-      if (x + 1 < w) neighbors.push(pos + 1);
-      if (y > 0) neighbors.push(pos - w);
-      if (y + 1 < h) neighbors.push(pos + w);
-      for (let k = 0; k < neighbors.length; k += 1) {
-        const np = neighbors[k];
-        if (visited[np]) continue;
-        visited[np] = 1;
-        if (data[np * 4 + 3] < 24 || distSq(np) <= tolSq) {
-          isBg[np] = 1;
-          queue[tail++] = np;
+      if (x > 0) {
+        const np = pos - 1;
+        if (!visited[np]) {
+          visited[np] = 1;
+          if (matchesBg(np, false)) { isBg[np] = 1; queue[tail++] = np; }
+        }
+      }
+      if (x + 1 < w) {
+        const np = pos + 1;
+        if (!visited[np]) {
+          visited[np] = 1;
+          if (matchesBg(np, false)) { isBg[np] = 1; queue[tail++] = np; }
+        }
+      }
+      if (y > 0) {
+        const np = pos - w;
+        if (!visited[np]) {
+          visited[np] = 1;
+          if (matchesBg(np, false)) { isBg[np] = 1; queue[tail++] = np; }
+        }
+      }
+      if (y + 1 < h) {
+        const np = pos + w;
+        if (!visited[np]) {
+          visited[np] = 1;
+          if (matchesBg(np, false)) { isBg[np] = 1; queue[tail++] = np; }
         }
       }
     }
 
-    // Apply alpha removal + gentle 1px feathering & edge halo decontamination
-    for (let pos = 0; pos < w * h; pos += 1) {
+    // 3. Enclosed interior white/background pocket removal (between petals, leaves, arches)
+    if (removeInterior) {
+      for (let pos = 0; pos < total; pos += 1) {
+        if (!isBg[pos] && matchesBg(pos, true)) {
+          isBg[pos] = 1;
+        }
+      }
+    }
+
+    // 4. Multi-source distance transform from background (up to cleanupPx + 3 px)
+    const maxTrackDist = cleanupPx + 3;
+    const distToBg = new Uint8Array(total);
+    distToBg.fill(255);
+    let dHead = 0;
+    let dTail = 0;
+    for (let pos = 0; pos < total; pos += 1) {
+      if (isBg[pos]) {
+        distToBg[pos] = 0;
+        queue[dTail++] = pos;
+      }
+    }
+    while (dHead < dTail) {
+      const pos = queue[dHead++];
+      const curD = distToBg[pos];
+      if (curD >= maxTrackDist) continue;
+      const nextD = curD + 1;
+      const x = pos % w;
+      const y = (pos - x) / w;
+      if (x > 0 && distToBg[pos - 1] > nextD) { distToBg[pos - 1] = nextD; queue[dTail++] = pos - 1; }
+      if (x + 1 < w && distToBg[pos + 1] > nextD) { distToBg[pos + 1] = nextD; queue[dTail++] = pos + 1; }
+      if (y > 0 && distToBg[pos - w] > nextD) { distToBg[pos - w] = nextD; queue[dTail++] = pos - w; }
+      if (y + 1 < h && distToBg[pos + w] > nextD) { distToBg[pos + w] = nextD; queue[dTail++] = pos + w; }
+    }
+
+    // 5. Anti-halo edge shrink (erodes outer white JPEG/anti-alias fringe cleanly)
+    if (cleanupPx > 0) {
+      const hardTrimDepth = Math.max(0, cleanupPx - 1);
+      for (let pos = 0; pos < total; pos += 1) {
+        const dBg = distToBg[pos];
+        if (dBg === 0 || dBg > cleanupPx) continue;
+        if (dBg <= hardTrimDepth) {
+          isBg[pos] = 1;
+          continue;
+        }
+        // Outer fringe ring at dBg === cleanupPx: remove light/low-chroma/near-bg halo pixels
+        const { d, chroma, lum } = pixelBgMetrics(pos);
+        if (d <= tol + 36 || (isLightNeutralBg && chroma <= 44 && lum >= 160)) {
+          isBg[pos] = 1;
+        }
+      }
+    }
+
+    // 6. Apply transparency + smooth feathering + RGB color decontamination (un-premultiply white halo)
+    const origRgb = new Uint8ClampedArray(data);
+    const softMax = tol + 44;
+    for (let pos = 0; pos < total; pos += 1) {
       const i = pos * 4;
       if (isBg[pos]) {
         data[i + 3] = 0;
@@ -1440,12 +1584,65 @@ async function processDecorationImageAutoBgRemove(sourceImg, { removeBg = true, 
         || (x + 1 < w && isBg[pos + 1])
         || (y > 0 && isBg[pos - w])
         || (y + 1 < h && isBg[pos + w]);
-      if (touchesBg) {
-        const dSq = distSq(pos);
-        if (dSq < softTolSq) {
-          const d = Math.sqrt(dSq);
-          const ratio = Math.max(0, Math.min(1, (d - tolerance * 0.7) / Math.max(1, softTol - tolerance * 0.7)));
-          data[i + 3] = Math.round(data[i + 3] * ratio);
+
+      const nearBg2 = !touchesBg && (
+        (x > 1 && isBg[pos - 2])
+        || (x + 2 < w && isBg[pos + 2])
+        || (y > 1 && isBg[pos - w * 2])
+        || (y + 2 < h && isBg[pos + w * 2])
+        || (x > 0 && y > 0 && isBg[pos - w - 1])
+        || (x + 1 < w && y > 0 && isBg[pos - w + 1])
+        || (x > 0 && y + 1 < h && isBg[pos + w - 1])
+        || (x + 1 < w && y + 1 < h && isBg[pos + w + 1])
+      );
+
+      if (touchesBg || nearBg2) {
+        const { d, chroma, lum } = pixelBgMetrics(pos);
+        let alphaRatio = 1;
+        if (touchesBg && d < softMax) {
+          const lower = tol * 0.55;
+          alphaRatio = Math.max(0, Math.min(1, (d - lower) / Math.max(12, softMax - lower)));
+          data[i + 3] = Math.round(data[i + 3] * alphaRatio);
+        } else if (nearBg2 && isLightNeutralBg && chroma <= 34 && lum >= 195 && d < softMax) {
+          alphaRatio = Math.max(0.25, Math.min(1, d / Math.max(12, softMax)));
+          data[i + 3] = Math.round(data[i + 3] * alphaRatio);
+        }
+
+        // Decontaminate white background spill from boundary RGB so zero white halo shows on dark templates
+        if (data[i + 3] > 0 && (alphaRatio < 0.98 || (isLightNeutralBg && lum >= 170 && chroma <= 58))) {
+          let nr = 0; let ng = 0; let nb = 0; let nCnt = 0;
+          for (let oy = -2; oy <= 2; oy += 1) {
+            const ny = y + oy;
+            if (ny < 0 || ny >= h) continue;
+            for (let ox = -2; ox <= 2; ox += 1) {
+              const nx = x + ox;
+              if (nx < 0 || nx >= w || (ox === 0 && oy === 0)) continue;
+              const nPos = ny * w + nx;
+              if (!isBg[nPos] && distToBg[nPos] >= cleanupPx + 2) {
+                const ni = nPos * 4;
+                if (origRgb[ni + 3] >= 200) {
+                  nr += origRgb[ni];
+                  ng += origRgb[ni + 1];
+                  nb += origRgb[ni + 2];
+                  nCnt += 1;
+                }
+              }
+            }
+          }
+          if (nCnt > 0) {
+            const blend = touchesBg ? 0.72 : 0.42;
+            const tr = nr / nCnt;
+            const tg = ng / nCnt;
+            const tb = nb / nCnt;
+            data[i] = Math.round(origRgb[i] * (1 - blend) + tr * blend);
+            data[i + 1] = Math.round(origRgb[i + 1] * (1 - blend) + tg * blend);
+            data[i + 2] = Math.round(origRgb[i + 2] * (1 - blend) + tb * blend);
+          } else if (alphaRatio < 0.98) {
+            const effA = Math.max(0.32, alphaRatio);
+            data[i] = Math.max(0, Math.min(255, Math.round((origRgb[i] - (1 - effA) * bgR) / effA)));
+            data[i + 1] = Math.max(0, Math.min(255, Math.round((origRgb[i + 1] - (1 - effA) * bgG) / effA)));
+            data[i + 2] = Math.max(0, Math.min(255, Math.round((origRgb[i + 2] - (1 - effA) * bgB) / effA)));
+          }
         }
       }
     }
@@ -1580,7 +1777,7 @@ async function composeAndUploadShowcaseThumb(slug, meta = {}) {
     ctx.restore();
   };
 
-  // Left Phone: Couple / Profile Showcase
+  // Left Phone: Inner Page / Couple Showcase (displays Page 2 top decoration)
   drawPhone(102, 130, 320, 650, -5, (sx, sy, sw, sh) => {
     ctx.fillStyle = primary;
     ctx.fillRect(sx, sy, sw, sh);
@@ -1589,6 +1786,14 @@ async function composeAndUploadShowcaseThumb(slug, meta = {}) {
     }
     if (brideImg) {
       drawCoverImg(ctx, brideImg, sx + 18, sy + 324, sw - 36, 250);
+    }
+    if (deco1Img) {
+      ctx.drawImage(deco1Img, sx + 6, sy + 8, 86, 86);
+      ctx.save();
+      ctx.translate(sx + sw - 6, sy + 8);
+      ctx.scale(-1, 1);
+      ctx.drawImage(deco1Img, 0, 0, 86, 86);
+      ctx.restore();
     }
     ctx.fillStyle = accent;
     ctx.font = '700 18px Georgia, serif';
@@ -1618,11 +1823,16 @@ async function composeAndUploadShowcaseThumb(slug, meta = {}) {
     ctx.font = '600 14px sans-serif';
     ctx.fillText('RSVP · Lokasi · Galeri · Amplop', sx + sw / 2, sy + 432);
     if (deco2Img) {
-      ctx.drawImage(deco2Img, sx + sw - 104, sy + sh - 114, 92, 92);
+      ctx.drawImage(deco2Img, sx + 10, sy + sh - 110, 88, 88);
+      ctx.save();
+      ctx.translate(sx + sw - 10, sy + sh - 110);
+      ctx.scale(-1, 1);
+      ctx.drawImage(deco2Img, 0, 0, 88, 88);
+      ctx.restore();
     }
   });
 
-  // Center Hero Phone (prominent, front & crisp)
+  // Center Hero Phone (Page 1: clean Nano Banana hero-bg.jpg without floating decoration overlap)
   drawPhone(410, 74, 380, 756, 0, (sx, sy, sw, sh) => {
     ctx.fillStyle = primary;
     ctx.fillRect(sx, sy, sw, sh);
@@ -1634,14 +1844,6 @@ async function composeAndUploadShowcaseThumb(slug, meta = {}) {
       ov.addColorStop(1, 'rgba(12,16,24,0.74)');
       ctx.fillStyle = ov;
       ctx.fillRect(sx, sy, sw, sh);
-    }
-    if (deco1Img) {
-      ctx.drawImage(deco1Img, sx + 8, sy + 12, 108, 108);
-      ctx.save();
-      ctx.translate(sx + sw - 8, sy + 12);
-      ctx.scale(-1, 1);
-      ctx.drawImage(deco1Img, 0, 0, 108, 108);
-      ctx.restore();
     }
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
@@ -1760,6 +1962,7 @@ function renderMasterAssetsAudit() {
             <button type="button" class="secondary-button" data-copy-asset-prompt data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}">Salin Prompt</button>
             ${can('templates.manage') ? `
               <button type="button" class="primary-action" data-upload-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-w="${slot.target_width}" data-h="${slot.target_height}" data-is-deco="${isDeco ? '1' : '0'}">${isDeco ? 'Upload + Auto Remove BG' : 'Upload & Ganti'}</button>
+              ${isDeco && slot.current_url ? `<button type="button" class="table-action danger-action" data-delete-asset-slot data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-label="${escapeHtml(slot.label)}">Hapus Dekorasi</button>` : ''}
               ${!isDeco ? `<button type="button" class="table-action" data-toggle-asset-status data-slug="${escapeHtml(item.slug)}" data-slot="${escapeHtml(slot.file)}" data-next-status="${isPlaceholderOrMissing ? 'custom_ready' : 'placeholder'}">${isPlaceholderOrMissing ? 'Tandai Oke' : 'Tandai Perlu Ganti'}</button>` : ''}
             ` : ''}
           </div>
@@ -1797,14 +2000,28 @@ function renderMasterAssetsAudit() {
 
 let pendingAssetUploadTarget = null;
 let decoModalState = null;
+let decoRenderSeq = 0;
+
+const DECO_EDGE_LABELS = ['0 px (Mati)', '1 px (Halus)', '2 px (Kuat)', '3 px (Maksimal)'];
 
 async function rerenderDecorationModalPreview() {
   if (!decoModalState?.sourceImg) return;
+  const seq = ++decoRenderSeq;
   const removeBg = Boolean($('#deco-bg-enable')?.checked);
-  const tolerance = Number($('#deco-bg-tolerance')?.value || 38);
+  const removeInterior = Boolean($('#deco-bg-interior')?.checked);
+  const tolerance = Number($('#deco-bg-tolerance')?.value || 44);
+  const edgeCleanup = Number($('#deco-bg-edge')?.value || 1);
   if ($('#deco-bg-tol-val')) $('#deco-bg-tol-val').textContent = String(tolerance);
+  if ($('#deco-bg-edge-val')) $('#deco-bg-edge-val').textContent = DECO_EDGE_LABELS[edgeCleanup] || `${edgeCleanup} px`;
   if ($('#deco-bg-size-info')) $('#deco-bg-size-info').textContent = 'Menghapus latar & mengompresi WebP...';
-  const result = await processDecorationImageAutoBgRemove(decoModalState.sourceImg, { removeBg, tolerance, maxDim: 640 });
+  const result = await processDecorationImageAutoBgRemove(decoModalState.sourceImg, {
+    removeBg,
+    tolerance,
+    removeInterior,
+    edgeCleanup,
+    maxDim: 640
+  });
+  if (seq !== decoRenderSeq || !decoModalState) return;
   decoModalState.processed = result;
   if ($('#deco-bg-preview-img')) $('#deco-bg-preview-img').src = result.dataUrl;
   if ($('#deco-bg-size-info')) {
@@ -1821,9 +2038,11 @@ async function openDecorationBgRemoverModal(file, target) {
   });
   const sourceImg = await loadImageElement(dataUrl);
   decoModalState = { ...target, sourceImg, processed: null };
-  if ($('#deco-bg-modal-title')) $('#deco-bg-modal-title').textContent = `Dekorasi Melayang · ${target.slug}/${target.slotFile}`;
+  if ($('#deco-bg-modal-title')) $('#deco-bg-modal-title').textContent = `Dekorasi Melayang Halaman 2 · ${target.slug}/${target.slotFile}`;
   if ($('#deco-bg-enable')) $('#deco-bg-enable').checked = true;
-  if ($('#deco-bg-tolerance')) $('#deco-bg-tolerance').value = '38';
+  if ($('#deco-bg-interior')) $('#deco-bg-interior').checked = true;
+  if ($('#deco-bg-tolerance')) $('#deco-bg-tolerance').value = '44';
+  if ($('#deco-bg-edge')) $('#deco-bg-edge').value = '1';
   $('#deco-bg-modal-backdrop')?.classList.remove('hidden');
   await rerenderDecorationModalPreview();
 }
@@ -1835,7 +2054,7 @@ function closeDecorationBgRemoverModal() {
 
 document.addEventListener('input', (event) => {
   if (event.target.id === 'asset-audit-search') renderMasterAssetsAudit();
-  if (event.target.id === 'deco-bg-tolerance') {
+  if (event.target.id === 'deco-bg-tolerance' || event.target.id === 'deco-bg-edge') {
     rerenderDecorationModalPreview().catch(() => {});
   }
 });
@@ -1845,7 +2064,7 @@ document.addEventListener('change', async (event) => {
     renderMasterAssetsAudit();
     return;
   }
-  if (event.target.id === 'deco-bg-enable') {
+  if (event.target.id === 'deco-bg-enable' || event.target.id === 'deco-bg-interior') {
     rerenderDecorationModalPreview().catch(() => {});
     return;
   }
@@ -1887,6 +2106,20 @@ document.addEventListener('change', async (event) => {
 });
 
 document.addEventListener('click', async (event) => {
+  const stageBgBtn = event.target.closest('[data-deco-stage-bg]');
+  if (stageBgBtn) {
+    const mode = stageBgBtn.dataset.decoStageBg;
+    const stage = $('#deco-bg-preview-stage');
+    if (stage) {
+      stage.classList.toggle('is-checkerboard-dark', mode === 'dark');
+      stage.classList.toggle('is-checkerboard', mode !== 'dark');
+    }
+    document.querySelectorAll('[data-deco-stage-bg]').forEach((b) => {
+      b.classList.toggle('is-active', b === stageBgBtn);
+    });
+    return;
+  }
+
   if (event.target.id === 'deco-bg-close-btn' || event.target.id === 'deco-bg-cancel-btn') {
     closeDecorationBgRemoverModal();
     return;
@@ -1909,7 +2142,7 @@ document.addEventListener('click', async (event) => {
       if (tplMeta.architecture === 'modern') {
         await composeAndUploadShowcaseThumb(slug, tplMeta).catch(() => null);
       }
-      showAssetAuditFeedback(`Dekorasi melayang ${slotFile} (${processed.sizeKb} KB WebP) aktif & placeholder diperbarui!`);
+      showAssetAuditFeedback(`Dekorasi melayang ${slotFile} (${processed.sizeKb} KB WebP) aktif di Halaman 2 & placeholder diperbarui!`);
       await Promise.all([
         loadMasterAssetsAudit(),
         api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
@@ -2027,6 +2260,38 @@ document.addEventListener('click', async (event) => {
       isDecoration: uploadBtn.dataset.isDeco === '1'
     };
     $('#master-asset-file-input')?.click();
+    return;
+  }
+
+  const deleteDecoBtn = event.target.closest('[data-delete-asset-slot]');
+  if (deleteDecoBtn) {
+    const slug = deleteDecoBtn.dataset.slug;
+    const slotFile = deleteDecoBtn.dataset.slot;
+    const label = deleteDecoBtn.dataset.label || slotFile;
+    if (!window.confirm(`Hapus ${label} (${slotFile}) dari template ${slug}?`)) return;
+    const orig = deleteDecoBtn.textContent;
+    deleteDecoBtn.disabled = true;
+    deleteDecoBtn.textContent = 'Menghapus...';
+    try {
+      const res = await api(`/master/template-assets/${encodeURIComponent(slug)}/${encodeURIComponent(slotFile)}`, {
+        method: 'DELETE'
+      });
+      const tplMeta = (state.templateAssetsAudit?.templates || []).find((t) => t.slug === slug) || {};
+      if (tplMeta.architecture === 'modern') {
+        showAssetAuditFeedback(`Dekorasi ${slotFile} dihapus — memperbarui placeholder otomatis...`);
+        await composeAndUploadShowcaseThumb(slug, tplMeta).catch(() => null);
+      }
+      showAssetAuditFeedback(res.message || `Dekorasi ${slotFile} berhasil dihapus dari template ${slug}.`);
+      await Promise.all([
+        loadMasterAssetsAudit(),
+        api('/invitation-templates').then((data) => { state.templates = data.templates; renderInvitationTemplates(); }).catch(() => {})
+      ]);
+    } catch (error) {
+      showAssetAuditFeedback(error.message || 'Gagal menghapus dekorasi.', true);
+    } finally {
+      deleteDecoBtn.disabled = false;
+      deleteDecoBtn.textContent = orig;
+    }
     return;
   }
 

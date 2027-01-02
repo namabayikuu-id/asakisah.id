@@ -1055,8 +1055,11 @@
     if (document.body.dataset.csDecoMounted === 'true') return;
     document.body.dataset.csDecoMounted = 'true';
 
-    const heroTarget = document.querySelector('#sampul, .hero, section[class*="hero"], .satumomen_cover');
-    const midTarget = document.querySelector('#mempelai, #ananda, #bintang, #acara');
+    // Page 1 (#sampul / .hero / cover) already has the Nano Banana hero-bg.jpg background,
+    // so floating decorations are mounted exclusively on Page 2 (e.g. #doa / #ayat / 2nd section).
+    const page2Target = (Array.isArray(state.sections) && state.sections.length > 1 ? state.sections[1] : null)
+      || document.querySelector('#doa, #ayat, li.satumomen_slide:nth-child(2), main section:nth-of-type(2)');
+    if (!page2Target) return;
 
     const attachDeco = (src, placements) => {
       const probe = new Image();
@@ -1080,12 +1083,12 @@
     };
 
     attachDeco('assets/deco-1.webp', [
-      { target: heroTarget, posClass: 'is-tl', alt: '' },
-      { target: heroTarget, posClass: 'is-tr', alt: '' }
+      { target: page2Target, posClass: 'is-tl', alt: '' },
+      { target: page2Target, posClass: 'is-tr', alt: '' }
     ]);
     attachDeco('assets/deco-2.webp', [
-      { target: midTarget || heroTarget, posClass: 'is-bl', alt: '' },
-      { target: midTarget || heroTarget, posClass: 'is-br', alt: '' }
+      { target: page2Target, posClass: 'is-bl', alt: '' },
+      { target: page2Target, posClass: 'is-br', alt: '' }
     ]);
   }
 

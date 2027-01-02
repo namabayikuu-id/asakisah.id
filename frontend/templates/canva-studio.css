@@ -1908,11 +1908,16 @@ body.cs-syari-hide-photos [data-cs-syari-portrait="true"]::after {
   animation: csDecoFloatB 7.2s ease-in-out infinite;
 }
 
+@keyframes csDecoFloatBMirror {
+  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(-1.6deg); }
+  50% { transform: scaleX(-1) translate3d(0, -7px, 0) rotate(1.8deg); }
+}
+
 .cs-floating-deco.is-br {
   bottom: 14px;
   right: 8px;
   width: clamp(66px, 14vw, 134px);
-  animation: csDecoFloatB 7.6s ease-in-out infinite reverse;
+  animation: csDecoFloatBMirror 7.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
