@@ -1853,21 +1853,32 @@ body.cs-syari-hide-photos [data-cs-syari-portrait="true"]::after {
 }
 
 /* ============================================================================
- * FLOATING TEMPLATE DECORATIONS (assets/deco-1.webp & assets/deco-2.webp)
+ * FLOATING TEMPLATE DECORATIONS (Multi-Section Organic Spread · Page 2+)
  * ============================================================================ */
-@keyframes csDecoFloatA {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, -8px, 0) rotate(2.2deg); }
+@keyframes csDecoBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0)
+      scale(calc(var(--cs-fx, 1) * var(--cs-scale, 1)), calc(var(--cs-fy, 1) * var(--cs-scale, 1)))
+      rotate(var(--cs-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(var(--cs-dx, 0px), var(--cs-dy, -8px), 0)
+      scale(calc(var(--cs-fx, 1) * var(--cs-scale, 1)), calc(var(--cs-fy, 1) * var(--cs-scale, 1)))
+      rotate(calc(var(--cs-rot, 0deg) + var(--cs-drot, 2.2deg)));
+  }
 }
 
-@keyframes csDecoFloatB {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: translate3d(0, 8px, 0) rotate(-2.2deg); }
-}
-
-@keyframes csDecoFloatAMirror {
-  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(0deg); }
-  50% { transform: scaleX(-1) translate3d(0, -8px, 0) rotate(2.2deg); }
+@keyframes csDecoBobCenter {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0)
+      scale(calc(var(--cs-fx, 1) * var(--cs-scale, 1)), calc(var(--cs-fy, 1) * var(--cs-scale, 1)))
+      rotate(var(--cs-rot, 0deg));
+  }
+  50% {
+    transform: translate3d(-50%, var(--cs-dy, -6px), 0)
+      scale(calc(var(--cs-fx, 1) * var(--cs-scale, 1)), calc(var(--cs-fy, 1) * var(--cs-scale, 1)))
+      rotate(calc(var(--cs-rot, 0deg) + var(--cs-drot, 1.4deg)));
+  }
 }
 
 .cs-deco-host {
@@ -1875,49 +1886,182 @@ body.cs-syari-hide-photos [data-cs-syari-portrait="true"]::after {
   overflow-x: clip;
 }
 
+.cs-deco-host.cs-deco-has-tc {
+  padding-top: max(clamp(78px, 14vw, 118px), 5rem);
+}
+
+.cs-deco-host.cs-deco-has-bc {
+  padding-bottom: max(clamp(82px, 15vw, 124px), 5.25rem);
+}
+
+.cs-ambient-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.085;
+  filter: saturate(0.9) blur(1px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
 .cs-floating-deco {
   position: absolute;
   pointer-events: none;
   user-select: none;
   z-index: 4;
-  width: clamp(74px, 16vw, 152px);
+  width: clamp(120px, 30vw, 222px);
   height: auto;
-  max-height: 180px;
+  max-height: 228px;
   object-fit: contain;
-  opacity: 0.92;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.16));
+  opacity: 0.94;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.18));
   will-change: transform;
+  animation: csDecoBob var(--cs-dur, 6.8s) ease-in-out var(--cs-delay, 0s) infinite;
 }
 
+.cs-floating-deco.is-wide {
+  width: clamp(148px, 36vw, 250px);
+  max-height: 150px;
+}
+
+/* Corner positions hugging section boundaries cleanly */
 .cs-floating-deco.is-tl {
-  top: 8px;
-  left: 6px;
-  animation: csDecoFloatA 6.4s ease-in-out infinite;
+  top: -6px;
+  left: -6px;
+  --cs-fx: 1;
+  --cs-fy: 1;
+  --cs-dy: -7px;
+  --cs-drot: 2deg;
 }
 
 .cs-floating-deco.is-tr {
-  top: 8px;
-  right: 6px;
-  animation: csDecoFloatAMirror 6.8s ease-in-out infinite;
+  top: -6px;
+  right: -6px;
+  --cs-fx: -1;
+  --cs-fy: 1;
+  --cs-dy: -7px;
+  --cs-drot: -2deg;
 }
 
 .cs-floating-deco.is-bl {
-  bottom: 14px;
-  left: 8px;
-  width: clamp(66px, 14vw, 134px);
-  animation: csDecoFloatB 7.2s ease-in-out infinite;
+  bottom: -6px;
+  left: -6px;
+  --cs-fx: 1;
+  --cs-fy: 1;
+  --cs-dy: 7px;
+  --cs-drot: -2deg;
 }
 
-@keyframes csDecoFloatBMirror {
-  0%, 100% { transform: scaleX(-1) translate3d(0, 0, 0) rotate(-1.6deg); }
-  50% { transform: scaleX(-1) translate3d(0, -7px, 0) rotate(1.8deg); }
+.cs-floating-deco.is-bl-flip {
+  bottom: -6px;
+  left: -6px;
+  --cs-fx: 1;
+  --cs-fy: -1;
+  --cs-dy: 7px;
+  --cs-drot: -2deg;
 }
 
 .cs-floating-deco.is-br {
-  bottom: 14px;
-  right: 8px;
-  width: clamp(66px, 14vw, 134px);
-  animation: csDecoFloatBMirror 7.6s ease-in-out infinite;
+  bottom: -6px;
+  right: -6px;
+  --cs-fx: -1;
+  --cs-fy: 1;
+  --cs-dy: 7px;
+  --cs-drot: 2deg;
+}
+
+.cs-floating-deco.is-br-flip {
+  bottom: -6px;
+  right: -6px;
+  --cs-fx: -1;
+  --cs-fy: -1;
+  --cs-dy: 7px;
+  --cs-drot: 2deg;
+}
+
+/* Wide Centerpieces (ideal for horizontal garlands, peony+phoenix, clouds, waves) */
+.cs-floating-deco.is-tc {
+  top: 6px;
+  left: 50%;
+  width: clamp(195px, 54vw, 340px);
+  max-height: 132px;
+  --cs-fx: 1;
+  --cs-fy: 1;
+  --cs-dy: -5px;
+  --cs-drot: 1.1deg;
+  animation: csDecoBobCenter var(--cs-dur, 7.6s) ease-in-out var(--cs-delay, 0s) infinite;
+}
+
+.cs-floating-deco.is-bc {
+  bottom: 6px;
+  left: 50%;
+  width: clamp(205px, 58vw, 360px);
+  max-height: 140px;
+  --cs-fx: 1;
+  --cs-fy: 1;
+  --cs-dy: 5px;
+  --cs-drot: -1.1deg;
+  animation: csDecoBobCenter var(--cs-dur, 8s) ease-in-out var(--cs-delay, 0s) infinite;
+}
+
+/* Organic Side-Edge Floating Drifters (clouds, blossoms, waves peeking behind cards) */
+.cs-floating-deco.is-ml {
+  left: -24px;
+  top: var(--cs-top, 42%);
+  z-index: 1;
+  width: clamp(118px, 28vw, 206px);
+  max-height: 156px;
+  opacity: 0.72;
+  --cs-fx: 1;
+  --cs-fy: 1;
+  --cs-dx: 8px;
+  --cs-dy: -10px;
+  --cs-drot: 3deg;
+}
+
+.cs-floating-deco.is-mr {
+  right: -24px;
+  top: var(--cs-top, 48%);
+  z-index: 1;
+  width: clamp(118px, 28vw, 206px);
+  max-height: 156px;
+  opacity: 0.72;
+  --cs-fx: -1;
+  --cs-fy: 1;
+  --cs-dx: -8px;
+  --cs-dy: -10px;
+  --cs-drot: -3deg;
+}
+
+.cs-floating-deco.is-ml.is-wide,
+.cs-floating-deco.is-mr.is-wide {
+  width: clamp(142px, 34vw, 240px);
+  max-height: 136px;
+}
+
+@media (max-width: 480px) {
+  .cs-floating-deco {
+    width: clamp(106px, 31vw, 152px);
+    max-height: 162px;
+  }
+  .cs-floating-deco.is-tc,
+  .cs-floating-deco.is-bc {
+    width: clamp(188px, 64vw, 276px);
+    max-height: 112px;
+  }
+  .cs-floating-deco.is-ml {
+    left: -30px;
+    opacity: 0.62;
+  }
+  .cs-floating-deco.is-mr {
+    right: -30px;
+    opacity: 0.62;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
