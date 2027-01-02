@@ -176,7 +176,7 @@
 .deco-bg-stage-toggle button { border:0; border-radius:999px; padding:.22rem .58rem; font-size:.7rem; font-weight:700; cursor:pointer; background:transparent; color:#cbd5e1; }
 .deco-bg-stage-toggle button.is-active { background:#ffffff; color:#0f172a; }
 .deco-bg-controls { display:grid; gap:.65rem; padding:.8rem; border-radius:12px; background:#f8fafc; border:1px solid #e2e8f0; font-size:.82rem; }
-.asset-slot-actions .danger-action { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; font-weight:700; }
+.asset-slot-actions .danger-action { flex:1 1 100%; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:10px; font-weight:700; padding:.52rem .75rem; }
 .asset-slot-actions .danger-action:hover { background:#fecaca; color:#991b1b; }
 .asset-upload-feedback { margin:.5rem 0 0; font-size:.82rem; font-weight:600; color:#15803d; }
 @media (max-width:720px) { .asset-slots-grid { grid-template-columns:1fr; } }

@@ -186,7 +186,7 @@
       const link = document.createElement('link');
       link.id = 'canva-studio-css';
       link.rel = 'stylesheet';
-      link.href = window.__ASAKISAH_STATIC_SNAPSHOT__?.studioCssUrl || '../canva-studio.css?v=20261230-02';
+      link.href = window.__ASAKISAH_STATIC_SNAPSHOT__?.studioCssUrl || '../canva-studio.css?v=20270102-02';
       document.head.appendChild(link);
     }
     if (!document.querySelector('#canva-studio-fonts')) {
