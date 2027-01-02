@@ -50,12 +50,16 @@
         @static_code {
             path *.css *.js
         }
+        @legacy_js_download {
+            path *.js.download
+        }
         @dynamic_pages {
             path / *.html /templates-catalog.json /sitemap.xml /robots.txt
         }
         header @noindex_pages X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
         header @static_media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
         header @static_code Cache-Control "public, max-age=3600, stale-while-revalidate=86400"
+        header @legacy_js_download Content-Type "application/javascript; charset=utf-8"
         header @dynamic_pages Cache-Control "public, max-age=60, must-revalidate"
         redir @legacy_landing_q /?{http.request.uri.query} 301
         redir @legacy_landing / 301
