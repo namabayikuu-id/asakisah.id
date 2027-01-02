@@ -765,7 +765,7 @@ export const TEMPLATE_ASSET_SLOTS = [
   },
   {
     file: 'deco-1.webp',
-    label: 'Dekorasi Melayang 1 (Halaman 2 · Pojok Atas)',
+    label: 'Dekorasi Melayang 1 (Sudut · Tersebar Hal. 2–Akhir)',
     target_width: 640,
     target_height: 640,
     aspect_ratio: '1:1',
@@ -776,11 +776,11 @@ export const TEMPLATE_ASSET_SLOTS = [
   },
   {
     file: 'deco-2.webp',
-    label: 'Dekorasi Melayang 2 (Halaman 2 · Pojok Bawah)',
+    label: 'Dekorasi Melayang 2 (Aksen/Centerpiece · Hal. 2–Akhir)',
     target_width: 640,
     target_height: 640,
     aspect_ratio: '1:1',
-    orientation: 'Square Transparan · Auto Remove BG',
+    orientation: 'Transparan · Auto Remove BG',
     required_unique: false,
     is_decoration: true,
     optional_slot: true

@@ -186,7 +186,7 @@
       const link = document.createElement('link');
       link.id = 'canva-studio-css';
       link.rel = 'stylesheet';
-      link.href = window.__ASAKISAH_STATIC_SNAPSHOT__?.studioCssUrl || '../canva-studio.css?v=20270102-02';
+      link.href = window.__ASAKISAH_STATIC_SNAPSHOT__?.studioCssUrl || '../canva-studio.css?v=20270102-03';
       document.head.appendChild(link);
     }
     if (!document.querySelector('#canva-studio-fonts')) {
@@ -1051,45 +1051,202 @@
     if (toggleEl && toggleEl.checked !== active) toggleEl.checked = active;
   }
 
+  function resolveFallbackDecoPack(templateSlug) {
+    const s = String(templateSlug || '').toLowerCase();
+    // Skip automatic fallback packs on interactive 2D/3D game canvas templates
+    if (/^(game-2d-|game-3d-|modern-pixel-quest|modern-voxel-craft|modern-citampi-story)/.test(s)) {
+      return null;
+    }
+    const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+    const hay = `${s} ${document.title || ''} ${metaDesc}`.toLowerCase();
+
+    if (/chinese|tionghoa|sangjit|imperial|dragon|peony|hong|crimson|maroon|burgundy|ruby|scarlet/.test(hay)) {
+      return 'chinese-imperial';
+    }
+    if (/ocean|beach|coastal|amalfi|santorini|wave|ombak|sea|marine|nautical|lake|danau|lotus-pond|bluebell|sapphire|azure|turquoise|aqua|riviera|capri|mediterranean/.test(hay)) {
+      return 'ocean-waves';
+    }
+    if (/aqiqah|baby|bayi|birthday|ulang|sweet17|safari|sky|cloud|awan|celestial|starlight|dream|pastel|fairy|twilight|moonlight|lavender|lilac|wisteria|hydrangea/.test(hay)) {
+      return 'clouds-pastel';
+    }
+    if (/islami|arabesque|alhambra|andalusia|cordoba|damascus|baitullah|ramadhan|ramadan|fez|istanbul|madinah|maroko|morocco|syari|khitan|sunat|masjid|kaligrafi|sahara|ottoman|persian/.test(hay)) {
+      return 'islami-arabesque';
+    }
+    if (/sage|botanical|eucalyptus|olive|fern|forest|garden|emerald|greenery|mint|moss|leaf|daun|lily-valley|magnolia|terrarium|jade|tropical|palm|matcha/.test(hay)) {
+      return 'floral-botanical';
+    }
+    if (/floral|rose|mawar|camellia|cherry|sakura|blossom|blush|dahlia|tulip|orchid|poppy|protea|pampas|terracotta|rustic|boho|sunset|autumn|pink|peach|coral|lamaran|spring|wildflower|iris/.test(hay)) {
+      return 'floral-rose';
+    }
+    return 'nusantara-gold';
+  }
+
+  function createSeededRng(seedStr) {
+    let h = 2166136261 >>> 0;
+    const str = String(seedStr || 'asakisah');
+    for (let i = 0; i < str.length; i += 1) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return () => {
+      h += 0x6D2B79F5;
+      let t = Math.imul(h ^ (h >>> 15), 1 | h);
+      t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
   function mountFloatingDecorations() {
     if (document.body.dataset.csDecoMounted === 'true') return;
     document.body.dataset.csDecoMounted = 'true';
 
     // Page 1 (#sampul / .hero / cover) already has the Nano Banana hero-bg.jpg background,
-    // so floating decorations are mounted exclusively on Page 2 (e.g. #doa / #ayat / 2nd section).
-    const page2Target = (Array.isArray(state.sections) && state.sections.length > 1 ? state.sections[1] : null)
-      || document.querySelector('#doa, #ayat, li.satumomen_slide:nth-child(2), main section:nth-of-type(2)');
-    if (!page2Target) return;
+    // so decorations + subtle ambient texture spread across ALL inner sections (Page 2 -> end).
+    let innerSections = Array.isArray(state.sections) && state.sections.length > 1
+      ? state.sections.slice(1)
+      : [...document.querySelectorAll('main section:not(#sampul), li.satumomen_slide:not(:first-child)')];
 
-    const attachDeco = (src, placements) => {
-      const probe = new Image();
-      probe.onload = () => {
-        if (!probe.naturalWidth || !probe.naturalHeight) return;
-        placements.forEach(({ target, posClass, alt }) => {
-          if (!target) return;
-          target.classList.add('cs-deco-host');
-          const img = document.createElement('img');
-          img.src = src;
-          img.alt = alt;
-          img.setAttribute('aria-hidden', 'true');
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          img.className = `cs-floating-deco ${posClass}`;
-          target.appendChild(img);
+    innerSections = innerSections.filter((sec) => sec && !sec.matches('footer, .footer'));
+    if (!innerSections.length) return;
+
+    const loadProbe = (url) => new Promise((resolve) => {
+      if (!url) return resolve(null);
+      const img = new Image();
+      img.onload = () => {
+        if (!img.naturalWidth || !img.naturalHeight) return resolve(null);
+        resolve({
+          src: url,
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+          isWide: (img.naturalWidth / img.naturalHeight) >= 1.32
         });
       };
-      probe.onerror = () => { /* optional asset not yet uploaded */ };
-      probe.src = src;
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+
+    const fallbackPack = resolveFallbackDecoPack(slug);
+    const packBase = fallbackPack ? `../../assets/deco-packs/${fallbackPack}` : null;
+
+    const resolveDeco = async (file) => {
+      const custom = await loadProbe(`assets/${file}`);
+      if (custom) return custom;
+      if (packBase) return loadProbe(`${packBase}/${file}`);
+      return null;
     };
 
-    attachDeco('assets/deco-1.webp', [
-      { target: page2Target, posClass: 'is-tl', alt: '' },
-      { target: page2Target, posClass: 'is-tr', alt: '' }
-    ]);
-    attachDeco('assets/deco-2.webp', [
-      { target: page2Target, posClass: 'is-bl', alt: '' },
-      { target: page2Target, posClass: 'is-br', alt: '' }
-    ]);
+    // Subtle ambient texture from existing hero-bg.jpg so inner sections feel lush & unified
+    loadProbe('assets/hero-bg.jpg').then((heroAsset) => {
+      if (!heroAsset) return;
+      innerSections.forEach((sec, idx) => {
+        if (sec.querySelector(':scope > .cs-ambient-bg')) return;
+        sec.classList.add('cs-deco-host');
+        const bg = document.createElement('div');
+        bg.className = 'cs-ambient-bg';
+        bg.setAttribute('aria-hidden', 'true');
+        bg.style.backgroundImage = `url('${heroAsset.src}')`;
+        bg.style.backgroundPosition = idx % 2 === 0 ? 'center 35%' : 'center 68%';
+        sec.insertBefore(bg, sec.firstChild);
+      });
+    });
+
+    Promise.all([resolveDeco('deco-1.webp'), resolveDeco('deco-2.webp')]).then(([d1, d2]) => {
+      if (!d1 && !d2) return;
+      const primary = d1 || d2;
+      const secondary = d2 || d1;
+      const rng = createSeededRng(`${slug}-deco-spread-v2`);
+
+      // Build organic non-repeating pattern order per template (Page 2 always gets Grand Frame)
+      const restPatterns = [1, 2, 3, 4, 5];
+      for (let i = restPatterns.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rng() * (i + 1));
+        const tmp = restPatterns[i];
+        restPatterns[i] = restPatterns[j];
+        restPatterns[j] = tmp;
+      }
+
+      const spawn = (target, asset, posClass, opts = {}) => {
+        if (!target || !asset) return;
+        target.classList.add('cs-deco-host');
+        if (posClass === 'is-tc') target.classList.add('cs-deco-has-tc');
+        if (posClass === 'is-bc') target.classList.add('cs-deco-has-bc');
+        const img = document.createElement('img');
+        img.src = asset.src;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = `cs-floating-deco ${posClass}${asset.isWide ? ' is-wide' : ''}`;
+
+        const scaleJitter = (opts.scale ?? 1) * (0.92 + rng() * 0.16);
+        const rotJitter = (opts.rot ?? 0) + ((rng() - 0.5) * (opts.rotSpread ?? 6));
+        const dur = (5.8 + rng() * 3.4).toFixed(2);
+        const delay = (-rng() * 5.5).toFixed(2);
+        img.style.setProperty('--cs-scale', scaleJitter.toFixed(3));
+        img.style.setProperty('--cs-rot', `${rotJitter.toFixed(1)}deg`);
+        img.style.setProperty('--cs-dur', `${dur}s`);
+        img.style.setProperty('--cs-delay', `${delay}s`);
+        if (posClass === 'is-ml' || posClass === 'is-mr') {
+          const topPct = Math.round(opts.topPct ?? (26 + rng() * 40));
+          img.style.setProperty('--cs-top', `${topPct}%`);
+        }
+        target.appendChild(img);
+      };
+
+      innerSections.forEach((sec, idx) => {
+        const pattern = idx === 0 ? 0 : restPatterns[(idx - 1) % restPatterns.length];
+
+        if (pattern === 0) {
+          // Grand Frame (Page 2): lush top corners + wide bottom centerpiece (or bottom corners if square)
+          spawn(sec, primary, 'is-tl', { scale: 1.04, rotSpread: 3 });
+          spawn(sec, primary, 'is-tr', { scale: 1.04, rotSpread: 3 });
+          if (secondary.isWide) {
+            spawn(sec, secondary, 'is-bc', { scale: 1.04, rotSpread: 2 });
+          } else {
+            spawn(sec, secondary, 'is-bl', { scale: 0.96, rotSpread: 4 });
+            spawn(sec, secondary, 'is-br', { scale: 0.96, rotSpread: 4 });
+          }
+        } else if (pattern === 1) {
+          // Diagonal Lush Sweep + Floating Side Drifters (clouds/flowers/waves peeking organically)
+          spawn(sec, primary, 'is-tr', { scale: 1.02, rotSpread: 4 });
+          spawn(sec, primary, 'is-bl-flip', { scale: 1.02, rotSpread: 4 });
+          spawn(sec, secondary, 'is-ml', { topPct: 24 + Math.floor(rng() * 18), rotSpread: 10 });
+          spawn(sec, secondary, 'is-mr', { topPct: 52 + Math.floor(rng() * 18), rotSpread: 10 });
+        } else if (pattern === 2) {
+          // Top Centerpiece Crown + Symmetrical Flipped Bottom Corners
+          if (secondary.isWide) {
+            spawn(sec, secondary, 'is-tc', { scale: 1.0, rotSpread: 2 });
+          } else {
+            spawn(sec, secondary, 'is-tl', { scale: 0.92, rotSpread: 5 });
+            spawn(sec, secondary, 'is-tr', { scale: 0.92, rotSpread: 5 });
+          }
+          spawn(sec, primary, 'is-bl-flip', { scale: 1.0, rotSpread: 3 });
+          spawn(sec, primary, 'is-br-flip', { scale: 1.0, rotSpread: 3 });
+        } else if (pattern === 3) {
+          // Opposite Diagonal + Organic Floating Accent
+          spawn(sec, primary, 'is-tl', { scale: 1.02, rotSpread: 4 });
+          spawn(sec, primary, 'is-br-flip', { scale: 1.02, rotSpread: 4 });
+          spawn(sec, secondary, 'is-mr', { topPct: 26 + Math.floor(rng() * 20), rotSpread: 10 });
+          spawn(sec, secondary, 'is-bl', { scale: 0.92, rotSpread: 6 });
+        } else if (pattern === 4) {
+          // Full 4-Corner Rich Frame
+          spawn(sec, primary, 'is-tl', { scale: 0.96, rotSpread: 4 });
+          spawn(sec, primary, 'is-tr', { scale: 0.96, rotSpread: 4 });
+          spawn(sec, secondary, 'is-bl', { scale: 0.98, rotSpread: 4 });
+          spawn(sec, secondary, 'is-br', { scale: 0.98, rotSpread: 4 });
+        } else {
+          // Organic Floating Drift Cluster (Bottom centerpiece + floating edge accents)
+          if (secondary.isWide) {
+            spawn(sec, secondary, 'is-bc', { scale: 1.0, rotSpread: 2 });
+          } else {
+            spawn(sec, secondary, 'is-br', { scale: 0.96, rotSpread: 6 });
+          }
+          spawn(sec, primary, 'is-ml', { topPct: 22 + Math.floor(rng() * 22), rotSpread: 12 });
+          spawn(sec, primary, 'is-tr', { scale: 0.96, rotSpread: 5 });
+          spawn(sec, secondary, 'is-mr', { topPct: 50 + Math.floor(rng() * 20), rotSpread: 10 });
+        }
+      });
+    });
   }
 
   // ===========================================================================
